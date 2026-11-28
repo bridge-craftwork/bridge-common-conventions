@@ -1871,6 +1871,13 @@ changes: +532 IMPs over 628 changed boards (+0.85 a board; halves +198 /
   (partner accepts with a maximum);
 - 3z with the 16-18 itself: -65, dropped (it jumps to game as before).
 
+## Opener after 1M-1NT-2NT and responder's three-level bid (Rick, 2026-11-27)
+
+Game forcing (responder-rebids.notes.md). Opener bids 4M over 3M, raises
+a natural three-level major with three, and otherwise bids 3NT, which
+is also the answer to a call no rule reads. Brill 2026-11-24 MP-strong
+b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
+
 ## Sources
 
 - **Rick's rulings**, dated in the sections above; 6-4 over 1NT shows
@@ -1972,3 +1979,5 @@ changes: +532 IMPs over 628 changed boards (+0.85 a board; halves +198 /
   (Brill problem boards F14); GIB's tree (`gib_tree.py show`) at
   1D-D-1N-P, 1S-D-P-3C, 1D-D-1H-2S, 1H-P-2H-D, as a check; 100,000
   random deals for the verdicts (section of that date).
+- Opener after 1M-1NT-2NT-3x: standard practice, not yet cited; Rick's
+  ruling of 2026-11-27.
