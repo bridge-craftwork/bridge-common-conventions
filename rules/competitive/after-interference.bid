@@ -304,6 +304,36 @@ after 1x (2y) | 1x (3y) when y is not x
       when  stop(y)
   P   "No suitable bid"  priority -10
 
+# ── They jumped to the four level ────────────────────────────────────
+# Responder's double of a four-level overcall is cooperative, "do
+# something intelligent" (DSI; Rick, 2026-11-28): values, no clear call,
+# not a promise of their trumps. Opener leaves it in unless his shape
+# says to bid on. Before, nothing but 4NT and 5NT applied here and the
+# hand passed (docs/reviews/2026-11-28-doubling.md on rbb, section 6:
+# 73 Brill-field positions, 64 down). The negative double above stops
+# at the three level.
+after 1x (4y) when y is not x
+  X   "Cooperative double (DSI): 8+ HCP, values, no clear call"
+      shows hcp>=8
+      sets  ask=dsi
+      priority -5
+
+after 1x (4y) X (P) when y is not x
+  cheapest(x) "Bids on: six or more {x}, short in {y}"
+      shows x>=6, y<=1
+      when  x is H | x is S
+  5{x} "Bids on: six or more {x}, short in {y}"
+      shows x>=6, y<=1
+      when  x is C | x is D
+  4S  "Bids on: four spades, short in {y}"
+      shows S>=4, y<=1
+      when  x is not S, y is not S, cheapest_rank(S) <= 23
+  4H  "Bids on: four hearts, short in {y}"
+      shows H>=4, y<=1, S<=3
+      when  x is not H, y is not H, cheapest_rank(H) <= 22
+  P   "Leaves the cooperative double in"
+      priority -2
+
 # ── They doubled for takeout ─────────────────────────────────────────
 # Redouble shows the balance of the strength; everything else is what it
 # would have been, a level lower in ambition.

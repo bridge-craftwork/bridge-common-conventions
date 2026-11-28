@@ -180,6 +180,23 @@ when asked texas(H)
 when asked texas(S)
   4S  "Completes the transfer"
 
+# They bid over our Texas transfer and the completion is no longer
+# legal (1NT (P) 4D (4S)): opener's double is cooperative, "do something
+# intelligent" (DSI; Rick, 2026-11-28): values against their suit, no
+# great fit; partner bids on with shape. With three hearts and no more
+# than two spades opener bids the game himself.
+when asked texas(H), rho.last=4S
+  5H  "Three or more hearts, short in spades"
+      shows H>=3, S<=2
+      priority 1
+  X   "Cooperative double (DSI): defence in spades"
+      sets  ask=dsi
+when asked dsi, rho.last=P, partner.last=X, me.last=4D
+  5H  "Bids on: seven hearts or a spade void"
+      shows H>=7 | S=0
+  P   "Leaves the cooperative double in"
+      priority -2
+
 when answered texas(M)
   4N  "Keycard ask in {M}"   shows suit_points>=33-partner.points.min   sets ask=keycards(M)  artificial
   4N  "Keycard ask in {M}"   shows hcp+length_points>=33-partner.points.min   sets ask=keycards(M)  artificial

@@ -96,3 +96,15 @@ S AQ4.K52.J93.QJ62      | 2H 3D                 | !X  | 13 and three poor diamon
 # Their one-level overcall after we have both bid, passed round to me.
 S Q82.KJ7.T85.KJ74      | 1C P 1H 1S P P        | X   | three spades and 22 known between us
 S 82.KJ7.QT85.KJ74      | 1C P 1H 1S P P        | !X  | two spades and 21 known: not yet
+
+# Their 2NT over partner's weak two: penalty, as over their suits (Rick,
+# 2026-11-28).
+card    21GF-DEFAULT
+dealer  W
+S K3.AQ54.KJ94.Q83          | P 2S 2NT        | X    | 15 HCP behind the 2NT bidder: penalty
+S 83.Q854.KJ94.Q83          | P 2S 2NT        | !X   | 8 HCP: not enough
+# Their sacrifice over my game, passed round to me: double, partner may
+# bid on (Rick, 2026-11-28; Brill field, 11 of 13 doubled).
+N KQ854.A85..KQJ94          | P 1S 2D 2S 3D 4S 5D P P     | X  | void in theirs: double, not an iffy 5S
+S J763.KQ72.7.A642          | P 1S 2D 2S 3D 4S 5D P P X P | 5S | four trumps and a singleton: bids on
+S J73.KQ72.Q7.6542          | P 1S 2D 2S 3D 4S 5D P P X P | P  | three trumps, a doubleton: leaves it in

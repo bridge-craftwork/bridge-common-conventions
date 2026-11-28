@@ -593,6 +593,26 @@ at the two level +30, the major in support points over their jump +21;
 dropped as losers over their jump: game in the major with 17+ (-13) and
 a six-card suit short in theirs (-10, the 2026-11-22 board).
 
+## The cooperative double of their four-level jump (Rick, 2026-11-28)
+
+Over `1x (4y)` responder had no rule at all but 4NT and 5NT (and 4M
+with a fit, total-tricks.bid), so every hand passed; the negative double
+stops at `1x (3y)`. Rick: high-level doubles here are DSI ("do
+something intelligent"): cooperative, showing values, partner may pull
+with shape; not penalty. Responder doubles with 8+ HCP (`ask=dsi`).
+Opener leaves it in, or bids on short in their suit (a singleton or
+void): six of his own suit (4M, or 5m), or a four-card unbid major at
+the four level. The measurement session's doubling study
+(rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, section 6):
+73 Brill-field positions where a known-17 double applies, 64 down, the
+field doubling 75-86%.
+
+Open: responder's natural bids over their four-level jump (4M with a
+long suit, 5m) are still missing, so a hand with a long suit of its own
+doubles or passes; that is the competitive grid's (comp-grid).
+
+MEASURED_AI
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -636,3 +656,7 @@ a six-card suit short in theirs (-10, the 2026-11-22 board).
   1D-1S-D-2S, 1D-1S-D-2C, 1C-1S-D-1N, 1D-2S-D-3S, 1D-1H-D-3D, 1C-1H-D-3H
   for the ranges, as a check; the field's calls at each board
   (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`).
+- **Rick, 2026-11-28**: the DSI double of their four-level jump
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 1); the 8 HCP floor and opener's pulls are standard practice,
+  not yet cited, measured on the Brill replay and 100,000 random deals.

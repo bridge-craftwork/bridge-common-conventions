@@ -826,6 +826,29 @@ doubling IMPs on the corpus (the redoubler's AT7.AQ75.Q9.8762 over 2C
 and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
 (+3 / +17), contract +5, doubling +15, par +7.
 
+## Three missing doubles (Rick, 2026-11-28)
+
+From the measurement session's doubling study (rusty-bidding-bot
+`docs/reviews/2026-11-28-doubling.md`, section 6 and "Rick's rulings"):
+
+- **Their 2NT over partner's weak two** (`(P) 2S (2NT)`): penalty, as
+  over their suits. 10+ HCP. Before, "No further bid"
+  (vs-preempts.bid). The study: 24 Brill-field positions, all down.
+- **Their sacrifice over my game, passed round to me**
+  (`sacrifice_round`: I bid game, they bid at the five level, partner
+  and RHO passed). Rick: partner's pass is not forcing, and with
+  KQ854.A85..KQJ94 double is better than 5S (two aces missing, two
+  heart losers); the double keeps partner in the loop. So the game
+  bidder doubles on values alone (12+ HCP or 20 known), any holding in
+  their suit, and it replaces the over-our-game penalty double there
+  (which wanted two trumps). It sets `ask=dsi`: partner bids on with
+  four trumps and a singleton or void in theirs, otherwise sits.
+- The DSI double of their four-level jump over partner's opening is in
+  after-interference.bid, and opener's over their bid after our Texas
+  in texas-transfers.bid.
+
+MEASURED_PD
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -884,3 +907,9 @@ and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
   a rescue is a new suit, not a raise; the big hand short in their
   suit with a long suit of its own bids it. Standard practice, not yet
   cited; the boards named above and the measurement there.
+- **Rick, 2026-11-28**: the penalty double of their 2NT over partner's
+  weak two and the cooperative double of their sacrifice
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 2 and 6); the thresholds (10 HCP; 12 or 20 known) are
+  standard practice, not yet cited, measured on the Brill replay and
+  100,000 random deals.

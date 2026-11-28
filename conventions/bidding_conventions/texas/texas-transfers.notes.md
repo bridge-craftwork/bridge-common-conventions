@@ -228,6 +228,16 @@ length_points>=33-partner.points.min`, the number unchanged (a 6-3-2-2
 hand counts the same either way). Test moved: 8.AQ9732.K94.AQ8 (15 HCP, a
 singleton: 17) transfers with 2♦ instead of Texas.
 
+## They bid over the transfer: the DSI double (Rick, 2026-11-28)
+
+`1NT (P) 4D (4S)`: the completion is no longer legal and opener had no
+rule. Rick: opener's double is DSI, cooperative, showing values;
+partner may pull with shape. Opener with three hearts and at most two
+spades bids 5H; otherwise doubles (`ask=dsi`). Responder bids 5H over
+the double with seven hearts or a spade void, else sits. Brill daily
+2026-11-01 MP board 7: KJ5.95.A75.AK963 passed 4S out; the double
+scores 50% more on the replay.
+
 ## Sources
 
 - **The convention:** Texas transfers (4♦/4♥ over 1NT). Standard
@@ -249,3 +259,7 @@ singleton: 17) transfers with 2♦ instead of Texas.
 - **Where we differ:** with 8 HCP, 10-12 HCP and 13-17 HCP, and after a
   5♦ answer ("Accepted differences from BBA").
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- **Rick, 2026-11-28**: opener's DSI double after interference over
+  Texas (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`,
+  "Rick's rulings" 1); the 5H and pull conditions are standard practice,
+  not yet cited.
