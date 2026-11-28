@@ -416,6 +416,47 @@ and ♥ 1-3; clubs 1-4), read with that shape. The rest is the default's
 the opening and after one pass, 2026-11-25. Third seat is unchanged
 (not seen in the comparison). settings/styles.md lists every style item.
 
+## Responder's new suits, 3NT and the other major (call grid, 2026-11-28)
+
+Over a three-level preempt responder had no new suit, no 3NT over a major
+and no other major to play; over 4C/4D (not Namyats) not even a rule for
+the pass. Added (GIB's tree and Brill's rule sets define them all):
+- over 3C/3D a new suit, over 3H the 3S: natural, forcing, 5+ and **15+
+  HCP**; 3NT over 3H/3S: to play, **15+**, at most a singleton in
+  partner's suit, the side suits stopped, no six-card other major. Both
+  floors are common values set on Rick's ruling (2026-11-28). Random deals
+  lost at them because of our follow-ups (the preempter's answer and
+  responder's next call), to be fixed in the higher-level rebalance: the
+  3m new suits about 200 IMPs at 15 (about even at 17), 3NT 124 IMPs at
+  15 (about even at 18);
+- 3S-4H and 3H-4S: to play with six cards and 13+ (standard; a seven-card
+  3S-4H was tried and is not used: its 46-IMP loss is the same follow-up
+  problem);
+- 3M-4C/4D: natural, forcing, 6+ and 17+ (rare);
+- the preempter raises a new suit with three or a doubleton honour, else
+  rebids the suit; over 3m-3M-4m responder bids 4M with six, 5m with 17+,
+  or passes;
+- over 4C/4D: 4H/4S to play (six, 13+, two at most in partner's suit),
+  five of the minor with three and 14+ (two and 17+), otherwise pass.
+- 3C-4D and 3D-4C stay undefined (Rick, 2026-11-28). GIB and Brill play
+  them as natural and forcing; some partnerships play them as Kickback or
+  Redwood, keycard in the preempter's minor. No Brill robot bid them in
+  the field data.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -447,3 +488,4 @@ the opening and after one pass, 2026-11-25. Third seat is unchanged
 - **Where we differ:** "Accepted differences from BBA", and the default's
   departures listed at the end of "BBA treatment".
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.

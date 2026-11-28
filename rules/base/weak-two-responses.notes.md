@@ -451,6 +451,44 @@ chose them".
 - 2x P P ("No interest"): 14 total points (GIB: 14-; ours read 0-19
   HCP). 550 call-boards (not measured in the run above).
 
+## New suits at the three level, 3NT, the other major (call grid, 2026-11-28)
+
+The call grid (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md)
+found no meaning for responder's three-level new suits over a weak two,
+3NT over a major, or four of the other major; GIB's tree and Brill's rule
+sets define them all. Added for every style:
+- a new suit at the three level (2H-3C/3D, 2S-3C/3D/3H, 2D-3C): natural,
+  forcing one round, 5+ cards and **16+ HCP, a common value set on Rick's
+  ruling (2026-11-28)**. Random deals lost at the lower floors because of
+  our follow-ups (opener's answers and responder's next call), which the
+  higher-level rebalance will fix, not by tuning the floor away: from 14
+  HCP the new suits lost about 640 IMPs, from 17 still about 220 (against
+  the 2NT ask or a pass); from 20 they were about even;
+- the jump (2D-3H/3S, 2H-3S): natural, game forcing, 6+ and 20+ (GIB 20+
+  total points; below that the two-level major is the forcing start);
+- 3NT over 2H/2S: to play, 16+, a singleton at most in partner's suit, the
+  side suits stopped, ahead of the new suit;
+- four of the other major: to play with seven cards and 10-13 HCP
+  (standard; an eight-card version was tried and is not used, since with
+  seven the losses, 84 IMPs, came from the same follow-ups);
+- opener raises the new suit with three (a major also with a doubleton
+  honour), else rebids the suit, else 3NT; responder then bids game with
+  16+ or passes.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -486,3 +524,4 @@ chose them".
   (par decides); game opposite a feature from 13 where BBA wants about 14;
   the vulnerability split for asking is a question for Rick.
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree and Brill's `/explain` for the meanings (2H-3C "rebiddable C, 17+ total points, forcing to 3H"; 2D-3H "strong rebiddable H, 20+"; 2S-3NT "1- S, 18-21"; 2D-4H "6+ H, 17+"); thresholds by random deals. Standard practice: a new suit forcing, a jump strong, 3NT and the other major to play.

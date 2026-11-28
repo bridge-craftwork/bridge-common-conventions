@@ -92,6 +92,70 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
   P   "No interest"                            shows hcp<=19
       priority -6
 
+# ── New suits at the three level, 3NT over a major, the other major at
+# game (call grid, 2026-11-28: GIB and Brill define all of these; before,
+# no rule read them). Standard practice: a new suit is forcing (16+ HCP,
+# a common value, on Rick's ruling of 2026-11-28; our follow-ups lose
+# there on random deals, to be fixed in the higher-level rebalance:
+# notes); a jump in
+# a new suit is a strong one-suiter (20+, GIB's range: below that the
+# two-level major is the forcing start); four of the other major and 3NT are
+# to play. Every style: the holes were the same in each.
+after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
+  3C  "Natural, forcing: 5+ clubs, 16+"     shows C>=5, hcp>=16, x<=2
+      sets  forcing=round
+  3D  "Natural, forcing: 5+ diamonds, 16+"  shows D>=5, hcp>=16, x<=2
+      when  x is H | x is S
+      sets  forcing=round
+  3H  "Natural, forcing: 5+ hearts, 16+"    shows H>=5, hcp>=16, x<=2
+      when  x is S
+      sets  forcing=round
+  3H  "Natural, game forcing: 6+ hearts, 20+"   shows H>=6, hcp>=20, x<=2
+      when  x is D
+      sets  forcing=game
+  3S  "Natural, game forcing: 6+ spades, 20+"   shows S>=6, hcp>=20, x<=2
+      when  x is D | x is H
+      sets  forcing=game
+  3N  "To play: 16+, the side suits stopped"    shows hcp>=16, H<=1, S<=5, stop(S), stop(D), stop(C)
+      when  x is H
+      priority 1
+  3N  "To play: 16+, the side suits stopped"    shows hcp>=16, S<=1, H<=5, stop(H), stop(D), stop(C)
+      when  x is S
+      priority 1
+  4H  "To play: seven hearts"   shows H>=7, hcp=10..13, x<=2
+      when  x is D | x is S
+      priority 1
+  4S  "To play: seven spades"   shows S>=7, hcp=10..13, x<=2
+      when  x is D | x is H
+      priority 1
+
+# Opener over the three-level new suit: raise with three (or a doubleton
+# honour in a major), else rebid the suit; over the jump (game forcing)
+# with no fit and no room to rebid, 3NT.
+after 2x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+  4y  "Support for {y}"     shows y>=3 | (y=2, has(A,y) | has(K,y) | has(Q,y))
+      when  y is H | y is S
+      priority 2                       # a weak two never asks for keycards here
+  4y  "Support for {y}: three or more"     shows y>=3
+      when  y is C | y is D
+      priority 2
+  3x  "No fit: rebid the suit"             shows y<=2
+      priority 2
+  3N  "No fit"                             shows !(y>=3 | (y=2, has(A,y) | has(K,y) | has(Q,y)))
+      priority 1
+
+after 2x (P) 3y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+  4x  "Game in partner's suit: 16+"   shows x>=2, hcp>=16
+      when  x is H | x is S
+  3N  "Game in notrump: 16+"          shows hcp>=16
+  P   "No game"
+      priority -5
+
+after 2x (P) 3y (P) 4y (P) when weak_two_suit(x), x is not C | two_c is natural, y is C | y is D
+  5y  "Game in {y}: 16+"   shows hcp>=16
+  P   "No game"
+      priority -5
+
 # Opener after a new suit (default and bba). Raise with three, else rebid the suit.
 after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard
   4y  "Three-card support: game"   shows y>=3
