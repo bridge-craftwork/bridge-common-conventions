@@ -235,9 +235,18 @@ the majors, 14+ total points"; Brill "Responses to 1Mi-P: Splinter").
 Opener bids 3NT with the short suit stopped, else five of the minor; the
 slam machinery takes stronger hands from there. Measured on 100,000 random deals (Random_Pavlicek_21GF, base
 bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
-together: the actor's contract errors +344 IMPs over 581 changed boards
-(halves +305 / +39, agree), distance from par +667. The splinters:
-1D +104, 1C -44 (small samples).
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance. In the earlier run: 1D
++104, 1C -44 (small samples; kept, Rick 2026-11-28).
 
 ## Sources
 

@@ -475,7 +475,19 @@ sets define them all. Added for every style:
   honour), else rebids the suit, else 3NT; responder then bids game with
   16+ or passes.
 
-Measured with preempts, responses and splinters (this fill-in), below.
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
 
 ## Sources
 

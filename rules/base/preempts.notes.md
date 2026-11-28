@@ -443,6 +443,20 @@ the pass. Added (GIB's tree and Brill's rule sets define them all):
   Redwood, keycard in the preempter's minor. No Brill robot bid them in
   the field data.
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

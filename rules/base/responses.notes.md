@@ -489,9 +489,18 @@ preemptive, to play: seven cards, at most 10 HCP (GIB "preemptive jump,
 long suit, 6-10 HCP"; Brill "Responses to 1Mi-P: Preemptive"). Opener
 passes. Measured on 100,000 random deals (Random_Pavlicek_21GF, base
 bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
-together: the actor's contract errors +344 IMPs over 581 changed boards
-(halves +305 / +39, agree), distance from par +667. These calls are most of it: 1D-4H +210, 1D-4S +256, 1C-4H
-+52, 1C-4S -42.
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance. In the earlier run: 1D-4H +210, 1D-4S +256, 1C-4H +52, 1C-4S
+-42 (kept, Rick 2026-11-28).
 
 ## Sources
 
