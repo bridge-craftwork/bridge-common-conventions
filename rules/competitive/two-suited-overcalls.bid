@@ -83,6 +83,7 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  djc_major   = competitive.direct_jump_cuebid_major
   param  djc_minor   = competitive.direct_jump_cuebid_minor
   param  ghestem     = competitive_bidding/ghestem default false
+  param  two_c       = two_level.two_clubs.meaning default strong
   param  sandwich    = competitive_bidding/sandwich_nt default false
 
 # Their opening, or their opening and 1NT response: the cue of opener's
@@ -92,11 +93,11 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
 # (1S-P-1N and the others): "Michaels -- 5+ !H; 9+ total points".
 # The values are not the direct cue bid's: 12-17 HCP at any strength
 # setting (below).
-define auction michaels_1m = (1m) | (1m) P (1N)
-define auction michaels_1h = (1H) | (1H) P (1N)
-define auction michaels_1s = (1S) | (1S) P (1N)
-define auction michaels_1maj = (1M) | (1M) P (1N)
-define auction michaels_1x = (1x) | (1x) P (1N)
+define auction michaels_1m = (1m) | (1m) P (1N) | (1m) P (P)
+define auction michaels_1h = (1H) | (1H) P (1N) | (1H) P (P)
+define auction michaels_1s = (1S) | (1S) P (1N) | (1S) P (P)
+define auction michaels_1maj = (1M) | (1M) P (1N) | (1M) P (P)
+define auction michaels_1x = (1x) | (1x) P (1N) | (1x) P (P)
 
 # ── Michaels over a minor: both majors ───────────────────────────────
 # Wide range (BBA, probes/michaels-1C.toml and -1D): not vulnerable from
@@ -177,6 +178,25 @@ after (1S) when mich_majors | mich_all, !ghestem
       alert  artificial
       shows H>=5, C>=5 | D>=5, hcp>=16
       when  strength is weak_or_strong
+
+# ── Michaels in the pass-out seat: (1x) P (P) 2x ────────────────────
+# The cue bid in the balancing seat is the same two-suiter (call grid,
+# 2026-11-28: before, it had no meaning; GIB's tree "Michaels -- 5+ !H;
+# 5+ !S; 9+ total points", Brill "MichaelsCuebidMinor: 5-5 in Majors").
+# From 10 total points, a little lighter than direct: partner, who
+# passed, is marked with some values. Up to 17, as directly.
+after (1m) P (P) when mich_minors | mich_quasi | mich_all, !ghestem
+  2{m} "Michaels: five or more in each major, 10-17"
+      alert  artificial
+      shows H>=5, S>=5, hcp+length_points>=10, hcp<=17
+after (1H) P (P) when mich_majors | mich_all, !ghestem
+  2H  "Michaels: five or more spades and a five-card minor, 10-17"
+      alert  artificial
+      shows S>=5, C>=5 | D>=5, hcp+length_points>=10, hcp<=17
+after (1S) P (P) when mich_majors | mich_all, !ghestem
+  2S  "Michaels: five or more hearts and a five-card minor, 10-17"
+      alert  artificial
+      shows H>=5, C>=5 | D>=5, hcp+length_points>=10, hcp<=17
 
 # ── Michaels after their 1NT response: (1x) P (1N) 2x ──────────────
 # The same two-suiters, from 12 HCP (2026-11-26, measured on the 100,000
@@ -1261,7 +1281,8 @@ after (3x) when nlm, x is not N, rho.hcp.max <= 12, rho.x>=5
 # with three-card support and 8+ HCP (or four trumps), else the cheapest
 # preference with three; an unknown suit is found by pass or correct;
 # 3NT with their suit held and no major fit.
-after (2x) 3x (P) | (2x) P (P) 3x (P) | (2x) P (3x) 4x (P) | (3x) 4x (P) when x is not N, mich_play | mich_minors | mich_quasi | mich_majors | nlm
+# Not over their strong 2♣: 3♣ there is a natural preempt (vs-preempts.bid).
+after (2x) 3x (P) | (2x) P (P) 3x (P) | (2x) P (3x) 4x (P) | (3x) 4x (P) when x is not N, x is not C | two_c is natural, mich_play | mich_minors | mich_quasi | mich_majors | nlm
   4H  "Game in hearts: four or more, or three and 8+ HCP"
       shows H>=3, hcp>=8 | H>=4
       prefer H + 0

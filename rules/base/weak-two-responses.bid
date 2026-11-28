@@ -15,6 +15,7 @@ module weak-two-responses "Responses to a weak two"
   param  style  = general.style
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  aces   = bidding_conventions/blackwood default false
+  param  mccabe = bidding_conventions/mccabe default false   # over the double: mccabe.bid
 
 # Standard responder (the default until 2026-09-24): 2NT from 15, raises
 # with four. The default is now BBA's, below: par preferred it (+453 IMPs
@@ -100,8 +101,10 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 # notes); a jump in
 # a new suit is a strong one-suiter (20+, GIB's range: below that the
 # two-level major is the forcing start); four of the other major and 3NT are
-# to play. Every style: the holes were the same in each.
-after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
+# to play. Every style: the holes were the same in each. Over their
+# takeout double the same calls (call grid, competitive round,
+# 2026-11-28; GIB and Brill read them as over a pass).
+after 2x (P) | 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !mccabe | rho.last=P
   3C  "Natural, forcing: 5+ clubs, 16+"     shows C>=5, hcp>=16, x<=2
       sets  forcing=round
   3D  "Natural, forcing: 5+ diamonds, 16+"  shows D>=5, hcp>=16, x<=2
@@ -132,7 +135,7 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
 # Opener over the three-level new suit: raise with three (or a doubleton
 # honour in a major), else rebid the suit; over the jump (game forcing)
 # with no fit and no room to rebid, 3NT.
-after 2x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+after 2x (*) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
   4y  "Support for {y}"     shows y>=3 | (y=2, has(A,y) | has(K,y) | has(Q,y))
       when  y is H | y is S
       priority 2                       # a weak two never asks for keycards here
@@ -144,14 +147,14 @@ after 2x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, y is n
   3N  "No fit"                             shows !(y>=3 | (y=2, has(A,y) | has(K,y) | has(Q,y)))
       priority 1
 
-after 2x (P) 3y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+after 2x (*) 3y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
   4x  "Game in partner's suit: 16+"   shows x>=2, hcp>=16
       when  x is H | x is S
   3N  "Game in notrump: 16+"          shows hcp>=16
   P   "No game"
       priority -5
 
-after 2x (P) 3y (P) 4y (P) when weak_two_suit(x), x is not C | two_c is natural, y is C | y is D
+after 2x (*) 3y (P) 4y (P) when weak_two_suit(x), x is not C | two_c is natural, y is C | y is D
   5y  "Game in {y}: 16+"   shows hcp>=16
   P   "No game"
       priority -5
@@ -182,6 +185,95 @@ after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural,
 after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard, y is H | y is S
   4y  "A doubleton: game in partner's suit"        shows y>=2
   3N  "A singleton or void: 3NT"                   shows y<=1
+
+# ── Responder over their interference (call grid, 2026-11-28) ────────
+# Before, responder over 2x (X), 2x (2y), 2x (3y) and 2x (2N) had only
+# the raises (total-tricks.bid), the penalty double of their suit
+# (penalty-doubles.bid) and pass. Standard practice, as GIB's tree and
+# Brill read these positions ("Responses to 2Ma-PX", "Responses to
+# 2D-2Ma: Nat, forcing"): a new suit stays natural and forcing (five or
+# more; 14+ at the two level, 16+ at the three, the uncontested
+# floors), 2NT is still the ask where there is room, 3NT is to play with
+# their suit stopped, and over the double the redouble shows the
+# balance of strength with no fit (GIB: 2- in partner's suit, 17+; we
+# take 16, a common value). The three-level new suits over the double
+# are the uncontested block above. Opener answers as over a pass.
+after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !mccabe
+  XX  "Redouble: 16+, two or fewer {x}: the balance of strength"
+      shows hcp>=16, x<=2
+      when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
+      priority 2
+  2N  "Asks: how good is the weak two?"   alert
+      shows hcp>=14, x>=2
+      when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
+      sets  forcing=round, ask=weak_two(x)
+      artificial
+  2H  "Natural, forcing: 5+ hearts, 14+"   shows H>=5, hcp>=14, x<=2
+      when  x is D
+      sets  forcing=round
+  2S  "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
+      when  x is D | x is H
+      sets  forcing=round
+
+after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is natural, y is not x, y is not N
+  2N  "Asks: how good is the weak two?"   alert
+      shows hcp>=15, x>=2
+      when  y<=3                         # with four of theirs, the penalty double
+      sets  forcing=round, ask=weak_two(x)
+      artificial
+  cheapest(S) "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
+      when  x is not S, y is not S, cheapest_rank(S)<=13
+      sets  forcing=round
+  cheapest(S) "Natural, forcing: 5+ spades, 16+"   shows S>=5, hcp>=16, x<=2
+      when  x is not S, y is not S, cheapest_rank(S)=18
+      sets  forcing=round
+  cheapest(H) "Natural, forcing: 5+ hearts, 16+"   shows H>=5, hcp>=16, x<=2
+      when  x is not H, y is not H, cheapest_rank(H)=17
+      sets  forcing=round
+  cheapest(D) "Natural, forcing: 5+ diamonds, 16+"   shows D>=5, hcp>=16, x<=2
+      when  x is not D, y is not D, cheapest_rank(D)=16
+      sets  forcing=round
+  cheapest(C) "Natural, forcing: 5+ clubs, 16+"   shows C>=5, hcp>=16, x<=2
+      when  x is not C, y is not C, cheapest_rank(C)=15
+      sets  forcing=round
+  # With four of theirs, the penalty double (penalty-doubles.bid).
+  3N  "To play: 16+, a stopper in {y}"   shows hcp>=16, stop(y), S<=4 | x is S, H<=4 | x is H
+      when  y<=3, x<=2 | x is D           # with a major fit, raise
+      priority 1
+
+after 2x (2N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
+  3C  "Natural, forcing: 5+ clubs, 16+"      shows C>=5, hcp>=16, x<=2
+      when  x is not C
+      sets  forcing=round
+  3D  "Natural, forcing: 5+ diamonds, 16+"   shows D>=5, hcp>=16, x<=2
+      when  x is not D
+      sets  forcing=round
+  3H  "Natural, forcing: 5+ hearts, 16+"     shows H>=5, hcp>=16, x<=2
+      when  x is not H
+      sets  forcing=round
+  3S  "Natural, forcing: 5+ spades, 16+"     shows S>=5, hcp>=16, x<=2
+      when  x is not S
+      sets  forcing=round
+
+# Opener after the two-level new suit over interference: raise with
+# three, else rebid the suit; responder then places the contract.
+after 2x (X) 2y (P) | 2x (2z) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x, y is H | y is S
+  3{y} "Three-card support"                 shows y>=3
+      priority 2
+  cheapest(x) "No fit: rebid the suit"      shows y<=2
+      priority 1
+after 2x (X) 2y (P) 3y (P) | 2x (2z) 2y (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+  4{y} "Game: 16+"   shows hcp>=16
+  P   "No game"
+      priority -5
+after 2x (X) 2y (P) 3x (P) | 2x (2z) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, y is not x
+  4{y} "Six or more {y}: game"          shows y>=6, hcp>=16
+      when  y is H | y is S
+  4{x} "Game in partner's suit: 17+"    shows x>=2, hcp>=17
+      when  x is H | x is S
+  3N  "Game in notrump: 17+"            shows hcp>=17
+  P   "No game"
+      priority -5
 
 # ── Opener's answer to 2NT ───────────────────────────────────────────
 # Standard (Rick, 2026-09-24): with a maximum show a feature, an ace or

@@ -273,6 +273,19 @@ section has the total): this family is about +164 IMPs of the +738.
 Every row gains except the four-level minor over 2S P 3S (-17 over 8
 boards, left at the three-level block's 14 total points).
 
+## Over their strong 2♣ (call grid, 2026-11-28)
+
+Before, no call over their 2♣ but pass. Natural, lead-directing and a
+little obstruction: a two-level suit with five good cards or six (5-14
+HCP), a three-level suit as a preempt (seven, or a good six, 4-10), and
+the double for good clubs (five with three of the top five, or AK; 6+).
+GIB: "twice rebiddable, 9+ total points", "Preempt -- 7+; 5-9 HCP",
+X "6+ HCP; rebiddable !C; !CKQ"; Brill "Overcalling 2C Opener". 2NT and
+3NT stay undefined (nobody names them). Advancer raises by the law
+(total-tricks.bid).
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): over their 2♣: -21 IMPs over 290 boards. The first run lost 168 over 20 boards on 3♣: advancer read it as Michaels over a weak two (two-suited-overcalls.bid, now `x is not C` unless 2♣ is natural) and bid 4♥.
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -309,3 +322,5 @@ boards, left at the three-level block's 14 total points).
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules and floors in the section of that date above.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - Over their raised weak two (2026-11-28): the three-level block reused (BBA probes `vs-p3-*.toml` above); motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`); judged on 100,000 random deals.
+
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

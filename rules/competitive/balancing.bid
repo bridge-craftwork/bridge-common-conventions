@@ -79,7 +79,58 @@ after (1x) P (P)
   2N  "19-21 balanced with a stopper in {x}"
       shows balanced, hcp=19..21
       when  stop(x)
+  # The jumps (call grid, 2026-11-28: before, every jump in the pass-out
+  # seat had no meaning). Intermediate, as in every balancing text and
+  # as GIB's tree and Brill read them ("Balancing jump overcall: twice
+  # rebiddable, 13+ total points"; Brill "Balancing 1Mi Opening"): a
+  # six-card suit and an opening hand, 11-15 HCP, too good for the
+  # simple reopening and short of the double-then-bid. At the three
+  # level (over their major, 3♣ or 3♦; 3♥ over 1♠) a good suit.
+  jump(S) "Intermediate jump: six or more spades, 11-15"
+      shows S>=6, hcp=11..15, quality(S)>=good | cheapest_rank(S)<=8
+      when  x is not S
+      priority 1
+  jump(H) "Intermediate jump: six or more hearts, 11-15"
+      shows H>=6, hcp=11..15, quality(H)>=good | cheapest_rank(H)<=7
+      when  x is not H
+      priority 1
+  jump(D) "Intermediate jump: six or more diamonds, 11-15"
+      shows D>=6, hcp=11..15, quality(D)>=good | cheapest_rank(D)<=6
+      when  x is not D
+      priority 1
+  jump(C) "Intermediate jump: six or more clubs, 11-15"
+      shows C>=6, hcp=11..15, quality(C)>=good
+      when  x is not C
+      priority 1
+  # The double jumps: a good seven-card suit (GIB: "Balancing double
+  # jump overcall: 7+, strong rebiddable"; Brill reads them as natural).
+  3H  "Double jump: a good seven-card heart suit, 10-15"
+      shows H>=7, quality(H)>=good, hcp=10..15
+      when  x is C | x is D
+      priority 1
+  3S  "Double jump: a good seven-card spade suit, 10-15"
+      shows S>=7, quality(S)>=good, hcp=10..15
+      when  x is C | x is D | x is H
+      priority 1
+  3D  "Double jump: a good seven-card diamond suit, 10-15"
+      shows D>=7, quality(D)>=good, hcp=10..15
+      when  x is C
+      priority 1
   P   "Nothing to reopen with"  priority -10
+
+# Over their 1NT passed round: a three-level suit is natural, six or
+# more good cards and invitational values (GIB "strong rebiddable,
+# 14-16 total points"; Brill "Balancing 1N: Strong rebiddable, 14-16
+# totalpoints"). Call grid, 2026-11-28.
+after (1N) P (P)
+  3C  "Natural: six or more good clubs, 12-15"
+      shows C>=6, quality(C)>=good, hcp=12..15
+  3D  "Natural: six or more good diamonds, 12-15"
+      shows D>=6, quality(D)>=good, hcp=12..15
+  3H  "Natural: six or more good hearts, 12-15"
+      shows H>=6, quality(H)>=good, hcp=12..15
+  3S  "Natural: six or more good spades, 12-15"
+      shows S>=6, quality(S)>=good, hcp=12..15
 
 # ── Advancing the reopening double ───────────────────────────────────
 # The ladder of takeout-double.bid, every threshold three points higher

@@ -92,7 +92,10 @@ when opening
       priority 1
 
 # ── Responder ────────────────────────────────────────────────────────
-after 2C (P)
+# Over their double of 2♣ (lead-directing) systems are on: the same
+# responses, and opener describes after 2♦ as without it (call grid,
+# 2026-11-28; GIB and Brill both answer as over a pass).
+after 2C (P) | 2C (X)
   2D  "Waiting"                        artificial
       when  two_d_resp is waiting | two_d_resp is negative
       priority -1
@@ -118,7 +121,7 @@ after 2C (P)
       priority 1
 
 # ── Opener describes after the waiting bid ───────────────────────────
-after 2C (P) 2D (P)
+after 2C (P) 2D (P) | 2C (X) 2D (P)
   2N  "22-23 HCP, balanced"            shows hcp=22..23, balanced
   # With a Gambling 3NT the balanced 26-27 opens 2C too, and rebids 3NT
   # (before 2026-10-05 it had no opening at all and passed: Kokish_Relay,
@@ -137,6 +140,66 @@ after 2C (P) 2D (P)
   2S  "5+ spades"                      shows S>=5
   3C  "5+ clubs"                       shows C>=5
   3D  "5+ diamonds"                    shows D>=5
+
+# ── Responder after their overcall of 2♣ (call grid, 2026-11-28) ─────
+# Before, responder had no call over 2♣ (2y) but pass, and opener then
+# had only the balanced rebids below, so a strong suit hand passed out
+# their overcall. Standard practice, as GIB's tree and Brill read it
+# (Brill /explain "Responses to 2C-2Ma"): a new suit is a natural
+# positive (five or more, 8+), 2NT a balanced positive with their suit
+# stopped, and the double is for penalty (four or more of theirs with
+# two of the top five, 7+; GIB "5+ !H; 8+ total points", Brill
+# "Penalty"). Pass is the waiting call: under 8, or nothing to say.
+after 2C (2x) | 2C (3x) when x is not N
+  X   "Penalty: four or more {x}, 7+"
+      shows x>=4, top5(x)>=2, hcp>=7
+      priority 1
+  cheapest(S) "Positive: five or more spades, 8+"
+      shows S>=5, hcp>=8, quality(S)>=good | S>=6
+      when  x is not S, cheapest_rank(S)<=18
+  cheapest(H) "Positive: five or more hearts, 8+"
+      shows H>=5, hcp>=8, quality(H)>=good | H>=6
+      when  x is not H, cheapest_rank(H)<=17
+  cheapest(D) "Positive: five or more diamonds, 8+"
+      shows D>=5, hcp>=8, quality(D)>=good | D>=6
+      when  x is not D, cheapest_rank(D)<=16
+      priority -1
+  cheapest(C) "Positive: five or more clubs, 8+"
+      shows C>=5, hcp>=8, quality(C)>=good | C>=6
+      when  x is not C, cheapest_rank(C)<=15
+      priority -1
+  2N  "Positive: balanced, 8+, a stopper in {x}"
+      shows balanced, hcp>=8, stop(x)
+  # A pass in the game force, read as waiting: allowed in the force.
+  P   "Waiting: under 8, or no positive to show"
+      artificial
+      priority -5
+
+# Opener after the waiting pass: his suit (five or more), notrump as
+# below, or a double with neither: cooperative, partner passes with
+# length in theirs.
+after 2C (2x) P (P) | 2C (3x) P (P) when x is not N
+  cheapest(S) "Five or more spades"    shows S>=5   when x is not S, cheapest_rank(S)<=23
+  cheapest(H) "Five or more hearts"    shows H>=5   when x is not H, cheapest_rank(H)<=22
+  cheapest(D) "Five or more diamonds"  shows D>=5   when x is not D, cheapest_rank(D)<=21
+  cheapest(C) "Five or more clubs"     shows C>=5   when x is not C, cheapest_rank(C)<=20
+  X   "No five-card suit to show, not balanced with a stopper: cooperative"
+      shows x<=3
+      sets  forcing=round
+      priority -2
+after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
+  P   "Penalty: four or more {x}"        shows x>=4
+      artificial
+      priority 1
+  cheapest(S) "Four or more spades"    shows S>=4   when x is not S
+  cheapest(H) "Four or more hearts"    shows H>=4, H>=S | x is S   when x is not H
+  cheapest(N) "A stopper in {x}"       shows stop(x)
+      priority -1
+  cheapest(D) "Four or more diamonds"  shows D>=4   when x is not D
+      priority -2
+  cheapest(C) "Four or more clubs"     shows C>=4   when x is not C
+      priority -2
+  P   "No further bid"                   priority -20
 
 # ── Opener after their overcall and partner's pass (2026-10-05) ──────
 # The balanced hands rebid notrump as on the ladder, with a stopper in

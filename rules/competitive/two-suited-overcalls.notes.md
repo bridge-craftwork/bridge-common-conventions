@@ -617,6 +617,17 @@ Opener's 4M over the competitive raise (17+) and his accept of the cue-bid
 limit raise (14+; also Jordan's 2NT, which sets the same ask) count HCP
 plus length; the numbers stayed.
 
+## Michaels in the pass-out seat (call grid, 2026-11-28)
+
+(1x) P (P) 2x is the same two-suiter as the direct cue bid, 10-17 total
+points (a little lighter: partner passed with something). The
+`michaels_1*` auction names now include (1x) P (P), so advancer and the
+cue bidder go on as after the direct cue bid. GIB "Michaels -- 5+ !H;
+5+ !S; 9+ total points; forcing"; Brill "MichaelsCuebidMinor: 5-5 in
+Majors".
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): counted with the pass-out seat in balancing.notes.md (+138 over 438 boards).
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
@@ -704,3 +715,4 @@ plus length; the numbers stayed.
   rule; hints, not copied.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - The Michaels cue bid after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree (`gib_tree.py show 1S-P-1N`, 1C-P-1N) shows it as Michaels.
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
