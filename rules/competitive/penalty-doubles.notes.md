@@ -843,6 +843,12 @@ From the measurement session's doubling study (rusty-bidding-bot
   their suit, and it replaces the over-our-game penalty double there
   (which wanted two trumps). It sets `ask=dsi`: partner bids on with
   four trumps and a singleton or void in theirs, otherwise sits.
+- **An all-offence hand bids on** over the sacrifice instead of
+  doubling (Rick, 2026-11-28, on AKQJ85.QT8732.5.-, Brill daily
+  2026-10-20 IMP board 4: "an all-offense hand and little defense"):
+  `offence_hand`, eleven or more cards in two suits (6-5, 6-6, 7-4) with
+  fewer than three quick tricks, bids five of our major. Rick: the floors
+  (8 / 10 / 12 or 20) stand for now.
 - The DSI double of their four-level jump over partner's opening is in
   after-interference.bid, and opener's over their bid after our Texas
   in texas-transfers.bid.

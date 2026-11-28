@@ -126,10 +126,24 @@ when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they
 # over-our-game penalty double there (that one wants two trumps).
 define my_game_bid = me.last=4H | me.last=4S | me.last=5C | me.last=5D | me.last=5H | me.last=5S
 define sacrifice_round = passed_round, my_game_bid, they.level>=5
+# An all-offence hand bids on instead (Rick, 2026-11-28, on
+# AKQJ85.QT8732.5.-: "an all-offense hand and little defense"): a
+# freak two-suiter, eleven or more cards in two suits (6-5, 6-6, 7-4),
+# with fewer than three quick tricks.
+define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
       shows hcp>=12 | we.hcp.min>=20
+      shows !offence_hand
       sets  ask=dsi
+      priority -5
+  5H  "Bids on: an all-offence two-suiter"
+      shows offence_hand
+      when  me.last=4H
+      priority -5
+  5S  "Bids on: an all-offence two-suiter"
+      shows offence_hand
+      when  me.last=4S
       priority -5
 
 # Partner bids on over the sacrifice double with shape: four of our
