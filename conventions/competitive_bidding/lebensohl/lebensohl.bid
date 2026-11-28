@@ -12,8 +12,9 @@
 # - 3NT directly: game without a stopper.
 #
 # The double stays what the card says it is (nt-interference.bid), and
-# so do the calls over their 2♣, their double and their conventional
-# two-suited overcalls: Lebensohl reads only a natural overcall.
+# so do the calls over their 2♣ and their double. Over a two-suiter in
+# the majors (Cappelletti 2♦, DONT 2♥) a shorter structure applies, at
+# the end of this file (2026-11-28).
 
 module lebensohl "Lebensohl after they overcall our 1NT"
   kind   convention
@@ -177,3 +178,55 @@ after 1N (2y) 3y (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<
 after 1N (2y) 3y (P) 4m (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
   # Neither hand stops their suit: game in the minor, not 3NT.
   5m  "Game in {m}"
+
+# ── Over a two-suiter in the majors (2026-11-28) ────────────────────
+# Cappelletti 2♦, DONT 2♥: both majors. The rules in nt-interference.bid
+# keep the double (values), the natural forcing 3♣/3♦ and 3NT with both
+# majors stopped; Lebensohl adds what those leave without a call, as
+# Brill's "Lebensohl1N" and the call grid (2026-11-27) have it:
+#
+# - 2NT: a relay to 3♣, weak with a long minor, to play three of it;
+# - their suits: game values with a stopper in the suit bid and none in
+#   the other major, two or fewer cards there (with three or more the
+#   values double stays: we may defend). Opener bids 3NT with the other
+#   major stopped, else four of his longer minor.
+after 1N (2y) when y is not C, rho.H>=4, rho.S>=4, !rub
+  2N  "Lebensohl: relays to 3♣, to play three of a long minor"  alert
+      shows hcp>=4, points<=9, C>=6 | D>=6
+      sets  ask=leb_relay
+      artificial
+      priority 1                         # ahead of the values double
+  3H  "Game values, a stopper in hearts but not in spades"  alert
+      shows hcp>=10, stop(H), !stop(S), S<=2, H<=4, C<=5, D<=5
+      sets  forcing=game
+      artificial
+      priority 1                         # ahead of a five-card minor: it finds 3NT
+  3S  "Game values, a stopper in spades but not in hearts"  alert
+      shows hcp>=10, stop(S), !stop(H), H<=2, S<=4, C<=5, D<=5
+      sets  forcing=game
+      artificial
+      priority 1
+
+after 1N (2y) 2N (P) when y is not C, lho.H>=4, lho.S>=4, !rub
+  3C  "Completes the Lebensohl relay"  alert
+      artificial
+
+after 1N (2y) 2N (P) 3C (P) when y is not C, rho.H>=4, rho.S>=4, !rub
+  P   "To play: clubs"                           shows C>=6
+  3D  "To play: diamonds"                        shows D>=6
+
+# Opener after the cue-bid: 3NT with the other major stopped, else the
+# longer minor at the four level; responder then places it.
+after 1N (2y) 3z (P) when y is not C, lho.H>=4, lho.S>=4, z is H | z is S, !rub
+  3N  "A stopper in hearts: game in notrump"     shows stop(H)
+      when  z is S
+  3N  "A stopper in spades: game in notrump"     shows stop(S)
+      when  z is H
+  4C  "No stopper in the other major: clubs"     shows C>=D
+      priority -2
+  4D  "No stopper in the other major: diamonds"  shows D>C
+      priority -2
+after 1N (2y) 3z (P) 4m (P) when y is not C, rho.H>=4, rho.S>=4, z is H | z is S, !rub
+  5m  "Game in {m}"                              shows m>=3
+  P   "Nothing better than four of the minor"
+      priority -5

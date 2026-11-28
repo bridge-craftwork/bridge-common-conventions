@@ -44,3 +44,20 @@ S AQ5.KJ32.Q92.A64          | 1NT 2D 3D P        | 3H     | four hearts for Stay
 S AQ5.K32.KJ92.A64          | 1NT 2D 3D P        | 3NT    | no major, diamonds stopped
 S AQ5.KJ3.QJ92.A64          | 1NT 2D 2NT P 3C P 3S P | 4S  | invitation in spades, maximum and three
 S AQ5.KJ3.QJ92.Q64          | 1NT 2D 2NT P 3C P 3S P | P   | a minimum: declines
+
+# Over both majors (Cappelletti 2♦ on 21GF-DEFAULT), 2026-11-28.
+card    21GF-DEFAULT
+dealer  S
+
+N 54.83.Q5.KJT8642          | 1NT 2D             | 2NT    | weak with seven clubs: relay
+N 54.83.KJT8642.Q5          | 1NT 2D             | 2NT    | weak with seven diamonds: relay
+N 54.KJ3.Q54.KJ954          | 1NT 2D             | 3H     | game values, hearts stopped, spades not
+N KJ3.54.Q54.KJ954          | 1NT 2D             | 3S     | game values, spades stopped, hearts not
+N KJ3.QJ4.Q54.K954          | 1NT 2D             | 3NT    | both majors stopped
+S AQ5.KJ3.QJ92.A64          | 1NT 2D 2NT P       | 3C     | the relay is forced
+N 54.83.Q5.KJT8642          | 1NT 2D 2NT P 3C P  | P      | clubs: play here
+N 54.83.KJT8642.Q5          | 1NT 2D 2NT P 3C P  | 3D     | diamonds: to play
+S AQ5.832.KQJ9.AK4          | 1NT 2D 3H P        | 3NT    | spades stopped: game in notrump
+S 832.AQ5.KQJ9.AK4          | 1NT 2D 3H P        | 4D     | no spade stopper: the longer minor
+S AQ5.832.KQJ9.AK4          | 1NT 2D 3S P        | 4D     | no heart stopper: the longer minor
+N 54.KJ3.Q54.KJ954          | 1NT 2D 3H P 4D P   | 5D     | game in the minor
