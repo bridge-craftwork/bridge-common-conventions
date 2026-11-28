@@ -548,8 +548,37 @@ and 2026-11-07 MP-strong b7 (1NT 2C 2D 3C, opener 16 with three clubs).
   has no 3m rule outside the bba style, so only partners who bid it
   (Brill) meet the change.
 
+## Holes from the call grid (2026-11-28)
+
+Not on the BBA style (which keeps its probed treatments above):
+- three of a minor after any answer: natural, game forcing, five or
+  more, 13+ points, up to 17 HCP (GIB 1NT-2C-2D-3C "5+ C, 13+ total
+  points"). It loses on random deals against 3NT, 4NT and 6NT, about
+  -110 IMPs over 75 boards: opener's answers and the slam bidding after
+  it are the weak part. Kept at the standard value as a follow-up for the
+  higher levels (Rick, 2026-11-28); a six-card-only version measured
+  better and was not kept for that reason;
+- opposite four of a major, three of the other major is a forcing raise
+  with slam interest, a total of 31-32 counting support points (above
+  that the direct slam rules bid); over 2NT-3C-3H the same 3S (GIB
+  "forcing H raise, 10+"). Opener signs off with a minimum; with more he
+  cooperates (control-bids.bid makes the control bid; 4NT keycard
+  otherwise). Over 2NT it loses 18 IMPs over 20 boards: a follow-up for
+  the higher levels;
+- a double jump in a minor is a splinter: four of the major, at most one
+  card, slam interest (GIB 1NT-2C-2H-4D "Splinter, 4+ H, 0-1 D, 15+").
+  Capped like the raise. Opener signs off with 14 or fewer working HCP,
+  else keycard. 4C is
+  free after a major answer on our cards (Gerber is 4C over the 1NT
+  itself and after 2D).
+Measurement: responder-rebids.notes.md, "Holes from the call grid".
+Test changed: Brill daily 2026-10-18 MP-strong b3 (1NT 2C 2S 4D, Brill's
+splinter) is now read as the splinter: opener, 16 working HCP, makes a
+control bid (control-bids.bid) instead of the plain 4S of 2026-11-27.
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **The convention:** 2♣ Stayman over 1NT, non-forcing, with the usual
   answers. Standard practice, not yet cited to a book or article.
 - **Rick's rulings:** 4-3-3-3 hands skip Stayman (2026-09-21); keep our

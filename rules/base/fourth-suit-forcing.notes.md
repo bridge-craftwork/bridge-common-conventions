@@ -38,8 +38,21 @@ directly; BBA goes through the fourth suit.
   fit, 3NT); slam tries go through the general machinery.
 - The fourth suit at the three level (1D 1S 2H 3C) is not covered.
 
+## The fourth suit at the three level (2026-11-28)
+
+The rule stopped at the two level (`cheapest_rank(w) <= 13`), so
+1H-1S-2D-3C, 1D-1S-2H-3C (after a reverse) and 1C-1S-2H-3D had no
+meaning. At the three level the fourth suit is game forcing on every card
+that plays fourth suit forcing, one-round cards included: there is no
+room below game for an invitation. 13+ points, 10+ opposite a reverse.
+GIB: "Fourth suit forcing, 4+ S, 13+ total points" (1H-1S-2D-3C), "8+
+HCP, forcing to 3NT" after a reverse. Opener answers through the same
+`ask=fsf` ladder. Measurement: see responder-rebids.notes.md, "Holes
+from the call grid".
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - Rick, 2026-09-30.
 - Fourth suit forcing (answer order): standard practice, not yet cited.
 - BBA probe above (`rbb probe --prefix "1D P 1H P 1S P"`, 21GF-DEFAULT and

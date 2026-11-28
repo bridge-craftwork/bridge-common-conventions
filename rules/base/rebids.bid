@@ -1699,3 +1699,59 @@ when asked nt_invite, !partner.opened
       priority 1
   4H  "Six or more hearts: accepts"         shows H>=6, S<=3, strength>=game
       priority 1
+
+# ── Holes from the call grid (2026-11-28): opener's answers ──────────
+# Responder's new suit after opener's rebid of his suit, below
+# responder's suit, forces one round (responder-rebids.bid). Opener
+# shows three of responder's suit first, then four of the new suit,
+# then no fit; a seventh card rebids the suit. Standard practice.
+after 1x (P) 1y (P) 2x (P) 2z (P) when z is not x, z is not y, cheapest_rank(y) <= 13
+  cheapest(y)  "Three-card support for {y}"   shows y>=3
+      priority 3
+  cheapest(z)  "Raise: 4+ {z}"                shows z>=4, y<=2
+      priority 2
+  2N  "No fit, minimum, balanced"             shows y<=2, z<=3, points<=14, shortest>=2, x<=6
+      priority 1
+  3N  "No fit, a maximum, balanced"           shows y<=2, z<=3, points>=15, shortest>=2, x<=6
+      priority 1
+  cheapest(x)  "No fit: more {x}"             shows y<=2, z<=3
+      priority -5
+# Responder's new major over 1C-1D-2NT (four of it, five diamonds): game
+# in the 4-4 fit, else 3NT.
+after 1C (P) 1D (P) 2N (P) 3M (P)
+  4{M}  "Four-card support"                   shows M>=4
+      sets  trump=M
+      priority 1
+  3N  "No fit: notrump"                       shows M<=3
+# After a 2/1, opener's rebid of his suit and responder's new suit (game
+# forcing): support for responder's first suit, a stopper for notrump,
+# then a raise of the new suit, then more of opener's own suit.
+after 1y (P) 2x (P) 2y (P) 2z (P) | 1y (P) 2x (P) 2y (P) 3z (P) when x is not y, z is not x, z is not y
+  cheapest(x)  "Support: 3+ {x}"              shows x>=3
+      when  cheapest_rank(x) <= 18
+      priority 3
+  cheapest(z)  "Raise: 4+ {z}"                shows z>=4, x<=2
+      when  cheapest_rank(z) <= 18, z is H | z is S
+      priority 2
+  3N  "No fit: notrump"                       shows x<=2
+      priority 1
+  cheapest(y)  "No fit: more {y}"             shows x<=2, y>=6
+
+# Opener's jump shift after a two-over-one (1S-2C-3H, 1H-2C-3D): five of
+# each, good suits, extra values (GIB: "5+ H, 5+ S, 15-21 HCP, KQ in each,
+# forcing to 3NT"; Brill reads 1S-2C-3H as five hearts). With a
+# minimum 5-5 opener shows the second suit cheaply. Responder shows three
+# of opener's major, then four of the new major, else notrump.
+after 1M (P) 2x (P) when x is not M, we.gf
+  3z  "Jump shift: five {z}, five {M}, good suits, game forcing"
+      shows z>=5, M>=5, hcp>=15, has(A,z) | has(K,z), has(A,M) | has(K,M)
+      when  z is not M, z is not x, cheapest_rank(z) <= 13, !(M is H, z is S)
+      priority 1
+after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, we.gf, partner.jumped, !(M is H, z is S)
+  cheapest(M)  "Support: 3+ {M}"         shows M>=3
+      priority 3
+  4{z}  "Raise: 4+ {z}"                   shows z>=4, M<=2
+      when  z is H | z is S
+      priority 2
+  3N  "No fit: notrump"                   shows M<=2, z<=3
+      priority 1

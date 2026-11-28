@@ -1878,8 +1878,23 @@ a natural three-level major with three, and otherwise bids 3NT, which
 is also the answer to a call no rule reads. Brill 2026-11-24 MP-strong
 b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
 
+## Holes from the call grid: opener's answers (2026-11-28)
+
+- Over responder's forcing new suit after opener's rebid (1D-1S-2D-2H):
+  three of responder's suit, then four of the new suit, then 2NT (a
+  balanced minimum) or 3NT (a balanced 15+), else more of opener's suit.
+- Over 1C-1D-2NT-3M: four of the major with four, else 3NT.
+- After a 2/1, opener's rebid and responder's new suit: support for
+  responder's first suit, a raise of a new major, 3NT, more of opener's
+  suit.
+- Opener's jump shift after a two-over-one (1S-2C-3H, 1H-2C-3D): five of
+  each, 15+ HCP, the ace or king in both suits (GIB "5+ H, 5+ S, 15-21,
+  KQ in each, forcing to 3NT"); responder shows three of opener's major,
+  four of the new major, else 3NT.
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above; 6-4 over 1NT shows
   the lower four-card suit first, 2026-11-09.
 - **BBA evidence:** the Basic_* and 21GF corpora, `bba-cli --all-meanings`
