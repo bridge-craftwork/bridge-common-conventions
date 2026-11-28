@@ -175,3 +175,23 @@ S 85.KJT972.Q4.J73          | 1C X            | 2H   | six hearts, 7 HCP: preemp
 card    21GF-GIB vs_to_double.jump_shift=weak
 dealer  N
 S 85.KJT972.Q4.J73          | 1C X            | 2H   | the same where the card also plays fit-showing jumps
+
+# Opener when they compete over the negative double (Rick, 2026-11-27;
+# Brill problem boards F1, rusty-bidding-bot
+# docs/reviews/2026-11-27-brill-gaps.md). Partner's double promised the
+# unbid major: game in it with a good hand, the balanced minimum passes.
+card    Brill
+dealer  N
+S -.QT87.AKJ72.KQ42         | P P 1D 2S X 3S  | 4H   | 2026-11-25 MP-strong b5: 15 and a void, game in the promised hearts (field 4H 24 of 24)
+S 9.A863.AQ2.AQT97          | P P 1C 2S X 3S  | 4H   | 2026-10-24 MP-strong b1: 16 and a singleton (field 4H 12 of 14)
+S K74.KJ96.AK72.A3          | P P 1D 1S X 2C  | 4H   | 2026-11-17 IMP-strong b5: 18, game in the 4-4 fit before 3NT
+S T74.6.AJT.AKJT62          | P P 1C 1H X 3H  | P    | 2026-11-22 IMP b5: six clubs and 13 still pass their jump (4C tried, lost on random deals)
+S K5.KJ87.AQ842.73          | P P 1D 2S X 3S  | P    | a minimum with four hearts: 4H would be game
+S KJ7.QT85.AQ84.J3          | P P 1D 2S X 3C  | 3H   | a minimum with four hearts competes at the three level
+S K72.J854.KQ43.Q5          | P P 1D 1H X 3H  | P    | they jumped: three spades and a minimum pass
+dealer  E
+S A876.K8.KQ8632.5          | P 1D 1H X 3D    | 3S   | 2026-11-16 IMP b2: four spades, 12 and a singleton over their jump (field 3S 13 of 23)
+dealer  S
+S A942.Q.K7.AJT953          | 1C 1S X 1NT     | 2C   | 2026-10-13 MP-strong b3: their 1NT had no rule; six clubs and 14
+S A74.K53.J752.A97          | 1D 1S X 2S      | P    | 2026-10-10 MP-strong b7: balanced 12, no hearts (GIB's 2NT is 19)
+S AQ4.KJ5.KQ83.A72          | 1D 1S X 2S      | 3NT  | 19 balanced with spades stopped

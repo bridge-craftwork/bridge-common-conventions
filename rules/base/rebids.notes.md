@@ -1831,6 +1831,46 @@ Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with t
 - Tests moved: `1S P 3S P` with AK432.J.T62.AJ42 (13 HCP and a
   singleton, 14 with length) now declines.
 
+## Second calls in competition, the opener's side (2026-11-27)
+
+Rick ("go", 2026-11-27): the missing second calls first, at the bottom;
+the Brill problem boards F1 and F14 (rusty-bidding-bot
+`docs/reviews/2026-11-27-brill-gaps.md`). Here, after their takeout
+double and partner's answer:
+
+| board | hand | auction | before | now | field |
+|---|---|---|---|---|---|
+| 2026-11-18 MP-strong 2 | K4.AQ7.AKJT42.J7 | 1D (X) 1N (P) | P | 3NT | 3NT 11/21 |
+| 2026-11-16 MP-strong 8 | AKJ9653.A2.Q9.A9 | 1S (X) P (3C) | P | 3S | 3S 8, 4S 7 |
+| 2026-11-10 MP 3 | 4.AQT9.KJT32.KT4 | 1D (X) 1H (2S) | 4H | 4H | 3H 16/19 |
+| 2026-10-18 MP 6 | Q5.8653.AKT43.A3 | 1D (X) 2S (P) | 3D | 3D | P 10/14 |
+| 2026-10-10 IMP-strong 3 | AQT2.AJ543.T4.KJ | 1H (P) 2H (X) | 3H | 3H | P 7/10 |
+
+- **1D (X) 1N**: 3NT with 18+ and a long minor (partner's 1NT over the
+  double is 6-9; GIB's tree 3N 18-21).
+- **1S (X) P (3C)**: the free six-card rebid had a top of 18 suit points;
+  above it no rule bid. No top now (GIB's tree 3S 15-22 total points).
+- **1D (X) 1H (2S)**: tried, 3z for the 16-18 when their bid makes 3z the
+  cheapest raise. It lost (below), so the 16-18 still jumps to game and
+  the board stays 4H; 3z there is now read as up to 18, inviting.
+- **1D (X) 2S (P)**: not the rules. Brill's 2S is weak (6+ spades, 6-9),
+  and the Brill card does not set `vs_to_double.jump_shift=weak`, so we
+  read it as a fit-showing jump. With the setting opener passes. A card
+  change in rusty-bidding-bot, for Rick.
+- **1H (P) 2H (X)**: unchanged. 3H with 16 total points is GIB's own
+  range (3H 16-17 total points, a game try); the field's pass is judgment.
+
+**The measurement**: 100,000 random deals (rusty-bidding-bot
+`.rbb-cache/random/pbs`, 21GF), base pack `bottom-review`, the opener's
+contract errors (errors_diff.py VERDICT), with after-interference.bid's
+changes: +532 IMPs over 628 changed boards (+0.85 a board; halves +198 /
++334, agree); all errors +936, distance from par +487. By rule here:
+- the open-top six-card rebid after partner's pass: +47 (the 19+ major
+  jumping to game instead: -87 against it);
+- 3z read as the invitation where it is the cheapest raise: +52
+  (partner accepts with a maximum);
+- 3z with the 16-18 itself: -65, dropped (it jumps to game as before).
+
 ## Sources
 
 - **Rick's rulings**, dated in the sections above; 6-4 over 1NT shows
@@ -1928,3 +1968,7 @@ Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with t
   rebids and the 2NT-then-3NT quantitative follow-up are our decisions.
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- **Rick, 2026-11-27**: second calls in competition at the bottom first
+  (Brill problem boards F14); GIB's tree (`gib_tree.py show`) at
+  1D-D-1N-P, 1S-D-P-3C, 1D-D-1H-2S, 1H-P-2H-D, as a check; 100,000
+  random deals for the verdicts (section of that date).

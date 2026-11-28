@@ -519,13 +519,23 @@ after 1x (1y) 2y (P) 2x (P) | 1x (1y) 2y (P) 3x (P) | 1x (2y) 3y (P) 3x (P) when
 
 # ── Opener when they compete over the negative double ────────────────
 # They have bid again, so the double is no longer forcing and opener may
-# pass. He still names a four-card major at the cheapest level, bids
-# notrump with a stopper, or rebids a six-card suit with extras; with a
-# minimum and nothing to say he lets them have it, which is what BBA
-# does on most of these hands. Only where they have merely competed to
-# the next level: over a jump by them BBA passes almost always, and we
-# leave that to the pass below.
-after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
+# pass. He still names a four-card major at the cheapest level, rebids a
+# six-card suit with extras, and with a minimum and nothing to say lets
+# them have it, which is what BBA does on most of these hands.
+# Second calls in competition (Rick, 2026-11-27; Brill problem boards F1,
+# docs/reviews/2026-11-27-brill-gaps.md in rusty-bidding-bot): partner's
+# double promised the unbid major, so a fit with a good hand goes to
+# game, and the balanced minimum passes. Before, the four-card bids were
+# "minimum" at any level (4H over their raise to 3S was read as 10-15,
+# so 15 with a void passed it: 2026-10-24 and 2026-11-25), 3NT over
+# 1D (1S) X (2C) outranked game in the 4-4 heart fit with 18, the 2NT
+# rebid was 12-15 (GIB's 2NT there is 19, invitational: a minimum
+# passes), and their 1NT had no rule at all.
+#
+# Two level: 1x (1y) X (1N) and 1x (1y) X (2z). GIB's tree at
+# 1D-1S-D-2S and 1D-1S-D-2C: 3H 15-18 total points, pass 12-14, 2NT 19
+# HCP, 4H 11-21.
+after 1x (1y) X (1N) | 1x (1y) X (2z) when y is not x
   cheapest(S) "Four spades, minimum"
       shows S>=4, tp(S)<=15
       when  x is not S, y is not S
@@ -538,12 +548,54 @@ after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
   jump(H) "Four hearts, 16-18"
       shows H>=4, tp(H)=16..18
       when  x is not H, y is not H
-  cheapest(N) "12-15 balanced with a stopper in {y}"
-      shows balanced, hcp<=15
-      when  stop(y)
+  # Game in the fit partner promised comes before notrump (2026-11-17
+  # IMP-strong board 5: K74.KJ96.AK72.A3 bid 3NT; field 4H 13 of 19).
+  4S  "Game: four spades, 19+"
+      shows S>=4, tp(S)>=19
+      when  x is not S, y is not S
+      priority 1
+  4H  "Game: four hearts, 19+"
+      shows H>=4, tp(H)>=19
+      when  x is not H, y is not H
+      priority 1
+  # Balanced 12-14 passes (2026-10-10 MP-strong board 7: A74.K53.J752.A97
+  # bid 2NT over 1D (1S) X (2S); field pass 12 of 13). With a weak
+  # notrump the balanced hands above it still bid it.
+  cheapest(N) "Balanced, above the weak notrump: up to 17, a stopper in {y}"
+      shows balanced, above_weak_nt
+      when  stop(y), weak_nt
   jump(N) "18-19 balanced with a stopper in {y}"
       when  nt_jump_to_game                  # 3NT at most (rebids.bid)
       shows balanced, hcp=18..19
+      when  stop(y)
+  # 2026-10-13 MP-strong board 3: A942.Q.K7.AJT953 over 1C (1S) X (1N)
+  # had no rule; field 2C 10 of 13.
+  cheapest(x) "Six or more {x}, 13+"
+      shows x>=6, hcp>=13
+  P   "No further bid"  priority -10
+
+# Three level: they raised or bid a new suit over a two-level overcall.
+# The cheapest major is now often game, so a minimum competes at the
+# three level only, and four of the major is game with 16+ (GIB's tree,
+# 1D-2S-D-3S: 4H 4+ hearts, 15+ HCP, 16-21 total points; field 4H 24 of
+# 24 at 2026-11-25 MP-strong board 5, .QT87.AKJ72.KQ42).
+after 1x (2y) X (3z) when y is not x
+  3S  "Four spades, minimum"
+      shows S>=4, tp(S)<=15
+      when  x is not S, y is not S
+  3H  "Four hearts, minimum"
+      shows H>=4, tp(H)<=15
+      when  x is not H, y is not H
+  4S  "Game: four spades, 16+"
+      shows S>=4, tp(S)>=16
+      when  x is not S, y is not S
+  4H  "Game: four hearts, 16+"
+      shows H>=4, tp(H)>=16
+      when  x is not H, y is not H
+  # Partner's double at the two level is 8 or more, so 3NT needs a
+  # maximum: 14+ (the old 12-15 bid game on 20 HCP between us).
+  cheapest(N) "14+ balanced with a stopper in {y}"
+      shows balanced, hcp>=14
       when  stop(y)
   cheapest(x) "Six or more {x}, 13+"
       shows x>=6, hcp>=13
@@ -552,12 +604,18 @@ after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
 # They jumped over the double. Most of these hands pass in the corpus,
 # so opener only bids on with real extras: a four-card major for the one
 # partner promised, or a stopper, and 13+ HCP to go with it.
+# The majors in support points (GIB's tree, 1D-1H-D-3D and 1C-1H-D-3H:
+# 3S 4+ spades, 15-17 total points): 2026-11-16 IMP board 2,
+# A876.K8.KQ8632.5 (12 HCP, a singleton), passed 1D (1H) X (3D); field
+# 3S 13 of 23. Tried and dropped on 100,000 random deals (2026-11-27):
+# game in the major with 17+ (-13 IMPs) and a six-card suit short in
+# theirs (2026-11-22 IMP board 5, T74.6.AJT.AKJT62, -10).
 after 1x (1y) X (3z) | 1x (1y) X (4z) | 1x (2y) X (4z) | 1x (3y) X (4z) when y is not x
-  cheapest(S) "Four spades, 13+"
-      shows S>=4, hcp>=13
+  cheapest(S) "Four spades, 14+ total points"
+      shows S>=4, tp(S)>=14
       when  x is not S, y is not S
-  cheapest(H) "Four hearts, 13+"
-      shows H>=4, hcp>=13
+  cheapest(H) "Four hearts, 14+ total points"
+      shows H>=4, tp(H)>=14
       when  x is not H, y is not H
   cheapest(N) "13+ balanced with a stopper in {y}"
       shows balanced, hcp>=13
