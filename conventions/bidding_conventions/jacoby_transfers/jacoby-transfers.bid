@@ -177,13 +177,58 @@ when asked quant_two_suits
   6N  "Accepts the slam invitation"       shows points>=33-partner.points.min
   P   "Declines"                          shows points<=32-partner.points.min
 
-# Opener after the jump to game with mild slam interest: bid on with a good
-# fit and a maximum, even without having super-accepted.
+# Opener after the jump to game with mild slam interest: accept with a
+# good fit and a maximum, even without having super-accepted, by a
+# control bid above game (first or second round: ace, king, singleton
+# or void), cheapest first. Never 4NT: the notrump opener does not ask
+# for keycards; responder, the unlimited hand, does (Rick, 2026-11-28;
+# slam-entry.bid `nt_opener_limited`).
+define jt_ctrl(x) = has(A,x) | has(K,x) | x<=1
+define jt_accept(M) = M>=3, points>=31-partner.suit_points.min
 when asked slam_try(M)
-  4N  "Keycard ask: good fit and a maximum"   shows M>=3, points>=31-partner.suit_points.min
-      sets ask=keycards(M)
+  4S  "Accepts the slam try: a control in ♠"   alert
+      shows jt_accept(M), jt_ctrl(S)
+      when  M is H
+      sets  trump=M
       artificial
+      priority 1
+  5C  "Accepts the slam try: a control in ♣"   alert
+      shows jt_accept(M), jt_ctrl(C), M is S | !jt_ctrl(S)
+      sets  trump=M
+      artificial
+      priority 1
+  5D  "Accepts the slam try: a control in ♦, none in ♣"   alert
+      shows jt_accept(M), jt_ctrl(D), !jt_ctrl(C), M is S | !jt_ctrl(S)
+      sets  trump=M
+      artificial
+      priority 1
+  5H  "Accepts the slam try: a control in ♥, none in the minors"   alert
+      shows jt_accept(M), jt_ctrl(H), !jt_ctrl(C), !jt_ctrl(D)
+      when  M is S
+      sets  trump=M
+      artificial
+      priority 1
   P   "No slam: plays game"
+
+# Responder over the acceptance: 4NT asks for keycards when it is still
+# below five of the major's room (over 4♠); over a five-level control
+# bid, slam unless a suit opener skipped is uncontrolled in both hands.
+when answered slam_try(M), partner.last=4S
+  4N  "Keycard ask in {M}"
+      sets  ask=keycards(M)
+      artificial
+      priority 1
+  6{M}  "Slam"
+when answered slam_try(M), partner.last=5C
+  6{M}  "Slam"   shows M is S | jt_ctrl(S)
+  5{M}  "Signs off: no ♠ control"   shows !jt_ctrl(S)
+      when  M is H
+when answered slam_try(M), partner.last=5D
+  6{M}  "Slam"   shows jt_ctrl(C), M is S | jt_ctrl(S)
+  5{M}  "Signs off: a black suit uncontrolled"   shows !jt_ctrl(C) | (M is H, !jt_ctrl(S))
+when answered slam_try(M), partner.last=5H
+  6{M}  "Slam"   shows jt_ctrl(C), jt_ctrl(D)
+  5{M}  "Signs off: a minor uncontrolled"   shows !jt_ctrl(C) | !jt_ctrl(D)
 
 # Opener answers five of the major: six unless minimum.
 when asked major_slam_invite(M)

@@ -188,6 +188,16 @@ define minor_given_way = major_over_minor(S) | major_over_minor(H)
 # feature ask do not count), or either hand has shown a balanced hand.
 define our_notrump = we.named(N) | !(maybe !partner.balanced) | !(maybe !shown.balanced)
 
+# The notrump opener does not ask for keycards (Rick, 2026-11-28): his
+# hand is narrowly limited and responder's is not, so responder is the
+# captain. Opener may control-bid; 4NT, Minorwood and Kickback are
+# responder's. The opener who has bid notrump naturally and is limited
+# to a range of three points or less, 21 at most: the 1NT and 2NT
+# openings and the 1NT and 2NT rebids (a 1NT opening may hold 5-4-2-2,
+# so "balanced" is not the test). Public, so opener's 4m or 4NT is
+# never read as the ask either.
+define nt_opener_limited = me.opened, me.named(N), shown.hcp.max - shown.hcp.min <= 3, shown.hcp.max <= 21
+
 # Partner's last call was a natural bid in x.
 define last_suit(x) = partner_named(x), partner.x.min >= 2
 
