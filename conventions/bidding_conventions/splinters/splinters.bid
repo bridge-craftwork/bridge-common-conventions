@@ -523,3 +523,25 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       sets  ask=keycards(trump)
       artificial
       priority 12
+
+# ── Over a minor opening (Rick, 2026-11-28) ───────────────────────────
+# Responder's double jump in a new suit (1♣–3♦/3♥/3♠, 1♦–3♥/3♠) agrees
+# the minor: five or more trumps, game values, a singleton or void, no
+# four-card major (GIB's tree: "Splinter -- 5+ C, 1- in the suit, 3- in
+# the majors, 14+ total points"; Brill: "Responses to 1Mi-P: Splinter").
+# Before, these calls had no meaning (call grid). Game in a minor needs
+# more than in a major: 11-15 HCP, 14+ support points. Opener bids 3NT
+# with the short suit stopped, else five of the minor.
+after 1m (P) when by_resp, !passed_hand
+  3x  "Splinter: 5+ {m}, game values, at most one {x}"  alert
+      shows m>=5, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), H<=3, S<=3
+      shows hcp=11..15, tp(m)>=14
+      when  x is not m, m is C | x is not C
+      sets  trump=m, forcing=game
+      artificial
+      priority 2
+after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
+  3N  "To play: {x} stopped"   shows stop(x)
+      priority 13
+  5m  "Game in {m}"
+      priority 12

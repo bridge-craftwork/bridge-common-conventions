@@ -430,3 +430,13 @@ after 1H (P) when soloway, !wjs_on, !passed_hand
 after 1x (P)
   P   "Fewer than 6 HCP"               shows hcp<=5
       priority -10
+
+# ── Preemptive four of a major over a minor (Rick, 2026-11-28; call
+# grid: GIB "preemptive jump, long suit, 6-10 HCP", Brill "Responses to
+# 1Mi-P: Preemptive"; we had no rule). Opener passes.
+after 1m (P)
+  4H  "Preemptive: 7+ hearts, weak"   shows H>=7, hcp<=10
+  4S  "Preemptive: 7+ spades, weak"   shows S>=7, hcp<=10
+after 1m (P) 4M (P)
+  P   "No further bid"
+      priority -10

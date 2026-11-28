@@ -70,7 +70,7 @@ vul     None
 N 874.653.8.QT9875      | 3S P       | P      | a misfit: pass
 N K9.QT92.Q87.K965      | 3S P       | P      | two trumps and 10 HCP: pass
 N .AKT54.K953.J875      | 3S P       | P      | a void in partner's suit, 11 HCP: pass
-N AT754.AK43.KQ86.      | 3C P       | P      | 16 with a void in clubs and no 3NT: pass
+N AT754.AK43.KQ86.      | 3C P       | 3S     | 16 with a void in clubs: the forcing new suit (call grid, 2026-11-28; it passed before)
 N AQ62.K5.A3.AQ952      | 3D P       | 3N     | 19, the diamond ace, the side suits stopped: 3NT
 N AK84.Q98.A864.A4      | 3C P       | 3N     | 17, the club ace, the side suits stopped: 3NT
 N J73.AKQT965.4.A6      | 3D P       | 4H     | seven hearts and 14: 4H to play
@@ -106,3 +106,19 @@ card    21GF-GIB general.style=gib
 N KQT952.8543.4.73      |            | P      | gib: no weak two with a side four-card major
 N 82.KQT952.Q853.4      |            | P      | gib: no weak two with four diamonds
 N 82.KQT952.4.Q853      |            | 2H     | gib: four clubs are fine
+
+# ── Responder's new suits, 3NT and the other major over a preempt
+# (call grid, 2026-11-28).
+card    Brill
+dealer  N
+vul     None
+S AQJ85.K42.A52.Q4      | 3C P        | 3S     | five spades and 16, two clubs: natural, forcing
+S AKJ85.KQ42.5.A62      | 3D P        | 3S     | the same over 3D
+S 2.AKQJ842.A5.K42      | 3S P        | 4H     | seven solid hearts: to play, not 3NT
+S 2.AKJ4.KQ54.AJ32      | 3S P        | 3N     | 18, a singleton spade, the side suits stopped: to play
+S AKQ85.K4.A52.864      | 3H P        | 3S     | five spades and 16 over 3H: natural, forcing
+N 542.Q4.KQJ9763.4      | 3D P 3S P   | 4S     | three spades: raise
+N 4.Q42.KQJ9763.54      | 3D P 3S P   | 4D     | no fit: rebid the suit
+S AK.QJ8742.A5.K42      | 4C P        | 5C     | 17 and three clubs: game
+S AK.QJ8742.A52.K2      | 4C P        | 4H     | 17, six hearts, two clubs: to play
+S 85.K743.K54.K642      | 4C P        | P      | nothing to say: pass
