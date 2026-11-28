@@ -140,7 +140,13 @@ after (2x) P (P) when x is not N, lho.hcp.max <= 12
 # BBA (probes/vs-p3-3{C,D,H,S}.toml): a takeout double from 12; a new
 # suit at the three level from 12 total points, at the four level from
 # 14; 3NT 17-21 with their suit stopped; four of a major with seven.
-after (3x) when x is not N, rho.hcp.max <= 12
+# Also over their weak two raised to three, (2x) P (3x) (competitive
+# round, 2026-11-28): nothing was written there, so the seat passed by
+# advances.bid's fallback. The Brill dailies' field doubled (2♦ P 3♦
+# with A632.K97.8.AQJT2, 19 of 24) or bid its suit (2♥ P 3♥, 4♦ with
+# eight diamonds; 2♦ P 3♦, 3♠ with six spades). The raise is weak, so
+# the call is the one over a three-level preempt.
+after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
   X   "Takeout: 12+, short in {x}, the unbid suits, or 17+"
       shows hcp+length_points>=12
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=17, x<=3)
@@ -340,7 +346,7 @@ after (2x) P (4x) X (P) | (2x) P (5x) X (P) | (3x) P (4x) X (P) | (3x) P (5x) X 
 # 2NT 11-12 and 3NT 12+ with their suit stopped; the cue bid of their
 # suit, 13+, forcing to game; four of a major with four and game values;
 # a pass with length and strength in their suit.
-after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) when x is not C
+after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) | (2x) P (3x) X (P) when x is not C
   P   "Penalty: five of their suit with two top honours"
       shows x>=5, quality(x)>=good | top5(x)>=3
       priority 2
@@ -396,7 +402,7 @@ after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) when x is no
 # ── The doubler's rebid ──────────────────────────────────────────────
 # A pass denies the power double (17+ HCP); the strong hand raises,
 # shows its own suit, or bids notrump.
-after (2x) X (P) 2y (P) | (2x) X (P) 3y (P) | (3x) X (P) 3y (P) | (3x) X (P) 4y (P) | (2x) P (P) X (P) 2y (P) | (2x) P (P) X (P) 3y (P) when y is not x, x is not C
+after (2x) X (P) 2y (P) | (2x) X (P) 3y (P) | (3x) X (P) 3y (P) | (3x) X (P) 4y (P) | (2x) P (P) X (P) 2y (P) | (2x) P (P) X (P) 3y (P) | (2x) P (3x) X (P) 3y (P) | (2x) P (3x) X (P) 4y (P) when y is not x, x is not C
   P   "Minimum double"          shows hcp<=16
       priority -5
   4{y} "Game: four-card support, 17+"      shows y>=4, hcp>=17
@@ -524,7 +530,7 @@ after (2x) X (P) 3x (P) | (2x) P (P) X (P) 3x (P) | (2x) X (P) 2N (P) 3C (P) 3x 
       priority -1
 
 # ── Advancer after our overcall of their weak two ────────────────────
-after (2x) 2y (P) | (2x) 3y (P) | (3x) 3y (P) | (3x) 4y (P) | (2x) P (P) 2y (P) | (2x) P (P) 3y (P) when y is not x, x is not C
+after (2x) 2y (P) | (2x) 3y (P) | (3x) 3y (P) | (3x) 4y (P) | (2x) P (P) 2y (P) | (2x) P (P) 3y (P) | (2x) P (3x) 3y (P) | (2x) P (3x) 4y (P) when y is not x, x is not C
   4{y} "Game: three-card support, 12+"               shows y>=3, hcp+length_points>=12
       when  y is H | y is S
   cheapest(y) "Raise: three-card support, 8-11"      shows y>=3, hcp+length_points=8..11

@@ -255,6 +255,24 @@ calls count in compare's "calls read as a higher rule than chose them".
   suit raised or not): a six-card major with 18+ total points (2♦ X 2♥ P
   3♥ with AQJT93.K5.KJ4.AK: 3♠; 2♦ X 4♦ P P with KJ9.AKT532..AQ53: 4♥).
 
+## Over their weak two raised to three (competitive round, 2026-11-28)
+
+Nothing was written for `(2x) P (3x)`, so the seat after the raise
+passed by advances.bid's fallback. In the Brill dailies the field
+doubled 2D P 3D with A632.K97.8.AQJT2 (19 of 24), bid 4D over 2H P 3H
+with seven diamonds (16 of 22), and bid 3S over 2D P 3D with six
+spades (16 of 21). The raise is weak, so the seat now plays the
+defence to a three-level preempt: the takeout double from 12, a suit at
+the three level from 12 and at the four level from 14, 3NT 17-21 with
+their suit stopped, four of a major with seven. The advances (the
+double's answers, the doubler's rebid, the raises of the overcall) also
+read `(2x) P (3x)`.
+
+**Measured** with advances.bid's overcaller-after-raise rules (that
+section has the total): this family is about +164 IMPs of the +738.
+Every row gains except the four-level minor over 2S P 3S (-17 over 8
+boards, left at the three-level block's 14 total points).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -290,3 +308,4 @@ calls count in compare's "calls read as a higher rule than chose them".
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules and floors in the section of that date above.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Over their raised weak two (2026-11-28): the three-level block reused (BBA probes `vs-p3-*.toml` above); motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`); judged on 100,000 random deals.
