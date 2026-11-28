@@ -853,7 +853,21 @@ From the measurement session's doubling study (rusty-bidding-bot
   after-interference.bid, and opener's over their bid after our Texas
   in texas-transfers.bid.
 
-MEASURED_PD
+Measured (2026-11-28, against bottom-review 17aacbf): the Brill replay
+(brill_replay.py, Brill card, every Rusty table to date) changed six
+boards, all gaining but the 6-6 freak before it bid on: IMP +32.0 over
+4 boards (the sacrifice double and partner's 5S pull +10.2, the DSI
+doubles of 1D (4C) +5.1 and (P) 1D (4S) +13.2, the freak's 5H +3.5),
+MP +97.9 points over 2 (opener's DSI double over Texas +50, the 2NT
+double +48). On 100,000 random deals (21GF, self-play) 215 boards
+changed: the actor's doubling errors -21 IMPs (halves -83 / +62,
+disagree), contract errors -28 (-6 / -22). By position: the sacrifice
+doubles and bids on gain (5x P P: +90 over 32 boards); the 2NT double
+over our weak two loses (-183 over 120 boards). In self-play our own
+2NT overcall makes doubled at 10 HCP 24 times in 41, at 11 12 in 28, at
+12+ 9 in 48; the Brill field's 2NT went down all 24 times. Rick
+(2026-11-28): the floors stand for now; the self-play split is a
+question for him.
 
 ## Sources
 
