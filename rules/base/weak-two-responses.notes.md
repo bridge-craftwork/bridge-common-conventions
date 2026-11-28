@@ -451,6 +451,33 @@ chose them".
 - 2x P P ("No interest"): 14 total points (GIB: 14-; ours read 0-19
   HCP). 550 call-boards (not measured in the run above).
 
+## New suits at the three level, 3NT, the other major (call grid, 2026-11-28)
+
+The call grid (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md)
+found no meaning for responder's three-level new suits over a weak two,
+3NT over a major, or four of the other major; GIB's tree and Brill's rule
+sets define them all. Added for every style:
+- a new suit at the three level (2H-3C/3D, 2S-3C/3D/3H, 2D-3C): natural,
+  forcing one round, 5+ cards and 20+ HCP. From 14 it lost 640 IMPs on
+  random deals and from 17 still about 220 (against the 2NT ask or a
+  pass), so for our own choice it is only the hand too strong for
+  anything else; partner's call is read as natural and forcing either way;
+- the jump (2D-3H/3S, 2H-3S): natural, game forcing, 6+ and 20+ (GIB 20+
+  total points);
+- 3NT over 2H/2S: to play, 16+, a singleton at most in partner's suit, the
+  side suits stopped, ahead of the new suit (+40 IMPs);
+- four of the other major: to play with eight cards (with seven it lost
+  84 IMPs);
+- opener raises the new suit with three (a major also with a doubleton
+  honour), else rebids the suit, else 3NT; responder then bids game with
+  16+ or passes.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together: the actor's contract errors +344 IMPs over 581 changed boards
+(halves +305 / +39, agree), distance from par +667. This module's calls: about +100 of it (2H-3NT +40, the new suits
+and jumps +30, the other major +12).
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -486,3 +513,4 @@ chose them".
   (par decides); game opposite a feature from 13 where BBA wants about 14;
   the vulnerability split for asking is a question for Rick.
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree and Brill's `/explain` for the meanings (2H-3C "rebiddable C, 17+ total points, forcing to 3H"; 2D-3H "strong rebiddable H, 20+"; 2S-3NT "1- S, 18-21"; 2D-4H "6+ H, 17+"); thresholds by random deals. Standard practice: a new suit forcing, a jump strong, 3NT and the other major to play.

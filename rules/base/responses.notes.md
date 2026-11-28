@@ -482,6 +482,17 @@ rule that bids. Partner reads the call by the higher rule alone
 changes (BIDDING-MODEL 3.6; the idiom of rkcb-1430.bid). The cost: these
 calls count in compare's "calls read as a higher rule than chose them".
 
+## Preemptive four of a major over a minor (Rick, 2026-11-28)
+
+1C-4H/4S and 1D-4H/4S had no meaning (call grid). Rick: 4H/4S are
+preemptive, to play: seven cards, at most 10 HCP (GIB "preemptive jump,
+long suit, 6-10 HCP"; Brill "Responses to 1Mi-P: Preemptive"). Opener
+passes. Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together: the actor's contract errors +344 IMPs over 581 changed boards
+(halves +305 / +39, agree), distance from par +667. These calls are most of it: 1D-4H +210, 1D-4S +256, 1C-4H
++52, 1C-4S -42.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -517,3 +528,4 @@ calls count in compare's "calls read as a higher rule than chose them".
   a direct, constructive raise is correct"). Standard 2/1 practice,
   not yet cited.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
+- Rick, 2026-11-28: 4H/4S over 1C/1D preemptive, to play. Call grid (rusty-bidding-bot branch `undefined-calls`) for the hole; GIB's tree and Brill's rule sets for the meaning.

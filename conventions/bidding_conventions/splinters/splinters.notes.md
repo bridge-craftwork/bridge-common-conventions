@@ -225,6 +225,20 @@ and count `hcp + length_points - wasted_hcp`. The thresholds stayed (14,
 13 HCP less waste plus the fifth trump. The four-four splinters (opener's
 1m-1H-3S, responder's after opener's raise) keep support points.
 
+## Minor splinters (Rick, 2026-11-28)
+
+Rick: the double jump in a new suit over 1C/1D (1C-3D/3H/3S, 1D-3H/3S) is
+a splinter. Five or more trumps, a singleton or void (not an honour), no
+four-card major, 11-15 HCP and 14+ support points: game in a minor needs
+more than the major splinter's 10-12 (GIB "5+ C, 1- in the suit, 3- in
+the majors, 14+ total points"; Brill "Responses to 1Mi-P: Splinter").
+Opener bids 3NT with the short suit stopped, else five of the minor; the
+slam machinery takes stronger hands from there. Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together: the actor's contract errors +344 IMPs over 581 changed boards
+(halves +305 / +39, agree), distance from par +667. The splinters:
+1D +104, 1C -44 (small samples).
+
 ## Sources
 
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in
@@ -259,3 +273,4 @@ and count `hcp + length_points - wasted_hcp`. The thresholds stayed (14,
 - **Working HCP** (Rick, 2026-11-07, quoted above): the wasted-honour
   count is the engine's `wasted_hcp` since then.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Rick, 2026-11-28: minor splinters on the double jump. Call grid (rusty-bidding-bot branch `undefined-calls`) for the hole; GIB's tree and Brill's rule sets for the meaning; thresholds standard practice, measured on random deals.

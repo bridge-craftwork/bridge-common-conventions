@@ -416,6 +416,29 @@ and ♥ 1-3; clubs 1-4), read with that shape. The rest is the default's
 the opening and after one pass, 2026-11-25. Third seat is unchanged
 (not seen in the comparison). settings/styles.md lists every style item.
 
+## Responder's new suits, 3NT and the other major (call grid, 2026-11-28)
+
+Over a three-level preempt responder had no new suit, no 3NT over a major
+and no other major to play; over 4C/4D (not Namyats) not even a rule for
+the pass. Added (GIB's tree and Brill's rule sets define them all):
+- over 3C/3D a new suit, over 3H the 3S: natural, forcing, 5+ and 17+
+  (from 15 it lost about 200 IMPs; GIB 16+ total points);
+- 3NT over 3H/3S: to play, 18+, at most a singleton in partner's suit, the
+  side suits stopped, no six-card other major (from 15 it lost 124);
+- 3S-4H with seven hearts (with six it lost 46), 3H-4S with six spades;
+- 3M-4C/4D: natural, forcing, 6+ and 17+ (rare);
+- the preempter raises a new suit with three or a doubleton honour, else
+  rebids the suit; over 3m-3M-4m responder bids 4M with six, 5m with 17+,
+  or passes;
+- over 4C/4D: 4H/4S to play (six, 13+, two at most in partner's suit),
+  five of the minor with three and 14+ (two and 17+), otherwise pass.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together: the actor's contract errors +344 IMPs over 581 changed boards
+(halves +305 / +39, agree), distance from par +667. This module's calls: about +100 of it (3H-3S +20, 3H-4S +32,
+3NT +20, 3m new suits about +10).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -447,3 +470,4 @@ the opening and after one pass, 2026-11-25. Third seat is unchanged
 - **Where we differ:** "Accepted differences from BBA", and the default's
   departures listed at the end of "BBA treatment".
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
