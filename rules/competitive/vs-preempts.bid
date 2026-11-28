@@ -32,6 +32,35 @@ module vs-preempts "Defence against preempts"
   param  leb = competitive_bidding/lebensohl:after_weak_two_double default false
   param  rub = competitive_bidding/rubensohl:after_double default false
 
+# ── Over their strong 2♣ (call grid, 2026-11-28) ─────────────────────
+# Before, no call at all: every hand passed. Natural, as GIB's tree and
+# Brill read these ("Overcalling 2C Opener"): a two-level suit is five
+# or more with a good suit (or six), lead-directing and a little
+# obstruction, 5-14 HCP; a three-level suit is a preempt, seven cards
+# (or a good six); the double shows good clubs (GIB: KQ, 6+ HCP).
+# Partner has the strength to judge; we only describe.
+after (2C) when rho.hcp.min >= 17
+  X   "Lead-directing: good clubs"
+      shows C>=5, top5(C)>=3 | (has(A,C), has(K,C)), hcp>=6
+  2D  "Natural: five or more diamonds, a good suit"
+      shows D>=5, quality(D)>=good | D>=6, hcp=5..14
+  2H  "Natural: five or more hearts, a good suit"
+      shows H>=5, quality(H)>=good | H>=6, hcp=5..14
+  2S  "Natural: five or more spades, a good suit"
+      shows S>=5, quality(S)>=good | S>=6, hcp=5..14
+  3C  "Preempt: seven or more clubs, or a good six"
+      shows C>=7 | (C>=6, quality(C)>=good), hcp=4..10
+      priority 1
+  3D  "Preempt: seven or more diamonds, or a good six"
+      shows D>=7 | (D>=6, quality(D)>=good), hcp=4..10
+      priority 1
+  3H  "Preempt: seven or more hearts, or a good six"
+      shows H>=7 | (H>=6, quality(H)>=good), hcp=4..10
+      priority 1
+  3S  "Preempt: seven or more spades, or a good six"
+      shows S>=7 | (S>=6, quality(S)>=good), hcp=4..10
+      priority 1
+
 # ── Direct seat over their weak two ──────────────────────────────────
 after (2x) when x is not N, rho.hcp.max <= 12
   X   "Takeout: the unbid suits and 12+, or any 17+"

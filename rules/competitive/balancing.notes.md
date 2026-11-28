@@ -238,6 +238,20 @@ a five-card major with 16+ total points is natural and forcing, 3NT with
 13+ and their suit held, else pass (1♦ P P X P 3♣ P with
 AJ3.AKQ542.J6.AQ: 3♥, field 7 of 11; we passed by the catch-all).
 
+## The jumps in the pass-out seat (call grid, 2026-11-28)
+
+Before, every jump in the pass-out seat had no meaning (46% of the
+calls through 3NT). Intermediate jumps: a six-card suit, 11-15 HCP (at
+the three level a good suit); double jumps a good seven-card suit,
+10-15. Over their 1NT passed round, three of a suit is natural, six good
+cards, 12-15 (11 took the Cappelletti and DONT one-suiters' hands:
+dont.test, cappelletti.test). GIB "Balancing jump overcall -- twice
+rebiddable, 13+ total points", "Balancing double jump overcall -- 7+",
+"strong rebiddable, 14-16 total points" over 1NT; Brill "Balancing 1Mi
+Opening", "Balancing 1N: Strong rebiddable, 14-16 totalpoints". The
+cue bid is Michaels (two-suited-overcalls.bid). 3NT and the jump to three
+of their suit stay undefined (nobody names them).
+
 ## Sources
 
 - **Rick's rulings:** follow BBA's meanings, which are the usual lighter
@@ -266,3 +280,4 @@ AJ3.AKQ542.J6.AQ: 3♥, field 7 of 11; we passed by the catch-all).
   in "Over their fit"; GIB is a check, not the target (Rick).
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules and floors in the section of that date above.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

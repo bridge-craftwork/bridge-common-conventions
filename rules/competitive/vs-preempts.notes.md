@@ -255,6 +255,17 @@ calls count in compare's "calls read as a higher rule than chose them".
   suit raised or not): a six-card major with 18+ total points (2♦ X 2♥ P
   3♥ with AQJT93.K5.KJ4.AK: 3♠; 2♦ X 4♦ P P with KJ9.AKT532..AQ53: 4♥).
 
+## Over their strong 2♣ (call grid, 2026-11-28)
+
+Before, no call over their 2♣ but pass. Natural, lead-directing and a
+little obstruction: a two-level suit with five good cards or six (5-14
+HCP), a three-level suit as a preempt (seven, or a good six, 4-10), and
+the double for good clubs (five with three of the top five, or AK; 6+).
+GIB: "twice rebiddable, 9+ total points", "Preempt -- 7+; 5-9 HCP",
+X "6+ HCP; rebiddable !C; !CKQ"; Brill "Overcalling 2C Opener". 2NT and
+3NT stay undefined (nobody names them). Advancer raises by the law
+(total-tricks.bid).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -290,3 +301,4 @@ calls count in compare's "calls read as a higher rule than chose them".
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules and floors in the section of that date above.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

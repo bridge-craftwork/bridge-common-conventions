@@ -593,6 +593,35 @@ at the two level +30, the major in support points over their jump +21;
 dropped as losers over their jump: game in the major with 17+ (-13) and
 a six-card suit short in theirs (-10, the 2026-11-22 board).
 
+## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
+
+Over 1x (X), before: no two-level free bids, no 2NT over a minor, no
+3m preempt, no double-jump preempts, no 3NT (63% of the calls through
+3NT). Now:
+
+- the two-level new suit without a jump: a free bid, not forcing, a good
+  five or six, 6-10 total points, short in partner's major (GIB "Free
+  bid; new suit -- 2- !S; rebiddable; 9-11 total points", Brill "Free
+  bid"; 10+ with 8 HCP redoubles first, as before). Opener passes or
+  raises with three and 15+.
+- 2NT over a minor: Truscott, five or more and 10+ HCP, when the card
+  plays `competitive_bidding/jordan_2nt:over_minor` or is the Brill card
+  (Brill "TruscottMinor, 10+ hcp, 5+"; GIB "Truscott -- 5+, 11+ total
+  points"). Opener 3NT with 15+ balanced, else three of the minor;
+  responder 3NT with 13+.
+- three of partner's minor: preemptive, six or more, under 8 (with five,
+  BBA's 2m stays: the 2026-09 test case).
+- double jumps in a new suit: a preempt, seven cards, 5-9 HCP. 1♥ (X) 3♠
+  is Brill's splinter; we play GIB's preempt (question for Rick).
+- 3NT: 13-15 balanced, no fit, above the redouble (GIB "14-21 HCP",
+  Brill "Nat").
+
+Over their one-level overcall, with `competitive.jump_shift_after_overcall`
+= weak, the jump to three in a new suit is weak too: seven cards, 3-8
+HCP (six-card hands double or bid the two-level suit, as BBA does). GIB
+reads these as strong ("Free bid, 15+") and Brill as natural; with a
+strong hand we bid the forcing new suit.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -636,3 +665,4 @@ a six-card suit short in theirs (-10, the 2026-11-22 board).
   1D-1S-D-2S, 1D-1S-D-2C, 1C-1S-D-1N, 1D-2S-D-3S, 1D-1H-D-3D, 1C-1H-D-3H
   for the ranges, as a check; the field's calls at each board
   (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`).
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

@@ -489,6 +489,32 @@ measured +344 (halves +305 / +39): the floors are kept at the common
 values on Rick's ruling, and the follow-ups are fixed in the higher-level
 rebalance.
 
+## Responder over interference (call grid, 2026-11-28)
+
+Before, over 2x (X), 2x (2y), 2x (3y) and 2x (2N) responder had only
+the raises (total-tricks.bid), the penalty double of their suit and pass
+(24% of the calls through 3NT had a meaning on the Brill card). Now, as
+over a pass:
+
+- (X): the redouble with 16+, two or fewer of partner's suit and no
+  five-card major (GIB "2- !H; 17+ HCP"; 16 is the common value);
+  2NT the ask from 14; a two-level new major natural and forcing (five,
+  14+); the uncontested three-level block (new suits 16+, 3NT and 4M to
+  play) applies over the double too. Not with McCabe (mccabe.bid owns
+  the calls over the double).
+- (2y)/(3y): 2NT still the ask where there is room (GIB reads it as
+  natural, "invitational to 3NT"; we keep the ask, as most partnerships
+  do); a new suit natural and forcing, 14+ at the two level and 16+ at
+  the three; 3NT to play with their suit stopped and three or fewer of
+  it (with four, the penalty double), no five-card side major.
+- (2N): the three-level new suits, natural and forcing, 16+.
+- Opener over the forcing new suit: raise with three, else rebid; over
+  the three-level suit the uncontested answers (`2x (*) 3y (P)`).
+  Responder then bids game with 16-17, else passes.
+
+Left: X of their 2NT (the comp-doubles branch) and of their 3NT; the cue
+bid of their suit; 4m.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -525,3 +551,4 @@ rebalance.
   the vulnerability split for asking is a question for Rick.
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree and Brill's `/explain` for the meanings (2H-3C "rebiddable C, 17+ total points, forcing to 3H"; 2D-3H "strong rebiddable H, 20+"; 2S-3NT "1- S, 18-21"; 2D-4H "6+ H, 17+"); thresholds by random deals. Standard practice: a new suit forcing, a jump strong, 3NT and the other major to play.
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

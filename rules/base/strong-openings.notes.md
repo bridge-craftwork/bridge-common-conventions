@@ -294,6 +294,30 @@ HCP": `(balanced or semibalanced) and hcp>= 25 and hcp<= 27 and H<= 4 and S
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): 0% -> 100% of 1,170 boards.
 
+## Interference over our 2♣ (call grid, 2026-11-28)
+
+Before, responder over 2♣ (2y) had only pass, and opener after
+2♣ (2y) P (P) had only the balanced 2NT/3NT rebids, so a strong
+one-suiter passed out their overcall (vs-preempts.bid's fallback pass
+also covers our 2♣). Now:
+
+- Responder: a new suit is a natural positive (five or more, a good suit
+  or six, 8+), 2NT a balanced positive with their suit stopped, the
+  double is for penalty (four or more of theirs, two of the top five,
+  7+), and pass is waiting (marked artificial, so the game force allows
+  it). GIB: "Positive -- 5+, 8+ total points; forcing", "Penalty double
+  -- 5+ !H; 8+ total points"; Brill "Responses to 2C-2Ma: Penalty".
+- Opener after the waiting pass: his five-card suit, the notrump
+  rebids, else a cooperative double (three or fewer of theirs, forcing);
+  partner passes it with four of theirs, else bids a four-card suit or
+  notrump with a stopper.
+- Over their double of 2♣ systems are on: the uncontested responses and
+  opener's describing rebids after 2♦.
+
+Open: opener's later calls after responder's positive over interference
+use the uncontested and generic rules only; their raise of their
+overcall after our positive is not written.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -337,3 +361,4 @@ Measured with `probes/tools/brill_probe.py report --card Brill` over the top 200
   re-read 2026-11-07): relay 2NT "25+", no meaning for 2♣–2♦–3NT with
   Kokish; 2♣–2♦–3NT 26-27 with Kokish is the ladder's next rung and BBA's
   practice (Kokish_Relay corpus), not cited further.
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
