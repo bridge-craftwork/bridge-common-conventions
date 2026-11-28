@@ -94,17 +94,20 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 
 # ── New suits at the three level, 3NT over a major, the other major at
 # game (call grid, 2026-11-28: GIB and Brill define all of these; before,
-# no rule read them). Standard practice: a new suit is forcing; a jump in
+# no rule read them). Standard practice: a new suit is forcing (16+ HCP,
+# a common value, on Rick's ruling of 2026-11-28; our follow-ups lose
+# there on random deals, to be fixed in the higher-level rebalance:
+# notes); a jump in
 # a new suit is a strong one-suiter (20+, GIB's range: below that the
 # two-level major is the forcing start); four of the other major and 3NT are
 # to play. Every style: the holes were the same in each.
 after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
-  3C  "Natural, forcing: 5+ clubs, 20+"     shows C>=5, hcp>=20, x<=2
+  3C  "Natural, forcing: 5+ clubs, 16+"     shows C>=5, hcp>=16, x<=2
       sets  forcing=round
-  3D  "Natural, forcing: 5+ diamonds, 20+"  shows D>=5, hcp>=20, x<=2
+  3D  "Natural, forcing: 5+ diamonds, 16+"  shows D>=5, hcp>=16, x<=2
       when  x is H | x is S
       sets  forcing=round
-  3H  "Natural, forcing: 5+ hearts, 20+"    shows H>=5, hcp>=20, x<=2
+  3H  "Natural, forcing: 5+ hearts, 16+"    shows H>=5, hcp>=16, x<=2
       when  x is S
       sets  forcing=round
   3H  "Natural, game forcing: 6+ hearts, 20+"   shows H>=6, hcp>=20, x<=2
@@ -119,10 +122,10 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
   3N  "To play: 16+, the side suits stopped"    shows hcp>=16, S<=1, H<=5, stop(H), stop(D), stop(C)
       when  x is S
       priority 1
-  4H  "To play: eight hearts"   shows H>=8, hcp<=13, x<=1
+  4H  "To play: seven hearts"   shows H>=7, hcp=10..13, x<=2
       when  x is D | x is S
       priority 1
-  4S  "To play: eight spades"   shows S>=8, hcp<=13, x<=1
+  4S  "To play: seven spades"   shows S>=7, hcp=10..13, x<=2
       when  x is D | x is H
       priority 1
 

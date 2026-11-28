@@ -458,25 +458,24 @@ found no meaning for responder's three-level new suits over a weak two,
 3NT over a major, or four of the other major; GIB's tree and Brill's rule
 sets define them all. Added for every style:
 - a new suit at the three level (2H-3C/3D, 2S-3C/3D/3H, 2D-3C): natural,
-  forcing one round, 5+ cards and 20+ HCP. From 14 it lost 640 IMPs on
-  random deals and from 17 still about 220 (against the 2NT ask or a
-  pass), so for our own choice it is only the hand too strong for
-  anything else; partner's call is read as natural and forcing either way;
+  forcing one round, 5+ cards and **16+ HCP, a common value set on Rick's
+  ruling (2026-11-28)**. Random deals lost at the lower floors because of
+  our follow-ups (opener's answers and responder's next call), which the
+  higher-level rebalance will fix, not by tuning the floor away: from 14
+  HCP the new suits lost about 640 IMPs, from 17 still about 220 (against
+  the 2NT ask or a pass); from 20 they were about even;
 - the jump (2D-3H/3S, 2H-3S): natural, game forcing, 6+ and 20+ (GIB 20+
-  total points);
+  total points; below that the two-level major is the forcing start);
 - 3NT over 2H/2S: to play, 16+, a singleton at most in partner's suit, the
-  side suits stopped, ahead of the new suit (+40 IMPs);
-- four of the other major: to play with eight cards (with seven it lost
-  84 IMPs);
+  side suits stopped, ahead of the new suit;
+- four of the other major: to play with seven cards and 10-13 HCP
+  (standard; an eight-card version was tried and is not used, since with
+  seven the losses, 84 IMPs, came from the same follow-ups);
 - opener raises the new suit with three (a major also with a doubleton
   honour), else rebids the suit, else 3NT; responder then bids game with
   16+ or passes.
 
-Measured on 100,000 random deals (Random_Pavlicek_21GF, base
-bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
-together: the actor's contract errors +344 IMPs over 581 changed boards
-(halves +305 / +39, agree), distance from par +667. This module's calls: about +100 of it (2H-3NT +40, the new suits
-and jumps +30, the other major +12).
+Measured with preempts, responses and splinters (this fill-in), below.
 
 ## Sources
 

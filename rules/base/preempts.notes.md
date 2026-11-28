@@ -421,23 +421,27 @@ the opening and after one pass, 2026-11-25. Third seat is unchanged
 Over a three-level preempt responder had no new suit, no 3NT over a major
 and no other major to play; over 4C/4D (not Namyats) not even a rule for
 the pass. Added (GIB's tree and Brill's rule sets define them all):
-- over 3C/3D a new suit, over 3H the 3S: natural, forcing, 5+ and 17+
-  (from 15 it lost about 200 IMPs; GIB 16+ total points);
-- 3NT over 3H/3S: to play, 18+, at most a singleton in partner's suit, the
-  side suits stopped, no six-card other major (from 15 it lost 124);
-- 3S-4H with seven hearts (with six it lost 46), 3H-4S with six spades;
+- over 3C/3D a new suit, over 3H the 3S: natural, forcing, 5+ and **15+
+  HCP**; 3NT over 3H/3S: to play, **15+**, at most a singleton in
+  partner's suit, the side suits stopped, no six-card other major. Both
+  floors are common values set on Rick's ruling (2026-11-28). Random deals
+  lost at them because of our follow-ups (the preempter's answer and
+  responder's next call), to be fixed in the higher-level rebalance: the
+  3m new suits about 200 IMPs at 15 (about even at 17), 3NT 124 IMPs at
+  15 (about even at 18);
+- 3S-4H and 3H-4S: to play with six cards and 13+ (standard; a seven-card
+  3S-4H was tried and is not used: its 46-IMP loss is the same follow-up
+  problem);
 - 3M-4C/4D: natural, forcing, 6+ and 17+ (rare);
 - the preempter raises a new suit with three or a doubleton honour, else
   rebids the suit; over 3m-3M-4m responder bids 4M with six, 5m with 17+,
   or passes;
 - over 4C/4D: 4H/4S to play (six, 13+, two at most in partner's suit),
   five of the minor with three and 14+ (two and 17+), otherwise pass.
-
-Measured on 100,000 random deals (Random_Pavlicek_21GF, base
-bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
-together: the actor's contract errors +344 IMPs over 581 changed boards
-(halves +305 / +39, agree), distance from par +667. This module's calls: about +100 of it (3H-3S +20, 3H-4S +32,
-3NT +20, 3m new suits about +10).
+- 3C-4D and 3D-4C stay undefined (Rick, 2026-11-28). GIB and Brill play
+  them as natural and forcing; some partnerships play them as Kickback or
+  Redwood, keycard in the preempter's minor. No Brill robot bid them in
+  the field data.
 
 ## Sources
 
