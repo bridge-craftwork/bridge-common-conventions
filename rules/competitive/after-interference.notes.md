@@ -565,7 +565,7 @@ own opponents rarely raise or bid on over a negative double.
 | 2026-10-24 MP-strong 1 | 9.A863.AQ2.AQT97 | 1C (2S) X (3S) | P | 4H | 4H 12/14 |
 | 2026-11-17 IMP-strong 5 | K74.KJ96.AK72.A3 | 1D (1S) X (2C) | 3NT | 4H | 4H 13/19 |
 | 2026-11-16 IMP 2 | A876.K8.KQ8632.5 | 1D (1H) X (3D) | P | 3S | 3S 13/23 |
-| 2026-11-22 IMP 5 | T74.6.AJT.AKJT62 | 1C (1H) X (3H) | P | 4C | 4C 8, P 14 (4C best on DD) |
+| 2026-11-22 IMP 5 | T74.6.AJT.AKJT62 | 1C (1H) X (3H) | P | P | 4C 8, P 14 (4C best on DD; a 4C rule lost, below) |
 | 2026-10-13 MP-strong 3 | A942.Q.K7.AJT953 | 1C (1S) X (1N) | no rule | 2C | 2C 10/13 |
 | 2026-10-10 MP-strong 7 | A74.K53.J752.A97 | 1D (1S) X (2S) | 2NT | P | P 12/13 |
 
@@ -581,11 +581,17 @@ What changed, split by the level they bid to:
   read as 10-15 and the good hands passed. 3NT needs 14+ (partner's
   double here is 8+).
 - **Over their jump**: the major in support points, 14+ (GIB at
-  1D-1H-D-3D and 1C-1H-D-3H: 3S 15-17 total points), game with 17+; a
-  six-card suit with shortness in theirs and 13+ bids on.
+  1D-1H-D-3D and 1C-1H-D-3H: 3S 15-17 total points), so a 12-count with
+  a singleton names it.
 
-Measured on 100,000 random deals (21GF), see "Second calls: the
-measurement" in rebids.notes.md.
+Measured with the opener's rebids.bid changes on 100,000 random deals,
+see "Second calls in competition, the opener's side (2026-11-27)" in
+rebids.notes.md. From this module: the balanced minimum passing over
+their two-level bid +256 IMPs on the opener's contract errors, game in
+the major with 16+ over their three-level bid +61, game before notrump
+at the two level +30, the major in support points over their jump +21;
+dropped as losers over their jump: game in the major with 17+ (-13) and
+a six-card suit short in theirs (-10, the 2026-11-22 board).
 
 ## Sources
 
