@@ -99,12 +99,12 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 # two-level major is the forcing start); four of the other major and 3NT are
 # to play. Every style: the holes were the same in each.
 after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
-  3C  "Natural, forcing: 5+ clubs, 14+"     shows C>=5, hcp>=14, x<=2, C>=6 | hcp>=16
+  3C  "Natural, forcing: 5+ clubs, 17+"     shows C>=5, hcp>=17, x<=2
       sets  forcing=round
-  3D  "Natural, forcing: 5+ diamonds, 14+"  shows D>=5, hcp>=14, x<=2, D>=6 | hcp>=16
+  3D  "Natural, forcing: 5+ diamonds, 17+"  shows D>=5, hcp>=17, x<=2
       when  x is H | x is S
       sets  forcing=round
-  3H  "Natural, forcing: 5+ hearts, 14+"    shows H>=5, hcp>=14, x<=2, H>=6 | hcp>=16
+  3H  "Natural, forcing: 5+ hearts, 17+"    shows H>=5, hcp>=17, x<=2
       when  x is S
       sets  forcing=round
   3H  "Natural, game forcing: 6+ hearts, 20+"   shows H>=6, hcp>=20, x<=2
@@ -115,12 +115,14 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural
       sets  forcing=game
   3N  "To play: 16+, the side suits stopped"    shows hcp>=16, H<=1, S<=5, stop(S), stop(D), stop(C)
       when  x is H
+      priority 1
   3N  "To play: 16+, the side suits stopped"    shows hcp>=16, S<=1, H<=5, stop(H), stop(D), stop(C)
       when  x is S
-  4H  "To play: seven hearts"   shows H>=7, hcp=10..13, x<=2
+      priority 1
+  4H  "To play: seven hearts"   shows H>=7, top5(H)>=3, hcp=10..13, x<=1
       when  x is D | x is S
       priority 1
-  4S  "To play: seven spades"   shows S>=7, hcp=10..13, x<=2
+  4S  "To play: seven spades"   shows S>=7, top5(S)>=3, hcp=10..13, x<=1
       when  x is D | x is H
       priority 1
 
