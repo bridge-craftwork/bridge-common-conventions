@@ -1133,8 +1133,60 @@ which also covers calls no rule reads, such as Brill's artificial 3H
 spades and 3NT as 19-21 (its `/explain` on the board); not encoded yet,
 an open question for the Brill card.
 
+## Holes from the call grid (2026-11-28)
+
+Calls added where GIB and Brill both had a meaning and we had none:
+- after opener's 2NT (18-19): 1C-1D-2NT-3H/3S (four of the major, five
+  or more diamonds, forcing; GIB "5+ D, 4+ H"); three of opener's minor
+  (4+, slam interest; GIB "4+ C, 4+ H, forcing"); three of responder's
+  major with six or more and slam interest (four of it stays the plain
+  game);
+- after opener's 1NT: the jump to three of opener's minor invites with
+  five or more (GIB "invitational, 5+ in opener's minor");
+- after opener's rebid of his suit: a new suit below responder's suit
+  forces one round (1D-1S-2D-2H, 1C-1S-2C-2D; Brill daily 2026-11-24
+  MP-strong b2 went 1D-1S-2D-2H with no rule for opener), above it it is
+  a responder's reverse, game forcing (1C-1H-2C-2S; GIB "Responder
+  reverse, 5+ H, 4+ S, 13+");
+- after a 2/1 and opener's rebid of his suit, or his jump rebid: new
+  suits natural, game forcing (1H-2D-2H-3C: GIB "4+ C, 5+ D"), and the
+  minor raise (1D-2C-2D-3D). They rank below notrump and the major
+  game (priority -1): the old tests stand, and the new calls fill the
+  hands no rule took (a major's new suit needs shortness in opener's
+  suit or slam values).
+Opener's answers: rebids.notes.md. Opener's jump shift after a 2/1 and
+its answers need a real jump (`partner.jumped`): without it the answers
+caught 1S-2H-3C and lost 49 IMPs.
+
+Measurement (100,000 random deals, Random_Pavlicek_21GF, base
+`bottom-review` db07ca7 against this branch, all of it: these rules,
+rebids.bid's answers, the three-level fourth suit and Stayman's;
+`errors_diff.py`): 691 boards change; the actor's contract errors +304
+IMPs (+0.44 a board; halves +203 / +101, agree); distance from par
++232. Best: the three-level fourth suit (1H-1S-2D-3C, +46 over 129
+boards), the six-card major with slam interest over 2NT (1C-1S-2NT-3S
++58 over 13, 1D-1S-2NT-3S +38 over 16), Stayman's forcing raise (+38
+over 19) and splinter (+33 over 5), 1C-1D-2NT-3S (+28 over 30).
+
+**Follow-up problems for the higher levels** (Rick, 2026-11-28: a new
+call that loses because our follow-up bidding is weak stays at the
+standard value; the loss is recorded here, not hidden by a higher
+floor). Losing at the standard values, each against what we bid before:
+- 1C-1D-2NT-3H (four hearts, five diamonds) in place of 3NT: -32 IMPs
+  over 35 boards (3S there gains +28 over 30);
+- the forcing new suit after opener's rebid in place of 3NT: 1C-1S-2C-2H
+  -21 over 32, 1C-1H-2C-2D -21 over 11, 1C-1D-2C-2H -4 over 11;
+- Stayman's natural 3m (5+, 13+, GIB's value) in place of 3NT, 4NT and
+  6NT: about -110 over 75 boards in all (stayman.notes.md);
+- the forcing raise over 2NT-3C-3H (3S): -18 over 20;
+- opener's 5-5 jump shift in place of 2H (1S-2C-3H): -7 over 15.
+An earlier version had these ranked below notrump or with higher floors
+(+357 IMPs); they were set back to the standard values for this run.
+
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above (ticket b400, 2026-10-02: a major fit before 3NT) (the ranges and
   invitations 2026-09-22, the ladder catch-all 2026-09-27, the minor-fit
   stoppers 2026-09-25), and the tickets named there.

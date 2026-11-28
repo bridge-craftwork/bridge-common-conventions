@@ -42,6 +42,17 @@ after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z
       when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=round
       artificial
+  # The fourth suit at the three level (1H-1S-2D-3C, 1D-1S-2H-3C after a
+  # reverse, 1C-1S-2H-3D) is game forcing on every card that plays fourth
+  # suit forcing: below game there is no room for an invitation (call
+  # grid 2026-11-28: GIB "Fourth suit forcing, 13+ total points" at
+  # 1H-1S-2D-3C, 8+ HCP after a reverse; Brill's 4SF rule set reads it
+  # too). Standard practice.
+  cheapest(w)  "Fourth suit forcing at the three level: game values"  alert
+      shows points>=13 | (points>=10, partner.hcp.min>=16)
+      when  fsf_on, w is not x, w is not y, w is not z, cheapest_rank(w) >= 15, cheapest_rank(w) <= 17, !passed_hand
+      sets  ask=fsf(x, y, z, w), forcing=game
+      artificial
 
 # Opener describes, in this order: three cards in responder's suit, a
 # stopper in the fourth suit, a longer first suit, a five-card second
