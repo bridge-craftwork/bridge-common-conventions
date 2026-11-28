@@ -218,6 +218,7 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
 after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is natural, y is not x, y is not N
   2N  "Asks: how good is the weak two?"   alert
       shows hcp>=15, x>=2
+      when  y<=3                         # with four of theirs, the penalty double
       sets  forcing=round, ask=weak_two(x)
       artificial
   cheapest(S) "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
@@ -237,7 +238,7 @@ after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is
       sets  forcing=round
   # With four of theirs, the penalty double (penalty-doubles.bid).
   3N  "To play: 16+, a stopper in {y}"   shows hcp>=16, stop(y), S<=4 | x is S, H<=4 | x is H
-      when  y<=3
+      when  y<=3, x<=2 | x is D           # with a major fit, raise
       priority 1
 
 after 2x (2N) when weak_two_suit(x), x is not N, x is not C | two_c is natural

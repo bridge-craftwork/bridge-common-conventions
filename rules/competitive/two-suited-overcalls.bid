@@ -83,6 +83,7 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  djc_major   = competitive.direct_jump_cuebid_major
   param  djc_minor   = competitive.direct_jump_cuebid_minor
   param  ghestem     = competitive_bidding/ghestem default false
+  param  two_c       = two_level.two_clubs.meaning default strong
   param  sandwich    = competitive_bidding/sandwich_nt default false
 
 # Their opening, or their opening and 1NT response: the cue of opener's
@@ -1280,7 +1281,8 @@ after (3x) when nlm, x is not N, rho.hcp.max <= 12, rho.x>=5
 # with three-card support and 8+ HCP (or four trumps), else the cheapest
 # preference with three; an unknown suit is found by pass or correct;
 # 3NT with their suit held and no major fit.
-after (2x) 3x (P) | (2x) P (P) 3x (P) | (2x) P (3x) 4x (P) | (3x) 4x (P) when x is not N, mich_play | mich_minors | mich_quasi | mich_majors | nlm
+# Not over their strong 2♣: 3♣ there is a natural preempt (vs-preempts.bid).
+after (2x) 3x (P) | (2x) P (P) 3x (P) | (2x) P (3x) 4x (P) | (3x) 4x (P) when x is not N, x is not C | two_c is natural, mich_play | mich_minors | mich_quasi | mich_majors | nlm
   4H  "Game in hearts: four or more, or three and 8+ HCP"
       shows H>=3, hcp>=8 | H>=4
       prefer H + 0
