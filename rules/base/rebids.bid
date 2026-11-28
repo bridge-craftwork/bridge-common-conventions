@@ -825,11 +825,15 @@ after 1x (*) 1z (*) when they.bid, z is not x
       shows z>=4, tp(z)<=15
       when  partner.z>=4
       sets  trump=z, ask=signoff
-  jump(z) "Jump raise: four or more {z}, 16-18"
+  # Three of the suit, not `jump`: when their call has made 3z the
+  # cheapest raise, the jump is game (Rick, 2026-11-27; Brill 2026-11-10
+  # MP board 3, 4.AQT9.KJT32.KT4 over 1D (X) 1H (2S) bid 4H as "16-18";
+  # field 3H 16 of 19). There 3z holds the minimum and the 16-18 both.
+  3{z} "Raise to three: four or more {z}, 16-18"
       shows z>=4, tp(z)=16..18
       when  partner.z>=4, z is H | z is S
       sets  trump=z, ask=invite(z)
-  jump(z) "Jump raise: four or more {z}, 16+"
+  3{z} "Raise to three: four or more {z}, 16+"
       shows z>=4, tp(z)>=16
       when  partner.z>=4, z is C | z is D
       sets  trump=z
@@ -1211,6 +1215,14 @@ after 1x (*) 1N (*) when they.bid
       shows hcp>=18
       when  !lho.last=X                    # over an overcall: partner holds their suit
       priority -2
+  # Over a double partner's 1NT is 6-9 balanced and there is no suit to
+  # stop: 18+ with a long minor plays 3NT (Rick, 2026-11-27; Brill
+  # 2026-11-18 MP-strong board 2, K4.AQ7.AKJT42.J7 passed 1D (X) 1N (P);
+  # field 3NT 11 of 21; GIB's tree 3N 18-21).
+  3N  "Game: 18+ with a long minor"
+      shows hcp>=18, x>=6
+      when  lho.last=X, x is C | x is D
+      priority -2
   P   "No further bid"  priority -10
 
 # ── Partner redoubled ────────────────────────────────────────────────
@@ -1265,8 +1277,12 @@ after 1x (X) XX (*)
 # (full corpus, par / side): up to 18 -35 / +746, 13-18 +191 / +119,
 # 14-18 +529 / -1,504.
 after 1x (*) P (*) when they.bid, maybe lho.hcp<=14, maybe rho.hcp<=14
+  # No top (Rick, 2026-11-27; Brill 2026-11-16 MP-strong board 8,
+  # AKJ9653.A2.Q9.A9 passed 1S (X) P (3C): suit points 21 were above
+  # the old 18 and no rule bid; field 3S 8, 4S 7 of 18; GIB's tree 3S
+  # 15-22 total points).
   cheapest(x) "Rebids {x}: six or more, extras"
-      shows x>=6, suit_points=13..18
+      shows x>=6, suit_points>=13
       priority -1
 after 1x (*) P (*) when they.bid
   # Read as at most 17 declarer points (GIB's tree: 12-17 total points
