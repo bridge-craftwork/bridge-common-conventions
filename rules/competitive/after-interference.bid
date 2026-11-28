@@ -607,7 +607,9 @@ after 1x (2y) X (3z) when y is not x
 # The majors in support points (GIB's tree, 1D-1H-D-3D and 1C-1H-D-3H:
 # 3S 4+ spades, 15-17 total points): 2026-11-16 IMP board 2,
 # A876.K8.KQ8632.5 (12 HCP, a singleton), passed 1D (1H) X (3D); field
-# 3S 13 of 23. Four of the major is game with 17+.
+# 3S 13 of 23. Tried and dropped on 100,000 random deals (2026-11-27):
+# game in the major with 17+ (-13 IMPs) and a six-card suit short in
+# theirs (2026-11-22 IMP board 5, T74.6.AJT.AKJT62, -10).
 after 1x (1y) X (3z) | 1x (1y) X (4z) | 1x (2y) X (4z) | 1x (3y) X (4z) when y is not x
   cheapest(S) "Four spades, 14+ total points"
       shows S>=4, tp(S)>=14
@@ -615,22 +617,9 @@ after 1x (1y) X (3z) | 1x (1y) X (4z) | 1x (2y) X (4z) | 1x (3y) X (4z) when y i
   cheapest(H) "Four hearts, 14+ total points"
       shows H>=4, tp(H)>=14
       when  x is not H, y is not H
-  4S  "Game: four spades, 17+"
-      shows S>=4, tp(S)>=17
-      when  x is not S, y is not S
-      priority 1
-  4H  "Game: four hearts, 17+"
-      shows H>=4, tp(H)>=17
-      when  x is not H, y is not H
-      priority 1
   cheapest(N) "13+ balanced with a stopper in {y}"
       shows balanced, hcp>=13
       when  stop(y)
-  # A six-card suit with shortness in theirs (2026-11-22 IMP board 5:
-  # T74.6.AJT.AKJT62 over 1C (1H) X (3H); field 4C 8, pass 14, but 4C
-  # best on double dummy).
-  cheapest(x) "Six or more {x}, 13+, short in {y}"
-      shows x>=6, hcp>=13, y<=1
   P   "No further bid"  priority -10
 
 # ── Fallback: a player on the opening side who passed last time ──────
