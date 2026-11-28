@@ -626,6 +626,8 @@ cue bidder go on as after the direct cue bid. GIB "Michaels -- 5+ !H;
 5+ !S; 9+ total points; forcing"; Brill "MichaelsCuebidMinor: 5-5 in
 Majors".
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): counted with the pass-out seat in balancing.notes.md (+138 over 438 boards).
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump

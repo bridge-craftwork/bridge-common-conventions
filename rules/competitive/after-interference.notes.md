@@ -622,6 +622,8 @@ HCP (six-card hands double or bid the two-level suit, as BBA does). GIB
 reads these as strong ("Free bid, 15+") and Brill as natural; with a
 strong hand we bid the forcing new suit.
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): responder after their double: -59 IMPs over 273 boards, the two-level free bids losing (1♠ (X) 2♥ -39 over 26, 1♥ (X) 2♣ -36 over 32, 1♥ (X) 2♦ -22 over 23; 1♠ (X) 2♦ +25 over 32): a question for Rick (GIB's free bid is 9-11 total points, ours 6-10). Responder after their overcall (the three-level weak jump): +13 over 92.
+
 ## Over their four-level jump: responder's own suit (2026-11-28)
 
 The coordinator's request from the comp-doubles branch: over 1x (4y)

@@ -252,6 +252,8 @@ Opening", "Balancing 1N: Strong rebiddable, 14-16 totalpoints". The
 cue bid is Michaels (two-suited-overcalls.bid). 3NT and the jump to three
 of their suit stay undefined (nobody names them).
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): the pass-out seat, with Michaels: +138 IMPs over 438 boards (1♦ P P 2♦ +41 over 6; 1♦ P P 2♠/2♥ +19/+28).
+
 ## Sources
 
 - **Rick's rulings:** follow BBA's meanings, which are the usual lighter

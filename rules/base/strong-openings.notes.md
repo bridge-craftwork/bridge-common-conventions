@@ -318,6 +318,8 @@ Open: opener's later calls after responder's positive over interference
 use the uncontested and generic rules only; their raise of their
 overcall after our positive is not written.
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): our 2♣ interfered: +7 IMPs over 2 boards (rare on random deals: the opponents seldom overcall a strong 2♣).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

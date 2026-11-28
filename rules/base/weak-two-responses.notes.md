@@ -515,6 +515,8 @@ over a pass:
 Left: X of their 2NT (the comp-doubles branch) and of their 3NT; the cue
 bid of their suit; 4m.
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): our weak twos interfered: -143 IMPs over 141 boards (at the common floors, kept per Rick's 2026-11-28 ruling; the losses are spread: 2♥ (X) 2♠ -29 over 7, 2♠ (X) XX -20 over 4, 2♦ (2♥) 2♠ -18 over 7; follow-ups for the higher-level work). The first run had the 2NT ask and 3NT ahead of the penalty double and of the major raise; both now give way.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet

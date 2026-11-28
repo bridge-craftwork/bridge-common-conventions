@@ -266,6 +266,8 @@ X "6+ HCP; rebiddable !C; !CKQ"; Brill "Overcalling 2C Opener". 2NT and
 3NT stay undefined (nobody names them). Advancer raises by the law
 (total-tricks.bid).
 
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): over their 2♣: -21 IMPs over 290 boards. The first run lost 168 over 20 boards on 3♣: advancer read it as Michaels over a weak two (two-suited-overcalls.bid, now `x is not C` unless 2♣ is natural) and bid 4♥.
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
