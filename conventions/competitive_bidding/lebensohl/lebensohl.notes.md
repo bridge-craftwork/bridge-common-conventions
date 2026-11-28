@@ -26,12 +26,50 @@ Opener answers Stayman with the unbid four-card major, else 3NT (after
 the fast cue only with their suit stopped), else four of his longer
 minor; responder then bids five of it.
 
-Only a natural overcall (`rho.y>=4`, not both majors) gets Lebensohl.
-Their 2♣, their double and the conventional two-suiters keep the
-calls in nt-interference.bid.
+Only a natural overcall (`rho.y>=4`, not both majors) gets the full
+structure; both majors get the shorter one below (2026-11-28). Their
+2♣ and their double keep the calls in nt-interference.bid.
 
 Without the switch the natural structure stays (2NT invitational, 3NT
 any game): it was fitted to BBA on Basic-Bridge.
+
+## Over both majors (2026-11-28)
+
+Rick (2026-11-28): Lebensohl after interference over our 1NT on the
+Brill and 21GF-GIB cards, a setting elsewhere. Both cards already play
+it over a natural overcall; the hole the call grid found
+(docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, "Our 1NT and
+their 2♣ / 2♦") was their two-suiter in the majors (Cappelletti 2♦, DONT
+2♥), where only the values double, the forcing 3♣/3♦ and 3NT with both
+majors stopped existed (nt-interference.bid). It is under the same
+switch, `over_1nt_interference`: no new card field, since a new one needs
+a place in convention-card's card model and the 21GF-GIB card is a .bbsa
+("Lebensohl after 1NT = 1").
+
+| responder | meaning |
+|---|---|
+| X | values, 8+ (unchanged) |
+| 2NT | relay to 3♣: weak, six or more of a minor; pass or 3♦ to play |
+| 3♣/3♦ | natural, forcing to game (unchanged) |
+| 3♥ | game values, a heart stopper, no spade stopper and two or fewer spades |
+| 3♠ | the same with spades stopped, hearts not |
+| 3NT | game, both majors stopped (unchanged) |
+
+Opener after the cue: 3NT with the other major stopped, else four of
+his longer minor; responder raises to five with three cards. With three
+or more cards in the unstopped major the double stays: partner may
+double the major they run to.
+
+Deviations from Brill's `Lebensohl1N` (its /explain, cached):
+- Brill's 2NT is clubs only (6+, 5-8 HCP); ours either minor, 4-9 points.
+- Brill's cues are 9+ HCP with any shape; ours 10+ HCP (as the rest of
+  this module), two or fewer in the unstopped major, no six-card minor.
+- Brill reads 2♥/2♠ as game without a stopper (inferred, no rule set);
+  we leave them undefined.
+
+Over their 2♣ and their double the systems-on calls apply; Brill's
+Minor Stayman 2♠, minor transfers and 3-level splinters there are Brill
+card conventions, for the Brill-card round.
 
 ## Deviations
 
@@ -63,6 +101,9 @@ which is not Lebensohl.
   keeps the natural structure.
 
 ## Sources
+
+- Rick, 2026-11-28: Lebensohl on the Brill and 21GF-GIB cards (the call-grid fill-in).
+- Brill's `/explain` (Thorvald's public service), rule set `Lebensohl1N` over Cappelletti 2♦: the two-suiter structure above, with the deviations listed.
 
 - Larry Cohen, "Lebensohl", https://www.larryco.com/bridge-articles/lebensohl
   (slow shows, fast denies; the structure above).
