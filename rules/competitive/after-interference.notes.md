@@ -622,6 +622,15 @@ HCP (six-card hands double or bid the two-level suit, as BBA does). GIB
 reads these as strong ("Free bid, 15+") and Brill as natural; with a
 strong hand we bid the forcing new suit.
 
+## Over their four-level jump: responder's own suit (2026-11-28)
+
+The coordinator's request from the comp-doubles branch: over 1x (4y)
+responder had no natural call. A good six-card suit (two of the top
+three, or seven) with 8+ HCP now bids four of a major or five of a
+minor, to play, ahead of comp-doubles' DSI double (Rick, 2026-11-28:
+high-level doubles are do-something-intelligent, cooperative), which
+stays that branch's rule and keeps the other hands with values.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's

@@ -373,6 +373,31 @@ after 1x (X)
   P   "No suitable bid"  shows hcp+length_points<=9  priority -10
   P   "No suitable bid"  priority -20
 
+# ── Over their four-level jump: responder's own suit (2026-11-28) ────
+# 1♦ (4♣), (P) 1♦ (4♠): before, responder had no natural call, so a
+# long suit of his own doubled or passed. A good six-card suit (two of
+# the top three, or seven) and 8+ HCP bids it at the four or five level,
+# to play; it comes before the do-something-intelligent double of the
+# comp-doubles branch (8+ HCP, cooperative), which keeps the other
+# values hands. Raises of partner's suit are the law's (total-tricks.bid).
+after 1x (4y) when y is not x, y is not N
+  4H  "Natural: a good six or more hearts, to play"
+      shows H>=6, quality(H)>=good | H>=7, hcp>=8
+      when  x is not H, y is C | y is D
+      priority 2
+  4S  "Natural: a good six or more spades, to play"
+      shows S>=6, quality(S)>=good | S>=7, hcp>=8
+      when  x is not S, y is not S
+      priority 2
+  5C  "Natural: a good six or more clubs, to play"
+      shows C>=6, quality(C)>=good | C>=7, hcp>=8
+      when  x is not C, y is not C
+      priority 2
+  5D  "Natural: a good six or more diamonds, to play"
+      shows D>=6, quality(D)>=good | D>=7, hcp>=8
+      when  x is not D, y is not D
+      priority 2
+
 # ── More over their takeout double (call grid, 2026-11-28) ───────────
 # Before, these had no meaning. Standard practice, as GIB's tree and
 # Brill read them:
