@@ -83,6 +83,16 @@ and over our 1NT overcall BBA passes some 9-counts we take to game.
   clubs, 3♣ diamonds" (GIB/BBA's MSTandMSS combination); convention-card
   added `two_nt_three_c` and minor-transfers.bid owns the transfers.
 
+## Opener's 4m is never Minorwood (Rick, 2026-11-28)
+
+After 1NT-2S-3m-3M (responder short in M asks for a stopper), opener's
+4m says only "no stopper, play the minor". Rick: "this will never be a
+minorwood bid. 4NT by responder would be keycard here instead."
+Responder now asks with 4NT (when the card plays RKCB) or bids 6m with
+33 between the hands, else 5m. The general guard is slam-entry.bid
+`nt_opener_limited`, which keeps Minorwood and Kickback from reading an
+opener's 4m as an ask.
+
 ## Sources
 
 - Bridge Bum, "Minor Suit Stayman", https://www.bridgebum.com/minor_suit_stayman.php
@@ -93,3 +103,5 @@ and over our 1NT overcall BBA passes some 9-counts we take to game.
   conv-ab runs, 2026-10-07): opener's maximum jumps (4♣/4♦/3NT with
   17), responder's short major after the fit, keycard for the minor.
   Not in the cited Bridge Bum page.
+- **Rick's ruling (2026-11-28):** opener's 4m after responder shows
+  both minors chooses the minor; responder's 4NT is keycard.

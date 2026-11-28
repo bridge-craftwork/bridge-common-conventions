@@ -414,6 +414,17 @@ missing was the 2NT system's 4NT/6NT giving way to the transfer with a
 five-card major (two-nt-responses.notes.md, "With five, transfer
 first"). Over 2♣–2♦–3NT the transfers are Texas (texas-transfers.bid).
 
+## Opener accepts the mild slam try by a control bid (Rick, 2026-11-28)
+
+Over 1NT-2D-2H-4H (six hearts, mild slam interest, with Texas on)
+opener used to bid 4NT with a fit and a maximum. The notrump opener
+does not ask for keycards (Rick, 2026-11-28), so he accepts with the
+cheapest control bid above game (ace, king, singleton or void): over
+4H, 4S, 5C, 5D; over 4S, 5C, 5D, 5H. Responder asks with 4NT over 4S,
+and over a five-level control bid bids slam unless a suit opener
+skipped is uncontrolled in his own hand too (5M). Without a control
+to show opener passes.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -447,3 +458,6 @@ first"). Over 2♣–2♦–3NT the transfers are Texas (texas-transfers.bid).
   cited").
 - **Rick, 2026-11-07** (#85 follow-up): the invitation is the
   quantitative 4NT ("with 4NT").
+- **Rick's ruling (2026-11-28):** opener accepts the slam try by a
+  control bid, not 4NT; the control-bid structure above game is ours,
+  standard practice, not yet cited.

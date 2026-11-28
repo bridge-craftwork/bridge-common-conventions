@@ -1184,6 +1184,16 @@ An earlier version had these ranked below notrump or with higher floors
 (+357 IMPs); they were set back to the standard values for this run.
 
 
+## The forcing new suit gives way to NMF after a minor rebid (2026-11-28)
+
+With `new_minor_forcing:after_minor_rebid` (on wherever NMF is played,
+off on the Brill card) the forcing new suit below responder's major
+after 1m-1M-2m is off: the new minor is the game-forcing ask and 2H is
+natural and not forcing (new-minor-forcing.bid, Rick 2026-11-28). The
+grid-fill cases for 1D-1S-2D-2H and 1C-1S-2C-2D stay on the Brill card,
+where the treatment is off. Opener's answers in rebids.bid are gated
+the same way.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1266,3 +1276,5 @@ An earlier version had these ranked below notrump or with higher floors
   cited; writing the counts that way is our decision.
 - 1M-1NT-2NT continuations: standard practice, not yet cited; Rick's
   ruling of 2026-11-27; Brill daily 2026-11-24 MP-strong b6.
+- **Rick's ruling (2026-11-28):** NMF after a minor rebid
+  (new-minor-forcing.notes.md).

@@ -762,6 +762,21 @@ opener's 3x shortness (Jacoby_2N*, Splinters, Gavin_Strong_Splinter,
 DOPI_ROPI, Soloway, Tislevoll, ...); the bidding side's contract errors
 +24 (halves +7 / +17, agree), distance from par +16.
 
+## The notrump opener does not ask (Rick, 2026-11-28)
+
+`nt_opener_limited`: I opened, I have bid notrump naturally, and my
+shown HCP span three points or less, 21 at most (the 1NT and 2NT
+openings, the 1NT and 2NT rebids; not the 2C-2NT rebid). It is public,
+and it guards the general asks: rkcb-1430.bid's four 4NT blocks that
+choose (not the read-only one in competition), minorwood.bid and
+kickback.bid. Rick: "normally NT opener doesn't ask for keycards - their
+hand is so limited and responder's is not, so opener can cue bid but
+normally won't ask for keycards." It refines the 2026-11-24 ruling
+("the stronger hand asks"): with a limited opener, responder is the
+captain (2026-11-25). "Balanced" is not the test, because a 1NT opening
+may hold 5-4-2-2. Left alone: strong-openings.bid:222, a BBA-style rule
+for the 2C opener's 4NT after 2C-2M-2NT-3M, outside the definition.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -807,3 +822,5 @@ DOPI_ROPI, Soloway, Tislevoll, ...); the bidding side's contract errors
   opposite a shown shortness"; wasted honours opposite shortness as in
   splinters.notes.md (Wikipedia, "Splinter bid": "Axxx is ideal whereas
   KJ9x is almost worthless"); the thresholds are our corpus calibration.
+- **Rick's ruling (2026-11-28):** the notrump opener does not ask for
+  keycards.
