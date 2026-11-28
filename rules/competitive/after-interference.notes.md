@@ -551,6 +551,42 @@ fit-showing jumps: 369 boards changed, the acting side's contract errors
 most. Open: seven cards at the three level, as responses.bid's weak
 jump shifts ask.
 
+## Opener when they bid on over the negative double (Rick, 2026-11-27)
+
+Second calls in competition, the opener's side (Rick: "go" on the pass,
+2026-11-27). The Brill problem boards F1 (rusty-bidding-bot
+`docs/reviews/2026-11-27-brill-gaps.md`): seven boards, six at positions
+our self-play almost never reaches (0-5 of 100,000 boards), because our
+own opponents rarely raise or bid on over a negative double.
+
+| board | hand | auction | before | now | field |
+|---|---|---|---|---|---|
+| 2026-11-25 MP-strong 5 | .QT87.AKJ72.KQ42 | 1D (2S) X (3S) | P | 4H | 4H 24/24 |
+| 2026-10-24 MP-strong 1 | 9.A863.AQ2.AQT97 | 1C (2S) X (3S) | P | 4H | 4H 12/14 |
+| 2026-11-17 IMP-strong 5 | K74.KJ96.AK72.A3 | 1D (1S) X (2C) | 3NT | 4H | 4H 13/19 |
+| 2026-11-16 IMP 2 | A876.K8.KQ8632.5 | 1D (1H) X (3D) | P | 3S | 3S 13/23 |
+| 2026-11-22 IMP 5 | T74.6.AJT.AKJT62 | 1C (1H) X (3H) | P | 4C | 4C 8, P 14 (4C best on DD) |
+| 2026-10-13 MP-strong 3 | A942.Q.K7.AJT953 | 1C (1S) X (1N) | no rule | 2C | 2C 10/13 |
+| 2026-10-10 MP-strong 7 | A74.K53.J752.A97 | 1D (1S) X (2S) | 2NT | P | P 12/13 |
+
+What changed, split by the level they bid to:
+- **Two level** (and their 1NT, which had no rule): game in the
+  promised major with 19+ total points comes before the 18-19 notrump
+  jump. The balanced minimum passes: the 2NT rebid was 12-15, and GIB's
+  2NT at 1D-1S-D-2S is 19 HCP, invitational (pass 12-14 total points).
+  With a weak notrump the balanced 15-17 still bids it.
+- **Three level** (1x (2y) X (3z)): three of the major on a minimum,
+  four of it with 16+ (GIB at 1D-2S-D-3S: 4H 15+ HCP, 16-21 total
+  points). Before, the cheapest major was "minimum" at any level, so 4H
+  read as 10-15 and the good hands passed. 3NT needs 14+ (partner's
+  double here is 8+).
+- **Over their jump**: the major in support points, 14+ (GIB at
+  1D-1H-D-3D and 1C-1H-D-3H: 3S 15-17 total points), game with 17+; a
+  six-card suit with shortness in theirs and 13+ bids on.
+
+Measured on 100,000 random deals (21GF), see "Second calls: the
+measurement" in rebids.notes.md.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -589,3 +625,8 @@ jump shifts ask.
 - GIB's tree, the top 20,000 positions (2026-11-26; Rick 2026-11-25, BIDDING-MODEL 3.6): the negative double's shape shown and its minors clause, the cue raise's signoff top; Rick 2026-09-22 for "the minors".
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - Weak jump shifts over a double: the ACBL convention card's "Vs takeout double: jump shift" box; Brill's announcement "6+ H, 6-9 hcp" (Brill daily 2026-11-26 board 1) for the range; otherwise standard practice, not yet cited.
+- **Rick, 2026-11-27**: second calls in competition at the bottom first, on
+  the Brill problem boards (F1); GIB's tree (`gib_tree.py show`) at
+  1D-1S-D-2S, 1D-1S-D-2C, 1C-1S-D-1N, 1D-2S-D-3S, 1D-1H-D-3D, 1C-1H-D-3H
+  for the ranges, as a check; the field's calls at each board
+  (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`).

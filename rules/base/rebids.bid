@@ -1277,12 +1277,18 @@ after 1x (X) XX (*)
 # (full corpus, par / side): up to 18 -35 / +746, 13-18 +191 / +119,
 # 14-18 +529 / -1,504.
 after 1x (*) P (*) when they.bid, maybe lho.hcp<=14, maybe rho.hcp<=14
-  # No top (Rick, 2026-11-27; Brill 2026-11-16 MP-strong board 8,
-  # AKJ9653.A2.Q9.A9 passed 1S (X) P (3C): suit points 21 were above
-  # the old 18 and no rule bid; field 3S 8, 4S 7 of 18; GIB's tree 3S
-  # 15-22 total points).
   cheapest(x) "Rebids {x}: six or more, extras"
-      shows x>=6, suit_points>=13
+      shows x>=6, suit_points=13..18
+      priority -1
+  # A major with 19+ bids the game (Rick, 2026-11-27; Brill 2026-11-16
+  # MP-strong board 8, AKJ9653.A2.Q9.A9 passed 1S (X) P (3C): suit
+  # points 21 were above the 18 and no rule bid; field 3S 8, 4S 7 of 18;
+  # GIB's tree 3S 15-22 total points). Not a minor: with no top there
+  # the 19+ minors lost 130 IMPs on 100,000 random deals, bidding on
+  # over their 2NT and their game tries.
+  4{x} "Game: six or more {x}, 19+"
+      shows x>=6, suit_points>=19
+      when  x is H | x is S
       priority -1
 after 1x (*) P (*) when they.bid
   # Read as at most 17 declarer points (GIB's tree: 12-17 total points
