@@ -54,10 +54,6 @@ module control-bids "Control bids before the keycard ask"
 #
 # ── Opening the dialogue ──────────────────────────────────────────────
 #
-# The notrump opener control-bids even with every side suit covered:
-# he does not ask for keycards (slam-entry.bid `nt_opener_limited`,
-# Rick 2026-11-28), so the control bid is his only slam move.
-#
 # The values are the ask's own (slam-catch.notes.md): 33 support points
 # between us, or 18 of my own facing a game force. What sends the hand
 # here rather than straight to 4NT is a side suit I cannot control.
@@ -65,28 +61,28 @@ module control-bids "Control bids before the keycard ask"
 when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.forcing = game
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
-      when  slam_values, side_suit_uncontrolled | nt_opener_limited, controlled(C), denials_promised
+      when  slam_values, side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control
       artificial
       prefer 0 - cheapest_rank(C)
       priority 12
   cheapest(D)  "Control bid in ♦"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
-      when  slam_values, side_suit_uncontrolled | nt_opener_limited, controlled(D), denials_promised
+      when  slam_values, side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control
       artificial
       prefer 0 - cheapest_rank(D)
       priority 12
   cheapest(H)  "Control bid in ♥"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
-      when  slam_values, side_suit_uncontrolled | nt_opener_limited, controlled(H), denials_promised
+      when  slam_values, side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control
       artificial
       prefer 0 - cheapest_rank(H)
       priority 12
   cheapest(S)  "Control bid in ♠"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
-      when  slam_values, side_suit_uncontrolled | nt_opener_limited, controlled(S), denials_promised
+      when  slam_values, side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control
       artificial
       prefer 0 - cheapest_rank(S)
@@ -99,28 +95,28 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.
 when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round)
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
-      when  slam_values_limited, side_suit_uncontrolled | nt_opener_limited, controlled(C), denials_promised
+      when  slam_values_limited, side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(C)
       priority 12
   cheapest(D)  "Control bid in ♦"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
-      when  slam_values_limited, side_suit_uncontrolled | nt_opener_limited, controlled(D), denials_promised
+      when  slam_values_limited, side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(D)
       priority 12
   cheapest(H)  "Control bid in ♥"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
-      when  slam_values_limited, side_suit_uncontrolled | nt_opener_limited, controlled(H), denials_promised
+      when  slam_values_limited, side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(H)
       priority 12
   cheapest(S)  "Control bid in ♠"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
-      when  slam_values_limited, side_suit_uncontrolled | nt_opener_limited, controlled(S), denials_promised
+      when  slam_values_limited, side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(S)
