@@ -633,6 +633,29 @@ minor, to play, ahead of comp-doubles' DSI double (Rick, 2026-11-28:
 high-level doubles are do-something-intelligent, cooperative), which
 stays that branch's rule and keeps the other hands with values.
 
+## Rick's rulings on the free bid and the splinter (2026-11-28)
+
+- The two-level free bid over their double of our opening (1♠ (X) 2♥ and
+  the like) is GIB's 9-11 total points, not our 6-10: the gap is more
+  than a point, and 6-10 lost 59 IMPs over 273 boards on random deals.
+  It ranks below the redouble, as before: 10+ with 8 HCP still
+  redoubles, so the free bid takes 9-11 with fewer than 8 HCP or 9 total
+  points; 6-8 with a long suit passes or makes the weak jump. Ranked
+  above the redouble it lost 101 IMPs over 239 boards (halves -42 / -59)
+  against bottom-review 83c9b2b: the 10-11 hands that bid 2♣/2♦/2♥
+  instead of redoubling lost 133, the 6-8 hands that now pass gained.
+  As written (below the redouble): +28 IMPs on the acting side's
+  contract errors over 147 boards (halves +5 / +23, agree; distance from
+  par -14), against bottom-review 83c9b2b on 100,000 random deals. The
+  Brill-card splinter does not reach the random deals (21GF cards).
+- On the Brill card the double jump in a new suit over their double of
+  our major (1♥ (X) 3♠, 4♣, 4♦; 1♠ (X) 4♣, 4♦, 4♥) is a splinter: four or
+  more trumps, a singleton or void, 10-15 HCP, forcing to game; opener
+  bids game unless the slam rules take over. Elsewhere 1♥ (X) 3♠ stays
+  GIB's preempt.
+- 2NT stays the ask over their overcall of our weak two, and the weak-two
+  family keeps the common floors (weak-two-responses.notes.md).
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's

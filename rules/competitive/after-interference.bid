@@ -402,9 +402,13 @@ after 1x (4y) when y is not x, y is not N
 # Before, these had no meaning. Standard practice, as GIB's tree and
 # Brill read them:
 # - a two-level new suit without a jump: a free bid, not forcing, a good
-#   five-card suit or six and 6-10 total points, short in partner's
+#   five-card suit or six and 9-11 total points, short in partner's
 #   major (GIB "Free bid; new suit: rebiddable, 9-11 total points",
-#   Brill "Responses to 1Ma-X: Free bid"; 10+ with 8 HCP redoubles first);
+#   Brill "Responses to 1Ma-X: Free bid"). GIB's range on Rick's ruling
+#   of 2026-11-28 (ours was 6-10 and lost 59 IMPs on random deals; the
+#   gap is more than a point); below the redouble, which keeps 10+ with
+#   8 HCP (ranked above it, the free bid lost 101 IMPs over 239 boards,
+#   halves agreeing, notes);
 # - 2NT over a minor: Truscott, a limit raise or better with five or more
 #   (`competitive_bidding/jordan_2nt:over_minor`; the Brill card plays it,
 #   Brill "TruscottMinor, 10+ hcp, 5+"; GIB 11+ total points);
@@ -412,19 +416,20 @@ after 1x (4y) when y is not x, y is not N
 #   (GIB "5+; 9- HCP"; Brill "Good suit, 7-10 hcp"; with five, BBA
 #   raises to two: after-interference.test), as over an overcall;
 # - a double jump in a new suit: a preempt, seven cards (GIB "Preempt --
-#   7+, 7- HCP", Brill "7+, 6-9 hcp"); 1♥ (X) 3♠ is Brill's splinter,
-#   played here as GIB's preempt (notes);
+#   7+, 7- HCP", Brill "7+, 6-9 hcp"). Over a major on the Brill card the
+#   double jump is a splinter instead (Brill "Splinter, 4+ H, 0-1 S";
+#   Rick 2026-11-28: the Brill card only, preempts elsewhere): below;
 # - 3NT: to play, 13-15 balanced with no fit (GIB "14-21 HCP"; Brill
 #   "Nat"), above the redouble.
 after 1x (X) when !tfr | x is C | x is D
-  2C  "Free bid: a good five or more clubs, 6-10, not forcing"
-      shows C>=5, quality(C)>=good | C>=6, hcp+length_points=6..10, x<=2 | x is D
+  2C  "Free bid: a good five or more clubs, 9-11, not forcing"
+      shows C>=5, quality(C)>=good | C>=6, hcp+length_points=9..11, x<=2 | x is D
       when  x is not C
-  2D  "Free bid: a good five or more diamonds, 6-10, not forcing"
-      shows D>=5, quality(D)>=good | D>=6, hcp+length_points=6..10, x<=2
+  2D  "Free bid: a good five or more diamonds, 9-11, not forcing"
+      shows D>=5, quality(D)>=good | D>=6, hcp+length_points=9..11, x<=2
       when  x is H | x is S
-  2H  "Free bid: a good five or more hearts, 6-10, not forcing"
-      shows H>=5, quality(H)>=good | H>=6, hcp+length_points=6..10, x<=2
+  2H  "Free bid: a good five or more hearts, 9-11, not forcing"
+      shows H>=5, quality(H)>=good | H>=6, hcp+length_points=9..11, x<=2
       when  x is S
   2N  "Truscott 2NT: limit raise or better, five or more {x}"
       alert  artificial
@@ -438,6 +443,7 @@ after 1x (X) when !tfr | x is C | x is D
   3S  "Preempt: seven or more spades, 5-9 HCP"
       shows S>=7, hcp=5..9
       when  x is C | x is D | x is H
+      when  x is not H | system is not brill
       priority 2
   3H  "Preempt: seven or more hearts, 5-9 HCP"
       shows H>=7, hcp=5..9, S<=3
@@ -451,6 +457,37 @@ after 1x (X) when !tfr | x is C | x is D
       shows balanced, hcp=13..15, S<=3 | x is S, H<=3 | x is H
       shows x<=2 | x is C | x is D
       priority 2
+
+# The Brill card: a double jump in a new suit over their double of our
+# major is a splinter: four or more trumps, a singleton or void there,
+# 10-15 HCP (Brill "Splinter: Splinter, 4+ H, 0-1 S"; Rick 2026-11-28,
+# the Brill card only). Opener bids game, or goes on by the slam rules.
+after 1M (X) when system is brill
+  3S  "Splinter: four or more {M}, a singleton or void in spades, 10-15"
+      alert  artificial
+      shows M>=4, S<=1, hcp=10..15
+      when  M is H
+      sets  trump=M, forcing=game
+      priority 2
+  4C  "Splinter: four or more {M}, a singleton or void in clubs, 10-15"
+      alert  artificial
+      shows M>=4, C<=1, hcp=10..15
+      sets  trump=M, forcing=game
+      priority 2
+  4D  "Splinter: four or more {M}, a singleton or void in diamonds, 10-15"
+      alert  artificial
+      shows M>=4, D<=1, hcp=10..15
+      sets  trump=M, forcing=game
+      priority 2
+  4H  "Splinter: four or more {M}, a singleton or void in hearts, 10-15"
+      alert  artificial
+      shows M>=4, H<=1, hcp=10..15
+      when  M is S
+      sets  trump=M, forcing=game
+      priority 2
+after 1M (X) 3S (P) | 1M (X) 4C (P) | 1M (X) 4D (P) | 1M (X) 4H (P) when system is brill
+  4{M} "Game: no slam interest"
+      priority -1
 
 # Opener after the free bid: pass, or raise with three and extras.
 after 1x (X) 2z (P) when z is not x, !partner.jumped
