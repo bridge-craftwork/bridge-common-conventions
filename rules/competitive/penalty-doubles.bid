@@ -122,7 +122,11 @@ when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they
 # 2026-11-28: (P) 1S (2D) 2S (3D) 4S (5D) P (P) with KQ854.A85..KQJ94,
 # void in theirs: double, not 5S, with two aces missing and two heart
 # losers). The game bidder doubles on values alone, any holding in their
-# suit; partner may bid on with shape (below). It replaces the
+# suit; partner may bid on with shape (below). The floor is GIB's (Rick,
+# 2026-11-28; GIB's tree at P-1S-2D-2S-3D-4S-5D-P-P: double 18-21 HCP,
+# partner's 5S four trumps, pass three). The over-our-game double's
+# holding (two trumps, 12+ or 20 known) doubles here too: without it the
+# sacrifices it doubled went undoubled (-102 IMPs on 100,000 deals). It replaces the
 # over-our-game penalty double there (that one wants two trumps).
 define my_game_bid = me.last=4H | me.last=4S | me.last=5C | me.last=5D | me.last=5H | me.last=5S
 define sacrifice_round = passed_round, my_game_bid, they.level>=5
@@ -133,7 +137,7 @@ define sacrifice_round = passed_round, my_game_bid, they.level>=5
 define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
-      shows hcp>=12 | we.hcp.min>=20
+      shows hcp>=18 | (they.strain>=2, hcp>=12 | we.hcp.min>=20)
       shows !offence_hand
       sets  ask=dsi
       priority -5
@@ -146,14 +150,14 @@ when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
       when  me.last=4S
       priority -5
 
-# Partner bids on over the sacrifice double with shape: four of our
-# trumps and a void or singleton in theirs.
+# Partner bids on over the sacrifice double with four of our trumps
+# (GIB: 5S 4+ spades, pass 3).
 when asked dsi, rho.last=P, partner.last=X
-  5S  "Bids on: four or more trumps, short in their suit"
-      shows S>=4, they.strain<=1, partner.S.min>=5
+  5S  "Bids on: four or more trumps"
+      shows S>=4, partner.S.min>=5
       when  they.strain is not S
-  5H  "Bids on: four or more trumps, short in their suit"
-      shows H>=4, they.strain<=1, partner.H.min>=5
+  5H  "Bids on: four or more trumps"
+      shows H>=4, partner.H.min>=5
       when  they.strain is not H
 when asked dsi, rho.last=P
   P   "Leaves the double in"  priority -2
@@ -232,12 +236,13 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
       sets  ask=penalty
       priority -6
 # Their 2NT over partner's weak two: penalty, as over their suits (Rick,
-# 2026-11-28). The 2NT bidder has 15-18 and partner's suit stopped;
-# with 10 in my hand they hold about half the deck between them and
-# partner's suit is the lead (docs/reviews/2026-11-28-doubling.md on rbb:
-# 24 Brill-field positions, all down).
+# 2026-11-28), at GIB's floor: GIB's tree at P-2S-2N passes on 13 or
+# fewer total points, so the double is 14+ (its 2NT is 16-18). Rick
+# also wants a lighter double (10 HCP) when their announced 2NT is
+# weaker, as Brill's "best partscore" 2NT is (the Brill field: 24
+# positions, all down); the engine cannot see that yet (notes).
   X   "Penalty double of their notrump"
-      shows hcp>=10
+      shows hcp+length_points>=14
       when  they.strain is N, they.level=2
       sets  ask=penalty
       priority -6

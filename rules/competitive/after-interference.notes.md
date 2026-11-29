@@ -627,6 +627,21 @@ over our weak two loses (-183 over 120 boards). In self-play our own
 (2026-11-28): the floors stand for now; the self-play split is a
 question for him.
 
+**Superseded the same day: GIB's treatment** (Rick, 2026-11-28: use
+GIB's floors and meanings for the three doubles). GIB's tree
+(`gib_tree.py show`) at 1D-4C and P-1D-4S: the double is a "penalty
+double", 13+ HCP, 14+ total points, so it is now `ask=penalty` at those
+floors (the DSI wording and the 8 HCP floor above are history). After
+1D-4C-X-P GIB's opener bids 4H/4S with four, 5D with a strong six
+(15-22 total points), and passes otherwise; after P-1D-4S-X-P, 5H with
+biddable hearts, 5D with a strong suit. Opener's pulls follow that: a
+strong six of his own (quality good), an unbid major with four at the
+four level or five at the five; no shortness needed. comp-grid's
+natural 4M and 5m over the jump (merged from bottom-review 83c9b2b)
+rank ahead of the double.
+
+GIBMEAS
+
 ## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
 
 Over 1x (X), before: no two-level free bids, no 2NT over a minor, no

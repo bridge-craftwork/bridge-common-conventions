@@ -238,6 +238,12 @@ the double with seven hearts or a spade void, else sits. Brill daily
 2026-11-01 MP board 7: KJ5.95.A75.AK963 passed 4S out; the double
 scores 50% more on the replay.
 
+Superseded the same day by GIB's treatment (Rick, 2026-11-28): GIB's
+tree at 1N-P-4D-4S reads opener's double as a penalty double, 15-17
+balanced, and its 5H the same; responder (1N-P-4D-4S-X-P) passes with
+six hearts, bids 5H with seven, 4NT Blackwood with 17+. So the double is
+now `ask=penalty`; the 5H split and responder's pull stay.
+
 ## Sources
 
 - **The convention:** Texas transfers (4♦/4♥ over 1NT). Standard

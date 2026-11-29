@@ -181,20 +181,21 @@ when asked texas(S)
   4S  "Completes the transfer"
 
 # They bid over our Texas transfer and the completion is no longer
-# legal (1NT (P) 4D (4S)): opener's double is cooperative, "do something
-# intelligent" (DSI; Rick, 2026-11-28): values against their suit, no
-# great fit; partner bids on with shape. With three hearts and no more
-# than two spades opener bids the game himself.
+# legal (1NT (P) 4D (4S)): opener's double is for penalty, GIB's
+# treatment (Rick, 2026-11-28; GIB's tree at 1N-P-4D-4S: double, 15-17
+# balanced). GIB shows the same for 5H; here opener bids 5H with three
+# hearts and no more than two spades, and doubles otherwise. Responder
+# bids on with seven hearts (GIB: pass 6+, 5H 7+) or a spade void.
 when asked texas(H), rho.last=4S
   5H  "Three or more hearts, short in spades"
       shows H>=3, S<=2
       priority 1
-  X   "Cooperative double (DSI): defence in spades"
-      sets  ask=dsi
-when asked dsi, rho.last=P, partner.last=X, me.last=4D
+  X   "Penalty double"
+      sets  ask=penalty
+when asked penalty, rho.last=P, partner.last=X, me.last=4D, partner.opened
   5H  "Bids on: seven hearts or a spade void"
       shows H>=7 | S=0
-  P   "Leaves the cooperative double in"
+  P   "Leaves the double in"
       priority -2
 
 when answered texas(M)

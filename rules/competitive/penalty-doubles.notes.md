@@ -869,6 +869,40 @@ over our weak two loses (-183 over 120 boards). In self-play our own
 (2026-11-28): the floors stand for now; the self-play split is a
 question for him.
 
+### GIB's treatment (Rick, 2026-11-28, the same day)
+
+Rick: use GIB's floors and meanings for the three doubles; keep the
+freak-hand exclusion. GIB's tree (`gib_tree.py show`):
+
+- **P-2S-2N**: GIB's 2NT is 16-18 with a stopper; its double states
+  nothing, but pass is "13- total points", so the double is **14+ total
+  points** (`hcp+length_points>=14`). Rick also accepted a lighter
+  double (10 HCP) when their announced 2NT shows a weaker hand, such as
+  Brill's: Brill's `/explain` gives its 2NT over a weak two as "hcp >=
+  16 and hcp<= 18 and balish and stopper" or, as a fallback, "Inferred
+  (BestPartscore('N') and stopper)". **Not built: the engine cannot see
+  it.** A heard text that contradicts our reading (10-13) is ignored,
+  and the fallback text parses to nothing (`explain-auction --meanings
+  ... --heard-by S`), so no term distinguishes their weaker 2NT. It
+  needs an engine term for the heard range (for example the announced
+  HCP top even when it contradicts) or a card setting for the
+  opponents' style.
+- **The sacrifice, P-1S-2D-2S-3D-4S-5D-P-P**: GIB's double is 18-21
+  HCP (19-22 total points), the same as its 5S; partner's 5S shows four
+  trumps, pass three. Now **18+ HCP**, and partner bids on with four
+  trumps, shortness no longer needed. The over-our-game holding (two
+  trumps, 12+ or 20 known) still doubles: dropping it lost 102 IMPs of
+  doubling errors on 100,000 deals (22 sacrifices left undoubled). Rick's own example hand,
+  KQ854.A85..KQJ94 (15 HCP), is below GIB's floor and now passes: a
+  question for Rick.
+- **1NT (P) 4D (4S)**: GIB's double is a penalty double, 15-17
+  balanced, and its 5H the same; responder passes with six hearts, bids
+  5H with seven. Here `ask=penalty`; opener's 5H with three hearts and
+  two spades stays (GIB does not separate them).
+- The four-level jump: after-interference.notes.md.
+
+GIBMEAS
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
