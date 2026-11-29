@@ -644,6 +644,10 @@ stays that branch's rule and keeps the other hands with values.
   above the redouble it lost 101 IMPs over 239 boards (halves -42 / -59)
   against bottom-review 83c9b2b: the 10-11 hands that bid 2♣/2♦/2♥
   instead of redoubling lost 133, the 6-8 hands that now pass gained.
+  As written (below the redouble): +28 IMPs on the acting side's
+  contract errors over 147 boards (halves +5 / +23, agree; distance from
+  par -14), against bottom-review 83c9b2b on 100,000 random deals. The
+  Brill-card splinter does not reach the random deals (21GF cards).
 - On the Brill card the double jump in a new suit over their double of
   our major (1♥ (X) 3♠, 4♣, 4♦; 1♠ (X) 4♣, 4♦, 4♥) is a splinter: four or
   more trumps, a singleton or void, 10-15 HCP, forcing to game; opener
