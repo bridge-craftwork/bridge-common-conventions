@@ -192,11 +192,14 @@ define our_notrump = we.named(N) | !(maybe !partner.balanced) | !(maybe !shown.b
 # hand is narrowly limited and responder's is not, so responder is the
 # captain. Opener may control-bid; 4NT, Minorwood and Kickback are
 # responder's. The opener who has bid notrump naturally and is limited
-# to a range of three points or less, 21 at most: the 1NT and 2NT
-# openings and the 1NT and 2NT rebids (a 1NT opening may hold 5-4-2-2,
-# so "balanced" is not the test). Public, so opener's 4m or 4NT is
-# never read as the ask either.
-define nt_opener_limited = me.opened, me.named(N), shown.hcp.max - shown.hcp.min <= 3, shown.hcp.max <= 21
+# to a range of three points or less: the 1NT and 2NT openings, the 1NT
+# and 2NT rebids, and the 2C opener's notrump rebids over 2D or 2NT
+# (2C-2D-2NT 22-23, 2C-2D-3NT 24-27, 2C-2NT-3NT 22; extended by Rick,
+# 2026-11-28). After a positive response opener's notrump is 22 and up,
+# unlimited, so he may still ask. A 1NT opening may hold 5-4-2-2, so
+# "balanced" is not the test. Public, so opener's 4m or 4NT is never
+# read as the ask either.
+define nt_opener_limited = me.opened, me.named(N), shown.hcp.max - shown.hcp.min <= 3
 
 # Partner's last call was a natural bid in x.
 define last_suit(x) = partner_named(x), partner.x.min >= 2

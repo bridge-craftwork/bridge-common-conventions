@@ -146,3 +146,13 @@ N AK5.KQ54.A42.Q32      | 1NT P 2C P 2H P 3S P     | 4D     | a maximum: control
 N Q75.AKJ4.KQ2.A32      | 1NT P 2C P 2H P 3S P     | 4C     | a maximum: control bid, not 4NT
 N AK5.KQ54.Q42.QJ2      | 1NT P 2C P 2H P 3S P     | 4H     | both minors uncontrolled: game
 N Q75.AKJ4.KQ2.A32      | 1NT P 2C P 2H P 4C P     | 4D     | working values: control bid, not 4NT
+
+# The 2C opener's 22-23 2NT is limited too: no keycard ask (Rick,
+# 2026-11-28). With every side suit covered there is no control bid to
+# make, so he bids game; responder asks.
+card    21GF-DEFAULT
+dealer  N
+N AKQ5.KQ54.AQ2.K2      | 2C P 2D P 2NT P 3C P 3H P 3S P           | 4H | 2C-2D-2NT: no 4NT; everything covered: game
+N AKQ5.KQ54.AQ2.K2      | 2C P 2D P 2NT P 3C P 3H P 3S P 4C P 4D P | 4S | the dialogue goes on: no 4NT
+N A95.KQ54.A42.K32      | 1NT P 2C P 2H P 3S P                     | 4H | every suit covered, no 4NT: game
+N A95.KQ54.A42.K32      | 1NT P 2C P 2H P 3S P 4C P 4D P           | 4S | over partner's control bid: no 4NT

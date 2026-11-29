@@ -777,6 +777,33 @@ captain (2026-11-25). "Balanced" is not the test, because a 1NT opening
 may hold 5-4-2-2. Left alone: strong-openings.bid:222, a BBA-style rule
 for the 2C opener's 4NT after 2C-2M-2NT-3M, outside the definition.
 
+## The 2C opener's notrump rebids (Rick, 2026-11-28)
+
+Rick extended `nt_opener_limited` to the 2C opener's limited notrump
+rebids. The 21 HCP cap is gone, so the test is: I opened, bid notrump
+naturally, and my range spans three points or less. That covers
+2C-2D-2NT (22-23), 2C-2D-3NT (24-27 on 21GF, 24-25 on Brill) and
+2C-2NT-3NT (22). After a positive response (2C-2H-2NT, 2C-2S-2NT,
+2C-3C-3NT) opener's notrump reads 22-32, unlimited, so he may still ask.
+The 2C-2M-2NT-3M BBA-style 4NT (strong-openings.bid:222) is left as BBA
+plays it, under `general.style=bba` only.
+
+The 4NT asks inside the control dialogue (rkcb-1430.bid `asked
+control`, `answered control`) and Kickback's are guarded too, so
+responder asks.
+
+Measured on 100,000 random deals against the combined bottom-review
+(83c9b2b): the acting side's contract errors are -79 IMPs over 52
+boards (halves -70 / -9, agree), distance from par -72. The loss is
+opener's 4NT given up: 7 boards where opener now passes partner's 4S
+(-24), others where he signs off instead of asking. Kept as Rick's
+ruling; the follow-up (responder's asks after opener's control bids,
+and opener's moves above game) goes to the higher-level work.
+
+Tried and dropped: letting the notrump opener open the control-bid
+dialogue with every side suit covered (instead of 4NT). It cost another
+37 IMPs (-116 over 83 boards with it).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
