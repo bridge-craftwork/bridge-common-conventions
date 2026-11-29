@@ -71,3 +71,12 @@ S 5.KQJ986.432.432      | 2C P 2D P 3N P              | 4D  | default on: Texas
 card    21GF-DEFAULT bidding_conventions/texas:over_1nt=false bidding_conventions/texas:over_2nt=true
 S 82.KQJ974.Q92.53      | 2NT Pass            | 4D     | over 2NT: Texas
 S 82.KQJ974.K92.53      | 1NT Pass            | 2D     | over 1NT: no Texas, a Jacoby transfer
+
+# They bid over the Texas transfer (1NT (P) 4D (4S)): opener's double is
+# cooperative (DSI; Rick, 2026-11-28); partner bids on with shape.
+card    21GF-DEFAULT
+dealer  N
+N AQ3.K5.KQ94.AT83          | 1NT P 4D 4S     | X    | DSI: spade defence, two hearts
+N AQ.K54.KQ94.AT83          | 1NT P 4D 4S     | 5H   | three hearts, short in spades: game
+S 7.KQJ9832.84.J52          | 1NT P 4D 4S X P | 5H   | seven hearts: bids on
+S 72.KQJ983.84.J52          | 1NT P 4D 4S X P | P    | six hearts and two spades: leaves it in

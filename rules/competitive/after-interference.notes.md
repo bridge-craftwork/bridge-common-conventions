@@ -593,6 +593,66 @@ at the two level +30, the major in support points over their jump +21;
 dropped as losers over their jump: game in the major with 17+ (-13) and
 a six-card suit short in theirs (-10, the 2026-11-22 board).
 
+## The cooperative double of their four-level jump (Rick, 2026-11-28)
+
+Over `1x (4y)` responder had no rule at all but 4NT and 5NT (and 4M
+with a fit, total-tricks.bid), so every hand passed; the negative double
+stops at `1x (3y)`. Rick: high-level doubles here are DSI ("do
+something intelligent"): cooperative, showing values, partner may pull
+with shape; not penalty. Responder doubles with 8+ HCP (`ask=dsi`).
+Opener leaves it in, or bids on short in their suit (a singleton or
+void): six of his own suit (4M, or 5m), or a four-card unbid major at
+the four level. The measurement session's doubling study
+(rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, section 6):
+73 Brill-field positions where a known-17 double applies, 64 down, the
+field doubling 75-86%.
+
+Open: responder's natural bids over their four-level jump (4M with a
+long suit, 5m) are still missing, so a hand with a long suit of its own
+doubles or passes; that is the competitive grid's (comp-grid).
+
+Measured (2026-11-28, against bottom-review 17aacbf): the Brill replay
+(brill_replay.py, Brill card, every Rusty table to date) changed six
+boards, all gaining but the 6-6 freak before it bid on: IMP +32.0 over
+4 boards (the sacrifice double and partner's 5S pull +10.2, the DSI
+doubles of 1D (4C) +5.1 and (P) 1D (4S) +13.2, the freak's 5H +3.5),
+MP +97.9 points over 2 (opener's DSI double over Texas +50, the 2NT
+double +48). On 100,000 random deals (21GF, self-play) 215 boards
+changed: the actor's doubling errors -21 IMPs (halves -83 / +62,
+disagree), contract errors -28 (-6 / -22). By position: the sacrifice
+doubles and bids on gain (5x P P: +90 over 32 boards); the 2NT double
+over our weak two loses (-183 over 120 boards). In self-play our own
+2NT overcall makes doubled at 10 HCP 24 times in 41, at 11 12 in 28, at
+12+ 9 in 48; the Brill field's 2NT went down all 24 times. Rick
+(2026-11-28): the floors stand for now; the self-play split is a
+question for him.
+
+**Superseded the same day: GIB's treatment** (Rick, 2026-11-28: use
+GIB's floors and meanings for the three doubles). GIB's tree
+(`gib_tree.py show`) at 1D-4C and P-1D-4S: the double is a "penalty
+double", 13+ HCP, 14+ total points, so it is now `ask=penalty` at those
+floors (the DSI wording and the 8 HCP floor above are history). After
+1D-4C-X-P GIB's opener bids 4H/4S with four, 5D with a strong six
+(15-22 total points), and passes otherwise; after P-1D-4S-X-P, 5H with
+biddable hearts, 5D with a strong suit. Opener's pulls follow that: a
+strong six of his own (quality good), an unbid major with four at the
+four level or five at the five; no shortness needed. comp-grid's
+natural 4M and 5m over the jump (merged from bottom-review 83c9b2b)
+rank ahead of the double.
+
+Measured on GIB's floors (2026-11-28, against bottom-review 83c9b2b):
+100,000 random deals (21GF, self-play), 87 boards changed: the actor's
+doubling errors +183 IMPs (halves +79 / +104, agree), contract errors
+-60 (-41 / -19, agree; the bids on over the sacrifice double), distance
+from par -89. The 2NT double over our weak two now gains (+68 over 34
+boards; it lost 183 at 10 HCP). The Brill replay changed six boards:
+IMP +14.8 over 4 (the sacrifice double and 5S +10.2, the double of
+(P) 1D (4S) +13.2, the freak's 5H +3.5, and a loss of 12.1 on 2026-11-23
+IMP board 1, where opener pulled partner's double of 4H to 4S with
+four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
+double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
+is now below GIB's floor.
+
 ## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
 
 Over 1x (X), before: no two-level free bids, no 2NT over a minor, no
@@ -699,4 +759,9 @@ stays that branch's rule and keeps the other hands with values.
   1D-1S-D-2S, 1D-1S-D-2C, 1C-1S-D-1N, 1D-2S-D-3S, 1D-1H-D-3D, 1C-1H-D-3H
   for the ranges, as a check; the field's calls at each board
   (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`).
+- **Rick, 2026-11-28**: the DSI double of their four-level jump
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 1); the 8 HCP floor and opener's pulls are standard practice,
+  not yet cited, measured on the Brill replay and 100,000 random deals.
+
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

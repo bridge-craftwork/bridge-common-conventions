@@ -826,6 +826,94 @@ doubling IMPs on the corpus (the redoubler's AT7.AQ75.Q9.8762 over 2C
 and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
 (+3 / +17), contract +5, doubling +15, par +7.
 
+## Three missing doubles (Rick, 2026-11-28)
+
+From the measurement session's doubling study (rusty-bidding-bot
+`docs/reviews/2026-11-28-doubling.md`, section 6 and "Rick's rulings"):
+
+- **Their 2NT over partner's weak two** (`(P) 2S (2NT)`): penalty, as
+  over their suits. 10+ HCP. Before, "No further bid"
+  (vs-preempts.bid). The study: 24 Brill-field positions, all down.
+- **Their sacrifice over my game, passed round to me**
+  (`sacrifice_round`: I bid game, they bid at the five level, partner
+  and RHO passed). Rick: partner's pass is not forcing, and with
+  KQ854.A85..KQJ94 double is better than 5S (two aces missing, two
+  heart losers); the double keeps partner in the loop. So the game
+  bidder doubles on values alone (12+ HCP or 20 known), any holding in
+  their suit, and it replaces the over-our-game penalty double there
+  (which wanted two trumps). It sets `ask=dsi`: partner bids on with
+  four trumps and a singleton or void in theirs, otherwise sits.
+- **An all-offence hand bids on** over the sacrifice instead of
+  doubling (Rick, 2026-11-28, on AKQJ85.QT8732.5.-, Brill daily
+  2026-10-20 IMP board 4: "an all-offense hand and little defense"):
+  `offence_hand`, eleven or more cards in two suits (6-5, 6-6, 7-4) with
+  fewer than three quick tricks, bids five of our major. Rick: the floors
+  (8 / 10 / 12 or 20) stand for now.
+- The DSI double of their four-level jump over partner's opening is in
+  after-interference.bid, and opener's over their bid after our Texas
+  in texas-transfers.bid.
+
+Measured (2026-11-28, against bottom-review 17aacbf): the Brill replay
+(brill_replay.py, Brill card, every Rusty table to date) changed six
+boards, all gaining but the 6-6 freak before it bid on: IMP +32.0 over
+4 boards (the sacrifice double and partner's 5S pull +10.2, the DSI
+doubles of 1D (4C) +5.1 and (P) 1D (4S) +13.2, the freak's 5H +3.5),
+MP +97.9 points over 2 (opener's DSI double over Texas +50, the 2NT
+double +48). On 100,000 random deals (21GF, self-play) 215 boards
+changed: the actor's doubling errors -21 IMPs (halves -83 / +62,
+disagree), contract errors -28 (-6 / -22). By position: the sacrifice
+doubles and bids on gain (5x P P: +90 over 32 boards); the 2NT double
+over our weak two loses (-183 over 120 boards). In self-play our own
+2NT overcall makes doubled at 10 HCP 24 times in 41, at 11 12 in 28, at
+12+ 9 in 48; the Brill field's 2NT went down all 24 times. Rick
+(2026-11-28): the floors stand for now; the self-play split is a
+question for him.
+
+### GIB's treatment (Rick, 2026-11-28, the same day)
+
+Rick: use GIB's floors and meanings for the three doubles; keep the
+freak-hand exclusion. GIB's tree (`gib_tree.py show`):
+
+- **P-2S-2N**: GIB's 2NT is 16-18 with a stopper; its double states
+  nothing, but pass is "13- total points", so the double is **14+ total
+  points** (`hcp+length_points>=14`). Rick also accepted a lighter
+  double (10 HCP) when their announced 2NT shows a weaker hand, such as
+  Brill's: Brill's `/explain` gives its 2NT over a weak two as "hcp >=
+  16 and hcp<= 18 and balish and stopper" or, as a fallback, "Inferred
+  (BestPartscore('N') and stopper)". **Not built: the engine cannot see
+  it.** A heard text that contradicts our reading (10-13) is ignored,
+  and the fallback text parses to nothing (`explain-auction --meanings
+  ... --heard-by S`), so no term distinguishes their weaker 2NT. It
+  needs an engine term for the heard range (for example the announced
+  HCP top even when it contradicts) or a card setting for the
+  opponents' style.
+- **The sacrifice, P-1S-2D-2S-3D-4S-5D-P-P**: GIB's double is 18-21
+  HCP (19-22 total points), the same as its 5S; partner's 5S shows four
+  trumps, pass three. Now **18+ HCP**, and partner bids on with four
+  trumps, shortness no longer needed. The over-our-game holding (two
+  trumps, 12+ or 20 known) still doubles: dropping it lost 102 IMPs of
+  doubling errors on 100,000 deals (22 sacrifices left undoubled). Rick's own example hand,
+  KQ854.A85..KQJ94 (15 HCP), is below GIB's floor and now passes: a
+  question for Rick.
+- **1NT (P) 4D (4S)**: GIB's double is a penalty double, 15-17
+  balanced, and its 5H the same; responder passes with six hearts, bids
+  5H with seven. Here `ask=penalty`; opener's 5H with three hearts and
+  two spades stays (GIB does not separate them).
+- The four-level jump: after-interference.notes.md.
+
+Measured on GIB's floors (2026-11-28, against bottom-review 83c9b2b):
+100,000 random deals (21GF, self-play), 87 boards changed: the actor's
+doubling errors +183 IMPs (halves +79 / +104, agree), contract errors
+-60 (-41 / -19, agree; the bids on over the sacrifice double), distance
+from par -89. The 2NT double over our weak two now gains (+68 over 34
+boards; it lost 183 at 10 HCP). The Brill replay changed six boards:
+IMP +14.8 over 4 (the sacrifice double and 5S +10.2, the double of
+(P) 1D (4S) +13.2, the freak's 5H +3.5, and a loss of 12.1 on 2026-11-23
+IMP board 1, where opener pulled partner's double of 4H to 4S with
+four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
+double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
+is now below GIB's floor.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -884,3 +972,9 @@ and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
   a rescue is a new suit, not a raise; the big hand short in their
   suit with a long suit of its own bids it. Standard practice, not yet
   cited; the boards named above and the measurement there.
+- **Rick, 2026-11-28**: the penalty double of their 2NT over partner's
+  weak two and the cooperative double of their sacrifice
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 2 and 6); the thresholds (10 HCP; 12 or 20 known) are
+  standard practice, not yet cited, measured on the Brill replay and
+  100,000 random deals.
