@@ -5449,6 +5449,7 @@
    "style": {
     "kind": "enum",
     "label": "Bidding style",
+    "hidden": true,
     "options": [
      "standard",
      "bba"
@@ -6090,9 +6091,9 @@
     "label": "Major opening notes",
     "note": true
    },
-   "bergen_raises_notes": {
+   "other_responses": {
     "kind": "text",
-    "label": "Bergen raises notes",
+    "label": "Other responses",
     "note": true
    },
    "two_nt_response_forcing": {
@@ -13035,6 +13036,13 @@
     "other_conventions.kickback.play": "bidding_conventions/kickback",
     "vs_preempts.lebensohl_response": "competitive_bidding/lebensohl:after_weak_two_double",
     "vs_to_double.two_nt_raise_majors.limit_plus": "competitive_bidding/jordan_2nt:over_major"
+   }
+  },
+  "3.0-to-3.1": {
+   "from": "3.0",
+   "to": "3.1",
+   "rename": {
+    "major_openings.bergen_raises_notes": "major_openings.other_responses"
    }
   },
   "lesson-sets": {
