@@ -242,6 +242,40 @@ many positions: 2♥ 2♠ P -> 3♠ −43 on 34 boards, 2♠ P P -> 3♥ −35 o
 hedge, so the change is held out of bottom-review (reverted) until Rick
 rules again on the measurement; the hedge still applies at the three level.
 
+## The hedge in two weighted parts (Rick, 2026-11-28)
+
+Rick, on the −229 of the three-level change above: "there are two hedges
+for this - unfav vul and imps vs matchpoints. each should have some
+weight." The hedge is now two parts, each weighing 1 (`hedge_weight =
+unfavourable + imps` in total-tricks.bid). Unfavourable vulnerability
+pulls down, and IMP scoring pulls down where matchpoints push to
+compete. Before this ruling the file did not read the scoring.
+- Nine trumps in a major at the three level (when two of the suit is
+  gone) hedge only when both parts weigh in. Unfavourable at IMPs keeps
+  the old one level lower; unfavourable at matchpoints competes to 3M.
+- Elsewhere nothing changed: unfavourable alone hedges at the two and
+  four levels and in the minors, at either scoring. Extending the
+  weights there waits for a measurement.
+
+**Measured.**
+- IMP scoring: 30,000 of the random deals rescored as IMPs
+  (`Random_IMP_21GF`, base `bottom-review` 8d9852d). **0 boards
+  change.**
+- Matchpoints: the 100,000 random deals as they are, which are scored
+  at MP (`[Scoring "MP"]`, so the earlier −229 was already the
+  matchpoint case). 678 boards change; the actor's contract errors
+  −227 IMPs (halves +2 / −229, which disagree), distance from par as
+  before. Double dummy charges these competitive 3M calls; whether
+  matchpoint scoring would charge them the same way is not what this
+  yardstick measures.
+- Brill replay, the MP events (`brill_replay.py --card Brill.json`, 800
+  boards): one board changes, 2026-11-06 MP-strongest b2, where 3♥
+  pushed them to 3NT doubled, +17.6 MP%. The event average goes from
+  50.84% to 50.86%.
+- The motivating board, 1♦ 1♠ 2♦ 2♠ 3♦ with AQJ974.A3.T.J632, was the
+  IMP daily of 2026-10-16 (board 2), not an MP event. Under this ruling
+  it still passes there: unfavourable at IMPs is both hedges.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -269,3 +303,4 @@ rules again on the measurement; the hedge still applies at the three level.
   `probes/tools/errors_diff.py`.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
+- The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.
