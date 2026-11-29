@@ -277,6 +277,13 @@ same card field and default (`slam.cue_bids.style`,
 inference is unchanged; `bare_suits <= 1` would say the same but would
 add that denial, a change to measure on its own.
 
+## The notrump opener control-bids with everything covered (Rick, 2026-11-28)
+
+The notrump opener does not ask for keycards (slam-entry.bid
+`nt_opener_limited`), so a slam-going opener whose side suits are all
+controlled control-bids instead of going straight to 4NT. Other hands
+are unchanged. See slam-entry.notes.md.
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game
@@ -298,3 +305,4 @@ add that denial, a change to measure on its own.
 - **Where we differ:** BBA control-bids on far more hands, continues the
   ladder with a minimum, and sometimes bids on over game in the agreed
   suit ("Accepted differences from BBA").
+- **Rick's ruling (2026-11-28):** the notrump opener does not ask for keycards.

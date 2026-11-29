@@ -90,7 +90,7 @@ when kickback_on, we.trump is suit, asked control(t), trump is H
       artificial
       priority 11
 
-when kickback_on, we.trump is suit, answered control(t), partner.last = 4H, trump is H
+when kickback_on, we.trump is suit, answered control(t), partner.last = 4H, !nt_opener_limited, trump is H
   4S  "Kickback: keycard ask in ♥"  alert
       when  kb_room(H), all_covered_by_us
       sets  ask=kickback(trump)
