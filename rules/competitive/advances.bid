@@ -302,12 +302,48 @@ after (1x) 1y (P) 1z (P)
       priority -1
   1N  "11-14 balanced, {x} held"             shows balanced, hcp>=11, hcp<=14, stop(x), z<=3
   P   "No further bid"                  priority -5
-after (1x) 1y (P) 2z (P)
+after (1x) 1y (P) 2z (P) when z is not y, z is not x   # a raise or the cue bid is answered below / at the cue-bid answers
   3{z} "Four-card support"                   shows z>=4, hcp>=11
   2{y} "Six or more {y}"                     shows y>=6, z<=3
       when  y is not C
       priority -1
   P   "No further bid"                  priority -5
+# ── The overcaller after advancer's raise (competitive round, 2026-11-28)
+# Nothing was written: the overcaller passed every raise, game or not
+# (the Brill dailies' regret queue: P (1S) 2H (P) 3H (P) with
+# 2.KQJ652.KT5.A74 passed, the field bid 4H 7 of 13). Standard
+# practice, the opener's game try after a single raise: game needs
+# about 25 total points. Over the simple raise to two (8-11 total
+# points) a major bids game with 17+, invites with 15-16 (advancer
+# accepts with 10+); over the raise to three of a two-level overcall
+# (7-10, four trumps; the overcall 12-17) game from 15. The preemptive
+# jump raise (under 8, four or five trumps) is not invitational: game
+# only with 18+. A minor stays below game: notrump needs their suit
+# stopped and is not written. Not over their double or their 1NT
+# (redouble and 1NT are the opener's side's strength): there the try
+# and the game lost on random deals (notes).
+after (1x) 1y (P) 2y (P) | (1x) 1y (1z) 2y (P)
+  4{y} "Game: 17+ total points"                  shows hcp+length_points>=17
+      when  y is H | y is S
+  3{y} "Game try: 15-16 total points"            shows hcp+length_points=15..16
+      when  y is H | y is S
+      sets  ask=invite(y)
+  P   "Minimum overcall"                         shows hcp+length_points<=14
+      priority -5
+  P   "No further bid"                           priority -6
+after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
+  4{y} "Accepts: 10-11 total points"             shows hcp+length_points>=10
+      when  y is H | y is S
+      priority 1                                 # above the generic answer to a try, which reads the try's support points low
+  P   "Declines"                                 priority -5
+after (1x) 2y (P) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y is not S) | (x is D, y is C)
+  4{y} "Game: 15+ total points"                  shows hcp+length_points>=15
+  P   "No further bid"                           priority -5
+after (1x) 1y (P) 3y (P) when jump_raise is weak
+  4{y} "Game: 18+ total points"                  shows hcp+length_points>=18
+      when  y is H | y is S
+  P   "No further bid"                           priority -5
+
 # Over their 1NT response the six-card rebid only (Brill gaps F3,
 # 2026-10-22 MP-strong b6: 1♣ 1♥ 1NT 2♦ P with six hearts passed). The
 # raise of partner's suit with four lost there on random deals (-232

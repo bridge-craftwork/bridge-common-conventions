@@ -20,6 +20,8 @@ module responder-rebids "Responder's second call"
   skill  partnership_bidding/responders_rebid
   skill  bidding_conventions/fourth_suit_forcing
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
+  param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
+  param  nmfsys = general.system
   param  fsf = bidding_conventions/fourth_suit_forcing default false
   param  style = general.style
   param  inverted = bidding_conventions/inverted_minors default false
@@ -261,11 +263,15 @@ after 1m (P) 1y (P) 1N (P) when !tw(m), y is not m
 
 # After opener's rebid of his suit: a new suit is natural and forcing,
 # one round below responder's suit, game above it (a responder's
-# reverse). 1D-1S-2D-2H, 1C-1S-2C-2D, 1C-1H-2C-2S (Brill daily
+# reverse). With New Minor Forcing after a minor rebid
+# (`new_minor_forcing.after_minor_rebid`, Rick 2026-11-28) the new
+# minor is the game-forcing ask and a lower new suit is not forcing
+# after 1m-1M-2m (new-minor-forcing.bid). 1D-1S-2D-2H, 1C-1S-2C-2D, 1C-1H-2C-2S (Brill daily
 # 2026-11-24 MP-strong b2 went 1D-1S-2D-2H with no rule for opener).
 after 1x (P) 1y (P) 2x (P) when !tw(x)
   2z  "New suit: 4+ {z}, forcing"   shows z>=4, points>=11, y>=4
       when  z is not x, z is not y, cheapest_rank(z) < cheapest_rank(y)
+      when  !(nmf, nmfmr, nmfsys is not brill, x is C | x is D, y is H | y is S)   # NMF after a minor rebid: new-minor-forcing.bid
       sets  forcing=round
   2z  "Responder's reverse: 4+ {z}, 5+ {y}, game forcing"   shows z>=4, y>=5, points>=13
       when  z is not x, z is not y, cheapest_rank(z) > cheapest_rank(y)

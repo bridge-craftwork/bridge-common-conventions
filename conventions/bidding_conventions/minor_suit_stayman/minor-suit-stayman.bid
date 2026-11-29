@@ -78,9 +78,21 @@ after nt1_undoubled 2S (P) 3m (P) 3M (P)
   3N  "A stopper in {M}: game in notrump"    shows stop(M)
   4m  "No stopper in {M}"                    shows !stop(M)
       priority -1
+# Opener's 4m only chooses the minor (no stopper in {M}); it is never
+# Minorwood: the notrump opener does not ask for keycards. Responder,
+# the unlimited hand, asks with 4NT (Rick, 2026-11-28).
 after nt1_undoubled 2S (P) 3m (P) 3M (P) 4m (P)
+  4N  "Keycard ask in {m}"                   alert
+      when  rkcb
+      shows tp(m)>=33-partner.hcp.min
+      sets  trump=m, ask=keycards(m)
+      artificial
+      priority 1
+  6m  "Slam in the minor fit"                shows tp(m)>=33-partner.hcp.min
+      sets  trump=m
   5m  "Game in the minor fit"
       sets  trump=m
+      priority -1
 after nt1_undoubled 2S (P) 3m (P) 3M (P) 3N (P)
   P   "Game in notrump"
 after nt1_undoubled 2S (P) 4m (P)

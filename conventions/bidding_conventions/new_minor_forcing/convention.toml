@@ -23,6 +23,12 @@ label = "New minor forcing"
 default = true
 level = 5
 
+[treatments.after_minor_rebid]
+kind = "bool"
+label = "NMF after a minor rebid (1m-1M-2m): new minor GF, lower new suit not forcing"
+default = true
+level = 6
+
 [treatments.after_2nt_rebid]
 kind = "bool"
 label = "NMF after a 2NT rebid"

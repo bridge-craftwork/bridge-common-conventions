@@ -576,6 +576,17 @@ Test changed: Brill daily 2026-10-18 MP-strong b3 (1NT 2C 2S 4D, Brill's
 splinter) is now read as the splinter: opener, 16 working HCP, makes a
 control bid (control-bids.bid) instead of the plain 4S of 2026-11-27.
 
+## Opener does not ask for keycards (Rick, 2026-11-28)
+
+Over the forcing raise (1NT-2C-2H-3S, 1NT-2C-2S-3H) and the splinter
+(1NT-2C-2M-4m) opener bids game with a minimum or wasted values, and
+otherwise a control bid (control-bids.bid), never 4NT. Rick: "normally
+NT opener doesn't ask for keycards - their hand is so limited and
+responder's is not, so opener can cue bid but normally won't ask for
+keycards." The 4NT rules are gone; a game bid at priority -5 covers a
+hand with extras but no control bid to make (both minors uncontrolled).
+The general rule is slam-entry.bid `nt_opener_limited`.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -610,3 +621,5 @@ control bid (control-bids.bid) instead of the plain 4S of 2026-11-27.
   raise of partner's shown major agrees it), not yet cited.
 - Rick's ruling of 2026-11-27; Brill dailies 2026-10-18 MP-strong b3 and
   2026-11-07 MP-strong b7.
+- **Rick's ruling (2026-11-28):** the notrump opener does not ask for
+  keycards; he may control-bid.

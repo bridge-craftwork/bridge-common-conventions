@@ -501,33 +501,33 @@ when answered majors
       artificial
       priority 2
 
-# Opener over the forcing raise: game with a minimum, else keycard.
+# Opener over the forcing raise: game with a minimum; with more, a
+# control bid (control-bids.bid), never 4NT: the notrump opener does not
+# ask for keycards, responder does (Rick, 2026-11-28; slam-entry.bid
+# `nt_opener_limited`). Game also when no control bid applies.
 after 1N (P) 2C (P) 2H (P) 3S (P) | 2N (P) 3C (P) 3H (P) 3S (P)
   4H  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
       priority 1
-  4N  "Keycard ask in hearts"         shows hcp>=shown.hcp.min+2
-      sets  ask=keycards(trump)
-      artificial
+  4H  "Game: no control bid to make"
+      priority -5
 after 1N (P) 2C (P) 2S (P) 3H (P) | 2N (P) 3C (P) 3S (P) 3H (P)
   4S  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
       priority 1
-  4N  "Keycard ask in spades"         shows hcp>=shown.hcp.min+2
-      sets  ask=keycards(trump)
-      artificial
+  4S  "Game: no control bid to make"
+      priority -5
+
 # Opener over the splinter: game with values wasted opposite the
-# shortness, else keycard.
+# shortness; with working values, a control bid, never 4NT (as above).
 after 1N (P) 2C (P) 2H (P) 4y (P) when y is C | y is D
   4H  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
       priority 1
-  4N  "Keycard ask in hearts"         shows working_hcp>=15
-      sets  ask=keycards(trump)
-      artificial
+  4H  "Game: no control bid to make"
+      priority -5
 after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D
   4S  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
       priority 1
-  4N  "Keycard ask in spades"         shows working_hcp>=15
-      sets  ask=keycards(trump)
-      artificial
+  4S  "Game: no control bid to make"
+      priority -5
 
 # BBA: opener answers the raise in the fit with a maximum (17 counting
 # tens opposite 15-17), or one less with a fifth trump. Partner's range

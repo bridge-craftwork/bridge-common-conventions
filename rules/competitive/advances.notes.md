@@ -462,6 +462,41 @@ partner's raise (+289 on 461 boards), game opposite the jump advance
 (+34 on 5). The opponents' doubling errors worsen (-660): they fail to
 double our new competitive calls, which does not judge the call.
 
+## The overcaller after advancer's raise (competitive round, 2026-11-28)
+
+Rick ("start the competitive round", 2026-11-28). The Brill dailies'
+regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`)
+ranked the defending side's catch-all pass first: 209 decisions,
++133 IMPs against the field consensus. Most of them are structural
+holes. This section takes one family: the overcaller always passed
+partner's raise. P (1S) 2H (P) 3H (P) with 2.KQJ652.KT5.A74 passed,
+and the field bid 4H, 7 of 13. Worse, the rebid after partner's new
+suit, `(1x) 1y (P) 2z (P)`, matched z = y, so over the raise to two the
+overcaller bid 3y "four-card support" of its own suit with 11+ HCP.
+That section now excludes z = y and z = x.
+
+Added, standard practice (the opener's game try after a single raise;
+game needs about 25 total points):
+- over the raise to two (8-11), uncontested or over RHO's one-level
+  suit: a major bids game with 17+ total points and tries 3y with
+  15-16; advancer accepts with 10+ (priority over the generic answer to
+  a try, which reads the try's support points from 12);
+- over the raise to three of a simple two-level overcall (7-10, four
+  trumps): game from 15;
+- over the preemptive jump raise (under 8): game only with 18+.
+
+Left out because they lost: the same calls over RHO's double (the try
+cost 83 IMPs over 47 boards, 3H/4H another 62 over 22) and over RHO's
+1NT (-33 over 19).
+
+**Measured** (100,000 random deals, `Random_Pavlicek_21GF`, base
+`bottom-review` 17aacbf, `errors_diff.py`, the actor's contract errors),
+together with vs-preempts.bid's raised weak two: 347 boards change, the
+actor's contract errors **+738 IMPs** (halves +374 / +364), distance
+from par +514. This family's share is about +574. The largest gains
+are P 3S P -> 4S (+151, 39 boards), P 2S P 3S -> 4S (+120, 36) and
+3S -> P (+111, 85, the bug), and P 3H P -> 4H (+56, 27).
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -498,3 +533,4 @@ double our new competitive calls, which does not judge the call.
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
 - Advancing after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree for the ranges.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.

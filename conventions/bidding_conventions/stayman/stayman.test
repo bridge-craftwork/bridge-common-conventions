@@ -137,3 +137,12 @@ S Q2.K73.5.AQJ8642      | 1NT P 2C P 2D P       | 3C     | six clubs: natural, g
 S Q2.K73.J52.AQ864      | 1NT P 2C P 2D P       | 3C     | five clubs, 13 points: natural, game forcing (the standard value; Rick 2026-11-28)
 N KJ54.AQ5.QJ3.Q93      | 1NT P 2C P 2S P 3H P  | 4S     | opener over the forcing raise: a minimum signs off
 N KJ54.AQ5.AJ3.Q93      | 1NT P 2C P 2S P 3H P  | 4D     | a maximum cooperates: a control bid (control-bids.bid)
+
+# The notrump opener does not ask for keycards (Rick, 2026-11-28): over
+# the forcing raise and the splinter, a control bid or game.
+card    21GF-DEFAULT
+dealer  N
+N AK5.KQ54.A42.Q32      | 1NT P 2C P 2H P 3S P     | 4D     | a maximum: control bid, not 4NT
+N Q75.AKJ4.KQ2.A32      | 1NT P 2C P 2H P 3S P     | 4C     | a maximum: control bid, not 4NT
+N AK5.KQ54.Q42.QJ2      | 1NT P 2C P 2H P 3S P     | 4H     | both minors uncontrolled: game
+N Q75.AKJ4.KQ2.A32      | 1NT P 2C P 2H P 4C P     | 4D     | working values: control bid, not 4NT

@@ -65,7 +65,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 # bare suit goes to `control-bids.bid` first and comes back here only
 # once partner has shown a control.
 
-when rkcb, we.trump is suit, !minor_given_way, !asked, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
+when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
   4N  "Keycard ask in {trump}"
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
@@ -73,7 +73,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, we.forcing = none | we.fo
       artificial
       priority 1
 
-when rkcb, we.trump is suit, !minor_given_way, !asked, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
+when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
       when  slam_values  # 33 on partner's floor, or 18 of my own
       sets  ask=keycards(trump)
@@ -84,7 +84,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, we.forcing = game, !answe
 # the asks above never saw it. The ask agrees the major on the way.
 # Majors only for now: the sign-offs after an answer are awkward in a
 # minor.
-when rkcb, we.trump is none, !asked, !they.bid   # uncontested for now: in competition it cost
+when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontested for now: in competition it cost
   4N  "Keycard ask in ♠"
       when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
@@ -102,7 +102,7 @@ when rkcb, we.trump is none, !asked, !they.bid   # uncontested for now: in compe
 # (1H-1S-2H-4NT asks in hearts). The ask sets it as trump. The majors
 # agreed publicly, and partner's own six-card major, are the rules above.
 # The ask needs the fit and the values, as above.
-when rkcb, we.trump is none, !asked, !they.bid
+when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
   4N  "Keycard ask in ♠"
       when  kc_open(S), !shown_fit(S), !shown_fit(H), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)

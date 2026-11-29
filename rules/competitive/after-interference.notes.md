@@ -627,6 +627,46 @@ over our weak two loses (-183 over 120 boards). In self-play our own
 (2026-11-28): the floors stand for now; the self-play split is a
 question for him.
 
+## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
+
+Over 1x (X), before: no two-level free bids, no 2NT over a minor, no
+3m preempt, no double-jump preempts, no 3NT (63% of the calls through
+3NT). Now:
+
+- the two-level new suit without a jump: a free bid, not forcing, a good
+  five or six, 6-10 total points, short in partner's major (GIB "Free
+  bid; new suit -- 2- !S; rebiddable; 9-11 total points", Brill "Free
+  bid"; 10+ with 8 HCP redoubles first, as before). Opener passes or
+  raises with three and 15+.
+- 2NT over a minor: Truscott, five or more and 10+ HCP, when the card
+  plays `competitive_bidding/jordan_2nt:over_minor` or is the Brill card
+  (Brill "TruscottMinor, 10+ hcp, 5+"; GIB "Truscott -- 5+, 11+ total
+  points"). Opener 3NT with 15+ balanced, else three of the minor;
+  responder 3NT with 13+.
+- three of partner's minor: preemptive, six or more, under 8 (with five,
+  BBA's 2m stays: the 2026-09 test case).
+- double jumps in a new suit: a preempt, seven cards, 5-9 HCP. 1♥ (X) 3♠
+  is Brill's splinter; we play GIB's preempt (question for Rick).
+- 3NT: 13-15 balanced, no fit, above the redouble (GIB "14-21 HCP",
+  Brill "Nat").
+
+Over their one-level overcall, with `competitive.jump_shift_after_overcall`
+= weak, the jump to three in a new suit is weak too: seven cards, 3-8
+HCP (six-card hands double or bid the two-level suit, as BBA does). GIB
+reads these as strong ("Free bid, 15+") and Brill as natural; with a
+strong hand we bid the forcing new suit.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): responder after their double: -59 IMPs over 273 boards, the two-level free bids losing (1♠ (X) 2♥ -39 over 26, 1♥ (X) 2♣ -36 over 32, 1♥ (X) 2♦ -22 over 23; 1♠ (X) 2♦ +25 over 32): a question for Rick (GIB's free bid is 9-11 total points, ours 6-10). Responder after their overcall (the three-level weak jump): +13 over 92.
+
+## Over their four-level jump: responder's own suit (2026-11-28)
+
+The coordinator's request from the comp-doubles branch: over 1x (4y)
+responder had no natural call. A good six-card suit (two of the top
+three, or seven) with 8+ HCP now bids four of a major or five of a
+minor, to play, ahead of comp-doubles' DSI double (Rick, 2026-11-28:
+high-level doubles are do-something-intelligent, cooperative), which
+stays that branch's rule and keeps the other hands with values.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -674,3 +714,5 @@ question for him.
   (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
   rulings" 1); the 8 HCP floor and opener's pulls are standard practice,
   not yet cited, measured on the Brill replay and 100,000 random deals.
+
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
