@@ -239,7 +239,8 @@ change, the actor's contract errors **−229 IMPs** (halves +2 / −231,
 which disagree), distance from par +195. The losses are spread over
 many positions: 2♥ 2♠ P -> 3♠ −43 on 34 boards, 2♠ P P -> 3♥ −35 on 16,
 2♦ 2♥ P -> 3♥ −30 on 15, and smaller rows. The random deals keep the
-hedge; it stays in as ruled, with the result reported to Rick.
+hedge, so the change is held out of bottom-review (reverted) until Rick
+rules again on the measurement; the hedge still applies at the three level.
 
 ## Sources
 
