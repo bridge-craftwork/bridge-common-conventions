@@ -276,6 +276,7 @@ A setting has the attributes of a treatment, plus:
 | `plays` | For an `enum`: `{ option = ID }`. The card plays that convention while the setting holds that option. Kept only for the four settings that carry it today (three two-level openings and the 2/1 rebid style) until Phase 5 gives the openings a function |
 | `skill` | The ID the setting is taught under |
 | `aliases` | Older spellings that still load |
+| `option_labels` | For an `enum`: `{ option = "label" }`, how an editor names an option where its key says nothing to a player (`two_nt_three_c` is "2NT → ♣, 3♣ → ♦"). A label may change freely; the option may not |
 | `hidden` | `true` for a setting a bidding engine reads that people don't fill in (`general.style`, for A/B tests against BBA): a card holding it keeps it, but an editor doesn't offer it |
 
 Section names are names, not card positions. A card model maps each setting

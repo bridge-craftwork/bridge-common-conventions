@@ -31,6 +31,8 @@ Field attributes:
            A renamed field takes no alias: cards move to its new path by
            schema version (spec/migrations/, ADR-0002)
   desc     one-line description
+  option_labels  (kind = "enum") { option = "label" }: how an editor names
+           an option whose key says nothing to a player
   hidden   true for a setting an engine reads that people don't fill in
            (general.style): an editor doesn't offer it; a card keeps it
   note     true for free text written for people (a card's write-in lines:
