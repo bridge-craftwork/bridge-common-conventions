@@ -12,7 +12,16 @@
 # the time and four of a minor 73% (probes/tools/takeout_shape.py).
 # Elsewhere partner counts for what he has shown.
 #
-# At unfavourable vulnerability we hedge a trick: one level lower.
+# The hedge has two weighted parts (Rick, 2026-11-28: "there are two
+# hedges for this - unfav vul and imps vs matchpoints. each should have
+# some weight"): unfavourable vulnerability pulls down, and IMP scoring
+# pulls down where matchpoints push to compete. Each counts 1
+# (`hedge_weight`). Today a trick is taken off at unfavourable alone,
+# at every level and strain, except nine trumps in a major at the three
+# level, which need both parts: unfavourable at IMPs hedges, and
+# unfavourable at matchpoints competes to 3M. Favourable and equal
+# vulnerability never hedge, at either scoring. Before this ruling the
+# file did not read the scoring at all.
 #
 # Three rules, one per level: the doubler's bonus and the hedge are terms
 # in the count (a condition counts 1 when it holds). Until 2026-09-30 the
@@ -62,6 +71,9 @@ define weak_jump_raise(y) = y >= 5 | favourable
 define defending_named(x) = partner.named(x), lho.opened | rho.opened
 define lott_trumps(x) = we.fit(x).min + (!defending_named(x), doubler_four(x)) - unfavourable
 
+# The hedge's two parts, each weighing 1: vulnerability and scoring.
+define hedge_weight = unfavourable + imps
+
 # They are competing: the last bid or double at the table is theirs, made
 # over our side's last bid (RHO's call, or LHO's when partner and RHO have
 # both passed since). A lone overcall or opening that we have bid over,
@@ -84,6 +96,19 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       priority -4
   3x  "Competes: to play"
       shows lott_trumps(x) = 9
+      when  defending_named(x) | doubler_four(x) | !doubler_four(x)
+      when  partner.x>=3
+      shows hcp>=5, hcp+partner.hcp.min<=24
+      sets  ask=signoff
+      priority -4
+  # Nine trumps in a major at the three level: hedge only when both
+  # parts weigh in (unfavourable at IMPs). Unfavourable at matchpoints
+  # (weight 1) competes (Rick, 2026-11-28; the Brill MP daily, 1♦ 1♠
+  # 2♦ 2♠ 3♦ with AQJ974.A3.T.J632, the field bid 3♠ 10 tables, 4♠ 6).
+  # Only when two of the suit is gone: the two level keeps its hedge.
+  3x  "Competes: to play"
+      shows lott_trumps(x) = 8
+      when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 11
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
       shows hcp>=5, hcp+partner.hcp.min<=24
