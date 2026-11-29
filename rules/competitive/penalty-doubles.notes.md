@@ -901,7 +901,18 @@ freak-hand exclusion. GIB's tree (`gib_tree.py show`):
   two spades stays (GIB does not separate them).
 - The four-level jump: after-interference.notes.md.
 
-GIBMEAS
+Measured on GIB's floors (2026-11-28, against bottom-review 83c9b2b):
+100,000 random deals (21GF, self-play), 87 boards changed: the actor's
+doubling errors +183 IMPs (halves +79 / +104, agree), contract errors
+-60 (-41 / -19, agree; the bids on over the sacrifice double), distance
+from par -89. The 2NT double over our weak two now gains (+68 over 34
+boards; it lost 183 at 10 HCP). The Brill replay changed six boards:
+IMP +14.8 over 4 (the sacrifice double and 5S +10.2, the double of
+(P) 1D (4S) +13.2, the freak's 5H +3.5, and a loss of 12.1 on 2026-11-23
+IMP board 1, where opener pulled partner's double of 4H to 4S with
+four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
+double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
+is now below GIB's floor.
 
 ## Sources
 
