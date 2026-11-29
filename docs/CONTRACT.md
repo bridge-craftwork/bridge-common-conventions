@@ -276,6 +276,7 @@ A setting has the attributes of a treatment, plus:
 | `plays` | For an `enum`: `{ option = ID }`. The card plays that convention while the setting holds that option. Kept only for the four settings that carry it today (three two-level openings and the 2/1 rebid style) until Phase 5 gives the openings a function |
 | `skill` | The ID the setting is taught under |
 | `aliases` | Older spellings that still load |
+| `hidden` | `true` for a setting a bidding engine reads that people don't fill in (`general.style`, for A/B tests against BBA): a card holding it keeps it, but an editor doesn't offer it |
 
 Section names are names, not card positions. A card model maps each setting
 to wherever it prints it, or nowhere.
@@ -527,6 +528,10 @@ committed back to `main`.
 (several switches become one entry with a treatment per place),
 `[[function]]` (a setting's value becomes an entry) and `[alias]`.
 
+- `3.0-to-3.1.toml` renames settings (`[rename]`, old name to new). It is
+  a minor step: a reader of 3.0 still reads a 3.1 card, keeping the setting
+  it doesn't know, so `card_schema_version` stays 3. A card older than 3.0
+  is taken to 3.0 first, then renamed.
 - `lesson-sets.toml` is not a card schema step: its `[left]` table lists the
   IDs of the lesson sets that are no longer defined, each with its `name`,
   the collection it went `to`, its `lesson` there and what it `covers`. A

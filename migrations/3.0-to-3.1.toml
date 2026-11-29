@@ -1,0 +1,21 @@
+# Card schema 3.0 -> 3.1: settings renamed.
+#
+# Permanent once published: it is how cards, files and PDFs already in
+# people's hands keep loading. A minor step: a reader of 3.0 still reads a
+# 3.1 card, keeping a setting it doesn't know, and `card_schema_version` in
+# bridge-pack.toml stays 3.
+#
+# [rename]  "old setting" = "new setting": the value moves as it is. Names
+#           are settings' names, which are their paths under a schema 3
+#           card's `settings` (and the working form's dotted paths). A
+#           value already at the new name is kept, and the old one dropped.
+#           A card older than 3.0 is taken to 3.0 first (2-to-3.toml), then
+#           renamed.
+
+from = "3.0"
+to = "3.1"
+
+[rename]
+# It never held Bergen raises: it is the spare line for other responses,
+# where the ACBL New card and Bridgodex put them (Rick Wilson, 2026-11-28).
+"major_openings.bergen_raises_notes" = "major_openings.other_responses"

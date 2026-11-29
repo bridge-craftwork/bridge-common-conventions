@@ -301,7 +301,9 @@ module bergen "Bergen raises: four-card raises at the three level"
 - **D7. The level is stated twice.** Reverse Bergen's level 6 is on the
   variant's definition and on the parent's treatment.
 - **D8. Bergen's notes are a setting.** `major_openings.bergen_raises_notes`
-  sits outside the group.
+  sits outside the group. (It never held Bergen notes: card schema 3.1
+  renames it `major_openings.other_responses`, the spare line for other
+  responses.)
 
 ## 3. DONT
 

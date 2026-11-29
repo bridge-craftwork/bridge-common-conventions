@@ -17,7 +17,10 @@
 "jump_raise_after_overcall.inv"   = { kind = "bool", label = "Jump raise after overcall: invitational", level = 4, choice = "major_openings.jump_raise_after_overcall" }
 "jump_raise_after_overcall.force" = { kind = "bool", label = "Jump raise after overcall: forcing", level = 4, choice = "major_openings.jump_raise_after_overcall" }
 "notes"                    = { kind = "text", label = "Major opening notes", note = true }
-"bergen_raises_notes"      = { kind = "text", label = "Bergen raises notes", note = true }
+# Other responses to the opening, as a card's spare line has them (the
+# ACBL New card's second Other line, Bridgodex's "Other responses"). Named
+# `bergen_raises_notes` until card schema 3.1 (migrations/3.0-to-3.1.toml).
+"other_responses"          = { kind = "text", label = "Other responses", note = true }
 "two_nt_response_forcing"  = { kind = "bool", label = "1M–2NT forcing" }
 "two_nt_response_inv"      = { kind = "bool", label = "1M–2NT invitational" }
 "two_nt_response_range_min" = { kind = "int", label = "1M–2NT range: minimum", min = 0, max = 30 }
