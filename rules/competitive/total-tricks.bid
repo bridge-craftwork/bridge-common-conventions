@@ -12,8 +12,7 @@
 # the time and four of a minor 73% (probes/tools/takeout_shape.py).
 # Elsewhere partner counts for what he has shown.
 #
-# At unfavourable vulnerability we hedge a trick: one level lower,
-# except nine trumps in a major at the three level (Rick, 2026-11-28).
+# At unfavourable vulnerability we hedge a trick: one level lower.
 #
 # Three rules, one per level: the doubler's bonus and the hedge are terms
 # in the count (a condition counts 1 when it holds). Until 2026-09-30 the
@@ -85,19 +84,6 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       priority -4
   3x  "Competes: to play"
       shows lott_trumps(x) = 9
-      when  defending_named(x) | doubler_four(x) | !doubler_four(x)
-      when  partner.x>=3
-      shows hcp>=5, hcp+partner.hcp.min<=24
-      sets  ask=signoff
-      priority -4
-  # No hedge at the three level in a major (Rick, 2026-11-28): at
-  # unfavourable, nine trumps still compete to 3M when two of the suit
-  # is no longer there. The hedge stays at the two and four levels.
-  # Motive: 1♦ 1♠ 2♦ 2♠ 3♦ with AQJ974.A3.T.J632 passed in the Brill
-  # dailies; the field bid 3♠ (10 tables) or 4♠ (6).
-  3x  "Competes: to play"
-      shows lott_trumps(x) = 8
-      when  unfavourable, x is H | x is S, cheapest_rank(x) >= 11
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
       shows hcp>=5, hcp+partner.hcp.min<=24
