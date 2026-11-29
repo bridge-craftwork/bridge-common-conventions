@@ -223,6 +223,24 @@ broke `maximal-doubles.test` ("maximal doubles off: a minimum passes",
 because 3♠ would then be a game try), so it is left for the opener-side
 pass and Rick.
 
+## No hedge at the three level in a major (Rick, 2026-11-28)
+
+At unfavourable vulnerability the Law counts a trump fewer, so nine
+trumps competed only to the two level. When 2M was no longer available,
+the hand passed: 1♦ 1♠ 2♦ 2♠ 3♦ with AQJ974.A3.T.J632 in the Brill
+dailies, where the field bid 3♠ (10 tables) or 4♠ (6). Rick ruled to
+drop the hedge there: nine trumps in a major compete to 3M at
+unfavourable. The hedge stays at the two and four levels and in the
+minors.
+
+**Measured on its own** (100,000 random deals, base: bottom-review
+83c9b2b plus the both-majors double, `errors_diff.py`): 680 boards
+change, the actor's contract errors **−229 IMPs** (halves +2 / −231,
+which disagree), distance from par +195. The losses are spread over
+many positions: 2♥ 2♠ P -> 3♠ −43 on 34 boards, 2♠ P P -> 3♥ −35 on 16,
+2♦ 2♥ P -> 3♥ −30 on 15, and smaller rows. The random deals keep the
+hedge; it stays in as ruled, with the result reported to Rick.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -249,3 +267,4 @@ pass and Rick.
   the same; the variants in "Tried and not kept", by
   `probes/tools/errors_diff.py`.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).

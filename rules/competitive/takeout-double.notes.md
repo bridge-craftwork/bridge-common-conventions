@@ -416,7 +416,10 @@ ruled to keep it as the common treatment and to fix the follow-ups in
 the top work, under the common-floors ruling. The reading partner uses
 (the priority-1 rule) also allows it.
 
-MEASURE_A
+Measured again on comp-sellout2 (100,000 random deals, base `bottom-review`
+83c9b2b, `errors_diff.py`): 169 boards change, the actor's contract
+errors −41 IMPs (halves −23 / −18), distance from par +31. Over 1♦
+P -> X −52 on 82 boards; over 1♣ +10 on 83.
 
 ## Sources
 
