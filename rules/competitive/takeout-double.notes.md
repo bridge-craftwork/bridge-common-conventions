@@ -404,6 +404,20 @@ mentions stays. The doubler's call is X either way.
   six-card major with 18+ total points (1♣ X P 2♦ P with A.AKQ98765.K.J87:
   4♥; we bid 2♥, field 4♥).
 
+## Both majors over a minor (Rick, 2026-11-28)
+
+Over 1♣ or 1♦, four-four or better in the majors doubles even with a
+doubleton in the other minor (at most three of theirs). Before this the
+double needed three cards in every unbid suit, so AJ32.AQ86.42.Q87
+passed over 1♣. In the Brill dailies the field doubled it, 12 of 21
+tables. On 100,000 random deals (comp-sellout, base 17aacbf) it lost 48
+IMPs over 165 boards (over 1♦ −37 on 82, over 1♣ −11 on 83). Rick
+ruled to keep it as the common treatment and to fix the follow-ups in
+the top work, under the common-floors ruling. The reading partner uses
+(the priority-1 rule) also allows it.
+
+MEASURE_A
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -431,3 +445,4 @@ mentions stays. The doubler's call is X either way.
 - Rick, 2026-11-25: the power double converts when the doubler shows his own suit or notrump; 18+ for a suit (GIB 17+), 19-21 for notrump.
 - Rick, 2026-11-27 (Brill daily 2026-11-26 board 1): the doubler doubles again in the pass-out seat to show the other two suits. GIB's tree, P-1C-D-2H-P-P (archived), for the ranges. Advancer's answers and the notrump stopper rule: standard practice, not yet cited.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Both majors over a minor (2026-11-28): standard practice (Root, *Commonsense Bidding*; Bergen, *Points Schmoints*; not checked against the text here); Rick's ruling that day; the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).

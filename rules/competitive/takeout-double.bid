@@ -31,10 +31,20 @@ module takeout-double "Takeout doubles"
   param  nt_max = nt_overcalls.direct.range_max default 18
 
 # ── The double ───────────────────────────────────────────────────────
+# Over a minor, four-four or better in the majors doubles even with a
+# doubleton in the other minor (Rick, 2026-11-28: the common treatment,
+# kept although it lost 48 IMPs over 165 boards on random deals; its
+# follow-ups wait for the top work, the common-floors ruling). The
+# Brill dailies' field doubled Pass (1C) with AJ32.AQ86.42.Q87, 12 of
+# 21 tables. The majors are what advancer bids; the other minor is the
+# doubler's weakness. Standard practice: Root, Commonsense Bidding;
+# Bergen, Points Schmoints (not checked against the text here).
+define both_majors_over_minor(x) = x is C | x is D, S>=4, H>=4, x<=3
+
 after (1x)
   X   "Takeout: the unbid suits and 12+, or any 18+"
       shows hcp+length_points>=12
-      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1
+      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1 | both_majors_over_minor(x)
       # A queen or jack, alone, in a doubleton of their suit is marked
       # down: 12 with Qx or Jx there passes, 13 doubles. BBA does this at
       # every vulnerability (probes/td-1S-shape.toml; ticket b60); we only
@@ -49,7 +59,7 @@ after (1x)
 after (1x)
   X   "Takeout: the unbid suits and 12+"
       shows hcp+length_points>=12
-      shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
+      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | both_majors_over_minor(x)
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
       # Short in their suit, the normal takeout shape (GIB's tree: 2- in
       # their suit; Rick 2026-11-25, BIDDING-MODEL 3.6). A 4-3-3-3 with
