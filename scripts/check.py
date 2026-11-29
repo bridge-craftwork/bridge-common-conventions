@@ -301,6 +301,12 @@ class Pack:
                 for i in a.get("covers", []):
                     if i not in self.defs:
                         self.bad(f, f"{gone!r} covers {i!r}, which is not defined")
+            # A settings rename: from a name no longer defined to one that is.
+            for was, now in mig.get("rename", {}).items() if mig.get("from", "").startswith("3") else []:
+                if was in self.settings:
+                    self.bad(f.name, f"rename {was!r}: still a setting")
+                if now not in self.settings:
+                    self.bad(f.name, f"rename {was!r} to {now!r}, which is not a setting")
             if mig.get("to") != "3.0":
                 continue
             targets = list(mig.get("convention", {}).values()) + list(mig.get("treatment", {}).values())

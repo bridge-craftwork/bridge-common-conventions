@@ -527,6 +527,10 @@ committed back to `main`.
 (several switches become one entry with a treatment per place),
 `[[function]]` (a setting's value becomes an entry) and `[alias]`.
 
+- `3.0-to-3.1.toml` renames settings (`[rename]`, old name to new). It is
+  a minor step: a reader of 3.0 still reads a 3.1 card, keeping the setting
+  it doesn't know, so `card_schema_version` stays 3. A card older than 3.0
+  is taken to 3.0 first, then renamed.
 - `lesson-sets.toml` is not a card schema step: its `[left]` table lists the
   IDs of the lesson sets that are no longer defined, each with its `name`,
   the collection it went `to`, its `lesson` there and what it `covers`. A
