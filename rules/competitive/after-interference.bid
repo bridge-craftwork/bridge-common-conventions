@@ -406,8 +406,9 @@ after 1x (4y) when y is not x, y is not N
 #   major (GIB "Free bid; new suit: rebiddable, 9-11 total points",
 #   Brill "Responses to 1Ma-X: Free bid"). GIB's range on Rick's ruling
 #   of 2026-11-28 (ours was 6-10 and lost 59 IMPs on random deals; the
-#   gap is more than a point); above the redouble, which keeps 12+ and
-#   the hands without a good suit;
+#   gap is more than a point); below the redouble, which keeps 10+ with
+#   8 HCP (ranked above it, the free bid lost 101 IMPs over 239 boards,
+#   halves agreeing, notes);
 # - 2NT over a minor: Truscott, a limit raise or better with five or more
 #   (`competitive_bidding/jordan_2nt:over_minor`; the Brill card plays it,
 #   Brill "TruscottMinor, 10+ hcp, 5+"; GIB 11+ total points);
@@ -424,15 +425,12 @@ after 1x (X) when !tfr | x is C | x is D
   2C  "Free bid: a good five or more clubs, 9-11, not forcing"
       shows C>=5, quality(C)>=good | C>=6, hcp+length_points=9..11, x<=2 | x is D
       when  x is not C
-      priority 2
   2D  "Free bid: a good five or more diamonds, 9-11, not forcing"
       shows D>=5, quality(D)>=good | D>=6, hcp+length_points=9..11, x<=2
       when  x is H | x is S
-      priority 2
   2H  "Free bid: a good five or more hearts, 9-11, not forcing"
       shows H>=5, quality(H)>=good | H>=6, hcp+length_points=9..11, x<=2
       when  x is S
-      priority 2
   2N  "Truscott 2NT: limit raise or better, five or more {x}"
       alert  artificial
       shows x>=5, hcp>=10, S<=3, H<=3

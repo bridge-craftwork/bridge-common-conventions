@@ -638,8 +638,12 @@ stays that branch's rule and keeps the other hands with values.
 - The two-level free bid over their double of our opening (1♠ (X) 2♥ and
   the like) is GIB's 9-11 total points, not our 6-10: the gap is more
   than a point, and 6-10 lost 59 IMPs over 273 boards on random deals.
-  It ranks above the redouble (12+, or no good suit, redoubles); 6-8 with
-  a long suit passes or makes the weak jump.
+  It ranks below the redouble, as before: 10+ with 8 HCP still
+  redoubles, so the free bid takes 9-11 with fewer than 8 HCP or 9 total
+  points; 6-8 with a long suit passes or makes the weak jump. Ranked
+  above the redouble it lost 101 IMPs over 239 boards (halves -42 / -59)
+  against bottom-review 83c9b2b: the 10-11 hands that bid 2♣/2♦/2♥
+  instead of redoubling lost 133, the 6-8 hands that now pass gained.
 - On the Brill card the double jump in a new suit over their double of
   our major (1♥ (X) 3♠, 4♣, 4♦; 1♠ (X) 4♣, 4♦, 4♥) is a splinter: four or
   more trumps, a singleton or void, 10-15 HCP, forcing to game; opener
