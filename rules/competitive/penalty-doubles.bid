@@ -6,6 +6,13 @@ module penalty-doubles "Penalty doubles: they are too high"
   kind   judgement
   needs  base
   skill  competitive_bidding/penalty_doubles
+  param  dstyle = competitive.penalty_double_style default expert
+  param  system = general.system   # `brill`: the stricter doubles (below)
+
+# Expert-style doubles (Rick, 2026-11-30: tune Rusty's own doubling toward
+# the experts; the Brill card keeps the stricter doubles, which did better
+# against Brill in the 2026-11-28 field study).
+define expert_dbl = dstyle is expert, !(system is brill)
 
 # The contract is theirs and undoubled: RHO has just bid (direct), or LHO
 # bid and both partner and RHO have passed since (passed round to me).
@@ -117,6 +124,95 @@ when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they
       sets  ask=penalty
       priority -5
 
+# ── Expert-style doubles (Rick, 2026-11-30) ──────────────────────────
+# Rusty doubled their sacrifices and pushed contracts far less often than
+# expert players (rusty-bidding-bot docs/reviews/2026-11-30-expert-doubling.md,
+# section 3b: their game while we hold the balance, 33% against 58%;
+# their part scores the same, 22-25% against 24-27%; the pushed game, 2%
+# against 9%). Off on the Brill card (`expert_dbl`): Brill's bids over our
+# values make more often (the 2026-11-28 field study).
+#
+# E1, their game while the balance is ours (queue item 1): 21 known
+# between us, 10 in my hand and two quick tricks. (19 known and 8 HCP
+# lost.)
+define e1(x) = we.hcp.min>=21, hcp>=10, quick_tricks>=2
+# E2, their three-level part score (item 5): 20 known, three of their
+# trumps with an honour, two quick tricks. (Two trumps lost.)
+define e2(x) = we.hcp.min>=20, x>=3, quality(x)>=fair, quick_tricks>=2
+# Item 2, their one- or two-level part score: not built. The same test
+# at the two level (20 known, three trumps with an honour, two quick
+# tricks) was even (-10 IMPs); with two trumps it lost 304.
+# E4, their game pushed over our competition (item 7): three of their
+# trumps with two of the top three, two quick tricks and 10 HCP. (Three
+# with one honour, or four and 8 HCP, doubled 925 boards and lost 554
+# IMPs of doubling errors.)
+define e4(x) = x>=3, quality(x)>=good, quick_tricks>=2, hcp>=10
+define we_competed = me.has_bid | partner.has_bid
+define e_spot(x) = natural_theirs(x), !partner_nt
+
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.game_reached, they.strain is not N, !our_game_bid
+  X   "Penalty: their game, the balance is ours"
+      shows e1(S)
+      when  e_spot(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, the balance is ours"
+      shows e1(H)
+      when  e_spot(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, the balance is ours"
+      shows e1(D)
+      when  e_spot(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, the balance is ours"
+      shows e1(C)
+      when  e_spot(C)
+      sets  ask=penalty
+      priority -6
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.game_reached, they.strain is not N, !our_game_bid, we_competed
+  X   "Penalty: their game pushed over ours, defence in spades"
+      shows e4(S)
+      when  e_spot(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game pushed over ours, defence in hearts"
+      shows e4(H)
+      when  e_spot(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game pushed over ours, defence in diamonds"
+      shows e4(D)
+      when  e_spot(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game pushed over ours, defence in clubs"
+      shows e4(C)
+      when  e_spot(C)
+      sets  ask=penalty
+      priority -6
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=3, they.strain is not N
+  X   "Penalty: their three-level part score, the balance is ours"
+      shows e2(S)
+      when  e_spot(S), settled(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their three-level part score, the balance is ours"
+      shows e2(H)
+      when  e_spot(H), settled(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their three-level part score, the balance is ours"
+      shows e2(D)
+      when  e_spot(D), settled(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their three-level part score, the balance is ours"
+      shows e2(C)
+      when  e_spot(C), settled(C)
+      sets  ask=penalty
+      priority -6
 # Their sacrifice over my game, passed round to me: partner's pass is
 # not forcing, and the double keeps partner in the loop (Rick,
 # 2026-11-28: (P) 1S (2D) 2S (3D) 4S (5D) P (P) with KQ854.A85..KQJ94,
@@ -135,11 +231,14 @@ define sacrifice_round = passed_round, my_game_bid, they.level>=5
 # freak two-suiter, eleven or more cards in two suits (6-5, 6-6, 7-4),
 # with fewer than three quick tricks.
 define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
-# Below GIB's 18 the double needs sure defence: two quick tricks and
-# honours in their trumps, not just two cards (Rick, 2026-11-30, on
-# KQ854.A85..KQJ94: no double, "lack of sure tricks, and lack of good
-# trumps").
-define sac_defence = they.strain>=2, quality(they.strain)>=fair, (hcp>=12 | we.hcp.min>=20)
+# Below GIB's 18 the double needs sure defence: good trumps (two or more
+# of theirs with an honour) or sure tricks (two aces: a side king-queen
+# is no sure trick against a sacrifice, which may ruff it), not
+# just two cards (Rick, 2026-11-30, on KQ854.A85..KQJ94: no double,
+# "lack of sure tricks, and lack of good trumps"; then "we can make 1
+# or": either one is enough).
+define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A,C)) | (has(A,H), has(A,D)) | (has(A,H), has(A,C)) | (has(A,D), has(A,C))
+define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (hcp>=12 | we.hcp.min>=20)
 # Partner's decision after a DSI double weighs defence against offence
 # (Rick, 2026-11-30): leave it in with a source of tricks, aces or trump
 # strength in their suit; pull with length beyond what the auction
@@ -162,13 +261,15 @@ when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
 
 # Partner bids on over the sacrifice double with a trump more than he
 # showed and no defence of his own (GIB: 5S 4+ spades, pass 3; Rick,
-# 2026-11-30: the balance, above).
+# 2026-11-30: the balance, above). An extra trump with shortness in
+# their suit outweighs aces (the coordinator's default, not yet ruled by
+# Rick: Brill daily 2026-10-12 IMP board 5, AKJT42.AK52..T73, 5S makes).
 when asked dsi, rho.last=P, partner.last=X
   5S  "Bids on: an extra trump, little defence"
-      shows S>=4, S>shown.S.min, partner.S.min>=5, !sac_pull_defence
+      shows S>=4, S>shown.S.min, partner.S.min>=5, !sac_pull_defence | they.strain<=1
       when  they.strain is not S
   5H  "Bids on: an extra trump, little defence"
-      shows H>=4, H>shown.H.min, partner.H.min>=5, !sac_pull_defence
+      shows H>=4, H>shown.H.min, partner.H.min>=5, !sac_pull_defence | they.strain<=1
       when  they.strain is not H
 when asked dsi, rho.last=P
   P   "Leaves the double in"  priority -2

@@ -118,3 +118,34 @@ N KQ854.A8.32.KQJ9          | P 1S 2D 2S 3D 4S 5D P P     | !X | two small of th
 # 2026-11-28; Brill daily 2026-10-20 IMP board 4).
 dealer  W
 S AKQJ85.QT8732.5.          | 1C P 2C 3C P 3H 4C 4H 5C P P | 5H | 6-6, two quick tricks: all offence, bids on
+# Good trumps OR sure tricks (Rick, 2026-11-30, "we can make 1 or"):
+# two aces double with three small of theirs.
+dealer  W
+S KT64.A96.AKT.543          | 1C 2S P 4S 5C P P           | X  | two aces: sure tricks
+# An extra trump and shortness in theirs outweigh aces (default,
+# 2026-11-30; Brill daily 2026-10-12 IMP board 5).
+dealer  N
+S AKJT42.AK52..T73          | P P 1S 3D 4S 5D P P X P     | 5S | a sixth spade and a diamond void: bids on
+
+# Expert-style doubles (Rick, 2026-11-30; rusty-bidding-bot
+# docs/reviews/2026-11-30-expert-doubling.md), from 100,000 random deals.
+card    21GF-DEFAULT
+dealer  E
+vul     Both
+N .AQ8643.A95.K874          | 2S 3D 4S                     | X  | their game, 21 known, two quick tricks
+vul     NS
+N 82.AJ.AKQ9853.93          | 1H 2H 4H                     | X  | their game, the balance ours
+dealer  W
+vul     EW
+E AK7.QT873.KJT.J4          | P P 1H 1S 2D 2S 3D P P 4S    | X  | their game pushed over ours: AK7 of spades
+dealer  E
+vul     None
+S A95.J972.AQ76.K2          | P 1D P 1H 1N 2H 3S P P       | X  | their three-level part score: A95, two quick tricks, 20 known
+dealer  N
+vul     EW
+W K972.A53.32.K954          | 1H X P 2S 3H P P             | X  | their three-level part score: three hearts with the ace
+# The Brill card keeps the stricter doubles (general.system brill).
+card    Brill
+dealer  E
+vul     NS
+N 82.AJ.AKQ9853.93          | 1H 2H 4H                     | !X | Brill card: no expert-style double
