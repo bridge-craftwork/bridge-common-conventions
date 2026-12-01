@@ -200,7 +200,7 @@ when asked texas(H), rho.last=4S
       sets  ask=dsi
 when asked dsi, rho.last=P, partner.last=X, me.last=4D, partner.opened
   5H  "Bids on: seven hearts, little defence"
-      shows H>=7, !tx_defence
+      shows H>=7, !tx_defence | S<=1
   P   "Leaves the double in"
       priority -2
 

@@ -993,6 +993,85 @@ is the rest, +1017.
   partner's pass of it: positive static values on the base (+1164 over
   282, +617 over 235).
 
+### "We can make 1 or" (Rick, 2026-11-30)
+
+The sacrifice double's low branch is now good trumps (two or more of
+theirs with an honour) **or** sure tricks. Sure tricks are two aces: a
+side king-queen is no sure trick against a sacrifice that may ruff it,
+and with three quick tricks counted Culbertson's way Rick's
+KQ854.A85..KQJ94 (one ace, KQ twice, a void in theirs) would have
+doubled; it still passes, having neither. KT64.A96.AKT.543 doubles their
+5C (two aces, three small trumps).
+
+**Flagged, not ruled by Rick:** when partner decides on a DSI or
+sacrifice double, a trump beyond what he showed plus shortness in their
+suit outweighs aces (the coordinator's default, 2026-11-30): Brill daily
+2026-10-12 IMP board 5, AKJT42.AK52..T73 after partner's double of their
+5D, bids 5S. Applied to the sacrifice pull, opener's pull after the
+four-level double (after-interference.bid) and responder's after the
+Texas double.
+
+Alone, on 100,000 random deals (against bottom-review b450f66): 15 boards,
+the actor's doubling errors +61 IMPs (halves +42 / +19, agree), contract
+errors -6.
+
+## Expert-style doubles (Rick, 2026-11-30)
+
+Rick's rulings on rusty-bidding-bot docs/reviews/2026-11-30-expert-doubling.md:
+tune Rusty's own doubling toward the experts; the Brill card gets its own
+setting and keeps the stricter doubles (the 2026-11-28 field study:
+Brill's bids over our values make more often); `p` lives in the engine's
+valuation, not in a rule term. New card field
+`competitive.penalty_double_style` (`expert`, the default, or `strict`);
+the doubles below are off when it is `strict` or the card's
+`general.system` is `brill` (`expert_dbl`).
+
+This branch takes the "double more" items of the review's queue (another
+takes items 3, 4, 6 and 8). Rusty's own doubling against the experts'
+(doubling_gaps.py, the base's 100,000 self-play deals against the IMP
+experts' 912,849 tables):
+
+| item | cell | down above par: Rusty / experts | made: Rusty / experts | stake /100 |
+|---|---|---|---|---|
+| 1 | sacrifice, game | 32.8% / 58.3% (1,660) | 23.8% / 21.5% | +2.64 |
+| 5 | sacrifice, part 3+ | 22.1% / 24.4% (2,659) | 7.9% / 8.6% | +0.32 |
+| 2 | sacrifice, part 1-2 | 25.1% / 26.5% (2,418) | 6.9% / 6.1% | +0.27 |
+| 7 | pushed, game | 2.3% / 9.4% (1,698) | 0.9% / 1.8% | +0.25 |
+
+"Sacrifice" there is a contract the defenders could beat by bidding their
+own game (their par 300+) or one bid over the defenders' game. In item 1
+three quarters (1,268 of 1,660) are of the first kind, where we never bid
+game: their preempt or competitive game while the balance is ours, and
+only 63 of those made. Where we did bid game, half of their bids over it
+made (320 of 712), as the 2026-11-28 study found.
+
+Each double, measured alone with the step above (100,000 random deals,
+MP-scored, IMPs; the actor's doubling errors, full gap), and the kept
+form:
+
+| item | rule | first try | kept |
+|---|---|---|---|
+| 1 | E1: their game, 21 known, 10 HCP, two quick tricks | 19 known, 8 HCP: lost | +217 |
+| 5 | E2: their three-level part score, 20 known, three trumps with an honour, two quick tricks | two trumps: lost | +186 |
+| 2 | their two-level part score, the same test | two trumps: -304 | -10: not built |
+| 7 | E4: their game pushed over our competition, three trumps with two of the top three, two quick tricks, 10 HCP | three with an honour or four and 8 HCP: -554 over 925 boards | +66 (with E1, E2) |
+
+(Alone means each with the step above, whose +61 is taken off.)
+
+Together (step above, E1, E2, E4; 100,000 random deals against b450f66):
+294 boards changed; the actor's doubling errors +530 IMPs (halves +320 /
++210, agree), contract errors -31 (-13 / -18, agree), distance from par
+-337. errors_p.py with the expert profiles: contract errors with p +145
+(expert-imp) and +136 (expert-mp), both halves agreeing. The cells after
+(doubling_gaps.py against the IMP experts): sacrifice game 32.8% -> 36.4%
+doubled (made doubled 23.8% -> 25.5%), stake +2.64 -> +2.31; part 3+
+22.1% -> 23.0%, +0.32 -> +0.21; pushed game 2.3% -> 5.4% (made 0.9% ->
+1.6%), +0.25 -> +0.24; part 1-2 unchanged. Most of the experts' item-1
+rate is out of reach of a rule that sees only the auction: three
+quarters of those contracts are their preempts while we hold game values
+nobody showed. The Brill replay (Brill card) changed one board, the
+extra-trump pull above (+10.2 IMPs); the expert doubles stay off there.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1068,3 +1147,11 @@ is the rest, +1017.
   double: Lightner double as standard practice (Bridge Bum,
   https://www.bridgebum.com/lightner_double.php); here it stands on sure
   tricks, not on the lead.
+
+- **Rick, 2026-11-30**: "we can make 1 or" (good trumps or sure tricks
+  for the sacrifice double); the extra-trump pull is the coordinator's
+  default, flagged. The expert-style doubles: rusty-bidding-bot
+  `docs/reviews/2026-11-30-expert-doubling.md` (bridge_deals_db v2.1,
+  measurement only, no licence: nothing from it is copied here) and Rick's
+  rulings on it; the thresholds are calibrated on 100,000 random deals,
+  not quoted.

@@ -20,6 +20,7 @@
 "jump_shift_after_overcall" = { kind = "enum", label = "1X–(1Y)–2Z jump shift", options = ["weak", "strong"] }
 "direct_jump_cuebid_major" = { kind = "enum", label = "Direct jump cuebid over a major", options = ["gambling", "minor", "strong"] }
 "direct_jump_cuebid_minor" = { kind = "enum", label = "Direct jump cuebid over a minor", options = ["gambling", "majors", "preempt"] }
+"penalty_double_style"     = { kind = "enum", label = "Penalty doubles of their sacrifices and part scores", options = ["expert", "strict"], desc = "expert: double their sacrifices and pushed contracts about as often as expert players do (docs/reviews/2026-11-30-expert-doubling.md on rusty-bidding-bot); strict: the older, stricter doubles, which did better against Brill (2026-11-28 doubling review). The Brill card (general.system brill) plays strict" }
 # --- begin: Bridge-Classroom card fields (bc-export) ---
 "notes"                    = { kind = "text", label = "Defense vs 1NT notes (card write-in)", note = true }
 # --- end: Bridge-Classroom card fields (bc-export) ---
