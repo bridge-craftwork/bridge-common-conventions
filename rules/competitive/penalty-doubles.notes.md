@@ -945,6 +945,54 @@ changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
 2026-10-12 IMP board 5 (AKJT42.AK52..T73 after partner's double of their
 5D) now sits on four quick tricks where 5S was better (-10.2).
 
+## The expert doubling queue, items 3, 4, 6 and 8 (2026-11-30)
+
+Rick (2026-11-30): tune Rusty's own doubling toward expert humans
+(rusty-bidding-bot `docs/reviews/2026-11-30-expert-doubling.md`,
+bridge_deals_db). Experts double competitive part scores that make 2.2%
+of the time against Rusty's 3.9%, and uncontested ones 0.9% against
+1.7%. They double 1NT (X) runouts more often (51-62% when the doubler
+held the strong-notrump hand). Rusty never doubled a slam.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, MP-scored;
+`errors_diff.py --judge doubling` against bottom-review b450f66). The
+whole branch is **+1623 IMPs** of the actor's doubling errors (halves
++607 / +1016, agree), contract errors -10 (halves differ), distance from
+par +1174. `errors_p.py --p-model expert-imp` and `expert-mp` give the
+same doubling verdict, since p changes only the contract errors. By
+item, from the first differing call:
+
+| item | change | IMPs (even / odd) | boards |
+|---|---|---|---|
+| 3 | two-level double of a suit they have raised, majors: 12 HCP, good trumps, or four with 22 known (`fit_pen`) | +252 (+41 / +211) | 215 |
+| 3 | one-level double after we have both bid: four trumps at 19, not three | +110 (+45 / +65) | 52 |
+| 3 | two-level overcall of partner's preempt: 15, or four good trumps and 12 | +74 (+22 / +52) | 34 |
+| 8 | their slam: two aces, or an ace and a good trump holding | +186 (+84 / +102) | 56 |
+| 6 | the doubler of their 1NT doubles a runout with four, or three good | -5 (-17 / +12) | 20 |
+
+The rescue from a redouble of our takeout double (takeout-double.notes.md)
+is the rest, +1017.
+
+- **Before** (the base, static): the two-level suit doubles with their
+  fit, under 12 HCP and without four good trumps, lost 173 IMPs over 155
+  boards. The minors didn't follow this, so `fit_pen` applies to the
+  majors only: on diamonds and clubs it cost 62 in the first run. The
+  one-level double with three trumps made 27 times in 53. The two-level
+  doubles of the overcall of a preempt on length with 9-14 HCP lost 79
+  over 42.
+- **The first run** also tried the doubler's runout double with any three
+  and partner's with three and 8+ (`ran_into`). That lost 55 over 33, so
+  the doubler's needs four or three good. Partner's extension is kept: it
+  hardly fires.
+- **Rates after** (Rusty self-play, my classification, not the review's):
+  - competitive part scores 1-2: made and doubled 3.24% -> 2.38%, down and doubled 17.8% -> 15.9%;
+  - uncontested part scores 1-2: made and doubled 1.79% -> 1.07%;
+  - slams: down and doubled 0% -> 3.7% (experts 5.5%), made and doubled 0.16%.
+- **Not changed:** the reopening double left in (`responder-rebids.bid`,
+  passes the reopening double), the Cappelletti penalty double of 1NT and
+  partner's pass of it: positive static values on the base (+1164 over
+  282, +617 over 235).
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1013,3 +1061,10 @@ changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
   trumps below GIB's 18 HCP; partner's decision after a DSI double weighs
   defence (aces, trump strength) against offence (length beyond what was
   shown). The thresholds are standard practice, not yet cited.
+- Doubling queue, items 3, 4, 6 and 8 (2026-11-30): Rick's ruling to tune
+  our doubling toward the experts; rusty-bidding-bot
+  `docs/reviews/2026-11-30-expert-doubling.md` (bridge_deals_db v2.1,
+  internal measurement only); 100,000 random deals as above. The slam
+  double: Lightner double as standard practice (Bridge Bum,
+  https://www.bridgebum.com/lightner_double.php); here it stands on sure
+  tricks, not on the lead.

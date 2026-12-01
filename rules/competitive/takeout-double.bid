@@ -522,6 +522,45 @@ after (1x) X (XX) P (P)
   P   "Leaves it in: four or more of their suit"             shows x>=4
       priority 2
 
+# After their two suits and our takeout double, a redouble (a support
+# redouble or values) is passed round to the doubler as well
+# (doubling queue, 2026-11-30: (1x) P (1y) X (XX) P P P played one of a
+# suit redoubled and made 73 times in 82 on 100,000 random deals; the
+# experts double far fewer part scores that make). Advancer names a
+# four-card unbid suit however weak; with none he passes and the
+# doubler runs to his cheapest unbid four-card suit. Leaving it in
+# needs four of their last suit.
+after (1x) P (1y) X (XX) when y is not x
+  cheapest(S) "Four or more spades"   shows S>=4, S>=H | x is H | y is H
+      when  x is not S, y is not S
+      priority 1
+  cheapest(H) "Four or more hearts"   shows H>=4, H>S | x is S | y is S
+      when  x is not H, y is not H
+      priority 1
+  cheapest(D) "Four or more diamonds" shows D>=4, D>C | x is C | y is C, S<=3 | x is S | y is S, H<=3 | x is H | y is H
+      when  x is not D, y is not D
+      priority 1
+  cheapest(C) "Four or more clubs"    shows C>=4, C>=D | x is D | y is D, S<=3 | x is S | y is S, H<=3 | x is H | y is H
+      when  x is not C, y is not C
+      priority 1
+  P   "No four-card suit to name"  priority -10
+
+after (1x) P (1y) X (XX) P (P) when y is not x
+  cheapest(C) "Rescue: four or more clubs, the cheapest"     shows C>=4
+      when  x is not C, y is not C
+      priority 1
+  cheapest(D) "Rescue: four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C | y is C
+      when  x is not D, y is not D
+      priority 1
+  cheapest(H) "Rescue: four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D
+      when  x is not H, y is not H
+      priority 1
+  cheapest(S) "Rescue: four or more spades"                  shows S>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D, H<=3 | x is H | y is H
+      when  x is not S, y is not S
+      priority 1
+  P   "Leaves it in: four or more of their suit"             shows y>=4
+      priority 2
+
 
 # ── The double of their raise (2026-10-05) ───────────────────────────
 # (1x) P (2x) X: they have found a fit, so the double is for takeout,

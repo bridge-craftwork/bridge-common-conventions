@@ -421,6 +421,18 @@ Measured again on comp-sellout2 (100,000 random deals, base `bottom-review`
 errors −41 IMPs (halves −23 / −18), distance from par +31. Over 1♦
 P -> X −52 on 82 boards; over 1♣ +10 on 83.
 
+## A redouble of our double of their two suits (2026-11-30)
+
+After (1x) P (1y) X (XX), advancer had only the free bids (7+), so the
+redouble was passed out: one of their suit redoubled made 73 times in 82
+on 100,000 random deals (base bottom-review b450f66). Now advancer names
+a four-card unbid suit however weak, and with none he passes. The
+doubler then runs to his cheapest unbid four-card suit; he leaves it in
+with four of their last suit. This mirrors the direct seat's (1x) X (XX)
+structure above. On the same deals the actor's doubling errors improve
+by **+1017 IMPs** over 90 boards (halves +440 / +577, agree), most of
+the doubling queue branch's +1623 (penalty-doubles.notes.md).
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -449,3 +461,8 @@ P -> X −52 on 82 boards; over 1♣ +10 on 83.
 - Rick, 2026-11-27 (Brill daily 2026-11-26 board 1): the doubler doubles again in the pass-out seat to show the other two suits. GIB's tree, P-1C-D-2H-P-P (archived), for the ranges. Advancer's answers and the notrump stopper rule: standard practice, not yet cited.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - Both majors over a minor (2026-11-28): standard practice (Root, *Commonsense Bidding*; Bergen, *Points Schmoints*; not checked against the text here); Rick's ruling that day; the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
+- The redouble of our double of their two suits (2026-11-30): the
+  doubling queue (rusty-bidding-bot `docs/reviews/2026-11-30-expert-doubling.md`,
+  items 3-4: too many doubled part scores that make); standard practice
+  (advancer names his suit over the redouble, the doubler rescues), as
+  in the direct seat's ticket b197 structure; 100,000 random deals.

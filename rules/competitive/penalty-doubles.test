@@ -23,7 +23,8 @@ E K97.QT8.JT93.KJ6      | P 1H 1N 3C X P      | P   | partner doubled for penalt
 dealer  N
 vul     None
 S 8653.A4.Q7.QT852      | 1D 1S 2C 2S P P      | !X  | four small and 19 known: not a penalty double
-S 8653.A4.Q7.QJ852      | 1D 1S 2C 2S P P      | X   | four small and 20 known
+S 8653.A4.Q7.QJ852      | 1D 1S 2C 2S P P      | !X  | four small and 20 known, but they have raised: 12 HCP or good trumps (doubling queue, 2026-11-30)
+S AJ93.A4.Q7.Q8652      | 1D 1S 2C 2S P P      | X   | they have raised, but four good trumps
 # Passed round to me: four good spades, my 7 and opener's 10 make 17
 # (after my pass, opener's 1D reads 10+ here).
 S KQT5.843.T72.Q85      | 1D 1S P 2S P P       | X   | four good spades and 17 known
@@ -94,7 +95,8 @@ S AQ4.K5.KJ93.QJ62      | 2H 3D                 | X   | 15+ and their suit: pena
 S 84.K5.KQT93.J652      | 2H 3D                 | X   | five diamonds and 9 HCP
 S AQ4.K52.J93.QJ62      | 2H 3D                 | !X  | 13 and three poor diamonds: not enough
 # Their one-level overcall after we have both bid, passed round to me.
-S Q82.KJ7.T85.KJ74      | 1C P 1H 1S P P        | X   | three spades and 22 known between us
+S Q82.KJ7.T85.KJ74      | 1C P 1H 1S P P        | !X  | three spades and 21 known: four now (doubling queue, 2026-11-30)
+S Q982.KJ7.T8.KJ74      | 1C P 1H 1S P P        | X   | four spades and 21 known
 S 82.KJ7.QT85.KJ74      | 1C P 1H 1S P P        | !X  | two spades and 21 known: not yet
 
 # Their 2NT over partner's weak two: penalty, as over their suits (Rick,
@@ -118,3 +120,14 @@ N KQ854.A8.32.KQJ9          | P 1S 2D 2S 3D 4S 5D P P     | !X | two small of th
 # 2026-11-28; Brill daily 2026-10-20 IMP board 4).
 dealer  W
 S AKQJ85.QT8732.5.          | 1C P 2C 3C P 3H 4C 4H 5C P P | 5H | 6-6, two quick tricks: all offence, bids on
+
+# The doubling queue (2026-11-30, docs/reviews/2026-11-30-expert-doubling.md).
+# Their slam: two sure tricks.
+dealer  N
+vul     None
+W A32.A5432.987.65      | 1S P 2NT P 4NT P 5H P 6S P P | X   | two aces against their slam
+W 432.K5432.987.65      | 1S P 2NT P 4NT P 5H P 6S P P | !X  | no sure tricks
+# The runout from our penalty double of their 1NT: the doubler doubles with three.
+E AQ4.K52.KQ3.Q962      | 1NT X 2D P P           | X   | the 15+ doubler with three good diamonds
+E AQ4.KJ5.K93.Q962      | 1NT X 2D P P           | !X  | three diamonds with one honour: their six-card runout stands
+E AQ43.KJ5.K3.Q962      | 1NT X 2D P P           | !X  | two diamonds: not a penalty double

@@ -131,3 +131,11 @@ dealer  N
 S AJ32.AQ86.42.Q87         | P 1C                   | X    | four-four in the majors, two diamonds (Brill field 12 of 21)
 S KQ32.AJ86.Q87.42         | P 1D                   | X    | four-four in the majors, two clubs
 S AJ32.AQ8.42.Q876         | P 1C                   | P    | one major only and two diamonds: no takeout shape
+
+# A redouble of our takeout double of their two suits (doubling queue,
+# 2026-11-30): advancer names a four-card unbid suit, else the doubler runs.
+dealer  N
+vul     None
+E J974.987.964.QT3      | 1C P 1H X XX          | 1S  | four spades, however weak
+E 987.98765.976.QT     | 1C P 1H X XX          | P   | no four-card unbid suit
+W A762.Q.KJ75.A862      | 1C P 1H X XX P P      | 2D  | the doubler runs to his cheapest unbid four-card suit

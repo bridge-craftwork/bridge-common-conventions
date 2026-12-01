@@ -57,14 +57,25 @@ define partner_nt = partner.opened, partner.bids=1, partner.hcp.min>=12, partner
 
 define pen_spot(x) = natural_theirs(x), settled(x), !partner_nt
 
+# A two-level suit they have both bid: their fit is known and they are
+# safe at that level more often. The double needs my own opening values
+# or good trumps, not partner's floor and three small (doubling queue,
+# 2026-11-30, docs/reviews/2026-11-30-expert-doubling.md: Rusty doubles
+# competitive part scores that make 3.9% of the time, experts 2.2%; on
+# 100,000 random deals the double with their fit, under 12 HCP and
+# without four good trumps lost 173 IMPs static over 155 boards). Majors
+# only: on diamonds and clubs the same test cost 62 IMPs. Four trumps
+# with 22 known still doubles (after our redouble, say).
+define fit_pen(x) = they.level>=3 | they.fit(x).min<=6 | hcp>=12 | good_trumps(x) | (x>=4, we.hcp.min>=22)
+
 when they.bid, direct | passed_round, !asked, they.level>=2, !responder_first
   X   "Penalty double of their spades"
-      shows pen_suit(S)
+      shows pen_suit(S), fit_pen(S)
       when  pen_spot(S)
       sets  ask=penalty
       priority -6
   X   "Penalty double of their hearts"
-      shows pen_suit(H)
+      shows pen_suit(H), fit_pen(H)
       when  pen_spot(H)
       sets  ask=penalty
       priority -6
@@ -193,7 +204,11 @@ define they_ran = we_redoubled | asked nt_penalty | asked penalty
 # penalty double of their notrump every bid of theirs is a run (the
 # doubler's side raising the rescue included).
 define ran_to(x) = !(asked penalty) | (direct, !lho.named(x)) | (passed_round, !rho.named(x))
-define ran_into(x) = x>=4
+# The doubler of their notrump (15+) doubles the runout with three, his
+# partner with three and 8+ (doubling queue, 2026-11-30: experts double
+# 1NT (X) runouts 36% of the time when they go down above par, 51-62%
+# when the doubler held a strong-notrump hand; Rusty 37%).
+define ran_into(x) = x>=4 | (x>=3, me.last=X, hcp>=15) | (x>=3, partner.last=X, hcp>=8)
 
 when they.bid, direct | passed_round, they_ran
   X   "Penalty: four or more spades"
@@ -217,13 +232,28 @@ when they.bid, direct | passed_round, they_ran
       sets  ask=penalty
       priority 0
 
+# The doubler of their 1NT when the runout is passed round to him
+# (doubling queue, 2026-11-30: experts double 1NT (X) runouts 51-62%
+# of the time when the doubler holds the strong-notrump hand; here the
+# penalty ask has lapsed with partner's pass, so the doubler's own
+# double is written out). Three of their suit: partner sits.
+after (1N) X (2x) P (P)
+  X   "Penalty: three or more of their runout suit"
+      shows x>=4 | (x>=3, quality(x)>=good), hcp>=15
+      sets  ask=penalty
+      priority 0
+
 # Partner preempted (a weak two or a three-level opening) and they
 # overcalled: partner's hand is described and has little defence, so my
 # double is for penalty (Berkowitz-Cohen, low-level doubles: penalty
 # "after 2♦, 2M openings"), on my own strength and their trumps
 # (2026-10-09, notes).
 define partner_preempted = partner.opened, partner.bids=1, partner.hcp.max<=11
-define vs_overcall_of_preempt(x) = (x>=2, hcp>=15) | (x>=4, hcp>=12) | (x>=3, hcp>=12, quality(x)>=good | top5(x)>=3) | (x>=5, hcp>=9)
+# At the two level their overcall is cheap and often makes: the double
+# needs 15, or four good trumps and 12 (doubling queue, 2026-11-30: the
+# two-level doubles on length and 9-14 HCP lost 79 IMPs static over 42
+# boards of 100,000 random deals).
+define vs_overcall_of_preempt(x) = (they.level>=3, (x>=2, hcp>=15) | (x>=4, hcp>=12) | (x>=3, hcp>=12, quality(x)>=good | top5(x)>=3) | (x>=5, hcp>=9)) | (they.level<=2, (x>=2, hcp>=15) | (x>=4, hcp>=12, quality(x)>=good | top5(x)>=3))
 
 when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
   X   "Penalty double of their spades"
@@ -262,7 +292,9 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
 # opener's pass denied a fit and extras, so the hand is a misfit for
 # them and ours on strength; the double is for penalty (2026-10-09,
 # notes).
-define one_level_pen(x) = (x>=3, we.hcp.min>=19) | (x>=2, we.hcp.min>=22)
+# Four trumps at 19, not three (doubling queue, 2026-11-30: with three
+# the one-level double made 27 times in 53 on 100,000 random deals).
+define one_level_pen(x) = (x>=4, we.hcp.min>=19) | (x>=2, we.hcp.min>=22)
 
 when they.bid, passed_round, !asked, they.level=1, me.has_bid, partner.has_bid
   X   "Penalty double of their spades"
@@ -278,6 +310,27 @@ when they.bid, passed_round, !asked, they.level=1, me.has_bid, partner.has_bid
   X   "Penalty double of their diamonds"
       shows one_level_pen(D)
       when  natural_theirs(D)
+      sets  ask=penalty
+      priority -6
+
+# Their slam, bid on their own (not a sacrifice over our game): double
+# with two sure tricks, two aces, or an ace and a sure trump trick
+# (doubling queue, 2026-11-30: Rusty never doubled a slam, experts
+# double 5.5% of the slams that go down above par). Standard practice:
+# the double of a freely bid slam is Lightner (Bridge Bum, "Lightner
+# double", https://www.bridgebum.com/lightner_double.php), asking for an
+# unusual lead; here it stands on sure tricks, which also suits partner
+# leaving it in. Partner sits (below).
+define two_sure_tricks = keycards(N)>=2 | (keycards(N)>=1, they.strain>=3, quality(they.strain)>=good)
+when they.bid, direct | passed_round, !asked, they.level>=6, !our_game_bid
+  X   "Penalty double of their slam: two sure tricks"
+      shows two_sure_tricks
+      when  they.strain is not N
+      sets  ask=penalty
+      priority -6
+  X   "Penalty double of their notrump slam: two aces"
+      shows keycards(N)>=2
+      when  they.strain is N
       sets  ask=penalty
       priority -6
 
