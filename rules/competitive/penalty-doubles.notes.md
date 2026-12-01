@@ -914,6 +914,37 @@ four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
 double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
 is now below GIB's floor.
 
+### Sure tricks and good trumps (Rick, 2026-11-30)
+
+- **The sacrifice double below 18**: Rick, on KQ854.A85..KQJ94: no
+  double of their 5D, "lack of sure tricks, and lack of good trumps".
+  So no exception below GIB's 18, and the low branch kept from the
+  over-our-game double now needs honours in their trumps (two or more
+  with the A, K or Q) as well as two quick tricks (`sac_defence`); the
+  whole double needs two quick tricks. Two small trumps no longer
+  double.
+- **Partner after the sacrifice double** weighs defence against offence
+  as after the four-level doubles (after-interference.notes.md): he bids
+  on with a trump more than he showed and no defence of his own
+  (`sac_pull_defence`: three quick tricks or trump strength in theirs).
+- **The lighter double of a weaker announced 2NT** (Rick, 2026-11-28 and
+  2026-11-30) waits on the engine work that replaces our reading of an
+  opponent's call with their announced meaning; no rule change until
+  then.
+
+Measured (2026-11-30, against bottom-review 0f18e3f; the random deals
+are MP-scored, errors_diff reports IMPs): 100,000 random deals,
+15 boards changed: the actor's doubling errors -52 IMPs (halves -32 /
+-20, agree), contract errors +48 (+26 / +22, agree), all errors -14.
+The losses are sacrifices no longer doubled with sure tricks but poor
+trumps (KT64.A96.AKT.543 over their 5C; AQ4.Q742.83.A532 over 5D); the
+gains are pulls that stopped. A variant reading "honours in their trumps
+or three quick tricks" (not built; Rick ruled "and"): doubling -25
+(-8 / -17), contract +51, all errors +6, 11 boards. The Brill replay
+changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
+2026-10-12 IMP board 5 (AKJT42.AK52..T73 after partner's double of their
+5D) now sits on four quick tricks where 5S was better (-10.2).
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -978,3 +1009,7 @@ is now below GIB's floor.
   rulings" 2 and 6); the thresholds (10 HCP; 12 or 20 known) are
   standard practice, not yet cited, measured on the Brill replay and
   100,000 random deals.
+- **Rick, 2026-11-30**: the sacrifice double needs sure tricks and good
+  trumps below GIB's 18 HCP; partner's decision after a DSI double weighs
+  defence (aces, trump strength) against offence (length beyond what was
+  shown). The thresholds are standard practice, not yet cited.

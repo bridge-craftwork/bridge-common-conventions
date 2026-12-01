@@ -335,39 +335,39 @@ after 1x (2y) | 1x (3y) when y is not x
   P   "No suitable bid"  priority -10
 
 # ── They jumped to the four level ────────────────────────────────────
-# Responder's double of a four-level overcall, GIB's treatment (Rick,
-# 2026-11-28: GIB's floors and meanings for these doubles; GIB's tree at
-# 1D-4C and P-1D-4S: "penalty double", 13+ HCP, 14+ total points).
-# Before, nothing but 4NT and 5NT applied here and the hand passed
-# (docs/reviews/2026-11-28-doubling.md on rbb, section 6: 73
-# Brill-field positions, 64 down). The negative double above stops at
-# the three level; the natural 4M and 5m (call grid, 2026-11-28) come
-# first.
+# Responder's double of a four-level overcall: GIB's floor (GIB's tree at
+# 1D-4C and P-1D-4S: 13+ HCP, 14+ total points; Rick, 2026-11-28), read
+# as DSI, penalty-ish (Rick, 2026-11-30: "many of these doubles are
+# penalty-ish - DSI doubles"). Before, nothing but 4NT and 5NT applied
+# here and the hand passed (docs/reviews/2026-11-28-doubling.md on rbb,
+# section 6: 73 Brill-field positions, 64 down). The negative double
+# above stops at the three level; the natural 4M and 5m (call grid,
+# 2026-11-28) come first.
 after 1x (4y) when y is not x
-  X   "Penalty double: 13+ HCP"
+  X   "Cooperative double (DSI): 13+ HCP, penalty-ish"
       shows hcp>=13, hcp+length_points>=14
-      sets  ask=penalty
+      sets  ask=dsi
       priority -5
 
-# Opener leaves it in, or bids on as GIB does (1D-4C-X-P, P-1D-4S-X-P):
-# a strong six-card suit of his own, or an unbid major, four cards at
-# the four level, five at the five.
+# Opener weighs defence against offence (Rick, 2026-11-30): he leaves it
+# in with a source of tricks, aces or trump strength in their suit, and
+# pulls with length beyond what his opening showed (six of his suit, or
+# a five-card second suit), which leaves the other side short there.
+# Neither shortness alone nor four cards in an unbid major pulls.
+define dsi_defence(y) = quick_tricks>=3 | (y>=2, quality(y)>=good) | (y>=3, quality(y)>=fair)
 after 1x (4y) X (P) when y is not x
-  cheapest(x) "Bids on: a strong six or more {x}"
-      shows x>=6, quality(x)>=good
+  cheapest(x) "Bids on: six or more {x}, little defence"
+      shows x>=6, !dsi_defence(y)
       when  x is H | x is S
-  5{x} "Bids on: a strong six or more {x}"
-      shows x>=6, quality(x)>=good
+  5{x} "Bids on: six or more {x}, little defence"
+      shows x>=6, !dsi_defence(y)
       when  x is C | x is D
-  4S  "Bids on: four or more spades"
-      shows S>=4
-      when  x is not S, y is not S, cheapest_rank(S) <= 23
-  4H  "Bids on: four or more hearts"
-      shows H>=4, S<=3 | S<H
-      when  x is not H, y is not H, cheapest_rank(H) <= 22
-  5H  "Bids on: five or more hearts"
-      shows H>=5
-      when  x is not H, y is S
+  cheapest(S) "Bids on: five spades beside the opening suit, little defence"
+      shows S>=5, x>=5, !dsi_defence(y)
+      when  x is not S, y is not S
+  cheapest(H) "Bids on: five hearts beside the opening suit, little defence"
+      shows H>=5, x>=5, S<=4, !dsi_defence(y)
+      when  x is not H, y is not H
   P   "Leaves the double in"
       priority -2
 

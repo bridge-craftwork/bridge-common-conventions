@@ -244,6 +244,14 @@ balanced, and its 5H the same; responder (1N-P-4D-4S-X-P) passes with
 six hearts, bids 5H with seven, 4NT Blackwood with 17+. So the double is
 now `ask=penalty`; the 5H split and responder's pull stay.
 
+Then DSI, penalty-ish (Rick, 2026-11-30): opener's double is `ask=dsi`.
+Opener bids 5H instead with length in partner's hearts beyond the two
+his notrump showed and little spade defence: four hearts (without four
+good spades), or three with two spades or fewer and under three quick
+tricks. Responder pulls with a seventh heart and no defence (two quick
+tricks or spade honours count as defence; a void alone no longer
+pulls).
+
 ## Sources
 
 - **The convention:** Texas transfers (4♦/4♥ over 1NT). Standard
@@ -269,3 +277,5 @@ now `ask=penalty`; the 5H split and responder's pull stay.
   Texas (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`,
   "Rick's rulings" 1); the 5H and pull conditions are standard practice,
   not yet cited.
+- **Rick, 2026-11-30**: the Texas double is DSI; opener's 5H and
+  responder's pull weigh length beyond what was shown against defence.

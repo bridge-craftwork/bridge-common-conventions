@@ -135,10 +135,20 @@ define sacrifice_round = passed_round, my_game_bid, they.level>=5
 # freak two-suiter, eleven or more cards in two suits (6-5, 6-6, 7-4),
 # with fewer than three quick tricks.
 define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
+# Below GIB's 18 the double needs sure defence: two quick tricks and
+# honours in their trumps, not just two cards (Rick, 2026-11-30, on
+# KQ854.A85..KQJ94: no double, "lack of sure tricks, and lack of good
+# trumps").
+define sac_defence = they.strain>=2, quality(they.strain)>=fair, (hcp>=12 | we.hcp.min>=20)
+# Partner's decision after a DSI double weighs defence against offence
+# (Rick, 2026-11-30): leave it in with a source of tricks, aces or trump
+# strength in their suit; pull with length beyond what the auction
+# showed, which leaves the other side short there.
+define sac_pull_defence = quick_tricks>=3 | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
-      shows hcp>=18 | (they.strain>=2, hcp>=12 | we.hcp.min>=20)
-      shows !offence_hand
+      shows hcp>=18 | sac_defence
+      shows !offence_hand, quick_tricks>=2
       sets  ask=dsi
       priority -5
   5H  "Bids on: an all-offence two-suiter"
@@ -150,14 +160,15 @@ when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
       when  me.last=4S
       priority -5
 
-# Partner bids on over the sacrifice double with four of our trumps
-# (GIB: 5S 4+ spades, pass 3).
+# Partner bids on over the sacrifice double with a trump more than he
+# showed and no defence of his own (GIB: 5S 4+ spades, pass 3; Rick,
+# 2026-11-30: the balance, above).
 when asked dsi, rho.last=P, partner.last=X
-  5S  "Bids on: four or more trumps"
-      shows S>=4, partner.S.min>=5
+  5S  "Bids on: an extra trump, little defence"
+      shows S>=4, S>shown.S.min, partner.S.min>=5, !sac_pull_defence
       when  they.strain is not S
-  5H  "Bids on: four or more trumps"
-      shows H>=4, partner.H.min>=5
+  5H  "Bids on: an extra trump, little defence"
+      shows H>=4, H>shown.H.min, partner.H.min>=5, !sac_pull_defence
       when  they.strain is not H
 when asked dsi, rho.last=P
   P   "Leaves the double in"  priority -2

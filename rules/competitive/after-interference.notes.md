@@ -653,6 +653,38 @@ four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
 double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
 is now below GIB's floor.
 
+**Partner's decision: defence against offence** (Rick, 2026-11-30).
+Rick on the GIB pulls: "many of these doubles are penalty-ish - DSI
+doubles. Often we will leave them in with a likely source of tricks,
+like aces or trump strength. we may also pull them with unexpected
+length in partner's suit, where we can infer the other side will be
+short and have maybe 0-1 losers in that suit. it's more complex than
+just a trump question." So responder's double is `ask=dsi` again, at
+GIB's 13+ HCP and 14+ total points, and opener weighs the two:
+
+- defence (`dsi_defence(y)`): three quick tricks, or trump strength in
+  their suit (two with two of the top three, three with one honour):
+  he leaves it in;
+- offence: length beyond what his opening showed, six of his suit or a
+  five-card second suit, and no defence: he bids on.
+
+Shortness alone no longer pulls, nor GIB's bare four-card 4M: Brill
+daily 2026-11-23 IMP board 1, T862.AK8.AJ93.83 after P P 1D (4H) X (P),
+sits (AK and A).
+
+Measured (2026-11-30, against bottom-review 0f18e3f; the random deals
+are MP-scored, errors_diff reports IMPs): 100,000 random deals,
+15 boards changed: the actor's doubling errors -52 IMPs (halves -32 /
+-20, agree), contract errors +48 (+26 / +22, agree), all errors -14.
+The losses are sacrifices no longer doubled with sure tricks but poor
+trumps (KT64.A96.AKT.543 over their 5C; AQ4.Q742.83.A532 over 5D); the
+gains are pulls that stopped. A variant reading "honours in their trumps
+or three quick tricks" (not built; Rick ruled "and"): doubling -25
+(-8 / -17), contract +51, all errors +6, 11 boards. The Brill replay
+changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
+2026-10-12 IMP board 5 (AKJT42.AK52..T73 after partner's double of their
+5D) now sits on four quick tricks where 5S was better (-10.2).
+
 ## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
 
 Over 1x (X), before: no two-level free bids, no 2NT over a minor, no
@@ -765,3 +797,7 @@ stays that branch's rule and keeps the other hands with values.
   not yet cited, measured on the Brill replay and 100,000 random deals.
 
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
+- **Rick, 2026-11-30**: the four-level doubles are DSI, penalty-ish;
+  partner leaves them in with defence (aces, trump strength) and pulls
+  with length beyond what the auction showed. The quick-trick and honour
+  thresholds in `dsi_defence` are standard practice, not yet cited.
