@@ -129,10 +129,9 @@ of ours; halves +54/+265, agree): good.
 ## Call-grid holes (2026-12-02)
 
 With `two_nt_three_c` and `vs_2c`, 1NT (2C) 3C still transfers to diamonds. 2NT stays natural there, as in GIB's tree. GIB: "Minor transfer, 6+ D"; Brill: MinorTransfer. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
-## Splinters after the transfer (2026-12-02, brill-conv)
+## The minor splinters after the transfer (2026-12-02, brill-conv)
 
-Style two_nt_three_c (the Brill card): after the completion a new suit (3♥/3♠, 3♦ over clubs, 4♣ over diamonds) is a splinter with six of the minor, 0-1 there and 8+ HCP; 4m is a slam try (14+). Opener bids 3NT with the splinter suit stopped, else four of the minor, and responder bids five (Brill: "Splinter", `H <= 1 and (hcp >= 8 or totalpoints >= 10)`; after 3♥ 3NT `stopper('H')`, 4♦ `not stopper('H')`; GIB's tree: "Splinter -- 6+ ♦; 1- ♠; 9+ HCP").
-
+Style two_nt_three_c (the Brill card): beside grid-unc's 3♥/3♠ splinters, 3♦ after 1NT-2NT-3♣ and 4♣ after 1NT-3♣-3♦ are splinters (six of the minor, 0-1 there, game values), and 4m is a slam try (14+). Opener bids 3NT with the splinter suit stopped, else four (or, over 4♣, five) of the minor (Brill: "Splinter" after 1NT-2NT-3♣ and 1NT-3♣-3♦, 4♦ "Slam try").
 ## Splinters after the completion (grid round, 2026-12-02)
 
 After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major is a splinter: six of the minor, at most one card in the major, game values (10+ HCP). Opener bids 3NT with that suit held, 4m with a fit, nothing wasted and 16+, else 5m.

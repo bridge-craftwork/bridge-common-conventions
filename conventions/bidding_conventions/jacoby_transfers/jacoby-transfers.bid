@@ -66,7 +66,7 @@ when answered transfer(M), system is brill, partner.last=2{M}
       priority 2
   4z  "Splinter: 6+ {M}, 0-1 {z}, slam interest"  alert
       shows M>=6, z<=1, hcp>=11, suit_points>=14
-      when  z is not M, z is not S, z is H | M is S | z is C | z is D
+      when  z is C | z is D                  # 4♥ over spades: the splinter below, every card
       sets  trump=M, forcing=game
       artificial
       priority 2

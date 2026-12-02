@@ -49,9 +49,6 @@ them 78.3% (NS 48.1% to 58.4%). Remaining divergences at the jump, all
 ## Type 4 with a splinter (grid round, 2026-12-02)
 
 After 1m–2M (Soloway)–2NT, a new suit below three of responder's major shows four of opener's minor and at most one card there, not a singleton king, queen or jack (an honour singleton shows type 4 plainly, soloway.test). Opener bids 3NT with the suit held, else agrees his minor.
-## Splinters over opener's 2NT (2026-12-02, brill-conv)
-
-After 1m-2M-2NT a new suit at the three level shows four or more of opener's minor and a void or small singleton there (Brill: "Splinter", `C >= 4 and D <= 1` after 1♣-2♠-2NT; GIB's tree: "Support for ♣; splinter in ♦"). A singleton honour makes the plain type-4 raise. For every card that plays Soloway.
 
 ## Sources
 
@@ -62,4 +59,3 @@ After 1m-2M-2NT a new suit at the three level shows four or more of opener's min
 - **BBA evidence:** the Soloway_Jump_Shift* corpus (2,500 boards): the
   BBA-style differences above; opener's raise needs an honour with three.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
-- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

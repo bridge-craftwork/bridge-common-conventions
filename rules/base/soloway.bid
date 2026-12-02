@@ -29,18 +29,6 @@ after 1x (P) 2y (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
       priority -1
 
 # ── Responder's second call (no fit agreed yet) ───────────────────────
-# Over opener's 2NT: a new suit at the three level is support for
-# opener's suit with shortness there (Brill /explain 2026-12-02, after
-# 1m-2M-2NT, "Splinter", 4+ in opener's minor and 0-1 in the bid suit;
-# GIB's tree: "Support for ♣; splinter in ♦ -- 4+ ♣; 1- ♦"). The trump
-# suit is agreed, so slam/ takes over.
-after 1x (P) 2y (P) 2N (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
-  3z  "Type 4 with a splinter: 4+ {x}, 0-1 {z}"  alert
-      shows x>=4, z=0 | (z=1, !has(K,z), !has(Q,z), !has(J,z))
-      when  z is not x, z is not y
-      sets  trump=x
-      artificial
-      priority 2
 after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
   cheapest(x)  "Type 4: support for {x}"        shows x>=4
       sets  trump=x

@@ -430,7 +430,7 @@ to show opener passes.
 4♥ is a splinter: six spades, at most one heart, the mild slam try's band. Opener signs off in 4♠: the notrump opener does not take control (Rick 2026-11-28), so responder goes on with the slam hand.
 ## The Brill card: splinters after the completion (2026-12-02, brill-conv)
 
-After 1NT-2♦-2♥, 3♠/4♣/4♦, and after 1NT-2♥-2♠, 4♣/4♦/4♥: six or more of the major, 0-1 in the bid suit, slam interest (11+ HCP and the 4M slam try's 14+ suit points). Brill: "Splinter", `hearts > 5 and slaminvite and S <= 1`; GIB's tree "Splinter -- 1- ♥; 6+ ♠; 14-15 total points". Opener's continuations are the slam rules' (a notrump opener does not ask for keycards: Rick, 2026-11-28).
+After 1NT-2♦-2♥, 3♠/4♣/4♦, and after 1NT-2♥-2♠, 4♣/4♦ (4♥ there is grid-unc's splinter, on every card): six or more of the major, 0-1 in the bid suit, slam interest (11+ HCP and the 4M slam try's 14+ suit points). Brill: "Splinter", `hearts > 5 and slaminvite and S <= 1`; GIB's tree "Splinter -- 1- ♥; 6+ ♠; 14-15 total points". Opener's continuations are the slam rules' (a notrump opener does not ask for keycards: Rick, 2026-11-28).
 
 ## Sources
 
