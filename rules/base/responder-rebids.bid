@@ -358,10 +358,22 @@ after 1M (P) 1N (P) 2C (P)
 after 1S (P) 1N (P) 2m (P)
   2H  "To play: six or more hearts"   shows H>=6, S<=1, hcp<=10
       sets  ask=signoff
+  # A six-card major is shown before notrump or a doubleton preference
+  # (BIDDING-MODEL 3.12, 2026-12-02; GIB's tree at 1S-1N-2C: 2H "5+ H,
+  # 2- S, 6-9", 2S "2-3 S", 2NT "2- S, 10-12"): with two spades the six
+  # hearts still come first, and 11-12 with six invites in hearts.
+  2H  "To play: six or more hearts"   shows H>=6, S=2, hcp<=9
+      sets  ask=signoff
+      priority 1
+  3H  "Invitational: six or more hearts, 10-12"   shows H>=6, S<=2, hcp=10..12
+      when  shown.hcp.max >= 11
+      sets  ask=invite(H)
+      priority 1
 # After the 6-12 1NT of the 2/1 cards (2026-09-30, 2/1 game force): the
 # 11-12 hands invite, and three-card support is a limit raise.
 after 1M (P) 1N (P) 2z (P) when z is not M, shown.hcp.max >= 11, !(we.forcing = round)   # a reverse: below
   2N  "Invitational: 11-12, no fit"        shows hcp=11..12, M<=2, z<=3   sets ask=nt_invite
+      when  H<=5 | M is H                  # six hearts opposite 1S: 3H above
   3M  "Limit raise: three-card support, 10-12"   shows M=3, tp(M)=10..12   sets ask=invite(M)
       priority 1
   3z  "Raise: 4+ {z}, 11-12 HCP"           shows z>=4, hcp=11..12   sets ask=invite(z)   # the new band only: 9-10 with length is impossible-2s.bid's
