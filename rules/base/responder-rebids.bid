@@ -139,7 +139,14 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
       when  !xyz                           # XYZ: invitations start with 2C
   2N  "Invitational: 11-12"                shows points=11..12, z<=3   sets ask=nt_invite
       when  !xyz                           # XYZ: 2NT relays to 3C
+      when  y<=5                           # six of a major: 3y below (BIDDING-MODEL 3.12)
   3N  "Game: 13+"                          shows points>=13, z<=3
+      when  y<=5
+  # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
+  # game values and no fourth suit forcing, game in it.
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+      when  y is H | y is S
+      priority -1
 after 1x (P) 1y (P) 1M (P) when !tw(x)
   4M  "Game raise: 4+ {M}, 13+"            shows M>=4, points>=13
 # Responder's 1♠ over 1♣-1♦-1♥ (above) is unlimited, and opener's
@@ -172,14 +179,24 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   2y  "Weak: 6+ {y}"                       shows y>=6, points<=10   sets ask=signoff
   3z  "Invitational raise: 4+ {z}"         shows z>=4, points=11..12   sets ask=invite(z)
   3x  "Invitational: 3+ {x}"               shows x>=3, points=11..12   sets ask=invite(x)
+  # A six-card major is shown before notrump (BIDDING-MODEL 3.12; GIB's
+  # tree at 1C-1S-2C: 3S "invitational jump rebid, 6+, 11-12"; its 2NT
+  # and 3NT show 4-5 of responder's suit). Game values with six go through
+  # fourth suit forcing, or bid game when the card has none.
+  3y  "Invitational: 6+ {y}, 11-12"        shows y>=6, points=11..12   sets ask=invite(y)
+      when  !(we.forcing = round), y is H | y is S
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+      when  y is H | y is S
+      priority -1
   # After a reverse (17+, forcing) 2NT is the forced minimum, not an
   # invitation, and 11-12 opposite 17+ is game (2026-10-09: the forced
   # 2NT read as 11-12).
   2N  "Invitational: 11-12"                shows points=11..12, z<=3   sets ask=nt_invite
-      when  !(we.forcing = round)
+      when  !(we.forcing = round), y<=5
   3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
+      when  y<=5
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
-      when  we.forcing = round
+      when  we.forcing = round, y<=5
   2N  "Minimum, no fit"     shows points<=10
       when  we.forcing = round             # after a reverse
       priority -4

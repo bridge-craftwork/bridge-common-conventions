@@ -74,6 +74,11 @@ when asked fsf(x, y, z, w)
 when answered fsf(x, y, z, w)
   4y  "Game in the {y} fit"                       shows we.fit(y).min >= 8, points>=12
       when  y is H | y is S
+  # A six-card major plays game opposite opener's doubleton or less rather
+  # than 3NT (BIDDING-MODEL 3.12: the six-card major is shown before
+  # notrump; responder-rebids.bid sends those hands through here).
+  4y  "Game: 6+ {y}"                              shows y>=6, points>=12
+      when  y is H | y is S
   3N  "Game in notrump"                           shows points>=12
       priority -1
   P   "No game: invitational values"   shows points<=12

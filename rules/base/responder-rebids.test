@@ -35,7 +35,7 @@ N KJT8.K4.QJ863.J5      | 1C P 1D P 1H P 1S P 1NT P | 2NT | 11: invites
 N Q973.K4.Q8632.J5      | 1C P 1D P 1H P 1S P 1NT P | P   | 8: no game
 N K986.A.Q7643.KT5      | 1C P 1D P 1H P 1S P 2S P  | 4S  | 13 and a singleton: game in the fit
 N K986.84.Q7643.K5      | 1C P 1D P 1H P 1S P 2S P  | P   | 8: no game
-N 87.KQT763.QJ8.A2      | 1C P 1H P 1S P   | 3NT    | 12 HCP and six hearts: 14 total, game (BBA 3H)
+N 87.KQT763.QJ8.A2      | 1C P 1H P 1S P   | 4H     | 12 HCP and six hearts, no fourth suit forcing on this card: game in the six-card major, not 3NT (BIDDING-MODEL 3.12; BBA 3H)
 N AJ64.AT93.4.QJT7      | 1D P 1H P 1S P   | 4S     | four spades, 12 + singleton: game
 N A85.QJ975..QJ542      | 1D P 1H P 1S P   | 2NT    | 10 HCP, 5-5: 12 total, invites (BBA 2C)
 # ── After opener's new suit at the two level
@@ -519,3 +519,14 @@ S 72.KJ5.AQT54.K96      | 1S P 1NT P 2NT P      | 3NT    | 10+, two spades
 S 72.KQ.J987532.96      | 1S P 1NT P 2NT P      | 3C     | six diamonds
 S 72.KQ.J987532.96      | 1S P 1NT P 2NT P 3C P 3D P | P | diamonds to play
 S 742.KJ5.AQ54.K96      | 1H P 1NT P 2NT P      | 3D     | three hearts, 10+: the good raise
+
+# A six-card major is shown before notrump (BIDDING-MODEL 3.12, 2026-12-02;
+# GIB's tree at 1C-1S-2C and 1C-1H-1S: 3M invitational, 6+, 11-12; 2NT
+# and 3NT show four or five of responder's suit).
+card    21GF-GIB
+dealer  S
+N KQJ962.K98.J2.74      | 1D P 1S P 2C P   | 3S     | six spades, 11 points: invitational, not 2NT
+N KQJ962.K98.Q2.74      | 1D P 1S P 2C P   | 2H     | six spades, game values: fourth suit forcing, not 3NT
+N KQJ962.K98.Q2.74      | 1D P 1S P 2C P 2H P 2N P | 4S | opener has two spades at most: game in the six-card major
+N KQ62.K98.Q42.A43      | 1D P 1S P 2C P   | 3NT    | four spades, a heart stopper: 3NT as before
+

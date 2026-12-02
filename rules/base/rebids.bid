@@ -779,6 +779,14 @@ after 1x (P) 3y (P) when y is not x, we.trump is none, !weak_js3   # not a splin
   4x  "Accepts in {x}: seven, or six strong"
       shows x>=7 | (x>=6, top5(x)>=4), hcp>=14, y<=1 | y is C | y is D
       when  x is H | x is S
+  # A six-card major with a singleton or void in responder's minor plays
+  # in the major, not 3NT (BIDDING-MODEL 3.12: responder's jump shift
+  # denies more than two of opener's major, so six opposite 0-2 is the
+  # likeliest eight-card fit; 3NT has the long minor cut off).
+  4x  "Accepts in {x}: six, short in {y}"
+      shows x>=6, y<=1, hcp>=14
+      when  x is H | x is S, y is C | y is D
+      priority 1
   # Declines in a six-card major (Rick, 2026-12-02 grid round; call grid
   # 2026-11-27: GIB's tree "6+ S, 14-15 total points", Brill's
   # "Responses to 1Ma-P-3Mi-P"): a minimum that would rather play its own

@@ -606,3 +606,11 @@ N AKJ85.AJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 3S     | the top of the range 
 N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 4S     | 17: minimum
 N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3C P | 3D     | minimum: plays in diamonds
 N KJ4.AKJ85.K3.Q72      | 1H P 1NT P 2NT P 3D P | 3H     | 17: minimum over the good raise
+
+# Opener's six-card major over the invitational jump shift (BIDDING-MODEL
+# 3.12, 2026-12-02; 100k random deals, ours 3NT against BBA's 4S).
+card    21GF-DEFAULT
+dealer  N
+N AQT872.T4.J.AQJ4      | 1S P 3D P        | 4S     | six spades, a singleton diamond: the major game, not 3NT
+N AQT87.T42.J.AQJ4      | 1S P 3D P        | 3NT    | five spades: 3NT
+
