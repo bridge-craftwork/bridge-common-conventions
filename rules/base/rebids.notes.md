@@ -1930,7 +1930,7 @@ GIB-BBO card explains its jumps as Soloway). A card question for Rick.
 - Not done: 1x P P 1y 1NT with a 20-count that isn't balanced (F5, 1 board); raising a free 1♠ with three (F17): our free 1♠ shows four, Brill's five.
 ## The Brill card's 1M-1NT-2NT (2026-12-02, brill-conv)
 
-On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is 17-18 HCP with exactly five of the major (Brill: "Invitational", `hcp >= 17 and hcp <= 18 and Ma == 5`), not 18-19 balanced; 19 bids 3NT. Over responder's artificial good raise (3♦ over 1♥, 3♥ over 1♠) opener shows the bottom (17: 3♥ / 4♠) or the top (18: 4♥ / 3♠, slam interest); over 3♣ (six diamonds) 3♦ is the minimum. Responder's side is in responder-rebids.notes.md. The older Brill test (2026-11-24 MP-strong b6, 19 HCP opposite Brill's 3♥) now expects 3♠: the 3♥ is the three-card raise.
+On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is 17-18 HCP with exactly five of the major (Brill: "Invitational", `hcp >= 17 and hcp <= 18 and Ma == 5`), not 18-19 balanced; 19 bids 3NT. Over responder's artificial good raise (3♦ over 1♥, 3♥ over 1♠) opener shows the bottom (17: 3♥ / 4♠) or the top (18: 4♥ / 3♠, slam interest); over 3♣ (six diamonds) 3♦ is the minimum. Over 1♠-1NT-2NT-3♦ (five hearts) opener raises to 4♥ with three, else 3NT. Responder's side is in responder-rebids.notes.md. The older Brill test (2026-11-24 MP-strong b6, 19 HCP opposite Brill's 3♥) now expects 3♠: the 3♥ is the three-card raise.
 
 ## Sources
 

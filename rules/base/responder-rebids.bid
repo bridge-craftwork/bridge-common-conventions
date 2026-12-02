@@ -401,27 +401,30 @@ after 1M (P) 1N (P) 2N (P) when nmfsys is not brill
 # the major; 4M with a minimum and three; 3NT with more and at most two;
 # with three and 10-12 the artificial raise one step below 3M (3♦ over
 # 1♥, 3♥ over 1♠); 3♣ six or more diamonds; over 1♠, 3♦ five or more
-# hearts. Brill's minimum is below the raise's 10 HCP.
+# hearts. Brill's minimum is below the raise's 10 HCP; ours is 7 HCP
+# or less (17-18 opposite 8+ is game: at Brill's 9 the passes lost 90
+# IMPs of contract errors on 100,000 random deals, brill-conv), and the
+# good raise takes 8+.
 after 1M (P) 1N (P) 2N (P) when nmfsys is brill
-  P   "Minimum, at most two {M}"           shows hcp<=9, M<=2
+  P   "Minimum, at most two {M}"           shows hcp<=7, M<=2
       priority 2
-  4M  "Game: three {M}, a minimum"         shows hcp<=9, M>=3
+  4M  "Game: three {M}, a minimum"         shows hcp<=7, M>=3
       sets  trump=M
       priority 2
-  3N  "Game: 10+, at most two {M}"         shows hcp>=10, M<=2
+  3N  "Game: 8+, at most two {M}"          shows hcp>=8, M<=2
       priority 2
   3C  "Six or more diamonds"  alert        shows D>=6, M<=2
       artificial
       priority 3
 after 1H (P) 1N (P) 2N (P) when nmfsys is brill
-  3D  "Three hearts, 10-12: the good raise"  alert
-      shows H=3, hcp>=10
+  3D  "Three hearts, 8-12: the good raise"  alert
+      shows H=3, hcp>=8
       sets  trump=H, forcing=game
       artificial
       priority 3
 after 1S (P) 1N (P) 2N (P) when nmfsys is brill
-  3H  "Three spades, 10-12: the good raise"  alert
-      shows S=3, hcp>=10
+  3H  "Three spades, 8-12: the good raise"  alert
+      shows S=3, hcp>=8
       sets  trump=S, forcing=game
       artificial
       priority 3

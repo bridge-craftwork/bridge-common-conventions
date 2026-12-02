@@ -429,6 +429,12 @@ after 1S (P) 1N (P) 2N (P) 3H (P) when nmfsys is brill
   3S  "The top of the 2NT rebid: slam interest"   shows hcp>=18
       sets  trump=S, forcing=game
       priority 14                      # above the control bids (12)
+after 1S (P) 1N (P) 2N (P) 3D (P) when nmfsys is brill
+  4H  "Game in hearts: three or more"      shows H>=3
+      sets  trump=H
+      priority 14
+  3N  "Game in notrump: at most two hearts"   shows H<=2
+      priority 13
 after 1M (P) 1N (P) 2N (P) 3C (P) when nmfsys is brill
   3D  "Minimum: plays in diamonds"         shows hcp<=17
       priority 3

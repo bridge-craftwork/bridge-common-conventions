@@ -1201,7 +1201,7 @@ the same way.
 - Not done: P-1D-1H-1NT-P-2C-2H, responder's 3♦ preference in competition (F13, 8 HCP).
 ## The Brill card's 1M-1NT-2NT (2026-12-02, brill-conv)
 
-Opposite the Brill card's 17-18 2NT with five (rebids.notes.md), Brill's answers: pass with a minimum (up to 9 HCP) and at most two of the major; 4M with a minimum and three; 3NT with 10+ and at most two; the artificial good raise with three and 10-12 (3♦ over 1♥, 3♥ over 1♠); 3♣ six or more diamonds (opener's 3♦ may be passed, so game-force.bid lets 3♣ stop); over 1♠, 3♦ five or more hearts. Our generic 3M (three-card raise) and the natural 3♥/3♦ over 1♠ are off on this card. Field: 90 of 31,227 Brill field auctions reach 1M-1NT-2NT (1♥: 3♦ 22 times; 1♠: pass 22, 3NT 15).
+Opposite the Brill card's 17-18 2NT with five (rebids.notes.md), Brill's answers: pass with a minimum and at most two of the major; 4M with a minimum and three; 3NT with more and at most two; the artificial good raise with three and 10-12 (Brill's minimum is up to 9 HCP; ours is up to 7 and the good raise starts at 8: at 9 the passes of 2NT lost 90 IMPs of responder's contract errors on 100,000 random deals, both halves, 17-18 opposite 8-9 being game) (3♦ over 1♥, 3♥ over 1♠); 3♣ six or more diamonds (opener's 3♦ may be passed, so game-force.bid lets 3♣ stop); over 1♠, 3♦ five or more hearts. Our generic 3M (three-card raise) and the natural 3♥/3♦ over 1♠ are off on this card. Field: 90 of 31,227 Brill field auctions reach 1M-1NT-2NT (1♥: 3♦ 22 times; 1♠: pass 22, 3NT 15).
 
 ## Sources
 
