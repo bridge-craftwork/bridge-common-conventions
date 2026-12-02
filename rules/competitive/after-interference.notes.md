@@ -748,6 +748,20 @@ stays that branch's rule and keeps the other hands with values.
 - 2NT stays the ask over their overcall of our weak two, and the weak-two
   family keeps the common floors (weak-two-responses.notes.md).
 
+## The cue raise over a two- or three-level overcall (2026-12-02)
+
+The cue raise (limit raise or better) was made with three clubs over
+1C, with a five-card major that could free-bid, and with a balanced game
+and their suit stopped. In the BEN checkpoint those cost 101 IMPs on 23
+boards (contract errors -101): BEN free-bids the major or bids 3NT with
+the stopper. Now the cue raise of a minor needs four diamonds or five
+clubs, and over a minor the five-card major free bid and the 3NT with a
+stopper have copies at priority 2, above the cue, so the cue denies them.
+(Writing the major and the stopper into the cue's `shows` instead made
+its denial read a later 4S raise as five hearts: penalty-doubles.test:142.)
+Still open: 1D (2C) with four hearts only and game values (QT7.AQT8.AQ8.973
+passes: the negative double wants both majors).
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -801,3 +815,4 @@ stays that branch's rule and keeps the other hands with values.
   partner leaves them in with defence (aces, trump strength) and pulls
   with length beyond what the auction showed. The quick-trick and honour
   thresholds in `dsi_defence` are standard practice, not yet cited.
+- BEN checkpoint 2026-12-02 (early-diffs, after-interference:258): the cue raise. GIB and BEN free-bid a five-card major and bid 3NT with a stopper; standard practice, not yet cited.

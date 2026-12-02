@@ -31,6 +31,7 @@ module rebids "Opener's rebid"
   param  nmf1 = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid answers 1m-1M-2m-new suit
   param  nmfsys = general.system
+  param  soloway = bidding_conventions/soloway default false   # soloway.bid answers its own jumps
 
 # A notrump jump reaches 3NT at most: the last bid is below 2NT, so the
 # cheapest notrump bid is 2NT or lower. In a suit's terms: the cheapest
@@ -311,6 +312,37 @@ after 1m (P) 1y (P) | 1m (P) 2y (P)
       shows m>=6, hcp=18..21
       when  y is not m, !wjs_on | !partner.jumped   # opposite a weak jump shift: weak-jump-shifts.bid
       when  !(weak_nt, partner.last=2C)      # with a weak notrump 1D-2C-3NT is 15-17 balanced (below)
+# Opener's rebid after responder's strong jump shift over a minor (1C-2D,
+# 2H, 2S; 1D-2H, 2S: 15+, five or more, forcing to game). Until 2026-12-02
+# there was none: opener's only call was base.bid's forced-game 3NT,
+# which partner read as the 18-21 3NT above and raised to 6NT on 15-16
+# (BEN checkpoint 2026-12-02: 1m-2y-3NT-6NT on most of the 63 jump-shift
+# boards, -187 IMPs in contract errors). Opener describes at the cheapest
+# level, as after any game force: a new four-card suit, the minor with
+# six, 2NT without a fit. With support the raises stay as they were: 3y
+# with slam interest (slam-entry.bid), the jump to game with a minimum
+# (fast arrival, base.bid). Game and slam are responder's decision (the
+# unlimited hand is captain).
+after 1m (P) 2y (P) when y is not m, partner.jumped, partner.hcp.min >= 15, !soloway
+  3m  "Six or more {m}"                   shows m>=6, y<=2
+  2N  "No fit: balanced or no second suit"  shows y<=2, hcp<=17
+      priority -1
+  3N  "18-19 balanced, no fit"            shows balanced, hcp=18..19, y<=2
+after 1D (P) 2H (P) when partner.hcp.min >= 15, !soloway
+  2S  "Four or more spades"               shows S>=4, H<=2
+  3C  "Four or more clubs"                shows C>=4, H<=2, S<=3
+after 1D (P) 2S (P) when partner.hcp.min >= 15, !soloway
+  3C  "Four or more clubs"                shows C>=4, S<=2
+  3H  "Four or more hearts"               shows H>=4, S<=2
+after 1C (P) 2D (P) when partner.hcp.min >= 15, !soloway
+  2H  "Four or more hearts"               shows H>=4, D<=2
+  2S  "Four or more spades"               shows S>=4, D<=2, H<=3
+after 1C (P) 2H (P) when partner.hcp.min >= 15, !soloway
+  2S  "Four or more spades"               shows S>=4, H<=2
+  3D  "Four or more diamonds"             shows D>=4, H<=2, S<=3
+after 1C (P) 2S (P) when partner.hcp.min >= 15, !soloway
+  3D  "Four or more diamonds"             shows D>=4, S<=2
+  3H  "Four or more hearts"               shows H>=4, S<=2
 after 1M (P) 1y (P) | 1M (P) 2y (P)
   4M  "19+ with six or more {M}: game"
       shows M>=6, hcp+length_points>=19
