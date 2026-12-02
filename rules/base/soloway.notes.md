@@ -46,6 +46,10 @@ them 78.3% (NS 48.1% to 58.4%). Remaining divergences at the jump, all
   these scenarios; a slam/ issue, rkcb-1430.bid).
 - Soloway extended (`soloway_extended`) not built.
 
+## Type 4 with a splinter (grid round, 2026-12-02)
+
+After 1m–2M (Soloway)–2NT, a new suit below three of responder's major shows four of opener's minor and at most one card there, not a singleton king, queen or jack (an honour singleton shows type 4 plainly, soloway.test). Opener bids 3NT with the suit held, else agrees his minor.
+
 ## Sources
 
 - **GIB system notes, "Soloway Jump Shifts"**
@@ -54,3 +58,4 @@ them 78.3% (NS 48.1% to 58.4%). Remaining divergences at the jump, all
   `spec/conventions/bidding_conventions/soloway.toml` cites the same page.
 - **BBA evidence:** the Soloway_Jump_Shift* corpus (2,500 boards): the
   BBA-style differences above; opener's raise needs an honour with three.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

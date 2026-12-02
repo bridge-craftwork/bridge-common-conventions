@@ -363,6 +363,29 @@ after 3M (P)
       sets  forcing=round
   4D  "Natural, forcing: 6+ diamonds, 17+"   shows D>=6, hcp>=17, M<=2
       sets  forcing=round
+# The other minor at the four level, as over a major (Rick, 2026-12-02
+# grid round; call grid 2026-11-27: GIB's tree "twice rebiddable, 19-20+
+# total points, forcing", Brill's "Responses to 3Mi-P"): natural,
+# forcing, six or more. Over 3♣ the cheaper 3♦ is the natural force
+# from 15, so the jump to 4♦ is the stronger hand (19+); over 3♦, 4♣ is
+# the cheapest club bid and takes 17+. Ahead of the minor game, which
+# with a doubleton those hands also qualify for.
+after 3C (P)
+  4D  "Natural, forcing: 6+ diamonds, 19+"   shows D>=6, hcp>=19, C<=2
+      sets  forcing=round
+      priority 2
+after 3D (P)
+  4C  "Natural, forcing: 6+ clubs, 17+"      shows C>=6, hcp>=17, D<=2
+      sets  forcing=round
+      priority 2
+after 3C (P) 4D (P)
+  5D  "Support for diamonds"   shows D>=3
+  5C  "No fit: rebid the suit"   shows D<=2
+      priority -1
+after 3D (P) 4C (P)
+  5C  "Support for clubs"   shows C>=3
+  4D  "No fit: rebid the suit"   shows C<=2
+      priority -1
 
 # The preempter over the new suit: raise with three, or a doubleton
 # honour; otherwise rebid the suit.

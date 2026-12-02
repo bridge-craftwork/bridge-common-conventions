@@ -86,6 +86,52 @@ when answered transfer(m)
   3N  "To play: {game} total points"       shows strength>=game
   3N  "To play: invitational values, a long {m}"   shows strength=invite    when partner.m>=3
 
+# Splinters after the three-level completion (Rick, 2026-12-02 grid round;
+# call grid 2026-11-27: GIB's tree "Splinter: 6+ D, 0-1 in the major, 9+
+# HCP, forcing", Brill's "Responses to 3C-P-3D-P (MinorTransfer)":
+# Splinter). Six or more of the minor, a singleton or void in the major
+# named, game values: opener chooses 3NT with that suit held, else the
+# minor game, or moves toward slam with a fit and the top of the range.
+when answered transfer(m), partner.last=3{m}
+  3H  "Splinter: six or more {m}, at most one heart, game values"  alert
+      shows m>=6, H<=1, strength>=game, hcp>=10
+      sets  forcing=round
+      artificial
+  3S  "Splinter: six or more {m}, at most one spade, game values"  alert
+      shows m>=6, S<=1, strength>=game, hcp>=10
+      sets  forcing=round
+      artificial
+after nt1_undoubled 3C (P) 3D (P) 3H (P) when mtp, style is two_nt_three_c
+  3N  "Values in hearts: to play"   shows stop(H)
+  4D  "Fit, slam interest, nothing wasted in hearts"   shows D>=3, hcp>=16, !stop(H)
+      sets  trump=D
+  5D  "To play"   sets trump=D
+      priority -1
+after nt1_undoubled 3C (P) 3D (P) 3S (P) when mtp, style is two_nt_three_c
+  3N  "Values in spades: to play"   shows stop(S)
+  4D  "Fit, slam interest, nothing wasted in spades"   shows D>=3, hcp>=16, !stop(S)
+      sets  trump=D
+  5D  "To play"   sets trump=D
+      priority -1
+after nt1_undoubled 2N (P) 3C (P) 3H (P) when mtp, style is two_nt_three_c
+  3N  "Values in hearts: to play"   shows stop(H)
+  4C  "Fit, slam interest, nothing wasted in hearts"   shows C>=3, hcp>=16, !stop(H)
+      sets  trump=C
+  5C  "To play"   sets trump=C
+      priority -1
+after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
+  3N  "Values in spades: to play"   shows stop(S)
+  4C  "Fit, slam interest, nothing wasted in spades"   shows C>=3, hcp>=16, !stop(S)
+      sets  trump=C
+  5C  "To play"   sets trump=C
+      priority -1
+after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2N (P) 3C (P) 3M (P) 3N (P) when mtp, style is two_nt_three_c
+  P   "Partner's choice"
+      priority -5
+after nt1_undoubled 3C (P) 3D (P) 3M (P) 5D (P) | nt1_undoubled 2N (P) 3C (P) 3M (P) 5C (P) when mtp, style is two_nt_three_c
+  P   "Partner's choice"
+      priority -5
+
 # ── Over a 2♣ overcall of our 1NT (`notrump.jacoby_transfers.vs_2c`). Every
 # treatment keeps its own calls: 2♣ was not one of them, so nothing
 # moves. The minor transfer picks up the same five-HCP floor as the

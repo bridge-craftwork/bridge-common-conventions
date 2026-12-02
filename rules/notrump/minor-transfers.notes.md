@@ -126,6 +126,10 @@ of ours; halves +54/+265, agree): good.
   minor-suit transfers still plays relay, as before. 0 calls changed on
   `compare --limit 50`.
 
+## Splinters after the completion (grid round, 2026-12-02)
+
+After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major is a splinter: six of the minor, at most one card in the major, game values (10+ HCP). Opener bids 3NT with that suit held, 4m with a fit, nothing wasted and 16+, else 5m.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick
@@ -144,3 +148,4 @@ of ours; halves +54/+265, agree): good.
 - **Corpus measurements:** when the module was added; length points
   (2026-09-23), measured only through the `none` cards, since no corpus
   card plays `relay` or `four_way`.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

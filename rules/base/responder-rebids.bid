@@ -326,6 +326,16 @@ after 1x (P) 1N (P) 2z (P) when z is not x
   # card plays it (impossible-2s.bid); otherwise it raises too (it passed).
   3z  "Raise: 4+ {z}, 11+ points"          shows z>=4, points>=11   sets ask=invite(z)
       when  z is C | z is D, x is not H | !imp2s
+# Long diamonds over opener's 2♣ (Rick, 2026-12-02 grid round; call grid
+# 2026-11-27: GIB's tree "5+ D, 2- S, 6-9 HCP" after 1S-1N-2C, Brill's
+# "Responses to 1S-P-1N-P-2C-P": natural; reached 87 times in the Brill
+# field). To play: six diamonds, or five with at most one of opener's
+# major; opener passes.
+after 1M (P) 1N (P) 2C (P)
+  2D  "To play: long diamonds"
+      shows D>=6 | (D>=5, M<=1), M<=2, C<=2, hcp<=10
+      sets  ask=signoff
+      priority 1
 # Six hearts too weak for 2H at once, opposite 1S and a minor: to play
 # (2026-09-30, random deals: J.AT75432.6.QJ53 had no call; BBA 2H).
 after 1S (P) 1N (P) 2m (P)
