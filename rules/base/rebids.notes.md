@@ -1907,7 +1907,9 @@ the minor with six, 2NT with no fit (and no better call), 3NT 18-19
 balanced. Raises are unchanged: 3y with slam interest (slam-entry.bid),
 the jump to game with a minimum (fast arrival). Self-play on the 86
 jump-shift boards, both sides 21GF-GIB: 79 auctions change, +122 IMPs
-closer to par. Left for the slam work: responder now often stops in 3NT
+closer to par. On 100,000 random deals, with the cue-raise change
+(e5664ee): 1,268 boards changed, the actor's contract errors +2,143 IMPs
+(halves +1,148 / +995, agree), distance from par +1,597. Left for the slam work: responder now often stops in 3NT
 after opener's natural rebid with slam values (5517, 6564, 8311 in the
 checkpoint), which is responder's slam judgment, not this rebid.
 
