@@ -585,3 +585,15 @@ S K9.Q5.KQT96.AQJ3          | 1D P 2H P             | 3C     | a second suit, no
 S QJ7.KT6.KQ53.J72          | 1D P 2H P             | 4H     | support, minimum: fast arrival
 S KQ84.T6.KJ53.A72          | 1D P 2H P             | 2S     | four spades at the two level
 S K9.Q32.AJ6.K8642          | 1C P 2S P             | 2NT    | no fit, no second suit
+
+# Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
+card    Brill
+dealer  N
+N 5.Q42.K73.AKJ842      | 1C P 2N P    | 3C | minimum with six clubs: three clubs to play
+N AKJ976.Q42.K53.5      | 1S P 3C P    | 3S | minimum, six spades, singleton club: to play
+S Q863.43.AT7.KQJ5      | P P 1C 1D 1H P | 1S | four spades biddable at the one level: before 1NT (brill-gaps F17)
+card    Brill
+dealer  S
+S A65.KQJ2.Q5.9742      | 1C P 1D P    | 1H | Brill system: a four-card major up the line, not the Walsh 1NT (F17)
+S AQ.KJ84.6.AQ9753      | 1C P P X     | 1H | five-four, 17: the one-level second suit over their balancing double (F5)
+S AQJ86.AK.K974.T6      | 1S P P X     | P  | at the two level opener passes the double (100k random deals, 2026-12-02)

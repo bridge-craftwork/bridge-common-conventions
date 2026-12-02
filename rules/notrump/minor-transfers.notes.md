@@ -130,6 +130,10 @@ of ours; halves +54/+265, agree): good.
 
 With `two_nt_three_c` and `vs_2c`, 1NT (2C) 3C still transfers to diamonds. 2NT stays natural there, as in GIB's tree. GIB: "Minor transfer, 6+ D"; Brill: MinorTransfer. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## Splinters after the completion (grid round, 2026-12-02)
+
+After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major is a splinter: six of the minor, at most one card in the major, game values (10+ HCP). Opener bids 3NT with that suit held, 4m with a fit, nothing wasted and 16+, else 5m.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick
@@ -148,3 +152,4 @@ With `two_nt_three_c` and `vs_2c`, 1NT (2C) 3C still transfers to diamonds. 2NT 
 - **Corpus measurements:** when the module was added; length points
   (2026-09-23), measured only through the `none` cards, since no corpus
   card plays `relay` or `four_way`.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

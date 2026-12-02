@@ -790,6 +790,10 @@ jump-shift fix (e5664ee): 203 boards changed, the actor's contract errors
 +366 IMPs (halves +210 / +156, agree), distance from par +95. The same
 rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
 
+## 1NT–4♠ to play (grid round, 2026-12-02)
+
+Six or more spades, game values, no slam interest, on cards that transfer. With Texas the transfer wins by priority, so the rule bids only on a card without Texas or when Texas cannot be used. 4♥ natural was not added: it would collide with Texas.
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -845,3 +849,5 @@ rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - BEN checkpoint 2026-12-02 (early-diffs, notrump-base:163) and the 100k random A/B above (bcc-worktrees/ben-early-runs/B-diff.txt): the invitation's bottom point.
+
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

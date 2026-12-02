@@ -440,3 +440,14 @@ after 1m (P)
 after 1m (P) 4M (P)
   P   "No further bid"
       priority -10
+
+# ── Four spades over one heart (Rick, 2026-12-02 grid round; call grid
+# 2026-11-27: Brill "Responses to 1Ma-P: preemptive", reached 1,343 times
+# in the Brill field; GIB's tree gives it a strong natural spade suit).
+# Read as the 1m (P) 4M preempt above: a long suit to play, no slam
+# interest. A strong hand with spades bids 1S first.
+after 1H (P)
+  4S  "Preemptive: 7+ spades, weak"   shows S>=7, H<=2, hcp<=10
+after 1H (P) 4S (P)
+  P   "No further bid"
+      priority -10

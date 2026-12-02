@@ -95,6 +95,18 @@ when answered transfer(M)
   # Without Texas the slam hands with six come through the transfer too
   # (convention score, 2026-10-07: 39 had no rule). Five of the major
   # invites six; six bids it.
+  # A heart splinter after the spade completion (Rick, 2026-12-02 grid
+  # round; call grid 2026-11-27: GIB's tree "Splinter: 0-1 H, 6+ S,
+  # 14-15 total points", Brill's "JacobyTransfer after 1N-P-2H": Splinter;
+  # reached 60 times in the Brill field). The mild slam try's band; opener
+  # signs off in 4♠ or cue-bids with the top of his range and nothing
+  # wasted in hearts.
+  4H  "Splinter: 6+ ♠, at most one heart, slam interest"  alert
+      shows S>=6, H<=1, suit_points>=31-partner.points.max, suit_points<=32-partner.points.min
+      when M is S, partner.last=2S
+      sets trump=S, forcing=round
+      artificial
+      priority 1
   5M  "Slam invitation: 6+ {M}"                shows M>=6, suit_strength=slam_invite
       when !texas_1nt, partner.last=2{M}
       sets ask=major_slam_invite(M)
@@ -290,3 +302,9 @@ after 1N (2C) 2D (P) when vs_2c
   2H  "Completes transfer"
 after 1N (2C) 2H (P) when vs_2c
   2S  "Completes transfer"
+
+# Opener after the heart splinter (above): 4♠. The splinter is a try and
+# the notrump opener does not take control (Rick, 2026-11-28: he does not
+# ask for keycards); responder goes on with the slam hand.
+after nt1 2H (P) 2S (P) 4H (P)
+  4S  "Signs off: no extra interest"   sets trump=S

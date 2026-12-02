@@ -457,6 +457,10 @@ measured +344 (halves +305 / +39): the floors are kept at the common
 values on Rick's ruling, and the follow-ups are fixed in the higher-level
 rebalance.
 
+## The other minor at the four level (grid round, 2026-12-02)
+
+3♣–4♦: six diamonds, 19+ (the cheaper 3♦ is the natural force from 15). 3♦–4♣: six clubs, 17+. Both forcing; the preempter raises with three, else rebids his suit. Both rank ahead of the minor game.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -489,3 +493,4 @@ rebalance.
   departures listed at the end of "BBA treatment".
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

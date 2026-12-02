@@ -290,6 +290,21 @@ after nt1 when !they.bid | systems_on
       shows H>=5, H>S, strength=signoff | (strength=invite, hcp<=6)
       when  !jacoby
 
+# Four spades to play when the card transfers (Rick, 2026-12-02 grid
+# round; call grid 2026-11-27: Brill "Responses to 1N-P" names 4♠, GIB's
+# tree has it; we had no rule, and the Brill field reached 1NT 1,823
+# times). Six or more, game values, no slam interest. With Texas the
+# transfer is the way in (texas-transfers.bid, preferred by priority);
+# this is the hand that wants to declare, or a card without Texas.
+after nt1 when !they.bid | systems_on
+  4S  "To play: six or more spades"
+      shows S>=6, S>H, strength>=game, suit_points<=30-partner.points.max
+      when  jacoby
+      priority -5
+after nt1 4S (P) when jacoby
+  P   "Partner's signoff"
+      priority -5
+
 # Opener after the signoff: pass (BBA passed 641 of 642 on the vanilla set).
 after nt1 2H (P) | nt1 2S (P) when !jacoby
   P   "Partner's signoff"

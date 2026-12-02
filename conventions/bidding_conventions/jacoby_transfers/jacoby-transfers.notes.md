@@ -425,6 +425,10 @@ and over a five-level control bid bids slam unless a suit opener
 skipped is uncontrolled in his own hand too (5M). Without a control
 to show opener passes.
 
+## The heart splinter after 1NT–2♥–2♠ (grid round, 2026-12-02)
+
+4♥ is a splinter: six spades, at most one heart, the mild slam try's band. Opener signs off in 4♠: the notrump opener does not take control (Rick 2026-11-28), so responder goes on with the slam hand.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -461,3 +465,4 @@ to show opener passes.
 - **Rick's ruling (2026-11-28):** opener accepts the slam try by a
   control bid, not 4NT; the control-bid structure above game is ours,
   standard practice, not yet cited.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

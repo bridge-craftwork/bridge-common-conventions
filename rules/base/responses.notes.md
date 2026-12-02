@@ -502,6 +502,10 @@ values on Rick's ruling, and the follow-ups are fixed in the higher-level
 rebalance. In the earlier run: 1D-4H +210, 1D-4S +256, 1C-4H +52, 1C-4S
 -42 (kept, Rick 2026-11-28).
 
+## 1♥–4♠ (grid round, 2026-12-02)
+
+Preemptive: seven spades, at most a doubleton heart, up to 10 HCP, as 1m–4M (Rick 2026-11-28). Brill reads it as preemptive; GIB's tree as a strong natural suit. The Brill card follows Brill, and a strong spade hand bids 1♠ first.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -538,3 +542,4 @@ rebalance. In the earlier run: 1D-4H +210, 1D-4S +256, 1C-4H +52, 1C-4S
   not yet cited.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
 - Rick, 2026-11-28: 4H/4S over 1C/1D preemptive, to play. Call grid (rusty-bidding-bot branch `undefined-calls`) for the hole; GIB's tree and Brill's rule sets for the meaning.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

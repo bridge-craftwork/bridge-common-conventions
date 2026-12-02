@@ -83,6 +83,10 @@ plain raise and also read the inverted one: `1D P 2D P 2N` was read as
 (sibling rules telling the table nothing). Compare --limit 50 with the two
 other fixes of that day: 51 boards, errors +74 IMPs to us.
 
+## 1♦–2♦–2M–4♦ (grid round, 2026-12-02)
+
+Game values, five or more diamonds, unbalanced, no stopper in the other major. Forcing; opener signs off in 5♦ or goes toward slam.
+
 ## Sources
 
 - **The convention:** inverted minor raises. The structure is modelled on
@@ -100,3 +104,4 @@ other fixes of that day: 51 boards, errors +74 IMPs to us.
 - **Where we differ:** opener's stopper bids are simpler than BBA's (the
   cheapest stopper with 15+ or an unbalanced hand), so opener agrees
   about 42% of the time.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

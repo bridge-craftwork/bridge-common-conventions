@@ -126,11 +126,14 @@ after 1C (P) 1D (P) when !tw(C)
   # 1NT even with one or both four-card majors. Standard, and any card
   # with the Walsh switch off (minor_openings.walsh.play, as BBA reads
   # it), bids a four-card major up the line, balanced or not.
+  # Not on the Brill system (Rick, 2026-11-28: the Brill card follows
+  # Brill; brill-gaps F17: 1C-P-1D-P with A65.KQJ2.Q5.9742, Brill's field
+  # 1H 19 of 20; GIB's tree 1H too): a four-card major up the line.
   1N  "12-14 HCP, balanced, may hold a 4-card major"   shows balanced | shape 5-4-2-2, hcp=12..14
-      when  style is not bba, style is not standard, walsh, !weak_nt
+      when  style is not bba, style is not standard, walsh, !weak_nt, nmfsys is not brill
       priority 2
   1N  "12-14 HCP, balanced, no four-card major"   shows balanced | shape 5-4-2-2, hcp=12..14, H<=3, S<=3
-      when  style is standard | !walsh
+      when  style is standard | !walsh | nmfsys is brill
       when  !weak_nt
       priority 2
   # With a weak notrump the same rebids show the hands above it, up to
@@ -480,6 +483,16 @@ after 1m (P) 2N (P)
   3N  "Accepts: 14+"                       shows hcp>=14
   P   "Declines: 12-13"                    shows hcp<=13
       priority -5
+  # A long minor and a minimum (Rick, 2026-12-02 grid round; call grid
+  # 2026-11-27: GIB's tree "6+ C, 11-12 HCP", Brill's "Responses to
+  # 1C-P-2N-P"): play three of the minor rather than 2NT. Not forcing.
+  3m  "Minimum with six or more {m}: to play"
+      shows m>=6, hcp<=13, !balanced
+      sets  ask=signoff
+      priority -4
+after 1m (P) 2N (P) 3m (P)
+  P   "Partner's sign-off"
+      priority -5
 
 # Responder's game-forcing 2NT after a two-over-one and opener's rebid
 # (12-14 or 18+, no fit: responder-rebids.bid, Rick 2026-11-06): it is
@@ -731,6 +744,15 @@ after 1x (P) 3y (P) when y is not x, we.trump is none, !weak_js3   # not a splin
   4x  "Accepts in {x}: seven, or six strong"
       shows x>=7 | (x>=6, top5(x)>=4), hcp>=14, y<=1 | y is C | y is D
       when  x is H | x is S
+  # Declines in a six-card major (Rick, 2026-12-02 grid round; call grid
+  # 2026-11-27: GIB's tree "6+ S, 14-15 total points", Brill's
+  # "Responses to 1Ma-P-3Mi-P"): a minimum that would rather play its own
+  # six-card major than responder's suit. Not forcing.
+  3x  "Minimum, six or more {x}: to play"
+      shows x>=6, y<=1, hcp<=13
+      when  x is H | x is S
+      sets  ask=signoff
+      priority -4
 
 # ── Responder bid a fourth suit at the one level ─────────────────────
 # 1♣-1♦-1♥-1♠ is natural on this card, and opener had no third call at
@@ -983,8 +1005,12 @@ after 1x (*) 1z (P) when they.bid, z is not x
 # suit to stop and the range is the same. When they overcall partner's
 # response instead, the ranges are BBA's (below).
 after 1x (1y) 1z (P) | 1x (2y) 1z (P) when y is not x, z is not x, z is not y
+  # Not past four spades still biddable at the one level (brill-gaps F17:
+  # P-P-1C-1D-1H-P with Q863.43.AT7.KQJ5, field 1S 19 of 24; GIB's tree
+  # 1S): 1♠ first, on the Brill system and GIB's style. Other cards keep
+  # the 1NT, as BBA bids it (Basic-Bridge, rebids.test).
   cheapest(N) "12-14 balanced with a stopper in {y}"
-      shows balanced | shape 5-4-2-2, hcp=12..14, z<=3
+      shows balanced | shape 5-4-2-2, hcp=12..14, z<=3, S<=3 | z is not H | y is S | (nmfsys is not brill, style is not gib)
       when  stop(y), !weak_nt
       sets  ask=signoff
   # With a weak notrump: the hands above it, up to 17 (Rick, 2026-11-07,
@@ -1397,6 +1423,19 @@ after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
   cheapest(N) "18-19 balanced with a stopper in {y}"
       shows balanced, hcp=18..19
       when  stop(y)
+# A second suit over their balancing double (Rick, 2026-12-02, BIDDING-MODEL
+# 8.14(f); docs/reviews/2026-11-27-brill-gaps.md F5): at the one level
+# only, four cards, five of the first suit, 14+ suit points (1D-P-P-X
+# 1H/1S). Tried wider on 100,000 random deals (2026-12-02): the
+# two-level second suit over their double, 1NT or a one-level overcall
+# (F5's 1S-P-P-1N 2H, 1D-P-P-1S 2C, 1S-P-P-X 2D, all bid by most of
+# Brill's field) lost about 220 IMPs on the opener's contract errors; the
+# one-level suit over the double gained. Passing stays the rule there.
+after 1x (P) P (X)
+  cheapest(z)  "Second suit: five {x}, four {z}, 14+"
+      shows x>=5, z>=4, suit_points>=14
+      when  z is not x, cheapest_rank(z) < 10
+      prefer 0 - cheapest_rank(z)
 # Partner's two of a suit over it is 0-5 and six cards, to play: opener
 # has shown his hand and passes (the generic sign-off answer would
 # invite with 16-18, which 18-19 opposite 0-5 never is).
