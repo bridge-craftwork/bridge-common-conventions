@@ -435,7 +435,7 @@ the doubling queue branch's +1623 (penalty-doubles.notes.md).
 
 ## Call-grid holes (2026-12-02)
 
-(1C) X (P) 2D, the jump in diamonds, is 9-11 with four or more diamonds, like the major jumps; balanced with only four, 1NT instead (the first version took 1NT's hands: -37 IMPs on 8 boards). GIB: "Jump new suit, 4+ D, 9-12". Not added: (1H) X (P) 3H. GIB says only "11+ total points" and no agreement is clear; 13 boards in the Brill field reached it, and none bid it. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+Not added: (1C) X (P) 2D, the jump in diamonds (GIB: "Jump new suit, 4+ D, 9-12"). Measured twice on 100,000 random deals, it lost: -52 IMPs on 8 boards, then -39 on 11 boards with balanced hands left to 1NT. Those hands do better with 1NT or 1D. Not added: (1H) X (P) 3H. GIB says only "11+ total points" and no agreement is clear; 13 boards in the Brill field reached it, and none bid it. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
 ## Sources
 
