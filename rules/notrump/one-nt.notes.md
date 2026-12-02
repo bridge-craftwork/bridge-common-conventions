@@ -779,6 +779,17 @@ Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with t
 After 1NT-3M-4M responder (five or more opposite three) bids the slam on
 HCP plus length, `hcp+length_points>=33-partner.points.min` (was tp).
 
+## The invitation's bottom point (2026-12-02)
+
+1NT-2NT on the bottom point of the invitation (8 opposite 15-17, 11
+opposite 12-14) now needs tens that count or a five-card minor; a flat
+bare minimum passes. BEN passes 8 HCP; our flat-8 2NT cost 82 IMPs in
+contract errors on 36 boards of the BEN checkpoint. A one-point question
+(BIDDING-MODEL 3.10), so settled on 100,000 random deals against the
+jump-shift fix (e5664ee): 203 boards changed, the actor's contract errors
++366 IMPs (halves +210 / +156, agree), distance from par +95. The same
+rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -833,3 +844,4 @@ HCP plus length, `hcp+length_points>=33-partner.points.min` (was tp).
   alternate range".
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- BEN checkpoint 2026-12-02 (early-diffs, notrump-base:163) and the 100k random A/B above (bcc-worktrees/ben-early-runs/B-diff.txt): the invitation's bottom point.
