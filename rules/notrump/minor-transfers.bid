@@ -102,6 +102,18 @@ after 1N (2C) when vs_2c, mtp, style is four_way | style is four_way_reversed
   2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, hcp>=5, strength<=invite  sets forcing=round, ask=transfer(C)  artificial
   2N  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, hcp>=5, strength<=invite  sets forcing=round, ask=transfer(D)  artificial
 
+# two_nt_three_c over 2♣: 3♣ still transfers to diamonds (GIB's tree at
+# 1N-2C-3C: "Minor transfer, 6+ ♦"; Brill's MinorTransfer; call grid,
+# 2026-12-02). 2NT stays natural there, as GIB plays it.
+after 1N (2C) when vs_2c, mtp, style is two_nt_three_c
+  3C  "Transfer to diamonds: six or more diamonds"  alert
+      shows D>=6, C<=3, H<=3, S<=3, hcp>=5
+      sets  forcing=round, ask=transfer(D)
+      artificial
+      priority 1
+after 1N (2C) 3C (P) when vs_2c, mtp, style is two_nt_three_c
+  3D  "Completes the transfer"
+
 after 1N (2C) when vs_2c, mtp, style is bba
   2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, hcp>=5, strength<=invite  sets forcing=round, ask=transfer(C)  artificial
   3C  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, hcp>=5, strength<=invite  sets forcing=round, ask=transfer(D)  artificial

@@ -144,6 +144,10 @@ convention-card 0.43 added `natural` to the defence options; "Natural"
 used to load as `other`. Both play the natural defence in overcalls.bid,
 and `natural` also says no DONT, whatever `dont.play` says.
 
+## Call-grid holes (2026-12-02)
+
+After partner's major-and-minor overcall of their 1NT, 3NT is to play: 15+, at most two cards in partner's major, balanced. GIB at 1N-2H-P-3N: 16-23 HCP. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - Bridge Bum: "Cappelletti (Hamilton)", https://www.bridgebum.com/cappelletti.php

@@ -497,6 +497,10 @@ from par +514. This family's share is about +574. The largest gains
 are P 3S P -> 4S (+151, 39 boards), P 2S P 3S -> 4S (+120, 36) and
 3S -> P (+111, 85, the bug), and P 3H P -> 4H (+56, 27).
 
+## Call-grid holes (2026-12-02)
+
+After partner's one-level overcall, 3NT is to play: 16+ total points, balanced, their suit stopped, at most two cards in partner's suit (GIB: 15-18 HCP). After a two-level overcall, the jump in a major is 13+, five cards, forcing (GIB at 1H-2C-P-3S: 13+ HCP, forcing). Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,

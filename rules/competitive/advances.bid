@@ -72,6 +72,11 @@ after (1x) 1y (P)
   2N  "12-15 total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=12, hcp+length_points<=15, H<=4 | y is S, S<=4
       when  stop(x), y<=2
+  # 3NT to play (call grid, 2026-12-02: GIB's tree at 1C-1H-P-3N and the
+  # like, 2- in partner's suit, 15-18 HCP, their suit stopped).
+  3N  "16+ total points, balanced, a stopper in {x}"
+      shows balanced, hcp+length_points>=16, (H<=4 | y is S), S<=4
+      when  stop(x), y<=2
   3{x} "Mixed raise: 4+ {y}, 7-9 support points"
       alert  artificial
       shows  y>=4, tp(y)=7..9
@@ -238,6 +243,18 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is S | (x is H
   3N  "13+ total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=13
       when  stop(x), y<=2
+  # The jump in a major: a game force (call grid, 2026-12-02: GIB's tree
+  # at 1H-2C-P-3S, 13+ HCP, forcing).
+  jump(S) "13+, five or more spades: forcing"
+      shows S>=5, hcp>=13
+      when  x is not S, y is not S
+      sets  forcing=round
+      priority 1
+  jump(H) "13+, five or more hearts: forcing"
+      shows H>=5, S<=4, hcp>=13
+      when  x is not H, y is not H
+      sets  forcing=round
+      priority 1
   cheapest(S) "10+ total points, five or more spades"
       shows S>=5, hcp+length_points>=10
       when  x is not S, y is not S

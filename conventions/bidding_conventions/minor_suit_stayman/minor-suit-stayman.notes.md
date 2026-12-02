@@ -93,6 +93,10 @@ Responder now asks with 4NT (when the card plays RKCB) or bids 6m with
 `nt_opener_limited`, which keeps Minorwood and Kickback from reading an
 opener's 4m as an ask.
 
+## Call-grid holes (2026-12-02)
+
+Systems on over their 2C overcall (`vs_2c`): 2S stays Minor Suit Stayman, with the same answers, through the auction pattern `mss`. GIB's tree at 1N-2C-2S and 1N-2C-2S-P; Brill's MinorStayman. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - Bridge Bum, "Minor Suit Stayman", https://www.bridgebum.com/minor_suit_stayman.php

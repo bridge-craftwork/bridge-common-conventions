@@ -748,6 +748,10 @@ stays that branch's rule and keeps the other hands with values.
 - 2NT stays the ask over their overcall of our weak two, and the weak-two
   family keeps the common floors (weak-two-responses.notes.md).
 
+## Call-grid holes (2026-12-02)
+
+Responder's double jump to the three level over their one-level overcall is preemptive (seven cards, 3-8 HCP). Over their two-level overcall, where a new suit is forcing, the single jump is strong (six cards, 15+ total, forcing to game), and 1D (2C) 3D is a preemptive raise (5+, 4-9). GIB's tree reads the double jumps only as "biddable" and the two-level jumps as "Free bid, rebiddable, 15+"; Brill's rule sets read them as natural. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's

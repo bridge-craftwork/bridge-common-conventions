@@ -517,6 +517,10 @@ bid of their suit; 4m.
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): our weak twos interfered: -143 IMPs over 141 boards (at the common floors, kept per Rick's 2026-11-28 ruling; the losses are spread: 2♥ (X) 2♠ -29 over 7, 2♠ (X) XX -20 over 4, 2♦ (2♥) 2♠ -18 over 7; follow-ups for the higher-level work). The first run had the 2NT ask and 3NT ahead of the penalty double and of the major raise; both now give way.
 
+## Call-grid holes (2026-12-02)
+
+Over 2D (2H/2S), the cue bid is 17+ with diamond help and asks for a stopper; opener bids 3NT with one, else 4D. 2D (2H) 3S is natural, 18+, forcing. 2D (X) 3NT is to play, as over a pass. The double of their 3NT over our weak two is for penalty, 12+. GIB: cue bids "2+ D, 17+ HCP, forcing"; 3S "5+ S, 18+, forcing"; 2D-X-3N 18-21 with stoppers; no meaning for the double of 3NT (Brill doubles there). Not added: 3NT over their 2NT after 2H/2S. GIB reads it as 20-27, which is a catch-all, and our penalty double of their 2NT (14+) already takes the strong hands, so no natural 3NT hand is left. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet

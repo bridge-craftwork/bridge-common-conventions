@@ -214,6 +214,12 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
   2S  "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
       when  x is D | x is H
       sets  forcing=round
+  # 3NT to play over the double, as over a pass (call grid, 2026-12-02:
+  # GIB's tree at 2D-X-3N, 18-21 with the side suits stopped).
+  3N  "To play: 16+, help in diamonds, the side suits stopped"
+      shows hcp>=16, x>=2, stop(S), stop(H), stop(C), H<=5, S<=5
+      when  x is D
+      priority 1
 
 after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is natural, y is not x, y is not N
   2N  "Asks: how good is the weak two?"   alert
@@ -236,10 +242,36 @@ after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is
   cheapest(C) "Natural, forcing: 5+ clubs, 16+"   shows C>=5, hcp>=16, x<=2
       when  x is not C, y is not C, cheapest_rank(C)=15
       sets  forcing=round
+  # Over 2♦ and their major (call grid, 2026-12-02; GIB's tree at
+  # 2D-2H-3H, 2D-2S-3S, 2D-2H-3S): the cue bid is a strong hand with
+  # diamond help, forcing, asking for a stopper for 3NT (GIB: 2+ ♦, 17+
+  # HCP); the jump in spades over 2♥ is natural, 18+, forcing.
+  cheapest(y) "Cue bid: 17+, help in diamonds, asks for a stopper in {y}"
+      alert  artificial
+      shows hcp>=17, x>=2
+      when  x is D, y is H | y is S, cheapest_rank(y)<=18
+      sets  forcing=round, ask=stopper(y)
+  jump(S) "Natural, forcing: 5+ spades, 18+"   shows S>=5, hcp>=18, x<=2
+      when  x is D, y is H
+      sets  forcing=round
+      priority 1
   # With four of theirs, the penalty double (penalty-doubles.bid).
   3N  "To play: 16+, a stopper in {y}"   shows hcp>=16, stop(y), S<=4 | x is S, H<=4 | x is H
       when  y<=3, x<=2 | x is D           # with a major fit, raise
       priority 1
+
+# Opener after the cue bid: 3NT with their suit stopped, else diamonds.
+after 2D (2y) 3y (P) when weak_two_suit(D), y is H | y is S
+  3N  "A stopper in {y}"     shows stop(y)
+  4D  "No stopper in {y}"    priority -1
+
+# Their 3NT over the weak two: the double is for penalty, values
+# outside partner's suit, which partner leads (call grid, 2026-12-02:
+# GIB's tree has no meaning; Brill's 2Ma-3N responses double).
+after 2x (3N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
+  X   "Penalty: 12+ against their 3NT"
+      shows hcp>=12, x>=2
+      sets  ask=penalty
 
 after 2x (2N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
   3C  "Natural, forcing: 5+ clubs, 16+"      shows C>=5, hcp>=16, x<=2

@@ -433,6 +433,10 @@ structure above. On the same deals the actor's doubling errors improve
 by **+1017 IMPs** over 90 boards (halves +440 / +577, agree), most of
 the doubling queue branch's +1623 (penalty-doubles.notes.md).
 
+## Call-grid holes (2026-12-02)
+
+(1C) X (P) 2D, the jump in diamonds, is 9-11 with four or more diamonds, like the major jumps. GIB: "Jump new suit, 4+ D, 9-12". Not added: (1H) X (P) 3H. GIB says only "11+ total points" and no agreement is clear; 13 boards in the Brill field reached it, and none bid it. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in

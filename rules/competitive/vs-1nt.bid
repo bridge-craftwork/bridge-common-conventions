@@ -90,6 +90,9 @@ when asked nt_mm(M), rho.last=P | rho.last=X
        when  M is S
   3C   "Six or more clubs: to play"             shows C>=6, M<=1
   3D   "Six or more diamonds: to play"          shows D>=6, M<=1
+  # 3NT to play: the values for game and no fit (call grid, 2026-12-02:
+  # GIB's tree at 1N-2H-P-3N, 16-23 HCP).
+  3N   "To play: 15+, no fit for {M}"            shows hcp>=15, M<=2, balanced
 
 when asked nt_which_minor, rho.last=P | rho.last=X
   3C  "My minor is clubs"                       shows C>=4, C>=D

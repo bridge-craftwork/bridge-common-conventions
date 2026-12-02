@@ -116,6 +116,12 @@ after (1x) P (P)
       shows D>=7, quality(D)>=good, hcp=10..15
       when  x is C
       priority 1
+  # 3NT: the balanced hand too strong for 2NT (call grid, 2026-12-02:
+  # GIB's tree has 25-32, the strength left once 2NT shows 19-21, and
+  # Brill's balancing rule sets name it; we read it from 22).
+  3N  "22+ balanced with a stopper in {x}"
+      shows balanced, hcp>=22
+      when  stop(x)
   P   "Nothing to reopen with"  priority -10
 
 # Over their 1NT passed round: a three-level suit is natural, six or

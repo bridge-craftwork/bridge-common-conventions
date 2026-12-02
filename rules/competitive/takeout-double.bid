@@ -94,6 +94,10 @@ after (1x) X (P)
       when  x is not H, x is not S
   2S  "9-11 total points, four or more spades"   shows S>=4, S>H | x is H, hcp+length_points=9..11, S>=5 | hcp>=10
       when  x is not S
+  # Over their 1♣, 2♦ is the jump (call grid, 2026-12-02: GIB's tree at
+  # 1C-X-P-2D, "Jump new suit, 4+ ♦, 9-12 total points").
+  2D  "9-11 total points, four or more diamonds" shows D>=4, D>C, S<=3, H<=3, hcp+length_points=9..11, D>=5 | hcp>=10
+      when  x is C
   3C  "9-11 total points, four or more clubs"    shows C>=4, C>=D, S<=3 | x is S, H<=3 | x is H, hcp+length_points=9..11, C>=5 | hcp>=10
       when  x is not C
   3D  "9-11 total points, four or more diamonds" shows D>=4, D>C, S<=3 | x is S, H<=3 | x is H, hcp+length_points=9..11, D>=5 | hcp>=10

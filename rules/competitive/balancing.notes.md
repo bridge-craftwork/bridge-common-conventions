@@ -254,6 +254,10 @@ of their suit stay undefined (nobody names them).
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): the pass-out seat, with Michaels: +138 IMPs over 438 boards (1♦ P P 2♦ +41 over 6; 1♦ P P 2♠/2♥ +19/+28).
 
+## Call-grid holes (2026-12-02)
+
+In the pass-out seat, 3NT is 22+ balanced with their suit stopped: the hands above 2NT's 19-21. GIB's tree has 25-32, the strength left after 2NT. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Rick's rulings:** follow BBA's meanings, which are the usual lighter

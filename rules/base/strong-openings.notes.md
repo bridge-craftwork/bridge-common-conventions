@@ -320,6 +320,10 @@ overcall after our positive is not written.
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): our 2♣ interfered: +7 IMPs over 2 boards (rare on random deals: the opponents seldom overcall a strong 2♣).
 
+## Call-grid holes (2026-12-02)
+
+Over 2C (2H/2S), the cue bid of their major is a positive with at most one card there and no five-card suit to bid. GIB's tree at 2C-2H-3H: "Shortness in H, 1- H, 8+ total points". Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

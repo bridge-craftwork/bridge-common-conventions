@@ -84,6 +84,19 @@ after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
       artificial
       priority 2
 
+# Over their 1♠ overcall of 1♥, the jump cue bid 3♠ is the same
+# splinter: four hearts, at most one spade, game values (GIB's tree at
+# 1H-1S-3S: "Splinter, 4+ ♥, 1- ♠, 13+ total points"; Brill's 1H-1S
+# Splinter rule set; call grid, 2026-12-02). The cue bid 2♠ stays the
+# limit raise or better.
+after 1H (1S) when by_resp, !passed_hand
+  3S  "Splinter: 4+ hearts, game values, at most one spade (their suit)"  alert
+      shows H>=4, spl_short(S), tp(H)>=13
+      shows hcp=10..15
+      sets  trump=H, forcing=game
+      artificial
+      priority 2
+
 # ── Opener's splinters ───────────────────────────────────────────────
 # Over a one-level major response, opener's double jump in a new suit
 # (1♣/1♦–1♥–3♠; 1x–1M–4y below 4M) agrees the major with four, a

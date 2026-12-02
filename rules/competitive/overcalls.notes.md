@@ -497,6 +497,10 @@ was read as nothing and the overcaller could not compete. As over their
 raise: a five-card suit at the two level to play (8 or less), 3NT with 9+
 and their suit held, else pass.
 
+## Call-grid holes (2026-12-02)
+
+(1m) 3m: a natural jump overcall in their minor, a good seven-card suit, 4-10 HCP. GIB: "Aggressive weak jump overcall, 7+, 10- HCP"; Brill's 1Mi rule set: Preemptive. Their 1m may be three cards. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
