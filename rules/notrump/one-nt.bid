@@ -160,8 +160,14 @@ after nt1 when !they.bid | systems_on
       when  style is not bba
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
+  # The invitation's bottom point (8 opposite 15-17) needs something
+  # more, a five-card minor or tens that count: a flat bare minimum passes (BEN checkpoint 2026-12-02: BEN
+  # passes 8 HCP; our 2NT on a flat 8 cost 82 IMPs in contract errors on
+  # 36 boards; GIB's tree: 2NT 8-9, so a one-point question settled by
+  # par, BIDDING-MODEL 3.10).
   2N  "Invitational: {invite} total points"
       shows strength=invite, H<=4, S<=4, C<=5, D<=5     # a long suit has its own route
+      shows hcp>=26-partner.hcp.max | C>=5 | D>=5 | points>=hcp+1
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), style is not bba   # 2NT is a transfer
       when  !(mtp, minors is two_nt_three_c)                # 2NT is a transfer
       sets  ask=nt_invite
@@ -183,7 +189,7 @@ after nt1 when !they.bid | systems_on
       shows strength>=game
       priority -5                      # a strong hand never passes 1NT
   P   "No game interest: {signoff} total points"
-      shows strength=signoff
+      shows strength=signoff | (strength=invite, hcp<=25-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  style is not bba
       priority -10                     # only if nothing else fits
 
