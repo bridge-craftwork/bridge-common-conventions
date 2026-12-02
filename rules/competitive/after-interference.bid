@@ -316,28 +316,30 @@ after 1x (2y) | 1x (3y) when y is not x
 # call grid, 2026-12-02). The weak jump shift is for one-level overcalls.
 # Only at the three level: a jump to four would pass 3NT (measured:
 # 1H (2S) 4D and 1D (2S) 4C lost).
+# Priority 3: above the five-card free bid over our minor (priority 2,
+# below), so a strong six-card hand jumps rather than free-bids.
 # And over 1♦ (2♣) the jump raise 3♦ is preemptive (GIB: 5+ ♦, 4-9).
 after 1x (2y) when y is not x, new_suit_forcing
   jump(S) "15+ total points, six or more spades: forcing to game"
       shows S>=6, hcp+length_points>=15
       when  x is not S, y is not S, cheapest_rank(S) <= 13
       sets  forcing=game
-      priority 1
+      priority 3
   jump(H) "15+ total points, six or more hearts: forcing to game"
       shows H>=6, S<=4, hcp+length_points>=15
       when  x is not H, y is not H, cheapest_rank(H) <= 13
       sets  forcing=game
-      priority 1
+      priority 3
   jump(D) "15+ total points, six or more diamonds: forcing to game"
       shows D>=6, S<=4, H<=4, hcp+length_points>=15
       when  x is not D, y is not D, cheapest_rank(D) <= 13
       sets  forcing=game
-      priority 1
+      priority 3
   jump(C) "15+ total points, six or more clubs: forcing to game"
       shows C>=6, S<=4, H<=4, hcp+length_points>=15
       when  x is not C, y is not C, cheapest_rank(C) <= 13
       sets  forcing=game
-      priority 1
+      priority 3
 after 1D (2C)
   3D  "Preemptive raise: five or more diamonds, 4-9 total points"
       shows D>=5, hcp+length_points>=4, hcp+length_points<=9
