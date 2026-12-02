@@ -1194,6 +1194,12 @@ grid-fill cases for 1D-1S-2D-2H and 1C-1S-2C-2D stay on the Brill card,
 where the treatment is off. Opener's answers in rebids.bid are gated
 the same way.
 
+## Grid round and Brill gaps (2026-12-02)
+
+- 1M–1NT–2♣–2♦: to play, six diamonds or five with at most one of opener's major (GIB: 5+ D, 2- S, 6-9).
+- Game values after a free bid (BIDDING-MODEL 8.14(e), F13): in a contested auction responder bids 3NT opposite partner's notrump on 25 between us (partner's notrump holds their suit), or 4M with an eight-card fit or six of his own. After partner's minimum rebid (asked to sign off), 3NT needs their suit held. The uncontested notrump block wants a balanced partner and no further bidding by them, so it missed these.
+- Not done: P-1D-1H-1NT-P-2C-2H, responder's 3♦ preference in competition (F13, 8 HCP).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1278,3 +1284,5 @@ the same way.
   ruling of 2026-11-27; Brill daily 2026-11-24 MP-strong b6.
 - **Rick's ruling (2026-11-28):** NMF after a minor rebid
   (new-minor-forcing.notes.md).
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.

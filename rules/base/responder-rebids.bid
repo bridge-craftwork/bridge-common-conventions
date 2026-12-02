@@ -1535,6 +1535,44 @@ when partner.last=1N | partner.last=2N, me.has_bid | style is not bba, partner.b
       sets  ask=quant
       priority -8
 
+# Game values after a free bid (Rick, 2026-12-02, BIDDING-MODEL 8.14(e);
+# docs/reviews/2026-11-27-brill-gaps.md F13: five Brill boards where
+# responder passed below game with an opening hand, e.g. P-1D-1H-2C-P-2N-P
+# with AK8.JT2.8.AKJ865, field 3NT 14 of 14). In a contested auction
+# partner's notrump promised their suit held, so the block above (which
+# wants a balanced partner and no further bidding by them) is too narrow:
+# game in notrump on 25 between us, or game in an eight-card major fit.
+when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we.trump is none, !game_reached
+  3N  "Game in notrump: partner holds their suit"
+      shows we.points.min >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  4S  "Game in the spade fit"
+      shows we.points.min >= 25, we.fit(S).min >= 8
+      priority -4
+  4S  "Game: six or more spades"
+      shows we.points.min >= 25, S>=6
+      priority -3
+  4H  "Game in the heart fit"
+      shows we.points.min >= 25, we.fit(H).min >= 8
+      priority -4
+  4H  "Game: six or more hearts"
+      shows we.points.min >= 25, H>=6, S<=5
+      priority -3
+# Partner's minimum rebid after my free bid asks me to sign off
+# (rebids.bid), but an opening hand opposite an opening is still game:
+# 3NT with their suit held, or game in a known major fit (F13,
+# 1C-P-1H-1S-2C-P with AKQ4.A9865.QT97., field 3NT 8, 2S 4).
+when asked signoff, partner.opened, they.bid, !game_reached
+  3N  "Game: an opening hand opposite partner's, their suit held"
+      shows we.points.min >= 25, stop(they.strain), we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  4S  "Game in the spade fit"
+      shows we.points.min >= 25, we.fit(S).min >= 8
+      priority -4
+  4H  "Game in the heart fit"
+      shows we.points.min >= 25, we.fit(H).min >= 8
+      priority -4
+
 # Opener's strong double after 1x (X) 1z (1y): describe, cheapest first
 # (ticket b6). Not after a support double (support-doubles.bid).
 after 1x (X) 1z (1y) X (P) when z is not x, y is not x, y is not z, !asked support

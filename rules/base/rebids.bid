@@ -125,11 +125,14 @@ after 1C (P) 1D (P) when !tw(C)
   # 1NT even with one or both four-card majors. Standard, and any card
   # with the Walsh switch off (minor_openings.walsh.play, as BBA reads
   # it), bids a four-card major up the line, balanced or not.
+  # Not on the Brill system (Rick, 2026-11-28: the Brill card follows
+  # Brill; brill-gaps F17: 1C-P-1D-P with A65.KQJ2.Q5.9742, Brill's field
+  # 1H 19 of 20; GIB's tree 1H too): a four-card major up the line.
   1N  "12-14 HCP, balanced, may hold a 4-card major"   shows balanced | shape 5-4-2-2, hcp=12..14
-      when  style is not bba, style is not standard, walsh, !weak_nt
+      when  style is not bba, style is not standard, walsh, !weak_nt, nmfsys is not brill
       priority 2
   1N  "12-14 HCP, balanced, no four-card major"   shows balanced | shape 5-4-2-2, hcp=12..14, H<=3, S<=3
-      when  style is standard | !walsh
+      when  style is standard | !walsh | nmfsys is brill
       when  !weak_nt
       priority 2
   # With a weak notrump the same rebids show the hands above it, up to
@@ -970,8 +973,12 @@ after 1x (*) 1z (P) when they.bid, z is not x
 # suit to stop and the range is the same. When they overcall partner's
 # response instead, the ranges are BBA's (below).
 after 1x (1y) 1z (P) | 1x (2y) 1z (P) when y is not x, z is not x, z is not y
+  # Not past four spades still biddable at the one level (brill-gaps F17:
+  # P-P-1C-1D-1H-P with Q863.43.AT7.KQJ5, field 1S 19 of 24; GIB's tree
+  # 1S): 1♠ first, on the Brill system and GIB's style. Other cards keep
+  # the 1NT, as BBA bids it (Basic-Bridge, rebids.test).
   cheapest(N) "12-14 balanced with a stopper in {y}"
-      shows balanced | shape 5-4-2-2, hcp=12..14, z<=3
+      shows balanced | shape 5-4-2-2, hcp=12..14, z<=3, S<=3 | z is not H | y is S | (nmfsys is not brill, style is not gib)
       when  stop(y), !weak_nt
       sets  ask=signoff
   # With a weak notrump: the hands above it, up to 17 (Rick, 2026-11-07,
@@ -1384,6 +1391,24 @@ after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
   cheapest(N) "18-19 balanced with a stopper in {y}"
       shows balanced, hcp=18..19
       when  stop(y)
+# A second suit over their balancing call (Rick, 2026-12-02, BIDDING-MODEL
+# 8.14(f); docs/reviews/2026-11-27-brill-gaps.md F5: 1S-P-P-1N with
+# AQJ95.AJ43.82.K6, field 2H 10 of 20; 1D-P-P-1S with 75.A9.KJ963.AK62,
+# field 2C 3 of 7; we had no rule and passed). Five of the first suit,
+# four of the second, below a reverse, 14+ suit points: partner, who
+# passed the opening, gets a choice. Over their double too (1S-P-P-X with
+# AQJ86.AK.K974.T6, field 2D 12 of 19), where opener otherwise passes
+# to hear partner.
+after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
+  cheapest(z)  "Second suit: five {x}, four {z}, 14+"
+      shows x>=5, z>=4, suit_points>=14
+      when  z is not x, z is not y, cheapest_rank(z) < cheapest_rank(x)
+      prefer 0 - cheapest_rank(z)
+after 1x (P) P (1N) | 1x (P) P (X)
+  cheapest(z)  "Second suit: five {x}, four {z}, 14+"
+      shows x>=5, z>=4, suit_points>=14
+      when  z is not x, cheapest_rank(z) < cheapest_rank(x)
+      prefer 0 - cheapest_rank(z)
 # Partner's two of a suit over it is 0-5 and six cards, to play: opener
 # has shown his hand and passes (the generic sign-off answer would
 # invite with 16-18, which 18-19 opposite 0-5 never is).

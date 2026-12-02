@@ -1892,6 +1892,15 @@ b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
   KQ in each, forcing to 3NT"); responder shows three of opener's major,
   four of the new major, else 3NT.
 
+## Grid round and Brill gaps (2026-12-02)
+
+- 1m–2NT–3m: a minimum with six of the minor plays three of it (GIB: 6+ clubs, 11-12).
+- 1M–3m (invitational jump shift)–3M: a minimum with six of the major and a singleton in responder's suit, to play.
+- Opener's second suit after their balancing call, (1x) P P (1y/2y/1NT/X): five-four below a reverse, 14+ suit points (F5: field 2D 12 of 19, 2H 10 of 20, 2C 3 of 7). Partner's answers are not written yet.
+- Not the Walsh 1NT rebid on the Brill system: 1♣–1♦ with a four-card major bids it (F17: Brill's field 1H 19 of 20). Other cards keep Walsh.
+- 1x (1y) 1♥ (P): 1♠ with four, before the 1NT rebid, on the Brill system and GIB's style (F17: field 1S 19 of 24; GIB's tree 1S). Other cards keep BBA's 1NT (rebids.test, Basic-Bridge).
+- Not done: 1x P P 1y 1NT with a 20-count that isn't balanced (F5, 1 board); raising a free 1♠ with three (F17): our free 1♠ shows four, Brill's five.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1996,3 +2005,5 @@ b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
   random deals for the verdicts (section of that date).
 - Opener after 1M-1NT-2NT-3x: standard practice, not yet cited; Rick's
   ruling of 2026-11-27.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
