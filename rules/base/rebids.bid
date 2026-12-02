@@ -1391,23 +1391,18 @@ after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
   cheapest(N) "18-19 balanced with a stopper in {y}"
       shows balanced, hcp=18..19
       when  stop(y)
-# A second suit over their balancing call (Rick, 2026-12-02, BIDDING-MODEL
-# 8.14(f); docs/reviews/2026-11-27-brill-gaps.md F5: 1S-P-P-1N with
-# AQJ95.AJ43.82.K6, field 2H 10 of 20; 1D-P-P-1S with 75.A9.KJ963.AK62,
-# field 2C 3 of 7; we had no rule and passed). Five of the first suit,
-# four of the second, below a reverse, 14+ suit points: partner, who
-# passed the opening, gets a choice. Over their double too (1S-P-P-X with
-# AQJ86.AK.K974.T6, field 2D 12 of 19), where opener otherwise passes
-# to hear partner.
-after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
+# A second suit over their balancing double (Rick, 2026-12-02, BIDDING-MODEL
+# 8.14(f); docs/reviews/2026-11-27-brill-gaps.md F5): at the one level
+# only, four cards, five of the first suit, 14+ suit points (1D-P-P-X
+# 1H/1S). Tried wider on 100,000 random deals (2026-12-02): the
+# two-level second suit over their double, 1NT or a one-level overcall
+# (F5's 1S-P-P-1N 2H, 1D-P-P-1S 2C, 1S-P-P-X 2D, all bid by most of
+# Brill's field) lost about 220 IMPs on the opener's contract errors; the
+# one-level suit over the double gained. Passing stays the rule there.
+after 1x (P) P (X)
   cheapest(z)  "Second suit: five {x}, four {z}, 14+"
       shows x>=5, z>=4, suit_points>=14
-      when  z is not x, z is not y, cheapest_rank(z) < cheapest_rank(x)
-      prefer 0 - cheapest_rank(z)
-after 1x (P) P (1N) | 1x (P) P (X)
-  cheapest(z)  "Second suit: five {x}, four {z}, 14+"
-      shows x>=5, z>=4, suit_points>=14
-      when  z is not x, cheapest_rank(z) < cheapest_rank(x)
+      when  z is not x, cheapest_rank(z) < 10
       prefer 0 - cheapest_rank(z)
 # Partner's two of a suit over it is 0-5 and six cards, to play: opener
 # has shown his hand and passes (the generic sign-off answer would

@@ -1896,7 +1896,7 @@ b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
 
 - 1m–2NT–3m: a minimum with six of the minor plays three of it (GIB: 6+ clubs, 11-12).
 - 1M–3m (invitational jump shift)–3M: a minimum with six of the major and a singleton in responder's suit, to play.
-- Opener's second suit after their balancing call, (1x) P P (1y/2y/1NT/X): five-four below a reverse, 14+ suit points (F5: field 2D 12 of 19, 2H 10 of 20, 2C 3 of 7). Partner's answers are not written yet.
+- Opener's second suit after their balancing double, at the one level only: five-four, 14+ suit points. The two-level version over a double, 1NT or an overcall (F5: Brill's field 2D 12 of 19, 2H 10 of 20, 2C 3 of 7) lost about 220 IMPs on the opener's contract errors on 100,000 random deals (2026-12-02), so opener still passes there: par over the field.
 - Not the Walsh 1NT rebid on the Brill system: 1♣–1♦ with a four-card major bids it (F17: Brill's field 1H 19 of 20). Other cards keep Walsh.
 - 1x (1y) 1♥ (P): 1♠ with four, before the 1NT rebid, on the Brill system and GIB's style (F17: field 1S 19 of 24; GIB's tree 1S). Other cards keep BBA's 1NT (rebids.test, Basic-Bridge).
 - Not done: 1x P P 1y 1NT with a 20-count that isn't balanced (F5, 1 board); raising a free 1♠ with three (F17): our free 1♠ shows four, Brill's five.
