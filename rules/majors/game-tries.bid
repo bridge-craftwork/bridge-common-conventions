@@ -54,11 +54,15 @@ define helps(x) = x<=1 | (x=2, has(A,x) | has(K,x)) | (has(A,x), has(K,x)) | (ha
 define wasted(x) = has(K,x) | has(Q,x) | has(J,x)
 
 # ── Opener's tries ───────────────────────────────────────────────────
+# Over their double of the raise too (1M-P-2M-X): the double takes no
+# room, so the tries keep their meaning (Brill's /explain 2026-12-02:
+# "TwoWayGameTryHearts ... Clubs help-suit game try" after 1♥-P-2♥-X;
+# the Brill problem boards read partner's try there as a control bid).
 # Priorities above the control bids (slam/control-bids.bid, 12): over a
 # single raise a new suit is a game try, and partner must read it so.
 # A control bid there needs 23+ (33 opposite a raise to 10), which the
 # tries' 16-17 never reach.
-after 1H (P) 2H (P) when two_way
+after 1H (P) 2H (P) | 1H (P) 2H (X) when two_way
   2S  "Short-suit game try: a singleton or void somewhere, 16-17"  alert
       shows try_values(H), short_side(H), H>=5
       sets  ask=short_try(H), forcing=round
@@ -72,25 +76,25 @@ after 1H (P) 2H (P) when two_way
       sets  ask=help_try(S), forcing=round
       artificial
       priority 15                      # ahead of the short-suit try
-after 1S (P) 2S (P) when two_way
+after 1S (P) 2S (P) | 1S (P) 2S (X) when two_way
   2N  "Short-suit game try: a singleton or void somewhere, 16-17"  alert
       shows try_values(S), short_side(S), S>=5
       sets  ask=short_try(S), forcing=round
       artificial
       priority 14
-after 1H (P) 2H (P) when help, !two_way
+after 1H (P) 2H (P) | 1H (P) 2H (X) when help, !two_way
   2S  "Help-suit game try: help wanted in spades, 16-17"
       shows try_values(H), needs_help(S)
       sets  ask=help_try(S), forcing=round
       priority 13
-after 1M (P) 2M (P) when two_way
+after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
   3x  "Long-suit game try: 3+ {x} with honours, 16-17"
       shows try_values(M), long_try(x), first_long(x)
       when  x is not M, M is S | x is not S
       sets  ask=help_try(x), forcing=round
       prefer x
       priority 13
-after 1M (P) 2M (P) when help, !two_way
+after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
   3x  "Help-suit game try: help wanted in {x}, 16-17"
       shows try_values(M), needs_help(x), first_help(M,x)
       when  x is not M, M is S | x is not S

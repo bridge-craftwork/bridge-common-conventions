@@ -13,6 +13,7 @@ module game-force "When the auction forces to game"
   needs  base
   skill  bidding_conventions/two_over_one
   param  wolff = bidding_conventions/wolff_signoff default false
+  param  system = general.system   # `brill`: 1M-1NT-2NT-3♣ may stop in 3♦
 
 # Responder's third bid at the three level, below game: "a 3rd bid by
 # responder at the 3 level or higher is usually considered a GF" (Rick).
@@ -28,7 +29,7 @@ force game after 1x (P) 1y (P) 2N (P) when !call = P, !(wolff, call = 3C)
 # After 1M-1NT-2NT too (Rick, 2026-11-27: "after a 1M-1N-2N, any bid
 # should be GF"): the forcing 1NT is 6-12 opposite 18-19. The pattern
 # above is for a one-level suit response.
-force game after 1M (P) 1N (P) 2N (P) when !call = P
+force game after 1M (P) 1N (P) 2N (P) when !call = P, !(system is brill, call = 3C)
 
 # ── In a game force with nothing else to say: bid game ───────────────
 # A game force forbids the pass, but when no rule applies the engine

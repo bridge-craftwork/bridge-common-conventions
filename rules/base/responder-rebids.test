@@ -481,10 +481,10 @@ N KJ64.K73.Q2.Q642      | 1D P 1S P 1NT P | 2NT | 11 opposite 12-14: invites
 # ── After 1M-1NT-2NT every bid is game forcing (Rick, 2026-11-27)
 card    Brill
 dealer  N
-S J52.K32.A864.Q32      | 1S P 1N P 2N P         | 3S     | three-card support, 10-12: forcing, room for slam
-S 5.KQJ75.Q862.J32      | 1S P 1N P 2N P         | 3H     | five hearts: natural and forcing
-S Q2.K93.AJ8642.Q3      | 1S P 1N P 2N P         | 3D     | six diamonds: natural and forcing
-S 52.KJ3.Q864.T932      | 1S P 1N P 2N P         | P      | six HCP: no game opposite 18-19
+S J52.K32.A864.Q32      | 1S P 1N P 2N P         | 3H     | three-card support, 10-12: Brill's artificial raise (brill-conv)
+S 5.KQJ75.Q862.J32      | 1S P 1N P 2N P         | 3D     | five hearts: Brill's 3D (brill-conv)
+S Q2.K93.AJ8642.Q3      | 1S P 1N P 2N P         | 3C     | six diamonds: Brill's 3C (brill-conv)
+S 52.KJ3.Q864.T932      | 1S P 1N P 2N P         | P      | six HCP, two spades: Brill's minimum passes the 17-18 2NT
 
 # ── Holes from the call grid (2026-11-28) ────────────────────────────
 card    Brill
@@ -509,3 +509,13 @@ S AKQ4.A9865.QT97.      | 1C P 1H 1S 2C P | 3N | 15 opposite an opening, their s
 S 8.A652.AQJ2.K743      | 1D 1H 2H P 2N P | 3N | 14 opposite partner's 2NT: game (F13)
 dealer  W
 S AK8.JT2.8.AKJ865      | P 1D 1H 2C P 2N P | 3N | 16 after a free 2C, partner's 2NT holds hearts: game (F13)
+# ── The Brill card's 1M-1NT-2NT (brill-conv, 2026-12-02) ──────────────
+card    Brill
+dealer  N
+S 72.KJ5.QT54.J962      | 1S P 1NT P 2NT P      | P      | minimum, two spades
+S 742.KJ5.QT54.J96      | 1S P 1NT P 2NT P      | 4S     | minimum, three spades
+S 742.KJ5.AQ54.K96      | 1S P 1NT P 2NT P      | 3H     | three spades, 10+: the good raise
+S 72.KJ5.AQT54.K96      | 1S P 1NT P 2NT P      | 3NT    | 10+, two spades
+S 72.KQ.J987532.96      | 1S P 1NT P 2NT P      | 3C     | six diamonds
+S 72.KQ.J987532.96      | 1S P 1NT P 2NT P 3C P 3D P | P | diamonds to play
+S 742.KJ5.AQ54.K96      | 1H P 1NT P 2NT P      | 3D     | three hearts, 10+: the good raise

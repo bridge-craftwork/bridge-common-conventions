@@ -62,6 +62,10 @@ maximum, four trumps and a minor doubleton (we bid 2NT).
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): see jacoby-transfers.notes.md.
 
+## The Brill card names the doubleton (2026-12-02, brill-conv)
+
+Brill's "Superaccept, doubleton" names the doubleton at the cheapest level: over 2♦ 2♠, 3♣ or 3♦; over 2♥ 3♣, 3♦ or 3♥ (`max and C <= 2 and hearts > 3` at 3♣), after a 1NT overcall too (partner's 3♣ super-accept in the Brill problem boards was passed). 2NT stays the 3=4=3=3 / 4=3=3=3 maximum and 3M the minimum with four. The generic 2♠/2NT doubleton forms are off on the Brill card.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -78,3 +82,4 @@ Measured with `probes/tools/brill_probe.py report --card Brill` over the top 200
   and the 2026-09-21 fix (artificial contracts 87 to 18).
 - **Where we differ:** no cue bids after the super-accept; we bid game or
   sign off (Gaps).
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

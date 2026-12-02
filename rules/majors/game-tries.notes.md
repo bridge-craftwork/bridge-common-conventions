@@ -90,6 +90,10 @@ below three of the trump suit.
 
 Cases: the 2026-11-26 block at the end of game-tries.test.
 
+## Over their double of the raise (2026-12-02, brill-conv)
+
+The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and "...Spades" read the same calls there). The Brill problem boards had partner's help-suit try after (X) answered as a control bid. This applies on every card that plays the tries.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -104,3 +108,4 @@ Cases: the 2026-11-26 block at the end of game-tries.test.
   showing help in a higher suit below 3M. The counter-try's 8-9 band
   and opener's answer are ours (standard practice, not yet cited).
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

@@ -436,6 +436,9 @@ the doubling queue branch's +1623 (penalty-doubles.notes.md).
 ## Call-grid holes (2026-12-02)
 
 Not added: (1C) X (P) 2D, the jump in diamonds (GIB: "Jump new suit, 4+ D, 9-12"). Measured twice on 100,000 random deals, it lost: -52 IMPs on 8 boards, then -39 on 11 boards with balanced hands left to 1NT. Those hands do better with 1NT or 1D. Not added: (1H) X (P) 3H. GIB says only "11+ total points" and no agreement is clear; 13 boards in the Brill field reached it, and none bid it. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+## The double of their limit raise (2026-12-02, brill-conv)
+
+(1M) P (3M) X, direct or in the pass-out seat, is takeout: the other major, three in each minor, 15+ HCP, or 13+ with a singleton or void (sounder than Brill's 13 total points: at 13 HCP the doubles lost 80 IMPs of the doubler's contract errors on 30 of 100,000 random deals, both halves), at most two of their major (Brill: "T/O", `H >= 4 and C >= 3 and D >= 3 and totalpoints >= 13` over 1♠-P-3♠). penalty-doubles.bid read it as penalty and partner sat (Brill problem boards, 1S-P-3S-X-P). Advancer answers as over the two-level raise; the minor-suit three-level raise is left out (no takeout double there yet). For every card: standard practice, not yet cited beyond Brill's tree.
 
 ## Sources
 
@@ -470,3 +473,4 @@ Not added: (1C) X (P) 2D, the jump in diamonds (GIB: "Jump new suit, 4+ D, 9-12"
   items 3-4: too many doubled part scores that make); standard practice
   (advancer names his suit over the redouble, the doubler rescues), as
   in the direct seat's ticket b197 structure; 100,000 random deals.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

@@ -374,7 +374,7 @@ after 1x (P) 1N (P) 3x (P)
   3N  "Game, no fit"                       shows points>=9, x<=1 | x is C | x is D
 after 1M (P) 1N (P) 3M (P)
   4M  "Game: 2+ {M}, 8+"                   shows M>=2, points>=8
-after 1x (P) 1N (P) 2N (P)
+after 1x (P) 1N (P) 2N (P) when nmfsys is not brill | x is C | x is D
   P   "No game"                            shows points<=6
       priority -5
   3N  "Game: 7+"                           shows points>=7
@@ -383,7 +383,7 @@ after 1x (P) 1N (P) 2N (P)
 # call no rule reads too). Brill daily 2026-11-24 MP-strong b6: P 1S P
 # 1NT P 2NT P 3H (Brill's artificial three-card raise) P, and we passed
 # in 3H with 29 HCP.
-after 1M (P) 1N (P) 2N (P)
+after 1M (P) 1N (P) 2N (P) when nmfsys is not brill
   3M  "Three-card support, 10-12: game forcing, slam interest"
       shows M=3, points>=10
       sets  trump=M
@@ -395,6 +395,44 @@ after 1M (P) 1N (P) 2N (P)
   3z  "Natural: 6+ {z}, game forcing"
       shows z>=6, points>=7
       when  z is C | z is D
+
+# The Brill card's 1M-1NT-2NT (17-18, five of the major; rebids.bid).
+# Brill's /explain (2026-12-02): pass with a minimum and at most two of
+# the major; 4M with a minimum and three; 3NT with more and at most two;
+# with three and 10-12 the artificial raise one step below 3M (3♦ over
+# 1♥, 3♥ over 1♠); 3♣ six or more diamonds; over 1♠, 3♦ five or more
+# hearts. Brill's minimum is below the raise's 10 HCP.
+after 1M (P) 1N (P) 2N (P) when nmfsys is brill
+  P   "Minimum, at most two {M}"           shows hcp<=9, M<=2
+      priority 2
+  4M  "Game: three {M}, a minimum"         shows hcp<=9, M>=3
+      sets  trump=M
+      priority 2
+  3N  "Game: 10+, at most two {M}"         shows hcp>=10, M<=2
+      priority 2
+  3C  "Six or more diamonds"  alert        shows D>=6, M<=2
+      artificial
+      priority 3
+after 1H (P) 1N (P) 2N (P) when nmfsys is brill
+  3D  "Three hearts, 10-12: the good raise"  alert
+      shows H=3, hcp>=10
+      sets  trump=H, forcing=game
+      artificial
+      priority 3
+after 1S (P) 1N (P) 2N (P) when nmfsys is brill
+  3H  "Three spades, 10-12: the good raise"  alert
+      shows S=3, hcp>=10
+      sets  trump=S, forcing=game
+      artificial
+      priority 3
+  3D  "Five or more hearts"                shows H>=5, S<=2
+      priority 2
+after 1M (P) 1N (P) 2N (P) 3C (P) 3D (P) when nmfsys is brill
+  P   "Diamonds to play"                   shows D>=6
+      priority 2
+after 1M (P) 1N (P) 2N (P) 3C (P) 3N (P) when nmfsys is brill
+  P   "No further bid"
+      priority 2
 
 # ── After a two-over-one and opener's rebid ──────────────────────────
 # A 2/1 is 11+ suit points opposite an opening, so the pair is close to

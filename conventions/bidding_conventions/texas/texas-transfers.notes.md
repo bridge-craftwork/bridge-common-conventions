@@ -252,6 +252,10 @@ tricks. Responder pulls with a seventh heart and no defence (two quick
 tricks or spade honours count as defence; a void alone no longer
 pulls).
 
+## Over the Brill card's 3NT opening (2026-12-02, brill-conv)
+
+Brill opens 3NT with 25-27 balanced and plays Texas over it ("Texas after 3N-P-4D", responses "Mandatory"). On the Brill card `texas_entry` includes 3NT (P), and any six-card major transfers opposite 25+ (the 1NT bands leave a gap between game-only and slam).
+
 ## Sources
 
 - **The convention:** Texas transfers (4♦/4♥ over 1NT). Standard
@@ -279,3 +283,4 @@ pulls).
   not yet cited.
 - **Rick, 2026-11-30**: the Texas double is DSI; opener's 5H and
   responder's pull weigh length beyond what was shown against defence.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

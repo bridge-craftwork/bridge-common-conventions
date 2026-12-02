@@ -558,7 +558,7 @@ S AKJ9653.A2.Q9.A9      | P P P 1S X P 3C | 3S    | 2026-11-16 MP-strong b8: sev
 # raise, is read as natural; we passed it with 19 opposite 10-12.
 card    Brill
 dealer  E
-S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P  | 3NT    | Brill board: game forcing, no heart fit: notrump
+S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P  | 3S     | Brill board: 3H is Brill's three-card raise (brill-conv, 2026-12-02); 19, slam interest
 card    21GF-GIB
 S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P  | 3NT    | the same on 21GF-GIB
 dealer  S
@@ -597,3 +597,12 @@ dealer  S
 S A65.KQJ2.Q5.9742      | 1C P 1D P    | 1H | Brill system: a four-card major up the line, not the Walsh 1NT (F17)
 S AQ.KJ84.6.AQ9753      | 1C P P X     | 1H | five-four, 17: the one-level second suit over their balancing double (F5)
 S AQJ86.AK.K974.T6      | 1S P P X     | P  | at the two level opener passes the double (100k random deals, 2026-12-02)
+# ── The Brill card's 1M-1NT-2NT: 17-18 with five (brill-conv, 2026-12-02) ──
+card    Brill
+dealer  N
+N AKJ85.AJ4.K3.Q72      | 1S P 1NT P            | 2NT    | 18 HCP, five spades
+N AKJ85.AQ4.K3.Q72      | 1S P 1NT P            | 3NT    | 19: above the 2NT range
+N AKJ85.AJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 3S     | the top of the range over the good raise
+N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 4S     | 17: minimum
+N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3C P | 3D     | minimum: plays in diamonds
+N KJ4.AKJ85.K3.Q72      | 1H P 1NT P 2NT P 3D P | 3H     | 17: minimum over the good raise

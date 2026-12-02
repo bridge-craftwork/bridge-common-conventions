@@ -80,6 +80,44 @@ after nt1_undoubled 3C (P) when mtp, style is two_nt_three_c
 # ── Responder after any minor transfer. Game values: 3NT. Opposite good
 # support the long minor should run, so invitational values bid 3NT too.
 # Otherwise play the minor at the three level.
+# Splinters after the completed transfer (style two_nt_three_c, the
+# Brill card's; Brill /explain 2026-12-02: after 1NT-3♣-3♦, 3♥/3♠/4♣
+# "Splinter", 0-1 there and 8+ HCP or 10+ total points, and 4♦ "Slam
+# try"; after 1NT-2NT-3♣, 3♦/3♥/3♠ splinters with game values. GIB's
+# tree agrees: "Splinter -- 6+ ♦; 1- ♠; 9+ HCP"). Opener bids 3NT with
+# the splinter suit stopped, four of the minor without (Brill: "not
+# stopper"), and responder goes on to five of the minor.
+when answered transfer(m), style is two_nt_three_c, partner.last=3{m}
+  3z  "Splinter: 6+ {m}, 0-1 {z}, game values"  alert
+      shows m>=6, z<=1, hcp>=8
+      when  z is not m, z is H | z is S | (m is C, z is D)
+      sets  trump=m, forcing=game, ask=mt_splinter(z)
+      artificial
+      priority 2
+  4C  "Splinter: 6+ diamonds, 0-1 clubs, game values"  alert
+      shows D>=6, C<=1, hcp>=8
+      when  m is D
+      sets  trump=D, forcing=game, ask=mt_splinter(C)
+      artificial
+      priority 2
+  4{m} "Slam try: 6+ {m}, 14+"
+      shows m>=6, hcp>=14
+      sets  trump=m, forcing=game
+      priority 2
+when asked mt_splinter(z)
+  3N  "The splinter suit stopped: 3NT"   shows stop(z)
+      when  z is not C | trump is C
+      priority 2
+  4{trump} "No stopper in the splinter suit"
+      when  z is not C | trump is C
+      priority 1
+  5{trump} "Game in {trump}"
+      when  z is C, trump is D
+      priority 1
+when answered mt_splinter(z), partner.last=4{trump}
+  5{trump} "Game in {trump}"
+      priority 2
+
 when answered transfer(m)
   P   "Play here"                          shows strength<=invite   when partner.last=3{m}
   3m  "Sign off in {m}"                    shows strength<=invite

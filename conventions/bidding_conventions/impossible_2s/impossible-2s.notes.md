@@ -5,6 +5,10 @@ After 1♥–1NT responder has denied four spades, so 2♠ over opener's 2♣ or
 `major_openings.impossible_2s.play`; BBA's `.bbsa` key `Imposible 2S`
 (sic) maps to it (on in 9 of the PBS cards, 21GF-DEFAULT among them).
 
+## The Brill card (2026-12-02, brill-conv)
+
+Brill plays the Impossible 2♠ after 1♥-1NT-2♣ and 1♥-1NT-2♦ with five or more of opener's minor and a maximum ("Impossible 2S, 5+ clubs, max"), its plain 3m being the invitational 9+. The rule needs five on the Brill card. The Brill card JSON switches the convention on (rusty-bidding-bot branch `brill-conv`).
+
 ## Sources
 
 Rick (2026-09-28) pointed to two sources; the key was mapped on their
@@ -111,3 +115,4 @@ switch changes 463 of 500 boards (BBA's 154): Rusty +250, BBA +6, net
 - On the 2/1 cards the 1NT is 6-12 and the scenario's 11-12 responders
   now reach 2♠; the "6-10" in "What we play" is the standard card's 1NT.
 - Todd's 2♥ variant and Kiva's 6-5 variant: not built.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

@@ -1199,6 +1199,9 @@ the same way.
 - 1M–1NT–2♣–2♦: to play, six diamonds or five with at most one of opener's major (GIB: 5+ D, 2- S, 6-9).
 - Game values after a free bid (BIDDING-MODEL 8.14(e), F13): in a contested auction responder bids 3NT opposite partner's notrump on 25 between us (partner's notrump holds their suit), or 4M with an eight-card fit or six of his own. After partner's minimum rebid (asked to sign off), 3NT needs their suit held. The uncontested notrump block wants a balanced partner and no further bidding by them, so it missed these.
 - Not done: P-1D-1H-1NT-P-2C-2H, responder's 3♦ preference in competition (F13, 8 HCP).
+## The Brill card's 1M-1NT-2NT (2026-12-02, brill-conv)
+
+Opposite the Brill card's 17-18 2NT with five (rebids.notes.md), Brill's answers: pass with a minimum (up to 9 HCP) and at most two of the major; 4M with a minimum and three; 3NT with 10+ and at most two; the artificial good raise with three and 10-12 (3♦ over 1♥, 3♥ over 1♠); 3♣ six or more diamonds (opener's 3♦ may be passed, so game-force.bid lets 3♣ stop); over 1♠, 3♦ five or more hearts. Our generic 3M (three-card raise) and the natural 3♥/3♦ over 1♠ are off on this card. Field: 90 of 31,227 Brill field auctions reach 1M-1NT-2NT (1♥: 3♦ 22 times; 1♠: pass 22, 3NT 15).
 
 ## Sources
 
@@ -1286,3 +1289,4 @@ the same way.
   (new-minor-forcing.notes.md).
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

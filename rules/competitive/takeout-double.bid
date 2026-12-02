@@ -576,10 +576,22 @@ after (1x) P (2x)
       shows hcp>=13, x<=1
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
 
+# Their limit raise (1M-P-3M): the double is takeout too (Brill's
+# /explain 2026-12-02, "T/O": four of the other major, three in each
+# minor, 13+ total points; the Brill problem boards read partner's
+# double there as penalty and sat). Direct or in the pass-out seat.
+# Ours is sounder than Brill's 13 total points (15 HCP, or 13 with a
+# singleton or void): advancer must bid at the four level, and at 13 HCP
+# the doubles lost 80 IMPs of the doubler's contract errors on 30 boards
+# of 100,000 random deals, both halves (brill-conv, 2026-12-02).
+after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
+  X   "Takeout of their limit raise: the other major, the minors, 13+ HCP"
+      shows hcp>=15 | (hcp>=13, x<=1), x<=2, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
+
 # Advancer must bid (they have a fit; partner is short there): his
 # longest unbid suit, majors first; four of a major or 3NT with game
 # values opposite the double; a pass only with their suit stacked.
-after (1x) P (2x) X (P)
+after (1x) P (2x) X (P) | (1x) P (3x) X (P) | (1x) P (3x) P (P) X (P) when they.level <= 2 | x is H | x is S
   4S  "Game: four or more spades, 11+"
       shows S>=4, S>=H | x is H, hcp+length_points>=11
       when  x is not S

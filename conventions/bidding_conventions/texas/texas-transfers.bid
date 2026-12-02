@@ -9,6 +9,7 @@ module texas-transfers "Texas Transfers"
   param  tex1 = over_1nt default false
   param  tex2 = over_2nt default false
   param  o23 = bidding_conventions/jacoby_transfers:over_2c_3nt default true
+  param  system = general.system   # `brill`: Texas over the 3NT opening too
 
 # Texas shows a six-card major and one of two hands: game with no slam
 # interest (pass the completion), or slam values (keycard after it): 33 total
@@ -52,12 +53,27 @@ define texas_2nt = tex1 | tex2
 define auction texas_entry = systems 1N (*)   when tex1
   systems 2N (*)   when tex1 | tex2
   2C (*) 2D (*) 3N (P)   when o23, tex1 | tex2
+  3N (P)   when tex1, system is brill   # Brill's 25-27 3NT opening (Brill /explain 2026-12-02: "Texas after 3N-P-4D")
 
 # The transferer holds the long trumps (six or more opposite two) and
 # counts his own points, HCP plus length, never support points (Rick,
 # 2026-11-25): slam values from 33 with opener's points, as with support
 # points (a 6-3-2-2 hand counts the same either way).
 after texas_entry
+  # Opposite a 25-27 3NT (the Brill card) any six-card major is game
+  # there: the bands below leave a gap between game-only and slam.
+  4D  "Texas: 6+ ♥"  announce "Transfer"
+      shows H>=6
+      when  texas_room_d, partner.hcp.min>=25
+      sets  ask=texas(H)
+      artificial
+      priority -1
+  4H  "Texas: 6+ ♠"  announce "Transfer"
+      shows S>=6
+      when  texas_room_h, partner.hcp.min>=25
+      sets  ask=texas(S)
+      artificial
+      priority -1
   4D  "Texas: 6+ ♥, game only or slam values"  announce "Transfer"
       shows H>=6, points>=25-partner.points.min, suit_points<=30-partner.points.max
       when  texas_room_d

@@ -129,6 +129,9 @@ of ours; halves +54/+265, agree): good.
 ## Call-grid holes (2026-12-02)
 
 With `two_nt_three_c` and `vs_2c`, 1NT (2C) 3C still transfers to diamonds. 2NT stays natural there, as in GIB's tree. GIB: "Minor transfer, 6+ D"; Brill: MinorTransfer. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+## Splinters after the transfer (2026-12-02, brill-conv)
+
+Style two_nt_three_c (the Brill card): after the completion a new suit (3♥/3♠, 3♦ over clubs, 4♣ over diamonds) is a splinter with six of the minor, 0-1 there and 8+ HCP; 4m is a slam try (14+). Opener bids 3NT with the splinter suit stopped, else four of the minor, and responder bids five (Brill: "Splinter", `H <= 1 and (hcp >= 8 or totalpoints >= 10)`; after 3♥ 3NT `stopper('H')`, 4♦ `not stopper('H')`; GIB's tree: "Splinter -- 6+ ♦; 1- ♠; 9+ HCP").
 
 ## Splinters after the completion (grid round, 2026-12-02)
 
@@ -153,3 +156,4 @@ After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major
   (2026-09-23), measured only through the `none` cards, since no corpus
   card plays `relay` or `four_way`.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

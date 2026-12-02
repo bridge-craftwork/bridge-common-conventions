@@ -52,6 +52,25 @@ after nt1 2H (P) when system is brill
 # decisions use `strength`, total points (HCP + ½ per ten + 1 per card
 # beyond four, so the fifth card of the major counts); playing in the major
 # uses `suit_strength` (HCP + ½ per card beyond four).
+# The Brill card: a splinter after the plain completion (Brill /explain
+# 2026-12-02: after 1NT-2♦-2♥, 3♠/4♣/4♦ "Splinter", six or more hearts,
+# slam-invitational values, 0-1 there; after 1NT-2♥-2♠, 4♣/4♦/4♥. GIB's
+# tree: "Splinter -- 1- ♥; 6+ ♠; 14-15 total points"). Opener signs off
+# in 4M with a minimum, or asks for keycards (slam/).
+when answered transfer(M), system is brill, partner.last=2{M}
+  3S  "Splinter: 6+ hearts, 0-1 spades, slam interest"  alert
+      shows H>=6, S<=1, hcp>=11, suit_points>=14
+      when  M is H
+      sets  trump=H, forcing=game
+      artificial
+      priority 2
+  4z  "Splinter: 6+ {M}, 0-1 {z}, slam interest"  alert
+      shows M>=6, z<=1, hcp>=11, suit_points>=14
+      when  z is not M, z is not S, z is H | M is S | z is C | z is D
+      sets  trump=M, forcing=game
+      artificial
+      priority 2
+
 when answered transfer(M)
   3M  "Sign off in the known fit"              shows suit_strength=signoff
       when partner.M>=4, !(partner.last=2{M})  # after a 2S or 2NT super-accept, not Brill's plain 4-card completion
