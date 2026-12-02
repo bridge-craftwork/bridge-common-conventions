@@ -238,6 +238,25 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
       when  x<=2 | x is C | x is D
       priority 2
 
+# The double jump to the three level over their one-level overcall
+# (1♣ (1♦) 3♥/3♠, 1♣ (1♥) 3♠, 1♦ (1♥) 3♠): preemptive, the same hand as
+# the three-level weak jump (call grid, 2026-12-02: GIB's tree reads
+# them only as "biddable", Brill's rule sets as natural; before, no
+# meaning). A seven-card suit, 3-8 HCP. Below the two-level weak jump in
+# priority: 7-card hands it takes bid it (measured: 1C (1D) 3H took
+# weak jumps and lost).
+after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
+  3S  "Preemptive jump: seven or more spades, 3-8 HCP"
+      shows S>=7, hcp=3..8
+      when  x is not S, y is not S, cheapest_rank(S) <= 8
+      when  x is C | x is D
+      priority 1
+  3H  "Preemptive jump: seven or more hearts, 3-8 HCP"
+      shows H>=7, hcp=3..8
+      when  x is not H, y is not H, cheapest_rank(H) <= 8
+      when  x is C | x is D
+      priority 1
+
 # Opener passes the weak jump unless something else fits better.
 after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not x, z is not y
   P   "No further bid"             priority -5
@@ -280,6 +299,40 @@ after 1x (2y) | 1x (3y) when y is not x
       shows C>=5, S<=4, H<=4, hcp+length_points>=10
       when  x is not C, y is not C, new_suit_forcing
       sets  forcing=round
+
+# The jump in a new suit over their two-level overcall, where a new suit
+# is forcing: a strong hand, a good six-card suit, forcing to game
+# (GIB's tree at 1C-2H-3S, 1D-2C-3H/3S, 1H-2C-3D, 1S-2C-3D: "Free bid,
+# rebiddable, 15+ total points"; Brill's rule sets read them as natural;
+# call grid, 2026-12-02). The weak jump shift is for one-level overcalls.
+# Only at the three level: a jump to four would pass 3NT (measured:
+# 1H (2S) 4D and 1D (2S) 4C lost).
+# And over 1♦ (2♣) the jump raise 3♦ is preemptive (GIB: 5+ ♦, 4-9).
+after 1x (2y) when y is not x, new_suit_forcing
+  jump(S) "15+ total points, six or more spades: forcing to game"
+      shows S>=6, hcp+length_points>=15
+      when  x is not S, y is not S, cheapest_rank(S) <= 13
+      sets  forcing=game
+      priority 1
+  jump(H) "15+ total points, six or more hearts: forcing to game"
+      shows H>=6, S<=4, hcp+length_points>=15
+      when  x is not H, y is not H, cheapest_rank(H) <= 13
+      sets  forcing=game
+      priority 1
+  jump(D) "15+ total points, six or more diamonds: forcing to game"
+      shows D>=6, S<=4, H<=4, hcp+length_points>=15
+      when  x is not D, y is not D, cheapest_rank(D) <= 13
+      sets  forcing=game
+      priority 1
+  jump(C) "15+ total points, six or more clubs: forcing to game"
+      shows C>=6, S<=4, H<=4, hcp+length_points>=15
+      when  x is not C, y is not C, cheapest_rank(C) <= 13
+      sets  forcing=game
+      priority 1
+after 1D (2C)
+  3D  "Preemptive raise: five or more diamonds, 4-9 total points"
+      shows D>=5, hcp+length_points>=4, hcp+length_points<=9
+      priority 1
 
 # The same bids where the card says a new suit is not forcing
 # (Basic-Bridge sets `1X-(Y)-2Z forcing` off). The free bid is then

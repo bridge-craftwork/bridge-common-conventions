@@ -202,6 +202,15 @@ after (1x) when jump is weak
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
+# Their minor, three of it: natural and preemptive, a good seven-card
+# suit (call grid, 2026-12-02: GIB's tree "Aggressive weak jump
+# overcall, 7+, 10- HCP", Brill's 1Mi rule set "Preemptive"). Their
+# 1♣/1♦ may be three cards, and two-suited cue bids take 2♣/2♦.
+after (1m) when jump is weak
+  3{m} "Jump overcall in their minor: seven {m}, 4-10, natural"
+      shows m>=7, quality(m)>=good, hcp=4..10, H<=3, S<=3
+      when  !vul | top5(m)>=3
+
 # ── The sandwich seat: (1x) P (1y) ───────────────────────────────────
 # Fourth hand after opener's partner has responded one of a suit
 # (2026-10-07). Nothing was written here, so this hand always passed

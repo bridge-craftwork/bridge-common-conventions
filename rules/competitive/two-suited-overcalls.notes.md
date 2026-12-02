@@ -628,6 +628,10 @@ Majors".
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): counted with the pass-out seat in balancing.notes.md (+138 over 438 boards).
 
+## Call-grid holes (2026-12-02)
+
+Over their Michaels of our minor, 2S, the cue in their higher major, shows five of the other minor, 12+, forcing. The natural call stays below that. Opener then supports, shows both majors with 2NT, or rebids the minor. GIB's tree at 1C-2C-2S and 1D-2D-2S: "Constructive, 4th suit", 5+, 10+. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump

@@ -135,6 +135,10 @@ chose them".
 - 1x (1N) P: 9 total points: 10+ doubles or bids a long suit (GIB: 8-
   HCP). 1,395 call-boards -> 0.
 
+## Call-grid holes (2026-12-02)
+
+Over their 1NT overcall of our major, three of the other major is preemptive (seven cards, 5-9), as the minors were. GIB: 7+, 8- HCP. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **The approach:** penalty double with 10+ once they overcall 1NT over

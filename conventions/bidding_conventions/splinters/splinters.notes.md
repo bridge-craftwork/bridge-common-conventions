@@ -248,6 +248,10 @@ values on Rick's ruling, and the follow-ups are fixed in the higher-level
 rebalance. In the earlier run: 1D
 +104, 1C -44 (small samples; kept, Rick 2026-11-28).
 
+## Call-grid holes (2026-12-02)
+
+1H (1S) 3S, the jump cue, is a splinter: four hearts, at most one spade, game values. GIB: "Splinter, 4+ H, 1- S, 13+ total points"; Brill's 1H-1S rule set: Splinter. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in

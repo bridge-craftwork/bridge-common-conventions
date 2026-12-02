@@ -170,6 +170,14 @@ after 2C (2x) | 2C (3x) when x is not N
       priority -1
   2N  "Positive: balanced, 8+, a stopper in {x}"
       shows balanced, hcp>=8, stop(x)
+  # The cue bid of their two-level major: a positive with shortness
+  # there and no five-card suit to bid (GIB's tree at 2C-2H-3H:
+  # "Shortness in ♥, 1- ♥, 8+ total points"; call grid, 2026-12-02).
+  cheapest(x) "Cue bid: positive, 8+, at most one {x}"
+      alert  artificial
+      shows x<=1, hcp>=8, (S<=4 | x is S), (H<=4 | x is H)
+      when  x is H | x is S, cheapest_rank(x)<=18
+      priority -2
   # A pass in the game force, read as waiting: allowed in the force.
   P   "Waiting: under 8, or no positive to show"
       artificial

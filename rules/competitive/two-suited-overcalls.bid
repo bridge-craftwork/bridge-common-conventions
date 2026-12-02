@@ -843,9 +843,34 @@ after 1m (2m) when rho.H>=5, rho.S>=5
   3C  "Natural: five or more clubs, 10+"
       shows C>=5, hcp+length_points>=10
       when  m is D
+  # The cue bid in their higher major: a good hand in the other minor,
+  # forcing (GIB's tree at 1C-2C-2S and 1D-2D-2S: "Constructive, 4th
+  # suit", 5+ in the other minor, 10+ total points; Brill's 1Mi-2Mi
+  # responses bid it; call grid, 2026-12-02). We keep it for 12+, so
+  # the natural call stays the constructive one below that.
+  2S  "Cue bid: five or more diamonds, 12+, forcing"
+      alert  artificial
+      shows D>=5, hcp+length_points>=12
+      when  m is C
+      sets  forcing=round
+      priority 1
+  2S  "Cue bid: five or more clubs, 12+, forcing"
+      alert  artificial
+      shows C>=5, hcp+length_points>=12
+      when  m is D
+      sets  forcing=round
+      priority 1
   2N  "11-12, both majors held"   shows hcp>=11, hcp<=12, stop(H), stop(S)
   3N  "13+, both majors held"      shows hcp>=13, stop(H), stop(S)
   P   "Nothing to say over their Michaels"  priority -10
+
+# Opener after the cue bid: support, then the majors held, then the
+# minor rebid as the fallback (it is forcing).
+after 1m (2m) 2S (P) when lho.H>=5, lho.S>=5
+  3D  "Three or more diamonds"            shows D>=3   when m is C
+  3C  "Three or more clubs"               shows C>=3   when m is D
+  2N  "Both majors held, no fit"          shows stop(H), stop(S)
+  3m  "No fit: {m} again"                 priority -5
 
 # Over 1M (2NT). Without Unusual vs Unusual (BBA's cards): 3♣ is the
 # limit raise, 3♦ a game force without a fit. With it (Bridgebum,
