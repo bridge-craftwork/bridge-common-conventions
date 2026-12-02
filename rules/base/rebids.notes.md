@@ -1895,6 +1895,31 @@ b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
 ## Par test: the long-hand thresholds of 71ad51d (2026-12-02)
 BIDDING-MODEL §8 item 7. 71ad51d moved opener's ladder after a raise of his major to GIB's numbers when the count became HCP plus length: pass up to 15, invite 16-17, game 18 (uncontested 1M-2M, the competitive 1x (*) 2x (*) ladder, 4M after their call and our jump raise, maximal doubles, game tries' `try_values`). The variant keeps the count and restores the old numbers, one point higher: 16 / 17-18 / 19 (local branch `par7`, df74bac, from bottom-review 541067b). 100k random deals, 662 boards changed: the acting side's contract errors **−319 IMPs** (halves −37 / −282, agree), distance from par −621 (−200 / −421). **GIB's numbers stay.**
 
+## Opener after a strong jump shift over a minor (2026-12-02)
+
+Until now opener had no rebid after 1C-2D/2H/2S or 1D-2H/2S (non-Soloway
+cards): the only candidates were base.bid's forced-game 3NT, read by
+partner as the 18-21 six-card 3NT, and the slam-entry raise. Responder
+then jumped to 6NT on 15-16. In the BEN checkpoint (10,000 Pavlicek
+boards, Rusty on 21GF-GIB against BEN GIB-BBO), the auction 1m-2y-3NT-6NT
+was most of the 63 jump-shift boards that differed in the first four
+calls: -187 IMPs in Rusty's contract errors.
+
+The new rebids are natural, at the cheapest level: a four-card side suit,
+the minor with six, 2NT with no fit (and no better call), 3NT 18-19
+balanced. Raises are unchanged: 3y with slam interest (slam-entry.bid),
+the jump to game with a minimum (fast arrival). Self-play on the 86
+jump-shift boards, both sides 21GF-GIB: 79 auctions change, +122 IMPs
+closer to par. On 100,000 random deals, with the cue-raise change
+(e5664ee): 1,268 boards changed, the actor's contract errors +2,143 IMPs
+(halves +1,148 / +995, agree), distance from par +1,597. Left for the slam work: responder now often stops in 3NT
+after opener's natural rebid with slam values (5517, 6564, 8311 in the
+checkpoint), which is responder's slam judgment, not this rebid.
+
+Soloway cards (Basic-Bridge, 21GF-DEFAULT) keep soloway.bid's
+continuations. GIB on BBO plays Soloway; 21GF-GIB has it off (BEN's
+GIB-BBO card explains its jumps as Soloway). A card question for Rick.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1999,3 +2024,4 @@ BIDDING-MODEL §8 item 7. 71ad51d moved opener's ladder after a raise of his maj
   random deals for the verdicts (section of that date).
 - Opener after 1M-1NT-2NT-3x: standard practice, not yet cited; Rick's
   ruling of 2026-11-27.
+- BEN checkpoint 2026-12-02 (`.rbb-cache/match/ck-bottom541067b-meanings-vs-ben-pavlicek-5000000-10k/`, early-diffs, responses:108/110/64): opener's rebids after a strong jump shift. Standard practice (natural rebids after a game-forcing response), not yet cited.

@@ -246,6 +246,15 @@ S KQJ9842.84.95.84          | 1H X    | 3S     | elsewhere 3♠ is a preempt: se
 dealer  N
 S T862.AK8.AJ93.83          | P P 1D 4H X P   | P    | AK and A: defence, leaves the double in
 
+# The cue raise over their two-level overcall needs real support of a
+# minor, and gives way to a five-card major and to 3NT with a stopper
+# (BEN checkpoint 2026-12-02).
+dealer  N
+S AQT94.T4.K2.K542          | 1C 2H               | 2S     | five spades: the free bid, not the cue raise
+S Q85.AJ.KQJT.JT65          | 1C 2S               | 3NT    | balanced, spades stopped: 3NT
+S Q764.A6.KJT4.K86          | 1C 3D               | 3NT    | diamonds stopped
+S KQ5.84.AJ75.Q963          | 1D 2H               | 3H     | four diamonds, no stopper: the cue raise
+
 # Call-grid holes on the Brill card (2026-12-02).
 card    Brill
 dealer  N
