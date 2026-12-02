@@ -109,6 +109,9 @@ bands stayed: 12 or less, 13-14, 4M 15-18, 3M 19+ (and 12 / 13 after
 change the engine reads our 4♠ as 15-18 declarer points (it was 10-27).
 Responder's answers keep support points.
 
+## Par test: opener's 4M from 14 or 15 (2026-12-02)
+BIDDING-MODEL §8 item 5. The variant takes 4M from 14 (GIB's 14-18) and the full-opening answer at 13 only (pack commit da0fb31 on a local branch `par5`, from bottom-review 541067b). 100k random deals (Random_Pavlicek_21GF), 139 boards changed: the opener side's contract errors **−268 IMPs** (halves −169 / −99, agree), distance from par −56. **15 stays.**
+
 ## Sources
 
 - **Convention descriptions**: Bridgebum, "Drury"

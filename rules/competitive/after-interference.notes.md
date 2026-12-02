@@ -748,6 +748,9 @@ stays that branch's rule and keeps the other hands with values.
 - 2NT stays the ask over their overcall of our weak two, and the weak-two
   family keeps the common floors (weak-two-responses.notes.md).
 
+## Par test: opener's 4M over the cue-bid raise, 14 or 15 (2026-12-02)
+BIDDING-MODEL §8 item 6, after 1♥ (1♠) 2♠. The variant accepts from 15 (GIB's tree: 4♥ 15-17 total points; local branch `par6`, fe60039, from bottom-review 541067b). 100k random deals, 75 boards changed: the opener side's contract errors **−150 IMPs** (halves −70 / −80, agree), distance from par −147. **14 stays.**
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's

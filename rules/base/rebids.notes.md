@@ -1892,6 +1892,9 @@ b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
   KQ in each, forcing to 3NT"); responder shows three of opener's major,
   four of the new major, else 3NT.
 
+## Par test: the long-hand thresholds of 71ad51d (2026-12-02)
+BIDDING-MODEL §8 item 7. 71ad51d moved opener's ladder after a raise of his major to GIB's numbers when the count became HCP plus length: pass up to 15, invite 16-17, game 18 (uncontested 1M-2M, the competitive 1x (*) 2x (*) ladder, 4M after their call and our jump raise, maximal doubles, game tries' `try_values`). The variant keeps the count and restores the old numbers, one point higher: 16 / 17-18 / 19 (local branch `par7`, df74bac, from bottom-review 541067b). 100k random deals, 662 boards changed: the acting side's contract errors **−319 IMPs** (halves −37 / −282, agree), distance from par −621 (−200 / −421). **GIB's numbers stay.**
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
