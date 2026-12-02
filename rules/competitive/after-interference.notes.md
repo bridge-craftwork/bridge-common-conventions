@@ -750,7 +750,7 @@ stays that branch's rule and keeps the other hands with values.
 
 ## Call-grid holes (2026-12-02)
 
-Responder's double jump to the three level over their one-level overcall is preemptive (seven cards, 3-8 HCP). Over their two-level overcall, where a new suit is forcing, the single jump is strong (six cards, 15+ total, forcing to game), and 1D (2C) 3D is a preemptive raise (5+, 4-9). GIB's tree reads the double jumps only as "biddable" and the two-level jumps as "Free bid, rebiddable, 15+"; Brill's rule sets read them as natural. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+Responder's double jump to the three level over their one-level overcall is preemptive (seven cards, 3-8 HCP), ranked below the two-level weak jump, so it takes only the hands that one leaves (the first version took weak jumps: -19 IMPs on 10 boards). Over their two-level overcall, where a new suit is forcing, the single jump is strong (six cards, 15+ total, forcing to game), and 1D (2C) 3D is a preemptive raise (5+, 4-9; +34 IMPs on 24 boards). Only jumps to the three level: 1H (2S) 4D and the like passed 3NT and lost (2026-12-02). GIB's tree reads the double jumps only as "biddable" and the two-level jumps as "Free bid, rebiddable, 15+"; Brill's rule sets read them as natural. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
 ## Sources
 

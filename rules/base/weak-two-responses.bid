@@ -248,9 +248,10 @@ after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is
   # HCP); the jump in spades over 2♥ is natural, 18+, forcing.
   cheapest(y) "Cue bid: 17+, help in diamonds, asks for a stopper in {y}"
       alert  artificial
-      shows hcp>=17, x>=2
+      shows hcp>=17, x>=2, y<=2, !stop(y)
       when  x is D, y is H | y is S, cheapest_rank(y)<=18
       sets  forcing=round, ask=stopper(y)
+      priority -1                        # the 2NT ask first (measured)
   jump(S) "Natural, forcing: 5+ spades, 18+"   shows S>=5, hcp>=18, x<=2
       when  x is D, y is H
       sets  forcing=round
