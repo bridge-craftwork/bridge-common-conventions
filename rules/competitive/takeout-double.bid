@@ -580,13 +580,15 @@ after (1x) P (2x)
 # /explain 2026-12-02, "T/O": four of the other major, three in each
 # minor, 13+ total points; the Brill problem boards read partner's
 # double there as penalty and sat). Direct or in the pass-out seat.
-# Ours is sounder than Brill's 13 total points (15 HCP, or 13 with a
+# Ours is much sounder than Brill's 13 total points (16+ HCP and a
 # singleton or void): advancer must bid at the four level, and at 13 HCP
 # the doubles lost 80 IMPs of the doubler's contract errors on 30 boards
-# of 100,000 random deals, both halves (brill-conv, 2026-12-02).
+# of 100,000 random deals, at 15 (or 13 with shortness) still 56 on the
+# 21GF set; at 16 with shortness +17 on 5 boards (brill-conv, 2026-12-02).
+# The rule is there to read partner's double as takeout, not penalty.
 after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
   X   "Takeout of their limit raise: the other major, the minors, 13+ HCP"
-      shows hcp>=15 | (hcp>=13, x<=1), x<=2, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
+      shows hcp>=16, x<=1, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
 
 # Advancer must bid (they have a fit; partner is short there): his
 # longest unbid suit, majors first; four of a major or 3NT with game
