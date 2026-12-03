@@ -1417,8 +1417,30 @@ after 1x (*) P (*) when they.bid, maybe lho.hcp<=14, maybe rho.hcp<=14
   # 15-22 total points). On 100,000 random deals the open top gained 47
   # IMPs on the rebidder's contract errors; jumping to game with a
   # 19+ major instead lost 87 against it.
+  # The level and vulnerability (rebalance step 3, 2026-12-02): partner
+  # has passed, so the rebid is a part-score decision. Static double
+  # dummy on 100,000 random deals, the rebid against passing their
+  # contract: at the two level 13+ gained not vulnerable (+0.6 to +1.8
+  # a board) and vulnerable only from 15 (13-14 -1.5). A free bid at the
+  # three level and above (RHO has bid) lost (-4.5 to -5.2 at 13-14,
+  # -2.9 to -3.2 at 15-16, -2.6 vulnerable at 17+); only 17+ not
+  # vulnerable came near even. In the reopening seat (RHO passed) the
+  # three-level rebid was about even, and stays as it was.
   cheapest(x) "Rebids {x}: six or more, extras"
       shows x>=6, suit_points>=13
+      when  cheapest_rank(x)<=13, !vul
+      priority -1
+  cheapest(x) "Rebids {x}: six or more, extras"
+      shows x>=6, suit_points>=15
+      when  cheapest_rank(x)<=13, vul
+      priority -1
+  cheapest(x) "Rebids {x}: six or more, extras"
+      shows x>=6, suit_points>=13
+      when  cheapest_rank(x)>=14, rho.last=P
+      priority -1
+  cheapest(x) "Rebids {x}: six or more, 17+"
+      shows x>=6, suit_points>=17
+      when  cheapest_rank(x)>=14, !rho.last=P, !vul
       priority -1
 after 1x (*) P (*) when they.bid
   # Read as at most 17 declarer points (GIB's tree: 12-17 total points
