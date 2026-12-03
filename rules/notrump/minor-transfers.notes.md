@@ -136,6 +136,19 @@ Style two_nt_three_c (the Brill card): beside grid-unc's 3♥/3♠ splinters, 3�
 
 After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major is a splinter: six of the minor, at most one card in the major, game values (10+ HCP). Opener bids 3NT with that suit held, 4m with a fit, nothing wasted and 16+, else 5m.
 
+## Slam hands through the bba-style transfers (rebalance step 4, 2026-12-03)
+
+The bba style capped 2S / 3C at invitational, so the splinters after
+the completion (game values) were out of reach and 1NT-3NT held six or
+seven of a minor and 14-20 (BBA: 1NT-2S-3C-4H, 1NT-3C-3D-4NT; 32 boards
+-377 against BBA). The transfer now also takes a shortness with game
+values and any 14+; after the completion 4m is a slam try (14+, no
+shortness), and opener answers the splinters (3NT with the suit held,
+4m with a fit and nothing wasted, else 5m) and the try (a control bid
+with a fit and 16-17, or 15 with an honour in the minor; 5m declines;
+the 1NT opener does not ask, Rick 2026-11-28). **+75 IMPs** (halves +6
+/ +69, agree), par +73, 121 boards.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick
@@ -156,3 +169,4 @@ After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major
   card plays `relay` or `four_way`.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 4: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).

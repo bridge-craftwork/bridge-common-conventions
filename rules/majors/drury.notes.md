@@ -112,6 +112,16 @@ Responder's answers keep support points.
 ## Par test: opener's 4M from 14 or 15 (2026-12-02)
 BIDDING-MODEL §8 item 5. The variant takes 4M from 14 (GIB's 14-18) and the full-opening answer at 13 only (pack commit da0fb31 on a local branch `par5`, from bottom-review 541067b). 100k random deals (Random_Pavlicek_21GF), 139 boards changed: the opener side's contract errors **−268 IMPs** (halves −169 / −99, agree), distance from par −56. **15 stays.**
 
+## Over opener's slam try (rebalance step 4, 2026-12-03)
+
+Responder had no answer to opener's 3M (19+): he fell through to the
+2/1 rules' "Game", and opener read 4M as a plain game bid and asked
+for keycards anyway (6M failed on 30 boards where BBA stopped, -345).
+Now responder accepts with 12 support points by a control bid below
+game and otherwise signs off in 4M, and opener passes the sign-off
+below 22. **+388 IMPs** (halves +291 / +97), par +310, 139 boards;
+most of it opener's pass after 4S / 4H.
+
 ## Sources
 
 - **Convention descriptions**: Bridgebum, "Drury"
@@ -133,3 +143,4 @@ BIDDING-MODEL §8 item 5. The variant takes 4M from 14 (GIB's 14-18) and the ful
 - **Rick's rulings**: none specific to Drury yet; the support-point
   count is his (responses.notes.md, 2026-09-23).
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Rebalance step 4: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
