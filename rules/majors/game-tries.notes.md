@@ -94,6 +94,9 @@ Cases: the 2026-11-26 block at the end of game-tries.test.
 
 The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and "...Spades" read the same calls there). The Brill problem boards had partner's help-suit try after (X) answered as a control bid. This applies on every card that plays the tries.
 
+## Thresholds moved (rebalance step 2, 2026-12-02)
+Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts a try from 9 support points, or 7 with help in the try suit (was 10 and 8), and asks where the shortness is with 7-8. On the 100k random deals responder with 7-8 opposite a try reached game 9-16% of the time while game was worth about +1 IMP a board at double dummy. Measured in rebids.notes.md, "Game thresholds" (V3: +28 IMPs over the opener change alone).
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -109,3 +112,4 @@ The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and 
   and opener's answer are ours (standard practice, not yet cited).
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 2 (2026-12-02): 100k random deals, rebids.notes.md "Game thresholds".

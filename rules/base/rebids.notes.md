@@ -1936,6 +1936,29 @@ On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is
 
 Over 1M-3m (10-12, six of the minor, at most two of the major), 14+ with six of the major and a singleton or void in the minor bids 4M, not 3NT (rusty-bidding-bot BIDDING-MODEL 3.12: the six-card major before notrump). On 100,000 random deals, 1S-3D 3NT -> 4S +62 IMPs of opener's contract errors on 18 boards, 1S-3C -21 on 10 (6-1 fits): kept as one principle for both minors, the clubs sample is small. Responder's half is in responder-rebids.notes.md.
 
+## Game thresholds (rebalance step 2, 2026-12-02, rebal-games)
+Opener's game decisions after a raise of his major were a point too high at double dummy. Analysis of the 100k random deals (base pack 07028bb, `bcc-worktrees/rebal-games-runs/`, scripts `games.py`, `fit.py`, `gfit2.py`, `m2fit.py`): uncontested, a major-suit game pays from about 22 combined HCP, and we bid it only 41% at 22 and 62% at 23. The biggest single leak was opener passing the limit raise: 1M-3M passed lost ~640 IMPs (side IMPs) for want of 4M, and opener with 14 points made 4M 57% of the time (EV +2.6 IMPs a board). Notrump is the other way: 3NT on 23 combined HCP makes 22% and we bid it 42%, but the losses spread over many auctions (no group worse than −74 IMPs), so it is left alone.
+
+Built (the count stays HCP plus length, Rick 2026-11-25):
+- 1M-3M: opener accepts from 14 (was 15). Bergen's limit raise already said 14.
+- 1M-2M and the competitive single raise (1x (*) 2x (*) after their call): game from 17 (was 18), invite or try with 16 (16-17 before), pass up to 15. `try_values` is 16.
+- Responder after a short-suit or help-suit try: accepts from 9 support points (10), or 7 with help in the try suit (8); asks where the shortness is with 7-8 (7-9).
+
+Variants on 100k random deals against `rebal-placement-runs/f8c51b6.json` (the acting side's contract errors, halves; distance from par):
+| variant | boards | contract errors | halves | par |
+|---|---|---|---|---|
+| V1 1M-3M accept 14 | 242 | +435 | +344 / +91 | +502 |
+| V1t accept by tp(M)>=14 (shortness) | 462 | +481 | +305 / +176 | +643 |
+| V2 V1 + 1M-2M game 17, try 16 | 435 | +555 | +444 / +111 | +633 |
+| V3 V2 + try answers 9 / 7 with help | 462 | +583 | +442 / +141 | +673 |
+| V4 V1 + 1M-2M game 17 only with shortness | 365 | +512 | +406 / +106 | +578 |
+| V5 V4 + try answers | 395 | +540 | +404 / +136 | +622 |
+| **V6 V3 + competitive raise game 17** | 577 | **+791** | +571 / +220 | +929 |
+
+V6 is built. The par test of 71ad51d (above) went the other way, one point higher, and lost 319: the same direction.
+
+Open for Rick: shortness for the long hand. Counting opener's singleton or void (tp(M)>=14 opposite the limit raise) gained a little more (+481 against +435) on twice as many boards; the side-IMP figure (+943 against +638) says the extra games are break-even once a failing game is taken as doubled. Kept to HCP plus length, as ruled.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2046,3 +2069,4 @@ Over 1M-3m (10-12, six of the minor, at most two of the major), 14+ with six of 
 - Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
+- Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).

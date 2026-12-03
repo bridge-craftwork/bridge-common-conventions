@@ -28,8 +28,9 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
 # The invitational range of rebids.bid's 3M, with 14 HCP at least: BBA
 # passes 15 HCP and a singleton opposite a raise (Two-Way_Game_Try).
 # Opener holds the long trumps and counts HCP plus length, not support
-# points (Rick, 2026-11-25): 16-17, where 17-18 support points stood
-# (GIB's tree after 1M-2M: the tries 16-18 total points).
+# points (Rick, 2026-11-25). 16 since rebalance step 2 (2026-12-02): with
+# 17 opener bids game (rebids.bid), which paid at double dummy on 100k
+# random deals; 16-17 before, from GIB's tree (tries 16-18 total points).
 define try_values(M) = hcp+length_points=16, hcp>=14
 # Shortness worth showing: a void, or a singleton other than the K, Q, J.
 define small_short(x) = x=0 | (x=1, !has(K,x), !has(Q,x), !has(J,x))
@@ -105,6 +106,8 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
 # ── Responder after a short-suit try ─────────────────────────────────
 # Accept with the top of the raise, sign off with the bottom, and with
 # the middle ask where the shortness is: honours there are wasted.
+# Accept from 9 support points (10 before), or 7 with help in the try
+# suit (8 before): rebalance step 2, 2026-12-02, game-tries.notes.md.
 when asked short_try(M), rho.last=P
   4M  "Accepts the short-suit try: the top of the raise"
       shows tp(M)>=9
