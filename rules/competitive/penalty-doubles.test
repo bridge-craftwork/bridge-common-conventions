@@ -170,10 +170,14 @@ E Q92.AK98.Q874.42          | 1H P 1S 2C X P 2S P P        | X  | their two-leve
 dealer  E
 vul     None
 S 76.K54.Q9875.KJ3          | 1C P 1D 1S 2D                | X  | five diamonds with the queen behind their raise
-# Their uncontested game: four trumps with three of the top five.
+# Their game on trump tricks: four trumps with three of the top five,
+# partner has shown values (2026-12-03: not when partner has only passed).
 dealer  N
 vul     None
-W KJT8.432.A54.432          | 1S P 2S P 4S P P             | X  | trump tricks: KJT8 of their spades
+W KJT8.432.A54.432          | 1S 2D 2S P 4S P P            | X  | trump tricks: KJT8 of their spades, partner overcalled
+W KJT8.432.A54.432          | 1S X 2S P 4S P P             | X  | trump tricks: KJT8 of their spades, partner doubled
+W KJT8.432.A54.432          | 1S P 2S P 4S P P             | !X | partner has shown nothing: no double
+W KJ982.432.A5.432          | 1S 2D 2S P 4S P P            | !X | five trumps with two of the top five: no longer
 # Not over an artificial call (2026-12-03, 10,000 boards against BEN,
 # penalty-doubles.notes.md): a keycard answer, a king ask or a cue bid in
 # their game zone is not their contract. Boards 6066, 5727, 8528, 3224.
@@ -190,10 +194,11 @@ E 6.AKT8.J742.7653          | P 1N P 2C P 2D P 3H P 3S P 4D P 4H | !X | 4H is a 
 dealer  W
 vul     None
 S Q9.JT9543.J73.J7          | 1C P 2H P 3C P 3N P 4N P 5H  | !X | 5H answers keycard: the answerer's own hearts, but over 4NT
-# Their natural game still doubles on trump tricks (board 9453, set two).
+# Board 9453 (set two): the natural 4S doubled at c092e68; partner a
+# passed hand who has shown nothing, so no double since the tightening.
 dealer  N
 vul     All
-N KJT7.96.T963.A52          | P P P 1S P 2S P 3H P 3S P 4S | X  | natural 4S, KJT7 of their spades
+N KJT7.96.T963.A52          | P P P 1S P 2S P 3H P 3S P 4S | !X | natural 4S, KJT7, but partner has shown nothing
 # The Brill card keeps the stricter doubles (general.system brill).
 card    Brill
 dealer  E

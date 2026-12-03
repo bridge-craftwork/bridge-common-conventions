@@ -285,10 +285,14 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       sets  ask=penalty
       priority -6
 
-# Their uncontested game (rebalance step 5, +786 alone): trump tricks of my own, four with
-# three of the top five or five with two.
-define trump_tricks(x) = (x>=4, top5(x)>=3) | (x>=5, top5(x)>=2)
-when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner.bids=0, !partner.last=X, !me.last=X
+# Their game on trump tricks (rebalance step 5, +786 alone on 100,000
+# random deals): four of their trumps with three of the top five. Partner
+# has shown values, a bid or a double (2026-12-03: against BEN the double
+# of their uncontested game, partner a passed hand with nothing shown,
+# made 11 times in 29 left in; five trumps with two of the top five went).
+define trump_tricks(x) = x>=4, top5(x)>=3
+define partner_values = partner.has_bid | partner.hcp.min>=10
+when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner_values, !partner.last=X, !me.last=X
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(S)
       when  natural_theirs(S), natural_last(S)
