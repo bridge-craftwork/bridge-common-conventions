@@ -451,6 +451,21 @@ the acting side's contract errors (halves +251 / +179), doubling -241,
 par -13. Written as `shows` it changed the ranking against the overcall
 (KJ432.JT.A85.Q94 over 1H doubled); as `when` it does not.
 
+**The floor checked again (2026-12-03).** The BEN check of step 3 (s3)
+showed 42 boards where Rusty passes and BEN doubles over 1M (-84 IMPs);
+29 hold three or more of their major, all flat (no side shortness), at
+12-14 points (-40 IMPs). Lower floors on 100k random deals, against the
+step 3 final run (79194a3), the acting side's contract errors:
+
+| Floor | Boards | Contract (halves) | Doubling | Par | BEN boards now doubled |
+|---|---|---|---|---|---|
+| 14 | 136 | -40 (-34 / -6) | -18 | -10 | 10, -8 IMPs at stake |
+| 13 | 330 | -246 (-168 / -78) | +134 | -3 | 22, -28 IMPs at stake |
+
+Both lose, so 15 stays. A shortness exception was not run: none of
+the BEN boards has a short side suit. The BEN cost is about 1 IMP a
+board on few boards; the random deals say the pass is right.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
