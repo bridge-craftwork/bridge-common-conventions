@@ -501,12 +501,13 @@ after 1m (P) 2m (P) when !inverted
   5{m} "Game: 19+ support points, no notrump"   shows tp(m)>=19
       priority -1
 
-# Opener's own points opposite the limit raise (Rick, 2026-11-25): game
-# from 15, as with support points before; GIB's tree bids 4M with 15-20
-# total points (14+ HCP) and passes 12-13.
+# Opener's own points opposite the limit raise: game from 14 (rebalance
+# step 2, 2026-12-02). Rick, 2026-11-25 set 15, from GIB's tree (4M with
+# 15-20 total points, 14+ HCP; pass 12-13); on 100k random deals game at
+# double dummy pays from 14 (rebids.notes.md, "Game thresholds").
 after 1M (P) 3M (P)
-  4M  "Accepts the limit raise"            shows hcp+length_points>=15
-  P   "Declines: minimum"                  shows hcp+length_points<=14
+  4M  "Accepts the limit raise"            shows hcp+length_points>=14
+  P   "Declines: minimum"                  shows hcp+length_points<=13
 after 1m (P) 3m (P)
   3N  "Accepts, balanced: 14+"             shows hcp>=14, balanced | semibalanced
   5m  "Accepts, unbalanced: game in the minor"   shows hcp>=14
