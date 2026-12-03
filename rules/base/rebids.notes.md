@@ -1932,6 +1932,10 @@ GIB-BBO card explains its jumps as Soloway). A card question for Rick.
 
 On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is 17-18 HCP with exactly five of the major (Brill: "Invitational", `hcp >= 17 and hcp <= 18 and Ma == 5`), not 18-19 balanced; 19 bids 3NT. Over responder's artificial good raise (3♦ over 1♥, 3♥ over 1♠) opener shows the bottom (17: 3♥ / 4♠) or the top (18: 4♥ / 3♠, slam interest); over 3♣ (six diamonds) 3♦ is the minimum. Over 1♠-1NT-2NT-3♦ (five hearts) opener raises to 4♥ with three, else 3NT. Responder's side is in responder-rebids.notes.md. The older Brill test (2026-11-24 MP-strong b6, 19 HCP opposite Brill's 3♥) now expects 3♠: the 3♥ is the three-card raise.
 
+## Opener's six-card major over the invitational jump shift (2026-12-02, rebal-placement)
+
+Over 1M-3m (10-12, six of the minor, at most two of the major), 14+ with six of the major and a singleton or void in the minor bids 4M, not 3NT (rusty-bidding-bot BIDDING-MODEL 3.12: the six-card major before notrump). On 100,000 random deals, 1S-3D 3NT -> 4S +62 IMPs of opener's contract errors on 18 boards, 1S-3C -21 on 10 (6-1 fits): kept as one principle for both minors, the clubs sample is small. Responder's half is in responder-rebids.notes.md.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2041,3 +2045,4 @@ On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.

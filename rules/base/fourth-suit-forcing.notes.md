@@ -50,6 +50,10 @@ HCP, forcing to 3NT" after a reverse. Opener answers through the same
 `ask=fsf` ladder. Measurement: see responder-rebids.notes.md, "Holes
 from the call grid".
 
+## Game in a six-card major after the answer (2026-12-02, rebal-placement)
+
+Responder's six-card major with game values now goes through fourth suit forcing (responder-rebids.bid no longer lets it bid 3NT), and after any answer that does not show three-card support responder bids 4M, not 3NT (rusty-bidding-bot BIDDING-MODEL 3.12). The cost: opposite opener's void 3NT is sometimes the only game. Measured with the rest in responder-rebids.notes.md.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -57,3 +61,4 @@ from the call grid".
 - Fourth suit forcing (answer order): standard practice, not yet cited.
 - BBA probe above (`rbb probe --prefix "1D P 1H P 1S P"`, 21GF-DEFAULT and
   21GF-GIB).
+- Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
