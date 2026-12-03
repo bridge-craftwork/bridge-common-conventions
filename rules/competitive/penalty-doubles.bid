@@ -224,7 +224,7 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       when  e_spot(C), settled(C)
       sets  ask=penalty
       priority -6
-# Item 2, their two-level part score (variant R2): 21 known, three of
+# Item 2, their two-level part score (rebalance step 5, +25 alone): 21 known, three of
 # their trumps with an honour, two quick tricks.
 define e2b(x) = we.hcp.min>=21, x>=3, quality(x)>=fair, quick_tricks>=2
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, they.strain is not N
@@ -249,7 +249,7 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       sets  ask=penalty
       priority -6
 
-# A trump stack (variant N1): five or more of their suit with a top
+# A trump stack (rebalance step 5, +80 alone): five or more of their suit with a top
 # honour and 8 HCP, partner has bid, their part score at the two
 # level (at the three level it lost: 3C, 3H, 3S passed round, -50).
 define stack(x) = x>=5, quality(x)>=fair, hcp>=8
@@ -275,7 +275,7 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       sets  ask=penalty
       priority -6
 
-# Their uncontested game (variant N2): trump tricks of my own, four with
+# Their uncontested game (rebalance step 5, +786 alone): trump tricks of my own, four with
 # three of the top five or five with two.
 define trump_tricks(x) = (x>=4, top5(x)>=3) | (x>=5, top5(x)>=2)
 when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner.bids=0, !partner.last=X, !me.last=X
