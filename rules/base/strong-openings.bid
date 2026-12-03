@@ -340,6 +340,23 @@ after 2C (P) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
   2N  "No fit, nothing to show: waiting"  shows y<=2, hcp>=3
       priority -1
 
+# ── Responder's second call over opener's minor (2026-12-03) ─────────
+# 2C-2D-3m had no responder rules but the second negative, so every
+# other hand fell through to base's "Game in notrump": 3NT with six
+# hearts, or with support for opener's six-card minor; opener passed and
+# 15 slams BBA bid were lost per 100k random deals in each minor (rebalance step
+# 4, vsbba). A five-card major is shown, and 3NT has none. A raise to
+# four of the minor with support was tried and lost (-314 IMPs on 67
+# boards of 100k: it gave up 3NT on a weak hand); with values the slam-entry
+# agreement (4m, slam count) still raises.
+after 2C (P) 2D (P) 3y (P) when y is C | y is D, !bust_2h
+  3H  "Five or more hearts"               shows H>=5, hcp>=3, quality(H)>=fair | H>=6
+      priority 1
+  3S  "Five or more spades"               shows S>=5, hcp>=3, quality(S)>=fair | S>=6
+      priority 1
+  3N  "No major to show"                  shows hcp>=3
+      priority -1
+
 # Opener after the waiting 2NT: a six-card major rebids, a second suit
 # is shown, 3NT with a five-card major and nothing more to say. Natural
 # and forcing (the 2♣ game force).

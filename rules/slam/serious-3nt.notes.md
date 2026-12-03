@@ -63,6 +63,33 @@ convention makes fewer; "actor" is the side that made the first
 differing call. Serious: 52 boards changed; actor contract +4,
 double-dummy +14, halves +51/-47 (z +0.1): neutral.
 
+## Thresholds by double dummy (rebalance step 4, 2026-12-03)
+
+The five Lawrence-style cases that failed since the bottom review
+(serious-3nt.test, the five-card 2S block) were decided by simulation,
+not by moving the rules. Responder's 3S after 1S-2C-2S is slam-entry's
+"Agrees: slam interest", 13+ HCP and 16+ support points; with that
+hand drawn at random (2-3 spades, 4+ clubs) opposite each test hand,
+200 deals each, `rbb dd`, the share of deals where 6S makes:
+
+| Opener (five spades) | 6S makes | slam vs game, IMPs | call |
+|---|---|---|---|
+| AJ874.K5.Q83.Q92 (12) | 21% | -5.0 | 3NT (mild; partner decides) |
+| AJ874.K5.K83.K92 (13) | 51% | +0.5 | 4NT (every suit controlled) |
+| AKJ74.K5.Q83.Q92 (14) | 56% | +1.5 | 4H (serious) |
+| AKJ74.K5.Q83.K92 (15) | 71% | +4.8 | 4C (serious) |
+
+Six spades (the default style): QJ8742.Q5.Q83.Q9 4%, AJ8742.K5.83.Q92
+25%, AJ8742.K5.K83.92 35%, AJ8742.K5.Q83.K9 50%; the existing
+expectations (4S, 3NT, 3NT, 4C) stand.
+
+Responder over the 3NT, which on these rules is 11-12 with five
+spades: K52.Q74.A2.AK874 38% (-2.2), K52.A74.A2.KQ874 45% (-1.0),
+K52.Q74.A2.KJ874 5%. So game, not the control bids the old
+expectations had (they assumed a 13-14 3NT: then 71-72%, +4.9). The
+engine already bid this way; the tests now say so. Tool:
+`bcc-worktrees/rebal-slam-runs/tools/sim.py`.
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: Non-Serious 3NT",
@@ -73,3 +100,4 @@ double-dummy +14, halves +51/-47 (z +0.1): neutral.
   4NT show, and partner's continuations. Convention-card
   `spec/conventions/bidding_conventions/serious_3nt.toml`.
 - **Where we differ:** the point ranges, as above.
+- DD simulation, rebalance step 4 (2026-12-03): the table above.

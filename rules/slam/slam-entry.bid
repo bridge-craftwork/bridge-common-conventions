@@ -273,6 +273,22 @@ when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.
       shows we.fit(H).min >= 8, slam_interest(H)
       when  partner.H.min >= 3, under_game(H)   # public: a raise of partner's suit, never read into a natural bid
       sets  trump=H
+  # The minors (rebalance step 4, 2026-12-03): after a jump shift or a
+  # 2/1, responder had no way to agree opener's minor below game
+  # (1D-2H-3D, 1D-2H-3C): he bid 3NT on slam values and played there.
+  # Four of the minor, under game, agrees it the same way; a game jump
+  # in it stays the minimum. Past 3NT, so on the slam count itself
+  # (slam-entry's 30/31/32), not the interest one below it.
+  cheapest(D)  "Agrees ♦: slam interest"
+      shows we.fit(D).min >= 8, slam_count(D)
+      when  !(partner.hcp.max - partner.hcp.min <= 4)   # after his notrump the systems decide
+      when  partner.D.min >= 4, cheapest_rank(D) >= 21, cheapest_rank(D) <= 21   # four of the minor (past 3NT): 3m stays natural
+      sets  trump=D
+  cheapest(C)  "Agrees ♣: slam interest"
+      shows we.fit(C).min >= 8, slam_count(C)
+      when  !(partner.hcp.max - partner.hcp.min <= 4)
+      when  partner.C.min >= 4, cheapest_rank(C) >= 20, cheapest_rank(C) <= 20
+      sets  trump=C
 
 # ── Slam without an ask (Phase B, 2026-09-30) ─────────────────────────
 #
@@ -355,4 +371,29 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
       priority 1
   6C  "Small slam"
       shows we.fit(C).min >= 8, direct_count(C)
+      priority 1
+
+# ── The notrump slam on the count (rebalance step 4, 2026-12-03) ──────
+#
+# With no suit agreed and no fit possible in a major, the hand that can
+# see 33 HCP between us (mine and partner's floor) bids 6NT, 37 7NT,
+# whatever the auction offers it below: a game in notrump with 33 is a
+# slam missed. On the 100k random deals we stopped in 3NT holding 33 HCP
+# between us 42% of the time (BBA 13%), 34+ 35% (BBA 3%): the 2/1
+# responder's "game, no fit" with 18-21, opener's 3NT over a 2/1 or an
+# inverted raise. On every card (no keycard ask is involved).
+# - Not when my range is four points or less (partner is the captain),
+#   nor when partner's is: after his 1NT, 2NT or 2C-2D-2NT the notrump
+#   systems bid the slam (quantitative 4NT, Gerber, Texas).
+# - Not for the 2C opener (22+): he has Gerber and the grand to look for.
+# - Not with a five-card major in either hand: the suit slam may be the
+#   better one, and the transfers and raises find it.
+when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !(partner.hcp.max - partner.hcp.min <= 4), !(me.opened, shown.hcp.min >= 18)
+  7N  "Grand slam in notrump: 37 between us"
+      shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4
+      when  partner.S.min <= 4, partner.H.min <= 4
+      priority 1
+  6N  "Small slam in notrump: 33 between us"
+      shows hcp + partner.hcp.min >= 33, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
+      when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
