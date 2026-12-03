@@ -72,6 +72,16 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       sets  ask=keycards(trump)
       artificial
       priority 1
+  # Facing a limited partner, the unlimited hand also asks on the count
+  # on partner's floor (32 with support points both sides), with no
+  # losers test (rebalance step 4, 2026-12-03): 1D-1S-4S and 1S-3S-4S
+  # passed with 33 between us where BBA asked and made slam (vsbba).
+  4N  "Keycard ask in {trump}"
+      when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
+      when  !two_bare_suits
+      sets  ask=keycards(trump)
+      artificial
+      priority 1
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
