@@ -626,6 +626,27 @@ when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.str
       shows C>=6
       when  own_suit(C), long_rebid(C), defenders_contest, cheapest_rank(C)<=15
       priority -4
+# The opening side the same way, seven cards only (static, the opening
+# side's last pass: seven cards +1 to +2.9 a board at the two and three
+# levels, mostly responder's own suit after 1m 1x (1y) P (2y); six
+# cards lost at the three level and were even at the two).
+when me.opened | partner.opened, they.still_bidding, !they.game_reached, !(they.strain is notrump), !(partner.last=X), !(partner.last=XX)
+  cheapest(S) "Competes: seven or more spades"
+      shows S>=7
+      when  own_suit(S), defenders_contest, cheapest_rank(S)<=18
+      priority -4
+  cheapest(H) "Competes: seven or more hearts"
+      shows H>=7
+      when  own_suit(H), defenders_contest, cheapest_rank(H)<=17
+      priority -4
+  cheapest(D) "Competes: seven or more diamonds"
+      shows D>=7
+      when  own_suit(D), defenders_contest, cheapest_rank(D)<=16
+      priority -4
+  cheapest(C) "Competes: seven or more clubs"
+      shows C>=7
+      when  own_suit(C), defenders_contest, cheapest_rank(C)<=15
+      priority -4
 
 # ── The defending side once the opening side bids on ─────────────────
 # They opened; we have overcalled, advanced or raised, and they have bid
