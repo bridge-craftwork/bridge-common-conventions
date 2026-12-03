@@ -594,19 +594,20 @@ after (1N) 2y (*) | (1N) 3y (*)
 # ── A defender's own long suit when they compete (rebalance step 3) ──
 # We are defending, I have bid a suit of my own that partner has not
 # raised, and they outbid it. With seven cards I bid it again at the
-# two or three level; with six, at the two level (vulnerable only with a
-# singleton or void in their suit), and at the three level only not
-# vulnerable, short in their suit, with 13+ HCP. Five cards never.
+# two or three level (vulnerable at the three level with 10+ HCP); with
+# six, only with a singleton or void in their suit: at the two level,
+# and at the three level with 13+ HCP. Five cards never.
 # Basis (random deals, 2026-12-02, static double dummy at the defenders'
 # last pass before the auction ended): seven cards gained at both levels
-# (+3 to +5 IMPs a board, 80-90% of boards); six at the two level not
-# vulnerable +1 to +3.5; six at the three level lost unless short in
-# their suit with 13+ (+2.2 not vulnerable, -0.6 vulnerable); five lost
-# everywhere (-1 to -9). Partner's support is the Law's business
+# (+1.5 to +6 IMPs a board, 60-100% of boards), except vulnerable at the
+# three level under 10 HCP; six short in their suit gained at the two
+# level (+2.4 to +3.2) and at the three level with 13+ (+0.9 to +1.7);
+# six without the shortness was even at the two level and lost at the
+# three; five lost everywhere. Partner's support is the Law's business
 # (total-tricks.bid). Standard practice: a six-card overcall rebids
 # when their fit is found.
 define own_suit(s)       = me.named(s), !partner.named(s), !lho.named(s), !rho.named(s)
-define long_rebid(s)     = s>=7 | (s>=6, cheapest_rank(s)<=13, !vul | they.strain<=1) | (s>=6, !vul, they.strain<=1, hcp>=13)
+define long_rebid(s)     = (s>=7, cheapest_rank(s)<=13 | !vul | hcp>=10) | (s>=6, they.strain<=1, cheapest_rank(s)<=13 | hcp>=13)
 define defenders_contest = !rho.last=P | (partner.last=P, !lho.last=P)
 when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.strain is notrump), !(partner.last=X), !(partner.last=XX)
   cheapest(S) "Competes: six or more spades"
