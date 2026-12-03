@@ -1437,7 +1437,7 @@ after 1x (*) P (*) when they.bid, maybe lho.hcp<=14, maybe rho.hcp<=14
       priority -1
   cheapest(x) "Rebids {x}: six or more, extras"
       shows x>=6, suit_points>=13
-      when  cheapest_rank(x)>=14, rho.last=P | they.strain is x
+      when  cheapest_rank(x)>=14, rho.last=P | they.strain is x | cheapest_rank(x)>=20   # the four level: as before (V2 lost there, 2026-12-03)
       priority -1
   cheapest(x) "Rebids {x}: seven or more, extras"
       shows x>=7, suit_points>=13
