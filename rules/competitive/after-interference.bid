@@ -81,8 +81,11 @@ after 1x (1y)
       shows H>=4, hcp+length_points>=6
       when  x is not H, y is not H, y is not S
       when  H>=5 | (x is not S, y is not S, S<=3)
-  1N  "6-10 total points, balanced, a stopper in {y}"
-      shows balanced, hcp+length_points>=6, hcp+length_points<=10
+  # 8-10 (rebalance step 3, 2026-12-02): GIB's tree 8-11 HCP, ours was
+  # 6-10, two points lower; against BEN the light 1NT was a loss
+  # (ck2 after-interference:84, 1N->Pass 19 of 24 boards).
+  1N  "8-10 total points, balanced, a stopper in {y}"
+      shows balanced, hcp+length_points>=8, hcp+length_points<=10
       when  stop(y)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
   2{x} "Raise: 6-9 total points, support for partner's suit"
