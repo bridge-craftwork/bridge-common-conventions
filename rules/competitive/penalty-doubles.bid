@@ -250,10 +250,10 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       priority -6
 
 # A trump stack (variant N1): five or more of their suit with a top
-# honour and 8 HCP, partner has bid, their part score at the two or
-# three level.
+# honour and 8 HCP, partner has bid, their part score at the two
+# level (at the three level it lost: 3C, 3H, 3S passed round, -50).
 define stack(x) = x>=5, quality(x)>=fair, hcp>=8
-when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level>=2, they.level<=3, partner.has_bid
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, partner.has_bid
   X   "Penalty: a trump stack in their suit"
       shows stack(S)
       when  pen_spot(S)
