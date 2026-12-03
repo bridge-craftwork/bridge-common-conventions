@@ -1262,10 +1262,10 @@ after 1x (*) 2x (*) when they.bid
       shows (x is H | x is S, hcp+length_points<=15) | (x is C | x is D, tp(x)<=16)
       priority -5
   cheapest(x) "Invitation: game try with the fit"
-      shows (x is H | x is S, hcp+length_points=16..17) | (x is C | x is D, tp(x)=17..18)
+      shows (x is H | x is S, hcp+length_points=16) | (x is C | x is D, tp(x)=17..18)
       sets  trump=x, ask=invite(x)
-  4{x} "Game: 18+ with the fit"
-      shows hcp+length_points>=18
+  4{x} "Game: 17+ with the fit"
+      shows hcp+length_points>=17
       when  x is H | x is S
       sets  trump=x
   # Their suit stopped (Rick, 2026-10-16: no stopper prohibits 3NT).
