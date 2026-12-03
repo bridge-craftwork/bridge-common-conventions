@@ -356,3 +356,21 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
   6C  "Small slam"
       shows we.fit(C).min >= 8, direct_count(C)
       priority 1
+
+# ── The notrump slam on the count (rebalance step 4, 2026-12-03) ──────
+#
+# With no suit agreed and none shown, the hand that can see 33 HCP
+# between us (mine and partner's floor) bids 6NT, 37 7NT, whatever the
+# auction offers it below: a game in notrump with 33 is a slam missed.
+# On the 100k random deals we stopped in 3NT holding 33 HCP between us
+# 42% of the time (BBA 13%), 34+ 35% (BBA 3%): responder's 3NT over 1NT
+# with 20, the 2/1 responder's "game, no fit" with 18-21, the 2C opener's
+# 3NT. On every card (no keycard ask is involved). Not when my own range
+# is four points or less: partner is then the captain (as above).
+when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4)
+  7N  "Grand slam in notrump: 37 between us"
+      shows hcp + partner.hcp.min >= 37
+      priority 1
+  6N  "Small slam in notrump: 33 between us"
+      shows hcp + partner.hcp.min >= 33, hcp + partner.hcp.min <= 36
+      priority 1
