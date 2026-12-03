@@ -37,3 +37,12 @@ S A52.KQ975.K42.83      | P P 1H P 2D P        | 4H     | 13 support points oppo
 # ── In competition ────────────────────────────────────────────────────
 card    21GF-DEFAULT bidding_conventions/drury:in_comp=true
 N KJ5.QT74.A8.8653      | P P 1H X             | 2C     | Drury over the double
+
+# Over opener's slam try (3M, 19+): responder accepts with the top of
+# the raise by a control bid, else signs off; opener stops after the
+# sign-off below 22 (rebalance step 4, 2026-12-03).
+card    21GF-DEFAULT
+dealer  W
+N KQ4.97.AQT87.J74      | P P P 1S P 2C P 3S P          | 4D     | 12 support points and the diamond ace: accepts with a control bid
+N Q84.976.AQT8.J74      | P P P 1S P 2C P 3S P          | 4S     | 10 support points: declines
+S AK652.A.K965.A63      | P P P 1S P 2C P 3S P 4S P     | P      | 19 opposite a declined try: game is enough
