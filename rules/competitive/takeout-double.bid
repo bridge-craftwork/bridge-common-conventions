@@ -50,6 +50,11 @@ after (1x)
       # every vulnerability (probes/td-1S-shape.toml; ticket b60); we only
       # at unfavourable, the one where it gains on both yardsticks (notes).
       shows hcp+length_points>=13 | x>=3 | has(A,x) | has(K,x) | (!has(Q,x), !has(J,x)) | !vul | they.vul
+      # Over a major, three or more of theirs doubles only from 15
+      # (rebalance step 3, 2026-12-02): against BEN the minimum double
+      # with three of their major was the costliest takeout double
+      # (BEN passes; ck2 takeout-double:45, 38 X->Pass boards).
+      when  x<=2 | hcp+length_points>=15 | x is C | x is D
 # What partner reads: the unbid suits and 12+ (Rick 2026-11-25,
 # BIDDING-MODEL 3.6; GIB's tree: 3+ in each unbid suit, 12+ total
 # points). The power double borrows the call and shows itself by
