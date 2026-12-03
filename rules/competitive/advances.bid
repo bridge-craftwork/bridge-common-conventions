@@ -353,7 +353,7 @@ after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
       when  y is H | y is S
       priority 1                                 # above the generic answer to a try, which reads the try's support points low
   P   "Declines"                                 priority -5
-after (1x) 2y (P) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y is not S) | (x is D, y is C)
+after (1x) 2y (P) 3y (P) | (1x) 2y (2x) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y is not S) | (x is D, y is C)
   4{y} "Game: 15+ total points"                  shows hcp+length_points>=15
   P   "No further bid"                           priority -5
 after (1x) 1y (P) 3y (P) when jump_raise is weak

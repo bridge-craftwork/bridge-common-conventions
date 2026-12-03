@@ -256,6 +256,12 @@ after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is
       when  x is D, y is H
       sets  forcing=round
       priority 1
+  # Game with a fit and 18+ (rebalance step 3, 2026-12-02): the Law's
+  # "competes to play" took 2H (3C) 3H with KJ32.QJ7.KQT7.AQ, 21 HCP; BEN
+  # bid game (8 boards in the s2 BEN match, BEN's game made on all 8).
+  # GIB's tree reads the Law's raise to three as 4-17 total points.
+  4{x} "Game: 18+ with support"   shows tp(x)>=18, x>=2
+      when  x is H | x is S, cheapest_rank(x)<=18, they.level>=3   # over a two-level bid the 2NT ask first
   # With four of theirs, the penalty double (penalty-doubles.bid).
   3N  "To play: 16+, a stopper in {y}"   shows hcp>=16, stop(y), S<=4 | x is S, H<=4 | x is H
       when  y<=3, x<=2 | x is D           # with a major fit, raise
