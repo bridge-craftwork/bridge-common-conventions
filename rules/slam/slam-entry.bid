@@ -371,6 +371,6 @@ when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - s
   7N  "Grand slam in notrump: 37 between us"
       shows hcp + partner.hcp.min >= 37
       priority 1
-  6N  "Small slam in notrump: 33 between us"
-      shows hcp + partner.hcp.min >= 33, hcp + partner.hcp.min <= 36
+  6N  "Small slam in notrump: 32 between us"
+      shows hcp + partner.hcp.min >= 32, hcp + partner.hcp.min <= 36
       priority 1
