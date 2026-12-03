@@ -591,6 +591,41 @@ after (1x) P (1N) X (*) when !rho.last=P
 after (1N) 2y (*) | (1N) 3y (*)
   P   "Not enough to advance"  priority -10
 
+# ── A defender's own long suit when they compete (rebalance step 3) ──
+# We are defending, I have bid a suit of my own that partner has not
+# raised, and they outbid it. With seven cards I bid it again at the
+# two or three level; with six, at the two level (vulnerable only with a
+# singleton or void in their suit), and at the three level only not
+# vulnerable, short in their suit, with 13+ HCP. Five cards never.
+# Basis (random deals, 2026-12-02, static double dummy at the defenders'
+# last pass before the auction ended): seven cards gained at both levels
+# (+3 to +5 IMPs a board, 80-90% of boards); six at the two level not
+# vulnerable +1 to +3.5; six at the three level lost unless short in
+# their suit with 13+ (+2.2 not vulnerable, -0.6 vulnerable); five lost
+# everywhere (-1 to -9). Partner's support is the Law's business
+# (total-tricks.bid). Standard practice: a six-card overcall rebids
+# when their fit is found.
+define own_suit(s)       = me.named(s), !partner.named(s), !lho.named(s), !rho.named(s)
+define long_rebid(s)     = s>=7 | (s>=6, cheapest_rank(s)<=13, !vul | they.strain<=1) | (s>=6, !vul, they.strain<=1, hcp>=13)
+define defenders_contest = !rho.last=P | (partner.last=P, !lho.last=P)
+when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.strain is notrump), !(partner.last=X), !(partner.last=XX)
+  cheapest(S) "Competes: six or more spades"
+      shows S>=6
+      when  own_suit(S), long_rebid(S), defenders_contest, cheapest_rank(S)<=18
+      priority -4
+  cheapest(H) "Competes: six or more hearts"
+      shows H>=6
+      when  own_suit(H), long_rebid(H), defenders_contest, cheapest_rank(H)<=17
+      priority -4
+  cheapest(D) "Competes: six or more diamonds"
+      shows D>=6
+      when  own_suit(D), long_rebid(D), defenders_contest, cheapest_rank(D)<=16
+      priority -4
+  cheapest(C) "Competes: six or more clubs"
+      shows C>=6
+      when  own_suit(C), long_rebid(C), defenders_contest, cheapest_rank(C)<=15
+      priority -4
+
 # ── The defending side once the opening side bids on ─────────────────
 # They opened; we have overcalled, advanced or raised, and they have bid
 # again. Each of us has described his hand once, so with nothing new to
