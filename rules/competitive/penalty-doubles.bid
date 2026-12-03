@@ -224,6 +224,82 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       when  e_spot(C), settled(C)
       sets  ask=penalty
       priority -6
+# Item 2, their two-level part score (variant R2): 21 known, three of
+# their trumps with an honour, two quick tricks.
+define e2b(x) = we.hcp.min>=21, x>=3, quality(x)>=fair, quick_tricks>=2
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, they.strain is not N
+  X   "Penalty: their two-level part score, the balance is ours"
+      shows e2b(S)
+      when  e_spot(S), settled(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their two-level part score, the balance is ours"
+      shows e2b(H)
+      when  e_spot(H), settled(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their two-level part score, the balance is ours"
+      shows e2b(D)
+      when  e_spot(D), settled(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their two-level part score, the balance is ours"
+      shows e2b(C)
+      when  e_spot(C), settled(C)
+      sets  ask=penalty
+      priority -6
+
+# A trump stack (variant N1): five or more of their suit with a top
+# honour and 8 HCP, partner has bid, their part score at the two or
+# three level.
+define stack(x) = x>=5, quality(x)>=fair, hcp>=8
+when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level>=2, they.level<=3, partner.has_bid
+  X   "Penalty: a trump stack in their suit"
+      shows stack(S)
+      when  pen_spot(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: a trump stack in their suit"
+      shows stack(H)
+      when  pen_spot(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: a trump stack in their suit"
+      shows stack(D)
+      when  pen_spot(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: a trump stack in their suit"
+      shows stack(C)
+      when  pen_spot(C)
+      sets  ask=penalty
+      priority -6
+
+# Their uncontested game (variant N2): trump tricks of my own, four with
+# three of the top five or five with two.
+define trump_tricks(x) = (x>=4, top5(x)>=3) | (x>=5, top5(x)>=2)
+when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner.bids=0, !partner.last=X, !me.last=X
+  X   "Penalty: their game, trump tricks"
+      shows trump_tricks(S)
+      when  natural_theirs(S)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, trump tricks"
+      shows trump_tricks(H)
+      when  natural_theirs(H)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, trump tricks"
+      shows trump_tricks(D)
+      when  natural_theirs(D)
+      sets  ask=penalty
+      priority -6
+  X   "Penalty: their game, trump tricks"
+      shows trump_tricks(C)
+      when  natural_theirs(C)
+      sets  ask=penalty
+      priority -6
+
 # Their sacrifice over my game, passed round to me: partner's pass is
 # not forcing, and the double keeps partner in the loop (Rick,
 # 2026-11-28: (P) 1S (2D) 2S (3D) 4S (5D) P (P) with KQ854.A85..KQJ94,
