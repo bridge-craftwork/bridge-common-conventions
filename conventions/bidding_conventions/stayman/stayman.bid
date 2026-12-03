@@ -17,6 +17,7 @@ module stayman "Stayman"
 after nt1 when !they.bid | systems_on
   2C  "Stayman: asks for a 4-card major"  alert
       shows strength>=invite, H=4 | S=4 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite, C<=5, D<=5), H<=4 | S<=3 | strength>=game
+      when  !shape 4333 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite)
       when  style is not bba
       # 5 hearts and 4 spades below game transfers, then bids 2S
       # (jacoby-transfers.bid; BBA's treatment, Rick 2026-09-24).

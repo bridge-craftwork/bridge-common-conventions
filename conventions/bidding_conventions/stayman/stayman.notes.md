@@ -587,6 +587,26 @@ keycards." The 4NT rules are gone; a game bid at priority -5 covers a
 hand with extras but no control bid to make (both minors uncontrolled).
 The general rule is slam-entry.bid `nt_opener_limited`.
 
+## 4-3-3-3 with a four-card major: Stayman or 3NT, measured (2026-12-02)
+
+Rebalance step 1 asked whether 1NT-3NT with 4-3-3-3 and a four-card
+major should go through Stayman, as BBA does (53 of the 56 1NT-3NT
+wrong-strain boards on 100k random deals are 4-3-3-3 or 3-4-3-3). Two
+variants against pack 07028bb (100,000 Random_Pavlicek_21GF deals,
+`errors_diff.py`, the acting side's contract errors):
+
+| Variant | Boards | Contract errors | Halves | Distance from par |
+|---|---|---|---|---|
+| A: game values use Stayman (cf6a1a5) | 240 | -34 | -29 / -5 | -14 |
+| B: every strength uses Stayman (c5a7895) | 467 | -189 | -196 / +7 | -12 |
+
+Both lose. The 1NT-3NT wrong-strain boards are the ones where a 4-4
+major takes one trick more; Stayman also moves the boards where 3NT
+makes and 4M does not (a flat hand has no ruffing value), and those
+weigh more. In B most of the loss comes from invitational flat hands
+that passed 1NT and now bid 2C (59 boards, -89). Rick's rule (2026-09-21) stays: 4-3-3-3 bids notrump.
+Both variants were reverted on branch `rebal-declarer`.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -623,3 +643,4 @@ The general rule is slam-entry.bid `nt_opener_limited`.
   2026-11-07 MP-strong b7.
 - **Rick's ruling (2026-11-28):** the notrump opener does not ask for
   keycards; he may control-bid.
+- Rebalance step 1 measurement (2026-12-02): 100k random deals, pack branch `rebal-declarer` variants cf6a1a5 and c5a7895; runs in bcc-worktrees/rebal-declarer-runs/.
