@@ -1072,6 +1072,72 @@ quarters of those contracts are their preempts while we hold game values
 nobody showed. The Brill replay (Brill card) changed one board, the
 extra-trump pull above (+10.2 IMPs); the expert doubles stay off there.
 
+## Rebalance step 5: the doubling re-check (2026-12-03)
+
+Base: bottom-review e9db7de (100,000 random deals, run 9f0a853 of
+rebal-slam). Judged on the acting side's doubling errors
+(`errors_diff.py --judge doubling`), contract errors and distance from
+par beside it. Runs: bcc-worktrees/rebal-double-runs/.
+
+**Where the doubling errors are.** Against BBA on the same deals our
+doubling errors are -10,720 IMPs worse. By cause (not doubled / doubled
+a make), auction type and band, the gaps are: their uncontested game not
+doubled +10,959 (6,023 boards against BBA's 3,701), their part score
+while par is ours ("sacrifice", part 1-2 +3,030, part 3+ +2,994), their
+pushed part scores +2,759. Most of these are frequency: we reach more
+positions where a contract goes down undoubled (step 2's extra games,
+step 3's sell-outs). The question for each is whether a double the rules
+can see pays.
+
+**Static scans (double dummy, the double left in)** of every defender's
+last pass:
+- pushed part scores: every cell loses (-0.6 to -8 IMPs a board), so no
+  double there;
+- their two- or three-level part score after we have bid: five of their
+  trumps with a top honour gains (+1 to +4 a board), four with two top
+  honours at the three level a little; everything thinner loses;
+- their uncontested suit game: four trumps with three of the top five,
+  or five with two, gains (+0.7 to +3.8 a board), more behind declarer.
+
+**Built** (each alone against the base, then together):
+
+| change | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| their two-level part score: 21 known, three trumps with an honour, two quick tricks (item 2, `e2b`) | 25 | +25 (+22 / +3) | +8 | -44 |
+| a trump stack: five of theirs with a top honour, 8 HCP, partner has bid, two or three level (`stack`) | 91 | +80 (+8 / +72) | -13 | -282 |
+| their uncontested game: four trumps with three of AKQJT, or five with two (`trump_tricks`) | 446 | +786 (+309 / +477) | +0 | -1,002 |
+| all three (22fbf84) | 562 | +891 (+339 / +552) | -5 | -1,328 |
+| **all three, the stack at the two level only (d8c7b76, kept)** | 522 | **+889 (+388 / +501)** | +4 | -1,213 |
+
+The three add: 25 + 80 + 786 = 891. The uncontested-game double is
+nearly all of it; the other two are small. The trump stack lost at the
+three level (3C, 3H, 3S passed round: -50 over 22 boards) and gained at
+the two level (+89), so it is the two level only. Distance from par
+falls because a penalty double of a contract above par moves the score
+away from par; the yardstick for a double is the doubling column.
+
+Losses inside the uncontested-game double: in front of declarer
+directly over the raise to game (1S P 4S, 1C P 4S: -36 over 8 boards);
+the gains are behind (4S P P +181 over 75, 4H P P +105 over 71) and
+over a game bid after an invitation (3S P 4S +108). Not restricted by
+position: the rule cannot tell declarer from dummy when both named the
+suit, and the net is clearly positive.
+
+**The four defaults, re-measured** (each removed against the base):
+
+| default | boards | doubling (halves) | contract | verdict |
+|---|---|---|---|---|
+| the extra-trump pull's shortness clause (`| they.strain<=1`, `| y<=1`) | 0 | 0 | 0 | never fires on random deals: kept, no cost |
+| the 1-2 level sacrifice double (item 2) | | | | built above at the two level (+25) |
+| the runout double after 1NT X | 17 | removing it +23 (+25 / -2, differ) | -10 | inconclusive: kept |
+| the slam double on two sure tricks | 49 | removing it -125 (-61 / -64, agree) | 0 | kept |
+
+**p (they.double_rate)** was not needed: none of these doubles turns on
+how likely the opponents are to double.
+
+**Tried and not built:** a double of their pushed part score (static,
+every cell lost); the trump stack at the three level.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
