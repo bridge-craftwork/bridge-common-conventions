@@ -64,6 +64,16 @@ define partner_nt = partner.opened, partner.bids=1, partner.hcp.min>=12, partner
 
 define pen_spot(x) = natural_theirs(x), settled(x), !partner_nt
 
+# Their last bid is natural, for the rebalance step 5 doubles (2026-12-03,
+# a 10,000-board match against BEN: 19 of 54 game doubles on trump tricks
+# doubled an artificial call, 15 of them keycard answers, -28 IMPs).
+# `natural_theirs` reads the strain and their fit, not the bid. No term
+# says whether their last bid was artificial, so: the seat that made it
+# has bid the suit naturally (an answer, a cue bid or an ask in a suit
+# it never bid is out), and directly over it, it does not answer LHO's
+# 4NT or 5NT (a keycard answer in a suit the answerer had bid).
+define natural_last(x) = (direct, rho.named(x), !lho.last=4N, !lho.last=5N) | (passed_round, lho.named(x))
+
 # A two-level suit they have both bid: their fit is known and they are
 # safe at that level more often. The double needs my own opening values
 # or good trumps, not partner's floor and three small (doubling queue,
@@ -230,22 +240,22 @@ define e2b(x) = we.hcp.min>=21, x>=3, quality(x)>=fair, quick_tricks>=2
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, they.strain is not N
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(S)
-      when  e_spot(S), settled(S)
+      when  e_spot(S), settled(S), natural_last(S)
       sets  ask=penalty
       priority -6
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(H)
-      when  e_spot(H), settled(H)
+      when  e_spot(H), settled(H), natural_last(H)
       sets  ask=penalty
       priority -6
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(D)
-      when  e_spot(D), settled(D)
+      when  e_spot(D), settled(D), natural_last(D)
       sets  ask=penalty
       priority -6
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(C)
-      when  e_spot(C), settled(C)
+      when  e_spot(C), settled(C), natural_last(C)
       sets  ask=penalty
       priority -6
 
@@ -256,22 +266,22 @@ define stack(x) = x>=5, quality(x)>=fair, hcp>=8
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, partner.has_bid
   X   "Penalty: a trump stack in their suit"
       shows stack(S)
-      when  pen_spot(S)
+      when  pen_spot(S), natural_last(S)
       sets  ask=penalty
       priority -6
   X   "Penalty: a trump stack in their suit"
       shows stack(H)
-      when  pen_spot(H)
+      when  pen_spot(H), natural_last(H)
       sets  ask=penalty
       priority -6
   X   "Penalty: a trump stack in their suit"
       shows stack(D)
-      when  pen_spot(D)
+      when  pen_spot(D), natural_last(D)
       sets  ask=penalty
       priority -6
   X   "Penalty: a trump stack in their suit"
       shows stack(C)
-      when  pen_spot(C)
+      when  pen_spot(C), natural_last(C)
       sets  ask=penalty
       priority -6
 
@@ -281,22 +291,22 @@ define trump_tricks(x) = (x>=4, top5(x)>=3) | (x>=5, top5(x)>=2)
 when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner.bids=0, !partner.last=X, !me.last=X
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(S)
-      when  natural_theirs(S)
+      when  natural_theirs(S), natural_last(S)
       sets  ask=penalty
       priority -6
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(H)
-      when  natural_theirs(H)
+      when  natural_theirs(H), natural_last(H)
       sets  ask=penalty
       priority -6
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(D)
-      when  natural_theirs(D)
+      when  natural_theirs(D), natural_last(D)
       sets  ask=penalty
       priority -6
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(C)
-      when  natural_theirs(C)
+      when  natural_theirs(C), natural_last(C)
       sets  ask=penalty
       priority -6
 
