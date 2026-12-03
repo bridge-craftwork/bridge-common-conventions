@@ -187,3 +187,14 @@ dealer  N
 vul     None
 W AQ4.82.KJ95.AQ73          | 1C 1H Pass | 3NT | 16 balanced, clubs stopped, no fit
 W AKJ84.92.KQ7.Q63          | 1H 2C Pass | 3S  | the jump: five spades, game force
+
+# A defender's own long suit when they compete (rebalance step 3,
+# 2026-12-02): seven cards rebid; six at the two level, or short in their
+# suit; five never.
+card    21GF-GIB
+dealer  N
+vul     None
+E .K986.3.AKJ98642       | 1S 2C 2S P P     | 3C | eight clubs and a void in spades: compete
+E K.JT9.AKJT976.Q6       | 1S 2D 2S P P     | 3D | seven diamonds: compete
+E A43.K6.KQT95.QJ2       | 1H 2D 2H P P     | P  | five diamonds: never
+E AQT.7.KT7632.K96       | 1C 1D 1H P 2H    | P  | six diamonds at the three level with 12: not enough
