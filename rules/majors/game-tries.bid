@@ -30,7 +30,7 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
 # Opener holds the long trumps and counts HCP plus length, not support
 # points (Rick, 2026-11-25): 16-17, where 17-18 support points stood
 # (GIB's tree after 1M-2M: the tries 16-18 total points).
-define try_values(M) = hcp+length_points=16..17, hcp>=14
+define try_values(M) = hcp+length_points=16, hcp>=14
 # Shortness worth showing: a void, or a singleton other than the K, Q, J.
 define small_short(x) = x=0 | (x=1, !has(K,x), !has(Q,x), !has(J,x))
 define short_side(M) = (M is not C, small_short(C)) | (M is not D, small_short(D)) | (M is not H, small_short(H)) | (M is not S, small_short(S))

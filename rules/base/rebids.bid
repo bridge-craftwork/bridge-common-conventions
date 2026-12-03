@@ -469,10 +469,10 @@ after 1x (P) 2x (P) when !inverted | x is H | x is S
       when  style is not bba | x is C | x is D
       priority -5
   3x  "Invitation: game try in {x}"
-      shows (x is H | x is S, hcp+length_points=16..17 | (hcp+length_points=15, partner.tp(x).max>=11)) | (x is C | x is D, tp(x)=17..18)
+      shows (x is H | x is S, hcp+length_points=16 | (hcp+length_points=15, partner.tp(x).max>=11)) | (x is C | x is D, tp(x)=17..18)
       when  style is not bba | x is C | x is D
 after 1M (P) 2M (P)
-  4M  "Game: 18+ with the fit"             shows hcp+length_points>=18
+  4M  "Game: 17+ with the fit"             shows hcp+length_points>=17
       when  style is not bba
   # BBA opposite a raise: pass up to 15 HCP whatever the shape (13 with
   # six trumps), invite with 16 (14-15 with six), bid game with 17, or 16
