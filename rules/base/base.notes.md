@@ -69,6 +69,14 @@ third-seat four-card majors are normal). The list of what each style
 changes, with the setting each item would later get, is
 settings/styles.md.
 
+## Lighter openings, measured (rebalance step 3, 2026-12-03)
+
+`general.min_hcp_open=11`: -7,708 on the acting side's contract errors
+(halves -3,591 / -4,117), par -2,325, 11,622 boards; `=10`: -13,953,
+par -4,890. The follow-ups still read 12+, so this measures the
+mismatch as much as the style; a fair test wires the very-light card
+fields and the follow-ups. Default unchanged (Rick decides on style).
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
@@ -83,3 +91,4 @@ settings/styles.md.
   is standard practice (a five-level suit accepts and offers a strain),
   not yet cited.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB, Rick 2026-11-25: "The openings against GIB's tree".
+- Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.

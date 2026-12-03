@@ -501,6 +501,30 @@ are P 3S P -> 4S (+151, 39 boards), P 2S P 3S -> 4S (+120, 36) and
 
 After partner's one-level overcall, 3NT is to play: 16+ total points, balanced, their suit stopped, at most two cards in partner's suit (GIB: 15-18 HCP). After a two-level overcall, the jump in a major is 13+, five cards, forcing (GIB at 1H-2C-P-3S: 13+ HCP, forcing). Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## A defender's own long suit when they compete (rebalance step 3, 2026-12-02)
+
+The defending side's catch-all pass (advances.bid "No further bid")
+sold out with long suits. A static double-dummy scan of the defenders'
+last pass before the auction ended (100k random deals, base b4dac89)
+priced the rebid of the passer's own suit, partner not having raised:
+seven cards gained at the two and three levels (+1.5 to +6 IMPs a
+board); six gained at the two level not vulnerable or short in their
+suit, and at the three level only short with 13+; five lost everywhere.
+The rule (`own_suit`, `long_rebid`): seven cards at the two or three
+level (vulnerable at the three level with 10+ HCP); six at the two level
+not vulnerable or with a singleton or void in their suit; six at the
+three level not vulnerable, short, with 13+.
+
+Measured (acting side's contract errors, 100k random deals):
+- V1, as built: **+423** (halves +225 / +198), doubling +578, par +47.
+- V1b, six only when short (also at the vulnerable three level): +306;
+  its losses were the vulnerable three-level rebids. V1's version was
+  restored (V1c, +76 on top of the rest).
+- Not built: the opening side's seven-card compete (V3): +31, halves
+  differ (+71 / -40), reverted. The two-level overcaller's game over
+  their raise ((1x) 2y (2x) 3y (P) 4y with 15+, BEN s2 board 6756):
+  -9 on 9 boards, backed out.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -538,3 +562,4 @@ After partner's one-level overcall, 3NT is to play: 16+ total points, balanced, 
 - Advancing after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree for the ranges.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

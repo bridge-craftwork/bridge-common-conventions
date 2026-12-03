@@ -1959,6 +1959,32 @@ V6 is built. The par test of 71ad51d (above) went the other way, one point highe
 
 Open for Rick: shortness for the long hand. Counting opener's singleton or void (tp(M)>=14 opposite the limit raise) gained a little more (+481 against +435) on twice as many boards; the side-IMP figure (+943 against +638) says the extra games are break-even once a failing game is taken as doubled. Kept to HCP plus length, as ruled.
 
+## Opener's free six-card rebid at the three level (rebalance step 3, 2026-12-02)
+
+`after 1x (*) P (*)`, partner silent and they bid: the rebid of a
+six-card suit with 13+ suit points lost at the three level over their
+natural bid. Static double dummy (rebid against passing their contract,
+cue bids of our suit and notrump left out): six cards -3.4 to -4.3 a
+board at 13-14, -1 to -2 at 15-16, even at 17+; seven cards not
+vulnerable +1.4 to +2.1; at the two level 13+ gained not vulnerable and
+vulnerable only from 15. Now: two level 13+ (15+ vulnerable); a free
+three-level rebid needs seven cards (15+ vulnerable) or six with 17+ not
+vulnerable; the reopening seat, their cue bid of our suit and their
+four-level bid keep the old 13+ rebid.
+
+Measured (100k random deals, acting side's contract errors):
+- the coarse first cut (V2, 17+ not vulnerable at the three level):
+  **+919** (halves +295 / +624), doubling -643, par +23;
+- seven cards and the cue-bid exception (V2b): +154 more (halves +96 /
+  +58);
+- **the doubling loss:** -724 of it is boards where we used to play our
+  own contract undoubled and now let theirs go down undoubled (a
+  penalty double we no longer convert, step 5's business); only -60 is
+  their doubles of contracts we no longer reach. Where their bid was at
+  the four level both columns lost (contract -75, doubling -140), so the
+  old rebid stays there (V2d). A first gate on our four-level rebid
+  (V2c) hit the wrong boards: -395.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2070,3 +2096,4 @@ Open for Rick: shortness for the long hand. Counting opener's singleton or void 
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
 - Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

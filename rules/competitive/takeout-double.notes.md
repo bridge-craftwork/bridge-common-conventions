@@ -440,6 +440,17 @@ Not added: (1C) X (P) 2D, the jump in diamonds (GIB: "Jump new suit, 4+ D, 9-12"
 
 (1M) P (3M) X, direct or in the pass-out seat, is takeout: the other major, three in each minor, 16+ HCP and a singleton or void (much sounder than Brill's 13 total points: at 13 HCP the doubles lost 80 IMPs of the doubler's contract errors on 30 of 100,000 random deals, both halves, and at 15 HCP or 13 with shortness still 56 on the 21GF deals; at 16 with shortness +17 on 5 boards). The rule's main job is reading partner's double as takeout, at most two of their major (Brill: "T/O", `H >= 4 and C >= 3 and D >= 3 and totalpoints >= 13` over 1♠-P-3♠). penalty-doubles.bid read it as penalty and partner sat (Brill problem boards, 1S-P-3S-X-P). Advancer answers as over the two-level raise; the minor-suit three-level raise is left out (no takeout double there yet). For every card: standard practice, not yet cited beyond Brill's tree.
 
+## Three of their major (rebalance step 3, 2026-12-02)
+
+The takeout double of a major with three or more of theirs now needs
+15+ total points (`when`, so the double's reading is unchanged: partner
+already read 2- in their suit, GIB's tree). Against BEN the minimum
+double with three of their major was the costliest takeout double (ck2
+takeout-double:45, 38 X->Pass boards). 100k random deals: **+430** on
+the acting side's contract errors (halves +251 / +179), doubling -241,
+par -13. Written as `shows` it changed the ranking against the overcall
+(KJ432.JT.A85.Q94 over 1H doubled); as `when` it does not.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -474,3 +485,4 @@ Not added: (1C) X (P) 2D, the jump in diamonds (GIB: "Jump new suit, 4+ D, 9-12"
   (advancer names his suit over the redouble, the doubler rescues), as
   in the direct seat's ticket b197 structure; 100,000 random deals.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

@@ -769,6 +769,14 @@ its denial read a later 4S raise as five hearts: penalty-doubles.test:142.)
 Still open: 1D (2C) with four hearts only and game values (QT7.AQT8.AQ8.973
 passes: the negative double wants both majors).
 
+## 1NT over their one-level overcall: 8-10 (rebalance step 3, 2026-12-02)
+
+Was 6-10; GIB's tree has 8-11 HCP, two points apart, so not a
+one-point difference. Against BEN the light 1NT lost (ck2
+after-interference:84, 1N->Pass on 19 of 24 boards). 100k random deals:
+**+164** on the acting side's contract errors (halves +91 / +73),
+doubling -81, par -72. The 2NT invitation stays 11-12.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -823,3 +831,4 @@ passes: the negative double wants both majors).
   with length beyond what the auction showed. The quick-trick and honour
   thresholds in `dsi_defence` are standard practice, not yet cited.
 - BEN checkpoint 2026-12-02 (early-diffs, after-interference:258): the cue raise. GIB and BEN free-bid a five-card major and bid 3NT with a stopper; standard practice, not yet cited.
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

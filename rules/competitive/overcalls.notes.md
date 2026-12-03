@@ -501,6 +501,14 @@ and their suit held, else pass.
 
 (1m) 3m: a natural jump overcall in their minor, a good seven-card suit, 4-10 HCP. GIB: "Aggressive weak jump overcall, 7+, 10- HCP"; Brill's 1Mi rule set: Preemptive. Their 1m may be three cards. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## Lighter overcall floors, measured (rebalance step 3, 2026-12-03)
+
+Card fields, default unchanged (Rick decides on style). Acting side's
+contract errors, 100k random deals: `overcalls.one_level_min=7` -170
+(halves -40 / -130), doubling -117; `=6` -406 (-125 / -281), doubling
+-195; `overcalls.two_level_min=11` -360 (-222 / -138), par -792; `=10`
+-949 (-526 / -423), par -1,304. Every lighter floor lost.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -511,3 +519,4 @@ and their suit held, else pass.
 - GIB's tree (as above) and Rick 2026-11-25: the HCP floor in "The one-level overcall's HCP floor".
 - The fourth seat after (1x) P (1N) (2026-11-26): standard practice, not yet cited, for the calls; their values from the random-deal measurement in that section (Random_Pavlicek_21GF, errors_diff.py); GIB's tree (`probes/tools/gib_tree.py show 1S-P-1N` and the others named there) for its ranges and differences.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
