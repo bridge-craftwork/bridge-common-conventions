@@ -16,14 +16,17 @@ S K52.Q74.A2.AKQ87      | 1S P 2C P 2S P 3S P 3NT P            | 4C     | extras
 S K52.A74.A2.AKQ87      | 1S P 2C P 2S P 3S P 3NT P            | 4NT    | slam values, every suit controlled: keycard
 S K52.Q74.A2.KJ874      | 1S P 2C P 2S P 3S P 3NT P            | 4S     | nothing extra: game
 # In the Lawrence style 2S is the default rebid, five or more (Rick,
-# 2026-10-16), so the same questions come with five.
+# 2026-10-16), so the same questions come with five. Expectations set by
+# double dummy (rebalance step 4, 2026-12-03; serious-3nt.notes.md,
+# "Thresholds by double dummy"): responder's 3S is 16+ support points,
+# so opener's 13-14 is already serious and the 3NT is 11-12.
 card    21GF-DEFAULT bidding_conventions/serious_3nt=true bidding_conventions/two_over_one:rebid_style=lawrence
-N AJ874.K5.K83.K92      | 1S P 2C P 2S P 3S P                  | 3NT    | 13 HCP, two short of serious: non-serious 3NT
-N AKJ74.K5.Q83.Q92      | 1S P 2C P 2S P 3S P                  | 3NT    | 14, no ace outside: non-serious
-N AJ874.K5.Q83.Q92      | 1S P 2C P 2S P 3S P                  | 4S     | a minimum: no interest
+N AJ874.K5.K83.K92      | 1S P 2C P 2S P 3S P                  | 4NT    | 13 HCP and every side suit controlled: 6S makes 51% opposite 3S (DD, 200 deals): keycard
+N AKJ74.K5.Q83.Q92      | 1S P 2C P 2S P 3S P                  | 4H     | 14: 6S makes 56% opposite 3S (DD, 200 deals): serious control bid
+N AJ874.K5.Q83.Q92      | 1S P 2C P 2S P 3S P                  | 3NT    | 12: 6S makes 21% (DD): mild interest, partner decides
 N AKJ74.K5.Q83.K92      | 1S P 2C P 2S P 3S P                  | 4C     | slam values, a side suit uncontrolled: serious control bid
-S K52.Q74.A2.AK874      | 1S P 2C P 2S P 3S P 3NT P            | 4C     | extras: start the control bids
-S K52.A74.A2.KQ874      | 1S P 2C P 2S P 3S P 3NT P            | 4NT    | slam values, every suit controlled: keycard
+S K52.Q74.A2.AK874      | 1S P 2C P 2S P 3S P 3NT P            | 4S     | 3NT is 11-12 with five: 6S makes 38% (DD, 200 deals): game
+S K52.A74.A2.KQ874      | 1S P 2C P 2S P 3S P 3NT P            | 4S     | 3NT is 11-12 with five: 6S makes 45% (DD, 200 deals): game
 S K52.Q74.A2.KJ874      | 1S P 2C P 2S P 3S P 3NT P            | 4S     | nothing extra: game
 card    21GF-DEFAULT bidding_conventions/serious_3nt=true
 # The control dialogue goes on as control-bids.bid has it.
