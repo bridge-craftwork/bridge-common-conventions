@@ -105,6 +105,18 @@ alone changed no corpus board. So we keep BBA's shape of the line
 (points and controls) and par's threshold. Rick, 2026-11-07, asked
 whether to keep it or follow BBA exactly: "keep the 22/19 line."
 
+## A passed hand's 2NT is natural (2026-12-03)
+
+Opener read a passed hand's 2NT (responses.bid: 11-12 balanced, no
+fit) as Jacoby and answered it: P P 1S P 2NT P 4S on KJ985.A3.962.J43,
+a 5-2 fit and 20 HCP between the hands. Jacoby is a game force and a
+passed hand cannot force game, so the 2NT response already required
+`!passed_hand`; opener's answers now require `seat<=2` (opener spoke
+before partner passed), and modified-jacoby-2nt.bid's answers,
+interference and business redouble likewise. Found while making the
+follow-ups of light third- and fourth-seat openings fair
+(base.notes.md); measured there.
+
 ## Sources
 
 - Jacoby 2NT: Oswald Jacoby's game-forcing raise; the answers as
@@ -121,3 +133,5 @@ whether to keep it or follow BBA exactly: "keep the 22/19 line."
   `probes/jacoby_opener_gen.py`, `probes/jacoby_opener_stage_b.py` and
   `probes/jacoby_opener_tally.py` (behaviour only, bba-cli as a black
   box); our threshold set by par (the trade above).
+- Passed-hand 2NT natural: standard practice (Jacoby 2NT is a game
+  force, which a passed hand cannot make), not yet cited.

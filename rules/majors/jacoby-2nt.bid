@@ -17,7 +17,7 @@ after 1M (P) when !passed_hand, jacoby | modified
       priority 1                       # ahead of a natural new suit (responses.bid)
 
 # Opener's answers. Modified Jacoby 2NT has its own (modified-jacoby-2nt.bid).
-after 1M (P) 2N (P) when jacoby, !modified
+after 1M (P) 2N (P) when jacoby, !modified, seat<=2   # a passed hand's 2NT is natural (responses.bid)
   3x  "Singleton or void in {x}"      shows x<=1                when x is not M  artificial
   4x  "Good 5-card side suit"         shows x>=5, quality(x)>=good  when x is not M
   3M  "18+, no shortness"             shows hcp>=18, shortest>=2

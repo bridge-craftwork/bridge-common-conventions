@@ -77,6 +77,83 @@ par -4,890. The follow-ups still read 12+, so this measures the
 mismatch as much as the style; a fair test wires the very-light card
 fields and the follow-ups. Default unchanged (Rick decides on style).
 
+## Light third- and fourth-seat openings (`general.third_fourth_light`, 2026-12-03)
+
+Rick approved building and testing the field (2026-12-03); it was
+defined (settings/general.toml, "Light openings in 3rd/4th seat") and
+read by no rule. Default **off**: Rick decides on the numbers below.
+
+**What it does (on).** `light_open(x)` lowers the strength floor of
+the normal one-level openings, nothing else: the suit is the one the
+normal rules choose. As built (variant 2, b8141b1): five-card majors
+only, third seat with a good suit, fourth seat by the rule of 15.
+Variant 1 (908a3a8), measured first: third seat, 10-11 HCP below
+the floor with a good five-card suit (two of A, K, Q: a suit worth
+asking partner to lead); fourth seat, 10+ HCP by the rule of 15 (HCP
+plus spades). What the field adds is small, because third seat already
+opens a good four-card major on 10-11 (Rick 2026-09-22 and 2026-11-25,
+not gated by the field) and eleven HCP with a five-card suit reach the
+normal floor: in practice it adds 10-HCP five-card minors in third seat
+and 10-11 HCP rule-of-15 hands in fourth.
+
+**The follow-ups.** Responder is always a passed hand after a third-
+or fourth-seat opening and reads the opening from the union of its
+rules, so from 10 HCP (`rbb bid rules -a "P P 1H P"`, `explain-auction`):
+the ladders that use `partner.hcp.min` follow by themselves. Opener's
+rebids are chosen from opener's own hand, so a light opener takes the
+minimum rebid (1NT, two of his suit, pass of 1NT or of the passed hand's
+2NT, the sub-minimum 2M over Drury); the `.test` cases pin them. One
+real bug turned up: opener answered a passed hand's natural 2NT as
+Jacoby (jacoby-2nt.notes.md), fixed for every card (0 boards changed on
+the 100k random deals). No opener rebid needed a field-specific change.
+
+**Measured** on the 100k random deals (Random_Pavlicek_21GF: NS
+21GF-DEFAULT, EW 21GF-GIB), one binary (rbb 0.19.0), one pair playing
+it (`--ns-set` / `--ew-set general.third_fourth_light=true`) against
+the field off, `errors_diff.py`; the verdict is the bidding side's
+contract errors. Field off against bottom-review dd73167 (and the
+Jacoby fix alone): 0 boards changed. The board halves are confounded
+with seat here (the dealer rotates with the board number), so the two
+pairs are the two samples.
+
+| variant | pair | boards | contract (verdict) | halves | doubling (actor) | par |
+|---|---|---|---|---|---|---|
+| 1: 3rd good 5-card any suit, 4th rule of 15 | NS | 138 | -141 | -43 / -98 | +12 | -15 |
+| 1 | EW | 121 | -53 | -70 / +17 | +10 | +82 |
+| 2: majors only (3rd good 5-card major, 4th rule of 15 in a major) | NS | 24 | -13 | -4 / -9 | +0 | +18 |
+| 2 | EW | 16 | +9 | +0 / +9 | +0 | -3 |
+
+Variant 2 drops what lost (the minors) and leaves 40 boards in 100,000
+at -4 together: neutral, and too few to matter. The doubling column of
+the other side (their failure to double our light part scores, -193 /
+-134 in variant 1) says nothing about the call (Rick, 2026-10-31).
+
+By seat and call (variant 1, contract, NS / EW): third seat 1C/1D on
+10 HCP -97 on 67 boards / -62 on 58; third seat 1H -9 / 0; fourth seat
+1C/1D on 11 HCP flat with four spades -39 on 36 / +8 on 40; fourth
+seat 1S on 10 HCP with five spades -4 on 18 / +9 on 13. The losses are
+part scores at the two level going down in a misfit, and boards that
+were passed out (no score) now played for -100 or -200; the light
+minor gives little to lead-direct with and invites the opponents'
+competition we then misjudge.
+
+BEN evidence (10k boards against BEN, s6-dblfixb31756a, early-diffs):
+third seat, we pass and BEN opens at the one level with 10-11 HCP: 17
+boards, -3 IMPs (contract errors: ours 17, BEN's 36); fourth seat
+(our rule-of-15 pass, base:84) with 10-11 HCP: 14 boards, -35 (ours
+67, BEN's 46), and with 12-13 HCP: 11 boards, -48 (ours 50, BEN's 0).
+So BEN's light third-seat openings do not beat our pass, and the
+fourth-seat cost is mostly the rule-of-15 pass of normal openings
+(12-13 HCP), which the field does not touch: Larry Cohen's advice is
+to use the rule for borderline hands, not to pass a normal opening.
+Question for Rick: should the fourth-seat pass with 12-13 HCP and
+few spades go (a separate change from this field)?
+
+**Recommendation:** keep the default off. The light minors lose in both samples;
+the light majors are neutral and rare (the light four-card major in
+third seat already opens most such hands). With the field on, variant
+2 is what a player gets: a style choice for Rick's card, not a gain.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
@@ -92,3 +169,14 @@ fields and the follow-ups. Default unchanged (Rick decides on style).
   not yet cited.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB, Rick 2026-11-25: "The openings against GIB's tree".
 - Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
+- Light third- and fourth-seat openings (2026-12-03): Larry Cohen,
+  "Things you can do in third seat" (seminar notes,
+  https://bridge-tips.co.il/wp-content/uploads/2012/10/%E2%80%93-THINGS-YOU-CAN-do-in-third-seat.pdf,
+  read 2026-12-03): third seat may open a hand not worth a normal
+  opening, and partner must allow for it; the 10-11 HCP floor and "two
+  of the top three honours" are ours, not his. The rule of 15 (Pearson
+  points, after Don Pearson): Larry Cohen, "Rule of 15 and CRIFS"
+  (https://www.larryco.com/bridge-articles/rule-of-15-and-crifs, read
+  2026-12-03), for borderline fourth-seat hands; our 10 HCP floor is
+  ours. Measured with `compare --ns-set/--ew-set` on 100k random deals;
+  runs in `bcc-worktrees/light34-runs/`.
