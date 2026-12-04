@@ -28,7 +28,7 @@ module base "Natural opening bids"
 # Fourth seat: the rule of 15 (HCP plus spades), whatever the suit.
 # The suit is the one the normal rules choose; only the strength floor
 # changes. Partner, a passed hand, reads the opening from 10 HCP.
-define light_open(x) = (light34, hcp>=10, (seat=3, x>=5, quality(x)>=good) | (seat=4, hcp+S>=15))
+define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
 
 # An opening needs 12 total points: HCP plus one for each card beyond four
 # in every suit (12 flat, 11 with a five-card suit, 10 with a six-card one).
