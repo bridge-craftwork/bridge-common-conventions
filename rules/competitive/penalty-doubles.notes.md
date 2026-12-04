@@ -1202,6 +1202,73 @@ check (above). Runs:
 bcc-worktrees/rebal-double-runs/ (A0-b002117, B-a519eee; the base is
 d8c7b76.json, whose rules differ from c092e68 in comments only).
 
+## `last_artificial`: the proper test (2026-12-03)
+
+**Finding.** After fix A four artificial calls still drew the game double
+against BEN (s6 above): 542 and 8528, four-level cue bids in a suit the
+bidder had named; 7712, BEN's 5S queen ask in the asker's own suit
+(unalerted, "Hearts queen ask", unread by our rules); 3393, 6D, the
+answer to a queen ask. `rho.named(x)` reads the suit's history, never
+the bid itself.
+
+**Fix (Rick approved, 2026-12-03).** A new engine term,
+`rho.last_artificial` / `lho.last_artificial` (rusty-bidding-bot branch
+`their-artificial`; docs/CONTRACT.md): that seat's last call is a bid
+that is not natural, i.e.
+
+- the rule that reads it marks it `artificial` or alerts it (the rule's
+  own flag, not the regulator's);
+- it is a side suit under the game in the suit its side has agreed (4D
+  or 4H with clubs agreed, 3H with spades): a cue bid or a try, whatever
+  the rule says. Our rules read 542's 4H, a cue bid for clubs, as "game
+  in the heart fit"; this catches it without an announcement. Notrump
+  and bids from the trump game up (4S over hearts) are left alone;
+- or the opponents announced it as artificial (`meanings::parse`:
+  "artificial", "cue", "ask", "keycard", ...), even where the text
+  otherwise agrees with our reading (8528: BEN's "Cue bid ...;
+  Artificial" over our "game in the heart fit").
+
+An answer to partner's question counts only when so marked (a keycard
+answer is artificial; a Stayman answer or a transfer completion is
+natural). A question the rule asks (`sets ask=`) does not count: a
+natural sign-off raise sets `ask=signoff`, and counting it lost the
+two-level part-score and trump-stack test cases.
+
+`natural_last(x)` keeps the seat's natural history of the suit and the
+4NT/5NT exclusion and adds `!rho.last_artificial` (directly) or
+`!lho.last_artificial` (passed round). Tried and dropped: `!rho.unread`
+as well (a call no rule of ours reads), which lost the natural 4S after
+a declined game try (board 9453's test case): a gap in our reading, not
+their artificial call. So 7712's queen ask is caught by its
+announcement only, and has no `.test` case (a test cannot announce).
+
+**Replay at BEN's positions** (`rbb call --batch` on 21GF-GIB, BEN's
+explanations as meanings; script
+bcc-worktrees/artif-runs/replay.py). A double counts as artificial when
+BEN alerted the call or its text says artificial, cue, ask, queen,
+keycard or Blackwood:
+
+| positions | artificial doubled | natural doubled |
+|---|---|---|
+| s5, 83 step 5 doubles, rules dd73167 | 3 of 22 (542, 7712, 8528) | 61 of 61 |
+| s5, the same, `last_artificial` | **0** of 22 | 61 of 61 |
+| s6, 65 step 5 doubles, `last_artificial` | **0** of 4 | 61 of 61 |
+
+No natural double is lost (the game double keeps its 32, the trump
+stack its 11, the part score its 18).
+
+**100,000 random deals** (Random_Pavlicek_21GF, one binary, rules at
+dd73167 against this branch; bcc-worktrees/artif-runs/):
+
+| change | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| `last_artificial` against dd73167 | 5 | **+5** (+0 / +5) | +0 | -1 |
+
+All five are game doubles of a cue bid or an answer our own rules read
+as artificial (1S 2H 3H 4C 4S, 1S 2N 4C 4D 5C, 1S 3S 5D 5S, ...), which
+`rho.named(x)` let through. The engine change alone (the new binary
+against the old one, rules at dd73167) changes none of the 100,000.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1292,3 +1359,9 @@ d8c7b76.json, whose rules differ from c092e68 in comments only).
   `probes/tools/errors_diff.py --judge doubling`; the BEN re-check of A
   (s6). The tightening (four with three of the top five, partner's
   values) is standard practice, not yet cited; measured, dropped by Rick.
+- **2026-12-03, `last_artificial`:** Rick's approval of the engine term
+  (2026-12-03); the replay of the s5 and s6 step 5 double positions with
+  `rbb call --batch` and BEN's explanations as meanings, and 100,000
+  random deals scored by `probes/tools/errors_diff.py --judge doubling`
+  (tables above). That a new suit under the agreed suit's game is a cue
+  bid or a try is standard practice, not yet cited.
