@@ -82,8 +82,13 @@ when opening
       when  style is not standard
       priority -10
 
-# Third seat may open light with a good four-card major; fourth seat opens
-# by the rule of 15 (HCP plus spade length), and passes otherwise.
+# Third seat may open light with a good four-card major. Fourth seat: a
+# hand that meets the normal floor (12 total points, `min_open`) opens as
+# in any seat; the rule of 15 (HCP plus spade length) only decides the
+# borderline hands below it (Larry Cohen, "Rule of 15 and CRIFS"; Rick
+# 2026-12-04: a 10k BEN match lost 83 IMPs on 25 boards where this rule
+# passed a normal opening). Below the floor a hand still passes, unless
+# `general.third_fourth_light` opens it by the same rule (light_open).
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
 when opening, seat=3, style is not gib
@@ -94,7 +99,7 @@ when opening, seat=3, style is not gib
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"
       shows hcp<=14
-      when  hcp + S <= 14
+      when  hcp + S <= 14, hcp+length_points<=min_open-1
       priority 1
 
 # Once our side has bid game, a player with nothing more to add passes.

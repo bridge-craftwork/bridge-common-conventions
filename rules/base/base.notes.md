@@ -146,13 +146,43 @@ So BEN's light third-seat openings do not beat our pass, and the
 fourth-seat cost is mostly the rule-of-15 pass of normal openings
 (12-13 HCP), which the field does not touch: Larry Cohen's advice is
 to use the rule for borderline hands, not to pass a normal opening.
-Question for Rick: should the fourth-seat pass with 12-13 HCP and
-few spades go (a separate change from this field)?
+Rick ruled (2026-12-04): yes, see "Fourth seat: the rule of 15 for
+borderline hands only" below.
 
 **Recommendation:** keep the default off. The light minors lose in both samples;
 the light majors are neutral and rare (the light four-card major in
 third seat already opens most such hands). With the field on, variant
 2 is what a player gets: a style choice for Rick's card, not a gain.
+
+## Fourth seat: the rule of 15 for borderline hands only (Rick, 2026-12-04)
+
+The fourth-seat pass ("HCP and spades under 15") used to pass every
+hand with HCP plus spades under 15, normal openings included: 12-13
+HCP with one or two spades. Rick, following Larry Cohen: the rule of
+15 decides borderline hands; it is no reason to pass a normal opening.
+Now a hand that meets the normal floor (`general.min_hcp_open`, HCP
+plus length points, as the openings count it) opens in fourth seat as
+in any seat, and the pass applies only below the floor. Below it the
+behaviour is unchanged: a pass, or with `general.third_fourth_light`
+on, a light major by the rule of 15 (`light_open`).
+
+BEN evidence (10k boards, s7-preemptd093193, early-diffs, the rule then
+at base:84): 27 boards where we passed in fourth seat and BEN opened,
+-82 IMPs, nearly all hands that meet the floor (11 HCP with a five-card
+suit, 10 with a six-card one, 12-13 flat).
+
+Measurement (100k Random_Pavlicek_21GF, one binary, `--rules-at`
+f7bc07a against this commit; `errors_diff.py`; runs in
+`bcc-worktrees/open4-runs/`, base.json -> c1.json): 392 boards change.
+VERDICT, the contract errors of the side that made the first differing
+call: +291 IMPs (+0.74 a board), halves +116 / +175, agree. Distance
+from par +534, side IMPs +579; the opponents' doubling errors -371 (they
+fail to double our new part scores, which says nothing about the call).
+By opening: 1H +166 on 82, 2H +87 on 37, 2D +57 on 49, 1C +30 on 122,
+1D -54 on 94 (the only loss, not yet examined). Corpus
+tripwire (Open_In_Fourth_13..16, Open_In_Fourth_Seat, Basic_What_To_Open
+and the preempt scenarios, --limit 50): agreement with BBA up in
+Open_In_Fourth_13/14/Seat, errors against BBA -1185 -> -1152.
 
 ## Sources
 
@@ -180,3 +210,9 @@ third seat already opens most such hands). With the field on, variant
   2026-12-03), for borderline fourth-seat hands; our 10 HCP floor is
   ours. Measured with `compare --ns-set/--ew-set` on 100k random deals;
   runs in `bcc-worktrees/light34-runs/`.
+- Fourth seat, normal openings open (2026-12-04): Rick's ruling, after
+  Larry Cohen, "Rule of 15 and CRIFS"
+  (https://www.larryco.com/bridge-articles/rule-of-15-and-crifs, read
+  2026-12-04): the rule (and his CRIFS replacement) is for borderline
+  hands, "10, 11, 12 HCP"; he does not use it to pass a normal opening.
+  Where the floor sits (our `min_open` count) is ours, not his.
