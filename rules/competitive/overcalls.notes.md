@@ -509,6 +509,62 @@ contract errors, 100k random deals: `overcalls.one_level_min=7` -170
 -195; `overcalls.two_level_min=11` -360 (-222 / -138), par -792; `=10`
 -949 (-526 / -423), par -1,304. Every lighter floor lost.
 
+## Passes over their 1♣/1♦ where BEN overcalls (2026-12-04)
+
+Rick approved this as the next target (2026-12-04). **Evidence:** a
+10,000-board match against BEN (rusty-bidding-bot
+`.rbb-cache/match/s7-preemptd093193-meanings-vs-ben-pavlicek-5000000-10k/early-diffs.jsonl`,
+our 21GF-GIB card, BEN GIB-BBO): 338 boards where we passed over
+1♣/1♦ (direct, after `P 1m`, and after `P P 1m`; "No overcall") and BEN
+acted, −379 IMPs. What BEN bid and what blocked us (`rbb call --batch
+--json`, the candidate for BEN's call):
+
+| BEN's call | boards | IMPs | blocked by | actor's contract errors, ours / BEN's |
+|---|---|---|---|---|
+| 1-level suit, 7-10 HCP | 232 | −194 | suit quality (no two of AKQ, no three of the top five, under 12 total points) | 172 / 266 |
+| weak jump 2♥/2♠ | 46 | −114 | vulnerable without a good suit (29), four spades beside the hearts (10) | 43 / 40 |
+| 2-level suit / weak 2♦ | 14 | −45 | ragged five-card 2♣ (9), vulnerable 2♦ (3) | 40 / 32 |
+| double, 10-11 HCP | 13 | −14 | 12 total points | 30 / 38 |
+| 1NT | 17 | 0 | under 15 HCP, no stopper, unbalanced | 43 / 74 |
+| three/four-level preempts | 16 | −32 | length, shape | 28 / 23 |
+
+Charged by the errors yardstick, BEN's actions over 1♣/1♦ were **worse**
+than our passes (actor's contract errors 473 against our 356). The IMPs go
+elsewhere: at the other table our engine is the opening side facing BEN's
+overcall, with 1,442 contract and 280 doubling errors against BEN's
+1,269 and 34 facing our pass, and we as the passing side made 342
+doubling errors against BEN's 205. So the loss is mostly **our opening
+side against interference, and not doubling BEN's light overcalls**, not
+the pass.
+
+**Measured** (100,000 random deals, Random_Pavlicek_21GF, `compare
+--rules-at` with rbb 55620ab, base f7bc07a, `errors_diff.py`; runs in
+`bcc-worktrees/ovc1m-runs/`):
+
+| variant | boards | VERDICT | halves | par | actor doubling | side IMPs |
+|---|---|---|---|---|---|---|
+| V1: vulnerable weak jumps on one top honour and 6+ HCP, as the weak two (preempts.bid 2026-12-03), every opening | 592 | −9 | −17 / +8 | −350 | −121 | +527 |
+| V2: V1 and the 2♥ jump over a minor with four spades (against V1) | 148 | +8 | −3 / +11 | +6 | −17 | +15 |
+| V3: V2 and one-level major overcalls on one top honour and 10+ HCP (against V2) | 575 | **−162** | −38 / −124 | −134 | +105 | +194 |
+| **V4 (adopted): V1 over their major only** (2♠ over 1♥, 3♥/3♠ over a major) | 100 | **+54** | +15 / +39 | −84 | −34 | +150 |
+
+V1 lost over the minors (−110 over 365 boards: 2♥ and 2♦ over 1♣, 2♠ and
+2♥ over 1♦) and gained over 1♥ (+59 over 83: 2♠ instead of a pass or a
+one-level 1♠). V4 keeps the gain; it is chosen from V1's contexts, so
+its sample is small and post hoc. V2 is noise; V3 loses on both halves
+and confirms Rick's 2026-09-23 suit rule. Tripwire (`compare --limit
+50`: Basic_Overcall, Jump_Overcalls, After_Partner_Overcalls,
+Opps_Weak_Jump_Overcall, McCabe_after_WJO, Basic_Takeout_Double,
+Dealing_with_Overcalls_Weak, Game_Overcalls, GIB_Overcall_with_4; 450
+boards): no auction changed.
+
+**Not changed, for Rick:** the one-level overcall on a ragged suit with
+8-10 HCP (BEN's commonest action here; V3 and the earlier
+`one_level_min` runs lose), the double on 10-11 HCP, 1NT under 15. The
+next target the evidence points at is our side's play against an
+overcall of 1m (the opening side's competitive judgment and penalty
+doubles of light overcalls), not the overcall.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -520,3 +576,4 @@ contract errors, 100k random deals: `overcalls.one_level_min=7` -170
 - The fourth seat after (1x) P (1N) (2026-11-26): standard practice, not yet cited, for the calls; their values from the random-deal measurement in that section (Random_Pavlicek_21GF, errors_diff.py); GIB's tree (`probes/tools/gib_tree.py show 1S-P-1N` and the others named there) for its ranges and differences.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
+- BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s7-preemptd093193-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12-04): BEN's calls over 1♣/1♦ used to find the blocking conditions only; the vulnerable weak jump over a major set by the 100,000 random deals (section of 2026-12-04), standard practice as for the weak two (preempts.notes.md, 2026-12-03).
