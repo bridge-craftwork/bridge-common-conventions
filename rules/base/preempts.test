@@ -106,6 +106,23 @@ N 5.32.KJ.KJT87632      |            | 5C     | default: 4C is Namyats on 21GF-G
 N KQT952.85432.4.7      |            | 2S     | default: no honour in the side hearts
 N 5.Q852.4.KQJ9762      |            | P      | default: no four-card major with the queen
 
+# Natural 4C/4D when the card does not play Namyats (Rick, 2026-12-04):
+# eight cards open at four, nine at five; with Namyats (21GF-GIB, above)
+# the eight-card minor opens at five.
+card    21GF-DEFAULT
+N T9.Q5.7.KQ976542      |            | 4C     | no Namyats: eight clubs, 4C
+N A2.4.K9876532.T4      |            | 4D     | no Namyats: eight diamonds, 4D
+N 2.8.84.KQT976532      |            | 5C     | nine clubs: 5C
+E K.752..QT8765432      | P          | 5C     | nine clubs, second seat: 5C
+S 852.K743.K542.K6      | 4C P       | P      | two clubs, 9: pass
+S 85.K743.K54.K642      | 4C P       | 5C     | four clubs, not vulnerable: the preemptive raise
+S A53.K743.A54.K64      | 4C P       | 5C     | three clubs and 14: game
+S Q853.K73.Q654.64      | 4D P       | 5D     | not vulnerable, four trumps: the preemptive raise
+S AK.QJ8742.A5.K32      | 4D P       | 4H     | six hearts, 17, two diamonds: to play
+vul     All
+S Q853.K73.Q654.64      | 4D P       | P      | vulnerable: four trumps and 7 HCP pass
+vul     None
+
 # ── The gib style (general.style=gib; settings/styles.md): no side
 # four-card suit but clubs. Each line has a default line beside it.
 dealer  N

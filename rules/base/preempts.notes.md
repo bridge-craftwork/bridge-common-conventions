@@ -506,6 +506,56 @@ eight-card minors where BEN opens 4m (21 boards, −113 in the match):
 natural four-level minor opening at all; third-seat rows (base.bid,
 another branch's work); side four-card suits; seven-card weak twos.
 
+## Natural 4♣/4♦ without Namyats (Rick, 2026-12-04)
+
+Rick: when the card does not play Namyats, 4♣/4♦ openings are natural
+preempts. Before this the default cards had no four-level minor
+opening: every eight-card minor opened at five (the `5C`/`5D` rules),
+and 4m was opened only on the Brill card. Now, with
+`bidding_conventions/namyats` off and not the Brill system:
+
+- 4♣/4♦: exactly eight cards, 4-10 HCP, at most three cards in either
+  major (as the 5m rules), first to third seat;
+- 5♣/5♦: nine or more cards, the same strength (more distribution, one
+  level more preemption; Brill's split, eight at four, nine at five);
+- with Namyats on (21GF-GIB) nothing changes: 4♣/4♦ are the strong
+  major preempts and an eight-card minor opens at five.
+
+Not built: a seven-card minor with a void at four (Brill opens it;
+SAYC does not mention it; the 3m rules keep it). An open question for
+Rick.
+
+Responder after 4m-(P) already had rules (2026-09-30 section): the
+other major to play with six and 13+, game in the minor with three and
+14+ (two and 17+), pass otherwise. Added: not vulnerable, four trumps
+raise to five whatever the strength (twelve trumps; the preemptive
+raise Rick asked for), not on the Brill card, where the test line
+`4C P` with four small clubs and 9 HCP passes. Nothing else claims 4♣
+over an opening (`rbb bid rules -a "4C P" --all`: Gerber's answers are
+context-false; Namyats' relay needs the card field).
+
+BEN evidence (10k boards against BEN, s7-preemptd093193, early-diffs;
+the rules then at preempts:240/242): 21 boards where we opened 5m with
+eight and BEN 4m ("8-9 cards, 4-10 HCP"), -113 IMPs to us. All 21 hands
+had exactly eight cards; this change opens all of them at four.
+
+Measurement (100k Random_Pavlicek_21GF, one binary, `--rules-at` the
+fourth-seat commit against this one; `errors_diff.py`; runs in
+`bcc-worktrees/open4-runs/`, c1.json -> c2.json): 92 boards change, all
+NS (21GF-DEFAULT; EW's card plays Namyats). VERDICT, the preempting
+side's contract errors: +85 IMPs (+0.92 a board), halves -11 / +96
+(21 and 71 boards: they differ, the small half slightly negative).
+By call and vulnerability, every cell gains: 5C->4C not vulnerable +27
+on 28, vulnerable +5 on 18; 5D->4D not vulnerable +40 on 39, vulnerable
++13 on 7. Beside it: distance from par -55, side IMPs -148, the
+preempting side's doubling errors -88, the opponents' +325 (they no
+longer leave our 5m undoubled going down). Rick (2026-12-04): preempts
+are judged on the preempting side's errors only, so a small gain.
+Pairs as samples do not apply: only NS changes. Corpus tripwire:
+Preempts, Preempt_Keycard and Slam_after_Preempt agree more with BBA
+(75.9 -> 76.8%, 73.9 -> 75.0%, 76.8 -> 79.3%); errors against BBA
+unchanged within 6 IMPs.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -542,3 +592,15 @@ another branch's work); side four-card suits; seven-card weak twos.
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.
+- Natural 4♣/4♦ (Rick, 2026-12-04): SAYC (ACBL's Standard American
+  Yellow Card, as summarised by Bridge Bum,
+  https://www.bridgebum.com/sayc.php, read 2026-12-04): 4♣/4♦ "8-card
+  suit, 5-11 HCP"; Richard Pavlicek, Lesson 8
+  (https://www.rpbridge.net/1ta5.htm, read 2026-12-04): four of a suit
+  or five of a minor "suggests an eight-card suit", about 8 HCP,
+  typical figures, not absolute. Nine cards
+  at the five level follows the Brill card (Brill /explain, 2026-10-15,
+  above), not SAYC, which leaves 5m unsaid; our 4-10 HCP is the range
+  the 4M and 5m preempts already used. The preemptive raise with four
+  trumps not vulnerable is the total-tricks argument, standard practice,
+  not yet cited.
