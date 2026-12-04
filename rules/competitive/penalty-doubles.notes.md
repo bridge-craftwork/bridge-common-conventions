@@ -1168,14 +1168,14 @@ down. Tried and dropped: also requiring their known fit of seven
 (`they.fit(x).min>=7`) catches those three but costs natural doubles:
 -143 doubling on 100,000 deals, against -3 without it.
 
-**Tightening (B), measured and not merged.** Four trumps with three of
+**Tightening (B), measured and dropped (Rick, 2026-12-03).** Four trumps with three of
 the top five (five with two goes) and partner's values shown
 (`partner_values`: partner has bid, or shown 10+, i.e. doubled). Against
 BEN it keeps none of the 35 natural doubles: in every one partner had
 only passed. The trump test alone would keep 24 of the 35 (made 11, set
 13, -9 IMPs) and drop the five-with-two ones (made 3, set 8, +12): on
 these boards the five-card branch was the better half. It stays on pack
-branch `rebal-double-fix` (a519eee), not merged into bottom-review.
+branch `rebal-double-fix` (a519eee) for the record; not merged.
 
 **A against BEN** (b31756a paired with c092e68, same 10,000 boards,
 `.rbb-cache/match/s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k/`):
@@ -1291,4 +1291,4 @@ d8c7b76.json, whose rules differ from c092e68 in comments only).
   explanations as meanings, and 100,000 random deals scored by
   `probes/tools/errors_diff.py --judge doubling`; the BEN re-check of A
   (s6). The tightening (four with three of the top five, partner's
-  values) is standard practice, not yet cited; measured, not merged.
+  values) is standard practice, not yet cited; measured, dropped by Rick.
