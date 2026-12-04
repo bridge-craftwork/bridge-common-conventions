@@ -67,12 +67,17 @@ define pen_spot(x) = natural_theirs(x), settled(x), !partner_nt
 # Their last bid is natural, for the rebalance step 5 doubles (2026-12-03,
 # a 10,000-board match against BEN: 19 of 54 game doubles on trump tricks
 # doubled an artificial call, 15 of them keycard answers, -28 IMPs).
-# `natural_theirs` reads the strain and their fit, not the bid. No term
-# says whether their last bid was artificial, so: the seat that made it
-# has bid the suit naturally (an answer, a cue bid or an ask in a suit
-# it never bid is out), and directly over it, it does not answer LHO's
-# 4NT or 5NT (a keycard answer in a suit the answerer had bid).
-define natural_last(x) = (direct, rho.named(x), !lho.last=4N, !lho.last=5N) | (passed_round, lho.named(x))
+# `natural_theirs` reads the strain and their fit, not the bid. The seat
+# that made it has bid the suit naturally, and the bid itself is natural
+# (`last_artificial`, engine 2026-12-03: not marked artificial or alerted
+# by the rule that reads it, not a side suit under the game in the suit
+# they agreed, not announced as artificial). Directly over it, it does
+# not answer LHO's 4NT or 5NT either (an answer no rule of ours reads,
+# when nothing was announced). A call no rule reads still doubles:
+# `!rho.unread` lost a natural 4S after a declined game try, a gap in our
+# reading, so an unannounced queen ask we do not play (BEN's 5S, board
+# 7712) is caught only by its announcement.
+define natural_last(x) = (direct, rho.named(x), !rho.last_artificial, !lho.last=4N, !lho.last=5N) | (passed_round, lho.named(x), !lho.last_artificial)
 
 # A two-level suit they have both bid: their fit is known and they are
 # safe at that level more often. The double needs my own opening values

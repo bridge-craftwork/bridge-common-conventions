@@ -190,6 +190,16 @@ E 6.AKT8.J742.7653          | P 1N P 2C P 2D P 3H P 3S P 4D P 4H | !X | 4H is a 
 dealer  W
 vul     None
 S Q9.JT9543.J73.J7          | 1C P 2H P 3C P 3N P 4N P 5H  | !X | 5H answers keycard: the answerer's own hearts, but over 4NT
+# The same against BEN with `last_artificial` (2026-12-03): a cue bid in
+# a suit the bidder had named, an answer to a queen ask. (BEN's queen ask
+# in the asker's own suit, board 7712, is caught only by its announcement,
+# which a test case cannot give: no rule of ours reads it.)
+dealer  E
+vul     None
+E 9.KJ964.Q9832.T8          | P 1C P 1H P 2S P 4C P 4D P 4H | !X | 4H is a cue bid for clubs: responder's own hearts, but not a contract (board 542)
+dealer  N
+vul     None
+N T64.T.QT8742.873          | P 1H P 3H P 3S P 4C P 4N P 5D P 5S P 6D | !X | 6D answers the queen ask: not diamonds (board 3393)
 # Their natural game still doubles on trump tricks (board 9453, set two).
 dealer  N
 vul     All
