@@ -60,3 +60,23 @@ dealer  N
 S AQJ4.K73.9432.82      | P P     | 1S     | default: third seat, four good spades, 10 HCP
 card    21GF-GIB general.style=gib
 S AQJ4.K73.9432.82      | P P     | P      | gib: 1S promises five in every seat
+
+# Light third- and fourth-seat openings (general.third_fourth_light,
+# Rick approved 2026-12-03; base.notes.md). Off: the normal floor
+# (12 HCP plus length) and the fourth-seat rule of 15 pass.
+card    21GF-DEFAULT
+dealer  N
+S 32.KJ4.AQT85.432      | P P     | P      | off: 10 HCP, 11 with the length: below the floor
+W QJ54.K4.A62.J743      | P P P   | P      | off: 11 HCP flat, below the floor
+card    21GF-DEFAULT general.third_fourth_light=true
+S 32.KJ4.AQT85.432      | P P     | 1D     | third seat: 10 HCP and a good five-card suit
+S 32.KJ4.QT985.A43      | P P     | P      | third seat: diamonds not good enough to lead
+E 32.KJ4.AQT85.432      | P       | P      | second seat: the normal floor
+W QJ54.K4.A62.J743      | P P P   | 1C     | fourth seat: 11 HCP and four spades, 15
+W Q4.K32.AJ6.97432      | P P P   | P      | fourth seat: 10 HCP and two spades, 12
+W AJ954.Q4.Q62.J43      | P P P   | 1S     | fourth seat: 10 HCP and five spades, 15
+# Opener's rebids after a light opening: the minimum ones.
+dealer  E
+W 32.KJ4.AQT85.432      | P P 1D P 1N P | P | 1NT from a passed hand: no game
+W 32.KJ4.AQT85.432      | P P 1D P 1H P | 1NT | the minimum rebid
+N QJ54.K4.A62.J743      | P P P 1C P 1N P | P | fourth seat, 1NT: pass
