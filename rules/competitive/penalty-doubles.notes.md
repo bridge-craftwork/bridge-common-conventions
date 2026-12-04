@@ -1138,6 +1138,70 @@ how likely the opponents are to double.
 **Tried and not built:** a double of their pushed part score (static,
 every cell lost); the trump stack at the three level.
 
+## Step 5 against BEN: artificial bids, then a tightening (2026-12-03)
+
+**Finding.** A 10,000-board match against BEN (rusty-bidding-bot
+`probes/tools/match.py`, pack c092e68, 21GF-GIB with BEN's explanations
+as meanings; `.rbb-cache/match/s5-bottomc092e68-meanings-vs-ben-pavlicek-5000000-10k/new-doubles.json`)
+had the game double on trump tricks fire 54 times. 19 doubled an
+alerted call (15 five-level keycard answers, 2 four-level cue bids, a
+4H keycard answer, a king ask): -28 IMPs, all from changing BEN's slam
+decisions. The 35 natural ones were about even (+3); of 29 left in, 11
+made. The trump stack and the 21+ part score doubles were about neutral.
+
+**Cause.** `natural_theirs(x)` reads the strain of their last bid and
+their fit in it, not whether the bid was natural, and
+`they.game_reached` counts 5H as game.
+
+**Fix (A).** No term says whether an opponent's last bid was artificial
+(`artificial_contract` is our side's only, and leaves keycard answers
+out). `natural_last(x)` stands in for it: the seat that made the bid has
+bid the suit naturally (`rho.named(x)` directly over it, `lho.named(x)`
+passed round), and directly over it, it does not answer LHO's 4NT or
+5NT. Added to all three step 5 doubles (`e2b`, `stack`, the game
+double). Replayed at the 54 BEN positions it drops 19 (made 15, set 4,
+the -28 IMPs) and keeps 35 (made 13, set 22, +3). Three artificial calls
+still pass it: two cue bids our rules read as natural (boards 542, 8528,
+BEN's "Cue bid" text unread because a rule of ours read the call) and an
+unalerted queen ask in a suit the asker had bid (7712); all three went
+down. Tried and dropped: also requiring their known fit of seven
+(`they.fit(x).min>=7`) catches those three but costs natural doubles:
+-143 doubling on 100,000 deals, against -3 without it.
+
+**Tightening (B), measured and not merged.** Four trumps with three of
+the top five (five with two goes) and partner's values shown
+(`partner_values`: partner has bid, or shown 10+, i.e. doubled). Against
+BEN it keeps none of the 35 natural doubles: in every one partner had
+only passed. The trump test alone would keep 24 of the 35 (made 11, set
+13, -9 IMPs) and drop the five-with-two ones (made 3, set 8, +12): on
+these boards the five-card branch was the better half. It stays on pack
+branch `rebal-double-fix` (a519eee), not merged into bottom-review.
+
+**A against BEN** (b31756a paired with c092e68, same 10,000 boards,
+`.rbb-cache/match/s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k/`):
++0.003 IMPs a board (95% -0.002 .. +0.008), 19 boards changed, +28. The
+five slam decisions the s5 double had changed all reverse (4646 +3, 5727
++11, 6066 +13, 6800 +13, 7645 -12). A recount found 21 artificial
+doubles at s5 (BEN calls a queen ask "Forcing", so 4998 and 5261 were
+missed); A drops 17. Four remain, all set or neutral: 542 and 8528 (cue
+bids our rules read as natural), 7712 (a queen ask in a suit the asker
+bid), 3393 (6D, the answer to a queen ask after 5S). The proper test is
+"their last call is alerted, or artificial in our reading of their
+auction", which needs an engine term; until then `natural_last` stands.
+
+| change (100,000 random deals, Random_Pavlicek_21GF) | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| A against c092e68 (b31756a) | 56 | -3 (+0 / -3) | +0 | -13 |
+| A with their fit of seven (1178325, not kept) | 123 | -143 (-70 / -73) | +0 | +169 |
+| B against A (a519eee) | 426 | **-711** (-279 / -432, agree) | +8 | +915 |
+| B against c092e68 | 480 | -714 (-279 / -435) | +8 | +902 |
+
+The 100,000 opponents are Rusty, who never runs from a double or
+redoubles, so the table flatters every game double; BEN is the real
+check (above). Runs:
+bcc-worktrees/rebal-double-runs/ (A0-b002117, B-a519eee; the base is
+d8c7b76.json, whose rules differ from c092e68 in comments only).
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1221,3 +1285,10 @@ every cell lost); the trump stack at the three level.
   measurement only, no licence: nothing from it is copied here) and Rick's
   rulings on it; the thresholds are calibrated on 100,000 random deals,
   not quoted.
+- **2026-12-03, step 5 against BEN:** the 10,000-board match above
+  (BEN 0.9.0.5, GIB-BBO config, through `probes/tools/match.py`), the
+  replay of its 67 double positions with `rbb call --batch` and BEN's
+  explanations as meanings, and 100,000 random deals scored by
+  `probes/tools/errors_diff.py --judge doubling`; the BEN re-check of A
+  (s6). The tightening (four with three of the top five, partner's
+  values) is standard practice, not yet cited; measured, not merged.
