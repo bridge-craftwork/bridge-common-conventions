@@ -171,6 +171,8 @@ after (1N) when nt_def is none
       priority 1
 
 # ── Weak jump overcalls ──────────────────────────────────────────────
+# Vulnerable: a good suit, or one top honour and 6+ HCP, as the weak
+# two (preempts.bid, 2026-12-03; overcalls.notes.md, 2026-12-04).
 # The weak-two rules of preempts.bid: six cards and 4-10 HCP, and
 # vulnerable two of the top three or three of the top five honours.
 # A jump is only a jump where the suit was biddable more cheaply, so
@@ -178,13 +180,13 @@ after (1N) when nt_def is none
 after (1x) when jump is weak
   2D  "Weak jump overcall: six diamonds, 4-10"   shows D=6, hcp=4..10, H<=3, S<=3
       when  x is not D, x is not H, x is not S
-      when  !vul | quality(D)>=good | top5(D)>=3
+      when  !vul | quality(D)>=good | top5(D)>=3 | (quality(D)>=fair, hcp>=6)
   2H  "Weak jump overcall: six hearts, 4-10"     shows H=6, hcp=4..10, S<=3
       when  x is not H, x is not S
-      when  !vul | quality(H)>=good | top5(H)>=3
+      when  !vul | quality(H)>=good | top5(H)>=3 | (quality(H)>=fair, hcp>=6)
   2S  "Weak jump overcall: six spades, 4-10"     shows S=6, hcp=4..10
       when  x is not S
-      when  !vul | quality(S)>=good | top5(S)>=3
+      when  !vul | quality(S)>=good | top5(S)>=3 | (quality(S)>=fair, hcp>=6)
 
 # Seven-card suits jump to the three level, as they open at the three
 # level uncontested.
@@ -197,10 +199,10 @@ after (1x) when jump is weak
       when  !vul | quality(D)>=good | top5(D)>=3
   3H  "Jump overcall: seven hearts, 4-10"   shows H=7, hcp=4..10, S<=3
       when  x is not H
-      when  !vul | quality(H)>=good | top5(H)>=3
+      when  !vul | quality(H)>=good | top5(H)>=3 | (quality(H)>=fair, hcp>=6)
   3S  "Jump overcall: seven spades, 4-10"   shows S=7, hcp=4..10
       when  x is not S
-      when  !vul | quality(S)>=good | top5(S)>=3
+      when  !vul | quality(S)>=good | top5(S)>=3 | (quality(S)>=fair, hcp>=6)
 
 # Their minor, three of it: natural and preemptive, a good seven-card
 # suit (call grid, 2026-12-02: GIB's tree "Aggressive weak jump
