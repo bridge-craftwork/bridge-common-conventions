@@ -506,6 +506,44 @@ eight-card minors where BEN opens 4m (21 boards, −113 in the match):
 natural four-level minor opening at all; third-seat rows (base.bid,
 another branch's work); side four-card suits; seven-card weak twos.
 
+## A card setting: `preempts.vul_one_honour` (Rick, 2026-12-05)
+
+Rick ruled (decisions group 3b) that the one-honour floor of 2026-12-03
+is a card agreement, not the default: `preempts.vul_one_honour` (bool,
+default **off**). Off, a vulnerable weak two and a vulnerable three-level
+preempt need a good suit again (two of A K Q, or three of the top five),
+as in the 2026-09-22 guidance; the default and textbook cards play that.
+On, one of A K Q with 6+ HCP also does, in the weak twos (default, `bba`
+and `gib` styles) and the three-level majors; a three-level minor keeps
+the good suit and `general.style = standard` ignores the field. The field
+is **on for the Brill, BEN and 21GF-GIB cards** (rusty-bidding-bot
+`cards/json/`: `Brill.json`, and `21GF-GIB.json` and `BEN-GIB-BBO.json`,
+the `.bbsa` cards as JSON with the field, since no `.bbsa` key carries
+it). The rules read it as `vul1`, one more part in each one-honour
+alternative (`(vul1, quality(x)>=fair, hcp>=6)`), so a card with it on
+bids exactly as at bba8707.
+
+A comparison that reads the cards from Practice-Bidding-Scenarios'
+`bbsa/` (`rbb compare`, which imports the `.bbsa` and not our JSON) plays
+21GF-GIB with the field off unless it is set:
+`--set ew:preempts.vul_one_honour=true` for the random deals' East-West.
+
+**Checked** (rbb e453958, against bba8707): `bid test` 3,840 cases pass.
+100,000 random deals (Random_Pavlicek_21GF, NS 21GF-DEFAULT, EW 21GF-GIB
+with `--set ew:preempts.vul_one_honour=true`): East-West makes no first
+differing call; 729 boards change, every one at North-South's opening in
+first to third seat, vulnerable, where bba8707 opened 2♦ (186), 2♥ (239),
+2♠ (211), 3♥ (46) or 3♠ (47) and the default now passes or opens one.
+Twenty-three preempt and weak-two scenarios (11,500 boards) with the field
+on for both sides: identical; the 21GF-GIB and Brill cards
+(`cards/json/`) bidding all four seats of the same deals: identical. The
+10,000-board BEN match (Pavlicek from record 5,000,000, `card=21GF-GIB`
+with meanings; run `vulpre-new-meanings-vs-ben-pavlicek-5000000-10k`):
+every auction as in run `s8-open4bba8707` (−1.193 IMPs a board, the same).
+Complexity: no rule, priority line or `|` alternative added (102 rules,
+49 priority lines, 114 `|`); one `param` and 16 condition parts
+(`vul1` in each one-honour alternative).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -518,7 +556,9 @@ another branch's work); side four-card suits; seven-card weak twos.
   fourth-seat two-bids 12-15 total points ("would open 1x and rebid
   2x"), 2026-11-09; vulnerable weak twos and major preempts on one top
   honour with 6+ HCP, approved as a rule fix 2026-12-03 (the section of
-  that date; standard practice varies, BEN opens these hands).
+  that date; standard practice varies, BEN opens these hands), made a
+  card setting, off by default and on for the Brill, BEN and 21GF-GIB
+  cards, 2026-12-05 (decisions group 3b; the section of that date).
 - **Brill field PBNs** (`.rbb-cache/brill/`, 2026-10-22 to 11-08): the
   other entrants' openings on our fourth-seat hands, 2026-11-09.
 - **Book practice:** the rule of 15 and the rule of 20 (measured and not

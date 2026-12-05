@@ -16,10 +16,19 @@ S KQ976.32.A4.J432      |         | P      | 8 HCP, five spades: nothing in firs
 vul     NS
 S J87654.K3.Q42.83      |         | P      | vulnerable: no top honour in spades (a good suit, or one of A K Q and 6+)
 S KQJ654.32.Q42.83      |         | 2S     | vulnerable with KQJ: fine
-# Vulnerable, one top honour will do with 6+ HCP (2026-12-03, 100k random deals:
-# the actor's contract errors +241; notes). 4-5 HCP and one honour still pass;
-# a seven-card minor keeps the good suit.
+# Vulnerable, the card's default keeps the good suit: one top honour does
+# not do (preempts.vul_one_honour off; Rick, 2026-12-05).
 vul     All
+S 653.A98763.K8.96      |         | P      | vulnerable, the ace alone: not a good suit
+S J62.8.QJ9653.QJ8      |         | P      | vulnerable, the queen alone
+S Q976532.K86.Q2.3      |         | P      | vulnerable, seven spades with the queen alone
+S 3.T86.K2.AQ97653      |         | 3C     | vulnerable seven-card minor with AQ: 3C
+S KQ8763.94.832.84      |         | 2S     | vulnerable with KQ: a good suit (no setting needed)
+# preempts.vul_one_honour on (the Brill, BEN and 21GF-GIB cards): one top
+# honour will do with 6+ HCP (2026-12-03, 100k random deals: the actor's
+# contract errors +241; notes). 4-5 HCP and one honour still pass; a
+# seven-card minor keeps the good suit.
+card    Basic-Bridge preempts.vul_one_honour=true
 S 653.A98763.K8.96      |         | 2H     | vulnerable, the ace and 7 HCP: a weak two
 S J62.8.QJ9653.QJ8      |         | 2D     | vulnerable, the queen and 7 HCP
 S T97.AJ9642.92.T2      |         | P      | vulnerable, one honour and 5 HCP: pass
@@ -27,6 +36,11 @@ S Q976532.K86.Q2.3      |         | 3S     | vulnerable, seven spades, the queen
 S Q976532.T86.K2.3      |         | P      | vulnerable, one honour and 5 HCP: pass
 S 3.K86.Q2.Q976532      |         | P      | vulnerable seven-card minor: still a good suit
 S 3.T86.K2.AQ97653      |         | 3C     | vulnerable seven-card minor with AQ: 3C
+card    Basic-Bridge preempts.vul_one_honour=true general.style=gib
+S 653.A98763.K8.96      |         | 2H     | gib style, field on: the ace and 7 HCP
+card    Basic-Bridge general.style=standard preempts.vul_one_honour=true
+S 653.A98763.K8.96      |         | P      | standard style keeps the good suit, field or not
+card    Basic-Bridge
 
 # Third seat is looser: a good five-card suit will do.
 vul     None
