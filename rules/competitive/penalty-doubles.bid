@@ -340,6 +340,21 @@ define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
 # "lack of sure tricks, and lack of good trumps"; then "we can make 1
 # or": either one is enough).
 define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A,C)) | (has(A,H), has(A,D)) | (has(A,H), has(A,C)) | (has(A,D), has(A,C))
+# Three of their trumps and a quick trick also double their five-level
+# bid over my game (Rick, 2026-12-05, approving the expert doubling
+# queue's item 1: the experts double their bid over our game 58% of the
+# time when it goes down, Rusty 34%). Their fit is thin opposite three
+# trumps, and the five level is high. What the auction shows of our
+# strength does not tell these apart: partner's floor after a
+# competitive game is low (20 known between us in 2 of the 61 doubles
+# on 100,000 random deals), so the test is the hand's own defence.
+# Static, at the game bidder's last pass (base 7e86657): three trumps
+# and a quick trick doubled 61 contracts, 44 down, +171 IMPs; any three
+# trumps 90, +141; at the four level three trumps lose (-74 over 73).
+# Their bid is not artificial (`lho.last_artificial`: passed round,
+# LHO made it), as in the other game doubles.
+# A void still needs the tests above: KQ854.A85..KQJ94 passes.
+define sac_trumps = they.strain>=3, quick_tricks>=1, !lho.last_artificial
 define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (hcp>=12 | we.hcp.min>=20)
 # Partner's decision after a DSI double weighs defence against offence
 # (Rick, 2026-11-30): leave it in with a source of tricks, aces or trump
@@ -348,8 +363,8 @@ define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (h
 define sac_pull_defence = quick_tricks>=3 | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
-      shows hcp>=18 | sac_defence
-      shows !offence_hand, quick_tricks>=2
+      shows (hcp>=18 | sac_defence, quick_tricks>=2) | sac_trumps
+      shows !offence_hand
       sets  ask=dsi
       priority -5
   5H  "Bids on: an all-offence two-suiter"
