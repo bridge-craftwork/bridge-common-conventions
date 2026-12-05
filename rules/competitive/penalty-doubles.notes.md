@@ -826,6 +826,449 @@ doubling IMPs on the corpus (the redoubler's AT7.AQ75.Q9.8762 over 2C
 and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
 (+3 / +17), contract +5, doubling +15, par +7.
 
+## Three missing doubles (Rick, 2026-11-28)
+
+From the measurement session's doubling study (rusty-bidding-bot
+`docs/reviews/2026-11-28-doubling.md`, section 6 and "Rick's rulings"):
+
+- **Their 2NT over partner's weak two** (`(P) 2S (2NT)`): penalty, as
+  over their suits. 10+ HCP. Before, "No further bid"
+  (vs-preempts.bid). The study: 24 Brill-field positions, all down.
+- **Their sacrifice over my game, passed round to me**
+  (`sacrifice_round`: I bid game, they bid at the five level, partner
+  and RHO passed). Rick: partner's pass is not forcing, and with
+  KQ854.A85..KQJ94 double is better than 5S (two aces missing, two
+  heart losers); the double keeps partner in the loop. So the game
+  bidder doubles on values alone (12+ HCP or 20 known), any holding in
+  their suit, and it replaces the over-our-game penalty double there
+  (which wanted two trumps). It sets `ask=dsi`: partner bids on with
+  four trumps and a singleton or void in theirs, otherwise sits.
+- **An all-offence hand bids on** over the sacrifice instead of
+  doubling (Rick, 2026-11-28, on AKQJ85.QT8732.5.-, Brill daily
+  2026-10-20 IMP board 4: "an all-offense hand and little defense"):
+  `offence_hand`, eleven or more cards in two suits (6-5, 6-6, 7-4) with
+  fewer than three quick tricks, bids five of our major. Rick: the floors
+  (8 / 10 / 12 or 20) stand for now.
+- The DSI double of their four-level jump over partner's opening is in
+  after-interference.bid, and opener's over their bid after our Texas
+  in texas-transfers.bid.
+
+Measured (2026-11-28, against bottom-review 17aacbf): the Brill replay
+(brill_replay.py, Brill card, every Rusty table to date) changed six
+boards, all gaining but the 6-6 freak before it bid on: IMP +32.0 over
+4 boards (the sacrifice double and partner's 5S pull +10.2, the DSI
+doubles of 1D (4C) +5.1 and (P) 1D (4S) +13.2, the freak's 5H +3.5),
+MP +97.9 points over 2 (opener's DSI double over Texas +50, the 2NT
+double +48). On 100,000 random deals (21GF, self-play) 215 boards
+changed: the actor's doubling errors -21 IMPs (halves -83 / +62,
+disagree), contract errors -28 (-6 / -22). By position: the sacrifice
+doubles and bids on gain (5x P P: +90 over 32 boards); the 2NT double
+over our weak two loses (-183 over 120 boards). In self-play our own
+2NT overcall makes doubled at 10 HCP 24 times in 41, at 11 12 in 28, at
+12+ 9 in 48; the Brill field's 2NT went down all 24 times. Rick
+(2026-11-28): the floors stand for now; the self-play split is a
+question for him.
+
+### GIB's treatment (Rick, 2026-11-28, the same day)
+
+Rick: use GIB's floors and meanings for the three doubles; keep the
+freak-hand exclusion. GIB's tree (`gib_tree.py show`):
+
+- **P-2S-2N**: GIB's 2NT is 16-18 with a stopper; its double states
+  nothing, but pass is "13- total points", so the double is **14+ total
+  points** (`hcp+length_points>=14`). Rick also accepted a lighter
+  double (10 HCP) when their announced 2NT shows a weaker hand, such as
+  Brill's: Brill's `/explain` gives its 2NT over a weak two as "hcp >=
+  16 and hcp<= 18 and balish and stopper" or, as a fallback, "Inferred
+  (BestPartscore('N') and stopper)". **Not built: the engine cannot see
+  it.** A heard text that contradicts our reading (10-13) is ignored,
+  and the fallback text parses to nothing (`explain-auction --meanings
+  ... --heard-by S`), so no term distinguishes their weaker 2NT. It
+  needs an engine term for the heard range (for example the announced
+  HCP top even when it contradicts) or a card setting for the
+  opponents' style.
+- **The sacrifice, P-1S-2D-2S-3D-4S-5D-P-P**: GIB's double is 18-21
+  HCP (19-22 total points), the same as its 5S; partner's 5S shows four
+  trumps, pass three. Now **18+ HCP**, and partner bids on with four
+  trumps, shortness no longer needed. The over-our-game holding (two
+  trumps, 12+ or 20 known) still doubles: dropping it lost 102 IMPs of
+  doubling errors on 100,000 deals (22 sacrifices left undoubled). Rick's own example hand,
+  KQ854.A85..KQJ94 (15 HCP), is below GIB's floor and now passes: a
+  question for Rick.
+- **1NT (P) 4D (4S)**: GIB's double is a penalty double, 15-17
+  balanced, and its 5H the same; responder passes with six hearts, bids
+  5H with seven. Here `ask=penalty`; opener's 5H with three hearts and
+  two spades stays (GIB does not separate them).
+- The four-level jump: after-interference.notes.md.
+
+Measured on GIB's floors (2026-11-28, against bottom-review 83c9b2b):
+100,000 random deals (21GF, self-play), 87 boards changed: the actor's
+doubling errors +183 IMPs (halves +79 / +104, agree), contract errors
+-60 (-41 / -19, agree; the bids on over the sacrifice double), distance
+from par -89. The 2NT double over our weak two now gains (+68 over 34
+boards; it lost 183 at 10 HCP). The Brill replay changed six boards:
+IMP +14.8 over 4 (the sacrifice double and 5S +10.2, the double of
+(P) 1D (4S) +13.2, the freak's 5H +3.5, and a loss of 12.1 on 2026-11-23
+IMP board 1, where opener pulled partner's double of 4H to 4S with
+four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
+double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
+is now below GIB's floor.
+
+### Sure tricks and good trumps (Rick, 2026-11-30)
+
+- **The sacrifice double below 18**: Rick, on KQ854.A85..KQJ94: no
+  double of their 5D, "lack of sure tricks, and lack of good trumps".
+  So no exception below GIB's 18, and the low branch kept from the
+  over-our-game double now needs honours in their trumps (two or more
+  with the A, K or Q) as well as two quick tricks (`sac_defence`); the
+  whole double needs two quick tricks. Two small trumps no longer
+  double.
+- **Partner after the sacrifice double** weighs defence against offence
+  as after the four-level doubles (after-interference.notes.md): he bids
+  on with a trump more than he showed and no defence of his own
+  (`sac_pull_defence`: three quick tricks or trump strength in theirs).
+- **The lighter double of a weaker announced 2NT** (Rick, 2026-11-28 and
+  2026-11-30) waits on the engine work that replaces our reading of an
+  opponent's call with their announced meaning; no rule change until
+  then.
+
+Measured (2026-11-30, against bottom-review 0f18e3f; the random deals
+are MP-scored, errors_diff reports IMPs): 100,000 random deals,
+15 boards changed: the actor's doubling errors -52 IMPs (halves -32 /
+-20, agree), contract errors +48 (+26 / +22, agree), all errors -14.
+The losses are sacrifices no longer doubled with sure tricks but poor
+trumps (KT64.A96.AKT.543 over their 5C; AQ4.Q742.83.A532 over 5D); the
+gains are pulls that stopped. A variant reading "honours in their trumps
+or three quick tricks" (not built; Rick ruled "and"): doubling -25
+(-8 / -17), contract +51, all errors +6, 11 boards. The Brill replay
+changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
+2026-10-12 IMP board 5 (AKJT42.AK52..T73 after partner's double of their
+5D) now sits on four quick tricks where 5S was better (-10.2).
+
+## The expert doubling queue, items 3, 4, 6 and 8 (2026-11-30)
+
+Rick (2026-11-30): tune Rusty's own doubling toward expert humans
+(rusty-bidding-bot `docs/reviews/2026-11-30-expert-doubling.md`,
+bridge_deals_db). Experts double competitive part scores that make 2.2%
+of the time against Rusty's 3.9%, and uncontested ones 0.9% against
+1.7%. They double 1NT (X) runouts more often (51-62% when the doubler
+held the strong-notrump hand). Rusty never doubled a slam.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, MP-scored;
+`errors_diff.py --judge doubling` against bottom-review b450f66). The
+whole branch is **+1623 IMPs** of the actor's doubling errors (halves
++607 / +1016, agree), contract errors -10 (halves differ), distance from
+par +1174. `errors_p.py --p-model expert-imp` and `expert-mp` give the
+same doubling verdict, since p changes only the contract errors. By
+item, from the first differing call:
+
+| item | change | IMPs (even / odd) | boards |
+|---|---|---|---|
+| 3 | two-level double of a suit they have raised, majors: 12 HCP, good trumps, or four with 22 known (`fit_pen`) | +252 (+41 / +211) | 215 |
+| 3 | one-level double after we have both bid: four trumps at 19, not three | +110 (+45 / +65) | 52 |
+| 3 | two-level overcall of partner's preempt: 15, or four good trumps and 12 | +74 (+22 / +52) | 34 |
+| 8 | their slam: two aces, or an ace and a good trump holding | +186 (+84 / +102) | 56 |
+| 6 | the doubler of their 1NT doubles a runout with four, or three good | -5 (-17 / +12) | 20 |
+
+The rescue from a redouble of our takeout double (takeout-double.notes.md)
+is the rest, +1017.
+
+- **Before** (the base, static): the two-level suit doubles with their
+  fit, under 12 HCP and without four good trumps, lost 173 IMPs over 155
+  boards. The minors didn't follow this, so `fit_pen` applies to the
+  majors only: on diamonds and clubs it cost 62 in the first run. The
+  one-level double with three trumps made 27 times in 53. The two-level
+  doubles of the overcall of a preempt on length with 9-14 HCP lost 79
+  over 42.
+- **The first run** also tried the doubler's runout double with any three
+  and partner's with three and 8+ (`ran_into`). That lost 55 over 33, so
+  the doubler's needs four or three good. Partner's extension is kept: it
+  hardly fires.
+- **Rates after** (Rusty self-play, my classification, not the review's):
+  - competitive part scores 1-2: made and doubled 3.24% -> 2.38%, down and doubled 17.8% -> 15.9%;
+  - uncontested part scores 1-2: made and doubled 1.79% -> 1.07%;
+  - slams: down and doubled 0% -> 3.7% (experts 5.5%), made and doubled 0.16%.
+- **Not changed:** the reopening double left in (`responder-rebids.bid`,
+  passes the reopening double), the Cappelletti penalty double of 1NT and
+  partner's pass of it: positive static values on the base (+1164 over
+  282, +617 over 235).
+
+### "We can make 1 or" (Rick, 2026-11-30)
+
+The sacrifice double's low branch is now good trumps (two or more of
+theirs with an honour) **or** sure tricks. Sure tricks are two aces: a
+side king-queen is no sure trick against a sacrifice that may ruff it,
+and with three quick tricks counted Culbertson's way Rick's
+KQ854.A85..KQJ94 (one ace, KQ twice, a void in theirs) would have
+doubled; it still passes, having neither. KT64.A96.AKT.543 doubles their
+5C (two aces, three small trumps).
+
+**Flagged, not ruled by Rick:** when partner decides on a DSI or
+sacrifice double, a trump beyond what he showed plus shortness in their
+suit outweighs aces (the coordinator's default, 2026-11-30): Brill daily
+2026-10-12 IMP board 5, AKJT42.AK52..T73 after partner's double of their
+5D, bids 5S. Applied to the sacrifice pull, opener's pull after the
+four-level double (after-interference.bid) and responder's after the
+Texas double.
+
+Alone, on 100,000 random deals (against bottom-review b450f66): 15 boards,
+the actor's doubling errors +61 IMPs (halves +42 / +19, agree), contract
+errors -6.
+
+## Expert-style doubles (Rick, 2026-11-30)
+
+Rick's rulings on rusty-bidding-bot docs/reviews/2026-11-30-expert-doubling.md:
+tune Rusty's own doubling toward the experts; the Brill card gets its own
+setting and keeps the stricter doubles (the 2026-11-28 field study:
+Brill's bids over our values make more often); `p` lives in the engine's
+valuation, not in a rule term. New card field
+`competitive.penalty_double_style` (`expert`, the default, or `strict`);
+the doubles below are off when it is `strict` or the card's
+`general.system` is `brill` (`expert_dbl`).
+
+This branch takes the "double more" items of the review's queue (another
+takes items 3, 4, 6 and 8). Rusty's own doubling against the experts'
+(doubling_gaps.py, the base's 100,000 self-play deals against the IMP
+experts' 912,849 tables):
+
+| item | cell | down above par: Rusty / experts | made: Rusty / experts | stake /100 |
+|---|---|---|---|---|
+| 1 | sacrifice, game | 32.8% / 58.3% (1,660) | 23.8% / 21.5% | +2.64 |
+| 5 | sacrifice, part 3+ | 22.1% / 24.4% (2,659) | 7.9% / 8.6% | +0.32 |
+| 2 | sacrifice, part 1-2 | 25.1% / 26.5% (2,418) | 6.9% / 6.1% | +0.27 |
+| 7 | pushed, game | 2.3% / 9.4% (1,698) | 0.9% / 1.8% | +0.25 |
+
+"Sacrifice" there is a contract the defenders could beat by bidding their
+own game (their par 300+) or one bid over the defenders' game. In item 1
+three quarters (1,268 of 1,660) are of the first kind, where we never bid
+game: their preempt or competitive game while the balance is ours, and
+only 63 of those made. Where we did bid game, half of their bids over it
+made (320 of 712), as the 2026-11-28 study found.
+
+Each double, measured alone with the step above (100,000 random deals,
+MP-scored, IMPs; the actor's doubling errors, full gap), and the kept
+form:
+
+| item | rule | first try | kept |
+|---|---|---|---|
+| 1 | E1: their game, 21 known, 10 HCP, two quick tricks | 19 known, 8 HCP: lost | +217 |
+| 5 | E2: their three-level part score, 20 known, three trumps with an honour, two quick tricks | two trumps: lost | +186 |
+| 2 | their two-level part score, the same test | two trumps: -304 | -10: not built |
+| 7 | E4: their game pushed over our competition, three trumps with two of the top three, two quick tricks, 10 HCP | three with an honour or four and 8 HCP: -554 over 925 boards | +66 (with E1, E2) |
+
+(Alone means each with the step above, whose +61 is taken off.)
+
+Together (step above, E1, E2, E4; 100,000 random deals against b450f66):
+294 boards changed; the actor's doubling errors +530 IMPs (halves +320 /
++210, agree), contract errors -31 (-13 / -18, agree), distance from par
+-337. errors_p.py with the expert profiles: contract errors with p +145
+(expert-imp) and +136 (expert-mp), both halves agreeing. The cells after
+(doubling_gaps.py against the IMP experts): sacrifice game 32.8% -> 36.4%
+doubled (made doubled 23.8% -> 25.5%), stake +2.64 -> +2.31; part 3+
+22.1% -> 23.0%, +0.32 -> +0.21; pushed game 2.3% -> 5.4% (made 0.9% ->
+1.6%), +0.25 -> +0.24; part 1-2 unchanged. Most of the experts' item-1
+rate is out of reach of a rule that sees only the auction: three
+quarters of those contracts are their preempts while we hold game values
+nobody showed. The Brill replay (Brill card) changed one board, the
+extra-trump pull above (+10.2 IMPs); the expert doubles stay off there.
+
+## Rebalance step 5: the doubling re-check (2026-12-03)
+
+Base: bottom-review e9db7de (100,000 random deals, run 9f0a853 of
+rebal-slam). Judged on the acting side's doubling errors
+(`errors_diff.py --judge doubling`), contract errors and distance from
+par beside it. Runs: bcc-worktrees/rebal-double-runs/.
+
+**Where the doubling errors are.** Against BBA on the same deals our
+doubling errors are -10,720 IMPs worse. By cause (not doubled / doubled
+a make), auction type and band, the gaps are: their uncontested game not
+doubled +10,959 (6,023 boards against BBA's 3,701), their part score
+while par is ours ("sacrifice", part 1-2 +3,030, part 3+ +2,994), their
+pushed part scores +2,759. Most of these are frequency: we reach more
+positions where a contract goes down undoubled (step 2's extra games,
+step 3's sell-outs). The question for each is whether a double the rules
+can see pays.
+
+**Static scans (double dummy, the double left in)** of every defender's
+last pass:
+- pushed part scores: every cell loses (-0.6 to -8 IMPs a board), so no
+  double there;
+- their two- or three-level part score after we have bid: five of their
+  trumps with a top honour gains (+1 to +4 a board), four with two top
+  honours at the three level a little; everything thinner loses;
+- their uncontested suit game: four trumps with three of the top five,
+  or five with two, gains (+0.7 to +3.8 a board), more behind declarer.
+
+**Built** (each alone against the base, then together):
+
+| change | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| their two-level part score: 21 known, three trumps with an honour, two quick tricks (item 2, `e2b`) | 25 | +25 (+22 / +3) | +8 | -44 |
+| a trump stack: five of theirs with a top honour, 8 HCP, partner has bid, two or three level (`stack`) | 91 | +80 (+8 / +72) | -13 | -282 |
+| their uncontested game: four trumps with three of AKQJT, or five with two (`trump_tricks`) | 446 | +786 (+309 / +477) | +0 | -1,002 |
+| all three (22fbf84) | 562 | +891 (+339 / +552) | -5 | -1,328 |
+| **all three, the stack at the two level only (d8c7b76, kept)** | 522 | **+889 (+388 / +501)** | +4 | -1,213 |
+
+The three add: 25 + 80 + 786 = 891. The uncontested-game double is
+nearly all of it; the other two are small. The trump stack lost at the
+three level (3C, 3H, 3S passed round: -50 over 22 boards) and gained at
+the two level (+89), so it is the two level only. Distance from par
+falls because a penalty double of a contract above par moves the score
+away from par; the yardstick for a double is the doubling column.
+
+Losses inside the uncontested-game double: in front of declarer
+directly over the raise to game (1S P 4S, 1C P 4S: -36 over 8 boards);
+the gains are behind (4S P P +181 over 75, 4H P P +105 over 71) and
+over a game bid after an invitation (3S P 4S +108). Not restricted by
+position: the rule cannot tell declarer from dummy when both named the
+suit, and the net is clearly positive.
+
+**The four defaults, re-measured** (each removed against the base):
+
+| default | boards | doubling (halves) | contract | verdict |
+|---|---|---|---|---|
+| the extra-trump pull's shortness clause (`| they.strain<=1`, `| y<=1`) | 0 | 0 | 0 | never fires on random deals: kept, no cost |
+| the 1-2 level sacrifice double (item 2) | | | | built above at the two level (+25) |
+| the runout double after 1NT X | 17 | removing it +23 (+25 / -2, differ) | -10 | inconclusive: kept |
+| the slam double on two sure tricks | 49 | removing it -125 (-61 / -64, agree) | 0 | kept |
+
+**p (they.double_rate)** was not needed: none of these doubles turns on
+how likely the opponents are to double.
+
+**Tried and not built:** a double of their pushed part score (static,
+every cell lost); the trump stack at the three level.
+
+## Step 5 against BEN: artificial bids, then a tightening (2026-12-03)
+
+**Finding.** A 10,000-board match against BEN (rusty-bidding-bot
+`probes/tools/match.py`, pack c092e68, 21GF-GIB with BEN's explanations
+as meanings; `.rbb-cache/match/s5-bottomc092e68-meanings-vs-ben-pavlicek-5000000-10k/new-doubles.json`)
+had the game double on trump tricks fire 54 times. 19 doubled an
+alerted call (15 five-level keycard answers, 2 four-level cue bids, a
+4H keycard answer, a king ask): -28 IMPs, all from changing BEN's slam
+decisions. The 35 natural ones were about even (+3); of 29 left in, 11
+made. The trump stack and the 21+ part score doubles were about neutral.
+
+**Cause.** `natural_theirs(x)` reads the strain of their last bid and
+their fit in it, not whether the bid was natural, and
+`they.game_reached` counts 5H as game.
+
+**Fix (A).** No term says whether an opponent's last bid was artificial
+(`artificial_contract` is our side's only, and leaves keycard answers
+out). `natural_last(x)` stands in for it: the seat that made the bid has
+bid the suit naturally (`rho.named(x)` directly over it, `lho.named(x)`
+passed round), and directly over it, it does not answer LHO's 4NT or
+5NT. Added to all three step 5 doubles (`e2b`, `stack`, the game
+double). Replayed at the 54 BEN positions it drops 19 (made 15, set 4,
+the -28 IMPs) and keeps 35 (made 13, set 22, +3). Three artificial calls
+still pass it: two cue bids our rules read as natural (boards 542, 8528,
+BEN's "Cue bid" text unread because a rule of ours read the call) and an
+unalerted queen ask in a suit the asker had bid (7712); all three went
+down. Tried and dropped: also requiring their known fit of seven
+(`they.fit(x).min>=7`) catches those three but costs natural doubles:
+-143 doubling on 100,000 deals, against -3 without it.
+
+**Tightening (B), measured and dropped (Rick, 2026-12-03).** Four trumps with three of
+the top five (five with two goes) and partner's values shown
+(`partner_values`: partner has bid, or shown 10+, i.e. doubled). Against
+BEN it keeps none of the 35 natural doubles: in every one partner had
+only passed. The trump test alone would keep 24 of the 35 (made 11, set
+13, -9 IMPs) and drop the five-with-two ones (made 3, set 8, +12): on
+these boards the five-card branch was the better half. It stays on pack
+branch `rebal-double-fix` (a519eee) for the record; not merged.
+
+**A against BEN** (b31756a paired with c092e68, same 10,000 boards,
+`.rbb-cache/match/s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k/`):
++0.003 IMPs a board (95% -0.002 .. +0.008), 19 boards changed, +28. The
+five slam decisions the s5 double had changed all reverse (4646 +3, 5727
++11, 6066 +13, 6800 +13, 7645 -12). A recount found 21 artificial
+doubles at s5 (BEN calls a queen ask "Forcing", so 4998 and 5261 were
+missed); A drops 17. Four remain, all set or neutral: 542 and 8528 (cue
+bids our rules read as natural), 7712 (a queen ask in a suit the asker
+bid), 3393 (6D, the answer to a queen ask after 5S). The proper test is
+"their last call is alerted, or artificial in our reading of their
+auction", which needs an engine term; until then `natural_last` stands.
+
+| change (100,000 random deals, Random_Pavlicek_21GF) | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| A against c092e68 (b31756a) | 56 | -3 (+0 / -3) | +0 | -13 |
+| A with their fit of seven (1178325, not kept) | 123 | -143 (-70 / -73) | +0 | +169 |
+| B against A (a519eee) | 426 | **-711** (-279 / -432, agree) | +8 | +915 |
+| B against c092e68 | 480 | -714 (-279 / -435) | +8 | +902 |
+
+The 100,000 opponents are Rusty, who never runs from a double or
+redoubles, so the table flatters every game double; BEN is the real
+check (above). Runs:
+bcc-worktrees/rebal-double-runs/ (A0-b002117, B-a519eee; the base is
+d8c7b76.json, whose rules differ from c092e68 in comments only).
+
+## `last_artificial`: the proper test (2026-12-03)
+
+**Finding.** After fix A four artificial calls still drew the game double
+against BEN (s6 above): 542 and 8528, four-level cue bids in a suit the
+bidder had named; 7712, BEN's 5S queen ask in the asker's own suit
+(unalerted, "Hearts queen ask", unread by our rules); 3393, 6D, the
+answer to a queen ask. `rho.named(x)` reads the suit's history, never
+the bid itself.
+
+**Fix (Rick approved, 2026-12-03).** A new engine term,
+`rho.last_artificial` / `lho.last_artificial` (rusty-bidding-bot branch
+`their-artificial`; docs/CONTRACT.md): that seat's last call is a bid
+that is not natural, i.e.
+
+- the rule that reads it marks it `artificial` or alerts it (the rule's
+  own flag, not the regulator's);
+- it is a side suit under the game in the suit its side has agreed (4D
+  or 4H with clubs agreed, 3H with spades): a cue bid or a try, whatever
+  the rule says. Our rules read 542's 4H, a cue bid for clubs, as "game
+  in the heart fit"; this catches it without an announcement. Notrump
+  and bids from the trump game up (4S over hearts) are left alone;
+- or the opponents announced it as artificial (`meanings::parse`:
+  "artificial", "cue", "ask", "keycard", ...), even where the text
+  otherwise agrees with our reading (8528: BEN's "Cue bid ...;
+  Artificial" over our "game in the heart fit").
+
+An answer to partner's question counts only when so marked (a keycard
+answer is artificial; a Stayman answer or a transfer completion is
+natural). A question the rule asks (`sets ask=`) does not count: a
+natural sign-off raise sets `ask=signoff`, and counting it lost the
+two-level part-score and trump-stack test cases.
+
+`natural_last(x)` keeps the seat's natural history of the suit and the
+4NT/5NT exclusion and adds `!rho.last_artificial` (directly) or
+`!lho.last_artificial` (passed round). Tried and dropped: `!rho.unread`
+as well (a call no rule of ours reads), which lost the natural 4S after
+a declined game try (board 9453's test case): a gap in our reading, not
+their artificial call. So 7712's queen ask is caught by its
+announcement only, and has no `.test` case (a test cannot announce).
+
+**Replay at BEN's positions** (`rbb call --batch` on 21GF-GIB, BEN's
+explanations as meanings; script
+bcc-worktrees/artif-runs/replay.py). A double counts as artificial when
+BEN alerted the call or its text says artificial, cue, ask, queen,
+keycard or Blackwood:
+
+| positions | artificial doubled | natural doubled |
+|---|---|---|
+| s5, 83 step 5 doubles, rules dd73167 | 3 of 22 (542, 7712, 8528) | 61 of 61 |
+| s5, the same, `last_artificial` | **0** of 22 | 61 of 61 |
+| s6, 65 step 5 doubles, `last_artificial` | **0** of 4 | 61 of 61 |
+
+No natural double is lost (the game double keeps its 32, the trump
+stack its 11, the part score its 18).
+
+**100,000 random deals** (Random_Pavlicek_21GF, one binary, rules at
+dd73167 against this branch; bcc-worktrees/artif-runs/):
+
+| change | boards | doubling (halves) | contract | par |
+|---|---|---|---|---|
+| `last_artificial` against dd73167 | 5 | **+5** (+0 / +5) | +0 | -1 |
+
+All five are game doubles of a cue bid or an answer our own rules read
+as artificial (1S 2H 3H 4C 4S, 1S 2N 4C 4D 5C, 1S 3S 5D 5S, ...), which
+`rho.named(x)` let through. The engine change alone (the new binary
+against the old one, rules at dd73167) changes none of the 100,000.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -884,3 +1327,41 @@ and alike): not kept. Tripwire (`--limit 50`): 18 boards, errors +20
   a rescue is a new suit, not a raise; the big hand short in their
   suit with a long suit of its own bids it. Standard practice, not yet
   cited; the boards named above and the measurement there.
+- **Rick, 2026-11-28**: the penalty double of their 2NT over partner's
+  weak two and the cooperative double of their sacrifice
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 2 and 6); the thresholds (10 HCP; 12 or 20 known) are
+  standard practice, not yet cited, measured on the Brill replay and
+  100,000 random deals.
+- **Rick, 2026-11-30**: the sacrifice double needs sure tricks and good
+  trumps below GIB's 18 HCP; partner's decision after a DSI double weighs
+  defence (aces, trump strength) against offence (length beyond what was
+  shown). The thresholds are standard practice, not yet cited.
+- Doubling queue, items 3, 4, 6 and 8 (2026-11-30): Rick's ruling to tune
+  our doubling toward the experts; rusty-bidding-bot
+  `docs/reviews/2026-11-30-expert-doubling.md` (bridge_deals_db v2.1,
+  internal measurement only); 100,000 random deals as above. The slam
+  double: Lightner double as standard practice (Bridge Bum,
+  https://www.bridgebum.com/lightner_double.php); here it stands on sure
+  tricks, not on the lead.
+
+- **Rick, 2026-11-30**: "we can make 1 or" (good trumps or sure tricks
+  for the sacrifice double); the extra-trump pull is the coordinator's
+  default, flagged. The expert-style doubles: rusty-bidding-bot
+  `docs/reviews/2026-11-30-expert-doubling.md` (bridge_deals_db v2.1,
+  measurement only, no licence: nothing from it is copied here) and Rick's
+  rulings on it; the thresholds are calibrated on 100,000 random deals,
+  not quoted.
+- **2026-12-03, step 5 against BEN:** the 10,000-board match above
+  (BEN 0.9.0.5, GIB-BBO config, through `probes/tools/match.py`), the
+  replay of its 67 double positions with `rbb call --batch` and BEN's
+  explanations as meanings, and 100,000 random deals scored by
+  `probes/tools/errors_diff.py --judge doubling`; the BEN re-check of A
+  (s6). The tightening (four with three of the top five, partner's
+  values) is standard practice, not yet cited; measured, dropped by Rick.
+- **2026-12-03, `last_artificial`:** Rick's approval of the engine term
+  (2026-12-03); the replay of the s5 and s6 step 5 double positions with
+  `rbb call --batch` and BEN's explanations as meanings, and 100,000
+  random deals scored by `probes/tools/errors_diff.py --judge doubling`
+  (tables above). That a new suit under the agreed suit's game is a cue
+  bid or a try is standard practice, not yet cited.

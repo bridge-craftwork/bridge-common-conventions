@@ -19,6 +19,17 @@ module base "Natural opening bids"
   # but a forcing 1C card keeps 2C until 1C is built, strong-openings.bid)
   param  forcing_2c = general.forcing_opening_2c default true
   param  forcing_1c = general.forcing_opening_1c default false
+  # light openings in third and fourth seat (off: the normal floor in every seat)
+  param  light34 = general.third_fourth_light default false
+
+# Light third- and fourth-seat openings (`general.third_fourth_light`):
+# below the normal floor, 10-11 HCP, in a five-card major. Third seat:
+# a good suit (two of the top three honours), worth asking partner to
+# lead. Fourth seat: the rule of 15 (HCP plus spades). The suit is the
+# one the normal rules choose; only the strength floor changes. Partner,
+# a passed hand, reads the opening from 10 HCP. Light minor openings
+# were measured and lost (base.notes.md), so they keep the normal floor.
+define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
 
 # An opening needs 12 total points: HCP plus one for each card beyond four
 # in every suit (12 flat, 11 with a five-card suit, 10 with a six-card one).
@@ -33,30 +44,35 @@ module base "Natural opening bids"
 # major with the ace-king, or a side four-card major with an honour), and
 # then, with the side major, only with two aces or kings among its honours
 # (controls 3+, or two kings). Six clubs and ten HCP pass.
+# A one-level opening tops out at 21 HCP and 22 declarer points: with
+# more the hand opens 2♣ (strong-openings.bid; Rick 2026-11-25: five
+# spades and 25 declarer points would almost always open 2♣; GIB's 1♠ is
+# 12-22 total points). `hcp<=18` keeps the freak hands that reach 23 on
+# length alone at the one level.
 when opening
   1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5
+      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5
       when  style is standard
   1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5
+      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5
       when  style is standard
   1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5)
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5)
       when  style is standard
   1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5)
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5)
       when  style is standard
   1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
   1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
   1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
   1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5), hcp>=11 | C<=5
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=21 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5), hcp>=11 | C<=5
       when  style is not standard
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
@@ -66,9 +82,16 @@ when opening
       when  style is not standard
       priority -10
 
-# Third seat may open light with a good four-card major; fourth seat opens
-# by the rule of 15 (HCP plus spade length), and passes otherwise.
-when opening, seat=3
+# Third seat may open light with a good four-card major. Fourth seat: a
+# hand that meets the normal floor (12 total points, `min_open`) opens as
+# in any seat; the rule of 15 (HCP plus spade length) only decides the
+# borderline hands below it (Larry Cohen, "Rule of 15 and CRIFS"; Rick
+# 2026-12-04: a 10k BEN match lost 83 IMPs on 25 boards where this rule
+# passed a normal opening). Below the floor a hand still passes, unless
+# `general.third_fourth_light` opens it by the same rule (light_open).
+# gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
+# the light four-card major is off (settings/styles.md).
+when opening, seat=3, style is not gib
   1S  "Major opening: 4+ good spades, 10-11 HCP"
       shows S>=4, hcp=10..11, quality(S)>=good
   1H  "Major opening: 4+ good hearts, 10-11 HCP"
@@ -76,7 +99,7 @@ when opening, seat=3
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"
       shows hcp<=14
-      when  hcp + S <= 14
+      when  hcp + S <= 14, hcp+length_points<=min_open-1
       priority 1
 
 # Once our side has bid game, a player with nothing more to add passes.

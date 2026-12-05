@@ -532,10 +532,11 @@ definitions were hints only: the rules follow the sources below.
   +2 everywhere +93 IMPs on 107 boards (halves +45/+48), +2 only
   vulnerable +72 on 58 (halves +24/+48); the non-vulnerable step
   between them +21 (halves +21/0). Distance from par +166 beside it.
-  Balancing after their raise, (1x) P (2x) P (P) 2NT, the same as the
-  direct 2NT over the raise (standard practice, not yet cited: Bridge
-  Bum's "not Unusual" balancing 2NT is over a weak two, not over a
-  raise). Above the takeout double with 15+ (overcalls.bid): the
+  Balancing after their raise, (1x) P (2x) P (P) 2NT, was the same as
+  the direct 2NT over the raise; since 2026-11-26 it is the balancing
+  seat's own (balancing.bid, "Over their fit"): five-four or better,
+  9+ total points, on every card, since the balancer passed the opening
+  where a five-five would have bid 2NT. Above the takeout double with 15+ (overcalls.bid): the
   five-five is the exact description, and the Unusual 2NT has no upper
   limit (BBA).
 - **Sandwich seat with a 1NT two-suiter on**: with the Sandwich 1NT
@@ -586,6 +587,50 @@ Open questions (not written):
 - (3M) X (4M) 4NT, after partner's takeout double: advancer's two-suiter
   (Brill), a different module (advances), not written.
 - BBA's passed-hand 2NT in the sandwich seat with six-five (above).
+
+## The cue bid after their 1NT response (2026-11-26)
+
+(1x) P (1N) 2x is Michaels, as the direct cue bid: over a minor both
+majors, over a major the other major and a minor, with 12-17 HCP at
+either strength setting. GIB's tree agrees on the meaning
+("Michaels -- 5+ !H; 9+ total points" over 1♠ P 1NT; both majors over
+1♣/1♦ P 1NT), with a floor of 9 total points. On the 100,000 random
+deals (overcalls.notes.md, "After their 1NT response") the cue bids
+under 12 HCP cost the bidding side 43 IMPs of contract errors over 60
+boards and those with 12+ gained 13 over 33, so the floor is 12 HCP
+here. The named auctions `michaels_1m`, `michaels_1h`,
+`michaels_1s`, `michaels_1maj` and `michaels_1x` (their opening, or
+their opening and the 1NT response) start every
+advancer and rebid context, so the continuations are the direct cue
+bid's (standard practice, not yet cited).
+
+Not written: the opening side's answer to it. Opener's rebids after
+1♠ P 1NT (2♠) are base/rebids.bid's generic rebids over interference;
+the "Our side, when they make a two-suited overcall" rules are for the
+direct cue bid only.
+
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+Opener's 4M over the competitive raise (17+) and his accept of the cue-bid
+limit raise (14+; also Jordan's 2NT, which sets the same ask) count HCP
+plus length; the numbers stayed.
+
+## Michaels in the pass-out seat (call grid, 2026-11-28)
+
+(1x) P (P) 2x is the same two-suiter as the direct cue bid, 10-17 total
+points (a little lighter: partner passed with something). The
+`michaels_1*` auction names now include (1x) P (P), so advancer and the
+cue bidder go on as after the direct cue bid. GIB "Michaels -- 5+ !H;
+5+ !S; 9+ total points; forcing"; Brill "MichaelsCuebidMinor: 5-5 in
+Majors".
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): counted with the pass-out seat in balancing.notes.md (+138 over 438 boards).
+
+## Call-grid holes (2026-12-02)
+
+Over their Michaels of our minor, 2S, the cue in their higher major, shows five of the other minor, 12+, forcing. The natural call stays below that. Opener then supports, shows both majors with 2NT, or rebids the minor. GIB's tree at 1C-2C-2S and 1D-2D-2S: "Constructive, 4th suit", 5+, 10+. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
 ## Sources
 
@@ -672,3 +717,6 @@ Open questions (not written):
   five-five strength is ours.
 - **Brill's convention files** (2026-10-30 gap list): where Rusty had no
   rule; hints, not copied.
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- The Michaels cue bid after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree (`gib_tree.py show 1S-P-1N`, 1C-P-1N) shows it as Michaels.
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).

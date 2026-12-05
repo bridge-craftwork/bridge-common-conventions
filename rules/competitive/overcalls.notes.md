@@ -154,6 +154,82 @@ are weak (CLAUDE.md: our engine plays both sides). Worst context
 gain and look at the opener's side's penalty doubles, or tighten the
 one-level overcall here?
 
+## After their 1NT response: (1x) P (1N) (2026-11-26)
+
+Rick, 2026-11-26: "rules for this position should sit high in our
+to-do queue". The fourth hand after (1x) P (1N) had no overcall or
+double, only the Unusual 2NT (two-suited-overcalls.bid), so it passed
+everything else. Responder's 1NT limits their side and denies a fit,
+so the seat competes, but more soundly than the sandwich seat: the
+hand behind responder defends 1NT well, and partner, who passed over
+the opening, has little.
+
+| call | shows |
+|---|---|
+| 2 of a new suit | six or more (a good suit or six), 11-18 HCP; or five with 16-18 |
+| 3 of a new suit | seven cards, 4-10 HCP, a good suit vulnerable (`overcalls.jump = weak`) |
+| X over 1♥/1♠ | four of the other major, three of each minor, a singleton or void in theirs, 12+ |
+| X over 1♣/1♦ | four-four in the majors, a singleton or void in theirs, 12+ |
+| 2 of their suit | Michaels, 12-17 HCP (two-suited-overcalls.bid) |
+| 2NT | the Unusual 2NT (unchanged) |
+| Pass | read as at most 18 total points; a stronger hand with no call passes unread |
+
+Advancing (advances.bid): the raise of the overcall to three with four
+trumps and 6+ or three and 9+; the answers to the double as from the
+sandwich seat (the longer unbid suit, a jump with four and 9-11, a
+forced three-card answer), and a pass of the double to defend 1NT
+doubled with 9+ balanced and their suit held.
+
+**Measured** on the 100,000 random deals (`.rbb-cache/random`,
+Random_Pavlicek_21GF: NS 21GF-DEFAULT, EW 21GF-GIB), `compare --rules
+<pack> --rules-at bottom-review` against the working tree, judged by
+`errors_diff.py` (the acting side's contract errors).
+
+First version (the sandwich seat's values: five-card overcalls from 12
+HCP; the double also on balanced hands with a doubleton or three in
+their suit, or three-card support with 15+; Michaels with the direct
+cue bid's 9+ total points): 615 boards changed, the actor's contract
+errors **-407** (halves -170 / -237), distance from par -140, DD IMPs
+to the actor +550 (nobody doubled the light overcalls). By hand: the
+five-card overcalls with 12-15 HCP -204 over 125 boards (six-card ones
++15 over 182); doubles on balanced hands -168 over 99, with a singleton
+or void +18 over 38; Michaels under 12 HCP -43 over 60, 12+ +13 over 33.
+
+Tightened to the table above: 336 boards changed, the actor's contract
+errors **+27** (halves +14 / +13, agree), all errors +152, distance from
+par +112, DD IMPs to the actor +536. The worst remaining contexts are
+small (1♦ P 1NT 2♥ -21 over 17 boards).
+
+Tripwire (`compare --limit 50`, Basic_Overcall, Michaels_Cuebid,
+Michaels_and_Unusual, Balancing, Competitive_Doubles,
+After_Partner_Overcalls, Basic_Takeout_Double,
+Dealing_with_Overcalls_Weak, Minor_Suit_Opener_Balanced_Response; 450
+boards, first version): no auction changed (seven boards reach the
+position, all passes); the tightened rules act on fewer hands still.
+
+GIB's tree (`gib_tree.py show 1S-P-1N`, 1H-P-1N, 1D-P-1N, 1C-P-1N,
+1S-P-1N-D-P, 1C-P-1N-D-P, 1S-P-1N-2H-P; 21GF-GIB) agrees on every call's
+kind. Differences, kept:
+- the two-level overcall: GIB 13-18 total points ("rebiddable"); ours
+  needs six cards, or five with 16+ HCP (the measurement above);
+- the double over a major: GIB 4+ in the other major and 2- in theirs,
+  13+ total points; ours wants a singleton or void. Over a minor GIB
+  says only 13+; ours promises four-four majors and shortness;
+- Michaels: GIB 9+ total points; ours 12-17 HCP;
+- the pass: GIB 16- over a major, 20- over a minor; ours 18 for both;
+- the weak jumps' floor: ours 7 declarer points (4 HCP), GIB 3;
+- advancer: GIB raises 2♥ to 3♥ with three and 8-10 total points (ours
+  three and 9+, or four and 6+); GIB's 2NT and cue bid of opener's suit
+  after the double are not written here.
+
+Open (for Rick): GIB and the books double and overcall lighter here;
+the random deals say our engine's light actions lose, by the actor's
+contract errors (the opponents do not double them, so DD IMPs favour
+acting). The tightened version is the measured one.
+
+Sources: standard practice, not yet cited, for the calls; the values
+from the measurement above; GIB's tree for the ranges it states.
+
 ## Probed over 1C (2026-09-25, `probes/overcall-1C.toml`)
 
 2,500 hands with a five-card or longer suit and 5-17 HCP over 1C
@@ -383,9 +459,87 @@ Not written: four of a suit over the raise, the cue of a raised major
 6-6 hand after 2NT-3NT (the board's second pass; once it bids 3C at its
 first turn that pass does not arise).
 
+## Tops on the passes (Rick, GIB tree, 2026-11-25)
+
+How a top on a catch-all pass is written (2026-11-25): the pass
+that partner reads carries the top in its `shows`, and a second pass
+for the same call, one priority lower and with no top, takes any hand
+over it that has no other call. Partner reads only the higher rule (a
+lower-priority rule for the same call is a fallback and does not widen
+the meaning, docs/LANGUAGE.md section 8), so no hand is left without a
+call and no call changes; only the reading does. This is the
+description narrower than the licence (BIDDING-MODEL 3.6). The cost:
+such a pass shows up in compare's "calls read as a higher rule than
+chose them".
+
+- Direct seat (1x) P: `hcp<=one_max` and now `hcp+length_points<=one_max`
+  (GIB: 16- total points; ours read 0-20 declarer points). 43,991
+  call-boards with a points difference, now none.
+- Sandwich seat (1x) P (1y) P: 20 (GIB 20-), 7,981 -> 0.
+- Over their raise, (1x) P (2x) P: one_max, 16 (GIB 16-), 1,203 -> 0;
+  over the jump raise 20 (GIB 20-), 993 -> 0.
+
+## The one-level overcall's HCP floor (Rick, GIB tree, 2026-11-25)
+
+The one-level overcalls (direct and sandwich seat) show `hcp>=one_min-1`
+(7) besides the 8 total points. Before, 8 total points let partner read
+the overcall from 4 HCP (a long suit and nothing else), where GIB's
+tree says 8-17 HCP, 9-19 total points (10,509 call-boards on agreed
+paths, 21GF-GIB). A five-card overcall needs 7 HCP anyway; the
+six-card suit with 6 HCP now makes a weak jump overcall
+(KQJ954.32.432.32 over 1♦: 2♠). Our total-points floor stays a point
+under GIB's (Rick's 8, BBA's Basic-Bridge meaning).
+
+## Advancer over their new suit after our 1NT overcall (Brill gaps, 2026-11-27)
+
+`(1x) 1N (2y)`: no rule existed, so partner's natural 2♠ over 1♣ 1NT 2♥
+was read as nothing and the overcaller could not compete. As over their
+raise: a five-card suit at the two level to play (8 or less), 3NT with 9+
+and their suit held, else pass.
+
+## Call-grid holes (2026-12-02)
+
+(1m) 3m: a natural jump overcall in their minor, a good seven-card suit, 4-10 HCP. GIB: "Aggressive weak jump overcall, 7+, 10- HCP"; Brill's 1Mi rule set: Preemptive. Their 1m may be three cards. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
+## Lighter overcall floors, measured (rebalance step 3, 2026-12-03)
+
+Card fields, default unchanged (Rick decides on style). Acting side's
+contract errors, 100k random deals: `overcalls.one_level_min=7` -170
+(halves -40 / -130), doubling -117; `=6` -406 (-125 / -281), doubling
+-195; `overcalls.two_level_min=11` -360 (-222 / -138), par -792; `=10`
+-949 (-526 / -423), par -1,304. Every lighter floor lost.
+
+## Overcalls over 1m against BEN, and a dropped jump-overcall change (2026-12-04/05)
+
+**Finding.** In a 10,000-board BEN match (s7), 338 boards where we passed
+over 1C/1D and BEN acted cost -379 IMPs, but by the acting side's errors
+our pass was the better call (BEN's contract errors after acting 473,
+ours after passing 356). The IMPs go at the other table: our opening
+side's judgment facing BEN's light overcall.
+
+**Tried.** On 100,000 random deals: a 1-level major overcall on one top
+honour and 10+ lost -162 (both halves), confirming the suit rule; the
+vulnerable preempt floor applied to weak jump overcalls was flat (-9);
+restricted to jumps over their major (branch `overcalls-1m`, b4ed321)
+it scored +54 (post hoc).
+
+**Dropped (Rick, 2026-12-05, decisions group 3c).** It was to become a
+robot-card setting only if a BEN check confirmed it. The paired check
+(b4ed321 against f7bc07a) gave -0.003 IMPs a board (95% -0.006 .. +0.001;
+9 boards, -29), so nothing was merged. The branch stays for the record.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
 - Brill daily 2026-10-20, board 4 (the field's calls over 1C P 2C);
   the overcalls over a raise: standard practice, not yet cited;
   the three-level minimum from the tripwire above.
+- GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- GIB's tree (as above) and Rick 2026-11-25: the HCP floor in "The one-level overcall's HCP floor".
+- The fourth seat after (1x) P (1N) (2026-11-26): standard practice, not yet cited, for the calls; their values from the random-deal measurement in that section (Random_Pavlicek_21GF, errors_diff.py); GIB's tree (`probes/tools/gib_tree.py show 1S-P-1N` and the others named there) for its ranges and differences.
+- Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
+- **2026-12-05, overcalls over 1m:** the s7 BEN match (BEN 0.9.0.5, GIB-BBO
+  config, `probes/tools/match.py`), 100,000 random deals scored by
+  `probes/tools/errors_diff.py`, and the paired BEN check of b4ed321; Rick's
+  ruling 3c.

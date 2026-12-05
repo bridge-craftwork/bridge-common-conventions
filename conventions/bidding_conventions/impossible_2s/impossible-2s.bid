@@ -15,6 +15,7 @@ module impossible-2s "Impossible 2♠"
   convention  bidding_conventions/impossible_2s
   needs  responder-rebids
   skill  bidding_conventions/impossible_2s
+  param  system = general.system   # `brill`: five of the minor (below)
 
 # ── Responder: the good raise ────────────────────────────────────────
 # Our 1NT is 6-10 HCP, so the raise to 3m (9-10 points) is the courtesy
@@ -27,6 +28,9 @@ module impossible-2s "Impossible 2♠"
 after 1H (P) 1N (P) 2m (P)
   2S  "Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points"  alert
       shows m>=4, H<=2, points>=11
+      # The Brill card (Brill's /explain 2026-12-02: "Impossible 2S, 5+
+      # clubs, max"): five or more of the minor.
+      shows m>=5 | system is not brill
       sets  trump=m, forcing=round
       artificial
       priority 1

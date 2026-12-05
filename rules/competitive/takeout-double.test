@@ -22,7 +22,9 @@ N KJ54.Q72.Q93.T87          | 1S X P  | 1N     | 9 total points, balanced, a spa
 # The doubler's rebid: a minimum passes, 18+ bids on.
 S AJ82.4.KQ63.K872          | 1H X P 1S P | P  | a minimum double has said its piece
 S AKQ765.A4.KQ3.A2          | 1H X P 1S P | 4S | 20 HCP and six spades: raise to game
-S J73.A5.AQ87.AQJ2          | 1C X P 1H 2C | 2N | 18 balanced, clubs stopped: 2NT over their raise too (BBA)
+# Notrump after the double is a power double: above a 1NT overcall, 19-21
+# (Rick 2026-11-25); 18 balanced with clubs stopped overcalls 1NT instead.
+S K73.A5.AQ87.AQJ2          | 1C X P 1H 2C | 2N | 19 balanced, clubs stopped: the power double's 2NT over their raise
 
 # Advancer when RHO does not pass: the double is no longer forcing.
 N 76532.Q84.T54.32          | 1D X 1H | P      | 3 HCP: no free bid
@@ -31,7 +33,9 @@ N KQ5.Q84.T54.T932          | 1D X 1H | P      | no suit and no stopper: pass
 N K32.QJ54.A97.KT7          | 1D X 1H | 2D     | 15 HCP: the cue bid
 N QJT2.75.JT62.932          | 1D X XX | 1S     | partner still wants a suit
 N 76532.Q84.T54.32          | 1D X 2D | P      | their raise ends the force: 3 HCP passes (2026-09-27)
-N QJ32.K84.T54.932          | 1H X 2H | P      | four spades and 6 HCP: not a free bid at the two level
+# The double is read as three or more spades now (Rick 2026-11-25, BIDDING-MODEL
+# 3.6), so four spades opposite compete at two; GIB's tree: 2S here is 4+ spades, 6-12.
+N QJ32.K84.T54.932          | 1H X 2H | 2S     | four spades and 6 HCP opposite three or more: competes (GIB)
 
 # ── The doubler after their responder bid and opener rebid (2026-09-25)
 card    Basic-Bridge
@@ -82,3 +86,73 @@ dealer  E
 vul     All
 S AJ9.84.K876.AJ65      | 1H X P 2H 3H                         | 4C     | four-card minors up the line
 N K8752.7.AJ3.K742      | 1H X P 2H 3H 4C P                    | 4S     | five spades opposite the double's three: game in the fit
+
+# ── The doubler in the pass-out seat after their new suit (Rick,
+# 2026-11-27): takeout again with the two unbid suits and extras, a
+# five-card suit or notrump as a power double, else pass.
+card    21GF-GIB
+dealer  N
+vul     None
+S QJ86.QJ.AKQJ5.K9          | P 1C X 2H P P   | X    | the board (Brill daily 2026-11-26, 1): 20 total points, spades and diamonds
+card    Basic-Bridge vs_to_double.jump_shift=weak
+dealer  E
+vul     None
+S QJ86.QJ.AKQJ5.K9          | 1C X 2H P P     | X    | the same over a weak jump shift
+S AQ86.K54.AKJ3.72          | 1C X 1H P P     | X    | 18 HCP, four spades and four diamonds: takeout of the other two
+S AQ86.K5.AKJ32.72          | 1C X 3H P P     | P    | 18 total points over their jump to three: two short of the double there
+S AQ86.K5.AKJ32.72          | 1C X 2H P P     | X    | the same at the two level doubles
+S KQ8.J54.AKJ3.Q72          | 1C X 2H P P     | P    | 16 HCP, three spades: no extras to double again
+S KJ82.Q54.AQ63.72          | 1C X 1H P P     | P    | a minimum double has said its piece
+S AKQJ54.A4.KQ3.98         | 1C X 2H P P     | 2S   | 19 HCP and six spades: the power double's suit
+S KQ8.AJ54.K4.AQJ2          | 1D X 1S P P     | 1N   | 20 balanced, spades stopped: notrump, not the double
+# Advancer answers the second double: the longer unbid suit, a jump with
+# 8+ total points, a pass with five of responder's suit.
+N 9643.85.T872.Q64          | 1C X 2H P P X P | 2S   | four-four: the major
+N 8643.5.KT872.Q64          | 1C X 2H P P X P | 3D   | five diamonds, four spades: the longer
+N K864.52.Q972.K64          | 1C X 2H P P X P | 3S   | 8 HCP and four spades: jump
+N 74.KJT98.T52.J43          | 1C X 2H P P X P | P    | five hearts: penalty
+
+# The doubler again (Brill gaps F4, 2026-11-27)
+card    21GF-GIB
+vul     None
+dealer  W
+S KJ3.QT.AKQ8432.Q         | P P 1H X 2H P P        | 3D   | seven diamonds and 17 after their raise (2026-11-07 MP-strong b8)
+dealer  N
+S AQ6.T84.AJ.AKJT6         | P 1H X 2H P P          | 3C   | five clubs and 19 (2026-11-05 IMP-strong b1)
+dealer  N
+S AQ6.T84.Q2.AKJT6         | P 1H X 2H P P          | P    | five clubs and 16: pass
+dealer  N
+S A.AKQ98765.K.J87         | P 1C X P 2D P          | 4H   | nine hearts opposite the jump advance: game (2026-11-20 MP-strong b5)
+dealer  N
+S A2.AKQ98.K4.J876         | P 1C X P 2D P          | 2H   | five hearts opposite the jump: the cheapest
+
+# Both majors over a minor, a doubleton in the other minor (Rick, 2026-11-28)
+dealer  N
+S AJ32.AQ86.42.Q87         | P 1C                   | X    | four-four in the majors, two diamonds (Brill field 12 of 21)
+S KQ32.AJ86.Q87.42         | P 1D                   | X    | four-four in the majors, two clubs
+S AJ32.AQ8.42.Q876         | P 1C                   | P    | one major only and two diamonds: no takeout shape
+
+# A redouble of our takeout double of their two suits (doubling queue,
+# 2026-11-30): advancer names a four-card unbid suit, else the doubler runs.
+dealer  N
+vul     None
+E J974.987.964.QT3      | 1C P 1H X XX          | 1S  | four spades, however weak
+E 987.98765.976.QT     | 1C P 1H X XX          | P   | no four-card unbid suit
+W A762.Q.KJ75.A862      | 1C P 1H X XX P P      | 2D  | the doubler runs to his cheapest unbid four-card suit
+
+# ── The double of their limit raise is takeout (brill-conv, 2026-12-02) ──
+card    Brill
+dealer  N
+W 5.AJ75.KQ82.AK52      | 1S P 3S               | X      | 16, short spades, the other three suits
+E 5.AJ75.KQ82.AK52      | 1S P 3S P P           | X      | in the pass-out seat too
+E 873.KQ63.J97.963      | 1S P 3S X P           | 4H     | advancer bids his major
+
+# Over a major, three of theirs doubles only from 15 (rebalance step 3,
+# 2026-12-02; the BEN match, takeout-double:45).
+card    21GF-GIB
+dealer  N
+vul     None
+E A72.J62.K874.KJ5       | 1S               | P  | 12 HCP with three spades: pass
+E AQT8.A76.K93.875       | 1S               | P  | 13 HCP with four spades: pass
+E J87.QJ4.A853.AQ5       | 1S               | P  | 14 HCP with three spades: pass (floors 14 and 13 lost, 2026-12-03)
+E 763.AK7.KJ93.AJ5       | 1S               | X  | 16 HCP, no spade stopper: the double

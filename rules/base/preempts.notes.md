@@ -388,6 +388,162 @@ contract errors improved by 29 IMPs, and the two halves agree
 1♠/1♥→2♠/2♥ on 10-11 HCP 0. The advances.bid 2NT change in the same
 commit moved no corpus board.
 
+## Weak twos are read with no side void (Rick, GIB tree, 2026-11-25)
+
+Rick: the description is normal shape even where the licence is wider
+(BIDDING-MODEL 3.6). The default-style weak twos in first and second
+seat, and the third-seat ones, are read with one to four cards in each
+side suit (third seat: 1-3 in a side major); the rules that bid still
+open a hand with a side void. GIB's tree: 1-3 or 1-4 in each side suit.
+Side-suit minima wide: 5,341 call-boards (2♦ 2♥ 2♠), now none; left
+are the maxima, 4 against GIB's 3, our default style's four small in
+a side major (2026-09-24).
+
+How it is written: a second rule for the same call, never chosen
+(`when bare(C), !bare(C)`: no hand meets it, and a reader cannot judge
+it, so it stays possible when the call is read), one priority above the
+rule that bids. Partner reads the call by the higher rule alone
+(docs/LANGUAGE.md section 8), so the description narrows and no call
+changes (BIDDING-MODEL 3.6; the idiom of rkcb-1430.bid). The cost: these
+calls count in compare's "calls read as a higher rule than chose them".
+
+## The gib style (Rick, 2026-11-26)
+
+`general.style=gib` plays GIB's weak two in first and second seat: no
+side four-card suit but clubs (2♦: ♥ and ♠ 1-3; 2♥: ♦ and ♠ 1-3; 2♠: ♦
+and ♥ 1-3; clubs 1-4), read with that shape. The rest is the default's
+(the top at 10, the ace clause, a good suit vulnerable). GIB's tree at
+the opening and after one pass, 2026-11-25. Third seat is unchanged
+(not seen in the comparison). settings/styles.md lists every style item.
+
+## Responder's new suits, 3NT and the other major (call grid, 2026-11-28)
+
+Over a three-level preempt responder had no new suit, no 3NT over a major
+and no other major to play; over 4C/4D (not Namyats) not even a rule for
+the pass. Added (GIB's tree and Brill's rule sets define them all):
+- over 3C/3D a new suit, over 3H the 3S: natural, forcing, 5+ and **15+
+  HCP**; 3NT over 3H/3S: to play, **15+**, at most a singleton in
+  partner's suit, the side suits stopped, no six-card other major. Both
+  floors are common values set on Rick's ruling (2026-11-28). Random deals
+  lost at them because of our follow-ups (the preempter's answer and
+  responder's next call), to be fixed in the higher-level rebalance: the
+  3m new suits about 200 IMPs at 15 (about even at 17), 3NT 124 IMPs at
+  15 (about even at 18);
+- 3S-4H and 3H-4S: to play with six cards and 13+ (standard; a seven-card
+  3S-4H was tried and is not used: its 46-IMP loss is the same follow-up
+  problem);
+- 3M-4C/4D: natural, forcing, 6+ and 17+ (rare);
+- the preempter raises a new suit with three or a doubleton honour, else
+  rebids the suit; over 3m-3M-4m responder bids 4M with six, 5m with 17+,
+  or passes;
+- over 4C/4D: 4H/4S to play (six, 13+, two at most in partner's suit),
+  five of the minor with three and 14+ (two and 17+), otherwise pass.
+- 3C-4D and 3D-4C stay undefined (Rick, 2026-11-28). GIB and Brill play
+  them as natural and forcing; some partnerships play them as Kickback or
+  Redwood, keycard in the preempter's minor. No Brill robot bid them in
+  the field data.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
+
+## The other minor at the four level (grid round, 2026-12-02)
+
+3♣–4♦: six diamonds, 19+ (the cheaper 3♦ is the natural force from 15). 3♦–4♣: six clubs, 17+. Both forcing; the preempter raises with three, else rebids his suit. Both rank ahead of the minor game.
+
+## Vulnerable preempts on one top honour (2026-12-03)
+
+**Finding.** A 10,000-board match against BEN (rusty-bidding-bot
+`.rbb-cache/match/s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k/`,
+our 21GF-GIB card, which plays the default style) had 203 boards where
+we passed in first or second seat (base.bid "No opening bid") and BEN
+opened a weak two or a three-level preempt: −480 IMPs. What stopped
+them: **vulnerable with less than a good suit** (two of A K Q, or three of
+the top five) on 155 boards, −410 (126 two-level, 29 three-level); a
+side four-card suit the style excludes on most of the rest (a side
+diamond under the gib-shaped description, a side major beside a seven-card
+minor); a seven-card suit BEN opens at the two level (13), 3♣ on six
+clubs and four diamonds (11, the `bba` style's treatment), fewer than
+4 HCP (13). Almost every vulnerable hand held exactly one of A K Q.
+
+**Fix.** Vulnerable, a weak two (default, `bba` and `gib` styles) and a
+three-level major preempt need a good suit **or one top honour with 6+
+HCP**. 4-5 HCP with one honour still passes, a three-level minor keeps
+the good suit, and `general.style = standard` keeps Rick's 2026-09-22
+guidance unchanged. Rick approved fixing the passes (2026-12-03).
+
+**Measured** on 100,000 random deals (Random_Pavlicek_21GF, NS 21GF-DEFAULT,
+EW 21GF-GIB, `errors_diff.py`, base dd73167):
+
+| Variant | Boards | VERDICT: actor's contract errors | halves | distance from par | actor doubling errors | side IMPs to actor |
+|---|---|---|---|---|---|---|
+| V1: vulnerable, one top honour (any HCP, all suits) | 2,022 | −104 | −161 / +57 | −1,368 | −242 | +2,097 |
+| V2 (adopted): one top honour and 6+ HCP; minors at three keep a good suit | 1,475 | **+241** | +42 / +199 | −843 | −280 | +1,565 |
+
+V1 lost on the 4-5 HCP weak twos in diamonds and hearts (2♦ −162, 2♥
+−142 on the actor's contract errors) and on the three-level minors (−77);
+the majors and the 6+ HCP hands gained. V2 drops those. The 10-HCP
+hands that used to open one of the suit and now open a weak two gain
+(+126, 217 boards). Distance from par and the opponents' errors move
+the other way: the preempt makes the other side (our own engine)
+misjudge, which the actor-only verdict does not count; the actor's own
+doubling errors rise (−280) and are a question for the doubling work, not
+for this call.
+
+**Not changed** (left for Rick or other work): the 5♣/5♦ openings on
+eight-card minors where BEN opens 4m (21 boards, −113 in the match):
+21GF-GIB plays Namyats, so 4♣/4♦ are taken, and 21GF-DEFAULT has no
+natural four-level minor opening at all; third-seat rows (base.bid,
+another branch's work); side four-card suits; seven-card weak twos.
+
+## A card setting: `preempts.vul_one_honour` (Rick, 2026-12-05)
+
+Rick ruled (decisions group 3b) that the one-honour floor of 2026-12-03
+is a card agreement, not the default: `preempts.vul_one_honour` (bool,
+default **off**). Off, a vulnerable weak two and a vulnerable three-level
+preempt need a good suit again (two of A K Q, or three of the top five),
+as in the 2026-09-22 guidance; the default and textbook cards play that.
+On, one of A K Q with 6+ HCP also does, in the weak twos (default, `bba`
+and `gib` styles) and the three-level majors; a three-level minor keeps
+the good suit and `general.style = standard` ignores the field. The field
+is **on for the Brill, BEN and 21GF-GIB cards** (rusty-bidding-bot
+`cards/json/`: `Brill.json`, and `21GF-GIB.json` and `BEN-GIB-BBO.json`,
+the `.bbsa` cards as JSON with the field, since no `.bbsa` key carries
+it). The rules read it as `vul1`, one more part in each one-honour
+alternative (`(vul1, quality(x)>=fair, hcp>=6)`), so a card with it on
+bids exactly as at bba8707.
+
+A comparison that reads the cards from Practice-Bidding-Scenarios'
+`bbsa/` (`rbb compare`, which imports the `.bbsa` and not our JSON) plays
+21GF-GIB with the field off unless it is set:
+`--set ew:preempts.vul_one_honour=true` for the random deals' East-West.
+
+**Checked** (rbb e453958, against bba8707): `bid test` 3,840 cases pass.
+100,000 random deals (Random_Pavlicek_21GF, NS 21GF-DEFAULT, EW 21GF-GIB
+with `--set ew:preempts.vul_one_honour=true`): East-West makes no first
+differing call; 729 boards change, every one at North-South's opening in
+first to third seat, vulnerable, where bba8707 opened 2♦ (186), 2♥ (239),
+2♠ (211), 3♥ (46) or 3♠ (47) and the default now passes or opens one.
+Twenty-three preempt and weak-two scenarios (11,500 boards) with the field
+on for both sides: identical; the 21GF-GIB and Brill cards
+(`cards/json/`) bidding all four seats of the same deals: identical. The
+10,000-board BEN match (Pavlicek from record 5,000,000, `card=21GF-GIB`
+with meanings; run `vulpre-new-meanings-vs-ben-pavlicek-5000000-10k`):
+every auction as in run `s8-open4bba8707` (−1.193 IMPs a board, the same).
+Complexity: no rule, priority line or `|` alternative added (102 rules,
+49 priority lines, 114 `|`); one `param` and 16 condition parts
+(`vul1` in each one-honour alternative).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -398,7 +554,11 @@ commit moved no corpus board.
   to 10 HCP, 2026-09-23; the default opens weak twos as BBA does, with
   the previous default kept as the `standard` treatment, 2026-09-24;
   fourth-seat two-bids 12-15 total points ("would open 1x and rebid
-  2x"), 2026-11-09.
+  2x"), 2026-11-09; vulnerable weak twos and major preempts on one top
+  honour with 6+ HCP, approved as a rule fix 2026-12-03 (the section of
+  that date; standard practice varies, BEN opens these hands), made a
+  card setting, off by default and on for the Brill, BEN and 21GF-GIB
+  cards, 2026-12-05 (decisions group 3b; the section of that date).
 - **Brill field PBNs** (`.rbb-cache/brill/`, 2026-10-22 to 11-08): the
   other entrants' openings on our fourth-seat hands, 2026-11-09.
 - **Book practice:** the rule of 15 and the rule of 20 (measured and not
@@ -418,3 +578,7 @@ commit moved no corpus board.
   on vulnerability.
 - **Where we differ:** "Accepted differences from BBA", and the default's
   departures listed at the end of "BBA treatment".
+- GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.

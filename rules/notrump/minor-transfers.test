@@ -47,3 +47,39 @@ S AK5.KJ72.Q94.QJ3      | 1NT P 3C P       | 3D     | completes
 N 5.K73.QJ9542.J83      | 1NT P 3C P 3D P  | P      | weak: play here
 N 5.K73.J83.QJ9542      | 1NT P            | 2S     | six clubs
 N Q82.K73.J83.K954      | 1NT P            | 2NT    | 2NT stays natural
+
+# Call-grid holes on the Brill card (2026-12-02).
+card    Brill
+dealer  N
+vul     None
+S 54.73.KQJ864.952          | 1NT 2C  | 3C | systems on over 2C: transfer to diamonds
+
+# Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
+card    Brill
+dealer  N
+S 5.K73.AQJ8642.42      | 1N P 3C P 3D P | 3S | six diamonds, a singleton spade, game values: splinter
+# ── Splinters after the transfer; the system over their 2C (brill-conv, 2026-12-02) ──
+card    Brill
+dealer  N
+S 5.K82.AQJ8642.53      | 1NT P 3C P 3D P       | 3S     | six diamonds, a singleton spade, game values (grid-unc's splinter)
+N AQ42.J75.A5.KQ72      | 1NT P 3C P 3D P 3S P  | 3NT    | spades stopped
+N 642.AK5.AK5.KQ72      | 1NT P 3C P 3D P 3S P  | 4D     | no spade stopper
+S 5.K82.53.AQJ8642      | 1NT P 2NT P 3C P      | 3S     | six clubs, a singleton spade
+S AQ2.K82.5.KJ8642      | 1NT P 2NT P 3C P      | 3D     | six clubs, a singleton diamond: the minor splinter
+N AQ42.KJ75.A5.K72      | 1NT P 2NT P 3C P 3D P | 3NT    | diamonds stopped
+S 5.K82.KQJ8642.53      | 1NT 2C                | 3C     | the transfer over their 2C
+S A5.K2.KQ86.QJ853      | 1NT 2C                | 2S     | Minor Suit Stayman over their 2C
+S KQ52.AJ84.5.K973      | 1NT 2C                | 3D     | the splinter over their 2C
+W 7.QJ9753.82.Q962      | 1D 1NT 2C             | 2H     | our 1NT overcall: their 2C leaves the natural calls (the system over their 2C is for our opening)
+
+# The bba style's slam hands (rebalance step 4, 2026-12-03): the
+# transfer also takes a shortness with game values and any 14+, then
+# splinters or tries for slam; opener accepts with a control bid.
+card    21GF-GIB
+dealer  W
+E AQJ.7.KQT8742.52      | 1N P                           | 3C     | 12 with a singleton heart: transfer, then splinter
+E KQ7.T2.65.AKJ954      | 1N P                           | 3N     | game values, no shortness: 3NT at once
+E AQ9.A64.KQJ762.4      | 1N P 3C P 3D P                 | 4D     | 16 and six diamonds: slam try
+W KJ5.KQ5.A83.QJ72      | 1N P 3C P 3D P 4D P            | 4H     | a fit, 16: accepts with a control bid
+W KJ5.KQJ5.83.AQJ7      | 1N P 3C P 3D P 4D P            | 5D     | a doubleton: declines
+W KJ5.KQ5.A83.QJ72      | 1N P 2S P 3C P 3H P            | 3N     | the splinter suit held

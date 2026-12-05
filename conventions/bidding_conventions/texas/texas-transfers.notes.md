@@ -218,6 +218,44 @@ field). A card with Texas off and the field on gets the same natural
 game bids: we read the field as a refinement of Texas, not as a second
 way to switch it on (decision, 2026-11-07; open for Rick).
 
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+The transferer (six or more) counts HCP plus length for the slam
+variants of Texas and for the keycard ask after the completion: `hcp+
+length_points>=33-partner.points.min`, the number unchanged (a 6-3-2-2
+hand counts the same either way). Test moved: 8.AQ9732.K94.AQ8 (15 HCP, a
+singleton: 17) transfers with 2♦ instead of Texas.
+
+## They bid over the transfer: the DSI double (Rick, 2026-11-28)
+
+`1NT (P) 4D (4S)`: the completion is no longer legal and opener had no
+rule. Rick: opener's double is DSI, cooperative, showing values;
+partner may pull with shape. Opener with three hearts and at most two
+spades bids 5H; otherwise doubles (`ask=dsi`). Responder bids 5H over
+the double with seven hearts or a spade void, else sits. Brill daily
+2026-11-01 MP board 7: KJ5.95.A75.AK963 passed 4S out; the double
+scores 50% more on the replay.
+
+Superseded the same day by GIB's treatment (Rick, 2026-11-28): GIB's
+tree at 1N-P-4D-4S reads opener's double as a penalty double, 15-17
+balanced, and its 5H the same; responder (1N-P-4D-4S-X-P) passes with
+six hearts, bids 5H with seven, 4NT Blackwood with 17+. So the double is
+now `ask=penalty`; the 5H split and responder's pull stay.
+
+Then DSI, penalty-ish (Rick, 2026-11-30): opener's double is `ask=dsi`.
+Opener bids 5H instead with length in partner's hearts beyond the two
+his notrump showed and little spade defence: four hearts (without four
+good spades), or three with two spades or fewer and under three quick
+tricks. Responder pulls with a seventh heart and no defence (two quick
+tricks or spade honours count as defence; a void alone no longer
+pulls).
+
+## Over the Brill card's 3NT opening (2026-12-02, brill-conv)
+
+Brill opens 3NT with 25-27 balanced and plays Texas over it ("Texas after 3N-P-4D", responses "Mandatory"). On the Brill card `texas_entry` includes 3NT (P), and any six-card major transfers opposite 25+ (the 1NT bands leave a gap between game-only and slam).
+
 ## Sources
 
 - **The convention:** Texas transfers (4♦/4♥ over 1NT). Standard
@@ -238,3 +276,11 @@ way to switch it on (decision, 2026-11-07; open for Rick).
   +985 IMPs).
 - **Where we differ:** with 8 HCP, 10-12 HCP and 13-17 HCP, and after a
   5♦ answer ("Accepted differences from BBA").
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- **Rick, 2026-11-28**: opener's DSI double after interference over
+  Texas (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`,
+  "Rick's rulings" 1); the 5H and pull conditions are standard practice,
+  not yet cited.
+- **Rick, 2026-11-30**: the Texas double is DSI; opener's 5H and
+  responder's pull weigh length beyond what was shown against defence.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

@@ -60,12 +60,25 @@ after 1x (1N)
   3D  "Preemptive: seven or more diamonds, 5-9 total points"
       shows D>=7, hcp+length_points>=5, hcp+length_points<=9
       when  x is not D
+  # The other major the same way (GIB's tree at 1H-1N-3S and 1S-1N-3H:
+  # 7+ cards, 8- HCP; Brill's Responses to 1Ma-1N; call grid,
+  # 2026-12-02). Partner's major is raised, not jumped over.
+  3H  "Preemptive: seven or more hearts, 5-9 total points"
+      shows H>=7, hcp+length_points>=5, hcp+length_points<=9
+      when  x is S
+  3S  "Preemptive: seven or more spades, 5-9 total points"
+      shows S>=7, hcp+length_points>=5, hcp+length_points<=9
+      when  x is H
 
   # No preemptive jump raise: BBA's 4M over their 1NT is a shapely 11
   # count, not a weak five-card raise, and jumping to game on a raise
   # this side of their 15-18 loses contracts.
 
-  P   "No suitable bid"  priority -10
+  # Read as at most 9 total points: 10+ doubles or bids a long suit
+  # (GIB: 8- HCP; Rick 2026-11-25). The fallback, not read, takes any
+  # hand the rules above leave out.
+  P   "No suitable bid"  shows hcp+length_points<=9  priority -10
+  P   "No suitable bid"  priority -20
 
 # Opener after partner's penalty double of their 1NT (2026-09-27, ticket
 # b160: no rule). With 10+ opposite and an opening here, the double is

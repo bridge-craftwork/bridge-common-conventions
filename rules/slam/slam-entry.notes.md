@@ -762,6 +762,71 @@ opener's 3x shortness (Jacoby_2N*, Splinters, Gavin_Strong_Splinter,
 DOPI_ROPI, Soloway, Tislevoll, ...); the bidding side's contract errors
 +24 (halves +7 / +17, agree), distance from par +16.
 
+## The notrump opener does not ask (Rick, 2026-11-28)
+
+`nt_opener_limited`: I opened, I have bid notrump naturally, and my
+shown HCP span three points or less, 21 at most (the 1NT and 2NT
+openings, the 1NT and 2NT rebids; not the 2C-2NT rebid). It is public,
+and it guards the general asks: rkcb-1430.bid's four 4NT blocks that
+choose (not the read-only one in competition), minorwood.bid and
+kickback.bid. Rick: "normally NT opener doesn't ask for keycards - their
+hand is so limited and responder's is not, so opener can cue bid but
+normally won't ask for keycards." It refines the 2026-11-24 ruling
+("the stronger hand asks"): with a limited opener, responder is the
+captain (2026-11-25). "Balanced" is not the test, because a 1NT opening
+may hold 5-4-2-2. Left alone: strong-openings.bid:222, a BBA-style rule
+for the 2C opener's 4NT after 2C-2M-2NT-3M, outside the definition.
+
+## The 2C opener's notrump rebids (Rick, 2026-11-28)
+
+Rick extended `nt_opener_limited` to the 2C opener's limited notrump
+rebids. The 21 HCP cap is gone, so the test is: I opened, bid notrump
+naturally, and my range spans three points or less. That covers
+2C-2D-2NT (22-23), 2C-2D-3NT (24-27 on 21GF, 24-25 on Brill) and
+2C-2NT-3NT (22). After a positive response (2C-2H-2NT, 2C-2S-2NT,
+2C-3C-3NT) opener's notrump reads 22-32, unlimited, so he may still ask.
+The 2C-2M-2NT-3M BBA-style 4NT (strong-openings.bid:222) is left as BBA
+plays it, under `general.style=bba` only.
+
+The 4NT asks inside the control dialogue (rkcb-1430.bid `asked
+control`, `answered control`) and Kickback's are guarded too, so
+responder asks.
+
+Measured on 100,000 random deals against the combined bottom-review
+(83c9b2b): the acting side's contract errors are -79 IMPs over 52
+boards (halves -70 / -9, agree), distance from par -72. The loss is
+opener's 4NT given up: 7 boards where opener now passes partner's 4S
+(-24), others where he signs off instead of asking. Kept as Rick's
+ruling; the follow-up (responder's asks after opener's control bids,
+and opener's moves above game) goes to the higher-level work.
+
+Tried and dropped: letting the notrump opener open the control-bid
+dialogue with every side suit covered (instead of 4NT). It cost another
+37 IMPs (-116 over 83 boards with it).
+
+## Rebalance step 4: slam entry (2026-12-03)
+
+Where our slams went missing on the 100k random deals (tools in
+`bcc-worktrees/rebal-slam-runs/tools/`): with 33-34 HCP between us we
+bid slam 58-65% of the time when we ended in notrump (BBA 87-97%), and
+2,033 boards where BBA bid a slam we did not cost 24,417 IMPs against
+600 / 6,768 the other way. The leaks were missing routes, not counts:
+
+- **Four of partner's minor agrees it** (the fast-arrival block): after
+  a jump shift or a 2/1 (1D-2H-3C, 1D-2H-3D) responder had no raise
+  below game and bid 3NT on slam values. On the slam count itself
+  (30/31/32), not the interest one, since it passes 3NT; not opposite a
+  notrump range of four points or less (the systems decide there).
+  **+710 IMPs** in the acting side's contract errors (halves agree),
+  par +721, about 175 boards.
+- **6NT / 7NT on 33 / 37 HCP between us** (mine and partner's floor),
+  no suit agreed or shown, no five-card major either side, not opposite
+  a narrow notrump range, not for the 2C opener: +13 on 17 boards. A
+  first version at 32 and without the exclusions jumped over Stayman,
+  the transfers, Gerber and the strong 2C (40 test failures); the
+  narrow version is kept as a catch, the size of the leak is in the
+  routes above.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -807,3 +872,6 @@ DOPI_ROPI, Soloway, Tislevoll, ...); the bidding side's contract errors
   opposite a shown shortness"; wasted honours opposite shortness as in
   splinters.notes.md (Wikipedia, "Splinter bid": "Axxx is ideal whereas
   KJ9x is almost worthless"); the thresholds are our corpus calibration.
+- **Rick's ruling (2026-11-28):** the notrump opener does not ask for
+  keycards.
+- Rebalance step 4 measurements: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).

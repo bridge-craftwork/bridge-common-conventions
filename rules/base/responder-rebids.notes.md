@@ -1120,8 +1120,101 @@ own (opener's range 14+ to 17 or more), since their stock ranges (13-16,
 responder counts slam on the minimum, as opener does over responder's
 2NT (#91): 6NT with 33, a quantitative 4NT with 31.
 
+## Responder after 1M-1NT-2NT: every bid forces to game (Rick, 2026-11-27)
+
+Rick, 2026-11-27 (after Thorvald's mail of 2026-11-25 on Brill daily 2026-11-24 MP-strong b6): "after a 1M-1N-2N, any bid should be GF. so we shouldn't stop in a GF sequence. We could add a rule not to pass after partner's unknown bid, but this could generate an auction to 7NT if both sides take that view."
+
+Responder had Pass, 3NT and the major game only. Added (standard 2/1
+practice): 3M three-card support with 10-12 (slam interest opposite
+18-19; with less, 4M as before), a new major at the three level with
+five, a minor with six. All forcing by the declaration in game-force.bid,
+which also covers calls no rule reads, such as Brill's artificial 3H
+(exactly three spades, 10-12). Brill plays 2NT here as 17-18 with five
+spades and 3NT as 19-21 (its `/explain` on the board); not encoded yet,
+an open question for the Brill card.
+
+## Holes from the call grid (2026-11-28)
+
+Calls added where GIB and Brill both had a meaning and we had none:
+- after opener's 2NT (18-19): 1C-1D-2NT-3H/3S (four of the major, five
+  or more diamonds, forcing; GIB "5+ D, 4+ H"); three of opener's minor
+  (4+, slam interest; GIB "4+ C, 4+ H, forcing"); three of responder's
+  major with six or more and slam interest (four of it stays the plain
+  game);
+- after opener's 1NT: the jump to three of opener's minor invites with
+  five or more (GIB "invitational, 5+ in opener's minor");
+- after opener's rebid of his suit: a new suit below responder's suit
+  forces one round (1D-1S-2D-2H, 1C-1S-2C-2D; Brill daily 2026-11-24
+  MP-strong b2 went 1D-1S-2D-2H with no rule for opener), above it it is
+  a responder's reverse, game forcing (1C-1H-2C-2S; GIB "Responder
+  reverse, 5+ H, 4+ S, 13+");
+- after a 2/1 and opener's rebid of his suit, or his jump rebid: new
+  suits natural, game forcing (1H-2D-2H-3C: GIB "4+ C, 5+ D"), and the
+  minor raise (1D-2C-2D-3D). They rank below notrump and the major
+  game (priority -1): the old tests stand, and the new calls fill the
+  hands no rule took (a major's new suit needs shortness in opener's
+  suit or slam values).
+Opener's answers: rebids.notes.md. Opener's jump shift after a 2/1 and
+its answers need a real jump (`partner.jumped`): without it the answers
+caught 1S-2H-3C and lost 49 IMPs.
+
+Measurement (100,000 random deals, Random_Pavlicek_21GF, base
+`bottom-review` db07ca7 against this branch, all of it: these rules,
+rebids.bid's answers, the three-level fourth suit and Stayman's;
+`errors_diff.py`): 691 boards change; the actor's contract errors +304
+IMPs (+0.44 a board; halves +203 / +101, agree); distance from par
++232. Best: the three-level fourth suit (1H-1S-2D-3C, +46 over 129
+boards), the six-card major with slam interest over 2NT (1C-1S-2NT-3S
++58 over 13, 1D-1S-2NT-3S +38 over 16), Stayman's forcing raise (+38
+over 19) and splinter (+33 over 5), 1C-1D-2NT-3S (+28 over 30).
+
+**Follow-up problems for the higher levels** (Rick, 2026-11-28: a new
+call that loses because our follow-up bidding is weak stays at the
+standard value; the loss is recorded here, not hidden by a higher
+floor). Losing at the standard values, each against what we bid before:
+- 1C-1D-2NT-3H (four hearts, five diamonds) in place of 3NT: -32 IMPs
+  over 35 boards (3S there gains +28 over 30);
+- the forcing new suit after opener's rebid in place of 3NT: 1C-1S-2C-2H
+  -21 over 32, 1C-1H-2C-2D -21 over 11, 1C-1D-2C-2H -4 over 11;
+- Stayman's natural 3m (5+, 13+, GIB's value) in place of 3NT, 4NT and
+  6NT: about -110 over 75 boards in all (stayman.notes.md);
+- the forcing raise over 2NT-3C-3H (3S): -18 over 20;
+- opener's 5-5 jump shift in place of 2H (1S-2C-3H): -7 over 15.
+An earlier version had these ranked below notrump or with higher floors
+(+357 IMPs); they were set back to the standard values for this run.
+
+
+## The forcing new suit gives way to NMF after a minor rebid (2026-11-28)
+
+With `new_minor_forcing:after_minor_rebid` (on wherever NMF is played,
+off on the Brill card) the forcing new suit below responder's major
+after 1m-1M-2m is off: the new minor is the game-forcing ask and 2H is
+natural and not forcing (new-minor-forcing.bid, Rick 2026-11-28). The
+grid-fill cases for 1D-1S-2D-2H and 1C-1S-2C-2D stay on the Brill card,
+where the treatment is off. Opener's answers in rebids.bid are gated
+the same way.
+
+## Grid round and Brill gaps (2026-12-02)
+
+- 1M–1NT–2♣–2♦: to play, six diamonds or five with at most one of opener's major (GIB: 5+ D, 2- S, 6-9).
+- Game values after a free bid (BIDDING-MODEL 8.14(e), F13): in a contested auction responder bids 3NT opposite partner's notrump on 25 between us (partner's notrump holds their suit), or 4M with an eight-card fit or six of his own. After partner's minimum rebid (asked to sign off), 3NT needs their suit held. The uncontested notrump block wants a balanced partner and no further bidding by them, so it missed these.
+- Not done: P-1D-1H-1NT-P-2C-2H, responder's 3♦ preference in competition (F13, 8 HCP).
+## The Brill card's 1M-1NT-2NT (2026-12-02, brill-conv)
+
+Opposite the Brill card's 17-18 2NT with five (rebids.notes.md), Brill's answers: pass with a minimum and at most two of the major; 4M with a minimum and three; 3NT with more and at most two; the artificial good raise with three and 10-12 (Brill's minimum is up to 9 HCP; ours is 6 points or less, as opposite our 18-19, and the good raise starts at 7: at 9 HCP the passes of 2NT lost 90 IMPs of responder's contract errors on 100,000 random deals, both halves, and at 7 HCP still 50) (3♦ over 1♥, 3♥ over 1♠); 3♣ six or more diamonds (opener's 3♦ may be passed, so game-force.bid lets 3♣ stop); over 1♠, 3♦ five or more hearts. Our generic 3M (three-card raise) and the natural 3♥/3♦ over 1♠ are off on this card. Measured with the rest of brill-conv on 100,000 random deals, the Brill card on both sides (`--set general.system=brill`): against grid-comp (8b457a1), the acting side's contract errors +165 IMPs, halves +81 / +84; against bottom-review 27e990a, which already has grid-unc's splinters, +11, halves +4 / +7 (the 2NT rebid and its answers about +30, Brill's 3♠/4♣/4♦ Jacoby splinters +28, the named super-accepts -79: responder's slam bidding opposite a named doubleton, higher-level work). On the 21GF deals (the default cards) only the limit-raise double changes anything. Field: 90 of 31,227 Brill field auctions reach 1M-1NT-2NT (1♥: 3♦ 22 times; 1♠: pass 22, 3NT 15).
+
+## A six-card major is shown before notrump (2026-12-02, rebal-placement)
+
+Rebalance step 1 (placement; rusty-bidding-bot BIDDING-MODEL 3.12). Against BEN (checkpoint ck-bottom541067b, 10k boards) "we played notrump, BEN a major" was the largest strain class, 511 boards and -1,120 IMPs, and the commonest first difference was responder's 2NT or 3NT here with six of his major (1D-1S-2C-3NT with KQJ962). Now:
+
+- After opener's one-level or two-level new suit, responder's 2NT and 3NT need at most five of his major (`when y<=5 | y is C | y is D`: six diamonds still bid 3NT). GIB's tree reads them that way ("4-5 S").
+- 11-12 with six: 3M (GIB: "invitational jump rebid, 6+, 11-12"), also after a two-level rebid. Game values with six: fourth suit forcing, and after any answer 4M (fourth-suit-forcing.bid); 4M at once without fourth suit forcing (the old test 87.KQT763.QJ8.A2 at 1C-1H-1S now expects 4H; BBA bids 3H).
+- 1S-1NT-2m with six hearts: 2H to play with a doubleton spade too (up to 9), 3H invitational 10-12 opposite the 2/1 cards' 6-12 1NT (GIB at 1S-1N-2C: 2H "5+ H, 2- S, 6-9", 2NT "2- S, 10-12").
+- Measured with opener's half (rebids.notes.md) on 100,000 random deals against 2078ae6: the acting side's contract errors +439 IMPs (halves +229 / +210), distance from par +483, 480 boards changed. Largest gains: 1D-1S-2C 3NT -> 2H/2S, +149 together; 1C-1S-... 3NT -> 2D (FSF) +58. Losses: after FSF, 4S opposite opener's void or singleton where 3NT made (part of "P 3C P: 3N -> 4S", -47 on 13 boards).
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above (ticket b400, 2026-10-02: a major fit before 3NT) (the ranges and
   invitations 2026-09-22, the ladder catch-all 2026-09-27, the minor-fit
   stoppers 2026-09-25), and the tickets named there.
@@ -1199,3 +1292,11 @@ responder counts slam on the minimum, as opener does over responder's
   3NT shows 15-17, 2NT shows 12-14 or 18-19". Counting 25 for game
   against the shown range is the standard point-count ladder, not yet
   cited; writing the counts that way is our decision.
+- 1M-1NT-2NT continuations: standard practice, not yet cited; Rick's
+  ruling of 2026-11-27; Brill daily 2026-11-24 MP-strong b6.
+- **Rick's ruling (2026-11-28):** NMF after a minor rebid
+  (new-minor-forcing.notes.md).
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.

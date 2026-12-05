@@ -134,6 +134,21 @@ after 1D (P) 2D (P) 2H (P) | 1D (P) 2D (P) 2S (P)
   3N  "Game values"                           shows hcp>=13
   3D  "10-12, unbalanced"                     shows hcp<=12
       priority -1
+# Four diamonds: game values, unbalanced, the other major unguarded
+# (Rick, 2026-12-02 grid round; call grid 2026-11-27: GIB's tree "5+ D,
+# 12+ HCP, 13+ total points", Brill's "InvertedMinor after 1D-P-2D":
+# natural). Forcing: opener signs off in 5♦ or goes on toward slam.
+after 1D (P) 2D (P) 2H (P)
+  4D  "Game values, unbalanced, no spade stopper"   shows D>=5, hcp>=13, !balanced, !stop(S)
+      sets  trump=D, forcing=round
+      priority 1
+after 1D (P) 2D (P) 2S (P)
+  4D  "Game values, unbalanced, no heart stopper"   shows D>=5, hcp>=13, !balanced, !stop(H)
+      sets  trump=D, forcing=round
+      priority 1
+after 1D (P) 2D (P) 2H (P) 4D (P) | 1D (P) 2D (P) 2S (P) 4D (P)
+  5D  "Minimum: game in diamonds"
+      priority -1
 after 1D (P) 2D (P) 2H (P) 2N (P) | 1D (P) 2D (P) 2S (P) 2N (P)
   3N  "Game"                                  shows hcp>=15
   3D  "Minimum, unbalanced"                   shows hcp<=14

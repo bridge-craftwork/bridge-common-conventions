@@ -56,6 +56,17 @@ after nt1 2C (P)
   2S  "4 spades, not 4 hearts"    shows S>=4, H<=3
   2D  "No 4-card major"           shows H<=3, S<=3
 
+# Responder's jump to 4D after opener's answer is game forcing: a slam
+# try in diamonds (BBA, below) or a splinter (Brill). Brill daily
+# 2026-10-18 MP-strong b3: 1NT 2C 2S 4D, Brill's splinter, passed with
+# four spades. Declared for the auction's shape, so the call is forcing
+# when no rule reads it too; game ends the force (game-force.bid; Rick,
+# 2026-11-27: "we shouldn't stop in a GF sequence"). 4C is left alone: on
+# some cards it is Gerber. Three of a minor is not game forcing (BBA
+# passes the raise with 9, below), but opener never passes it: BBA's
+# answers apply on every style.
+force game after nt1 2C (P) 2x (P) when call = 4D
+
 # Responder's second call. No auction patterns: a fit is whatever opener's
 # answer has shown. Without a fit, 2NT and 3NT imply the other major, and
 # opener corrects with four of it (choice-of-games.bid).
@@ -435,6 +446,89 @@ when answered majors
       when  style is bba
       priority 1
 
+  # ── Holes from the call grid (2026-11-28), not the BBA style ──────
+  # Three of a minor: natural and game forcing, five or more, 13+ points
+  # (GIB at 1NT-2C-2D-3C "5+ C, 13+ total points"; after a major "5+ C,
+  # 4 of the other major, 14+"); with 18+ the slam rules bid. It loses
+  # on random deals against 3NT, 4NT and 6NT: kept at the standard
+  # value as a follow-up problem for the higher levels (Rick,
+  # 2026-11-28; notes). Opener's answers are BBA's (below), every style.
+  3C  "Natural: five or more clubs, game forcing"  shows C>=5, C>=D, points>=13, hcp<=17, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+      when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
+      sets  forcing=game
+  3D  "Natural: five or more diamonds, game forcing"  shows D>=5, D>C, points>=13, hcp<=17, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+      when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
+      sets  forcing=game
+  # Opposite four of a major, three of the other major is a forcing raise
+  # with slam interest (GIB: 1NT-2C-2H-3S "forcing H raise, 4+ H, 15+";
+  # 2NT-3C-3H-3S "forcing H raise, 10+"); a double jump in a minor is a
+  # splinter (GIB: 1NT-2C-2H-4D "Splinter, 4+ H, 0-1 D, 15+"). Opener
+  # answers below.
+  3S  "Forcing heart raise: slam interest"  alert
+      shows H>=4, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32
+      when  partner.H>=4, style is not bba
+      sets  trump=H, forcing=game
+      artificial
+      priority 1
+  3H  "Forcing spade raise: slam interest"  alert
+      shows S>=4, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32
+      when  partner.S>=4, partner.H<=3, style is not bba
+      sets  trump=S, forcing=game
+      artificial
+      priority 1
+  4C  "Splinter: four hearts, at most one club, slam interest"  alert
+      shows H>=4, C<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=10
+      when  partner.H>=4, partner.hcp.max<=17, style is not bba
+      sets  trump=H, forcing=game
+      artificial
+      priority 2
+  4D  "Splinter: four hearts, at most one diamond, slam interest"  alert
+      shows H>=4, D<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=10
+      when  partner.H>=4, partner.hcp.max<=17, style is not bba
+      sets  trump=H, forcing=game
+      artificial
+      priority 2
+  4C  "Splinter: four spades, at most one club, slam interest"  alert
+      shows S>=4, C<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=10
+      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
+      sets  trump=S, forcing=game
+      artificial
+      priority 2
+  4D  "Splinter: four spades, at most one diamond, slam interest"  alert
+      shows S>=4, D<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=10
+      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
+      sets  trump=S, forcing=game
+      artificial
+      priority 2
+
+# Opener over the forcing raise: game with a minimum; with more, a
+# control bid (control-bids.bid), never 4NT: the notrump opener does not
+# ask for keycards, responder does (Rick, 2026-11-28; slam-entry.bid
+# `nt_opener_limited`). Game also when no control bid applies.
+after 1N (P) 2C (P) 2H (P) 3S (P) | 2N (P) 3C (P) 3H (P) 3S (P)
+  4H  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+      priority 1
+  4H  "Game: no control bid to make"
+      priority -5
+after 1N (P) 2C (P) 2S (P) 3H (P) | 2N (P) 3C (P) 3S (P) 3H (P)
+  4S  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+      priority 1
+  4S  "Game: no control bid to make"
+      priority -5
+
+# Opener over the splinter: game with values wasted opposite the
+# shortness; with working values, a control bid, never 4NT (as above).
+after 1N (P) 2C (P) 2H (P) 4y (P) when y is C | y is D
+  4H  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
+      priority 1
+  4H  "Game: no control bid to make"
+      priority -5
+after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D
+  4S  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
+      priority 1
+  4S  "Game: no control bid to make"
+      priority -5
+
 # BBA: opener answers the raise in the fit with a maximum (17 counting
 # tens opposite 15-17), or one less with a fifth trump. Partner's range
 # is no guide: the raise is in HCP by shape.
@@ -502,37 +596,37 @@ after 1N (2C) X (P) when vs_2c
 # without four clubs and 4C over 3D with five; after a major, 3D over 3C
 # with four diamonds, and after 2S 3H with a flat 4-3-3-3 (responder has
 # four hearts).
-after 1N (P) 2C (P) 2D (P) 3C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3C (P)
   5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=17   priority 3
   4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H))   priority 2
   4C  "Fit, a flat minimum"          shows C>=4, shortest>=3, points<=15   priority 2
   3D  "Minimum, no club fit"         shows C<=3, points<=15   priority 1
   3N  "To play"                      shows hcp>=15
-after 1N (P) 2C (P) 2D (P) 3D (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3D (P)
   5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=17   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C) | (S=2, !stop(S)) | (H=2, !stop(H))   priority 2
   4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=15   priority 2
   4C  "Minimum, five clubs"          shows D<=2, C>=5, points<=15   priority 1
   3N  "To play"                      shows hcp>=15
-after 1N (P) 2C (P) 2H (P) 3C (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 3C (P)
   5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=17   priority 3
   4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D)   priority 2
   4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=15   priority 2
   3D  "Minimum, four diamonds"       shows D>=4, points<=15   priority 1
   3N  "To play"                      shows hcp>=15
-after 1N (P) 2C (P) 2H (P) 3D (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 3D (P)
   5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=17   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C)   priority 2
   4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=15   priority 2
   3N  "To play"                      shows hcp>=15
-after 1N (P) 2C (P) 2S (P) 3C (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 3C (P)
   5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=17   priority 3
   4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D)   priority 2
   4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=15   priority 2
   3D  "Minimum, four diamonds"       shows D>=4, points<=15   priority 1
   3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=15   priority 3
   3N  "To play"                      shows hcp>=15
-after 1N (P) 2C (P) 2S (P) 3D (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 3D (P)
   3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=15   priority 3
   5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=17   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C)   priority 2

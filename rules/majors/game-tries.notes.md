@@ -47,6 +47,56 @@ In Two-Way_Game_Try and Help_Suit_Game_Try (21GF-GIB both sides) BBA
 always asks after the short-suit try, and invites only from 16 HCP. It
 tries less often than we do with 17-18 support points and a singleton.
 
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+`try_values` is now 16-17 HCP plus length (was 17-18 support points),
+the invitational band of rebids.bid's ladder after 1M-2M (GIB: 16-17
+for 3M and the tries, 17-18 for its shortness try). Tests moved: AK62.
+KJT42.KT4.2 (14 HCP, a singleton) passes 1♥-2♥ instead of 2NT;
+AQT65.KQ76.K.Q72 tries 3♣ instead of bidding 4♠; AQJ74.KQ5.K83.Q2 and
+AQJ74.AK5.983.K2 (17 HCP, 18) bid 4♠, and 16-HCP versions of them keep
+testing the help-suit try. KQJ96.Q62.AT95.K now tries 3♦, not 3♥: both
+long-suit tries qualify and the count change moved a descriptiveness tie
+between them (open question: should the cheaper or the weaker suit be
+preferred explicitly?).
+
+## The cheapest try first; responder shows help higher (Rick, 2026-11-26)
+
+Rick (2026-11-26): when opener needs help in more than one suit, he
+tries in the lowest-ranking one, since a responder with no help there
+can still show help in a higher suit by bidding it, as long as it is
+below three of the trump suit.
+
+- Opener: a help-suit try (`first_help`) or a two-way long-suit try
+  (`first_long`) in x shows that no cheaper suit qualifies: over 1♥, 2♠
+  before 3♣ before 3♦; over 1♠, 3♣ before 3♦ before 3♥. This settles
+  the open question above (KQJ96.Q62.AT95.K tries 3♦, the cheaper,
+  whatever descriptiveness says).
+- Responder, after a long- or help-suit try in x, with no help there
+  (three or more cards without the ace or king), the middle of the raise
+  (8-9 support points) and help in a higher suit y below 3M: 3y (`sets
+  ask=help_shown(y)`). With 10+ he still accepts, with 7- declines.
+- Opener after 3y: 4M when y needed help too, or with 17 (the top of
+  the try); else 3M, which responder passes.
+- `helps(x)` was misparenthesised (`,` binds looser than `|`): it read
+  "four cards with an honour" only, so a singleton, A-K-x or K-Q-x in
+  the try suit was not help. Fixed to what its comment says: at most one
+  loser (a singleton or void, Ax/Kx, two of the top three), or four
+  cards with an honour. Responder now accepts more tries.
+- GIB's tree (1♠-2♠-3♣, 1♥-2♥-3♣) has only 3M and 4M for responder; the
+  counter-try is ours.
+
+Cases: the 2026-11-26 block at the end of game-tries.test.
+
+## Over their double of the raise (2026-12-02, brill-conv)
+
+The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and "...Spades" read the same calls there). The Brill problem boards had partner's help-suit try after (X) answered as a control bid. This applies on every card that plays the tries.
+
+## Thresholds moved (rebalance step 2, 2026-12-02)
+Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts a try from 9 support points, or 7 with help in the try suit (was 10 and 8), and asks where the shortness is with 7-8. On the 100k random deals responder with 7-8 opposite a try reached game 9-16% of the time while game was worth about +1 IMP a board at double dummy. Measured in rebids.notes.md, "Game thresholds" (V3: +28 IMPs over the opener change alone).
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -57,3 +107,9 @@ tries less often than we do with 17-18 support points and a singleton.
   https://www.bridgebum.com/help_suit_game_try.php.
 - Responder's thresholds (6 / 10, wasted K-Q-J): standard practice, not
   yet cited.
+- **Rick, 2026-11-26**: the cheapest help-suit try first, responder
+  showing help in a higher suit below 3M. The counter-try's 8-9 band
+  and opener's answer are ours (standard practice, not yet cited).
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 2 (2026-12-02): 100k random deals, rebids.notes.md "Game thresholds".

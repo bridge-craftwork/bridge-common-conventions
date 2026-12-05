@@ -22,6 +22,10 @@ for notrump, not shortness to show). We follow BBA.
 `compare NT_Splinter --limit 100`, responder's call over 1NT and
 opener's answer: **24 → 162 of 166**.
 
+## Call-grid holes (2026-12-02)
+
+With `vs_2c`, the splinters stand over their 2C overcall. GIB's tree at 1N-2C: 3D/3H/3S splinters, 4-4-4-1 shape, 12+; Brill: SplinterOver1N. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - PBS `btn/NT_Splinter.btn` chat text (shape and strength: a stiff or

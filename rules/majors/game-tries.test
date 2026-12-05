@@ -6,13 +6,19 @@ dealer  S
 # seat hand             | auction                      | expect | why
 # ── Opener: two-way tries ─────────────────────────────────────────────
 S QJ86.AK965.KQ9.2      | 1H P 2H P                    | 2S     | small singleton club, 17-18: short-suit try (BBA too)
-S AK62.KJT42.KT4.2      | 1H P 2H P                    | 2N     | four spades with the A-K: the spade try first (BBA too)
+# Rick 2026-11-25: opener counts HCP plus length, not the singleton: 15,
+# a minimum (was 2N on 17 support points, as BBA).
+S AK62.KJT42.KT4.2      | 1H P 2H P                    | P      | 14 HCP, 15 with length: no try
 S AQJ98.Q542.5.AQ4      | 1S P 2S P                    | 2N     | small singleton diamond: short-suit try (BBA too)
-S KQJ96.Q62.AT95.K      | 1S P 2S P                    | 3H     | the singleton is the king: no short-suit try; 3H, a long-suit try: three hearts with an honour
+# 3D since 2026-11-25 (the count change moved a descriptiveness tie
+# between the two long-suit tries; 3H before).
+S KQJ96.Q62.AT95.K      | 1S P 2S P                    | 3D     | the singleton is the king: no short-suit try; 3D, a long-suit try: four diamonds with the ace
 S AQJ74.K5.983.Q42      | 1S P 2S P                    | P      | 13 support points: no game
-S AQT65.KQ76.K.Q72      | 1S P 2S P                    | 4S     | 19 support points: game
+# Rick 2026-11-25: opener does not count the singleton: 16 HCP plus one
+# for length is 17, the try (was 4S on 19 support points).
+S AQT65.KJ76.K.Q72      | 1S P 2S P                    | 3C     | 16 with length: a long-suit try
 # ── Responder after a short-suit try ──────────────────────────────────
-N 9.QT32.542.AT873      | 1H P 2H P 2S P               | 2N     | 7 HCP and a singleton: ask where
+N 9.QT32.542.KT873      | 1H P 2H P 2S P               | 2N     | 5 HCP and a singleton, 8 support points: ask where
 N 9.QT32.542.AT873      | 1H P 2H P 2S P 2N P 3C P     | 4H     | clubs AT873: no wasted K, Q or J
 N Q2.Q865.76.KT862      | 1H P 2H P 2S P 2N P 3C P     | 3H     | the club K is wasted
 N 742.QT3.97532.Q4      | 1H P 2H P 2S P               | 3H     | 4 HCP: decline
@@ -26,6 +32,27 @@ S KQJ96.Q62.AT95.K      | 1S P 2S P 3H P 3S P          | P      | responder decl
 
 # ── Help-suit tries without two-way ───────────────────────────────────
 card    21GF-DEFAULT bidding_conventions/help_suit_game_try=true
-S AQJ74.KQ5.K83.Q2      | 1S P 2S P                    | 3D     | 17 HCP; diamonds K83 need help, hearts KQ5 do not
-S AQJ74.AK5.983.K2      | 1S P 2S P                    | 3D     | three small diamonds: the try
+# Rick 2026-11-25: opener counts HCP plus length, game from 18 (GIB's
+# tree); these two were 3D on 18 support points.
+S AQJ74.KQ5.K83.Q2      | 1S P 2S P                    | 4S     | 17 HCP + 1 for length = 18: game
+S AQJ74.AK5.983.K2      | 1S P 2S P                    | 4S     | 18: game
+S AQJ74.KQ5.K83.32      | 1S P 2S P                    | 3D     | 15 HCP, 16; diamonds K83 need help, hearts KQ5 do not
+S AQJ74.AQ5.983.Q2      | 1S P 2S P                    | 3D     | 16 with three small diamonds: the try
 N T84.976.AQ43.K82      | 1S P 2S P 3D P               | 4S     | diamond A-Q: help
+# Rick 2026-11-26: needing help in two suits, try in the cheaper one;
+# responder without help there shows help in a higher suit below 3M.
+S AQJ74.AK.983.J42      | 1S P 2S P                    | 3C     | clubs and diamonds need help: the cheaper, clubs
+S Q42.AKJ74.A5.J43      | 1H P 2H P                    | 2S     | spades and clubs need help: 2S is the cheaper try
+S AJ974.KQ.KQ3.432      | 1S P 2S P                    | 3C     | only clubs need help
+N T84.QJ6.A953.986      | 1S P 2S P 3C P               | 3D     | no club help, 7 support points, diamond A-x-x-x: shows the diamond help
+S AQJ74.AK.983.J42      | 1S P 2S P 3C P 3D P          | 4S     | diamonds needed help too: game
+S AJ974.KQ.KQ3.432      | 1S P 2S P 3C P 3D P          | 3S     | only clubs needed help, 16: sign off
+N T84.AJ6.A953.986      | 1S P 2S P 3C P 3D P 3S P     | P      | opener signed off
+N T842.A976.Q953.6      | 1S P 2S P 3C P               | 4S     | a singleton club is help (2026-11-26: `helps` read only four-card holdings)
+
+# ── Tries over their double of the raise (brill-conv, 2026-12-02) ────
+card    Brill
+dealer  N
+N AJ.KQJ75.Q82.Q52      | 1H P 2H X             | 3C     | the help-suit try keeps its meaning (16)
+S 83.A964.Q5.K9743      | 1H P 2H X 3C P        | 4H     | help in clubs
+S 983.A964.Q5.9743      | 1H P 2H X 3C P        | 3H     | no help: declines

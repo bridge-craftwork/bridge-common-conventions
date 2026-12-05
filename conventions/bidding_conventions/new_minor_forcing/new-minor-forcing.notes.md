@@ -61,6 +61,44 @@ bidding side (1,468 boards). With the fix, NMF beats no NMF by 930
 IMPs by distance (955 to the bidding side): the finding above was the
 bug.
 
+## The ask needs five of the major (2026-11-28)
+
+2C/2D after 1m-1M-1NT claimed "5+ {M} or both majors" but showed only
+`M>=4`, so it took every invitational or better hand with a four-card
+major. Opener's 1NT denies four of responder's major (he would have
+raised), so a four-card major has no fit to find: 2NT and 3NT describe
+those hands. The ask now shows `M>=5 | (M is S, H>=4)`.
+
+## NMF after a minor rebid (Rick, 2026-11-28)
+
+Rick: "we should have a NMF treatment for 1D-1S-2D-2H, where 2H is
+non-forcing, and 3C would be NMF. It's a problem in standard bidding
+when opener rebids their minor and responder has a GF hand with no
+clear direction... not playing that, you will still play a new suit as
+forcing."
+
+Card treatment `bidding_conventions/new_minor_forcing:after_minor_rebid`
+(convention.toml, default on wherever NMF is played, so on every 21GF
+card; off on the Brill card through `general.system=brill`, because
+Brill's `/explain` reads 1C-1S-2C-2D as natural, "D>=4, hcp>=10, not
+game"). After 1m-1M-2m:
+
+- the new minor is artificial and game forcing: 1D-1M-2D-3C,
+  1C-1M-2C-2D. It goes to hands without a clear call: five of the major,
+  a fit for opener's minor, or an unbid suit unstopped. Balanced hands
+  with stoppers bid 3NT; four spades after 1H bid the reverse 2S, which
+  stays game forcing;
+- a new suit below the major is natural, 4+ hearts with 5+ spades,
+  6-12, not forcing: 1D-1S-2D-2H, 1C-1S-2C-2H. Opener passes, prefers
+  2S with two or three spades, and with a maximum (14+) bids 3H with four
+  hearts or 2NT without a fit;
+- opener answers the ask: three of responder's major, four hearts after
+  1S, notrump with the unbid suits stopped, else his minor again;
+  responder bids 4M with a fit, else 3NT.
+
+Without the treatment the new suit stays forcing one round
+(responder-rebids.bid, rebids.bid), as before.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -74,3 +112,6 @@ bug.
   (2026-09-25): with the fix, NMF beats no NMF by 930 IMPs by distance.
 - **Where we differ:** none recorded from BBA. Suggestions not yet tried
   (opener accepting with 13, 3NT with a flat 5-3) are in "For Rick".
+- **Rick's rulings (2026-11-28):** NMF after a minor rebid (quoted in
+  the section above); the ask needs what it claims. Brill's reading of
+  1C-1S-2C-2D: `/explain` cache, 2026-11-28.

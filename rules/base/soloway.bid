@@ -38,6 +38,25 @@ after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when soloway, !wjs_on, y is no
       priority -1
   cheapest(y)  "Rebids {y}"                     shows y>=6
       priority -2
+
+# Type 4 with a singleton (Rick, 2026-12-02 grid round; call grid
+# 2026-11-27: GIB's tree "Support for C; splinter in H/D", Brill's
+# "Responses to 1Mi-P-2Ma-P-2N-P": Splinter). After opener's 2NT a new
+# suit below three of responder's own shows four or more of opener's
+# suit and at most one card in the suit named; opener chooses 3NT with
+# that suit held, else agrees his suit.
+after 1x (P) 2y (P) 2N (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x), x is C | x is D
+  cheapest(z)  "Type 4 with a splinter: support for {x}, at most one {z}"  alert
+      shows x>=4, z<=1, !has(K,z), !has(Q,z), !has(J,z)   # not a singleton honour (soloway.test)
+      when  z is not x, z is not y, z is not S | y is S   # below three of his own suit
+      sets  trump=x
+      artificial
+      priority 2
+after 1x (P) 2y (P) 2N (P) 3z (P) when soloway, !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x), x is C | x is D
+  3N  "Values in {z}: to play"   shows stop(z)
+  cheapest(x)  "Agrees {x}: nothing wasted in {z}"   sets trump=x
+      priority -1
+
 after 1x (P) 2y (P) 2z (P) | 1x (P) 2y (P) 3z (P) when soloway, !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x)
   cheapest(x)  "Type 4: support for {x}"        shows x>=4
       sets  trump=x

@@ -171,6 +171,23 @@ separate probe).
 BBA's balance did worse than our pass (X −142, 3♣ −68, 3♦ −13, 3♥ −27
 IMPs). No balancing rule was written.
 
+## The floor and top are shown (Rick, GIB tree, 2026-11-26)
+
+The three "Competes: to play" rules required 5+ HCP and a combined
+minimum of at most 24 HCP (`we.hcp.min <= 24`, "not clearly our
+hand") in `when`, which partner does not read, so every competitive
+raise read 0+ points (GIB's tree: 3-8 total points for 2H X 3H, 4-17
+for the Law raise of a weak two over an overcall, 4+ for the Law's
+game). Both are now `shows`: at least 5 HCP and at most 24 less
+partner's floor, 12 opposite an opening, 20 opposite a weak two. No
+hand bids differently; partner reads the range. Measured (top 20,000): floors 1,229 call-boards wide -> 363; the top opposite a weak two stays open (909 -> 880) until responder has a game raise over interference.
+
+Left: opposite a weak two over their interference responder has no
+constructive call (weak-two-responses.bid is written for 2x (P) only),
+so the Law's 3x with three trumps takes hands up to 20 HCP, where GIB
+tops at 17 and the uncontested 4x game raise starts at 15. A game raise
+(and the 2NT ask) over interference would set the honest top.
+
 ## Tried and not kept (2026-10-02)
 
 Each measured with `probes/tools/errors_diff.py` against the kept
@@ -190,6 +207,74 @@ changes before it.
   (was 4; BBA passes 3-5): +65 on vanilla, contract −39, side IMPs −283.
 - **The two-level Law rule from 8 HCP** (was 5): +6 on vanilla,
   contract −278, side IMPs −1,373.
+
+## The doubler's bonus after partner's own bid (Brill gaps, 2026-11-27)
+
+`lott_trumps` adds one for partner's takeout double of a major
+(`doubler_four`). After partner had raised or bid the suit himself
+(1♦ 1♠ 2♦ 2♠ 3♦), that term still entered the count and no level's count
+matched: the six-card overcaller passed, where nine trumps say 3♠ (field
+3♠ 10, 4♠ 6). On the defending side the bonus is now left out once
+partner has named the suit (`defending_named`).
+
+**Open:** the opening side has the same miscount (1♠ P 2♠ 3♥: opener's
+six-card minimum passes instead of competing to 3♠). Fixing it there
+broke `maximal-doubles.test` ("maximal doubles off: a minimum passes",
+because 3♠ would then be a game try), so it is left for the opener-side
+pass and Rick.
+
+## No hedge at the three level in a major (Rick, 2026-11-28)
+
+At unfavourable vulnerability the Law counts a trump fewer, so nine
+trumps competed only to the two level. When 2M was no longer available,
+the hand passed: 1♦ 1♠ 2♦ 2♠ 3♦ with AQJ974.A3.T.J632 in the Brill
+dailies, where the field bid 3♠ (10 tables) or 4♠ (6). Rick ruled to
+drop the hedge there: nine trumps in a major compete to 3M at
+unfavourable. The hedge stays at the two and four levels and in the
+minors.
+
+**Measured on its own** (100,000 random deals, base: bottom-review
+83c9b2b plus the both-majors double, `errors_diff.py`): 680 boards
+change, the actor's contract errors **−229 IMPs** (halves +2 / −231,
+which disagree), distance from par +195. The losses are spread over
+many positions: 2♥ 2♠ P -> 3♠ −43 on 34 boards, 2♠ P P -> 3♥ −35 on 16,
+2♦ 2♥ P -> 3♥ −30 on 15, and smaller rows. The random deals keep the
+hedge, so the change is held out of bottom-review (reverted) until Rick
+rules again on the measurement; the hedge still applies at the three level.
+
+## The hedge in two weighted parts (Rick, 2026-11-28)
+
+Rick, on the −229 of the three-level change above: "there are two hedges
+for this - unfav vul and imps vs matchpoints. each should have some
+weight." The hedge is now two parts, each weighing 1 (`hedge_weight =
+unfavourable + imps` in total-tricks.bid). Unfavourable vulnerability
+pulls down, and IMP scoring pulls down where matchpoints push to
+compete. Before this ruling the file did not read the scoring.
+- Nine trumps in a major at the three level (when two of the suit is
+  gone) hedge only when both parts weigh in. Unfavourable at IMPs keeps
+  the old one level lower; unfavourable at matchpoints competes to 3M.
+- Elsewhere nothing changed: unfavourable alone hedges at the two and
+  four levels and in the minors, at either scoring. Extending the
+  weights there waits for a measurement.
+
+**Measured.**
+- IMP scoring: 30,000 of the random deals rescored as IMPs
+  (`Random_IMP_21GF`, base `bottom-review` 8d9852d). **0 boards
+  change.**
+- Matchpoints: the 100,000 random deals as they are, which are scored
+  at MP (`[Scoring "MP"]`, so the earlier −229 was already the
+  matchpoint case). 678 boards change; the actor's contract errors
+  −227 IMPs (halves +2 / −229, which disagree), distance from par as
+  before. Double dummy charges these competitive 3M calls; whether
+  matchpoint scoring would charge them the same way is not what this
+  yardstick measures.
+- Brill replay, the MP events (`brill_replay.py --card Brill.json`, 800
+  boards): one board changes, 2026-11-06 MP-strongest b2, where 3♥
+  pushed them to 3NT doubled, +17.6 MP%. The event average goes from
+  50.84% to 50.86%.
+- The motivating board, 1♦ 1♠ 2♦ 2♠ 3♦ with AQJ974.A3.T.J632, was the
+  IMP daily of 2026-10-16 (board 2), not an MP event. Under this ruling
+  it still passes there: unfavourable at IMPs is both hedges.
 
 ## Sources
 
@@ -211,7 +296,11 @@ changes before it.
   overcall on the vanilla SAYC random set (`(1x) 1S (P)`: 2♠ 196 hands
   with three spades from about 9 HCP, pass 198 with 5-8), and the
   measurements in its section.
+- **GIB's bidding tree** (2026-11-26; Rick 2026-11-25, BIDDING-MODEL 4.3): the floor and top shown, in "The floor and top are shown".
 - **The diagnosis** (2026-10-02): `probes/tools/compete_diag.py` on the
   vanilla SAYC compare JSON; par_blame (`probes/tools/par_blame.py`) on
   the same; the variants in "Tried and not kept", by
   `probes/tools/errors_diff.py`.
+- Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
+- The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.

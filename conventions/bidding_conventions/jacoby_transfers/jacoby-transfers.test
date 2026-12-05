@@ -42,7 +42,7 @@ S KQ53.KJ.AQ53.T52      | 1NT P 2D P 2H P 2NT P | P     | 15, two hearts
 S KQ53.KJ.AK53.J52      | 1NT P 2D P 2H P 3H P  | 4H    | 3H showed six: two-card support is a fit
 
 # Opener after responder's jump to 4M (mild slam interest).
-S AK5.Q74.KQ82.K93      | 1NT P 2D P 2H P 4H P  | 4NT   | three trumps and a maximum: keycard
+S AK5.Q74.KQ82.K93      | 1NT P 2D P 2H P 4H P  | 4S    | three trumps and a maximum: accepts with a control bid, not 4NT (Rick, 2026-11-28)
 S AJ5.J74.KQ82.K93      | 1NT P 2D P 2H P 4H P  | P     | a minimum: game
 
 # Systems on over our 1NT overcall.
@@ -128,3 +128,24 @@ N AKT76.K95.9.QJ94      | 1N P 2H P 2S P 3C P 3N P             | P      | 15 HCP
 S J5.KJT.AKT63.KQT      | 1N P 2H P 2S P 3C P 3N P 4N P        | 6N     | #85: 17, the top of the range: accept
 S J5.KJ72.AQ6.KJ72      | 1N P 2H P 2S P 3C P 3N P 4N P        | P      | a flat 15: decline
 S J5.KJT.AKT6.KQT3      | 1N P 2H P 2S P 3C P 3N P 4N P        | 6C     | 17 with four clubs: accept in the 4-4 fit
+
+# Opener accepts the mild slam try by a control bid, never 4NT (Rick,
+# 2026-11-28); responder asks.
+card    21GF-DEFAULT
+dealer  N
+N AK5.KQ54.A42.Q32      | 1NT P 2D P 2H P 4H P     | 4S     | accepts: spade control
+N Q75.AKJ4.KQ2.A32      | 1NT P 2D P 2H P 4H P     | 5C     | accepts: club control, none in spades
+N QJ5.KQ4.KQ42.QJ2      | 1NT P 2D P 2H P 4H P     | P      | no aces or kings to show: game
+S K2.AQJ9762.K3.32      | 1NT P 2D P 2H P 4H P 4S P | 4NT   | responder asks
+S K2.AQJ9762.K3.32      | 1NT P 2D P 2H P 4H P 5C P | 6H    | spades controlled: slam
+
+# Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
+card    Brill
+dealer  N
+S KQJ9754.5.AK3.32      | 1N P 2H P 2S P | 4H | six spades, a singleton heart, mild slam interest: splinter
+# ── The Brill card: splinters after the completion (brill-conv, 2026-12-02) ──
+card    Brill
+dealer  N
+S K5.AQJ8642.5.K53      | 1NT P 2D P 2H P       | 4D     | six hearts, a singleton diamond, slam interest
+S 5.AQJ8642.K5.K53      | 1NT P 2D P 2H P       | 3S     | a singleton spade
+S AQJ864.5.K53.K52      | 1NT P 2H P 2S P       | 4H     | six spades, a singleton heart

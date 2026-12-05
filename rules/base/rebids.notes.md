@@ -28,10 +28,13 @@ Basic_* deals), with the hands that made them:
 | After a 2/1: rebid the major | 10-14, 5+ (the default) |
 
 Measures: notrump rebids in HCP, suit rebids in suit points (HCP + ½ per
-card beyond four), raises in support points tp(y). Once a fit is found
-(responder raised), opener counts support points too: BBA bids game over
-2M with 16-18 and a singleton, and passes 14-15 with doubletons. Bands:
-pass up to 16, invite 17-18, game 19+; after a limit raise accept at 15+.
+card beyond four), raises in support points tp(y). Once responder has
+raised opener's major, opener holds the long trumps and counts HCP plus
+length, not support points (Rick, 2026-11-25; "The long hand counts its
+own points" below). Bands: pass up to 15, invite 16-17, game 18+ (GIB);
+after a limit raise accept at 15+. Until then opener counted support
+points too (BBA bids game over 2M with 16-18 and a singleton, and passes
+14-15 with doubletons): pass up to 16, invite 17-18, game 19+.
 
 Other choices, from BBA: a new suit before rebidding a six-card suit
 (6-4 shows the four; Rick, 2026-11-09, over a 1NT response: show four
@@ -1741,8 +1744,250 @@ thresholds (neither is on Rick's card); inverted minors' 2NT 12-14 /
 a vulnerable 1♦–2♣ with a hand judged out of 14+-17 (a 17 worth 18) still
 has no rule, as before.
 
+## Tops on the passes (Rick, GIB tree, 2026-11-25)
+
+How a top on a catch-all pass is written (2026-11-25): the pass
+that partner reads carries the top in its `shows`, and a second pass
+for the same call, one priority lower and with no top, takes any hand
+over it that has no other call. Partner reads only the higher rule (a
+lower-priority rule for the same call is a fallback and does not widen
+the meaning, docs/LANGUAGE.md section 8), so no hand is left without a
+call and no call changes; only the reading does. This is the
+description narrower than the licence (BIDDING-MODEL 3.6). The cost:
+such a pass shows up in compare's "calls read as a higher rule than
+chose them".
+
+- Opener after partner's signoff (`asked signoff`): `suit_points<=15`,
+  the tries' floor (GIB 12-15 total after 1♠ 1N 2♦ 2♠; 11-14 HCP after
+  1♦ 1♥ 1♠ 1N). Points and HCP open tops 1,061 + 792 call-boards -> 0;
+  GIB's length inferences there (no three-card heart preference, etc.)
+  are left.
+- Opener after partner's free bid and RHO's call, 1x (*) 1z (*): 15
+  declarer points, the minimum rebids' top (GIB 12-14). 1,447 -> 0 in
+  points; length differences left.
+- Opener after 1x (*) P (*): the one-level openings' new points top
+  (base.bid) already closes it (4,630 -> 891, lengths only).
+- Opener after 1x (*) P (*), second pass (2026-11-26, the top 20,000
+  positions): the 22 of the opening was still GIB's 12-17 by five
+  ("pts open-top" at 1D (2C) P (P), 1D (1H) P (2D), and carried on to
+  1D P P (1H) P (1S) P (P)). The pass is now read as at most 17
+  declarer points: opener's stronger hands have the reopening double
+  (16+ short in their suit), 2NT 18-19, a five-card suit from 14 and
+  the six-card rebid to 18; an 18+ hand with none of those passes by
+  the unread fallback. Measured (top 20,000, 2026-11-26): the open top (1,429 call-boards) closed; the first run also capped the pass over a balancing double (1x P P (X) P), 7,295 call-boards narrower than GIB's 12-22, so that pass is left uncapped.
+- Opener declining responder's minor invitation (`asked invite(m)`,
+  1S 1N 2C 3C P): at most 17 declarer points (GIB 12-16). 18 HCP bids
+  5m, a balanced 14+ 3NT; an unbalanced hand short of 18 HCP still
+  declines, by the unread pass. Measured: 857 call-boards with an open top -> 0.
+- Left (2026-11-26), with the calls they need: GIB reads 8- total
+  points for a defender's pass in the pass-out seat after their part
+  score (1S P 2S P P P, 1N P 2D P 2H P P P; about 11,500 call-boards of
+  competitive/advances.bid "No further bid"). That pass ends the
+  auction, nobody reads it, and we have no balancing rule over their
+  fit (total-tricks.notes.md: BBA's balancing there lost on the errors
+  yardstick, 2026-10-02), so our top is the earlier pass's (16 or 20).
+  The fourth seat after 1M P 1NT (2,080) has no overcall or double at
+  all (overcalls.bid covers 1x P 1y only), and advancer over their
+  raise of partner's double (1S X 2S/2NT/3S) has no four-card major or
+  game bid: tops there need those calls first.
+
+## Shape after a pass of a known auction (GIB tree, 2026-11-26)
+
+At 1♦ 1♥ 1♠ 1N P (and 1♣ 1♥ 1♠ 1N P) we read opener with ♥0-4 and
+♣0-4 where GIB says ♥2-3, ♣2-6 (2,054 call-boards on the pass, 2,019
+on the 1♠ rebid itself). The engine carries the earlier calls' shape;
+the gap was in the rule: the 1♠ rebid's "four hearts: raise first" was
+a `when`, which partner does not read (docs/CONTRACT.md: `when` only
+for what is not promised). It is now a `shows`; no hand bids
+differently. After 1♦ 1♥ 1♠ 1N P opener reads ♠4 ♥0-3 ♦4-5 ♣1-4.
+Measured (top 20,000): the 1S rebid's diamond and heart limits (1,208 call-boards each on 1D-1H-1S) -> 0; the later pass's diamond floor 1,240 -> 903. The spade top (ours 4-5, GIB 4+) is a licence difference.
+
+Left as the licence: GIB's two or more clubs there (GIB rebids 2♦ with
+4=3=5=1; we pass 1NT with it) and the four-card diamond floor of
+1♦ 1♥ 2♣ 2♦ P (we open 1♦ with four-four in the minors).
+
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+- After 1M-2M opener's ladder is GIB's: pass up to 15, invite (3M, the
+  tries) with 16-17, game with 18 (GIB's tree after 1♠-2♠ and 1♥-2♥: pass
+  12-15, 3M and the tries 16-17, 4M 18-22 total points). Before, 16 / 17-18
+  / 19 support points. Opposite a raise that can hold 11-12 (no limit
+  raise on the card) the invitation still starts at 15.
+- After 1M-3M: accept with 15, decline with 14 or less (GIB: 4M 15-20,
+  pass 12-13). The number stayed.
+- Over interference (1x (*) 2x): the uncontested ladder, 15 / 16-17 / 18
+  (GIB: after 1♠-2♥-2♠ 3♠ 16-18 and 4♠ 17-22; after 1♠-X-2♠ 4♠ from 19).
+  After the preemptive 1x (*) 3x game from 18 (GIB after 1♠-2♥-3♠: 4♠
+  18-22); after the cheap 1x (2y) 3x game from 17, as before.
+- BBA style's "16 with shape" (4M) and "16, no shape" (3M) were written
+  with tp(M); they are `shortest<=1` and `shortest>=2`, the same hands.
+- Left in support points: the minor raises (1♣ may be three cards
+  opposite five), opener raising responder's suit (four opposite four),
+  the major invitation answered after a raise (`partner.tp(M).min>=10`,
+  four-four), the keycard ask after responder raised opener's strong
+  suit.
+- Tests moved: `1S P 3S P` with AK432.J.T62.AJ42 (13 HCP and a
+  singleton, 14 with length) now declines.
+
+## Second calls in competition, the opener's side (2026-11-27)
+
+Rick ("go", 2026-11-27): the missing second calls first, at the bottom;
+the Brill problem boards F1 and F14 (rusty-bidding-bot
+`docs/reviews/2026-11-27-brill-gaps.md`). Here, after their takeout
+double and partner's answer:
+
+| board | hand | auction | before | now | field |
+|---|---|---|---|---|---|
+| 2026-11-18 MP-strong 2 | K4.AQ7.AKJT42.J7 | 1D (X) 1N (P) | P | 3NT | 3NT 11/21 |
+| 2026-11-16 MP-strong 8 | AKJ9653.A2.Q9.A9 | 1S (X) P (3C) | P | 3S | 3S 8, 4S 7 |
+| 2026-11-10 MP 3 | 4.AQT9.KJT32.KT4 | 1D (X) 1H (2S) | 4H | 4H | 3H 16/19 |
+| 2026-10-18 MP 6 | Q5.8653.AKT43.A3 | 1D (X) 2S (P) | 3D | 3D | P 10/14 |
+| 2026-10-10 IMP-strong 3 | AQT2.AJ543.T4.KJ | 1H (P) 2H (X) | 3H | 3H | P 7/10 |
+
+- **1D (X) 1N**: 3NT with 18+ and a long minor (partner's 1NT over the
+  double is 6-9; GIB's tree 3N 18-21).
+- **1S (X) P (3C)**: the free six-card rebid had a top of 18 suit points;
+  above it no rule bid. No top now (GIB's tree 3S 15-22 total points).
+- **1D (X) 1H (2S)**: tried, 3z for the 16-18 when their bid makes 3z the
+  cheapest raise. It lost (below), so the 16-18 still jumps to game and
+  the board stays 4H; 3z there is now read as up to 18, inviting.
+- **1D (X) 2S (P)**: not the rules. Brill's 2S is weak (6+ spades, 6-9),
+  and the Brill card does not set `vs_to_double.jump_shift=weak`, so we
+  read it as a fit-showing jump. With the setting opener passes. A card
+  change in rusty-bidding-bot, for Rick.
+- **1H (P) 2H (X)**: unchanged. 3H with 16 total points is GIB's own
+  range (3H 16-17 total points, a game try); the field's pass is judgment.
+
+**The measurement**: 100,000 random deals (rusty-bidding-bot
+`.rbb-cache/random/pbs`, 21GF), base pack `bottom-review`, the opener's
+contract errors (errors_diff.py VERDICT), with after-interference.bid's
+changes: +532 IMPs over 628 changed boards (+0.85 a board; halves +198 /
++334, agree); all errors +936, distance from par +487. By rule here:
+- the open-top six-card rebid after partner's pass: +47 (the 19+ major
+  jumping to game instead: -87 against it);
+- 3z read as the invitation where it is the cheapest raise: +52
+  (partner accepts with a maximum);
+- 3z with the 16-18 itself: -65, dropped (it jumps to game as before).
+
+## Opener after 1M-1NT-2NT and responder's three-level bid (Rick, 2026-11-27)
+
+Game forcing (responder-rebids.notes.md). Opener bids 4M over 3M, raises
+a natural three-level major with three, and otherwise bids 3NT, which
+is also the answer to a call no rule reads. Brill 2026-11-24 MP-strong
+b6 (AK763.43.K63.AKQ over Brill's 3H): 3NT, where we passed.
+
+## Holes from the call grid: opener's answers (2026-11-28)
+
+- Over responder's forcing new suit after opener's rebid (1D-1S-2D-2H):
+  three of responder's suit, then four of the new suit, then 2NT (a
+  balanced minimum) or 3NT (a balanced 15+), else more of opener's suit.
+- Over 1C-1D-2NT-3M: four of the major with four, else 3NT.
+- After a 2/1, opener's rebid and responder's new suit: support for
+  responder's first suit, a raise of a new major, 3NT, more of opener's
+  suit.
+- Opener's jump shift after a two-over-one (1S-2C-3H, 1H-2C-3D): five of
+  each, 15+ HCP, the ace or king in both suits (GIB "5+ H, 5+ S, 15-21,
+  KQ in each, forcing to 3NT"); responder shows three of opener's major,
+  four of the new major, else 3NT.
+
+## Par test: the long-hand thresholds of 71ad51d (2026-12-02)
+BIDDING-MODEL §8 item 7. 71ad51d moved opener's ladder after a raise of his major to GIB's numbers when the count became HCP plus length: pass up to 15, invite 16-17, game 18 (uncontested 1M-2M, the competitive 1x (*) 2x (*) ladder, 4M after their call and our jump raise, maximal doubles, game tries' `try_values`). The variant keeps the count and restores the old numbers, one point higher: 16 / 17-18 / 19 (local branch `par7`, df74bac, from bottom-review 541067b). 100k random deals, 662 boards changed: the acting side's contract errors **−319 IMPs** (halves −37 / −282, agree), distance from par −621 (−200 / −421). **GIB's numbers stay.**
+
+## Opener after a strong jump shift over a minor (2026-12-02)
+
+Until now opener had no rebid after 1C-2D/2H/2S or 1D-2H/2S (non-Soloway
+cards): the only candidates were base.bid's forced-game 3NT, read by
+partner as the 18-21 six-card 3NT, and the slam-entry raise. Responder
+then jumped to 6NT on 15-16. In the BEN checkpoint (10,000 Pavlicek
+boards, Rusty on 21GF-GIB against BEN GIB-BBO), the auction 1m-2y-3NT-6NT
+was most of the 63 jump-shift boards that differed in the first four
+calls: -187 IMPs in Rusty's contract errors.
+
+The new rebids are natural, at the cheapest level: a four-card side suit,
+the minor with six, 2NT with no fit (and no better call), 3NT 18-19
+balanced. Raises are unchanged: 3y with slam interest (slam-entry.bid),
+the jump to game with a minimum (fast arrival). Self-play on the 86
+jump-shift boards, both sides 21GF-GIB: 79 auctions change, +122 IMPs
+closer to par. On 100,000 random deals, with the cue-raise change
+(e5664ee): 1,268 boards changed, the actor's contract errors +2,143 IMPs
+(halves +1,148 / +995, agree), distance from par +1,597. Left for the slam work: responder now often stops in 3NT
+after opener's natural rebid with slam values (5517, 6564, 8311 in the
+checkpoint), which is responder's slam judgment, not this rebid.
+
+Soloway cards (Basic-Bridge, 21GF-DEFAULT) keep soloway.bid's
+continuations. GIB on BBO plays Soloway; 21GF-GIB has it off (BEN's
+GIB-BBO card explains its jumps as Soloway). A card question for Rick.
+
+## Grid round and Brill gaps (2026-12-02)
+
+- 1m–2NT–3m: a minimum with six of the minor plays three of it (GIB: 6+ clubs, 11-12).
+- 1M–3m (invitational jump shift)–3M: a minimum with six of the major and a singleton in responder's suit, to play.
+- Opener's second suit after their balancing double, at the one level only: five-four, 14+ suit points. The two-level version over a double, 1NT or an overcall (F5: Brill's field 2D 12 of 19, 2H 10 of 20, 2C 3 of 7) lost about 220 IMPs on the opener's contract errors on 100,000 random deals (2026-12-02), so opener still passes there: par over the field.
+- Not the Walsh 1NT rebid on the Brill system: 1♣–1♦ with a four-card major bids it (F17: Brill's field 1H 19 of 20). Other cards keep Walsh.
+- 1x (1y) 1♥ (P): 1♠ with four, before the 1NT rebid, on the Brill system and GIB's style (F17: field 1S 19 of 24; GIB's tree 1S). Other cards keep BBA's 1NT (rebids.test, Basic-Bridge).
+- Not done: 1x P P 1y 1NT with a 20-count that isn't balanced (F5, 1 board); raising a free 1♠ with three (F17): our free 1♠ shows four, Brill's five.
+## The Brill card's 1M-1NT-2NT (2026-12-02, brill-conv)
+
+On the Brill card (`general.system = brill`) opener's 2NT after 1♥/1♠-1NT is 17-18 HCP with exactly five of the major (Brill: "Invitational", `hcp >= 17 and hcp <= 18 and Ma == 5`), not 18-19 balanced; 19 bids 3NT. Over responder's artificial good raise (3♦ over 1♥, 3♥ over 1♠) opener shows the bottom (17: 3♥ / 4♠) or the top (18: 4♥ / 3♠, slam interest); over 3♣ (six diamonds) 3♦ is the minimum. Over 1♠-1NT-2NT-3♦ (five hearts) opener raises to 4♥ with three, else 3NT. Responder's side is in responder-rebids.notes.md. The older Brill test (2026-11-24 MP-strong b6, 19 HCP opposite Brill's 3♥) now expects 3♠: the 3♥ is the three-card raise.
+
+## Opener's six-card major over the invitational jump shift (2026-12-02, rebal-placement)
+
+Over 1M-3m (10-12, six of the minor, at most two of the major), 14+ with six of the major and a singleton or void in the minor bids 4M, not 3NT (rusty-bidding-bot BIDDING-MODEL 3.12: the six-card major before notrump). On 100,000 random deals, 1S-3D 3NT -> 4S +62 IMPs of opener's contract errors on 18 boards, 1S-3C -21 on 10 (6-1 fits): kept as one principle for both minors, the clubs sample is small. Responder's half is in responder-rebids.notes.md.
+
+## Game thresholds (rebalance step 2, 2026-12-02, rebal-games)
+Opener's game decisions after a raise of his major were a point too high at double dummy. Analysis of the 100k random deals (base pack 07028bb, `bcc-worktrees/rebal-games-runs/`, scripts `games.py`, `fit.py`, `gfit2.py`, `m2fit.py`): uncontested, a major-suit game pays from about 22 combined HCP, and we bid it only 41% at 22 and 62% at 23. The biggest single leak was opener passing the limit raise: 1M-3M passed lost ~640 IMPs (side IMPs) for want of 4M, and opener with 14 points made 4M 57% of the time (EV +2.6 IMPs a board). Notrump is the other way: 3NT on 23 combined HCP makes 22% and we bid it 42%, but the losses spread over many auctions (no group worse than −74 IMPs), so it is left alone.
+
+Built (the count stays HCP plus length, Rick 2026-11-25):
+- 1M-3M: opener accepts from 14 (was 15). Bergen's limit raise already said 14.
+- 1M-2M and the competitive single raise (1x (*) 2x (*) after their call): game from 17 (was 18), invite or try with 16 (16-17 before), pass up to 15. `try_values` is 16.
+- Responder after a short-suit or help-suit try: accepts from 9 support points (10), or 7 with help in the try suit (8); asks where the shortness is with 7-8 (7-9).
+
+Variants on 100k random deals against `rebal-placement-runs/f8c51b6.json` (the acting side's contract errors, halves; distance from par):
+| variant | boards | contract errors | halves | par |
+|---|---|---|---|---|
+| V1 1M-3M accept 14 | 242 | +435 | +344 / +91 | +502 |
+| V1t accept by tp(M)>=14 (shortness) | 462 | +481 | +305 / +176 | +643 |
+| V2 V1 + 1M-2M game 17, try 16 | 435 | +555 | +444 / +111 | +633 |
+| V3 V2 + try answers 9 / 7 with help | 462 | +583 | +442 / +141 | +673 |
+| V4 V1 + 1M-2M game 17 only with shortness | 365 | +512 | +406 / +106 | +578 |
+| V5 V4 + try answers | 395 | +540 | +404 / +136 | +622 |
+| **V6 V3 + competitive raise game 17** | 577 | **+791** | +571 / +220 | +929 |
+
+V6 is built. The par test of 71ad51d (above) went the other way, one point higher, and lost 319: the same direction.
+
+Open for Rick: shortness for the long hand. Counting opener's singleton or void (tp(M)>=14 opposite the limit raise) gained a little more (+481 against +435) on twice as many boards; the side-IMP figure (+943 against +638) says the extra games are break-even once a failing game is taken as doubled. Kept to HCP plus length, as ruled.
+
+## Opener's free six-card rebid at the three level (rebalance step 3, 2026-12-02)
+
+`after 1x (*) P (*)`, partner silent and they bid: the rebid of a
+six-card suit with 13+ suit points lost at the three level over their
+natural bid. Static double dummy (rebid against passing their contract,
+cue bids of our suit and notrump left out): six cards -3.4 to -4.3 a
+board at 13-14, -1 to -2 at 15-16, even at 17+; seven cards not
+vulnerable +1.4 to +2.1; at the two level 13+ gained not vulnerable and
+vulnerable only from 15. Now: two level 13+ (15+ vulnerable); a free
+three-level rebid needs seven cards (15+ vulnerable) or six with 17+ not
+vulnerable; the reopening seat, their cue bid of our suit and their
+four-level bid keep the old 13+ rebid.
+
+Measured (100k random deals, acting side's contract errors):
+- the coarse first cut (V2, 17+ not vulnerable at the three level):
+  **+919** (halves +295 / +624), doubling -643, par +23;
+- seven cards and the cue-bid exception (V2b): +154 more (halves +96 /
+  +58);
+- **the doubling loss:** -724 of it is boards where we used to play our
+  own contract undoubled and now let theirs go down undoubled (a
+  penalty double we no longer convert, step 5's business); only -60 is
+  their doubles of contracts we no longer reach. Where their bid was at
+  the four level both columns lost (contract -75, doubling -140), so the
+  old rebid stays there (V2d). A first gate on our four-level rebid
+  (V2c) hit the wrong boards: -395.
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above; 6-4 over 1NT shows
   the lower four-card suit first, 2026-11-09.
 - **BBA evidence:** the Basic_* and 21GF corpora, `bba-cli --all-meanings`
@@ -1836,3 +2081,19 @@ has no rule, as before.
   (Acol-style) practice, not yet cited to a book; deriving its range
   from the card's range in force (top + 1 to 17), the competitive
   rebids and the 2NT-then-3NT quantitative follow-up are our decisions.
+- GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- **Rick, 2026-11-27**: second calls in competition at the bottom first
+  (Brill problem boards F14); GIB's tree (`gib_tree.py show`) at
+  1D-D-1N-P, 1S-D-P-3C, 1D-D-1H-2S, 1H-P-2H-D, as a check; 100,000
+  random deals for the verdicts (section of that date).
+- Opener after 1M-1NT-2NT-3x: standard practice, not yet cited; Rick's
+  ruling of 2026-11-27.
+- BEN checkpoint 2026-12-02 (`.rbb-cache/match/ck-bottom541067b-meanings-vs-ben-pavlicek-5000000-10k/`, early-diffs, responses:108/110/64): opener's rebids after a strong jump shift. Standard practice (natural rebids after a game-forcing response), not yet cited.
+
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
+- Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

@@ -7,7 +7,7 @@ dealer  S
 # seat hand             | auction              | expect | why
 # ── Responder's splinter ──────────────────────────────────────────────
 N KQ74.A852.7.K863      | 1S P                 | 4D     | 12 HCP, four spades, a small singleton diamond
-N 7.KJ85.AQ63.K852      | 1H P                 | 3S     | 13 HCP, four hearts, a small singleton spade
+N 7.KJ85.AQ63.K852      | 1H P                 | 2NT    | 13 HCP: too strong for the limited splinter (10-12), Jacoby 2NT
 N KQ74.A852.K863.7      | 1S P                 | 4C     | 12 HCP, singleton club
 N KQ74.7.A852.K863      | 1S P                 | 4H     | 12 HCP, singleton heart: 4H is a splinter over 1S
 N KQ74.A852.K.Q863      | 1S P                 | 2NT    | the singleton is the king: Jacoby 2NT, not a splinter
@@ -72,3 +72,22 @@ dealer  S
 # Working HCP (Rick, 2026-11-07; the engine's `wasted_hcp`): the same hand with KQ opposite the splinter, and small cards there
 S AKJ52.K73.KQ4.82      | 1S P 4D P   | 4S     | KQ wasted opposite the diamond shortness: 17-5 = 12 support points working, game
 S AKJ52.K73.854.A2      | 1S P 4D P   | 4NT    | nothing wasted: 16 working, keycard
+
+# ── Minor splinters (Rick, 2026-11-28).
+card    Brill
+dealer  N
+vul     None
+S AK2.4.KQ85.QJ864      | 1C P        | 3H     | five clubs, a singleton heart, 15: splinter
+S A82.KQ5.4.KQJ642      | 1C P        | 3D     | the diamond splinter
+S AQ2.4.KQJ854.Q64      | 1D P        | 3H     | six diamonds, a singleton heart: splinter
+S AQ2.K.KQJ854.Q64      | 1D P        | 2D     | a singleton king is not shortness to show: the inverted raise
+N KJ5.AQ7.J73.K952      | 1C P 3H P   | 3N     | the heart ace: 3NT
+N KJ5.873.AQ7.K952      | 1C P 3H P   | 5C     | small hearts: five clubs
+card    21GF-GIB
+S AK2.4.KQ85.QJ864      | 1C P        | 3H     | the same on 21GF-GIB
+
+# Call-grid holes on the Brill card (2026-12-02).
+card    Brill
+dealer  N
+vul     None
+S 4.KQ84.AJ93.K962          | 1H 1S   | 3S | the jump cue bid is the splinter

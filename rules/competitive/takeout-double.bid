@@ -17,6 +17,10 @@
 #
 # Not written yet: responsive doubles (off on this card), advancer over
 # RHO's bid, and doubles of anything but a one-level suit opening.
+#
+# The reopening double, (1x) P (P) X, has its own advances and rebids
+# in balancing.bid (Rick, 2026-11-26: advancer subtracts the king the
+# balancer borrowed, so every range there is about three points higher).
 
 module takeout-double "Takeout doubles"
   kind   system
@@ -24,22 +28,55 @@ module takeout-double "Takeout doubles"
   needs  overcalls
   skill  competitive_bidding/takeout_doubles
   param  oc_max = overcalls.one_level_max default 16
+  param  nt_max = nt_overcalls.direct.range_max default 18
 
 # ── The double ───────────────────────────────────────────────────────
+# Over a minor, four-four or better in the majors doubles even with a
+# doubleton in the other minor (Rick, 2026-11-28: the common treatment,
+# kept although it lost 48 IMPs over 165 boards on random deals; its
+# follow-ups wait for the top work, the common-floors ruling). The
+# Brill dailies' field doubled Pass (1C) with AJ32.AQ86.42.Q87, 12 of
+# 21 tables. The majors are what advancer bids; the other minor is the
+# doubler's weakness. Standard practice: Root, Commonsense Bidding;
+# Bergen, Points Schmoints (not checked against the text here).
+define both_majors_over_minor(x) = x is C | x is D, S>=4, H>=4, x<=3
+
 after (1x)
   X   "Takeout: the unbid suits and 12+, or any 18+"
       shows hcp+length_points>=12
-      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1
+      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1 | both_majors_over_minor(x)
       # A queen or jack, alone, in a doubleton of their suit is marked
       # down: 12 with Qx or Jx there passes, 13 doubles. BBA does this at
       # every vulnerability (probes/td-1S-shape.toml; ticket b60); we only
       # at unfavourable, the one where it gains on both yardsticks (notes).
       shows hcp+length_points>=13 | x>=3 | has(A,x) | has(K,x) | (!has(Q,x), !has(J,x)) | !vul | they.vul
+      # Over a major, three or more of theirs doubles only from 15
+      # (rebalance step 3, 2026-12-02): against BEN the minimum double
+      # with three of their major was the costliest takeout double
+      # (BEN passes; ck2 takeout-double:45, 38 X->Pass boards).
+      when  x<=2 | hcp+length_points>=15 | x is C | x is D
+# What partner reads: the unbid suits and 12+ (Rick 2026-11-25,
+# BIDDING-MODEL 3.6; GIB's tree: 3+ in each unbid suit, 12+ total
+# points). The power double borrows the call and shows itself by
+# bidding again. Never chosen (`bare(C), !bare(C)` holds for no hand and
+# a reader cannot judge it), it outranks the double above, so the call is
+# read by it alone (docs/LANGUAGE.md section 8; rkcb-1430.bid's idiom).
+after (1x)
+  X   "Takeout: the unbid suits and 12+"
+      shows hcp+length_points>=12
+      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | both_majors_over_minor(x)
+      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
+      # Short in their suit, the normal takeout shape (GIB's tree: 2- in
+      # their suit; Rick 2026-11-25, BIDDING-MODEL 3.6). A 4-3-3-3 with
+      # three of theirs still doubles, by the licence above.
+      shows x<=2
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 1
 
 # ── Advancer, when RHO passes ────────────────────────────────────────
 # The double is forcing: advancer names his suit however weak he is.
 # A suit at the cheapest level says nothing beyond 0-8 total points.
-after (1x) X (P) | (1x) P (P) X (P)
+after (1x) X (P)
   1H  "0-8 total points, four or more hearts"   shows H>=4, H>=S | x is S, hcp+length_points<=8 | (H=4, hcp<=9)
       when  x is not H, x is not S
   1S  "0-8 total points, four or more spades"   shows S>=4, S>H | x is H, hcp+length_points<=8 | (S=4, hcp<=9)
@@ -57,7 +94,7 @@ after (1x) X (P) | (1x) P (P) X (P)
       when  stop(x)
 
 # Jumps invite: 9-11 total points with the same suits.
-after (1x) X (P) | (1x) P (P) X (P)
+after (1x) X (P)
   2H  "9-11 total points, four or more hearts"   shows H>=4, H>=S | x is S, hcp+length_points=9..11, H>=5 | hcp>=10
       when  x is not H, x is not S
   2S  "9-11 total points, four or more spades"   shows S>=4, S>H | x is H, hcp+length_points=9..11, S>=5 | hcp>=10
@@ -75,7 +112,7 @@ after (1x) X (P) | (1x) P (P) X (P)
 # BBA (probes/advance-1S-X.toml, 2026-09-25): 12+ with their suit held
 # and no four-card unbid major bids 3NT; with no four-card suit to name,
 # the cheapest three-card suit.
-after (1x) X (P) | (1x) P (P) X (P)
+after (1x) X (P)
   3N  "Game: 12+, a stopper in {x}"  shows hcp>=12, stop(x), (H<=3 | x is H), (S<=3 | x is S)
       priority 2
   1D  "0-8, no four-card suit to show: three diamonds"  shows D>=3, H<=3, S<=3, hcp<=8
@@ -92,7 +129,7 @@ after (1x) X (P) | (1x) P (P) X (P)
       priority -3
 
 # The cue bid is the only game force: 12+ with no clear suit to jump in.
-after (1x) X (P) | (1x) P (P) X (P)
+after (1x) X (P)
   2{x} "Cue bid: 12+ total points, asks for a description"
       alert  artificial
       shows  hcp+length_points>=12
@@ -104,7 +141,7 @@ after (1x) X (P) | (1x) P (P) X (P)
 # hands too strong to overcall show themselves now: 18+ total points
 # bids its own suit, raises with support, or bids notrump with a
 # stopper. This is the second half of "double first, then bid the suit".
-after (1x) X (P) 1y (P) | (1x) P (P) X (P) 1y (P)
+after (1x) X (P) 1y (P)
   P   "Minimum takeout double"
       shows hcp<=16
       priority -5
@@ -115,44 +152,67 @@ after (1x) X (P) 1y (P) | (1x) P (P) X (P) 1y (P)
   4{y} "22+ total points, four-card support for partner's major"
       shows y>=4, hcp+length_points>=22
       when  y is H | y is S
-  1N  "18-19 balanced with a stopper in {x}"
-      shows balanced, hcp=17..19
+  1N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
+      converts X
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(x)
   cheapest(S) "18+ total points and a five-card spade suit"
+      converts X
       shows S>=5, hcp+length_points>=18 | hcp>=17
       when  x is not S, y is not S
   cheapest(H) "18+ total points and a five-card heart suit"
+      converts X
       shows H>=5, hcp+length_points>=18 | hcp>=17
       when  x is not H, y is not H
   cheapest(D) "18+ total points and a five-card diamond suit"
+      converts X
       shows D>=5, hcp+length_points>=18 | hcp>=17
       when  x is not D, y is not D
   cheapest(C) "18+ total points and a five-card club suit"
+      converts X
       shows C>=5, hcp+length_points>=18 | hcp>=17
       when  x is not C, y is not C
 
-after (1x) X (P) 2y (P) | (1x) P (P) X (P) 2y (P)
+after (1x) X (P) 2y (P)
   P   "Minimum takeout double"
       shows hcp<=16
       priority -5
+  # Opposite the jump advance (9-11), a six-card major and 18+ total
+  # points is game (Brill gaps F4, 2026-11-20 MP-strong b5: 1♣ X P 2♦ P
+  # with nine hearts and 17 bid 2♥; field 4♥).
+  4H  "Game: six or more hearts opposite the jump advance"
+      converts X
+      shows H>=6, hcp+length_points>=18
+      when  partner.jumped, x is not H, y is not H
+      priority 1
+  4S  "Game: six or more spades opposite the jump advance"
+      converts X
+      shows S>=6, hcp+length_points>=18
+      when  partner.jumped, x is not S, y is not S
+      priority 1
   3{y} "Strong raise: four-card support, 18+"
       shows y>=4, hcp+length_points>=18 | hcp>=17
   3{y} "Strong raise: three-card support, 20+"
       shows y=3, hcp>=20
   cheapest(S) "18+ total points and a five-card spade suit"
+      converts X
       shows S>=5, hcp+length_points>=18 | hcp>=17
       when  x is not S, y is not S
   cheapest(H) "18+ total points and a five-card heart suit"
+      converts X
       shows H>=5, hcp+length_points>=18 | hcp>=17
       when  x is not H, y is not H
   cheapest(D) "18+ total points and a five-card diamond suit"
+      converts X
       shows D>=5, hcp+length_points>=18 | hcp>=17
       when  x is not D, y is not D
   cheapest(C) "18+ total points and a five-card club suit"
+      converts X
       shows C>=5, hcp+length_points>=18 | hcp>=17
       when  x is not C, y is not C
-  2N  "18-19 balanced with a stopper in {x}"
-      shows balanced, hcp=17..19
+  2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
+      converts X
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(x)
 
 # The doubler again when they compete (2026-09-25; no rules before). BBA:
@@ -164,11 +224,24 @@ after (1x) X (P) 2y (P) | (1x) P (P) X (P) 2y (P)
 # answers below it gains (2026-09-27, ticket b89, notes).
 after (1x) X (2x) P (P)
   cheapest(S) "16+ and five spades"                 shows S>=5, hcp>=16
+      converts X
       when  x is not S
       priority 1
   cheapest(H) "16+ and five hearts"                 shows H>=5, S<=4, hcp>=16
+      converts X
       when  x is not H
       priority 1
+  # The minors at the three level (Brill gaps F4, 2026-11-27: 1♥ X 2♥
+  # P P with seven diamonds and 17, and with AKJT6 clubs and 19, passed;
+  # the field bid 3♦ / 3♣): five with 17+, or six with 16+.
+  cheapest(D) "16+ and six diamonds, or 17+ and five"
+      shows D>=5, S<=3 | x is S, H<=3 | x is H, hcp>=17 | (D>=6, hcp>=16)
+      converts X
+      when  x is not D
+  cheapest(C) "16+ and six clubs, or 17+ and five"
+      shows C>=5, D<C, S<=3 | x is S, H<=3 | x is H, hcp>=17 | (C>=6, hcp>=16)
+      converts X
+      when  x is not C
   X   "Takeout again: short in {x}"                 shows x<=1, hcp>=12
   P   "No further bid"                                priority -5
 
@@ -192,12 +265,15 @@ after (1x) X (2x) P (P) X (P)
 after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
   3{y} "16+, four-card support"                     shows y>=4, hcp+length_points>=16
   cheapest(C) "16+ and five clubs"                  shows C>=5, hcp>=16, y<=3
+      converts X
       when  x is not C, y is not C
   cheapest(D) "16+ and five diamonds"               shows D>=5, D>C, hcp>=16, y<=3
+      converts X
       when  x is not D, y is not D
   # The strong balanced double, as without their bid (2026-10-05, the
   # Raptor self A/B: 1♣ X P 1♥ 2♣ passed with 18 HCP; BBA bids 2NT).
-  2N  "18-19 balanced with a stopper in {x}"       shows balanced, hcp=17..19
+  2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"       shows balanced, hcp>nt_max, hcp<=nt_max+3
+      converts X
       when  stop(x)
   P   "No further bid"                                priority -5
 
@@ -206,17 +282,141 @@ after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
 # long suit passed). The strong double shows its suit now.
 after (1x) X (1y) P (*) | (1x) X (2y) P (*) when y is not x, !rho.last=P
   cheapest(S) "18+ total points and five spades"
+      converts X
       shows S>=5, hcp+length_points>=18 | hcp>=17
       when  x is not S, y is not S
   cheapest(H) "18+ total points and five hearts"
+      converts X
       shows H>=5, S<=4, hcp+length_points>=18 | hcp>=17
       when  x is not H, y is not H
   cheapest(D) "18+ total points and five diamonds"
+      converts X
       shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
       when  x is not D, y is not D
   cheapest(C) "18+ total points and five clubs"
+      converts X
       shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
       when  x is not C, y is not C
+
+# ── The doubler in the pass-out seat after their new suit ────────────
+# (1x) X (1y) P (P), (1x) X (2y) P (P), (1x) X (3y) P (P) (Rick,
+# 2026-11-27, Brill daily 2026-11-26 board 1: 1♣ X 2♥(weak) P P with
+# QJ86.QJ.AKQJ5.K9 passed; "we should X here to show the other two
+# suits"). No rule covered the pass-out seat before: the doubler passed
+# by the catch-all, and a double was read as penalty.
+# - X: takeout again, of the two suits nobody has bid: four or more in
+#   each, three or fewer of responder's suit, and extras, because
+#   partner has passed and the double takes the auction a level higher:
+#   17+ total points, or 15+ with five-five or six-four in the two suits
+#   (a singleton of theirs). GIB's tree (P-1C-D-2H-P-P): 4 ♠, 4-5 ♦, 2-
+#   ♣, 17+ total points.
+# - a five-card suit with 18+ (the power double, `converts X`), as when
+#   opener bids again; the cheaper of 5-4 doubles instead when the four
+#   is the other unbid suit (X ranks first).
+# - notrump, cheapest: the power double's 19-21 balanced, responder's
+#   suit stopped (the opening lead comes through it).
+# - pass: the rest, read as 17 or less (GIB: pass 12-17).
+# No cue bid: partner has passed twice, so a huge hand doubles or bids
+# its suit; a cue would need answers we have not written.
+define unbid_four(x, y) = S>=4 | x is S | y is S, H>=4 | x is H | y is H, D>=4 | x is D | y is D, C>=4 | x is C | y is C
+after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
+  X   "Takeout again: four or more in both unbid suits, 17+ total points"
+      shows unbid_four(x, y), y<=3
+      shows hcp+length_points>=17 | (hcp+length_points>=15, y<=1)
+      priority 1
+  cheapest(S) "18+ total points and five spades"
+      converts X
+      shows S>=5, hcp+length_points>=18 | hcp>=17
+      when  x is not S, y is not S
+  cheapest(H) "18+ total points and five hearts"
+      converts X
+      shows H>=5, S<=4, hcp+length_points>=18 | hcp>=17
+      when  x is not H, y is not H
+  cheapest(D) "18+ total points and five diamonds"
+      converts X
+      shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      when  x is not D, y is not D
+  cheapest(C) "18+ total points and five clubs"
+      converts X
+      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      when  x is not C, y is not C
+  cheapest(N) "Power double: balanced, above a 1NT overcall, a stopper in {y}"
+      converts X
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
+      when  stop(y)
+      priority 2                       # balanced with their suit stopped: notrump, not the double
+  P   "No extras: 17 or less"
+      shows hcp+length_points<=17
+      priority -5
+
+# Over their jump to three the double and the suits act at the three
+# level opposite a partner who may hold nothing: two points more (the
+# random-deal check, 2026-11-27: at 17/18 the three-level actions lost).
+after (1x) X (3y) P (P) when y is not x
+  X   "Takeout again: four or more in both unbid suits, 19+ total points"
+      shows unbid_four(x, y), y<=3
+      shows hcp+length_points>=19 | (hcp+length_points>=17, y<=1)
+      priority 1
+  cheapest(S) "20+ total points and five, or 18+ and six spades"
+      converts X
+      shows S>=5, hcp+length_points>=20 | (hcp+length_points>=18, S>=6)
+      when  x is not S, y is not S
+  cheapest(H) "20+ total points and five, or 18+ and six hearts"
+      converts X
+      shows H>=5, S<=4, hcp+length_points>=20 | (hcp+length_points>=18, H>=6)
+      when  x is not H, y is not H
+  cheapest(D) "20+ total points and five, or 18+ and six diamonds"
+      converts X
+      shows D>=5, S<=4, H<=4, hcp+length_points>=20 | (hcp+length_points>=18, D>=6)
+      when  x is not D, y is not D
+  cheapest(C) "20+ total points and five, or 18+ and six clubs"
+      converts X
+      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=20 | (hcp+length_points>=18, C>=6)
+      when  x is not C, y is not C
+  cheapest(N) "Power double: balanced, above a 1NT overcall, a stopper in {y}"
+      converts X
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
+      when  stop(y)
+      priority 2                       # balanced with their suit stopped: notrump, not the double
+  P   "No extras: 19 or less"
+      shows hcp+length_points<=19
+      priority -5
+
+# Advancer after the second double: takeout of the two unbid suits, so
+# he names the longer (a major on a tie, else the cheaper), jumps with
+# 8+ total points (he passed over their bid, so the double has found
+# values he could not show), and passes only with five or more of
+# responder's suit.
+after (1x) X (1y) P (P) X (P) | (1x) X (2y) P (P) X (P) | (1x) X (3y) P (P) X (P) when y is not x
+  P   "Penalty: five or more of their {y}"
+      shows y>=5, hcp>=5
+      priority 3
+  jump(S) "Takeout: four or more spades, 8+ total points"
+      shows S>=4, S>=H | x is H | y is H, S>=D | x is D | y is D, S>=C | x is C | y is C
+      shows hcp+length_points>=8
+      when  x is not S, y is not S
+      priority 2
+  jump(H) "Takeout: four or more hearts, 8+ total points"
+      shows H>=4, H>S | x is S | y is S, H>=D | x is D | y is D, H>=C | x is C | y is C
+      shows hcp+length_points>=8
+      when  x is not H, y is not H
+      priority 2
+  cheapest(S) "Takeout: my longer unbid suit, spades"
+      shows S>=H | x is H | y is H, S>=D | x is D | y is D, S>=C | x is C | y is C
+      when  x is not S, y is not S
+      priority 1
+  cheapest(H) "Takeout: my longer unbid suit, hearts"
+      shows H>S | x is S | y is S, H>=D | x is D | y is D, H>=C | x is C | y is C
+      when  x is not H, y is not H
+      priority 1
+  cheapest(D) "Takeout: my longer unbid suit, diamonds"
+      shows D>S | x is S | y is S, D>H | x is H | y is H, D>=C | x is C | y is C
+      when  x is not D, y is not D
+      priority 1
+  cheapest(C) "Takeout: my longer unbid suit, clubs"
+      shows C>S | x is S | y is S, C>H | x is H | y is H, C>D | x is D | y is D
+      when  x is not C, y is not C
+      priority 1
 
 # The doubler after advancer's cue bid when opener bids again
 # (2026-09-27; Basic_Takeout_Double 193, 1H (X) P (2H) 3H). The cue bid
@@ -327,6 +527,45 @@ after (1x) X (XX) P (P)
   P   "Leaves it in: four or more of their suit"             shows x>=4
       priority 2
 
+# After their two suits and our takeout double, a redouble (a support
+# redouble or values) is passed round to the doubler as well
+# (doubling queue, 2026-11-30: (1x) P (1y) X (XX) P P P played one of a
+# suit redoubled and made 73 times in 82 on 100,000 random deals; the
+# experts double far fewer part scores that make). Advancer names a
+# four-card unbid suit however weak; with none he passes and the
+# doubler runs to his cheapest unbid four-card suit. Leaving it in
+# needs four of their last suit.
+after (1x) P (1y) X (XX) when y is not x
+  cheapest(S) "Four or more spades"   shows S>=4, S>=H | x is H | y is H
+      when  x is not S, y is not S
+      priority 1
+  cheapest(H) "Four or more hearts"   shows H>=4, H>S | x is S | y is S
+      when  x is not H, y is not H
+      priority 1
+  cheapest(D) "Four or more diamonds" shows D>=4, D>C | x is C | y is C, S<=3 | x is S | y is S, H<=3 | x is H | y is H
+      when  x is not D, y is not D
+      priority 1
+  cheapest(C) "Four or more clubs"    shows C>=4, C>=D | x is D | y is D, S<=3 | x is S | y is S, H<=3 | x is H | y is H
+      when  x is not C, y is not C
+      priority 1
+  P   "No four-card suit to name"  priority -10
+
+after (1x) P (1y) X (XX) P (P) when y is not x
+  cheapest(C) "Rescue: four or more clubs, the cheapest"     shows C>=4
+      when  x is not C, y is not C
+      priority 1
+  cheapest(D) "Rescue: four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C | y is C
+      when  x is not D, y is not D
+      priority 1
+  cheapest(H) "Rescue: four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D
+      when  x is not H, y is not H
+      priority 1
+  cheapest(S) "Rescue: four or more spades"                  shows S>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D, H<=3 | x is H | y is H
+      when  x is not S, y is not S
+      priority 1
+  P   "Leaves it in: four or more of their suit"             shows y>=4
+      priority 2
+
 
 # ── The double of their raise (2026-10-05) ───────────────────────────
 # (1x) P (2x) X: they have found a fit, so the double is for takeout,
@@ -342,10 +581,24 @@ after (1x) P (2x)
       shows hcp>=13, x<=1
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
 
+# Their limit raise (1M-P-3M): the double is takeout too (Brill's
+# /explain 2026-12-02, "T/O": four of the other major, three in each
+# minor, 13+ total points; the Brill problem boards read partner's
+# double there as penalty and sat). Direct or in the pass-out seat.
+# Ours is much sounder than Brill's 13 total points (16+ HCP and a
+# singleton or void): advancer must bid at the four level, and at 13 HCP
+# the doubles lost 80 IMPs of the doubler's contract errors on 30 boards
+# of 100,000 random deals, at 15 (or 13 with shortness) still 56 on the
+# 21GF set; at 16 with shortness +17 on 5 boards (brill-conv, 2026-12-02).
+# The rule is there to read partner's double as takeout, not penalty.
+after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
+  X   "Takeout of their limit raise: the other major, the minors, 13+ HCP"
+      shows hcp>=16, x<=1, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
+
 # Advancer must bid (they have a fit; partner is short there): his
 # longest unbid suit, majors first; four of a major or 3NT with game
 # values opposite the double; a pass only with their suit stacked.
-after (1x) P (2x) X (P)
+after (1x) P (2x) X (P) | (1x) P (3x) X (P) | (1x) P (3x) P (P) X (P) when they.level <= 2 | x is H | x is S
   4S  "Game: four or more spades, 11+"
       shows S>=4, S>=H | x is H, hcp+length_points>=11
       when  x is not S

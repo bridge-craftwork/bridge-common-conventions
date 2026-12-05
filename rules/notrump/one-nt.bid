@@ -149,8 +149,25 @@ after nt1 when !they.bid | systems_on
   3N  "To play: {game} total points"
       shows strength=game, H<=4, S<=4                   # with five, transfer first
       when  style is not bba
+  # What partner reads: a notrump hand, two to five cards in every suit
+  # (GIB's tree: 2-5 minors, 2-4 majors, 10-15 HCP; Rick 2026-11-25,
+  # BIDDING-MODEL 3.6). A long minor or a singleton that bids 3NT
+  # borrows the call. Never chosen (`bare(C), !bare(C)` holds for no
+  # hand, and a reader cannot judge it), and above the rule for the
+  # call, so the 3NT is read by this alone (rkcb-1430.bid's idiom).
+  3N  "To play: {game} total points"
+      shows strength=game, H=2..4, S=2..4, D=2..5, C=2..5
+      when  style is not bba
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 1
+  # The invitation's bottom point (8 opposite 15-17) needs something
+  # more, a five-card minor or tens that count: a flat bare minimum passes (BEN checkpoint 2026-12-02: BEN
+  # passes 8 HCP; our 2NT on a flat 8 cost 82 IMPs in contract errors on
+  # 36 boards; GIB's tree: 2NT 8-9, so a one-point question settled by
+  # par, BIDDING-MODEL 3.10).
   2N  "Invitational: {invite} total points"
       shows strength=invite, H<=4, S<=4, C<=5, D<=5     # a long suit has its own route
+      shows hcp>=26-partner.hcp.max | C>=5 | D>=5 | points>=hcp+1
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), style is not bba   # 2NT is a transfer
       when  !(mtp, minors is two_nt_three_c)                # 2NT is a transfer
       sets  ask=nt_invite
@@ -172,7 +189,7 @@ after nt1 when !they.bid | systems_on
       shows strength>=game
       priority -5                      # a strong hand never passes 1NT
   P   "No game interest: {signoff} total points"
-      shows strength=signoff
+      shows strength=signoff | (strength=invite, hcp<=25-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  style is not bba
       priority -10                     # only if nothing else fits
 
@@ -273,6 +290,21 @@ after nt1 when !they.bid | systems_on
       shows H>=5, H>S, strength=signoff | (strength=invite, hcp<=6)
       when  !jacoby
 
+# Four spades to play when the card transfers (Rick, 2026-12-02 grid
+# round; call grid 2026-11-27: Brill "Responses to 1N-P" names 4♠, GIB's
+# tree has it; we had no rule, and the Brill field reached 1NT 1,823
+# times). Six or more, game values, no slam interest. With Texas the
+# transfer is the way in (texas-transfers.bid, preferred by priority);
+# this is the hand that wants to declare, or a card without Texas.
+after nt1 when !they.bid | systems_on
+  4S  "To play: six or more spades"
+      shows S>=6, S>H, strength>=game, suit_points<=30-partner.points.max
+      when  jacoby
+      priority -5
+after nt1 4S (P) when jacoby
+  P   "Partner's signoff"
+      priority -5
+
 # Opener after the signoff: pass (BBA passed 641 of 642 on the vanilla set).
 after nt1 2H (P) | nt1 2S (P) when !jacoby
   P   "Partner's signoff"
@@ -296,8 +328,10 @@ when answered choose_game(M), partner.last=3N
   P   "No fit: play 3NT"                     shows M<=5, strength<=slam_invite
 when answered choose_game(M), partner.last=4{M}
   6M  "Slam in the fit"                      shows strength>=slam
-  # The same slam, counting shortness (support points).
-  6M  "Slam in the fit"  shows tp(M)>=33-partner.points.min
+  # The same slam on responder's own count: he holds the long trumps
+  # (five or more opposite opener's three), so HCP plus length, not
+  # support points (Rick, 2026-11-25; 33 either way for a 5-3-3-2 hand).
+  6M  "Slam in the fit"  shows hcp+length_points>=33-partner.points.min
   P   "Game in the fit"                      shows strength<=slam_invite
       priority -1
 

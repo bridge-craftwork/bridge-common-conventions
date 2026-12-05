@@ -137,3 +137,51 @@ S 984.96.KQJ732.T3      | 2D P 2NT P 3D P 3H P | 3NT    | two hearts: 3NT
 N AQ.AQT53.A.AKQ72      | 2D P 2NT P 3D P 3H P 4H P | 4NT | hearts agreed: keycard
 N AQJ85.AK9.K.AQT3      | 2D P 2NT P 3D P 3S P 3NT P | P | no spade fit, 28 between us: 3NT
 N AQJ853.AK9.K.AQT      | 2D P 2NT P 3D P 3S P 3NT P | 4S | six spades: game in them
+
+# ── New suits at the three level, 3NT over a major, the other major at
+# game (call grid, 2026-11-28).
+card    Brill
+dealer  N
+vul     None
+S A2.KJ4.Q5.AKJ864      | 2S P        | 3C     | six clubs, 18, a doubleton spade: natural, forcing (16+)
+S 72.A.AKQJ86.AKQ4      | 2H P        | 3D     | six diamonds, 23, no spade stopper: natural, forcing
+S A2.AKJ864.K5.AQ6      | 2D P        | 3H     | the jump: six hearts and 21, game forcing
+S 85.AKQJ842.95.K4      | 2S P        | 4H     | seven hearts, 11: to play
+S A2.KJ4.Q5.KJ8643      | 2S P        | 2NT    | six clubs and 14: the 2NT ask, not the new suit (it wants 16)
+S KQ5.A.KJ84.KJ986      | 2H P        | 3N     | 17 HCP, a singleton heart, the side suits stopped: to play
+S 85.Q743.K5.K8642      | 2S P        | P      | 10 HCP: nothing
+N KQJ976.32.K54.43      | 2S P 3C P   | 3S     | opener without clubs rebids the suit
+N KQJ976.32.54.K43      | 2S P 3C P   | 4C     | three clubs: raise
+N K2.Q4.KQJ976.432      | 2D P 3S P   | 4S     | over the game-forcing jump: a doubleton honour raises
+N 32.Q4.KQJ976.K32      | 2D P 3S P   | 3N     | no spade fit, no room: 3NT
+card    21GF-GIB
+S A2.KJ4.Q5.AKJ864      | 2S P        | 3C     | the same on 21GF-GIB
+
+# Responder over interference (call grid, competitive round, 2026-11-28).
+card    Basic-Bridge
+dealer  N
+vul     None
+S AKJ84.73.A5.KJ64          | 2D X    | 2S     | five spades and 16 over the double: natural, forcing
+S AK84.7.AQ5.KQJ64          | 2H X    | XX     | 19 and a singleton heart: the redouble
+S AK4.J73.AQ54.K64          | 2H X    | 2NT    | 17 with three hearts: the ask
+S 54.KQ5.AKJ3.AQ62          | 2H 2S   | 2NT    | the ask still, over their overcall
+S A84.K5.KQ632.AQ6          | 2H 3C   | 3NT    | 18 with clubs held: to play
+S AQJ84.K5.A93.K62          | 2H 3C   | 3S     | five spades and 17: natural, forcing
+N K85.KQJ974.Q2.43          | 2H 3C 3S P | 4S  | opener raises the forcing new suit with three
+
+# Call-grid holes on the Brill card (2026-12-02).
+card    Brill
+dealer  N
+vul     None
+S AK42.82.KQ3.AKJ7          | 2D 2H   | 2NT | the ask before the cue bid (the cue, 17+ with no stopper, is read but the ask measured better)
+S AKQJ8.A4.K3.KJ72          | 2D 2H   | 3S | the jump: natural, 18+
+S 82.AK42.KQ3.AKJ7          | 2D 2S   | 2NT | the same over 2S
+S AK4.AQ3.K92.QJ75          | 2D X    | 3NT | to play over the double
+S Q4.AK82.KJ93.A72          | 2S 3NT  | X  | penalty double of their 3NT
+
+# Game opposite the weak two over their three-level bid (rebalance step
+# 3, 2026-12-02; the s2 BEN match, board 6650).
+card    21GF-GIB
+dealer  E
+vul     All
+W KJ32.QJ7.KQT7.AQ       | 2H 3C            | 4H | 21 HCP and three hearts: game, not the Law's 3H

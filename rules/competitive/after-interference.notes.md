@@ -481,6 +481,302 @@ where it's the 'least lie' and there isn't a 6th card in the suit."
 The rest (rebids.bid's other major rebids, measurements): rebids.notes.md,
 "A major rebid is six or more".
 
+## Tops on the passes (Rick, GIB tree, 2026-11-25)
+
+How a top on a catch-all pass is written (2026-11-25): the pass
+that partner reads carries the top in its `shows`, and a second pass
+for the same call, one priority lower and with no top, takes any hand
+over it that has no other call. Partner reads only the higher rule (a
+lower-priority rule for the same call is a fallback and does not widen
+the meaning, docs/LANGUAGE.md section 8), so no hand is left without a
+call and no call changes; only the reading does. This is the
+description narrower than the licence (BIDDING-MODEL 3.6). The cost:
+such a pass shows up in compare's "calls read as a higher rule than
+chose them".
+
+- 1x (X) P: 9 total points: 10+ redoubles or bids a five-card major
+  (GIB: 9-). 1,245 -> 0.
+
+## Floors on the negative double and the redouble (Rick, GIB tree, 2026-11-25)
+
+- The one-level negative double shows `hcp>=5` besides 6 total points
+  (GIB 5+ HCP; ours read from 2: a long minor and almost nothing).
+  2,080 call-boards with the HCP floor wide, now none. A 4-HCP hand with
+  a six-card suit passes or bids it.
+- The redouble shows `hcp>=8` besides 10 total points (GIB 10+ HCP;
+  ours read from 6). 6-7 HCP with a long suit bids the suit (6-9, or
+  10-11 with five).
+
+## The negative double's shape, and the cue raise's signoff (GIB tree, 2026-11-26)
+
+- The negative double's "a five-card major bids it" (`S<=4`, `H<=4`)
+  and "support for partner's major raises first" (`x<=2`) were `when`,
+  which partner does not read: 1♦ (1♥) X read ♠4-8 (GIB exactly four).
+  They are `shows` now, at one and two levels; no hand bids differently.
+- The minors clause, `... | S>=4 | H>=4`, let a four-card holding in
+  *their* major stand for "an unbid major": over 1♥ (1♠) the double read
+  no minor (GIB 4+ in each; Rick 2026-09-22: "where both majors have
+  been bid it shows the minors"). Now only an unbid major counts. This
+  changes calls: four small spades with 4-3 in the minors over 1♥ (1♠)
+  pass instead of doubling (after-interference.test, the "not a trap"
+  case, now P; a 4-1-4-4 case doubles).
+- Opener's minimum signoff over the cue-bid raise (1♣ (1♦) 2♦ (P) 3♣)
+  is read as at most 13 declarer points in a major (4M takes 14) and 16
+  in a minor (14-15 HCP without their suit stopped also signs off); GIB
+  12-14. An unread signoff below takes the rest.
+
+Measured (top 20,000): the one-level negative double (1,117 call-boards) left the top 40; the signoff's points top closed (588 -> 0), its suit lengths remain (minimum 3-card minor, GIB 4+).
+
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+Opener's 4M over the cue-bid raise counts HCP plus length, 14+ as before
+(the par measurement of 2026-09-26 was in support points; GIB's tree
+after 1♥-1♠-2♠ bids 4♥ with 15-17).
+
+## Weak jump shifts over their takeout double (2026-11-27)
+
+`vs_to_double.jump_shift` was in the card vocabulary but no rule read
+it. With `weak`, responder's jump in a new suit over their takeout
+double is six cards and 5-9 HCP (Brill's announcement of its 1♣ (X) 2♥:
+"6+ H, 6-9 hcp", daily 2026-11-26 board 1), and the fit-showing jump
+over a double gives way. No stock .bbsa sets it (the .bbsa map has no
+key), so it changes nothing on the stock cards; it exists so that the
+opponents in self-play can play what Brill plays, and the doubler's
+rebid in the pass-out seat (takeout-double.notes.md) actually arises.
+On 100,000 random deals with both pairs playing it, against
+fit-showing jumps: 369 boards changed, the acting side's contract errors
+-295 (halves agree); the three-level jumps (1♠ X 3♣, 1♥ X 3♦) lose
+most. Open: seven cards at the three level, as responses.bid's weak
+jump shifts ask.
+
+## Opener when they bid on over the negative double (Rick, 2026-11-27)
+
+Second calls in competition, the opener's side (Rick: "go" on the pass,
+2026-11-27). The Brill problem boards F1 (rusty-bidding-bot
+`docs/reviews/2026-11-27-brill-gaps.md`): seven boards, six at positions
+our self-play almost never reaches (0-5 of 100,000 boards), because our
+own opponents rarely raise or bid on over a negative double.
+
+| board | hand | auction | before | now | field |
+|---|---|---|---|---|---|
+| 2026-11-25 MP-strong 5 | .QT87.AKJ72.KQ42 | 1D (2S) X (3S) | P | 4H | 4H 24/24 |
+| 2026-10-24 MP-strong 1 | 9.A863.AQ2.AQT97 | 1C (2S) X (3S) | P | 4H | 4H 12/14 |
+| 2026-11-17 IMP-strong 5 | K74.KJ96.AK72.A3 | 1D (1S) X (2C) | 3NT | 4H | 4H 13/19 |
+| 2026-11-16 IMP 2 | A876.K8.KQ8632.5 | 1D (1H) X (3D) | P | 3S | 3S 13/23 |
+| 2026-11-22 IMP 5 | T74.6.AJT.AKJT62 | 1C (1H) X (3H) | P | P | 4C 8, P 14 (4C best on DD; a 4C rule lost, below) |
+| 2026-10-13 MP-strong 3 | A942.Q.K7.AJT953 | 1C (1S) X (1N) | no rule | 2C | 2C 10/13 |
+| 2026-10-10 MP-strong 7 | A74.K53.J752.A97 | 1D (1S) X (2S) | 2NT | P | P 12/13 |
+
+What changed, split by the level they bid to:
+- **Two level** (and their 1NT, which had no rule): game in the
+  promised major with 19+ total points comes before the 18-19 notrump
+  jump. The balanced minimum passes: the 2NT rebid was 12-15, and GIB's
+  2NT at 1D-1S-D-2S is 19 HCP, invitational (pass 12-14 total points).
+  With a weak notrump the balanced 15-17 still bids it.
+- **Three level** (1x (2y) X (3z)): three of the major on a minimum,
+  four of it with 16+ (GIB at 1D-2S-D-3S: 4H 15+ HCP, 16-21 total
+  points). Before, the cheapest major was "minimum" at any level, so 4H
+  read as 10-15 and the good hands passed. 3NT needs 14+ (partner's
+  double here is 8+).
+- **Over their jump**: the major in support points, 14+ (GIB at
+  1D-1H-D-3D and 1C-1H-D-3H: 3S 15-17 total points), so a 12-count with
+  a singleton names it.
+
+Measured with the opener's rebids.bid changes on 100,000 random deals,
+see "Second calls in competition, the opener's side (2026-11-27)" in
+rebids.notes.md. From this module: the balanced minimum passing over
+their two-level bid +256 IMPs on the opener's contract errors, game in
+the major with 16+ over their three-level bid +61, game before notrump
+at the two level +30, the major in support points over their jump +21;
+dropped as losers over their jump: game in the major with 17+ (-13) and
+a six-card suit short in theirs (-10, the 2026-11-22 board).
+
+## The cooperative double of their four-level jump (Rick, 2026-11-28)
+
+Over `1x (4y)` responder had no rule at all but 4NT and 5NT (and 4M
+with a fit, total-tricks.bid), so every hand passed; the negative double
+stops at `1x (3y)`. Rick: high-level doubles here are DSI ("do
+something intelligent"): cooperative, showing values, partner may pull
+with shape; not penalty. Responder doubles with 8+ HCP (`ask=dsi`).
+Opener leaves it in, or bids on short in their suit (a singleton or
+void): six of his own suit (4M, or 5m), or a four-card unbid major at
+the four level. The measurement session's doubling study
+(rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, section 6):
+73 Brill-field positions where a known-17 double applies, 64 down, the
+field doubling 75-86%.
+
+Open: responder's natural bids over their four-level jump (4M with a
+long suit, 5m) are still missing, so a hand with a long suit of its own
+doubles or passes; that is the competitive grid's (comp-grid).
+
+Measured (2026-11-28, against bottom-review 17aacbf): the Brill replay
+(brill_replay.py, Brill card, every Rusty table to date) changed six
+boards, all gaining but the 6-6 freak before it bid on: IMP +32.0 over
+4 boards (the sacrifice double and partner's 5S pull +10.2, the DSI
+doubles of 1D (4C) +5.1 and (P) 1D (4S) +13.2, the freak's 5H +3.5),
+MP +97.9 points over 2 (opener's DSI double over Texas +50, the 2NT
+double +48). On 100,000 random deals (21GF, self-play) 215 boards
+changed: the actor's doubling errors -21 IMPs (halves -83 / +62,
+disagree), contract errors -28 (-6 / -22). By position: the sacrifice
+doubles and bids on gain (5x P P: +90 over 32 boards); the 2NT double
+over our weak two loses (-183 over 120 boards). In self-play our own
+2NT overcall makes doubled at 10 HCP 24 times in 41, at 11 12 in 28, at
+12+ 9 in 48; the Brill field's 2NT went down all 24 times. Rick
+(2026-11-28): the floors stand for now; the self-play split is a
+question for him.
+
+**Superseded the same day: GIB's treatment** (Rick, 2026-11-28: use
+GIB's floors and meanings for the three doubles). GIB's tree
+(`gib_tree.py show`) at 1D-4C and P-1D-4S: the double is a "penalty
+double", 13+ HCP, 14+ total points, so it is now `ask=penalty` at those
+floors (the DSI wording and the 8 HCP floor above are history). After
+1D-4C-X-P GIB's opener bids 4H/4S with four, 5D with a strong six
+(15-22 total points), and passes otherwise; after P-1D-4S-X-P, 5H with
+biddable hearts, 5D with a strong suit. Opener's pulls follow that: a
+strong six of his own (quality good), an unbid major with four at the
+four level or five at the five; no shortness needed. comp-grid's
+natural 4M and 5m over the jump (merged from bottom-review 83c9b2b)
+rank ahead of the double.
+
+Measured on GIB's floors (2026-11-28, against bottom-review 83c9b2b):
+100,000 random deals (21GF, self-play), 87 boards changed: the actor's
+doubling errors +183 IMPs (halves +79 / +104, agree), contract errors
+-60 (-41 / -19, agree; the bids on over the sacrifice double), distance
+from par -89. The 2NT double over our weak two now gains (+68 over 34
+boards; it lost 183 at 10 HCP). The Brill replay changed six boards:
+IMP +14.8 over 4 (the sacrifice double and 5S +10.2, the double of
+(P) 1D (4S) +13.2, the freak's 5H +3.5, and a loss of 12.1 on 2026-11-23
+IMP board 1, where opener pulled partner's double of 4H to 4S with
+four spades, GIB's pull), MP +97.9 over 2 (the Texas double +50, the 2NT
+double +48). The 1D (4C) double of 2026-10-23 (13 HCP, 13 total points)
+is now below GIB's floor.
+
+**Partner's decision: defence against offence** (Rick, 2026-11-30).
+Rick on the GIB pulls: "many of these doubles are penalty-ish - DSI
+doubles. Often we will leave them in with a likely source of tricks,
+like aces or trump strength. we may also pull them with unexpected
+length in partner's suit, where we can infer the other side will be
+short and have maybe 0-1 losers in that suit. it's more complex than
+just a trump question." So responder's double is `ask=dsi` again, at
+GIB's 13+ HCP and 14+ total points, and opener weighs the two:
+
+- defence (`dsi_defence(y)`): three quick tricks, or trump strength in
+  their suit (two with two of the top three, three with one honour):
+  he leaves it in;
+- offence: length beyond what his opening showed, six of his suit or a
+  five-card second suit, and no defence: he bids on.
+
+Shortness alone no longer pulls, nor GIB's bare four-card 4M: Brill
+daily 2026-11-23 IMP board 1, T862.AK8.AJ93.83 after P P 1D (4H) X (P),
+sits (AK and A).
+
+Measured (2026-11-30, against bottom-review 0f18e3f; the random deals
+are MP-scored, errors_diff reports IMPs): 100,000 random deals,
+15 boards changed: the actor's doubling errors -52 IMPs (halves -32 /
+-20, agree), contract errors +48 (+26 / +22, agree), all errors -14.
+The losses are sacrifices no longer doubled with sure tricks but poor
+trumps (KT64.A96.AKT.543 over their 5C; AQ4.Q742.83.A532 over 5D); the
+gains are pulls that stopped. A variant reading "honours in their trumps
+or three quick tricks" (not built; Rick ruled "and"): doubling -25
+(-8 / -17), contract +51, all errors +6, 11 boards. The Brill replay
+changed two boards, IMP +1.9: 2026-11-23 IMP board 1 sits (+12.1),
+2026-10-12 IMP board 5 (AKJT42.AK52..T73 after partner's double of their
+5D) now sits on four quick tricks where 5S was better (-10.2).
+
+## More over their takeout double, and the three-level weak jump (call grid, 2026-11-28)
+
+Over 1x (X), before: no two-level free bids, no 2NT over a minor, no
+3m preempt, no double-jump preempts, no 3NT (63% of the calls through
+3NT). Now:
+
+- the two-level new suit without a jump: a free bid, not forcing, a good
+  five or six, 6-10 total points, short in partner's major (GIB "Free
+  bid; new suit -- 2- !S; rebiddable; 9-11 total points", Brill "Free
+  bid"; 10+ with 8 HCP redoubles first, as before). Opener passes or
+  raises with three and 15+.
+- 2NT over a minor: Truscott, five or more and 10+ HCP, when the card
+  plays `competitive_bidding/jordan_2nt:over_minor` or is the Brill card
+  (Brill "TruscottMinor, 10+ hcp, 5+"; GIB "Truscott -- 5+, 11+ total
+  points"). Opener 3NT with 15+ balanced, else three of the minor;
+  responder 3NT with 13+.
+- three of partner's minor: preemptive, six or more, under 8 (with five,
+  BBA's 2m stays: the 2026-09 test case).
+- double jumps in a new suit: a preempt, seven cards, 5-9 HCP. 1♥ (X) 3♠
+  is Brill's splinter; we play GIB's preempt (question for Rick).
+- 3NT: 13-15 balanced, no fit, above the redouble (GIB "14-21 HCP",
+  Brill "Nat").
+
+Over their one-level overcall, with `competitive.jump_shift_after_overcall`
+= weak, the jump to three in a new suit is weak too: seven cards, 3-8
+HCP (six-card hands double or bid the two-level suit, as BBA does). GIB
+reads these as strong ("Free bid, 15+") and Brill as natural; with a
+strong hand we bid the forcing new suit.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): responder after their double: -59 IMPs over 273 boards, the two-level free bids losing (1♠ (X) 2♥ -39 over 26, 1♥ (X) 2♣ -36 over 32, 1♥ (X) 2♦ -22 over 23; 1♠ (X) 2♦ +25 over 32): a question for Rick (GIB's free bid is 9-11 total points, ours 6-10). Responder after their overcall (the three-level weak jump): +13 over 92.
+
+## Over their four-level jump: responder's own suit (2026-11-28)
+
+The coordinator's request from the comp-doubles branch: over 1x (4y)
+responder had no natural call. A good six-card suit (two of the top
+three, or seven) with 8+ HCP now bids four of a major or five of a
+minor, to play, ahead of comp-doubles' DSI double (Rick, 2026-11-28:
+high-level doubles are do-something-intelligent, cooperative), which
+stays that branch's rule and keeps the other hands with values.
+
+## Rick's rulings on the free bid and the splinter (2026-11-28)
+
+- The two-level free bid over their double of our opening (1♠ (X) 2♥ and
+  the like) is GIB's 9-11 total points, not our 6-10: the gap is more
+  than a point, and 6-10 lost 59 IMPs over 273 boards on random deals.
+  It ranks below the redouble, as before: 10+ with 8 HCP still
+  redoubles, so the free bid takes 9-11 with fewer than 8 HCP or 9 total
+  points; 6-8 with a long suit passes or makes the weak jump. Ranked
+  above the redouble it lost 101 IMPs over 239 boards (halves -42 / -59)
+  against bottom-review 83c9b2b: the 10-11 hands that bid 2♣/2♦/2♥
+  instead of redoubling lost 133, the 6-8 hands that now pass gained.
+  As written (below the redouble): +28 IMPs on the acting side's
+  contract errors over 147 boards (halves +5 / +23, agree; distance from
+  par -14), against bottom-review 83c9b2b on 100,000 random deals. The
+  Brill-card splinter does not reach the random deals (21GF cards).
+- On the Brill card the double jump in a new suit over their double of
+  our major (1♥ (X) 3♠, 4♣, 4♦; 1♠ (X) 4♣, 4♦, 4♥) is a splinter: four or
+  more trumps, a singleton or void, 10-15 HCP, forcing to game; opener
+  bids game unless the slam rules take over. Elsewhere 1♥ (X) 3♠ stays
+  GIB's preempt.
+- 2NT stays the ask over their overcall of our weak two, and the weak-two
+  family keeps the common floors (weak-two-responses.notes.md).
+
+## Par test: opener's 4M over the cue-bid raise, 14 or 15 (2026-12-02)
+BIDDING-MODEL §8 item 6, after 1♥ (1♠) 2♠. The variant accepts from 15 (GIB's tree: 4♥ 15-17 total points; local branch `par6`, fe60039, from bottom-review 541067b). 100k random deals, 75 boards changed: the opener side's contract errors **−150 IMPs** (halves −70 / −80, agree), distance from par −147. **14 stays.**
+
+## Call-grid holes (2026-12-02)
+
+Responder's double jump to the three level over their one-level overcall is preemptive (seven cards, 3-8 HCP), ranked below the two-level weak jump, so it takes only the hands that one leaves (the first version took weak jumps: -19 IMPs on 10 boards). Over their two-level overcall, where a new suit is forcing, the single jump is strong (six cards, 15+ total, forcing to game), and 1D (2C) 3D is a preemptive raise (5+, 4-9; +34 IMPs on 24 boards). Only jumps to the three level: 1H (2S) 4D and the like passed 3NT and lost (2026-12-02). GIB's tree reads the double jumps only as "biddable" and the two-level jumps as "Free bid, rebiddable, 15+"; Brill's rule sets read them as natural. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
+## The cue raise over a two- or three-level overcall (2026-12-02)
+
+The cue raise (limit raise or better) was made with three clubs over
+1C, with a five-card major that could free-bid, and with a balanced game
+and their suit stopped. In the BEN checkpoint those cost 101 IMPs on 23
+boards (contract errors -101): BEN free-bids the major or bids 3NT with
+the stopper. Now the cue raise of a minor needs four diamonds or five
+clubs, and over a minor the five-card major free bid and the 3NT with a
+stopper have copies at priority 2, above the cue, so the cue denies them.
+(Writing the major and the stopper into the cue's `shows` instead made
+its denial read a later 4S raise as five hearts: penalty-doubles.test:142.)
+Still open: 1D (2C) with four hearts only and game values (QT7.AQT8.AQ8.973
+passes: the negative double wants both majors).
+
+## 1NT over their one-level overcall: 8-10 (rebalance step 3, 2026-12-02)
+
+Was 6-10; GIB's tree has 8-11 HCP, two points apart, so not a
+one-point difference. Against BEN the light 1NT lost (ck2
+after-interference:84, 1N->Pass on 19 of 24 boards). 100k random deals:
+**+164** on the acting side's contract errors (halves +91 / +73),
+doubling -81, par -72. The 2NT invitation stays 11-12.
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -514,3 +810,25 @@ The rest (rebids.bid's other major rebids, measurements): rebids.notes.md,
 - **Rick, 2026-10-16** (Brill daily board 8): opener's major rebid is six
   or more in any context, a five-card one the least lie; no stopper, no
   3NT; the known fit bids 4M.
+- GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules and floors in the section of that date above.
+- GIB's tree, the top 20,000 positions (2026-11-26; Rick 2026-11-25, BIDDING-MODEL 3.6): the negative double's shape shown and its minors clause, the cue raise's signoff top; Rick 2026-09-22 for "the minors".
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Weak jump shifts over a double: the ACBL convention card's "Vs takeout double: jump shift" box; Brill's announcement "6+ H, 6-9 hcp" (Brill daily 2026-11-26 board 1) for the range; otherwise standard practice, not yet cited.
+- **Rick, 2026-11-27**: second calls in competition at the bottom first, on
+  the Brill problem boards (F1); GIB's tree (`gib_tree.py show`) at
+  1D-1S-D-2S, 1D-1S-D-2C, 1C-1S-D-1N, 1D-2S-D-3S, 1D-1H-D-3D, 1C-1H-D-3H
+  for the ranges, as a check; the field's calls at each board
+  (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`).
+- **Rick, 2026-11-28**: the DSI double of their four-level jump
+  (rusty-bidding-bot `docs/reviews/2026-11-28-doubling.md`, "Rick's
+  rulings" 1); the 8 HCP floor and opener's pulls are standard practice,
+  not yet cited, measured on the Brill replay and 100,000 random deals.
+
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
+- **Rick, 2026-11-30**: the four-level doubles are DSI, penalty-ish;
+  partner leaves them in with defence (aces, trump strength) and pulls
+  with length beyond what the auction showed. The quick-trick and honour
+  thresholds in `dsi_defence` are standard practice, not yet cited.
+- BEN checkpoint 2026-12-02 (early-diffs, after-interference:258): the cue raise. GIB and BEN free-bid a five-card major and bid 3NT with a stopper; standard practice, not yet cited.
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

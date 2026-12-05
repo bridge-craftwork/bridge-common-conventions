@@ -20,6 +20,8 @@ module responder-rebids "Responder's second call"
   skill  partnership_bidding/responders_rebid
   skill  bidding_conventions/fourth_suit_forcing
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
+  param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
+  param  nmfsys = general.system
   param  fsf = bidding_conventions/fourth_suit_forcing default false
   param  style = general.style
   param  inverted = bidding_conventions/inverted_minors default false
@@ -137,7 +139,14 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
       when  !xyz                           # XYZ: invitations start with 2C
   2N  "Invitational: 11-12"                shows points=11..12, z<=3   sets ask=nt_invite
       when  !xyz                           # XYZ: 2NT relays to 3C
+      when  y<=5 | y is C | y is D                          # six of a major: 3y below (BIDDING-MODEL 3.12)
   3N  "Game: 13+"                          shows points>=13, z<=3
+      when  y<=5 | y is C | y is D
+  # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
+  # game values and no fourth suit forcing, game in it.
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+      when  y is H | y is S
+      priority -1
 after 1x (P) 1y (P) 1M (P) when !tw(x)
   4M  "Game raise: 4+ {M}, 13+"            shows M>=4, points>=13
 # Responder's 1♠ over 1♣-1♦-1♥ (above) is unlimited, and opener's
@@ -170,14 +179,24 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   2y  "Weak: 6+ {y}"                       shows y>=6, points<=10   sets ask=signoff
   3z  "Invitational raise: 4+ {z}"         shows z>=4, points=11..12   sets ask=invite(z)
   3x  "Invitational: 3+ {x}"               shows x>=3, points=11..12   sets ask=invite(x)
+  # A six-card major is shown before notrump (BIDDING-MODEL 3.12; GIB's
+  # tree at 1C-1S-2C: 3S "invitational jump rebid, 6+, 11-12"; its 2NT
+  # and 3NT show 4-5 of responder's suit). Game values with six go through
+  # fourth suit forcing, or bid game when the card has none.
+  3y  "Invitational: 6+ {y}, 11-12"        shows y>=6, points=11..12   sets ask=invite(y)
+      when  !(we.forcing = round), y is H | y is S
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+      when  y is H | y is S
+      priority -1
   # After a reverse (17+, forcing) 2NT is the forced minimum, not an
   # invitation, and 11-12 opposite 17+ is game (2026-10-09: the forced
   # 2NT read as 11-12).
   2N  "Invitational: 11-12"                shows points=11..12, z<=3   sets ask=nt_invite
-      when  !(we.forcing = round)
+      when  !(we.forcing = round), y<=5 | y is C | y is D
   3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
+      when  y<=5 | y is C | y is D
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
-      when  we.forcing = round
+      when  we.forcing = round, y<=5 | y is C | y is D
   2N  "Minimum, no fit"     shows points<=10
       when  we.forcing = round             # after a reverse
       priority -4
@@ -229,6 +248,70 @@ after 1M (P) 1y (P) 2N (P)
   4M  "Game in opener's major: 3+ {M}"     shows M>=3, tp(M)>=7
       priority 1                           # a major fit before 3NT (ticket b400)
 
+# ── Holes from the call grid (2026-11-28) ───────────────────────────
+# Calls GIB's tree and a named Brill rule set both define where we had no
+# rule (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, "basic").
+# Standard practice; meanings cross-checked with GIB and Brill (notes).
+#
+# After opener's 2NT (18-19) the partnership has game: a new suit or a
+# raise of opener's minor is forcing. 1C-1D-2NT-3H/3S: four of the major,
+# five or more diamonds (opener's 2NT does not deny a four-card major).
+after 1C (P) 1D (P) 2N (P)
+  3H  "Four hearts, five or more diamonds, forcing"   shows H>=4, D>=5, S<=3 | H>=S, points>=6
+      sets  forcing=game
+  3S  "Four spades, five or more diamonds, forcing"   shows S>=4, D>=5, H<=3 | S>H, points>=6
+      sets  forcing=game
+# A raise of opener's minor: four or more, slam interest (with game only,
+# 3NT). A six-card major with slam interest bids three of it (4M is game).
+after 1m (P) 1y (P) 2N (P) when !tw(m), y is not m
+  3{m}  "Raise: 4+ {m}, slam interest"   shows m>=4, points>=13, points + partner.hcp.min >= 31
+      sets  forcing=game, trump=m
+after 1x (P) 1M (P) 2N (P) when !tw(x)
+  3{M}  "Six or more {M}, slam interest"   shows M>=6, points>=12
+      sets  forcing=game, trump=M
+      priority 1
+
+# After opener's 1NT: the jump to three of opener's minor invites with
+# five or more of it (GIB: 1C-1S-1NT-3C "invitational, 5+ in opener's
+# minor"; Brill reads it the same way).
+after 1m (P) 1y (P) 1N (P) when !tw(m), y is not m
+  3{m}  "Invitational: 5+ {m}"   shows m>=5, nt_rebid_invite
+      sets  ask=invite(m)
+
+# After opener's rebid of his suit: a new suit is natural and forcing,
+# one round below responder's suit, game above it (a responder's
+# reverse). With New Minor Forcing after a minor rebid
+# (`new_minor_forcing.after_minor_rebid`, Rick 2026-11-28) the new
+# minor is the game-forcing ask and a lower new suit is not forcing
+# after 1m-1M-2m (new-minor-forcing.bid). 1D-1S-2D-2H, 1C-1S-2C-2D, 1C-1H-2C-2S (Brill daily
+# 2026-11-24 MP-strong b2 went 1D-1S-2D-2H with no rule for opener).
+after 1x (P) 1y (P) 2x (P) when !tw(x)
+  2z  "New suit: 4+ {z}, forcing"   shows z>=4, points>=11, y>=4
+      when  z is not x, z is not y, cheapest_rank(z) < cheapest_rank(y)
+      when  !(nmf, nmfmr, nmfsys is not brill, x is C | x is D, y is H | y is S)   # NMF after a minor rebid: new-minor-forcing.bid
+      sets  forcing=round
+  2z  "Responder's reverse: 4+ {z}, 5+ {y}, game forcing"   shows z>=4, y>=5, points>=13
+      when  z is not x, z is not y, cheapest_rank(z) > cheapest_rank(y)
+      sets  forcing=game
+
+# After a 2/1 and opener's rebid of his suit (game forcing): new suits
+# are natural (1H-2D-2H-3C: GIB "4+ C, 5+ D, game forcing"); a minor
+# raise shows three or more (1D-2C-2D-3D).
+after 1y (P) 2x (P) 2y (P) when x is not y, !(wjs_on, two_level_jump(x, y))
+  cheapest(z)  "New suit: 4+ {z}, game forcing"   shows z>=4, x>=5, y<=1 | (y<=2, hcp>=15)
+      when  z is not x, z is not y, cheapest_rank(z) <= 18, y is H | y is S
+      priority -1
+  cheapest(z)  "New suit: 4+ {z}, game forcing"   shows z>=4, x>=5
+      when  z is not x, z is not y, cheapest_rank(z) <= 18, y is C | y is D
+      priority -1
+  3{y}  "Raise: 3+ {y}, game forcing"   shows y>=3
+      when  y is C | y is D
+      priority -1
+after 1y (P) 2x (P) 3y (P) when x is not y, !(wjs_on, two_level_jump(x, y))
+  cheapest(z)  "New suit: 4+ {z}, game forcing"   shows z>=4
+      when  z is not x, z is not y, cheapest_rank(z) <= 18
+      priority -1
+
 # ── After responder's 1NT and opener's rebid ─────────────────────────
 after 1x (P) 1N (P) 2z (P) when z is not x
   P   "To play in {z}"   shows z>=4 | z>x
@@ -260,15 +343,37 @@ after 1x (P) 1N (P) 2z (P) when z is not x
   # card plays it (impossible-2s.bid); otherwise it raises too (it passed).
   3z  "Raise: 4+ {z}, 11+ points"          shows z>=4, points>=11   sets ask=invite(z)
       when  z is C | z is D, x is not H | !imp2s
+# Long diamonds over opener's 2♣ (Rick, 2026-12-02 grid round; call grid
+# 2026-11-27: GIB's tree "5+ D, 2- S, 6-9 HCP" after 1S-1N-2C, Brill's
+# "Responses to 1S-P-1N-P-2C-P": natural; reached 87 times in the Brill
+# field). To play: six diamonds, or five with at most one of opener's
+# major; opener passes.
+after 1M (P) 1N (P) 2C (P)
+  2D  "To play: long diamonds"
+      shows D>=6 | (D>=5, M<=1), M<=2, C<=2, hcp<=10
+      sets  ask=signoff
+      priority 1
 # Six hearts too weak for 2H at once, opposite 1S and a minor: to play
 # (2026-09-30, random deals: J.AT75432.6.QJ53 had no call; BBA 2H).
 after 1S (P) 1N (P) 2m (P)
   2H  "To play: six or more hearts"   shows H>=6, S<=1, hcp<=10
       sets  ask=signoff
+  # A six-card major is shown before notrump or a doubleton preference
+  # (BIDDING-MODEL 3.12, 2026-12-02; GIB's tree at 1S-1N-2C: 2H "5+ H,
+  # 2- S, 6-9", 2S "2-3 S", 2NT "2- S, 10-12"): with two spades the six
+  # hearts still come first, and 11-12 with six invites in hearts.
+  2H  "To play: six or more hearts"   shows H>=6, S=2, hcp<=9
+      sets  ask=signoff
+      priority 1
+  3H  "Invitational: six or more hearts, 10-12"   shows H>=6, S<=2, hcp=10..12
+      when  shown.hcp.max >= 11
+      sets  ask=invite(H)
+      priority 1
 # After the 6-12 1NT of the 2/1 cards (2026-09-30, 2/1 game force): the
 # 11-12 hands invite, and three-card support is a limit raise.
 after 1M (P) 1N (P) 2z (P) when z is not M, shown.hcp.max >= 11, !(we.forcing = round)   # a reverse: below
   2N  "Invitational: 11-12, no fit"        shows hcp=11..12, M<=2, z<=3   sets ask=nt_invite
+      when  H<=5 | M is H                  # six hearts opposite 1S: 3H above
   3M  "Limit raise: three-card support, 10-12"   shows M=3, tp(M)=10..12   sets ask=invite(M)
       priority 1
   3z  "Raise: 4+ {z}, 11-12 HCP"           shows z>=4, hcp=11..12   sets ask=invite(z)   # the new band only: 9-10 with length is impossible-2s.bid's
@@ -298,10 +403,68 @@ after 1x (P) 1N (P) 3x (P)
   3N  "Game, no fit"                       shows points>=9, x<=1 | x is C | x is D
 after 1M (P) 1N (P) 3M (P)
   4M  "Game: 2+ {M}, 8+"                   shows M>=2, points>=8
-after 1x (P) 1N (P) 2N (P)
+after 1x (P) 1N (P) 2N (P) when nmfsys is not brill | x is C | x is D
   P   "No game"                            shows points<=6
       priority -5
   3N  "Game: 7+"                           shows points>=7
+# After 1M-1NT-2NT every bid by responder is game forcing (Rick,
+# 2026-11-27; the force is declared in game-force.bid, so it holds for a
+# call no rule reads too). Brill daily 2026-11-24 MP-strong b6: P 1S P
+# 1NT P 2NT P 3H (Brill's artificial three-card raise) P, and we passed
+# in 3H with 29 HCP.
+after 1M (P) 1N (P) 2N (P) when nmfsys is not brill
+  3M  "Three-card support, 10-12: game forcing, slam interest"
+      shows M=3, points>=10
+      sets  trump=M
+      priority 2
+  3z  "Natural: 5+ {z}, game forcing"
+      shows z>=5, points>=7
+      when  z is H | z is S
+      when  z is not M
+  3z  "Natural: 6+ {z}, game forcing"
+      shows z>=6, points>=7
+      when  z is C | z is D
+
+# The Brill card's 1M-1NT-2NT (17-18, five of the major; rebids.bid).
+# Brill's /explain (2026-12-02): pass with a minimum and at most two of
+# the major; 4M with a minimum and three; 3NT with more and at most two;
+# with three and 10-12 the artificial raise one step below 3M (3♦ over
+# 1♥, 3♥ over 1♠); 3♣ six or more diamonds; over 1♠, 3♦ five or more
+# hearts. Brill's minimum is below the raise's 10 HCP; ours is 6
+# points or less, as opposite 18-19 (at Brill's 9 HCP the passes lost
+# 90 IMPs of contract errors on 100,000 random deals, at 7 HCP still 50,
+# brill-conv), and the good raise takes 7+.
+after 1M (P) 1N (P) 2N (P) when nmfsys is brill
+  P   "Minimum, at most two {M}"           shows points<=6, M<=2
+      priority 2
+  4M  "Game: three {M}, a minimum"         shows points<=6, M>=3
+      sets  trump=M
+      priority 2
+  3N  "Game: 7+, at most two {M}"          shows points>=7, M<=2
+      priority 2
+  3C  "Six or more diamonds"  alert        shows D>=6, M<=2
+      artificial
+      priority 3
+after 1H (P) 1N (P) 2N (P) when nmfsys is brill
+  3D  "Three hearts, 7-12: the good raise"  alert
+      shows H=3, points>=7
+      sets  trump=H, forcing=game
+      artificial
+      priority 3
+after 1S (P) 1N (P) 2N (P) when nmfsys is brill
+  3H  "Three spades, 7-12: the good raise"  alert
+      shows S=3, points>=7
+      sets  trump=S, forcing=game
+      artificial
+      priority 3
+  3D  "Five or more hearts"                shows H>=5, S<=2
+      priority 2
+after 1M (P) 1N (P) 2N (P) 3C (P) 3D (P) when nmfsys is brill
+  P   "Diamonds to play"                   shows D>=6
+      priority 2
+after 1M (P) 1N (P) 2N (P) 3C (P) 3N (P) when nmfsys is brill
+  P   "No further bid"
+      priority 2
 
 # ── After a two-over-one and opener's rebid ──────────────────────────
 # A 2/1 is 11+ suit points opposite an opening, so the pair is close to
@@ -1441,6 +1604,44 @@ when partner.last=1N | partner.last=2N, me.has_bid | style is not bba, partner.b
       shows hcp + partner.hcp.min >= 32, hcp + partner.hcp.max <= 35, we.fit(S).min <= 7, we.fit(H).min <= 7
       sets  ask=quant
       priority -8
+
+# Game values after a free bid (Rick, 2026-12-02, BIDDING-MODEL 8.14(e);
+# docs/reviews/2026-11-27-brill-gaps.md F13: five Brill boards where
+# responder passed below game with an opening hand, e.g. P-1D-1H-2C-P-2N-P
+# with AK8.JT2.8.AKJ865, field 3NT 14 of 14). In a contested auction
+# partner's notrump promised their suit held, so the block above (which
+# wants a balanced partner and no further bidding by them) is too narrow:
+# game in notrump on 25 between us, or game in an eight-card major fit.
+when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we.trump is none, !game_reached
+  3N  "Game in notrump: partner holds their suit"
+      shows we.points.min >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  4S  "Game in the spade fit"
+      shows we.points.min >= 25, we.fit(S).min >= 8
+      priority -4
+  4S  "Game: six or more spades"
+      shows we.points.min >= 25, S>=6
+      priority -3
+  4H  "Game in the heart fit"
+      shows we.points.min >= 25, we.fit(H).min >= 8
+      priority -4
+  4H  "Game: six or more hearts"
+      shows we.points.min >= 25, H>=6, S<=5
+      priority -3
+# Partner's minimum rebid after my free bid asks me to sign off
+# (rebids.bid), but an opening hand opposite an opening is still game:
+# 3NT with their suit held, or game in a known major fit (F13,
+# 1C-P-1H-1S-2C-P with AKQ4.A9865.QT97., field 3NT 8, 2S 4).
+when asked signoff, partner.opened, they.bid, !game_reached
+  3N  "Game: an opening hand opposite partner's, their suit held"
+      shows we.points.min >= 25, stop(they.strain), we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  4S  "Game in the spade fit"
+      shows we.points.min >= 25, we.fit(S).min >= 8
+      priority -4
+  4H  "Game in the heart fit"
+      shows we.points.min >= 25, we.fit(H).min >= 8
+      priority -4
 
 # Opener's strong double after 1x (X) 1z (1y): describe, cheapest first
 # (ticket b6). Not after a support double (support-doubles.bid).

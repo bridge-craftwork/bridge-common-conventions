@@ -35,7 +35,7 @@ N KJT8.K4.QJ863.J5      | 1C P 1D P 1H P 1S P 1NT P | 2NT | 11: invites
 N Q973.K4.Q8632.J5      | 1C P 1D P 1H P 1S P 1NT P | P   | 8: no game
 N K986.A.Q7643.KT5      | 1C P 1D P 1H P 1S P 2S P  | 4S  | 13 and a singleton: game in the fit
 N K986.84.Q7643.K5      | 1C P 1D P 1H P 1S P 2S P  | P   | 8: no game
-N 87.KQT763.QJ8.A2      | 1C P 1H P 1S P   | 3NT    | 12 HCP and six hearts: 14 total, game (BBA 3H)
+N 87.KQT763.QJ8.A2      | 1C P 1H P 1S P   | 4H     | 12 HCP and six hearts, no fourth suit forcing on this card: game in the six-card major, not 3NT (BIDDING-MODEL 3.12; BBA 3H)
 N AJ64.AT93.4.QJT7      | 1D P 1H P 1S P   | 4S     | four spades, 12 + singleton: game
 N A85.QJ975..QJ542      | 1D P 1H P 1S P   | 2NT    | 10 HCP, 5-5: 12 total, invites (BBA 2C)
 # ── After opener's new suit at the two level
@@ -142,7 +142,7 @@ N .Q72.AKT97654.97      | 1S P 1NT P 2S P | P   | 9 HCP and a void: length point
 N 8.6.AKQT86.JT754      | 1S P 1NT P 2H P | 3D  | short in both majors: six diamonds, to play
 N AK653.J53.AT7.86      | 1H P 1S P 2H P  | 4H  | 12 HCP and three hearts: 13 total points is game (BBA 4H)
 N A86.T93.T6432.K2      | 1D P 2D P 3D P  | P   | 7: declines the invitation (BBA passes)
-N Q8.QJT4.JT8754.Q      | 1C P 1D P 2NT P | 3NT | 8 with six diamonds: game
+N Q8.QJT4.JT8754.Q      | 1C P 1D P 2NT P | 3H  | 8 with six diamonds and four hearts: 3H looks for the 4-4 fit first (call grid 2026-11-28)
 N K852.Q5.Q965.J62      | 1D 1H X P 2S P   | 4S | opener jumped: game with 8
 N A762.T9.6.AKQ863      | 1H 1S X P 2H P   | 4H  | 13 and two hearts opposite six (Rick, 2026-10-16): game in the fit
 N A762.T9.K6.KQJ86      | 1D 1S X P 2D P   | 3NT | 13 with a spade stopper: game
@@ -477,3 +477,63 @@ N AQ4.KJ3.K2.AKJ62      | 1D P 2C P 2NT P | 6NT | 21 opposite 12-14 or 18+: slam
 vul     NS
 N KJ64.Q73.82.Q642      | 1D P 1S P 1NT P | P   | 8 opposite 12-14: no game
 N KJ64.K73.Q2.Q642      | 1D P 1S P 1NT P | 2NT | 11 opposite 12-14: invites
+
+# ── After 1M-1NT-2NT every bid is game forcing (Rick, 2026-11-27)
+card    Brill
+dealer  N
+S J52.K32.A864.Q32      | 1S P 1N P 2N P         | 3H     | three-card support, 10-12: Brill's artificial raise (brill-conv)
+S 5.KQJ75.Q862.J32      | 1S P 1N P 2N P         | 3D     | five hearts: Brill's 3D (brill-conv)
+S Q2.K93.AJ8642.Q3      | 1S P 1N P 2N P         | 3C     | six diamonds: Brill's 3C (brill-conv)
+S 52.KJ3.Q864.T932      | 1S P 1N P 2N P         | P      | six HCP, two spades: Brill's minimum passes the 17-18 2NT
+
+# ── Holes from the call grid (2026-11-28) ────────────────────────────
+card    Brill
+dealer  N
+S A3.KQ74.Q5.KJ863      | 1C P 1H P 2NT P       | 3C     | four clubs and 15 opposite 18-19: the forcing raise, slam interest
+S J5.AQJ842.K7.Q63      | 1C P 1H P 2NT P       | 3H     | six hearts, slam interest: three of the major, forcing
+S Q8.KJ74.KQT854.6      | 1C P 1D P 2NT P       | 3H     | four hearts, six diamonds over 2NT: look for the 4-4 fit
+S AQ854.KJ72.4.A63      | 1D P 1S P 2D P        | 2H     | the new suit after opener's rebid: forcing one round
+S AQ854.K7.KJ63.42      | 1C P 1S P 2C P        | 2D     | the same below responder's suit
+S KJ74.AQJ86.42.K3      | 1C P 1H P 2C P        | 2S     | responder's reverse: game forcing
+N K4.Q72.AQJ963.K5      | 1D P 1S P 2D P 2H P   | 3NT    | opener: no fit, a balanced maximum
+N K4.AQ72.AQJ96.85      | 1D P 1S P 2D P 2H P   | 3H     | opener: four hearts
+N K4.J72.AQJ96.Q85      | 1D P 1S P 2D P 2H P   | 2NT    | opener: no fit, a balanced minimum
+N KJ3.AQ94.K5.Q862      | 1C P 1D P 2NT P 3H P  | 4H     | opener: the 4-4 heart fit
+
+# Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
+card    Brill
+dealer  N
+S 4.J82.KJ98752.63      | 1S P 1N P 2C P | 2D | six diamonds, weak, short spades: to play
+S KQT972.82.K875.A      | 1D P 1S X 1N P | 4S | an opening hand with six spades opposite 1NT: game (brill-gaps F13)
+S AKQ4.A9865.QT97.      | 1C P 1H 1S 2C P | 3N | 15 opposite an opening, their spades held: game (F13)
+S 8.A652.AQJ2.K743      | 1D 1H 2H P 2N P | 3N | 14 opposite partner's 2NT: game (F13)
+dealer  W
+S AK8.JT2.8.AKJ865      | P 1D 1H 2C P 2N P | 3N | 16 after a free 2C, partner's 2NT holds hearts: game (F13)
+# ── The Brill card's 1M-1NT-2NT (brill-conv, 2026-12-02) ──────────────
+card    Brill
+dealer  N
+S 72.KJ5.T854.J962      | 1S P 1NT P 2NT P      | P      | minimum (6), two spades
+S 742.KJ5.T854.J96      | 1S P 1NT P 2NT P      | 4S     | minimum (6), three spades
+S 742.KJ5.AQ54.K96      | 1S P 1NT P 2NT P      | 3H     | three spades, 10+: the good raise
+S 72.KJ5.AQT54.K96      | 1S P 1NT P 2NT P      | 3NT    | 10+, two spades
+S 72.KQ.J987532.96      | 1S P 1NT P 2NT P      | 3C     | six diamonds
+S 72.KQ.J987532.96      | 1S P 1NT P 2NT P 3C P 3D P | P | diamonds to play
+S 742.KJ5.AQ54.K96      | 1H P 1NT P 2NT P      | 3D     | three hearts, 10+: the good raise
+
+# A six-card major is shown before notrump (BIDDING-MODEL 3.12, 2026-12-02;
+# GIB's tree at 1C-1S-2C and 1C-1H-1S: 3M invitational, 6+, 11-12; 2NT
+# and 3NT show four or five of responder's suit).
+card    21GF-GIB
+dealer  S
+N KQJ962.K98.J2.74      | 1D P 1S P 2C P   | 3S     | six spades, 11 points: invitational, not 2NT
+N KQJ962.K98.Q2.74      | 1D P 1S P 2C P   | 2H     | six spades, game values: fourth suit forcing, not 3NT
+N KQJ962.K98.Q2.74      | 1D P 1S P 2C P 2H P 2N P | 4S | opener has two spades at most: game in the six-card major
+N KQ62.K98.Q42.A43      | 1D P 1S P 2C P   | 3NT    | four spades, a heart stopper: 3NT as before
+
+
+# Six hearts after 1S-1NT-2m (BIDDING-MODEL 3.12, 2026-12-02; GIB's tree
+# at 1S-1N-2C).
+card    21GF-GIB
+dealer  S
+N 74.KQJ962.K98.Q2      | 1S P 1NT P 2C P  | 3H     | six hearts, 11: invitational, not 2NT
+N 74.KQT962.98.Q32      | 1S P 1NT P 2D P  | 2H     | six hearts, weak, two spades: hearts, not the spade preference

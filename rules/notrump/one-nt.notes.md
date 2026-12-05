@@ -755,6 +755,45 @@ beside the ranges they read.
 Rick (2026-11-07), on judging "good 14" in total points at both ends:
 **"4: yes"**. The decision above stands.
 
+## 1NT 3NT is read as a notrump hand (Rick, GIB tree, 2026-11-25)
+
+Responder's 3NT over 1NT showed game values and no five-card major, so
+partner read 0-8 in a minor and 0-4 in a major. It is read as 2-4 in
+each major and 2-5 in each minor (GIB: the same; Rick's 1NT example in
+BIDDING-MODEL 3.6). A long minor or a singleton still bids 3NT. Lengths
+min-wide: 1,581 call-boards, now none. Left: the HCP floor, ours 7 by
+the total-points band, GIB 10.
+
+How it is written: a second rule for the same call, never chosen
+(`when bare(C), !bare(C)`: no hand meets it, and a reader cannot judge
+it, so it stays possible when the call is read), one priority above the
+rule that bids. Partner reads the call by the higher rule alone
+(docs/LANGUAGE.md section 8), so the description narrows and no call
+changes (BIDDING-MODEL 3.6; the idiom of rkcb-1430.bid). The cost: these
+calls count in compare's "calls read as a higher rule than chose them".
+
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+After 1NT-3M-4M responder (five or more opposite three) bids the slam on
+HCP plus length, `hcp+length_points>=33-partner.points.min` (was tp).
+
+## The invitation's bottom point (2026-12-02)
+
+1NT-2NT on the bottom point of the invitation (8 opposite 15-17, 11
+opposite 12-14) now needs tens that count or a five-card minor; a flat
+bare minimum passes. BEN passes 8 HCP; our flat-8 2NT cost 82 IMPs in
+contract errors on 36 boards of the BEN checkpoint. A one-point question
+(BIDDING-MODEL 3.10), so settled on 100,000 random deals against the
+jump-shift fix (e5664ee): 203 boards changed, the actor's contract errors
++366 IMPs (halves +210 / +156, agree), distance from par +95. The same
+rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
+
+## 1NT–4♠ to play (grid round, 2026-12-02)
+
+Six or more spades, game values, no slam interest, on cards that transfer. With Texas the transfer wins by priority, so the rule bids only on a card without Texas or when Texas cannot be used. 4♥ natural was not added: it would collide with Texas.
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -807,3 +846,8 @@ Rick (2026-11-07), on judging "good 14" in total points at both ends:
   export, 2026-11-07). No corpus card sets a qualifier or an alternate
   range, so no BBA evidence; measurements in "Range qualifiers and the
   alternate range".
+- GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB (top 5,000 positions of 100,000 random deals), Rick 2026-11-25 (BIDDING-MODEL 3.6 and 4.3): the description rules in the section of that date above.
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- BEN checkpoint 2026-12-02 (early-diffs, notrump-base:163) and the 100k random A/B above (bcc-worktrees/ben-early-runs/B-diff.txt): the invitation's bottom point.
+
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.

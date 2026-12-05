@@ -52,3 +52,41 @@ card    21GF-DEFAULT
 dealer  N
 vul     None
 S K73.AQT43.J94.A2      | 1N P 2D P 2H P 4N P 5C P   | 6NT  | an unread 5C over quantitative 4NT: slam, not pass
+
+# The gib style (general.style=gib; settings/styles.md): no light
+# four-card major in third seat.
+card    21GF-GIB
+dealer  N
+S AQJ4.K73.9432.82      | P P     | 1S     | default: third seat, four good spades, 10 HCP
+card    21GF-GIB general.style=gib
+S AQJ4.K73.9432.82      | P P     | P      | gib: 1S promises five in every seat
+
+# Light third- and fourth-seat openings (general.third_fourth_light,
+# Rick approved 2026-12-03; base.notes.md). Off: the normal floor
+# (12 HCP plus length) and the fourth-seat rule of 15 pass.
+card    21GF-DEFAULT
+dealer  N
+S 32.KJ4.AQT85.432      | P P     | P      | off: 10 HCP, 11 with the length: below the floor
+W QJ54.K4.A62.J743      | P P P   | P      | off: 11 HCP flat, below the floor
+S K432.AKT85.62.43      | P P     | P      | off: 10 HCP, five good hearts and four spades
+# Fourth seat: a normal opening opens whatever the rule of 15 says; the
+# rule decides only below the floor (Larry Cohen; Rick 2026-12-04; the
+# hands are from the BEN match, where our pass lost).
+W 5.AK432.7652.A73      | P P P   | 1H     | fourth seat: 11 HCP and five hearts is 12, one spade
+W 9.AK765.Q62.K974      | P P P   | 1H     | fourth seat: 12 HCP, one spade
+W J5.KQ4.865.AQT97      | P P P   | 1C     | fourth seat: 12 HCP and five clubs, two spades
+W 94.K75.AK6543.JT      | P P P   | 2D     | fourth seat: 10 HCP and six diamonds is 12 (the fourth-seat two: 12-15)
+W Q4.K32.AJ6.97432      | P P P   | P      | fourth seat: 10 HCP and five clubs is 11: below the floor, 12 by the rule of 15
+card    21GF-DEFAULT general.third_fourth_light=true
+S 32.KJ4.AQT85.432      | P P     | P      | third seat: a good five-card minor stays below the floor (measured: lost)
+S K432.AKT85.62.43      | P P     | 1H     | third seat: 10 HCP and a good five-card major (four spades: not the light four-card rule)
+S 42.QT985.A62.K43      | P P     | P      | third seat: hearts not good enough to lead
+E 32.KJ4.AQT85.432      | P       | P      | second seat: the normal floor
+W QJ54.K4.A62.J743      | P P P   | P      | fourth seat: 15 but no five-card major (measured: a minor opening lost)
+W Q4.K32.AJ6.97432      | P P P   | P      | fourth seat: 10 HCP and two spades, 12
+W AJ954.Q4.Q62.J43      | P P P   | 1S     | fourth seat: 10 HCP and five spades, 15
+# Opener's rebids after a light opening: the minimum ones.
+dealer  E
+W 32.KJ4.AQT85.432      | P P 1D P 1N P | P | 1NT from a passed hand: no game
+W 32.KJ4.AQT85.432      | P P 1D P 1H P | 1NT | the minimum rebid
+N QJ54.K4.A62.J743      | P P P 1C P 1N P | P | fourth seat, 1NT: pass

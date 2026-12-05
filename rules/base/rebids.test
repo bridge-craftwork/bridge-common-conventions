@@ -42,10 +42,14 @@ S K.KQ87.AKQT65.92      | 1D P 1NT P   | 2H     | reverse: 17+, diamonds longer
 
 # ── After a raise
 S KJ972.AT.A863.QT      | 1S P 2S P    | P      | 14 with two doubletons: no game
-S KJT65.Q3.AQ72.A8      | 1S P 2S P    | 3S     | invitation
+S KJT65.Q3.AQ72.A8      | 1S P 2S P    | 4S     | 16 HCP + 1 = 17: game (rebalance step 2, 2026-12-02)
+S KJT65.Q3.AQ72.K8      | 1S P 2S P    | 3S     | 15 HCP + 1 = 16: invitation
 S AQ632.AQ62.8.AQ2      | 1S P 2S P    | 4S     | 18 with a singleton: game
-S AK432.J.T62.AJ42      | 1S P 3S P    | 4S     | accepts the limit raise: a singleton
-S AK952.A3.Q54.952      | 1S P 3S P    | P      | 13, flat: declines
+# Rick 2026-11-25: opener holds the long trumps and does not count the
+# singleton; 13 HCP plus one for length is 14 (was 4S on support points).
+S AK432.J.T62.AJ42      | 1S P 3S P    | 4S     | 13 HCP + 1 = 14: accepts (rebalance step 2)
+S AK432.J.T62.QJ42      | 1S P 3S P    | P      | 11 HCP + 1 = 12: declines
+S AK952.A3.Q54.952      | 1S P 3S P    | 4S     | 13 HCP and five spades, 14 points: accepts (rebalance step 2)
 
 # ── After a two-over-one
 S KJT75.AK4.Q4.543      | 1S P 2C P    | 2S     | minimum: rebid the spades
@@ -121,15 +125,17 @@ S AK9.KJT5.72.AK87      | 1C 2D 2H P   | 4H  | 19 with four hearts: the game
 
 # Partner raised opener's suit: the uncontested ladder, pass to 16
 # support points, invite with 17-18, bid the game with 19.
-S AKT2.JT742.AT.A6      | 1H 1S 2H P   | 3H  | 17-18 support points: the invitation
+S AKT2.JT742.AT.A6      | 1H 1S 2H P   | 4H  | 16 HCP + 1 = 17: game (rebalance step 2, 2026-12-02)
 S K.AKQ8532.954.KJ      | 1H 1S 2H P   | 4H  | 19+ support points with seven hearts
 S K84.Q954.AKQ73.T      | 1D 1S 2D P   | 3D  | 17-18 with the diamond fit
 S KQ6.AKJT3.AT82.3      | 1H 2C 2H P   | 4H  | 19+ support points: game over their overcall
-S K5.KQ984.Q4.AQ62      | 1H 2C 2H P   | 3H  | 17-18: one more try
+S K5.KQ984.Q4.AQ62      | 1H 2C 2H P   | 4H  | 16 HCP + 1 = 17: game (rebalance step 2)
+S K5.KQ984.J4.AQ62      | 1H 2C 2H P   | 3H  | 15 HCP + 1 = 16: one more try
 S AQT987.AQ2.AJ3.5      | 1S 2C 2S P   | 4S  | 19+ with six spades
-S K98642.A3.AJ5.K5      | 1S 2C 2S P   | 3S  | 17 support points: invite
+S K98642.A3.AJ5.K5      | 1S 2C 2S P   | 4S  | 15 HCP + 2 = 17: game (rebalance step 2)
 S AKJ874.AKJ6.KT.6      | 1S X 2S P    | 4S  | over the double: 19+ and the game
-S AJ976.AQJT.62.KJ      | 1S X 2S P    | 3S  | 17-18: the invitation
+S AJ976.AQJT.62.KJ      | 1S X 2S P    | 4S  | 16 HCP + 1 = 17: game (rebalance step 2)
+S AJ976.AQJT.62.QJ      | 1S X 2S P    | 3S  | 15 HCP + 1 = 16: the invitation
 S 9.AQJ543.AKJT9.5      | 1H 3C 3H P   | 4H  | game opposite a preemptive raise
 S AK9532.A5.AQ63.5      | 1S 3C 3S P   | 4S  | game opposite a preemptive raise
 
@@ -146,14 +152,17 @@ S AT52.Q7.AJ9432.7      | 1D X XX 2C   | 2D  | six diamonds after the redouble
 # Partner passed and they kept bidding: opener needs a real reason, and
 # bidding again at all shows it, so no jumps (Rick, 2026-09-27).
 S T.96.AKQJT32.KQ6      | 1D 1S P 2S   | 3D  | seven solid diamonds: the free bid shows the extras
-S .A753.KJ6.AJ9754      | 1C 1S P 2S   | 3C  | six clubs, worth one more
+S .A753.KJ6.AJ9754      | 1C 1S P 2S   | P   | six clubs and 14: the free three-level rebid needs seven cards or 17+ (rebalance step 3)
 S AJ9873.AQ4.632.K      | 1S X P 2H    | 2S  | six spades opposite a silent partner
 S AQJ832.QT86.AK3.      | 1S X P 2H    | 2S  | six spades and 16: bidding at all shows extras, no jump (Rick, 2026-09-27)
 S 96.AKQ9542.AQ98.      | 1H X P 2S    | 3H  | seven hearts and 16: the free bid, not a jump
 S K.K3.AKQJ962.J96      | 1D X P 1S    | 2D  | seven diamonds and 17: the free bid, not a jump
 S Q63.AKQJ963.QT4.      | 1H X P 2H    | 3H  | seven hearts, minimum, over their cue bid
 S KQ93.Q3.AJT984.7      | 1D 1H P 2C   | 2D  | six diamonds, minimum
-S 6.A42.73.AKJ9754      | 1C 1D P 2S   | 3C  | seven clubs, minimum
+S 6.A42.73.AKJ9754      | 1C 1D P 2S   | 3C  | seven clubs, minimum, not vulnerable
+vul     NS
+S 6.A42.73.AKJ9754      | 1C 1D P 2S   | P   | seven clubs and 13, vulnerable: the free three-level rebid needs 15
+vul     None
 
 # They bought it and partner passed: opener reopens.
 S 8.AKQJ5.T43.K972      | 1H 1S P P    | X   | reopening double: a singleton spade
@@ -536,3 +545,79 @@ S AQ5.K74.AQ63.K82      | 1D P 1S P    | 2NT    | vulnerable 18: 2NT as before
 S KJ5.Q74.A963.K82      | 1D P 1S P    | 1NT    | vulnerable 13: 1NT 12-14 as before
 S KJ5.Q74.A963.K82      | 1D P 2C P    | 2NT    | vulnerable 13 after the 2/1: 2NT 12-14
 S AQ5.K74.AQ63.K82      | 1D P 2C P    | 3NT    | vulnerable 18 after the 2/1: 3NT 18-19
+
+# Opener after their takeout double and partner's answer (Rick,
+# 2026-11-27; Brill problem boards F14).
+card    Brill
+dealer  S
+vul     None
+S 4.AQT9.KJT32.KT4      | 1D X 1H 2S     | 4H     | 2026-11-10 MP b3: 16 support points still jump to game (field 3H 16 of 19; 3H lost on random deals)
+S 4.AQT9.KJT32.KT4      | 1D X 1H P      | 3H     | the same hand with no 2S: the jump raise, 16-18
+S 742.AQT9.KJT3.A5      | 1D X 1H 2S     | 3H     | a minimum raise also bids 3H there
+dealer  E
+S K4.AQ7.AKJT42.J7      | P 1D X 1NT P   | 3NT    | 2026-11-18 MP-strong b2: 18 and six diamonds opposite 6-9 (field 3NT 11 of 21)
+dealer  W
+S AKJ9653.A2.Q9.A9      | P P P 1S X P 3C | 3S    | 2026-11-16 MP-strong b8: seven spades and 18: the free rebid has no top
+
+# ── After 1M-1NT-2NT every bid by responder is game forcing (Rick,
+# 2026-11-27): opener chooses the game. Brill daily 2026-11-24 MP-strong
+# b6 (Thorvald's mail 2026-11-25): Brill's 3H, an artificial three-card
+# raise, is read as natural; we passed it with 19 opposite 10-12.
+card    Brill
+dealer  E
+S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P  | 3S     | Brill board: 3H is Brill's three-card raise (brill-conv, 2026-12-02); 19, slam interest
+card    21GF-GIB
+S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P  | 3NT    | the same on 21GF-GIB
+dealer  S
+S AK763.Q43.K6.AKQ      | 1S P 1N P 2N P 3H P    | 4H     | three hearts opposite five: the heart game
+S AK763.43.K63.AKQ      | 1S P 1N P 2N P 3C P    | 3NT    | six clubs, no fit: notrump, not a pass
+S AQ763.K4.QJ3.AQ4      | 1S P 1N P 2N P 3S P    | 4S     | three-card support: the 5-3 spade game
+
+# ── Opener's jump shift after a two-over-one (call grid, 2026-11-28) ──
+card    Brill
+dealer  N
+N AKJ74.AQ985.4.K5      | 1S P 2C P             | 3H     | five-five, good suits, 18: the jump shift
+N AKJ74.Q9852.4.K5      | 1S P 2C P             | 2H     | five-five without a heart honour: 2H
+S Q4.A3.K852.AQ864      | 1S P 2C P 3H P        | 3NT    | responder: no fit, notrump
+S Q84.A3.K85.AQ864      | 1S P 2C P 3H P        | 3S     | responder: three spades
+
+# Opener after a strong jump shift over a minor (BEN checkpoint
+# 2026-12-02): natural, cheapest level; no forced-game 3NT. Basic-Bridge
+# plays Soloway (soloway.bid), so these use the GIB card.
+card    21GF-GIB
+dealer  S
+S .5.AJ98743.AQ643          | 1D P 2H P             | 3D     | six diamonds, no fit: rebid them
+S QT85.7.AKJT42.T9          | 1D P 2H P             | 3D     | six diamonds
+S K9.Q5.KQT96.AQJ3          | 1D P 2H P             | 3C     | a second suit, no fit
+S QJ7.KT6.KQ53.J72          | 1D P 2H P             | 4H     | support, minimum: fast arrival
+S KQ84.T6.KJ53.A72          | 1D P 2H P             | 2S     | four spades at the two level
+S K9.Q32.AJ6.K8642          | 1C P 2S P             | 2NT    | no fit, no second suit
+
+# Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
+card    Brill
+dealer  N
+N 5.Q42.K73.AKJ842      | 1C P 2N P    | 3C | minimum with six clubs: three clubs to play
+N AKJ976.Q42.K53.5      | 1S P 3C P    | 3S | minimum, six spades, singleton club: to play
+S Q863.43.AT7.KQJ5      | P P 1C 1D 1H P | 1S | four spades biddable at the one level: before 1NT (brill-gaps F17)
+card    Brill
+dealer  S
+S A65.KQJ2.Q5.9742      | 1C P 1D P    | 1H | Brill system: a four-card major up the line, not the Walsh 1NT (F17)
+S AQ.KJ84.6.AQ9753      | 1C P P X     | 1H | five-four, 17: the one-level second suit over their balancing double (F5)
+S AQJ86.AK.K974.T6      | 1S P P X     | P  | at the two level opener passes the double (100k random deals, 2026-12-02)
+# ── The Brill card's 1M-1NT-2NT: 17-18 with five (brill-conv, 2026-12-02) ──
+card    Brill
+dealer  N
+N AKJ85.AJ4.K3.Q72      | 1S P 1NT P            | 2NT    | 18 HCP, five spades
+N AKJ85.AQ4.K3.Q72      | 1S P 1NT P            | 3NT    | 19: above the 2NT range
+N AKJ85.AJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 3S     | the top of the range over the good raise
+N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3H P | 4S     | 17: minimum
+N AKJ85.KJ4.K3.Q72      | 1S P 1NT P 2NT P 3C P | 3D     | minimum: plays in diamonds
+N KJ4.AKJ85.K3.Q72      | 1H P 1NT P 2NT P 3D P | 3H     | 17: minimum over the good raise
+
+# Opener's six-card major over the invitational jump shift (BIDDING-MODEL
+# 3.12, 2026-12-02; 100k random deals, ours 3NT against BBA's 4S).
+card    21GF-DEFAULT
+dealer  N
+N AQT872.T4.J.AQJ4      | 1S P 3D P        | 4S     | six spades, a singleton diamond: the major game, not 3NT
+N AQT87.T42.J.AQJ4      | 1S P 3D P        | 3NT    | five spades: 3NT
+

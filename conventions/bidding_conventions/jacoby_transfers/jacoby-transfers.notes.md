@@ -414,6 +414,24 @@ missing was the 2NT system's 4NT/6NT giving way to the transfer with a
 five-card major (two-nt-responses.notes.md, "With five, transfer
 first"). Over 2♣–2♦–3NT the transfers are Texas (texas-transfers.bid).
 
+## Opener accepts the mild slam try by a control bid (Rick, 2026-11-28)
+
+Over 1NT-2D-2H-4H (six hearts, mild slam interest, with Texas on)
+opener used to bid 4NT with a fit and a maximum. The notrump opener
+does not ask for keycards (Rick, 2026-11-28), so he accepts with the
+cheapest control bid above game (ace, king, singleton or void): over
+4H, 4S, 5C, 5D; over 4S, 5C, 5D, 5H. Responder asks with 4NT over 4S,
+and over a five-level control bid bids slam unless a suit opener
+skipped is uncontrolled in his own hand too (5M). Without a control
+to show opener passes.
+
+## The heart splinter after 1NT–2♥–2♠ (grid round, 2026-12-02)
+
+4♥ is a splinter: six spades, at most one heart, the mild slam try's band. Opener signs off in 4♠: the notrump opener does not take control (Rick 2026-11-28), so responder goes on with the slam hand.
+## The Brill card: splinters after the completion (2026-12-02, brill-conv)
+
+After 1NT-2♦-2♥, 3♠/4♣/4♦, and after 1NT-2♥-2♠, 4♣/4♦ (4♥ there is grid-unc's splinter, on every card): six or more of the major, 0-1 in the bid suit, slam interest (11+ HCP and the 4M slam try's 14+ suit points). Brill: "Splinter", `hearts > 5 and slaminvite and S <= 1`; GIB's tree "Splinter -- 1- ♥; 6+ ♠; 14-15 total points". Opener's continuations are the slam rules' (a notrump opener does not ask for keycards: Rick, 2026-11-28).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -447,3 +465,8 @@ first"). Over 2♣–2♦–3NT the transfers are Texas (texas-transfers.bid).
   cited").
 - **Rick, 2026-11-07** (#85 follow-up): the invitation is the
   quantitative 4NT ("with 4NT").
+- **Rick's ruling (2026-11-28):** opener accepts the slam try by a
+  control bid, not 4NT; the control-bid structure above game is ours,
+  standard practice, not yet cited.
+- Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.

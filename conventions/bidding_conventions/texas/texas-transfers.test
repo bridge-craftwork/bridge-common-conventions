@@ -11,7 +11,10 @@ N 8.AQ9732.K94.AKJ      | 1NT P            | 4D     | slam values: 18 suit point
 N 8.AQ9732.K94.AKJ      | 1NT P 4D P 4H P  | 4NT    | slam values: keycard
 N 82.AQ9732.K94.AQ      | 1NT P            | 2D     | 16 suit points, 17 support points: mild slam interest, not Texas
 N 82.AQ9732.K94.AQ      | 1NT P 2D P 2H P  | 4H     | then jump to game; opener may bid on
-N 8.AQ9732.K94.AQ8      | 1NT P            | 4D     | 15 HCP + 3 for the singleton = 18 support points: slam values
+# Rick 2026-11-25: the six-card hand holds the long trumps and counts HCP
+# plus length, not its singleton: 17, not slam values opposite 15 (was 4D
+# on 18 support points).
+N 8.AQ9732.K94.AQ8      | 1NT P            | 2D     | 15 HCP + 2 for length = 17: mild slam interest, not Texas
 N 8.AQ9732.K94.AQ8      | 1NT P 4D P 4H P  | 4NT    | then keycard
 
 # Everywhere the notrump system is on (Rick, 2026-10-29): the 2NT opening,
@@ -68,3 +71,21 @@ S 5.KQJ986.432.432      | 2C P 2D P 3N P              | 4D  | default on: Texas
 card    21GF-DEFAULT bidding_conventions/texas:over_1nt=false bidding_conventions/texas:over_2nt=true
 S 82.KQJ974.Q92.53      | 2NT Pass            | 4D     | over 2NT: Texas
 S 82.KQJ974.K92.53      | 1NT Pass            | 2D     | over 1NT: no Texas, a Jacoby transfer
+
+# They bid over the Texas transfer (1NT (P) 4D (4S)): opener's double is
+# DSI, penalty-ish (Rick, 2026-11-28 and 2026-11-30); defence against
+# offence decides.
+card    21GF-DEFAULT
+dealer  N
+N AQ3.K5.KQ94.AT83          | 1NT P 4D 4S     | X    | DSI: spade defence, two hearts
+N AQ.K54.KQ94.AT83          | 1NT P 4D 4S     | X    | three hearts but four quick tricks: double
+N AQ.K542.KQ9.AT83          | 1NT P 4D 4S     | 5H   | four hearts, length beyond the notrump: game
+N Q3.K54.KQ94.QJT8          | 1NT P 4D 4S     | 5H   | three hearts, two spades, little defence: game
+S 7.KQJ9832.84.J52          | 1NT P 4D 4S X P | 5H   | seven hearts: bids on
+S 72.KQJ983.84.J52          | 1NT P 4D 4S X P | P    | six hearts and two spades: leaves it in
+
+# ── Texas over the Brill card's 25-27 3NT (brill-conv, 2026-12-02) ───
+card    Brill
+dealer  N
+S 85.QJ86432.53.95      | 3NT P                 | 4D     | any six hearts
+N AK5.K82.AKQ7.A52      | 3NT P 4D P            | 4H     | completes

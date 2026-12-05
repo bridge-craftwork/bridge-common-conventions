@@ -32,16 +32,27 @@ module after-interference "Our side once the opponents come in"
   param  js = competitive.jump_shift_after_overcall default weak
   param  fsj = competitive_bidding/fit_showing_jumps default false
   param  tfr = bidding_conventions/transfers_after_double default false
+  param  xjs = vs_to_double.jump_shift default fit
+  param  jordan_m = competitive_bidding/jordan_2nt:over_minor default false
+  param  system = general.system   # `brill`: the Brill card plays Truscott 2NT over a minor
 
 # ── They overcalled at the one level ─────────────────────────────────
 after 1x (1y) when neg
+  # 5 HCP as well as 6 total points (Rick 2026-11-25, the GIB
+  # comparison: GIB 5+ HCP, ours read from 2, a long minor and almost
+  # nothing).
   X   "Negative double: 6+ total points, the unbid suits"
       alert  artificial
-      shows  hcp+length_points>=6
+      shows  hcp+length_points>=6, hcp>=5
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
-      shows  ((D>=4 | x is D | y is D), (C>=4 | x is C | y is C)) | S>=4 | H>=4
-      when   (S<=4 | x is S | y is S), (H<=4 | x is H | y is H | (y is S, hcp<=7))
-      when   x<=2 | x is C | x is D     # support for a major: raise first (2026-09-25)
+      # Both minors, or four of an unbid major (2026-11-26: their own
+      # major counted here, so 1H (1S) X read no minor; GIB 4+ in each).
+      shows  ((D>=4 | x is D | y is D), (C>=4 | x is C | y is C)) | (S>=4, x is not S, y is not S) | (H>=4, x is not H, y is not H)
+      # A five-card major bids it, and support for partner's major raises
+      # first (2026-09-25): shown, not only required, so partner reads
+      # them (GIB's tree, Rick 2026-11-25: 1D (1H) X is exactly four spades).
+      shows  (S<=4 | x is S | y is S), (H<=4 | x is H | y is H | (y is S, hcp<=7))
+      shows  x<=2 | x is C | x is D
       priority 1
   # (the y-is-S clause) Five hearts over 1S and too weak for 2H: BBA
   # doubles (probes/free-bid-1D-1S.toml: 12 of 12 with 6 HCP).
@@ -70,8 +81,11 @@ after 1x (1y)
       shows H>=4, hcp+length_points>=6
       when  x is not H, y is not H, y is not S
       when  H>=5 | (x is not S, y is not S, S<=3)
-  1N  "6-10 total points, balanced, a stopper in {y}"
-      shows balanced, hcp+length_points>=6, hcp+length_points<=10
+  # 8-10 (rebalance step 3, 2026-12-02): GIB's tree 8-11 HCP, ours was
+  # 6-10, two points lower; against BEN the light 1NT was a loss
+  # (ck2 after-interference:84, 1N->Pass 19 of 24 boards).
+  1N  "8-10 total points, balanced, a stopper in {y}"
+      shows balanced, hcp+length_points>=8, hcp+length_points<=10
       when  stop(y)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
   2{x} "Raise: 6-9 total points, support for partner's suit"
@@ -199,8 +213,55 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x<=2 | x is C | x is D
       priority 2
+# At the three level the same weak jump (call grid, 2026-11-28: before,
+# 1♦ (1♠) 3♣ and the like had no meaning). The ACBL card's "jump shift
+# in competition: weak" is not limited to the two level; at the three
+# level a seven-card suit, 3-8 HCP (with six, the negative double or
+# the two-level suit, as BBA bids it: after-interference.test). GIB reads these as strong (free bid, 15+) and
+# Brill as natural; with a strong hand we bid the forcing new suit.
+after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
+  jump(S) "Weak jump shift: seven or more spades, 3-8 HCP"
+      shows S>=7, hcp=3..8
+      when  x is not S, y is not S, cheapest_rank(S) >= 10, cheapest_rank(S) <= 13
+      when  x<=2 | x is C | x is D
+      priority 2
+  jump(H) "Weak jump shift: seven or more hearts, 3-8 HCP"
+      shows H>=7, hcp=3..8
+      when  x is not H, y is not H, cheapest_rank(H) >= 10, cheapest_rank(H) <= 13
+      when  x<=2 | x is C | x is D
+      priority 2
+  jump(D) "Weak jump shift: seven or more diamonds, 3-8 HCP"
+      shows D>=7, hcp=3..8
+      when  x is not D, y is not D, cheapest_rank(D) >= 10, cheapest_rank(D) <= 13
+      when  x<=2 | x is C | x is D
+      priority 2
+  jump(C) "Weak jump shift: seven or more clubs, 3-8 HCP"
+      shows C>=7, hcp=3..8
+      when  x is not C, y is not C, cheapest_rank(C) >= 10, cheapest_rank(C) <= 13
+      when  x<=2 | x is C | x is D
+      priority 2
+
+# The double jump to the three level over their one-level overcall
+# (1♣ (1♦) 3♥/3♠, 1♣ (1♥) 3♠, 1♦ (1♥) 3♠): preemptive, the same hand as
+# the three-level weak jump (call grid, 2026-12-02: GIB's tree reads
+# them only as "biddable", Brill's rule sets as natural; before, no
+# meaning). A seven-card suit, 3-8 HCP. Below the two-level weak jump in
+# priority: 7-card hands it takes bid it (measured: 1C (1D) 3H took
+# weak jumps and lost).
+after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
+  3S  "Preemptive jump: seven or more spades, 3-8 HCP"
+      shows S>=7, hcp=3..8
+      when  x is not S, y is not S, cheapest_rank(S) <= 8
+      when  x is C | x is D
+      priority 1
+  3H  "Preemptive jump: seven or more hearts, 3-8 HCP"
+      shows H>=7, hcp=3..8
+      when  x is not H, y is not H, cheapest_rank(H) <= 8
+      when  x is C | x is D
+      priority 1
+
 # Opener passes the weak jump unless something else fits better.
-after 1x (1y) 2z (P) when partner.jumped, js is weak, z is not x, z is not y
+after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not x, z is not y
   P   "No further bid"             priority -5
 
 # ── They overcalled at the two level or jumped ───────────────────────
@@ -212,13 +273,22 @@ after 1x (2y) | 1x (3y) when y is not x
       alert  artificial
       shows  hcp+length_points>=8
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
-      shows  ((D>=4 | x is D | y is D), (C>=4 | x is C | y is C)) | S>=4 | H>=4
-      when   (S<=4 | x is S | y is S), (H<=4 | x is H | y is H)
+      shows  ((D>=4 | x is D | y is D), (C>=4 | x is C | y is C)) | (S>=4, x is not S, y is not S) | (H>=4, x is not H, y is not H)
+      shows  (S<=4 | x is S | y is S), (H<=4 | x is H | y is H)   # a five-card major bids it (shown, 2026-11-26)
       when   neg
       priority 1
+  # The cue raise of a minor needs real support (1♣ may be three cards):
+  # four diamonds or five clubs. Over a minor a five-card major bids it
+  # first (the forcing free bid) and a balanced hand with their suit
+  # stopped bids notrump: the copies of those calls at priority 2 below,
+  # so the cue denies them (BEN checkpoint 2026-12-02: the cue on three
+  # clubs, on AQT94 over 1♣ (2♥), on Q85.AJ.KQJT.JT65 over 1♣ (2♠): 101
+  # IMPs on 23 boards, contract errors -101; BEN free-bids the major or
+  # bids 3NT with a stopper).
   cheapest(y) "Cue bid: limit raise or better in {x}"
       alert  artificial
       shows  x>=3, hcp+length_points>=11
+      shows  x is H | x is S | (x is D, D>=4) | (x is C, C>=5)
       when   cue_raise
       sets   forcing=round
       priority 1
@@ -241,6 +311,42 @@ after 1x (2y) | 1x (3y) when y is not x
       shows C>=5, S<=4, H<=4, hcp+length_points>=10
       when  x is not C, y is not C, new_suit_forcing
       sets  forcing=round
+
+# The jump in a new suit over their two-level overcall, where a new suit
+# is forcing: a strong hand, a good six-card suit, forcing to game
+# (GIB's tree at 1C-2H-3S, 1D-2C-3H/3S, 1H-2C-3D, 1S-2C-3D: "Free bid,
+# rebiddable, 15+ total points"; Brill's rule sets read them as natural;
+# call grid, 2026-12-02). The weak jump shift is for one-level overcalls.
+# Only at the three level: a jump to four would pass 3NT (measured:
+# 1H (2S) 4D and 1D (2S) 4C lost).
+# Priority 3: above the five-card free bid over our minor (priority 2,
+# below), so a strong six-card hand jumps rather than free-bids.
+# And over 1♦ (2♣) the jump raise 3♦ is preemptive (GIB: 5+ ♦, 4-9).
+after 1x (2y) when y is not x, new_suit_forcing
+  jump(S) "15+ total points, six or more spades: forcing to game"
+      shows S>=6, hcp+length_points>=15
+      when  x is not S, y is not S, cheapest_rank(S) <= 13
+      sets  forcing=game
+      priority 3
+  jump(H) "15+ total points, six or more hearts: forcing to game"
+      shows H>=6, S<=4, hcp+length_points>=15
+      when  x is not H, y is not H, cheapest_rank(H) <= 13
+      sets  forcing=game
+      priority 3
+  jump(D) "15+ total points, six or more diamonds: forcing to game"
+      shows D>=6, S<=4, H<=4, hcp+length_points>=15
+      when  x is not D, y is not D, cheapest_rank(D) <= 13
+      sets  forcing=game
+      priority 3
+  jump(C) "15+ total points, six or more clubs: forcing to game"
+      shows C>=6, S<=4, H<=4, hcp+length_points>=15
+      when  x is not C, y is not C, cheapest_rank(C) <= 13
+      sets  forcing=game
+      priority 3
+after 1D (2C)
+  3D  "Preemptive raise: five or more diamonds, 4-9 total points"
+      shows D>=5, hcp+length_points>=4, hcp+length_points<=9
+      priority 1
 
 # The same bids where the card says a new suit is not forcing
 # (Basic-Bridge sets `1X-(Y)-2Z forcing` off). The free bid is then
@@ -286,6 +392,25 @@ after 1x (1y) 2z (P) | 1x (1y) 3z (P) | 1x (2y) 3z (P) when partner.jumped, z is
   3N    "No fit, a stopper in {y}"         shows stop(y)
         priority -1
 
+# Over our minor, a five-card major and a balanced game with their suit
+# stopped come before the cue raise (above, BEN checkpoint 2026-12-02).
+after 1m (2y) | 1m (3y) when y is not m, new_suit_forcing
+  cheapest(S) "10+ total points, five or more spades"
+      shows S>=5, hcp+length_points>=10
+      when  y is not S
+      sets  forcing=round
+      priority 2
+  cheapest(H) "10+ total points, five or more hearts"
+      shows H>=5, S<=4, hcp+length_points>=10
+      when  y is not H
+      sets  forcing=round
+      priority 2
+after 1m (2y) | 1m (3y) when y is not m
+  3N  "13+ total points, balanced, a stopper in {y}"
+      shows balanced, hcp+length_points>=13
+      when  stop(y)
+      priority 2
+
 after 1x (2y) | 1x (3y) when y is not x
   2N  "11-12 total points, balanced, a stopper in {y}"
       shows balanced, hcp+length_points>=11, hcp+length_points<=12
@@ -295,13 +420,54 @@ after 1x (2y) | 1x (3y) when y is not x
       when  stop(y)
   P   "No suitable bid"  priority -10
 
+# ── They jumped to the four level ────────────────────────────────────
+# Responder's double of a four-level overcall: GIB's floor (GIB's tree at
+# 1D-4C and P-1D-4S: 13+ HCP, 14+ total points; Rick, 2026-11-28), read
+# as DSI, penalty-ish (Rick, 2026-11-30: "many of these doubles are
+# penalty-ish - DSI doubles"). Before, nothing but 4NT and 5NT applied
+# here and the hand passed (docs/reviews/2026-11-28-doubling.md on rbb,
+# section 6: 73 Brill-field positions, 64 down). The negative double
+# above stops at the three level; the natural 4M and 5m (call grid,
+# 2026-11-28) come first.
+after 1x (4y) when y is not x
+  X   "Cooperative double (DSI): 13+ HCP, penalty-ish"
+      shows hcp>=13, hcp+length_points>=14
+      sets  ask=dsi
+      priority -5
+
+# Opener weighs defence against offence (Rick, 2026-11-30): he leaves it
+# in with a source of tricks, aces or trump strength in their suit, and
+# pulls with length beyond what his opening showed (six of his suit, or
+# a five-card second suit), which leaves the other side short there.
+# Neither shortness alone nor four cards in an unbid major pulls; the
+# extra length with shortness in theirs outweighs aces (the coordinator's
+# default, 2026-11-30, not yet ruled by Rick).
+define dsi_defence(y) = quick_tricks>=3 | (y>=2, quality(y)>=good) | (y>=3, quality(y)>=fair)
+after 1x (4y) X (P) when y is not x
+  cheapest(x) "Bids on: six or more {x}, little defence"
+      shows x>=6, !dsi_defence(y) | y<=1
+      when  x is H | x is S
+  5{x} "Bids on: six or more {x}, little defence"
+      shows x>=6, !dsi_defence(y) | y<=1
+      when  x is C | x is D
+  cheapest(S) "Bids on: five spades beside the opening suit, little defence"
+      shows S>=5, x>=5, !dsi_defence(y) | y<=1
+      when  x is not S, y is not S
+  cheapest(H) "Bids on: five hearts beside the opening suit, little defence"
+      shows H>=5, x>=5, S<=4, !dsi_defence(y) | y<=1
+      when  x is not H, y is not H
+  P   "Leaves the double in"
+      priority -2
+
 # ── They doubled for takeout ─────────────────────────────────────────
 # Redouble shows the balance of the strength; everything else is what it
 # would have been, a level lower in ambition.
 after 1x (X)
+  # 8 HCP as well as 10 total points (Rick 2026-11-25, the GIB
+  # comparison: GIB 10+ HCP, ours read from 6).
   XX  "Redouble: 10+ total points"
       alert  artificial
-      shows hcp+length_points>=10
+      shows hcp+length_points>=10, hcp>=8
       when  S<=4 | x is S | hcp>=12        # BBA: a five-card spade suit with 10-11 bids 1S
       when  H<=4 | x is H | x is S | hcp>=12   # and five hearts over a minor bid 1H
       priority 1
@@ -326,7 +492,172 @@ after 1x (X)
       when  (S<=3 | x is S), (H<=3 | x is H)
       when  x<=2 | x is C | x is D
       when  !tfr | x is C | x is D          # a transfer to clubs (transfers-after-double.bid)
-  P   "No suitable bid"  priority -10
+  # Read as at most 9 total points: 10+ redoubles or bids a five-card
+  # major (GIB: 9- total points; Rick 2026-11-25). The fallback, not read,
+  # takes any hand the rules above leave out.
+  P   "No suitable bid"  shows hcp+length_points<=9  priority -10
+  P   "No suitable bid"  priority -20
+
+# ── Over their four-level jump: responder's own suit (2026-11-28) ────
+# 1♦ (4♣), (P) 1♦ (4♠): before, responder had no natural call, so a
+# long suit of his own doubled or passed. A good six-card suit (two of
+# the top three, or seven) and 8+ HCP bids it at the four or five level,
+# to play; it comes before the do-something-intelligent double of the
+# comp-doubles branch (8+ HCP, cooperative), which keeps the other
+# values hands. Raises of partner's suit are the law's (total-tricks.bid).
+after 1x (4y) when y is not x, y is not N
+  4H  "Natural: a good six or more hearts, to play"
+      shows H>=6, quality(H)>=good | H>=7, hcp>=8
+      when  x is not H, y is C | y is D
+      priority 2
+  4S  "Natural: a good six or more spades, to play"
+      shows S>=6, quality(S)>=good | S>=7, hcp>=8
+      when  x is not S, y is not S
+      priority 2
+  5C  "Natural: a good six or more clubs, to play"
+      shows C>=6, quality(C)>=good | C>=7, hcp>=8
+      when  x is not C, y is not C
+      priority 2
+  5D  "Natural: a good six or more diamonds, to play"
+      shows D>=6, quality(D)>=good | D>=7, hcp>=8
+      when  x is not D, y is not D
+      priority 2
+
+# ── More over their takeout double (call grid, 2026-11-28) ───────────
+# Before, these had no meaning. Standard practice, as GIB's tree and
+# Brill read them:
+# - a two-level new suit without a jump: a free bid, not forcing, a good
+#   five-card suit or six and 9-11 total points, short in partner's
+#   major (GIB "Free bid; new suit: rebiddable, 9-11 total points",
+#   Brill "Responses to 1Ma-X: Free bid"). GIB's range on Rick's ruling
+#   of 2026-11-28 (ours was 6-10 and lost 59 IMPs on random deals; the
+#   gap is more than a point); below the redouble, which keeps 10+ with
+#   8 HCP (ranked above it, the free bid lost 101 IMPs over 239 boards,
+#   halves agreeing, notes);
+# - 2NT over a minor: Truscott, a limit raise or better with five or more
+#   (`competitive_bidding/jordan_2nt:over_minor`; the Brill card plays it,
+#   Brill "TruscottMinor, 10+ hcp, 5+"; GIB 11+ total points);
+# - three of partner's minor: preemptive, six or more and under 8
+#   (GIB "5+; 9- HCP"; Brill "Good suit, 7-10 hcp"; with five, BBA
+#   raises to two: after-interference.test), as over an overcall;
+# - a double jump in a new suit: a preempt, seven cards (GIB "Preempt --
+#   7+, 7- HCP", Brill "7+, 6-9 hcp"). Over a major on the Brill card the
+#   double jump is a splinter instead (Brill "Splinter, 4+ H, 0-1 S";
+#   Rick 2026-11-28: the Brill card only, preempts elsewhere): below;
+# - 3NT: to play, 13-15 balanced with no fit (GIB "14-21 HCP"; Brill
+#   "Nat"), above the redouble.
+after 1x (X) when !tfr | x is C | x is D
+  2C  "Free bid: a good five or more clubs, 9-11, not forcing"
+      shows C>=5, quality(C)>=good | C>=6, hcp+length_points=9..11, x<=2 | x is D
+      when  x is not C
+  2D  "Free bid: a good five or more diamonds, 9-11, not forcing"
+      shows D>=5, quality(D)>=good | D>=6, hcp+length_points=9..11, x<=2
+      when  x is H | x is S
+  2H  "Free bid: a good five or more hearts, 9-11, not forcing"
+      shows H>=5, quality(H)>=good | H>=6, hcp+length_points=9..11, x<=2
+      when  x is S
+  2N  "Truscott 2NT: limit raise or better, five or more {x}"
+      alert  artificial
+      shows x>=5, hcp>=10, S<=3, H<=3
+      when  x is C | x is D, jordan_m | system is brill
+      sets  forcing=round
+      priority 2
+  3{x} "Preemptive raise: six or more {x}, under 8"
+      shows x>=6, hcp+length_points<=7
+      when  x is C | x is D
+  3S  "Preempt: seven or more spades, 5-9 HCP"
+      shows S>=7, hcp=5..9
+      when  x is C | x is D | x is H
+      when  x is not H | system is not brill
+      priority 2
+  3H  "Preempt: seven or more hearts, 5-9 HCP"
+      shows H>=7, hcp=5..9, S<=3
+      when  x is C | x is D
+      priority 2
+  3D  "Preempt: seven or more diamonds, 5-9 HCP"
+      shows D>=7, hcp=5..9, S<=3, H<=3
+      when  x is C
+      priority 2
+  3N  "To play: 13-15 balanced, no fit"
+      shows balanced, hcp=13..15, S<=3 | x is S, H<=3 | x is H
+      shows x<=2 | x is C | x is D
+      priority 2
+
+# The Brill card: a double jump in a new suit over their double of our
+# major is a splinter: four or more trumps, a singleton or void there,
+# 10-15 HCP (Brill "Splinter: Splinter, 4+ H, 0-1 S"; Rick 2026-11-28,
+# the Brill card only). Opener bids game, or goes on by the slam rules.
+after 1M (X) when system is brill
+  3S  "Splinter: four or more {M}, a singleton or void in spades, 10-15"
+      alert  artificial
+      shows M>=4, S<=1, hcp=10..15
+      when  M is H
+      sets  trump=M, forcing=game
+      priority 2
+  4C  "Splinter: four or more {M}, a singleton or void in clubs, 10-15"
+      alert  artificial
+      shows M>=4, C<=1, hcp=10..15
+      sets  trump=M, forcing=game
+      priority 2
+  4D  "Splinter: four or more {M}, a singleton or void in diamonds, 10-15"
+      alert  artificial
+      shows M>=4, D<=1, hcp=10..15
+      sets  trump=M, forcing=game
+      priority 2
+  4H  "Splinter: four or more {M}, a singleton or void in hearts, 10-15"
+      alert  artificial
+      shows M>=4, H<=1, hcp=10..15
+      when  M is S
+      sets  trump=M, forcing=game
+      priority 2
+after 1M (X) 3S (P) | 1M (X) 4C (P) | 1M (X) 4D (P) | 1M (X) 4H (P) when system is brill
+  4{M} "Game: no slam interest"
+      priority -1
+
+# Opener after the free bid: pass, or raise with three and extras.
+after 1x (X) 2z (P) when z is not x, !partner.jumped
+  3{z} "Raise: three or more {z}, 15+"   shows z>=3, hcp+length_points>=15
+      when  cheapest_rank(z)<=13
+  P   "No further bid"                   priority -4
+
+# Opener after Truscott: 3NT with a stopper-rich 15+, else three of the
+# minor; responder bids 3NT with an opening hand.
+after 1x (X) 2N (P) when x is C | x is D, jordan_m | system is brill
+  3N  "15+, balanced: game"   shows hcp>=15, balanced
+  3{x} "Minimum: sign off"
+      priority -1
+after 1x (X) 2N (P) 3x (P) when x is C | x is D, jordan_m | system is brill
+  3N  "Game: 13+"            shows hcp>=13
+  P   "Limit raise only"
+      priority -5
+
+# ── Weak jump shifts over their takeout double ───────────────────────
+# `vs_to_double.jump_shift` = weak (ACBL convention card, "Vs takeout
+# double: jump shift"; no stock .bbsa sets it, so this is for cards
+# written by hand and for the opponents in self-play): a jump in a new
+# suit is preemptive, six or more cards and 5-9 HCP (Brill announces
+# its 1♣ (X) 2♥ "6+ H, 6-9 hcp", daily 2026-11-26 board 1). It replaces
+# the fit-showing jump there (fit-showing-jumps.bid gives way). Opener
+# passes unless something else fits better.
+after 1x (X) when xjs is weak, !passed_hand
+  jump(S) "Weak jump shift: six or more spades, 5-9 HCP"
+      shows S>=6, hcp=5..9
+      when  x is not S
+      priority 2
+  jump(H) "Weak jump shift: six or more hearts, 5-9 HCP"
+      shows H>=6, hcp=5..9, S<=3
+      when  x is not H
+      priority 2
+  jump(D) "Weak jump shift: six or more diamonds, 5-9 HCP"
+      shows D>=6, hcp=5..9, S<=3, H<=3
+      when  x is not D
+      priority 2
+  jump(C) "Weak jump shift: six or more clubs, 5-9 HCP"
+      shows C>=6, hcp=5..9, S<=3, H<=3
+      when  x is not C
+      priority 2
+after 1x (X) 2y (P) | 1x (X) 3y (P) when partner.jumped, xjs is weak, y is not x
+  P   "No further bid"             priority -5
 
 # ── Opener answers a negative double ─────────────────────────────────
 # Partner has shown four or more cards in each unbid major and 6+ total
@@ -432,8 +763,11 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
 after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their bid in our suit is a two-suiter (two-suited-overcalls.bid)
   # In support points (2026-09-26): 16 HCP left 14-15 with shortness in
   # a partscore. 14/15/16 support points: +750/+697/+519 by par distance.
+  # Opener holds the long trumps (five opposite three) and counts HCP
+  # plus length, not support points (Rick, 2026-11-25): 14, between the
+  # shifted par line (13) and GIB's tree (1♥-1♠-2♠: 4♥ 15-17 total points).
   4{x} "Accepts: game in {x}"
-      shows tp(x)>=14
+      shows hcp+length_points>=14
       when  x is H | x is S
   # With a minor, 3NT is the game: from 14 with their suit held, any
   # shape, else five of the minor from 16 (2026-09-25: 16-20 counts
@@ -445,8 +779,16 @@ after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their
       shows hcp>=16
       when  x is C | x is D
       priority -1
+  # Read as a minimum (GIB's tree, Rick 2026-11-25: 12-14 total points
+  # at 1C (1D) 2D (P) 3C): in a major under the 14 of the game, in a
+  # minor at most 16 (14-15 HCP without their suit stopped also sign
+  # off). A stronger hand the accepts do not fit signs off by the unread
+  # rule below.
   cheapest(x) "Minimum: signs off"
+      shows hcp+length_points<=13 | x is C | x is D, hcp+length_points<=16
       priority -2
+  cheapest(x) "Minimum: signs off"
+      priority -3
 
 # Responder after opener's sign-off: the cue bid was 11+ with no upper
 # limit, so with 13+ responder bids the game himself.
@@ -465,13 +807,23 @@ after 1x (1y) 2y (P) 2x (P) | 1x (1y) 2y (P) 3x (P) | 1x (2y) 3y (P) 3x (P) when
 
 # ── Opener when they compete over the negative double ────────────────
 # They have bid again, so the double is no longer forcing and opener may
-# pass. He still names a four-card major at the cheapest level, bids
-# notrump with a stopper, or rebids a six-card suit with extras; with a
-# minimum and nothing to say he lets them have it, which is what BBA
-# does on most of these hands. Only where they have merely competed to
-# the next level: over a jump by them BBA passes almost always, and we
-# leave that to the pass below.
-after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
+# pass. He still names a four-card major at the cheapest level, rebids a
+# six-card suit with extras, and with a minimum and nothing to say lets
+# them have it, which is what BBA does on most of these hands.
+# Second calls in competition (Rick, 2026-11-27; Brill problem boards F1,
+# docs/reviews/2026-11-27-brill-gaps.md in rusty-bidding-bot): partner's
+# double promised the unbid major, so a fit with a good hand goes to
+# game, and the balanced minimum passes. Before, the four-card bids were
+# "minimum" at any level (4H over their raise to 3S was read as 10-15,
+# so 15 with a void passed it: 2026-10-24 and 2026-11-25), 3NT over
+# 1D (1S) X (2C) outranked game in the 4-4 heart fit with 18, the 2NT
+# rebid was 12-15 (GIB's 2NT there is 19, invitational: a minimum
+# passes), and their 1NT had no rule at all.
+#
+# Two level: 1x (1y) X (1N) and 1x (1y) X (2z). GIB's tree at
+# 1D-1S-D-2S and 1D-1S-D-2C: 3H 15-18 total points, pass 12-14, 2NT 19
+# HCP, 4H 11-21.
+after 1x (1y) X (1N) | 1x (1y) X (2z) when y is not x
   cheapest(S) "Four spades, minimum"
       shows S>=4, tp(S)<=15
       when  x is not S, y is not S
@@ -484,12 +836,54 @@ after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
   jump(H) "Four hearts, 16-18"
       shows H>=4, tp(H)=16..18
       when  x is not H, y is not H
-  cheapest(N) "12-15 balanced with a stopper in {y}"
-      shows balanced, hcp<=15
-      when  stop(y)
+  # Game in the fit partner promised comes before notrump (2026-11-17
+  # IMP-strong board 5: K74.KJ96.AK72.A3 bid 3NT; field 4H 13 of 19).
+  4S  "Game: four spades, 19+"
+      shows S>=4, tp(S)>=19
+      when  x is not S, y is not S
+      priority 1
+  4H  "Game: four hearts, 19+"
+      shows H>=4, tp(H)>=19
+      when  x is not H, y is not H
+      priority 1
+  # Balanced 12-14 passes (2026-10-10 MP-strong board 7: A74.K53.J752.A97
+  # bid 2NT over 1D (1S) X (2S); field pass 12 of 13). With a weak
+  # notrump the balanced hands above it still bid it.
+  cheapest(N) "Balanced, above the weak notrump: up to 17, a stopper in {y}"
+      shows balanced, above_weak_nt
+      when  stop(y), weak_nt
   jump(N) "18-19 balanced with a stopper in {y}"
       when  nt_jump_to_game                  # 3NT at most (rebids.bid)
       shows balanced, hcp=18..19
+      when  stop(y)
+  # 2026-10-13 MP-strong board 3: A942.Q.K7.AJT953 over 1C (1S) X (1N)
+  # had no rule; field 2C 10 of 13.
+  cheapest(x) "Six or more {x}, 13+"
+      shows x>=6, hcp>=13
+  P   "No further bid"  priority -10
+
+# Three level: they raised or bid a new suit over a two-level overcall.
+# The cheapest major is now often game, so a minimum competes at the
+# three level only, and four of the major is game with 16+ (GIB's tree,
+# 1D-2S-D-3S: 4H 4+ hearts, 15+ HCP, 16-21 total points; field 4H 24 of
+# 24 at 2026-11-25 MP-strong board 5, .QT87.AKJ72.KQ42).
+after 1x (2y) X (3z) when y is not x
+  3S  "Four spades, minimum"
+      shows S>=4, tp(S)<=15
+      when  x is not S, y is not S
+  3H  "Four hearts, minimum"
+      shows H>=4, tp(H)<=15
+      when  x is not H, y is not H
+  4S  "Game: four spades, 16+"
+      shows S>=4, tp(S)>=16
+      when  x is not S, y is not S
+  4H  "Game: four hearts, 16+"
+      shows H>=4, tp(H)>=16
+      when  x is not H, y is not H
+  # Partner's double at the two level is 8 or more, so 3NT needs a
+  # maximum: 14+ (the old 12-15 bid game on 20 HCP between us).
+  cheapest(N) "14+ balanced with a stopper in {y}"
+      shows balanced, hcp>=14
       when  stop(y)
   cheapest(x) "Six or more {x}, 13+"
       shows x>=6, hcp>=13
@@ -498,12 +892,18 @@ after 1x (1y) X (2z) | 1x (2y) X (3z) when y is not x
 # They jumped over the double. Most of these hands pass in the corpus,
 # so opener only bids on with real extras: a four-card major for the one
 # partner promised, or a stopper, and 13+ HCP to go with it.
+# The majors in support points (GIB's tree, 1D-1H-D-3D and 1C-1H-D-3H:
+# 3S 4+ spades, 15-17 total points): 2026-11-16 IMP board 2,
+# A876.K8.KQ8632.5 (12 HCP, a singleton), passed 1D (1H) X (3D); field
+# 3S 13 of 23. Tried and dropped on 100,000 random deals (2026-11-27):
+# game in the major with 17+ (-13 IMPs) and a six-card suit short in
+# theirs (2026-11-22 IMP board 5, T74.6.AJT.AKJT62, -10).
 after 1x (1y) X (3z) | 1x (1y) X (4z) | 1x (2y) X (4z) | 1x (3y) X (4z) when y is not x
-  cheapest(S) "Four spades, 13+"
-      shows S>=4, hcp>=13
+  cheapest(S) "Four spades, 14+ total points"
+      shows S>=4, tp(S)>=14
       when  x is not S, y is not S
-  cheapest(H) "Four hearts, 13+"
-      shows H>=4, hcp>=13
+  cheapest(H) "Four hearts, 14+ total points"
+      shows H>=4, tp(H)>=14
       when  x is not H, y is not H
   cheapest(N) "13+ balanced with a stopper in {y}"
       shows balanced, hcp>=13

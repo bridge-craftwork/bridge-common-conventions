@@ -11,3 +11,14 @@ S AQ82.98.K74.A753      | 1H P 1S P 2C P 2D P 2H P             | !P     | forcin
 # Without the convention the fourth suit is natural, and this hand bids 3NT.
 card    Basic-Bridge
 S AQ82.98.K74.A753      | 1H P 1S P 2C P                       | 3NT    | no fourth suit forcing
+
+# ── The fourth suit at the three level is game forcing (call grid,
+# 2026-11-28; GIB 1H-1S-2D-3C "Fourth suit forcing, 13+").
+card    Brill
+dealer  N
+S AQJ86.K4.962.A43      | 1H P 1S P 2D P        | 3C     | 14, no club stopper to spare, no fit: the fourth suit at three
+S AQ86.K4.J62.Q943      | 1H P 1S P 2D P        | 2NT    | 11 with clubs stopped: invitational notrump, not the fourth suit
+N 7.AKJ53.AQ74.K82      | 1H P 1S P 2D P 3C P   | 3NT    | opener: a club stopper
+N 7.AKJ53.AQ74.832      | 1H P 1S P 2D P 3C P   | 3H     | opener: no stopper, a fifth heart
+card    21GF-GIB
+S AQJ86.K4.962.A43      | 1H P 1S P 2D P        | 3C     | the same on 21GF-GIB

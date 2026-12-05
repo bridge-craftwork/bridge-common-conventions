@@ -435,6 +435,104 @@ down, -14: 15 HCP and a doubleton facing 3♥, two quick club losers),
 changed, all in the weak-two scenarios and Preempt_Keycard (Weak_2_Bids
 32 and Preempt_Keycard 49 to 6♥, Lax_Leveled 39 to 6♦, Ogust 10 and 13).
 
+## Tops on the passes (Rick, GIB tree, 2026-11-25)
+
+How a top on a catch-all pass is written (2026-11-25): the pass
+that partner reads carries the top in its `shows`, and a second pass
+for the same call, one priority lower and with no top, takes any hand
+over it that has no other call. Partner reads only the higher rule (a
+lower-priority rule for the same call is a fallback and does not widen
+the meaning, docs/LANGUAGE.md section 8), so no hand is left without a
+call and no call changes; only the reading does. This is the
+description narrower than the licence (BIDDING-MODEL 3.6). The cost:
+such a pass shows up in compare's "calls read as a higher rule than
+chose them".
+
+- 2x P P ("No interest"): 14 total points (GIB: 14-; ours read 0-19
+  HCP). 550 call-boards (not measured in the run above).
+
+## New suits at the three level, 3NT, the other major (call grid, 2026-11-28)
+
+The call grid (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md)
+found no meaning for responder's three-level new suits over a weak two,
+3NT over a major, or four of the other major; GIB's tree and Brill's rule
+sets define them all. Added for every style:
+- a new suit at the three level (2H-3C/3D, 2S-3C/3D/3H, 2D-3C): natural,
+  forcing one round, 5+ cards and **16+ HCP, a common value set on Rick's
+  ruling (2026-11-28)**. Random deals lost at the lower floors because of
+  our follow-ups (opener's answers and responder's next call), which the
+  higher-level rebalance will fix, not by tuning the floor away: from 14
+  HCP the new suits lost about 640 IMPs, from 17 still about 220 (against
+  the 2NT ask or a pass); from 20 they were about even;
+- the jump (2D-3H/3S, 2H-3S): natural, game forcing, 6+ and 20+ (GIB 20+
+  total points; below that the two-level major is the forcing start);
+- 3NT over 2H/2S: to play, 16+, a singleton at most in partner's suit, the
+  side suits stopped, ahead of the new suit;
+- four of the other major: to play with seven cards and 10-13 HCP
+  (standard; an eight-card version was tried and is not used, since with
+  seven the losses, 84 IMPs, came from the same follow-ups);
+- opener raises the new suit with three (a major also with a doubleton
+  honour), else rebids the suit, else 3NT; responder then bids game with
+  16+ or passes.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance.
+
+## Responder over interference (call grid, 2026-11-28)
+
+Before, over 2x (X), 2x (2y), 2x (3y) and 2x (2N) responder had only
+the raises (total-tricks.bid), the penalty double of their suit and pass
+(24% of the calls through 3NT had a meaning on the Brill card). Now, as
+over a pass:
+
+- (X): the redouble with 16+, two or fewer of partner's suit and no
+  five-card major (GIB "2- !H; 17+ HCP"; 16 is the common value);
+  2NT the ask from 14; a two-level new major natural and forcing (five,
+  14+); the uncontested three-level block (new suits 16+, 3NT and 4M to
+  play) applies over the double too. Not with McCabe (mccabe.bid owns
+  the calls over the double).
+- (2y)/(3y): 2NT still the ask where there is room (GIB reads it as
+  natural, "invitational to 3NT"; we keep the ask, as most partnerships
+  do); a new suit natural and forcing, 14+ at the two level and 16+ at
+  the three; 3NT to play with their suit stopped and three or fewer of
+  it (with four, the penalty double), no five-card side major.
+- (2N): the three-level new suits, natural and forcing, 16+.
+- Opener over the forcing new suit: raise with three, else rebid; over
+  the three-level suit the uncontested answers (`2x (*) 3y (P)`).
+  Responder then bids game with 16-17, else passes.
+
+Left: X of their 2NT (the comp-doubles branch) and of their 3NT; the cue
+bid of their suit; 4m.
+
+Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): our weak twos interfered: -143 IMPs over 141 boards (at the common floors, kept per Rick's 2026-11-28 ruling; the losses are spread: 2♥ (X) 2♠ -29 over 7, 2♠ (X) XX -20 over 4, 2♦ (2♥) 2♠ -18 over 7; follow-ups for the higher-level work). The first run had the 2NT ask and 3NT ahead of the penalty double and of the major raise; both now give way.
+
+## Call-grid holes (2026-12-02)
+
+Over 2D (2H/2S), the cue bid is 17+ with diamond help and no stopper or length in their suit, asking for one; opener bids 3NT with one, else 4D. It ranks below the 2NT ask, which measured better (2026-12-02: as first written it took the ask and the penalty double, -53 IMPs on 4 boards), so the cue is read but rarely chosen. 2D (2H) 3S is natural, 18+, forcing. 2D (X) 3NT is to play, as over a pass. The double of their 3NT over our weak two is for penalty, 12+. GIB: cue bids "2+ D, 17+ HCP, forcing"; 3S "5+ S, 18+, forcing"; 2D-X-3N 18-21 with stoppers; no meaning for the double of 3NT (Brill doubles there). Not added: 3NT over their 2NT after 2H/2S. GIB reads it as 20-27, which is a catch-all, and our penalty double of their 2NT (14+) already takes the strong hands, so no natural 3NT hand is left. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
+## Game opposite the weak two over their three-level bid (rebalance step 3, 2026-12-02)
+
+2M (3y): with 18+ support points and two or more trumps, game. Before,
+the Law's "competes to play" took these (2H (3C) 3H with
+KJ32.QJ7.KQT7.AQ, 21 HCP; BEN bid game and made 11 tricks, s2 board
+6650; 8 such boards, BEN's game made on all 8). GIB's tree reads the
+Law's raise to three as 4-17. Over a two-level bid the 2NT ask comes
+first. 100k random deals: +54 more on the acting side's contract errors
+on 23 boards (halves +23 / +31), par +59. A generic game rule in
+total-tricks.bid was tried first and dropped: it became the reading of
+1H (2S) 4H and broke opener's penalty double after it.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -469,3 +567,7 @@ changed, all in the weak-two scenarios and Preempt_Keycard (Weak_2_Bids
   source), a good one for BBA's; we pass 2x-2NT-3y-3x, where BBA sometimes bids on
   (par decides); game opposite a feature from 13 where BBA wants about 14;
   the vulnerability split for asking is a question for Rick.
+- GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree and Brill's `/explain` for the meanings (2H-3C "rebiddable C, 17+ total points, forcing to 3H"; 2D-3H "strong rebiddable H, 20+"; 2S-3NT "1- S, 18-21"; 2D-4H "6+ H, 17+"); thresholds by random deals. Standard practice: a new suit forcing, a jump strong, 3NT and the other major to play.
+- Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

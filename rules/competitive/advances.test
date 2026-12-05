@@ -41,14 +41,17 @@ N 86.Q92.86.AQJT75          | 1D 1H 1N | 2H  | three hearts and 11 total points
 N 963.J83.K4.98763          | 1D 1H 1N | P   | 4 HCP: pass
 
 # ── Advancing a balancing overcall ───────────────────────────────────
-# Partner is 8-15 there, so everything costs about two points more.
+# Partner borrowed a king, so advancer subtracts one: every threshold is
+# about three points above the direct seat's (Rick, 2026-11-26).
 # `Balancing` hands, dealer E, advancer is South.
-S K92.6432.KJ5.QJ7          | 1C P P 1S P | 2S  | three spades and 10 HCP: the raise
-S 732.J632.KQT.AT8          | 1H P P 1S P | 2S  | three spades and 10 HCP
+S K92.6432.KJ5.QJ7          | 1C P P 1S P | P   | three spades and 10 HCP: below the 11-13 raise
+S K92.6432.KJ5.AJ7          | 1C P P 1S P | 2S  | three spades and 12 HCP: the raise
+S 732.J632.KQT.AT8          | 1H P P 1S P | P   | three spades and 10 HCP: pass
 S 83.KT32.J62.KQT9          | 1D P P 1S P | P   | 9 total points with a doubleton: not enough
 S 83.K94.Q743.KQJ8          | 1D P P 1S P | 1N  | 11 HCP balanced with a diamond stopper
-S K7532.A852.872.2          | 1C P P 1D P | 1S  | five spades and 8 HCP
-
+S K7532.A852.872.2          | 1C P P 1D P | P   | five spades and 8 HCP: not enough for a new suit here
+S K7532.A852.K72.2          | 1C P P 1D P | 1S  | five spades and 11 HCP
+S A83.K94.AJ43.KJ8          | 1D P P 1S P | 2D  | 16 with three spades: the cue bid
 # ── The defending side after they bid on: pass is the fallback (2026-09-25)
 card    Basic-Bridge
 dealer  S
@@ -126,3 +129,72 @@ dealer  E
 vul     None
 
 N K852.Q63.9752.J4          | 1C 1S P       | 2S     | four spades: the raise
+
+# Advancing after (1x) P (1N) and partner's overcall or double
+# (2026-11-26). South advances, dealer East.
+card    21GF-DEFAULT
+dealer  E
+vul     None
+S 642.K83.Q9752.J4      | 1S P 1N 2H P   | P      | three hearts and 6 HCP: the raise to three needs 9 or four trumps
+S 642.K832.Q975.J4      | 1S P 1N 2H P   | 3H     | four-card support: compete to three
+S 87.Q943.J854.T62      | 1S P 1N X P    | 2H     | four hearts, weak: the cheapest answer
+S T62.Q87.KQ943.54      | 1S P 1N X P    | 2D     | five diamonds, no four-card major
+S KJ94.Q82.A62.874      | 1S P 1N X P    | P      | 10 HCP balanced with the spades held: defend 1NT doubled
+S T62.87.Q943.J854      | 1C P 1N X P    | 2S     | the double showed the majors: the three-card spade answer
+
+# The overcaller's second call (Brill gaps F2/F3, 2026-11-27)
+card    21GF-GIB
+vul     None
+dealer  W
+S KQ953.Q9.AKJ42.8         | P P 1C 1S 2C P P       | 2D   | 5-5 after their raise: the second suit (2026-11-18 IMP-strong b4)
+dealer  E
+S KQJ32.AQ63.72.Q7         | 1D 1S 2D P P           | 2H   | 5-4 and 14: the second suit (2026-11-08 IMP-strong b2)
+dealer  E
+S KQJ32.Q763.72.Q7         | 1D 1S 2D P P           | P    | 5-4 and 9: not enough
+dealer  W
+S KQJ932.K2.Q4.KJ7         | P P 1C 1S X P 2H       | 2S   | six spades after their negative double (2026-11-19 IMP-strong b4)
+dealer  E
+S T3.AQ.AKQT9754.7         | 1C 1D X P 1H           | 3D   | eight diamonds and 19 total points: jump (2026-11-13 IMP b2)
+dealer  N
+S KJ543.A963.A.KJ7         | P 1C 1S X P 2C         | 2H   | 5-4 and 16: the second suit (2026-10-09 IMP-strong b1)
+dealer  N
+S KJ543.A963.5.KJ7         | P 1C 1S X P 2C         | P    | 5-4 and 12: pass
+dealer  E
+S J7.AKJ65.Q42.976         | 1C 1H 1N 3C P          | 3H   | the mixed raise, a minimum (2026-11-25 MP b2)
+dealer  E
+S A7.AKJ65.KQ2.976         | 1C 1H 1N 3C P          | 4H   | the mixed raise with 16: game
+dealer  E
+S KJ6.3.AKQT87653.         | 1C 1D 3C 3H 4C         | 4D   | nine diamonds, a void in partner's suit (2026-11-04 IMP-strong b2; field 5D)
+dealer  E
+S KJ95.KT8652.74.A         | 1C 1H 1N 2D P          | 2H   | six hearts over partner's 2D (2026-10-22 MP-strong b6)
+dealer  E
+S AQJ974.A3.T.J632         | 1D 1S 2D 2S 3D         | 3S   | nine trumps: the Law, to three (2026-10-16 IMP b2)
+dealer  N
+S AKJ8.J97.A32.KJ9         | P 1C 1N 2H 2S 3H       | 3S   | partner's five spades and my four: the Law (2026-10-30 IMP b5)
+
+# The overcaller after advancer's raise (competitive round, 2026-11-28)
+dealer  E
+S AQJ54.KJ6.A72.54         | 1C 1S P 2S P           | 3S   | 15 HCP and the five-card suit: a game try over the raise
+S AKJ54.KQ6.A72.54         | 1D 1S P 2S P           | 4S   | 17 total points: game over the raise
+S QJ765.KQ6.A72.54         | 1C 1S P 2S P           | P    | a minimum overcall: pass the raise
+S 2.KQJ652.KT5.A74         | 1S 2H P 3H P           | 4H   | six hearts and 13 opposite the raise of a two-level overcall (Brill field 7 of 13)
+N KQ5.J762.Q93.T87         | 1C 1H P 2H P 3H P      | P    | the raise's minimum declines the try
+N KQ5.J762.Q93.AT8         | 1C 1H P 2H P 3H P      | 4H   | 11 total points accepts the try
+
+# Call-grid holes on the Brill card (2026-12-02).
+card    Brill
+dealer  N
+vul     None
+W AQ4.82.KJ95.AQ73          | 1C 1H Pass | 3NT | 16 balanced, clubs stopped, no fit
+W AKJ84.92.KQ7.Q63          | 1H 2C Pass | 3S  | the jump: five spades, game force
+
+# A defender's own long suit when they compete (rebalance step 3,
+# 2026-12-02): seven cards rebid; six at the two level, or short in their
+# suit; five never.
+card    21GF-GIB
+dealer  N
+vul     None
+E .K986.3.AKJ98642       | 1S 2C 2S P P     | 3C | eight clubs and a void in spades: compete
+E K.JT9.AKJT976.Q6       | 1S 2D 2S P P     | 3D | seven diamonds: compete
+E A43.K6.KQT95.QJ2       | 1H 2D 2H P P     | P  | five diamonds: never
+E AQT.7.KT7632.K96       | 1C 1D 1H P 2H    | P  | six diamonds at the three level with 12: not enough

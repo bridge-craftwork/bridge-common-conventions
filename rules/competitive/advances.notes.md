@@ -114,6 +114,29 @@ Effect on the three balancing scenarios (Balancing,
 Too_Strong_for_Overcall4th, Trap_Pass_Opener): calls +5, contracts
 11.7% → 12.1%, par +98 IMPs, identical auctions 8.7% → 8.1%.
 
+## Advancer subtracts the king (Rick, 2026-11-26)
+
+Rick: a balancing call is about three points lighter than the same call
+in the direct seat ("borrowing a king"), and partner subtracts the king
+when he answers it, so it is not counted twice: advancer's thresholds
+after a balancing call are about three points above the direct seat's
+(BIDDING-MODEL 3.8). The balancing block now reads: the raise 11-13
+(direct 8-11), 1NT 11-13 (8-11), a new suit at the one level 11+ (8+)
+and at the two level 12+ (9+), 2NT 14-16 (12-15), the cue bid 14+
+(12+), the preemptive jump raise under 11 (under 8). The 2026-09-23
+block above was BBA's (about one point up, and the one-level new suit
+one point *down*, 7+).
+
+GIB's tree after (1♣) P (P) 1♥ (P) (archived): raise 8-11, 1NT 11-13,
+a new suit 11-15, 2NT 14+, the cue bid 12-16. GIB shifts its notrump
+and new suits by about three, its raise and cue by about two. Ours
+follows Rick's three throughout; the raise is the one to watch (a
+10-count with three trumps now passes 1♥).
+
+The balancing suit itself is still 8-15 (Rick, 2026-09-22, BBA's),
+which is only two points below the direct 8-17 at the top and the same
+at the floor: open question for Rick whether its floor should drop too.
+
 ## Measured effect of the whole slice (2026-09-23)
 
 Basic-Bridge subset (`compare --min-coverage 50`, 24 scenarios, 11,656
@@ -362,6 +385,146 @@ from their 4♥ to our 3♠). Not vulnerable: 147 boards changed, contract
 errors **+4**, doubling −10, distance from par +51, halves differ,
 z −0.2, **neutral**.
 
+## Advancing after their 1NT response (2026-11-26)
+
+Partner came in after (1x) P (1N) (overcalls.notes.md, "After their
+1NT response"). Over his two-level overcall: raise to three with four
+trumps and 6+ total points or three and 9+ (GIB: three and 8-10), else
+pass. Over his takeout double (over a major: the other major and the
+minors; over a minor: the majors): the longer unbid suit at the
+cheapest level up to 8 HCP, a jump with four and 9-11, the pass to
+defend 1NT doubled with 9+ balanced and their suit held, else the
+forced three-card answer. With RHO bidding, a free bid with four (a
+major) or five (a minor) and 7+. Not written: 2NT, 3NT, the cue bid of
+opener's suit (GIB has them). Standard practice, not yet cited; GIB's
+tree (`gib_tree.py show 1S-P-1N-D-P`, 1C-P-1N-D-P, 1S-P-1N-2H-P).
+
+## Tops on the passes (Rick, GIB tree, 2026-11-25)
+
+How a top on a catch-all pass is written (2026-11-25): the pass
+that partner reads carries the top in its `shows`, and a second pass
+for the same call, one priority lower and with no top, takes any hand
+over it that has no other call. Partner reads only the higher rule (a
+lower-priority rule for the same call is a fallback and does not widen
+the meaning, docs/LANGUAGE.md section 8), so no hand is left without a
+call and no call changes; only the reading does. This is the
+description narrower than the licence (BIDDING-MODEL 3.6). The cost:
+such a pass shows up in compare's "calls read as a higher rule than
+chose them".
+
+- (1x) 1y (X) P and (1x) 1y (2z) P: 11, the raises' top (GIB 10- and
+  11-), 1,189 and 1,714 call-boards -> 0.
+- (1x) 2y (*) P: 10 (GIB 10-), 2,300 -> 310 (what is left: ours
+  narrower, from a pass earlier).
+- A defender's first call, when it is the catch-all "No further bid"
+  (`!passed_hand, !has_bid`, not after his own double or redouble):
+  20 (GIB 20- at 1N P, 2N P, 1♦ P 1N P, 1N P 2♣ P and most such
+  positions). The catch-all's points open tops fell from 21,026 to
+  11,066 call-boards; GIB's 16- after 1M P 1N is left (1,544 + 536),
+  and so are later passes (balancing after 1♠ P 2♠ P P: GIB 8-), which
+  need the balancing judgment, not a cap.
+- (1x) 1y (P) P, the plain advance (2026-11-26, the top 20,000
+  positions): 11, the raise's and 1NT's top (GIB 10- at 1♦ 1♠ P P);
+  it read 0-23. 12+ cue-raises, bids 2NT or a suit. Measured (top 20,000): the one-level negative double (1,117 call-boards) left the top 40; the signoff's points top closed (588 -> 0), its suit lengths remain (minimum 3-card minor, GIB 4+).A
+
+## The overcaller's second call (Brill gaps, 2026-11-27)
+
+Rick ("go", 2026-11-27) on the second-calls-in-competition pass. Thorvald's
+flagged Brill boards showed the overcaller passing by the defending side's
+catch-all (`No further bid`) with more to say. Added:
+- `(1x) 1y (2x) P (P)`: a second suit at the two level, five-five from 10
+  HCP, five-four from 12 (1♣ 1♠ 2♣ P P with KQ953.Q9.AKJ42.8: 2♦; 1♦ 1♠ 2♦
+  P P with KQJ32.AQ63.72.Q7: 2♥). GIB: 4+ in the suit, 5+ spades, 10-19
+  total points.
+- `(1x) 1y (X) P (1z/2z)`: after their negative double and opener's rebid,
+  rebid a six-card suit from 14 HCP, jump with six and 18+ total points, a
+  second four-card suit with 15+ (1♣ 1♠ X P 2♥ with KQJ932.K2.Q4.KJ7: 2♠,
+  field 18 of 20; 1♣ 1♦ X P 1♥ with eight diamonds and 15: 3♦).
+- The rebid of a six-card suit after partner's new suit also over their
+  1NT: `(1x) 1y (1N) 2z (P)`.
+- A seven-card suit short in partner's suit after partner's new suit and
+  their competing: `cheapest(y)` (1♣ 1♦ 3♣ 3♥ 4♣ with nine diamonds and a
+  heart void: 4♦; the field bid 5♦).
+- The mixed raise (jump cue) also over RHO's 1NT, with its answers (1♣ 1♥
+  1NT 3♣ from Brill was unread and passed out).
+- Partner's raise and their competing now reaches the Law of Total
+  Tricks (total-tricks.notes.md).
+
+**Measured** (100,000 random deals, `Random_Pavlicek_21GF`, base
+`bottom-review` a3bffe8 against this branch, `errors_diff.py`, the side
+that made the first differing call): 741 boards change, the actor's
+contract errors **+274 IMPs** (+0.37 a board; halves +151 / +123),
+distance from par +384. Two parts lost and were changed: the raise of
+partner's new suit over their 1NT (-232 on 75 boards; left out) and
+the six-card rebid after their negative double from 10 HCP (-65 on 257;
+now 14+, -10 on 60 over the three suits). Largest gains: the Law after
+partner's raise (+289 on 461 boards), game opposite the jump advance
+(+34 on 5). The opponents' doubling errors worsen (-660): they fail to
+double our new competitive calls, which does not judge the call.
+
+## The overcaller after advancer's raise (competitive round, 2026-11-28)
+
+Rick ("start the competitive round", 2026-11-28). The Brill dailies'
+regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`)
+ranked the defending side's catch-all pass first: 209 decisions,
++133 IMPs against the field consensus. Most of them are structural
+holes. This section takes one family: the overcaller always passed
+partner's raise. P (1S) 2H (P) 3H (P) with 2.KQJ652.KT5.A74 passed,
+and the field bid 4H, 7 of 13. Worse, the rebid after partner's new
+suit, `(1x) 1y (P) 2z (P)`, matched z = y, so over the raise to two the
+overcaller bid 3y "four-card support" of its own suit with 11+ HCP.
+That section now excludes z = y and z = x.
+
+Added, standard practice (the opener's game try after a single raise;
+game needs about 25 total points):
+- over the raise to two (8-11), uncontested or over RHO's one-level
+  suit: a major bids game with 17+ total points and tries 3y with
+  15-16; advancer accepts with 10+ (priority over the generic answer to
+  a try, which reads the try's support points from 12);
+- over the raise to three of a simple two-level overcall (7-10, four
+  trumps): game from 15;
+- over the preemptive jump raise (under 8): game only with 18+.
+
+Left out because they lost: the same calls over RHO's double (the try
+cost 83 IMPs over 47 boards, 3H/4H another 62 over 22) and over RHO's
+1NT (-33 over 19).
+
+**Measured** (100,000 random deals, `Random_Pavlicek_21GF`, base
+`bottom-review` 17aacbf, `errors_diff.py`, the actor's contract errors),
+together with vs-preempts.bid's raised weak two: 347 boards change, the
+actor's contract errors **+738 IMPs** (halves +374 / +364), distance
+from par +514. This family's share is about +574. The largest gains
+are P 3S P -> 4S (+151, 39 boards), P 2S P 3S -> 4S (+120, 36) and
+3S -> P (+111, 85, the bug), and P 3H P -> 4H (+56, 27).
+
+## Call-grid holes (2026-12-02)
+
+After partner's one-level overcall, 3NT is to play: 16+ total points, balanced, their suit stopped, at most two cards in partner's suit (GIB: 15-18 HCP). After a two-level overcall, the jump in a major is 13+, five cards, forcing (GIB at 1H-2C-P-3S: 13+ HCP, forcing). Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
+## A defender's own long suit when they compete (rebalance step 3, 2026-12-02)
+
+The defending side's catch-all pass (advances.bid "No further bid")
+sold out with long suits. A static double-dummy scan of the defenders'
+last pass before the auction ended (100k random deals, base b4dac89)
+priced the rebid of the passer's own suit, partner not having raised:
+seven cards gained at the two and three levels (+1.5 to +6 IMPs a
+board); six gained at the two level not vulnerable or short in their
+suit, and at the three level only short with 13+; five lost everywhere.
+The rule (`own_suit`, `long_rebid`): seven cards at the two or three
+level (vulnerable at the three level with 10+ HCP); six at the two level
+not vulnerable or with a singleton or void in their suit; six at the
+three level not vulnerable, short, with 13+.
+
+Measured (acting side's contract errors, 100k random deals):
+- V1, as built: **+423** (halves +225 / +198), doubling +578, par +47.
+- V1b, six only when short (also at the vulnerable three level): +306;
+  its losses were the vulnerable three-level rebids. V1's version was
+  restored (V1c, +76 on top of the rest).
+- Not built: the opening side's seven-card compete (V3): +31, halves
+  differ (+71 / -40), reverted. The two-level overcaller's game over
+  their raise ((1x) 2y (2x) 3y (P) 4y with 15+, BEN s2 board 6756):
+  -9 on 9 boards, backed out.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -395,3 +558,8 @@ z −0.2, **neutral**.
   convention (Bridge World Standard and others) are not yet cited; the
   convention-card summary (`spec/conventions/competitive_bidding/mixed_raise.toml`)
   matches.
+- GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- Advancing after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree for the ranges.
+- Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
+- The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.
+- Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).

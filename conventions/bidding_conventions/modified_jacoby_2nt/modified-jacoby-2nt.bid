@@ -29,7 +29,7 @@ module modified-jacoby-2nt "Modified Jacoby 2NT"
   param  cue   = bidding_conventions/control_bids default false
 
 # ── Opener's rebid ───────────────────────────────────────────────────
-after 1M (P) 2N (P)
+after 1M (P) 2N (P) when seat<=2   # a passed hand's 2NT is natural (responses.bid)
   4M  "Minimum, 5-3-3-2, nothing extra"
       shows hcp<=12, shape 5-3-3-2, M=5
       priority 1                       # ahead of 3♣, which these hands also fit
@@ -58,7 +58,7 @@ after 1M (P) 2N (P)
 # force, so responder must act, by doubling them for penalty or bidding
 # on. It is marked artificial because the engine otherwise drops a pass
 # below game in a game force.
-after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M
+after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M, seat<=2
   X   "Short in {x}: a singleton or void"  alert
       shows x<=1
       artificial
@@ -85,7 +85,7 @@ after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M
 # X = penalty"; Rick, 2026-10-28): opener is flat, perhaps an awful
 # 5-3-3-2, so with their suit held responder doubles them, whatever his
 # strength. Else game; with slam interest the slam modules act.
-after 1M (P) 2N (2x) P (P) | 1M (P) 2N (3x) P (P) when x is not M
+after 1M (P) 2N (2x) P (P) | 1M (P) 2N (3x) P (P) when x is not M, !passed_hand
   X   "Penalty: {x} held"
       shows x>=4 | (x>=3, has(A,x) | has(K,x))
       priority 15
@@ -104,7 +104,7 @@ after 1M (P) 2N (2x) P (P) | 1M (P) 2N (3x) P (P) when x is not M
 
 define mj_business(a) = a>=4, has(A,a) | has(K,a)
 
-after 1M (P) 2N (X)
+after 1M (P) 2N (X) when seat<=2
   XX  "Business: 15+, balanced, to play 2NT redoubled"
       shows hcp>=15, balanced
       priority 16

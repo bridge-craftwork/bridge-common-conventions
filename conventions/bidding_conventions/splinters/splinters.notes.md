@@ -214,6 +214,44 @@ call are now the engine's term, `tp(M) - wasted_hcp`
 rewrite: compare on the matching set (5,000 boards, standard card)
 changed 0 boards from it.
 
+## The long hand counts its own points (Rick, 2026-11-25)
+
+Rick (2026-11-25): support points (HCP plus shortness) belong to the hand with the shorter trumps, the one raising; the hand with the long trumps counts its own points, HCP plus length (`hcp+length_points`, the engine's "decl"). The long trump hand counting support points "isn't normally done" (engine repo docs/BIDDING-MODEL.md, 3.3).
+
+Opener after responder's splinter (1♥-3♠, 1M-4x) and responder after
+opener's 1♠-2♥-4♣/4♦ hold the long trumps (five or more opposite four)
+and count `hcp + length_points - wasted_hcp`. The thresholds stayed (14,
+16): a 5-3-3-2 hand counts the same either way, and 14 is BBA's line of
+13 HCP less waste plus the fifth trump. The four-four splinters (opener's
+1m-1H-3S, responder's after opener's raise) keep support points.
+
+## Minor splinters (Rick, 2026-11-28)
+
+Rick: the double jump in a new suit over 1C/1D (1C-3D/3H/3S, 1D-3H/3S) is
+a splinter. Five or more trumps, a singleton or void (not an honour), no
+four-card major, 11-15 HCP and 14+ support points: game in a minor needs
+more than the major splinter's 10-12 (GIB "5+ C, 1- in the suit, 3- in
+the majors, 14+ total points"; Brill "Responses to 1Mi-P: Splinter").
+Opener bids 3NT with the short suit stopped, else five of the minor; the
+slam machinery takes stronger hands from there. Measured on 100,000 random deals (Random_Pavlicek_21GF, base
+bottom-review db07ca7, `errors_diff.py`), all four modules of this fill-in
+together, with the floors at the common values (Rick, 2026-11-28): the
+actor's contract errors -112 IMPs over 780 changed boards (halves +146 /
+-258, differ), distance from par +411. By family: 1m-4M preemptive +476,
+minor splinters +60, 2M-3NT +30, 3H-3S +28; the losses are the follow-up
+problems recorded in weak-two-responses.notes.md and preempts.notes.md
+(weak-two new suits -370, 3m new suits -196, 3NT over 3M -124, the other
+major over a weak two -108, 3S-4H/3H-4S -20). With the floors tuned up
+(new suits 20+/17+, 3NT 18+, eight- and seven-card majors) the same rules
+measured +344 (halves +305 / +39): the floors are kept at the common
+values on Rick's ruling, and the follow-ups are fixed in the higher-level
+rebalance. In the earlier run: 1D
++104, 1C -44 (small samples; kept, Rick 2026-11-28).
+
+## Call-grid holes (2026-12-02)
+
+1H (1S) 3S, the jump cue, is a splinter: four hearts, at most one spade, game values. GIB: "Splinter, 4+ H, 1- S, 13+ total points"; Brill's 1H-1S rule set: Splinter. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
+
 ## Sources
 
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in
@@ -247,3 +285,5 @@ changed 0 boards from it.
   cited; the Brill daily 2026-10-11 board 1 for the motive.
 - **Working HCP** (Rick, 2026-11-07, quoted above): the wasted-honour
   count is the engine's `wasted_hcp` since then.
+- **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Rick, 2026-11-28: minor splinters on the double jump. Call grid (rusty-bidding-bot branch `undefined-calls`) for the hole; GIB's tree and Brill's rule sets for the meaning; thresholds standard practice, measured on random deals.

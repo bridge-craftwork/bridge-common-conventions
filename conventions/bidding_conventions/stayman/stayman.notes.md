@@ -533,8 +533,83 @@ changes of that day (nt-interference.bid's answer to 2NT, fit.bid over
 -139 in errors against the engine change alone: small, and not measured
 apart.
 
+## The jump to 4D is game forcing; opener never passes 3m (Rick, 2026-11-27)
+
+Two Brill boards passed below game with "No rule applies": 2026-10-18
+MP-strong b3 (1NT 2C 2S 4D, Brill's splinter, opener with four spades)
+and 2026-11-07 MP-strong b7 (1NT 2C 2D 3C, opener 16 with three clubs).
+- `force game ... when call = 4D`: BBA plays 4D here as a slam try,
+  Brill as a splinter; either way forcing, and the game catch-all
+  (game-force.bid) bids 4S with four spades. 4C is not declared (Gerber
+  on some cards).
+- 3m is not game forcing (BBA passes the raise with 9 HCP, the existing
+  test), so it is not declared; BBA's answers to it (probed 2026-09-24)
+  now apply on every style, so opener never passes it. Our own responder
+  has no 3m rule outside the bba style, so only partners who bid it
+  (Brill) meet the change.
+
+## Holes from the call grid (2026-11-28)
+
+Not on the BBA style (which keeps its probed treatments above):
+- three of a minor after any answer: natural, game forcing, five or
+  more, 13+ points, up to 17 HCP (GIB 1NT-2C-2D-3C "5+ C, 13+ total
+  points"). It loses on random deals against 3NT, 4NT and 6NT, about
+  -110 IMPs over 75 boards: opener's answers and the slam bidding after
+  it are the weak part. Kept at the standard value as a follow-up for the
+  higher levels (Rick, 2026-11-28); a six-card-only version measured
+  better and was not kept for that reason;
+- opposite four of a major, three of the other major is a forcing raise
+  with slam interest, a total of 31-32 counting support points (above
+  that the direct slam rules bid); over 2NT-3C-3H the same 3S (GIB
+  "forcing H raise, 10+"). Opener signs off with a minimum; with more he
+  cooperates (control-bids.bid makes the control bid; 4NT keycard
+  otherwise). Over 2NT it loses 18 IMPs over 20 boards: a follow-up for
+  the higher levels;
+- a double jump in a minor is a splinter: four of the major, at most one
+  card, slam interest (GIB 1NT-2C-2H-4D "Splinter, 4+ H, 0-1 D, 15+").
+  Capped like the raise. Opener signs off with 14 or fewer working HCP,
+  else keycard. 4C is
+  free after a major answer on our cards (Gerber is 4C over the 1NT
+  itself and after 2D).
+Measurement: responder-rebids.notes.md, "Holes from the call grid".
+Test changed: Brill daily 2026-10-18 MP-strong b3 (1NT 2C 2S 4D, Brill's
+splinter) is now read as the splinter: opener, 16 working HCP, makes a
+control bid (control-bids.bid) instead of the plain 4S of 2026-11-27.
+
+## Opener does not ask for keycards (Rick, 2026-11-28)
+
+Over the forcing raise (1NT-2C-2H-3S, 1NT-2C-2S-3H) and the splinter
+(1NT-2C-2M-4m) opener bids game with a minimum or wasted values, and
+otherwise a control bid (control-bids.bid), never 4NT. Rick: "normally
+NT opener doesn't ask for keycards - their hand is so limited and
+responder's is not, so opener can cue bid but normally won't ask for
+keycards." The 4NT rules are gone; a game bid at priority -5 covers a
+hand with extras but no control bid to make (both minors uncontrolled).
+The general rule is slam-entry.bid `nt_opener_limited`.
+
+## 4-3-3-3 with a four-card major: Stayman or 3NT, measured (2026-12-02)
+
+Rebalance step 1 asked whether 1NT-3NT with 4-3-3-3 and a four-card
+major should go through Stayman, as BBA does (53 of the 56 1NT-3NT
+wrong-strain boards on 100k random deals are 4-3-3-3 or 3-4-3-3). Two
+variants against pack 07028bb (100,000 Random_Pavlicek_21GF deals,
+`errors_diff.py`, the acting side's contract errors):
+
+| Variant | Boards | Contract errors | Halves | Distance from par |
+|---|---|---|---|---|
+| A: game values use Stayman (cf6a1a5) | 240 | -34 | -29 / -5 | -14 |
+| B: every strength uses Stayman (c5a7895) | 467 | -189 | -196 / +7 | -12 |
+
+Both lose. The 1NT-3NT wrong-strain boards are the ones where a 4-4
+major takes one trick more; Stayman also moves the boards where 3NT
+makes and 4M does not (a flat hand has no ruffing value), and those
+weigh more. In B most of the loss comes from invitational flat hands
+that passed 1NT and now bid 2C (59 boards, -89). Rick's rule (2026-09-21) stays: 4-3-3-3 bids notrump.
+Both variants were reverted on branch `rebal-declarer`.
+
 ## Sources
 
+- **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **The convention:** 2♣ Stayman over 1NT, non-forcing, with the usual
   answers. Standard practice, not yet cited to a book or article.
 - **Rick's rulings:** 4-3-3-3 hands skip Stayman (2026-09-21); keep our
@@ -564,3 +639,8 @@ apart.
   3m.
 - **2026-10-03:** trump set by the raises; standard practice (a
   raise of partner's shown major agrees it), not yet cited.
+- Rick's ruling of 2026-11-27; Brill dailies 2026-10-18 MP-strong b3 and
+  2026-11-07 MP-strong b7.
+- **Rick's ruling (2026-11-28):** the notrump opener does not ask for
+  keycards; he may control-bid.
+- Rebalance step 1 measurement (2026-12-02): 100k random deals, pack branch `rebal-declarer` variants cf6a1a5 and c5a7895; runs in bcc-worktrees/rebal-declarer-runs/.

@@ -41,7 +41,7 @@ define kb_first_14 = !kb0314
 # above the descriptive calls, but below a control bid (12), which comes
 # first when a side suit is uncontrolled.
 
-when kickback_on, we.trump is suit, !minor_given_way, !asked, we.forcing = none | we.forcing = round
+when kickback_on, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round
   4D  "Kickback: keycard ask in ♣"  alert
       when  trump is C, kb_room(C)
       when  slam_values_limited, !two_bare_suits
@@ -61,7 +61,7 @@ when kickback_on, we.trump is suit, !minor_given_way, !asked, we.forcing = none 
       artificial
       priority 11
 
-when kickback_on, we.trump is suit, !minor_given_way, !asked, we.forcing = game, !answered control
+when kickback_on, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control
   4D  "Kickback: keycard ask in ♣"  alert
       when  trump is C, kb_room(C)
       when  slam_values
@@ -90,7 +90,7 @@ when kickback_on, we.trump is suit, asked control(t), trump is H
       artificial
       priority 11
 
-when kickback_on, we.trump is suit, answered control(t), partner.last = 4H, trump is H
+when kickback_on, we.trump is suit, answered control(t), partner.last = 4H, !nt_opener_limited, trump is H
   4S  "Kickback: keycard ask in ♥"  alert
       when  kb_room(H), all_covered_by_us
       sets  ask=kickback(trump)
