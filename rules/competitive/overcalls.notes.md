@@ -509,6 +509,25 @@ contract errors, 100k random deals: `overcalls.one_level_min=7` -170
 -195; `overcalls.two_level_min=11` -360 (-222 / -138), par -792; `=10`
 -949 (-526 / -423), par -1,304. Every lighter floor lost.
 
+## Overcalls over 1m against BEN, and a dropped jump-overcall change (2026-12-04/05)
+
+**Finding.** In a 10,000-board BEN match (s7), 338 boards where we passed
+over 1C/1D and BEN acted cost -379 IMPs, but by the acting side's errors
+our pass was the better call (BEN's contract errors after acting 473,
+ours after passing 356). The IMPs go at the other table: our opening
+side's judgment facing BEN's light overcall.
+
+**Tried.** On 100,000 random deals: a 1-level major overcall on one top
+honour and 10+ lost -162 (both halves), confirming the suit rule; the
+vulnerable preempt floor applied to weak jump overcalls was flat (-9);
+restricted to jumps over their major (branch `overcalls-1m`, b4ed321)
+it scored +54 (post hoc).
+
+**Dropped (Rick, 2026-12-05, decisions group 3c).** It was to become a
+robot-card setting only if a BEN check confirmed it. The paired check
+(b4ed321 against f7bc07a) gave -0.003 IMPs a board (95% -0.006 .. +0.001;
+9 boards, -29), so nothing was merged. The branch stays for the record.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -520,3 +539,7 @@ contract errors, 100k random deals: `overcalls.one_level_min=7` -170
 - The fourth seat after (1x) P (1N) (2026-11-26): standard practice, not yet cited, for the calls; their values from the random-deal measurement in that section (Random_Pavlicek_21GF, errors_diff.py); GIB's tree (`probes/tools/gib_tree.py show 1S-P-1N` and the others named there) for its ranges and differences.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
+- **2026-12-05, overcalls over 1m:** the s7 BEN match (BEN 0.9.0.5, GIB-BBO
+  config, `probes/tools/match.py`), 100,000 random deals scored by
+  `probes/tools/errors_diff.py`, and the paired BEN check of b4ed321; Rick's
+  ruling 3c.
