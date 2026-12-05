@@ -8,6 +8,9 @@ module minor-transfers "Minor-suit responses to 1NT"
   param  style = bidding_conventions/minor_suit_transfers:style default relay
   param  systems_on = nt_overcalls.direct.systems_on default true
   param  vs_2c = bidding_conventions/jacoby_transfers:vs_2c default false
+  # The 1NT opening's range (Phase A, 2026-12-05): opener's minimum and maximum read it
+  param  nt_min = notrump.one_nt.range_min default 15
+  param  nt_max = notrump.one_nt.range_max default 17
 
 # One card field chooses the treatment (see notes). Only the calls that
 # start the sequence and opener's answer differ; responder's next call is
@@ -150,25 +153,25 @@ when answered transfer(m), partner.last=3{m}
       artificial
 after nt1_undoubled 3C (P) 3D (P) 3H (P) when mtp, style is two_nt_three_c
   3N  "Values in hearts: to play"   shows stop(H)
-  4D  "Fit, slam interest, nothing wasted in hearts"   shows D>=3, hcp>=16, !stop(H)
+  4D  "Fit, slam interest, nothing wasted in hearts"   shows D>=3, hcp>=nt_min+1, !stop(H)
       sets  trump=D
   5D  "To play"   sets trump=D
       priority -1
 after nt1_undoubled 3C (P) 3D (P) 3S (P) when mtp, style is two_nt_three_c
   3N  "Values in spades: to play"   shows stop(S)
-  4D  "Fit, slam interest, nothing wasted in spades"   shows D>=3, hcp>=16, !stop(S)
+  4D  "Fit, slam interest, nothing wasted in spades"   shows D>=3, hcp>=nt_min+1, !stop(S)
       sets  trump=D
   5D  "To play"   sets trump=D
       priority -1
 after nt1_undoubled 2N (P) 3C (P) 3H (P) when mtp, style is two_nt_three_c
   3N  "Values in hearts: to play"   shows stop(H)
-  4C  "Fit, slam interest, nothing wasted in hearts"   shows C>=3, hcp>=16, !stop(H)
+  4C  "Fit, slam interest, nothing wasted in hearts"   shows C>=3, hcp>=nt_min+1, !stop(H)
       sets  trump=C
   5C  "To play"   sets trump=C
       priority -1
 after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
   3N  "Values in spades: to play"   shows stop(S)
-  4C  "Fit, slam interest, nothing wasted in spades"   shows C>=3, hcp>=16, !stop(S)
+  4C  "Fit, slam interest, nothing wasted in spades"   shows C>=3, hcp>=nt_min+1, !stop(S)
       sets  trump=C
   5C  "To play"   sets trump=C
       priority -1
@@ -180,12 +183,12 @@ after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
 # 15 with an honour in the minor), five of the minor declines.
 after nt1_undoubled 3C (P) 3D (P) 3H (P) | nt1_undoubled 2S (P) 3C (P) 3H (P) when mtp, style is bba
   3N  "Values in hearts: to play"   shows stop(H)
-  4{trump}  "Fit, slam interest, nothing wasted in hearts"   shows trump>=3, hcp>=16, !stop(H)
+  4{trump}  "Fit, slam interest, nothing wasted in hearts"   shows trump>=3, hcp>=nt_min+1, !stop(H)
   5{trump}  "To play"
       priority -1
 after nt1_undoubled 3C (P) 3D (P) 3S (P) | nt1_undoubled 2S (P) 3C (P) 3S (P) when mtp, style is bba
   3N  "Values in spades: to play"   shows stop(S)
-  4{trump}  "Fit, slam interest, nothing wasted in spades"   shows trump>=3, hcp>=16, !stop(S)
+  4{trump}  "Fit, slam interest, nothing wasted in spades"   shows trump>=3, hcp>=nt_min+1, !stop(S)
   5{trump}  "To play"
       priority -1
 after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M (P) 3N (P) when mtp, style is bba
@@ -193,12 +196,12 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M
       priority -5
 after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is bba
   cheapest(H)  "Accepts the slam try: control in ♥"
-      shows trump>=3, hcp>=16 | (hcp>=15, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(H)
+      shows trump>=3, hcp>=nt_min+1 | (hcp>=nt_min, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(H)
       sets  ask=control(H), ladder=control
       artificial
       priority 2
   cheapest(S)  "Accepts the slam try: control in ♠"
-      shows trump>=3, hcp>=16 | (hcp>=15, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(S)
+      shows trump>=3, hcp>=nt_min+1 | (hcp>=nt_min, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(S)
       sets  ask=control(S), ladder=control
       artificial
       priority 2

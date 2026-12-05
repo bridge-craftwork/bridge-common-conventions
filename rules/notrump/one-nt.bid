@@ -206,35 +206,35 @@ after nt1 when !they.bid | systems_on
   3N  "To play: {game} total points"
       shows H<=4, S<=4, bba_nt_game_points>=10, strength<=game
       when  matchpoints
-      when  style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
   3N  "To play: game values"
       shows H<=4, S<=4, bba_nt_imp_game_points>=10, strength<=game
       when  imps
-      when  style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
   # Opposite a 1NT that is not 15-17 (Precision, our 1NT overcall), the
   # earlier rules, measured against partner's range: the counts below were
   # fitted opposite 15-17.
   3N  "To play: {game} total points"
       shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=25-partner.hcp.min, hcp<=32-partner.hcp.max)
       when  matchpoints
-      when  style is bba, partner.hcp.min<=14 | partner.hcp.max>=18
+      when  style is bba, partner.hcp.min<=nt_min-1 | partner.hcp.max>=nt_max+1
   3N  "To play: game values"
       shows H<=4, S<=4, (points>=24-partner.hcp.min, points<=32-partner.hcp.max, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=24-partner.hcp.min, hcp<=32-partner.hcp.max)
       when  imps
-      when  style is bba, partner.hcp.min<=14 | partner.hcp.max>=18
+      when  style is bba, partner.hcp.min<=nt_min-1 | partner.hcp.max>=nt_max+1
   2N  "Invitational: {invite} total points"
       shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, hcp<=24-partner.hcp.min)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
-      when  style is bba, partner.hcp.min<=14 | partner.hcp.max>=18
+      when  style is bba, partner.hcp.min<=nt_min-1 | partner.hcp.max>=nt_max+1
       sets  ask=nt_invite
   2N  "Invitational"
       shows H<=4, S<=4, C<=5, D<=5, (points>=25-partner.hcp.max, points<=23-partner.hcp.min, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, hcp<=23-partner.hcp.min)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), imps
-      when  style is bba, partner.hcp.min<=14 | partner.hcp.max>=18
+      when  style is bba, partner.hcp.min<=nt_min-1 | partner.hcp.max>=nt_max+1
       sets  ask=nt_invite
   P   "No game interest"
       shows (strength=signoff, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp<=24-partner.hcp.max) | (shape 4333, hcp>=25-partner.hcp.max, hcp<=25-partner.hcp.max, !has(T,S), !has(T,H), !has(T,D), !has(T,C))
-      when  style is bba, partner.hcp.min<=14 | partner.hcp.max>=18
+      when  style is bba, partner.hcp.min<=nt_min-1 | partner.hcp.max>=nt_max+1
       priority -10
   # At matchpoints BBA's lines between pass, 2NT and 3NT are its own
   # counts (bba_nt_points, bba_nt_game_points: one-nt.notes.md, "BBA's
@@ -243,20 +243,20 @@ after nt1 when !they.bid | systems_on
   2N  "Invitational: {invite} total points"
       shows H<=4, S<=4, C<=5, D<=5, bba_nt_points>=8, bba_nt_game_points<=9, points>=25-partner.hcp.max
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
-      when  style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
       sets  ask=nt_invite
   2N  "Invitational"
       shows H<=4, S<=4, C<=5, D<=5, bba_nt_imp_points>=8, bba_nt_imp_game_points<=9, points>=24-partner.hcp.max
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), imps
-      when  style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
       sets  ask=nt_invite
   P   "No game interest"
       shows bba_nt_points<=7
-      when  matchpoints, style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  matchpoints, style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
       priority -10
   P   "No game interest"
       shows bba_nt_imp_points<=7
-      when  imps, style is bba, partner.hcp.min>=15, partner.hcp.max<=17
+      when  imps, style is bba, partner.hcp.min>=nt_min, partner.hcp.max<=nt_max
       priority -10
 
 # Natural major-suit responses when the card plays no transfers
@@ -339,13 +339,13 @@ when answered choose_game(M), partner.last=4{M}
 # values): slam with a fit and a maximum, else 3NT (it had no rule;
 # Basic_What_To_Open 320).
 after 1N (P) 3C (P) when !three_c_transfer, !(mtp, minors is bba), !puppet_1nt
-  6C  "Accepts: a club fit and a maximum"   shows C>=3, hcp>=17
-  4C  "A club fit, not a maximum: responder decides"   shows C>=3, hcp<=16
+  6C  "Accepts: a club fit and a maximum"   shows C>=3, hcp>=nt_max
+  4C  "A club fit, not a maximum: responder decides"   shows C>=3, hcp<=nt_max-1
       sets  trump=C, forcing=game
   3N  "Declines: no club fit"               shows C<=2
 after 1N (P) 3D (P) when three_d is natural
-  6D  "Accepts: a diamond fit and a maximum"   shows D>=3, hcp>=17
-  4D  "A diamond fit, not a maximum: responder decides"   shows D>=3, hcp<=16
+  6D  "Accepts: a diamond fit and a maximum"   shows D>=3, hcp>=nt_max
+  4D  "A diamond fit, not a maximum: responder decides"   shows D>=3, hcp<=nt_max-1
       sets  trump=D, forcing=game
   3N  "Declines: no diamond fit"               shows D<=2
 # Responder after the answer: with the fit known, slam from 17 total

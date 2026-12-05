@@ -10,6 +10,9 @@ module jacoby-transfers "Jacoby Transfers"
   param  vs_2c = vs_2c default false
   param  style = general.style
   param  system = general.system   # `brill`: the Brill card's treatments
+  # The 1NT opening's range (Phase A, 2026-12-05): opener's minimum and maximum read it
+  param  nt_min = notrump.one_nt.range_min default 15
+  param  nt_max = notrump.one_nt.range_max default 17
 
 # The transfer is a question: "bid my suit". Opener's next call answers it,
 # whether a plain completion or a super-accept.
@@ -37,10 +40,10 @@ after nt1 2H (P)
 # four-trump hands super-accept: super-accept.bid, superaccept-doubleton.bid.
 after nt1 2D (P) when system is brill
   2H  "Completes transfer: 2-3 ♥, or a minimum 3=4=3=3"
-      shows H<=3 | (H=4, shortest=3, hcp<=15)
+      shows H<=3 | (H=4, shortest=3, hcp<=nt_min)
 after nt1 2H (P) when system is brill
   2S  "Completes transfer: 2-3 ♠, or a minimum 4=3=3=3"
-      shows S<=3 | (S=4, shortest=3, hcp<=15)
+      shows S<=3 | (S=4, shortest=3, hcp<=nt_min)
 
 # Responder's second call, once opener has answered. There is no auction
 # pattern: `answered transfer(M)` holds after any auction where partner

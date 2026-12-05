@@ -149,6 +149,16 @@ with a fit and 16-17, or 15 with an honour in the minor; 5m declines;
 the 1NT opener does not ask, Rick 2026-11-28). **+75 IMPs** (halves +6
 / +69, agree), par +73, 121 boards.
 
+## Phase A: the 1NT range from the card (2026-12-05)
+
+Opener's minimum and maximum after his 1NT read `notrump.one_nt.range_min`
+/`range_max` (`nt_min`, `nt_max`): a maximum is `nt_min+1` up (16-17 on
+15-17), a minimum `nt_min`, the top `nt_max`. Identical on 15-17 cards;
+it changes the Precision cards (13-15, 14-16), whose 1NT opening already
+read the field while these rules assumed 15-17: an intended "plays my
+card" change, kept in its own commit for Rick. An alternative range
+(`notrump.one_nt_alt`) is not read here yet.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick

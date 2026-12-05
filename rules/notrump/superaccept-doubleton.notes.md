@@ -66,6 +66,16 @@ Measured with `probes/tools/brill_probe.py report --card Brill` over the top 200
 
 Brill's "Superaccept, doubleton" names the doubleton at the cheapest level: over 2♦ 2♠, 3♣ or 3♦; over 2♥ 3♣, 3♦ or 3♥ (`max and C <= 2 and hearts > 3` at 3♣), after a 1NT overcall too (partner's 3♣ super-accept in the Brill problem boards was passed). 2NT stays the 3=4=3=3 / 4=3=3=3 maximum and 3M the minimum with four. The generic 2♠/2NT doubleton forms are off on the Brill card.
 
+## Phase A: the 1NT range from the card (2026-12-05)
+
+Opener's minimum and maximum after his 1NT read `notrump.one_nt.range_min`
+/`range_max` (`nt_min`, `nt_max`): a maximum is `nt_min+1` up (16-17 on
+15-17), a minimum `nt_min`, the top `nt_max`. Identical on 15-17 cards;
+it changes the Precision cards (13-15, 14-16), whose 1NT opening already
+read the field while these rules assumed 15-17: an intended "plays my
+card" change, kept in its own commit for Rick. An alternative range
+(`notrump.one_nt_alt`) is not read here yet.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

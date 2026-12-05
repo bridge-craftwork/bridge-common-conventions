@@ -43,6 +43,9 @@ module rubensohl "Rubensohl: transfers after interference over 1NT and after dou
   skill  competitive_bidding/rubensohl
   param  over_nt  = competitive_bidding/rubensohl:over_1nt_interference default false
   param  after_x  = competitive_bidding/rubensohl:after_double default false
+  # The 1NT opening's range (Phase A, 2026-12-05): opener's minimum and maximum read it
+  param  nt_min = notrump.one_nt.range_min default 15
+  param  nt_max = notrump.one_nt.range_max default 17
 
 define rub_nt(y) = over_nt, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
 define rub_nt_opener(y) = over_nt, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
@@ -135,16 +138,16 @@ after 1N (2y) 3C (P) when rub_nt_opener(y), y is not D
   3D  "Completes the transfer to diamonds"        artificial
       priority 3
 after 1N (2y) 3D (P) when rub_nt_opener(y), y is not H
-  4H  "A maximum and three or more hearts: game"  shows H>=3, hcp>=17
+  4H  "A maximum and three or more hearts: game"  shows H>=3, hcp>=nt_max
       priority 4
-  3N  "A maximum, two hearts"                     shows H<=2, hcp>=17
+  3N  "A maximum, two hearts"                     shows H<=2, hcp>=nt_max
       priority 4
   3H  "Completes the transfer: a minimum"         artificial
       priority 3
 after 1N (2y) 3H (P) when rub_nt_opener(y), y is not S
-  4S  "A maximum and three or more spades: game"  shows S>=3, hcp>=17
+  4S  "A maximum and three or more spades: game"  shows S>=3, hcp>=nt_max
       priority 4
-  3N  "A maximum, two spades"                     shows S<=2, hcp>=17
+  3N  "A maximum, two spades"                     shows S<=2, hcp>=nt_max
       priority 4
   3S  "Completes the transfer: a minimum"         artificial
       priority 3

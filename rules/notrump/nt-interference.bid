@@ -18,6 +18,9 @@ module nt-interference "Our 1NT when RHO acts"
   param  vs_2c     = bidding_conventions/jacoby_transfers:vs_2c default false
   param  leb       = competitive_bidding/lebensohl:over_1nt_interference default false
   param  rub       = competitive_bidding/rubensohl:over_1nt_interference default false
+  # The 1NT opening's range (Phase A, 2026-12-05): opener's minimum and maximum read it
+  param  nt_min = notrump.one_nt.range_min default 15
+  param  nt_max = notrump.one_nt.range_max default 17
 
 # ── They doubled, transfers on ───────────────────────────────────────
 # 2♣ is Stayman and 2♦/2♥ are the transfers (see the other modules).
@@ -155,8 +158,8 @@ after 1N (2y) X (P) 2M (P) | 1N (2y) X (P) 3M (P) when y is not C, rho.y>=4, (ma
   P   "No game"                       shows points<=9
       priority -5
 after 1N (2y) X (P) 2M (P) 3M (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
-  4M  "Accepts the invitation: a maximum"        shows hcp>=16
-  P   "Declines: a minimum"                      shows hcp<=15
+  4M  "Accepts the invitation: a maximum"        shows hcp>=nt_min+1
+  P   "Declines: a minimum"                      shows hcp<=nt_min
 after 1N (2y) X (P) 2N (P) | 1N (2y) X (P) 3C (P) | 1N (2y) X (P) 3D (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
   3N  "Game: 10+"                     shows points>=10
   P   "No game"                       shows points<=9
@@ -171,9 +174,9 @@ after 1N (2y) 3z (P) when y is not C, z is not y, z is not N, lho.y>=4, (maybe l
 after 1N (2y) 2z (P) when y is not C, z is not N, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
   P   "Partner's suit, to play"
 after 1N (2y) 2N (P) when !leb, !rub, y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
-  3N  "Accepts: a maximum"             shows hcp>=16
+  3N  "Accepts: a maximum"             shows hcp>=nt_min+1
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows hcp<=15
+  P   "Declines: a minimum"            shows hcp<=nt_min
       priority 1
 
 # ── Their natural 2♣, transfers off (2026-09-30) ─────────────────────
@@ -221,9 +224,9 @@ after 1N (2C) when !vs_2c, rho.C>=5
 after 1N (2C) 2z (P) when !vs_2c, lho.C>=5, z is not N
   P   "Partner's suit, to play"
 after 1N (2C) 2N (P) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows hcp>=16
+  3N  "Accepts: a maximum"             shows hcp>=nt_min+1
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows hcp<=15
+  P   "Declines: a minimum"            shows hcp<=nt_min
       priority 1
 after 1N (2C) 3z (P) when !vs_2c, lho.C>=5, z is not C
   4{z}  "Three-card support: game in the major"   shows z>=3
@@ -257,7 +260,7 @@ after 1N (2C) 2M (3C) when !vs_2c, lho.C>=5
   3M  "Four-card support: competing"   shows M>=4
   P   "No further bid"            priority -5
 after 1N (2C) 2N (3C) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows hcp>=16
+  3N  "Accepts: a maximum"             shows hcp>=nt_min+1
   P   "Declines: a minimum"            priority -5
 # Any other raise of their clubs over partner's two-level call, and
 # their next club bid after we compete: we have said what we have.
@@ -284,9 +287,9 @@ after 1N (2C) P (P) X (P) when !vs_2c, rho.C>=5
 after 1N (2C) P (P) X (P) 2z (P) when !vs_2c, lho.C>=5, z is not N
   P   "Partner's suit, to play"
 after 1N (2C) P (P) X (P) 2N (P) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows hcp>=16
+  3N  "Accepts: a maximum"             shows hcp>=nt_min+1
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows hcp<=15
+  P   "Declines: a minimum"            shows hcp<=nt_min
       priority 1
 
 # ── Their conventional overcalls (2026-09-28, vs-1nt.notes.md) ───────

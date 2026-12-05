@@ -22,3 +22,11 @@ dealer  N
 N AQ2.KJ75.KQ82.J5      | 1NT P 2D P            | 3C     | four hearts, 17, doubleton club
 N AQ.KJ75.KQ82.J52      | 1NT P 2D P            | 2S     | doubleton spade
 N AQ2.KJ75.Q82.KJ5      | 1NT P 2D P            | 2NT    | 3=4=3=3 maximum
+
+# The maximum is the card's (Phase A, 2026-12-05): 15 is the top of a
+# 14-16 notrump, and 14 its bottom.
+card    Precision-14-16
+dealer  N
+vul     None
+N KQ32.AQ54.K32.J2      | 1N P 2D P   | 3H     | 15 on a 14-16 notrump: a maximum, super-accept
+N KQ32.AQ54.K32.32      | 1N P 2D P   | 2H     | 14: a minimum, complete the transfer

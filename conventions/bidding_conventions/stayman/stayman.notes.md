@@ -607,6 +607,21 @@ weigh more. In B most of the loss comes from invitational flat hands
 that passed 1NT and now bid 2C (59 boards, -89). Rick's rule (2026-09-21) stays: 4-3-3-3 bids notrump.
 Both variants were reverted on branch `rebal-declarer`.
 
+## Phase A: the 1NT range from the card (2026-12-05)
+
+Opener's minimum and maximum after his 1NT read `notrump.one_nt.range_min`
+/`range_max` (`nt_min`, `nt_max`): a maximum is `nt_min+1` up (16-17 on
+15-17), a minimum `nt_min`, the top `nt_max`. Identical on 15-17 cards;
+it changes the Precision cards (13-15, 14-16), whose 1NT opening already
+read the field while these rules assumed 15-17: an intended "plays my
+card" change, kept in its own commit for Rick. An alternative range
+(`notrump.one_nt_alt`) is not read here yet.
+
+The BBA-style gates (`partner.hcp.min>=15, partner.hcp.max<=17` and their
+complement, 138 bounds) now test `nt_min`/`nt_max`, so a 1NT of another
+range keeps these rules instead of switching them off. Not yet: opener's
+`points` 15/16/17 after 3m (another measure).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.

@@ -319,6 +319,16 @@ measured 0.445 against this 3NT's 0.435 and 16 HCP declined (the test
 at 1NT (2C) 2NT). These pairs are now priority 1: the specific answer
 to the invitation over their interference comes first.
 
+## Phase A: the 1NT range from the card (2026-12-05)
+
+Opener's minimum and maximum after his 1NT read `notrump.one_nt.range_min`
+/`range_max` (`nt_min`, `nt_max`): a maximum is `nt_min+1` up (16-17 on
+15-17), a minimum `nt_min`, the top `nt_max`. Identical on 15-17 cards;
+it changes the Precision cards (13-15, 14-16), whose 1NT opening already
+read the field while these rules assumed 15-17: an intended "plays my
+card" change, kept in its own commit for Rick. An alternative range
+(`notrump.one_nt_alt`) is not read here yet.
+
 ## Sources
 
 - **The structure over interference:** standard practice, not yet cited
