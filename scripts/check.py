@@ -307,6 +307,21 @@ class Pack:
                     self.bad(f.name, f"rename {was!r}: still a setting")
                 if now not in self.settings:
                     self.bad(f.name, f"rename {was!r} to {now!r}, which is not a setting")
+            # A settings retype: the setting is still defined, now of the
+            # kind named, and every old value maps to a value it allows.
+            for name, rt in mig.get("retype", {}).items() if mig.get("from", "").startswith("3") else []:
+                a = self.settings.get(name)
+                if a is None:
+                    self.bad(f.name, f"retype {name!r}: not a setting")
+                    continue
+                if a.get("kind") != rt.get("kind"):
+                    self.bad(f.name, f"retype {name!r} to {rt.get('kind')!r}, but the setting is {a.get('kind')!r}")
+                if not rt.get("values"):
+                    self.bad(f.name, f"retype {name!r}: no values")
+                for old, new in rt.get("values", {}).items():
+                    if a.get("kind") == "int" and (not isinstance(new, int) or isinstance(new, bool)
+                            or ("min" in a and new < a["min"]) or ("max" in a and new > a["max"])):
+                        self.bad(f.name, f"retype {name!r}: {old!r} -> {new!r} is not a value it allows")
             if mig.get("to") != "3.0":
                 continue
             targets = list(mig.get("convention", {}).values()) + list(mig.get("treatment", {}).values())

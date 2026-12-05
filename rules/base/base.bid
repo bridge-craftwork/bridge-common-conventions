@@ -23,6 +23,11 @@ module base "Natural opening bids"
   param  c_min = two_level.two_clubs.min_hcp default 22
   # light openings in third and fourth seat (off: the normal floor in every seat)
   param  light34 = general.third_fourth_light default false
+  # The opening suits' minimum lengths (numbers since card schema 3.2;
+  # Rick, 2026-12-05). A major's floor is the seat's: 1st/2nd or 3rd/4th.
+  param  mj12 = major_openings.min_length_1st_2nd default 5
+  param  mj34 = major_openings.min_length_3rd_4th default 5
+  param  d_len = minor_openings.one_diamond.min_length default 3
 
 # Light third- and fourth-seat openings (`general.third_fourth_light`):
 # below the normal floor, 10-11 HCP, in a five-card major. Third seat:
@@ -31,7 +36,13 @@ module base "Natural opening bids"
 # one the normal rules choose; only the strength floor changes. Partner,
 # a passed hand, reads the opening from 10 HCP. Light minor openings
 # were measured and lost (base.notes.md), so they keep the normal floor.
-define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
+#
+# A major opening holds the seat's minimum length (`maj_len`); a minor
+# opening holds fewer cards in a major (`short_maj`), unless the minor is
+# longer and the card lets 1m hold a five-card major (`may5`).
+define maj_len(x) = (seat<=2, x>=mj12) | (seat>=3, x>=mj34)
+define short_maj(x) = (seat<=2, x<=mj12-1) | (seat>=3, x<=mj34-1)
+define light_open(x) = (light34, hcp>=10, x>=mj34, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
 
 # An opening needs 12 total points: HCP plus one for each card beyond four
 # in every suit (12 flat, 11 with a five-card suit, 10 with a six-card one).
@@ -52,29 +63,29 @@ define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, qualit
 # 12-22 total points). `hcp<=18` keeps the freak hands that reach 23 on
 # length alone at the one level.
 when opening
-  1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5
+  1S  "Major opening: {mj12}+ spades"
+      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), maj_len(S), S>=H, (S>=D, S>=C) | !may5
       when  style is standard
-  1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5
+  1H  "Major opening: {mj12}+ hearts"
+      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), maj_len(H), H>S, (H>=D, H>=C) | !may5
       when  style is standard
-  1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5)
+  1D  "{d_len}+ diamonds"
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5), short_maj(S) | (S<D, may5)
       when  style is standard
   1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5)
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), short_maj(H) | (H<C, may5), short_maj(S) | (S<C, may5)
       when  style is standard
-  1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+  1S  "Major opening: {mj12}+ spades"
+      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), maj_len(S), S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
-  1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+  1H  "Major opening: {mj12}+ hearts"
+      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), maj_len(H), H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
-  1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+  1D  "{d_len}+ diamonds"
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5), short_maj(S) | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
       when  style is not standard
   1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5), hcp>=11 | C<=5
+      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), short_maj(H) | (H<C, may5), short_maj(S) | (S<C, may5), hcp>=11 | C<=5
       when  style is not standard
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9

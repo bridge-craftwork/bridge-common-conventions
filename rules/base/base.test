@@ -90,3 +90,19 @@ dealer  E
 W 32.KJ4.AQT85.432      | P P 1D P 1N P | P | 1NT from a passed hand: no game
 W 32.KJ4.AQT85.432      | P P 1D P 1H P | 1NT | the minimum rebid
 N QJ54.K4.A62.J743      | P P P 1C P 1N P | P | fourth seat, 1NT: pass
+
+# The opening suits' minimum lengths are the card's (numbers since card
+# schema 3.2; Rick, 2026-12-05). Natural-4CM opens four-card majors in
+# every seat (major_openings.min_length_1st_2nd and _3rd_4th = 4).
+card    Natural-4CM
+dealer  N
+vul     None
+N KQ32.A32.K32.Q32      |         | 1S     | 4CM: four spades and 3-3-3, the major
+N AQ32.K32.KJ32.32      |         | 1S     | 4CM: four spades and four diamonds, the major
+N 32.AQ32.KJ32.K32      |         | 1H     | 4CM: four hearts and four diamonds, the major
+N 32.AK32.KQ432.32      |         | 1D     | 4CM: five diamonds, four hearts: the longer minor
+N 32.K32.AKJ32.Q32      |         | 1D     | 4CM: no four-card major, the minor
+S KQ32.A32.K32.Q32      | P P     | 1S     | 4CM: third seat, the same
+card    21GF-DEFAULT
+N KQ32.A32.K32.Q32      |         | 1C     | five-card majors: four spades open a minor
+N AQ32.K32.KJ32.32      |         | 1D     | five-card majors: four spades and four diamonds open 1D
