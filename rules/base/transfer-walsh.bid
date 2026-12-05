@@ -21,21 +21,22 @@ module transfer-walsh "Transfer Walsh responses to 1♣"
   needs  responder-rebids
   skill  bidding_conventions/transfer_walsh
   param  q4n = bidding_conventions/quantitative_4nt default true
+  param  resp_min = general.min_hcp_respond default 6   # Phase A, 2026-12-05
 
 # ── Responder ────────────────────────────────────────────────────────
 # A game force with longer diamonds and a major starts with 1♠ (as Walsh
 # bids 1♦ first with game values).
 after 1C (P)
   1D  "Transfer: 4+ hearts, 6+ HCP"        alert
-      shows H>=4, hcp>=6, H>=S, H>S | H=4, hcp<=11 | H>=D
+      shows H>=4, hcp>=resp_min, H>=S, H>S | H=4, hcp<=11 | H>=D
       sets  forcing=round, ask=tw_accept(H)
       artificial
   1H  "Transfer: 4+ spades, 6+ HCP"        alert
-      shows S>=4, hcp>=6, S>H | S>=5, S>=H, hcp<=11 | S>=D
+      shows S>=4, hcp>=resp_min, S>H | S>=5, S>=H, hcp<=11 | S>=D
       sets  forcing=round, ask=tw_accept(S)
       artificial
   1S  "Transfer Walsh: 4+ diamonds, no major unless 12+ HCP"   alert
-      shows D>=4, hcp>=6, (H<=3, S<=3) | (hcp>=12, D>H, D>S)
+      shows D>=4, hcp>=resp_min, (H<=3, S<=3) | (hcp>=12, D>H, D>S)
       sets  forcing=round, ask=tw_nomajor
       artificial
 

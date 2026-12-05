@@ -153,3 +153,24 @@ card    Brill
 dealer  N
 S 7.AK43.AKQJ86.K4      | 3C P         | 4D | six diamonds, 20: the strong jump in the other minor
 S A7.K4.Q3.AKQJ863      | 3D P         | 4C | six clubs, 19: natural and forcing
+
+# The card's weak-two range and length drive the rules (Phase A,
+# 2026-12-05: two_level.two_<suit>.min_hcp, max_hcp, min_length). The
+# same hands open a weak two on the stock card (above).
+card    21GF-DEFAULT two_level.two_hearts.min_hcp=5 two_level.two_diamonds.min_hcp=5
+dealer  S
+vul     None
+S 32.KJ8765.543.43      |         | P      | 4 HCP: below the card's 5
+S 32.54.KJ8765.432      |         | P      | 2D: 4 HCP, below the card's 5
+S J32.KQ9765.54.43      |         | 2H     | 6 HCP: still a weak two
+card    21GF-DEFAULT two_level.two_hearts.max_hcp=8
+S Q3.KQ9765.Q4.432      |         | P      | 9 HCP: above the card's 8
+card    21GF-DEFAULT two_level.two_spades.min_length=5
+S KQJ97.32.654.J43      |         | 2S     | five spades: the card's minimum length
+card    21GF-DEFAULT
+S KQJ97.32.654.J43      |         | P      | five spades: not a weak two in first seat
+S Q3.KQ9765.Q4.432      |         | 2H     | 9 HCP: a weak two on the stock card
+# The SAYC card states 5-11 weak twos: 4 HCP no longer opens one.
+card    SAYC
+S 32.KJ8765.543.43      |         | P      | 4 HCP: below SAYC's 5-11
+S J32.KQ9765.54.43      |         | 2H     | 6 HCP: within SAYC's 5-11

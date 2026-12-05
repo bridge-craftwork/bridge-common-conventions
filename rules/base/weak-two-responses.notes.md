@@ -533,6 +533,10 @@ on 23 boards (halves +23 / +31), par +59. A generic game rule in
 total-tricks.bid was tried first and dropped: it became the reading of
 1H (2S) 4H and broke opener's penalty double after it.
 
+## Phase A: card fields read (2026-12-05)
+
+Opener's minimum rebid of the suit over 2NT reads the weak two's top (`two_level.two_<suit>.max_hcp`, 10); clubs keep 10.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet

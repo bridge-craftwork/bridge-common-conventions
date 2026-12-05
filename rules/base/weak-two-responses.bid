@@ -16,6 +16,10 @@ module weak-two-responses "Responses to a weak two"
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  aces   = bidding_conventions/blackwood default false
   param  mccabe = bidding_conventions/mccabe default false   # over the double: mccabe.bid
+  # Opener's top from the card, as preempts.bid reads it (Phase A, 2026-12-05)
+  param  d_max  = two_level.two_diamonds.max_hcp default 10
+  param  h_max  = two_level.two_hearts.max_hcp default 10
+  param  s_max  = two_level.two_spades.max_hcp default 10
 
 # Standard responder (the default until 2026-09-24): 2NT from 15, raises
 # with four. The default is now BBA's, below: par preferred it (+453 IMPs
@@ -342,7 +346,7 @@ when asked weak_two(t), ask2nt is feature, style is not bba
       priority -2
   3S  "Maximum: AK of the suit and the spade jack"    shows has(A,t), has(K,t), has(J,S), hcp>=8   when t is not S
       priority -2
-  3{t}  "Minimum, or nothing outside the suit"     shows hcp<=10
+  3{t}  "Minimum, or nothing outside the suit"     shows (t is C, hcp<=10) | (t is D, hcp<=d_max) | (t is H, hcp<=h_max) | (t is S, hcp<=s_max)
         priority -3
 
 # bba: a maximum is 8-10; it shows a side ace, king (not singleton) or

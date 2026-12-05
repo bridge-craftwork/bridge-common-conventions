@@ -184,6 +184,13 @@ tripwire (Open_In_Fourth_13..16, Open_In_Fourth_Seat, Basic_What_To_Open
 and the preempt scenarios, --limit 50): agreement with BBA up in
 Open_In_Fourth_13/14/Seat, errors against BBA -1185 -> -1152.
 
+## Phase A: card fields read (2026-12-05)
+
+The one-level openings stop at `c_min-1` (`two_level.two_clubs.min_hcp`,
+22). The major and 1♦ minimum lengths are enum fields and stay literal;
+Natural-4CM's four-card majors and `min_length_3rd_4th` against the
+third-seat four-card major are Rick's to decide.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`

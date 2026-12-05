@@ -143,7 +143,7 @@ after (1x) X (P)
 # stopper. This is the second half of "double first, then bid the suit".
 after (1x) X (P) 1y (P)
   P   "Minimum takeout double"
-      shows hcp<=16
+      shows hcp<=oc_max
       priority -5
   2{y} "18-19 total points, four-card support"
       shows y>=4, hcp+length_points=17..19
@@ -158,24 +158,24 @@ after (1x) X (P) 1y (P)
       when  stop(x)
   cheapest(S) "18+ total points and a five-card spade suit"
       converts X
-      shows S>=5, hcp+length_points>=18 | hcp>=17
+      shows S>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not S, y is not S
   cheapest(H) "18+ total points and a five-card heart suit"
       converts X
-      shows H>=5, hcp+length_points>=18 | hcp>=17
+      shows H>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not H, y is not H
   cheapest(D) "18+ total points and a five-card diamond suit"
       converts X
-      shows D>=5, hcp+length_points>=18 | hcp>=17
+      shows D>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not D, y is not D
   cheapest(C) "18+ total points and a five-card club suit"
       converts X
-      shows C>=5, hcp+length_points>=18 | hcp>=17
+      shows C>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not C, y is not C
 
 after (1x) X (P) 2y (P)
   P   "Minimum takeout double"
-      shows hcp<=16
+      shows hcp<=oc_max
       priority -5
   # Opposite the jump advance (9-11), a six-card major and 18+ total
   # points is game (Brill gaps F4, 2026-11-20 MP-strong b5: 1♣ X P 2♦ P
@@ -191,24 +191,24 @@ after (1x) X (P) 2y (P)
       when  partner.jumped, x is not S, y is not S
       priority 1
   3{y} "Strong raise: four-card support, 18+"
-      shows y>=4, hcp+length_points>=18 | hcp>=17
+      shows y>=4, hcp+length_points>=18 | hcp>=oc_max+1
   3{y} "Strong raise: three-card support, 20+"
       shows y=3, hcp>=20
   cheapest(S) "18+ total points and a five-card spade suit"
       converts X
-      shows S>=5, hcp+length_points>=18 | hcp>=17
+      shows S>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not S, y is not S
   cheapest(H) "18+ total points and a five-card heart suit"
       converts X
-      shows H>=5, hcp+length_points>=18 | hcp>=17
+      shows H>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not H, y is not H
   cheapest(D) "18+ total points and a five-card diamond suit"
       converts X
-      shows D>=5, hcp+length_points>=18 | hcp>=17
+      shows D>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not D, y is not D
   cheapest(C) "18+ total points and a five-card club suit"
       converts X
-      shows C>=5, hcp+length_points>=18 | hcp>=17
+      shows C>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not C, y is not C
   2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
       converts X
@@ -283,19 +283,19 @@ after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
 after (1x) X (1y) P (*) | (1x) X (2y) P (*) when y is not x, !rho.last=P
   cheapest(S) "18+ total points and five spades"
       converts X
-      shows S>=5, hcp+length_points>=18 | hcp>=17
+      shows S>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not S, y is not S
   cheapest(H) "18+ total points and five hearts"
       converts X
-      shows H>=5, S<=4, hcp+length_points>=18 | hcp>=17
+      shows H>=5, S<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not H, y is not H
   cheapest(D) "18+ total points and five diamonds"
       converts X
-      shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not D, y is not D
   cheapest(C) "18+ total points and five clubs"
       converts X
-      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not C, y is not C
 
 # ── The doubler in the pass-out seat after their new suit ────────────
@@ -326,19 +326,19 @@ after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
       priority 1
   cheapest(S) "18+ total points and five spades"
       converts X
-      shows S>=5, hcp+length_points>=18 | hcp>=17
+      shows S>=5, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not S, y is not S
   cheapest(H) "18+ total points and five hearts"
       converts X
-      shows H>=5, S<=4, hcp+length_points>=18 | hcp>=17
+      shows H>=5, S<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not H, y is not H
   cheapest(D) "18+ total points and five diamonds"
       converts X
-      shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      shows D>=5, S<=4, H<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not D, y is not D
   cheapest(C) "18+ total points and five clubs"
       converts X
-      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=17
+      shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=18 | hcp>=oc_max+1
       when  x is not C, y is not C
   cheapest(N) "Power double: balanced, above a 1NT overcall, a stopper in {y}"
       converts X
@@ -426,26 +426,26 @@ after (1x) X (1y) P (P) X (P) | (1x) X (2y) P (P) X (P) | (1x) X (3y) P (P) X (P
 # count the double's shape (the Law of Total Tricks, total-tricks.bid).
 after (1x) X (P) 2x (*) when !rho.last=P
   X   "Power double: 17+ HCP"
-      shows hcp>=17
+      shows hcp>=oc_max+1
       priority 1
-  P   "No extras: 16 or less"                   shows hcp<=16
+  P   "No extras: {oc_max} or less"                   shows hcp<=oc_max
       priority -5
   # Below the pass: where the game force rules the pass out, the
   # minimum describes itself; a pass (BBA's forcing pass) denies only
   # the power hand, not every four-card suit.
-  cheapest(S) "Four or more spades, no extras"   shows S>=4, hcp<=16
+  cheapest(S) "Four or more spades, no extras"   shows S>=4, hcp<=oc_max
       when  x is not S
       priority -6
-  cheapest(H) "Four or more hearts, no extras"   shows H>=4, S<=3, hcp<=16
+  cheapest(H) "Four or more hearts, no extras"   shows H>=4, S<=3, hcp<=oc_max
       when  x is not H
       priority -6
-  cheapest(N) "A stopper in {x}, no extras"     shows stop(x), hcp<=16
+  cheapest(N) "A stopper in {x}, no extras"     shows stop(x), hcp<=oc_max
       priority -7
   # Four-card minors up the line (Rick, ticket b455): clubs with 4-4.
-  cheapest(D) "Four or more diamonds, no extras" shows D>=4, D>C | x is C, hcp<=16
+  cheapest(D) "Four or more diamonds, no extras" shows D>=4, D>C | x is C, hcp<=oc_max
       when  x is not D
       priority -8
-  cheapest(C) "Four or more clubs, no extras"    shows C>=4, C>=D | x is D, hcp<=16
+  cheapest(C) "Four or more clubs, no extras"    shows C>=4, C>=D | x is D, hcp<=oc_max
       when  x is not C
       priority -8
 

@@ -35,6 +35,7 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
   param  rdrury  = bidding_conventions/drury:reverse default false
   param  tfr     = bidding_conventions/transfers_after_double default false
   param  system  = general.system   # `brill`: the Brill card's treatments (Jordan 2NT)
+  param  jordan_min = vs_to_double.two_nt_raise_majors.range_min default 10   # Phase A, 2026-12-05
 
 # ── Jordan 2NT ───────────────────────────────────────────────────────
 # Above the redouble (priority 1): with a four-card fit the raise comes
@@ -43,7 +44,7 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
 after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
   2N  "Jordan 2NT: limit raise or better, four or more {M}"
       alert  artificial
-      shows M>=4, tp(M)>=10
+      shows M>=4, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
       when  system is not brill
       priority 2
@@ -52,7 +53,7 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
   # >= 10) and S >= 3`.
   2N  "Jordan 2NT: limit raise or better, three or more {M}"
       alert  artificial
-      shows M>=3, tp(M)>=10
+      shows M>=3, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
       when  system is brill
       priority 2

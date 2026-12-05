@@ -466,6 +466,12 @@ Both lose, so 15 stays. A shortness exception was not run: none of
 the BEN boards has a short side suit. The BEN cost is about 1 IMP a
 board on few boards; the random deals say the pass is right.
 
+## Phase A: card fields read (2026-12-05)
+
+The minimum double (`hcp<=16`) and the strong double then a suit
+(`hcp>=17`) read the module's `oc_max` (`overcalls.one_level_max`, 16),
+which it declared but used once.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in

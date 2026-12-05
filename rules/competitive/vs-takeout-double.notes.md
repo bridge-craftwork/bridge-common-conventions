@@ -69,6 +69,10 @@ Opener after BROMAD's constructive raises counts HCP plus length (17 / 15-16
 opposite 2♣, 15 opposite 3♣); the numbers stayed. Responder's calls keep
 support points.
 
+## Phase A: card fields read (2026-12-05)
+
+Jordan 2NT's floor reads `vs_to_double.two_nt_raise_majors.range_min` (10).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

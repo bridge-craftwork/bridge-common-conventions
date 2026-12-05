@@ -544,6 +544,20 @@ Complexity: no rule, priority line or `|` alternative added (102 rules,
 49 priority lines, 114 `|`); one `param` and 16 condition parts
 (`vul1` in each one-honour alternative).
 
+## Phase A: card fields read (2026-12-05)
+
+The weak twos read `two_level.two_<suit>.min_hcp`, `max_hcp` and
+`min_length` instead of the literals 4, 10 and 6 (Rick's "plays my card"
+bug: a 5-11 card bid 4-10). The fields have no default, so an unset card
+bids exactly as before; where a rule's own number differs (standard's 2♦
+4-9, the Brill card's floor 5, third seat's top 9) it reads the same field
+under its own param and default. The ace clause's 9 is the top less one;
+the six-card suit is `min_length..6` (seven opens at three). Left literal:
+the vul1 `hcp>=6` (that setting's own number), third seat's five-card
+suit, the fourth-seat and three-level preempts. Changed on purpose: the
+SAYC, Natural and Natural-4CM cards state 5-11 and now play it (no
+`.bbsa` card maps these fields). `.test` cases at the end of preempts.test.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

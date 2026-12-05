@@ -335,6 +335,16 @@ major (or any six) is shown at the three level; 3NT has none. +74 IMPs
 boards (it gave up 3NT on weak hands) and was dropped; slam-entry's
 4m agreement still raises with values.
 
+## Phase A: card fields read (2026-12-05)
+
+The 2♣ floor reads `two_level.two_clubs.min_hcp` (`c_min`, default 22),
+and a balanced 2♣ and the 2♣ rebids start above the 2NT opening
+(`two_nt_max+1`). Left literal for Rick: the 3NT rungs (2♣ then 3NT 24-25,
+4NT 28+, the 2♣ cap at 25): the 3NT opening param defaults to 26-27 but
+the SAYC, Natural and Brill cards say 25-27, so reading it would change
+them. Also literal: the 2♣ cuts that are not its floor (19 HCP, 23
+declarer points). The 23 tops of the 2NT rebids stay (no field).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

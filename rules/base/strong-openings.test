@@ -138,3 +138,17 @@ dealer  N
 S JT4.JT9742.A6.75      | 2C P 2D P 3C P                 | 3H     | six hearts: shown
 S KT5.T732.J63.KT3      | 2C P 2D P 3D P                 | 3N     | three diamonds but a weak hand: 3NT (the 4D raise lost)
 S JT4.QT97.T6.Q975      | 2C P 2D P 3D P                 | 3N     | no fit, no major to show
+
+# The card's 2♣ floor and 2NT range drive the strong openings (Phase A,
+# 2026-12-05: two_level.two_clubs.min_hcp, notrump.two_nt.range_*).
+card    21GF-DEFAULT
+dealer  N
+vul     None
+N AKJ84.AQ3.KQJ2.5      |         | 1S     | 20 HCP, 22 declarer points: one of a suit on the stock card
+N AK3.AQ4.KQ32.KJ3      |         | 2C     | balanced 22: 2C on the stock card
+card    21GF-DEFAULT two_level.two_clubs.min_hcp=20
+N AKJ84.AQ3.KQJ2.5      |         | 2C     | 20 HCP: the card's 2C floor
+card    21GF-DEFAULT bidding_conventions/gambling_3nt=false
+N AK3.AQ4.KQ32.KJ3      |         | 2C     | balanced 22, no Gambling 3NT: 2C
+card    21GF-DEFAULT bidding_conventions/gambling_3nt=false notrump.two_nt.range_min=21 notrump.two_nt.range_max=22
+N AK3.AQ4.KQ32.KJ3      |         | 2N     | balanced 22: the card's 2NT range

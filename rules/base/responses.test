@@ -171,3 +171,11 @@ S 9.KQJT874.65.954      | 1D P        | 4H     | the same on 21GF-GIB
 card    Brill
 dealer  N
 S KQJT987.5.83.J42      | 1H P         | 4S | seven spades, weak: preemptive over 1H
+
+# The card's floor for responding (Phase A, 2026-12-05: general.min_hcp_respond).
+card    21GF-DEFAULT
+dealer  N
+vul     None
+S Q874.J63.Q42.973      | 1C P    | P      | 5 HCP: below the stock card's 6
+card    21GF-DEFAULT general.min_hcp_respond=5
+S Q874.J63.Q42.973      | 1C P    | 1S     | 5 HCP: the card's floor
