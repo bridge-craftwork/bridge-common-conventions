@@ -301,6 +301,12 @@ class Pack:
                 for i in a.get("covers", []):
                     if i not in self.defs:
                         self.bad(f, f"{gone!r} covers {i!r}, which is not defined")
+            # A settings rename: from a name no longer defined to one that is.
+            for was, now in mig.get("rename", {}).items() if mig.get("from", "").startswith("3") else []:
+                if was in self.settings:
+                    self.bad(f.name, f"rename {was!r}: still a setting")
+                if now not in self.settings:
+                    self.bad(f.name, f"rename {was!r} to {now!r}, which is not a setting")
             if mig.get("to") != "3.0":
                 continue
             targets = list(mig.get("convention", {}).values()) + list(mig.get("treatment", {}).values())
@@ -335,6 +341,9 @@ class Pack:
             self.bad(where, "an enum needs options")
         if "default" in a and a.get("kind") == "enum" and a["default"] not in a["options"]:
             self.bad(where, f"default {a['default']!r} is not an option")
+        for o in a.get("option_labels", {}):
+            if o not in a.get("options", []):
+                self.bad(where, f"option_labels names {o!r}, which is not an option")
         if "level" in a and not 1 <= a["level"] <= 10:
             self.bad(where, f"level {a['level']} is not 1 to 10")
         if "context" in a and a["context"] not in self.contexts:

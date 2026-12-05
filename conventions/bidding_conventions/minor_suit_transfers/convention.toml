@@ -29,6 +29,7 @@ kind = "enum"
 label = "Minor-suit transfers: style"
 desc = "relay: 2♠ relays to 3♣, pass or correct to 3♦. four_way: 2♠ clubs, 2NT diamonds; the step below the suit shows good support. four_way_reversed: the suit itself shows good support. bba: 2♠ clubs, 3♣ diamonds, always completed (BBA). two_nt_three_c: 2NT clubs, 3♣ diamonds, leaving 2♠ free (for minor-suit Stayman); BBA's 21GF-MSTandMSS."
 options = ["relay", "four_way", "four_way_reversed", "bba", "two_nt_three_c"]
+option_labels = { relay = "2♠ relay to 3♣", four_way = "Four-way: 2♠ → ♣, 2NT → ♦", four_way_reversed = "Four-way, reversed", bba = "2♠ → ♣, 3♣ → ♦", two_nt_three_c = "2NT → ♣, 3♣ → ♦" }
 default = "relay"
 level = 5
 
