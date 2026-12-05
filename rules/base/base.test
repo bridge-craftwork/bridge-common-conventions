@@ -53,11 +53,20 @@ dealer  N
 vul     None
 S K73.AQT43.J94.A2      | 1N P 2D P 2H P 4N P 5C P   | 6NT  | an unread 5C over quantitative 4NT: slam, not pass
 
-# The gib style (general.style=gib; settings/styles.md): no light
-# four-card major in third seat.
+# The light four-card major in third seat follows the card's
+# major_openings.min_length_3rd_4th (Rick, 2026-12-05): at the default 5
+# it is off; at 4 it opens. The gib style (general.style=gib;
+# settings/styles.md) keeps it off either way.
 card    21GF-GIB
 dealer  N
-S AQJ4.K73.9432.82      | P P     | 1S     | default: third seat, four good spades, 10 HCP
+S AQJ4.K73.9432.82      | P P     | P      | default: third seat, five-card majors: four good spades pass
+card    21GF-GIB major_openings.min_length_3rd_4th=4
+S AQJ4.K73.9432.82      | P P     | 1S     | 3rd/4th minimum 4: third seat, four good spades, 10 HCP
+S K32.AQJ4.9432.82      | P P     | 1H     | 3rd/4th minimum 4: third seat, four good hearts, 10 HCP
+card    Natural-4CM
+S AQJ4.K73.9432.82      | P P     | 1S     | 4CM: third seat, four good spades, 10 HCP
+card    21GF-GIB general.style=gib major_openings.min_length_3rd_4th=4
+S AQJ4.K73.9432.82      | P P     | P      | gib: no light four-card major
 card    21GF-GIB general.style=gib
 S AQJ4.K73.9432.82      | P P     | P      | gib: 1S promises five in every seat
 

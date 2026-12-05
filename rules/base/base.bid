@@ -95,7 +95,10 @@ when opening
       when  style is not standard
       priority -10
 
-# Third seat may open light with a good four-card major. Fourth seat: a
+# Third seat may open light with a good four-card major, when the card
+# opens four-card majors there (`major_openings.min_length_3rd_4th` 4;
+# Rick, 2026-12-05: the rule reads the card; at the default 5 it is off).
+# Fourth seat: a
 # hand that meets the normal floor (12 total points, `min_open`) opens as
 # in any seat; the rule of 15 (HCP plus spade length) only decides the
 # borderline hands below it (Larry Cohen, "Rule of 15 and CRIFS"; Rick
@@ -104,11 +107,11 @@ when opening
 # `general.third_fourth_light` opens it by the same rule (light_open).
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
-when opening, seat=3, style is not gib
-  1S  "Major opening: 4+ good spades, 10-11 HCP"
-      shows S>=4, hcp=10..11, quality(S)>=good
-  1H  "Major opening: 4+ good hearts, 10-11 HCP"
-      shows H>=4, hcp=10..11, quality(H)>=good, S<=3
+when opening, seat=3, style is not gib, mj34<=4
+  1S  "Major opening: {mj34}+ good spades, 10-11 HCP"
+      shows S>=mj34, hcp=10..11, quality(S)>=good
+  1H  "Major opening: {mj34}+ good hearts, 10-11 HCP"
+      shows H>=mj34, hcp=10..11, quality(H)>=good, S<=3
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"
       shows hcp<=14
