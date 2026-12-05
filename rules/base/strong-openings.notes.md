@@ -357,11 +357,16 @@ BBA's own numbers on a Gambling card, not the 3NT opening) and the
 relay's 24-25 in kokish.bid; without a Gambling 3NT the 2♣ no longer
 holds a balanced 25, so the relay reads 24 there. Benjamin's 4NT 28+
 (benjamin.bid) is the same rung but declares no param; left for now.
-Cards whose bidding changes: every card that does not set the 3NT range
-(all the stock `.bbsa` cards, 21GF-GIB, BEN-GIB-BBO): a balanced 25
-opens 3NT instead of 2♣ then 3NT. SAYC and Natural (25-27 set, not
-brill): a balanced 25 opened 2♣ (its `hcp<=25` cap outranked the 3NT
-opening), now 3NT. Brill: unchanged (its cap was already 24).
+Cards whose bidding changes (a balanced 25 opens 3NT instead of 2♣
+then 3NT): every card with a natural 3NT opening, Gambling off:
+21GF-GIB, 21GF-GIB-Bergen, 21GF-SPECIALS2, BEN-GIB-BBO, Basic-Bridge,
+SAYC, Natural, Natural-4CM (`.bbsa` and `cards/json/`), and Brill.bbsa
+(the `.bbsa` import is not `general.system = brill`). SAYC and Natural
+already said 25-27, but their 25 opened 2♣ (the `hcp<=25` cap
+outranked the 3NT opening). Unchanged: the cards that play a Gambling
+3NT (21GF-DEFAULT and the other 21GF-* cards, Precision; their 2♣ then
+3NT stays 24-27) and the Brill card (`cards/json/Brill.json`, cap
+already 24).
 
 ## Sources
 
