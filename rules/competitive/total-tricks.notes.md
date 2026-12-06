@@ -306,7 +306,8 @@ counted at matchpoints) while two of the suit was still there, where
 the Law itself competes at two. `lott_three` takes the hedge only from
 rank 15 (the three level); total-tricks.bid's own 3x hedge rule reads
 `cheapest_rank(x) >= 11`, which holds at the two level too, and loses
-there only on descriptiveness (a question for Rick: was 15 meant?).
+there only on descriptiveness (fixed the same day: "The hedge rule's
+rank" below).
 
 Not covered: the compete read as opener's game or invitation
 (rebids.bid, 4M "19+", 4x "18+" after a jump raise, the 3x try) and as
@@ -326,6 +327,33 @@ fe5c7ef):
   boards a scenario (4 of 171,133 in all).
 - BEN, 10,000 Pavlicek boards (21GF-GIB, meanings, the answer cache):
   no board changes (-1.172 IMPs a board, as the base). Adopted.
+
+## The hedge rule's rank (2026-12-06)
+
+The 3x rule for the unfavourable matchpoint hedge (eight counted trumps
+in a major) read `cheapest_rank(x) >= 11`, with the comment "only when
+two of the suit is gone". `cheapest_rank` is level x 5 + C0 D1 H2 S3
+(`rbb bid terms`), so 2H is 12 and 2S 13: the test held at the two level
+too, where the Law competes at two. Rick's ruling of 2026-11-28 (303b813,
+kept by c38ce75) is about 3M once 2M is gone, so 11 was a slip; the rule
+now reads 15 (the three level), as `lott_three` does. Where 2x is not
+available to the Law (they are not competing) the rule jumped to 3M:
+1♣ X 1♦ 1♥ P, the doubler with K642.KJ83.AQ84.6 at unfavourable bid 3♥.
+
+Measured (rbb ab445a9, one binary; base bottom-review d0d237e):
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 7
+  boards change; the acting side's contract errors (p-weighted) +2.6
+  IMPs, halves +2.6 / +0.0 (the odd half's 2 boards are even); p = 1
+  +9. Five of the seven are the doubler's 3♥ after partner's free 1♥,
+  which now passes.
+- Tripwire, 342 scenarios: 1 of 17,155 auctions changes in the first 50
+  boards a scenario (4 of 171,133 in all).
+- BEN, 10,000 Pavlicek boards: no board changes (-1.172 IMPs a board).
+  Adopted.
+
+**Open:** the doubler has no raise of partner's free bid over their
+bid (1♣ X 1♦ 1♥ P: advances.bid's "No further bid"), so with four
+trumps and a sound double he now passes where 2♥ is the normal call.
 
 ## Sources
 
@@ -356,3 +384,4 @@ fe5c7ef):
 - No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
 - The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1, the Law's competes read as constructive raises), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
+- The hedge rule's rank (2026-12-06): the rank encoding from `rbb bid terms`; the intent from Rick's ruling of 2026-11-28 and the rule's own comment; measured on 100,000 random deals, the 342 scenarios and the BEN match.
