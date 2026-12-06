@@ -308,10 +308,13 @@ when opening, seat<=3
 #   15, or 12 with four trumps and a singleton. (BBA follows relative
 #   vulnerability, and is mixed at equal; keying on ours alone scores
 #   best against par: preempts.notes.md.)
+# A singleton and 15 HCP raises too: seven opposite one is the eight-card
+# fit: on 20 such boards of 100,000 random deals 4M scored better than
+# 3NT on 17 at double dummy and worse on none (2026-12-06; 3NT keeps the void).
 after 3H (P)
-  4H  "Raise to game"  shows H>=4 | (H=3, tp(H)>=9) | (H=2, hcp>=15)
+  4H  "Raise to game"  shows H>=4 | (H=3, tp(H)>=9) | (H=1..2, hcp>=15)
 after 3S (P)
-  4S  "Raise to game"  shows S>=4 | (S=3, tp(S)>=9) | (S=2, hcp>=15)
+  4S  "Raise to game"  shows S>=4 | (S=3, tp(S)>=9) | (S=1..2, hcp>=15)
 after 3C (P)
   3N  "To play: 16+, A or K of clubs, side suits stopped"
       shows hcp>=16, has(A,C) | has(K,C), stop(S), stop(H), stop(D)
@@ -383,12 +386,12 @@ after 3H (P)
   3S  "Natural, forcing: 5+ spades, 15+"     shows S>=5, hcp>=15, H<=2
       sets  forcing=round
       priority 1
-  3N  "To play: 15+, the side suits stopped"  shows hcp>=15, H<=1, S<=5, stop(S), stop(D), stop(C)
+  3N  "To play: 15+, the side suits stopped"  shows hcp>=15, H=0, S<=5, stop(S), stop(D), stop(C)
       priority 2
   4S  "To play: six or more spades"          shows S>=6, hcp>=13, H<=2
       priority 1
 after 3S (P)
-  3N  "To play: 15+, the side suits stopped"  shows hcp>=15, S<=1, H<=5, stop(H), stop(D), stop(C)
+  3N  "To play: 15+, the side suits stopped"  shows hcp>=15, S=0, H<=5, stop(H), stop(D), stop(C)
       priority 2
   4H  "To play: six or more hearts"          shows H>=6, hcp>=13, S<=2
       priority 1

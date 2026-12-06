@@ -485,11 +485,13 @@ after 1M (P) 1N (P) 2N (P) 3C (P) 3N (P) when nmfsys is brill
 # balanced; Schuler 2M exactly five and 2NT six or more. Two cards
 # opposite six is the fit and plays 4M (the rules after this block, and
 # fit.bid over opener's 2NT); two opposite five is not, and bids 3NT.
+# Opener's second major and my own long major count the same way: a
+# known eight cards plays the major, not 3NT (2026-12-06).
 after 1y (P) 2x (P) 2z (P) when x is not y, !(wjs_on, two_level_jump(x, y))
   2N  "Invitational, no fit: 11-12"        shows points=11..12, y<=2 | y is C | y is D
       when  !we.gf
       sets  ask=nt_invite
-  3N  "Game, no fit"                       shows points>=13, y+partner.y.min<=7 | y is C | y is D
+  3N  "Game, no fit"                       shows points>=13, y+partner.y.min<=7 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
       when  !we.gf
   # In a game force (2/1 cards) the notrump rebids are two ranges (Rick,
   # 2026-11-06, bridge-classroom-bug-artifacts #91): 2NT is 12-14 or
@@ -500,7 +502,7 @@ after 1y (P) 2x (P) 2z (P) when x is not y, !(wjs_on, two_level_jump(x, y))
   # ranges are HCP now, as notrump ranges are, so that over-3nt.bid's
   # HCP count reads them. Four cards in opener's second major raise it
   # instead (below).
-  3N  "Game, no fit: 15-17"  shows hcp=15..17, y+partner.y.min<=7 | y is C | y is D
+  3N  "Game, no fit: 15-17"  shows hcp=15..17, y+partner.y.min<=7 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
       when  we.gf
   2N  "Game forcing, no fit: 12-14 or 18+"
       shows hcp<=14 | hcp>=18, y+partner.y.min<=7 | y is C | y is D, z<=3 | z is C | z is D
@@ -588,7 +590,7 @@ after 1y (P) 2x (P) 3x (P) when x is C | x is D, x is not y, !(wjs_on, two_level
 after 1M (P) 2x (P) 3x (P) when x is not M, !(wjs_on, two_level_jump(x, M))
   4M  "Game with support"                  shows tp(M)>=11, M>=3
 after 1y (P) 2x (P) 3z (P) when x is not y, z is not y, z is not x, !(wjs_on, two_level_jump(x, y))
-  3N  "Game, no fit"                       shows points>=10, y<=2 | y is C | y is D
+  3N  "Game, no fit"                       shows points>=10, y<=2 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
 # Opener's new suit at the three level: 3M agrees and is forcing with
 # 13 or more, 4M is the minimum (BBA: 3S 13+ total points, 4S 11-12,
 # probes/slam-1S-2D-3C-resp.toml; we had no 3M, 2026-10-01). Opener
@@ -603,7 +605,17 @@ after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, !(wjs_on, tw
 # round; in a game force it is the style's (above): with a major fit
 # fit.bid plays 4M or agrees it below game first, and otherwise 3NT.
 after 1y (P) 2x (P) 2N (P) when x is not y, !(wjs_on, two_level_jump(x, y))
-  3N  "Game: 11+"     shows points>=11
+  # Not with a known eight-card major fit, in opener's major or my own
+  # long one: fit.bid plays 4M (2026-12-06).
+  3N  "Game: 11+"     shows points>=11, y+partner.y.min<=7 | y is C | y is D, x+partner.x.min<=7 | x is C | x is D
+  # The game in the fit where fit.bid does not reach it (a 2/1 that is
+  # not game forcing, slam values): never pass, never 3NT.
+  4y  "Game in the fit: three {y}"   shows points>=11, y+partner.y.min>=8
+      when  y is H | y is S
+      priority -1
+  4x  "Game in my long {x}"          shows points>=11, x>=6, x+partner.x.min>=8, y+partner.y.min<=7 | y is C | y is D
+      when  x is H | x is S
+      priority -1
   P   "Minimum: no game"    priority -5
 # With a weak notrump 1D-2C-2NT is 12-14 or 18+ (rebids.bid; Rick,
 # 2026-11-07), the mirror of responder's game-forcing 2NT (#91): count

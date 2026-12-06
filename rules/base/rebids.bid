@@ -775,7 +775,8 @@ after 1x (P) 3y (P) when y is not x, we.trump is none, !weak_js3   # not a splin
       priority -5
   # With a fit for a minor 3NT is still the game (Basic_Major 44 and 121,
   # and 1H-3D with four diamonds, had no call).
-  3N  "Accepts: 14+, to play notrump"      shows hcp>=14, y<=2 | y is C | y is D
+  # Two cards opposite responder's six-card major is the fit: 4y (2026-12-06).
+  3N  "Accepts: 14+, to play notrump"      shows hcp>=14, y<=1 | y is C | y is D
   4y  "Accepts in the fit: 14+"            shows y>=2, suit_points>=14
       when  y is H | y is S
   4x  "Accepts in {x}: seven, or six strong"
@@ -1727,7 +1728,7 @@ when answered rev(w, m, y, z), partner.last!=3N, partner.last!=4H, partner.last!
   3N  "A stopper in {y}: 3NT"               shows stop(y)
       when  we.trump is none | we.trump is m | we.trump is z
       priority 1
-  4{z} "Three {z}: game in the fit"         shows z>=3
+  4{z} "Game in the fit: three {z}, or two opposite six"   shows z>=3 | z+partner.z.min>=8
       when  z is H | z is S, partner.last=3{z}
       priority 1
   5{m} "Game in {m}: a minimum for slam"
@@ -1756,7 +1757,8 @@ when answered js(w, m, z), partner.last!=3N, partner.last!=4H, partner.last!=4S,
   5{w} "Game in {w}"
       when  w is C | w is D, we.trump is w
       priority 2
-  4{z} "Three {z}: game in the fit"         shows z>=3
+  # Two opposite a six-card suit is the fit too (2026-12-06).
+  4{z} "Game in the fit: three {z}, or two opposite six"   shows z>=3 | z+partner.z.min>=8
       when  z is H | z is S, partner.last=3{z} | partner.last=2{z}
       priority 2
   3N  "No fit for {z}: 3NT"

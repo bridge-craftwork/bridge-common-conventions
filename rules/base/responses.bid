@@ -383,7 +383,8 @@ after 1M (P)
       priority -3                      # no three-card minor either
   2N  "11-12, balanced, no fit"        shows balanced, points=m2n_min..m2n_max, M<=2
       priority -1                      # a new suit first when there is one
-  3N  "13-15, balanced"                shows balanced, points=13..15, M<=3
+  # Three-card support plays the 5-3 fit: 4M (2026-12-06, below).
+  3N  "13-15, balanced, no fit"        shows balanced, points=13..15, M<=2
       priority -1
 
 # ── Weak jump shifts (general.jump_shifts.weak_2, weak_3) ─────────────
