@@ -15,10 +15,10 @@
 "nt_length_points" = { value = 4, min = 0, max = 5, kind = "judgment", desc = "Engine: total points in notrump count length from this length (0: none)" }
 "game_points.mp" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands (strength=invite/game), matchpoints" }
 "game_points.imps_nonvul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side not vulnerable" }
-"game_points.imps_vul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side vulnerable" }
+"game_points.imps_vul" = { value = 24, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side vulnerable" }
 "invite_points.mp" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off (the bottom of strength=invite), matchpoints" }
 "invite_points.imps_nonvul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side not vulnerable" }
-"invite_points.imps_vul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side vulnerable" }
+"invite_points.imps_vul" = { value = 24, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side vulnerable" }
 
 [preempts]
 "weak_two.treatment" = { value = "modern", options = ["modern", "textbook", "no_side_four", "side_major_four"], kind = "switch", desc = "Weak two, 1st/2nd seat: modern (to 10, a side major only without the jack, the ace clause; read 1-4 in each side suit), textbook (4-9 a minor, no side four-card major, a good suit vulnerable), no_side_four (no side four-card suit but clubs; read 1-3), side_major_four (5+, a four-card side major allowed, never five)" }
