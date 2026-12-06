@@ -34,7 +34,8 @@ module after-interference "Our side once the opponents come in"
   param  tfr = bidding_conventions/transfers_after_double default false
   param  xjs = vs_to_double.jump_shift default fit
   param  jordan_m = competitive_bidding/jordan_2nt:over_minor default false
-  param  system = general.system   # `brill`: the Brill card plays Truscott 2NT over a minor
+  param  trus_m = tuning.competitive.after_double.truscott_minor   # false; brill true: Truscott 2NT over a minor
+  param  spl = tuning.competitive.after_double.splinters           # false; brill true: double jumps over 1M (X) are splinters
 
 # ── They overcalled at the one level ─────────────────────────────────
 after 1x (1y) when neg
@@ -559,7 +560,7 @@ after 1x (X) when !tfr | x is C | x is D
   2N  "Truscott 2NT: limit raise or better, five or more {x}"
       alert  artificial
       shows x>=5, hcp>=10, S<=3, H<=3
-      when  x is C | x is D, jordan_m | system is brill
+      when  x is C | x is D, jordan_m | trus_m
       sets  forcing=round
       priority 2
   3{x} "Preemptive raise: six or more {x}, under 8"
@@ -568,7 +569,7 @@ after 1x (X) when !tfr | x is C | x is D
   3S  "Preempt: seven or more spades, 5-9 HCP"
       shows S>=7, hcp=5..9
       when  x is C | x is D | x is H
-      when  x is not H | system is not brill
+      when  x is not H | !spl
       priority 2
   3H  "Preempt: seven or more hearts, 5-9 HCP"
       shows H>=7, hcp=5..9, S<=3
@@ -587,7 +588,7 @@ after 1x (X) when !tfr | x is C | x is D
 # major is a splinter: four or more trumps, a singleton or void there,
 # 10-15 HCP (Brill "Splinter: Splinter, 4+ H, 0-1 S"; Rick 2026-11-28,
 # the Brill card only). Opener bids game, or goes on by the slam rules.
-after 1M (X) when system is brill
+after 1M (X) when spl
   3S  "Splinter: four or more {M}, a singleton or void in spades, 10-15"
       alert  artificial
       shows M>=4, S<=1, hcp=10..15
@@ -610,7 +611,7 @@ after 1M (X) when system is brill
       when  M is S
       sets  trump=M, forcing=game
       priority 2
-after 1M (X) 3S (P) | 1M (X) 4C (P) | 1M (X) 4D (P) | 1M (X) 4H (P) when system is brill
+after 1M (X) 3S (P) | 1M (X) 4C (P) | 1M (X) 4D (P) | 1M (X) 4H (P) when spl
   4{M} "Game: no slam interest"
       priority -1
 
@@ -622,11 +623,11 @@ after 1x (X) 2z (P) when z is not x, !partner.jumped
 
 # Opener after Truscott: 3NT with a stopper-rich 15+, else three of the
 # minor; responder bids 3NT with an opening hand.
-after 1x (X) 2N (P) when x is C | x is D, jordan_m | system is brill
+after 1x (X) 2N (P) when x is C | x is D, jordan_m | trus_m
   3N  "15+, balanced: game"   shows hcp>=15, balanced
   3{x} "Minimum: sign off"
       priority -1
-after 1x (X) 2N (P) 3x (P) when x is C | x is D, jordan_m | system is brill
+after 1x (X) 2N (P) 3x (P) when x is C | x is D, jordan_m | trus_m
   3N  "Game: 13+"            shows hcp>=13
   P   "Limit raise only"
       priority -5

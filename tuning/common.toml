@@ -51,3 +51,22 @@
 "single_raise.constructive_2_1" = { value = true, kind = "switch", desc = "On a 2/1 card the single raise with three trumps is constructive (8+ support points)" }
 "over_1s.two_hearts_on_10" = { value = false, kind = "switch", desc = "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough" }
 "soloway.hcp_16" = { value = false, kind = "switch", desc = "Soloway jump shifts: every type has 16+ HCP" }
+
+[competitive]
+"after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
+"after_double.splinters" = { value = false, kind = "switch", desc = "1M (X): double jumps in a new suit are splinters (four trumps, 10-15); 1H (X) 3S is no preempt" }
+"nt_overcall.semibalanced" = { value = false, kind = "switch", desc = "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one" }
+"cappelletti.hcp_10" = { value = false, kind = "switch", desc = "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18" }
+"jordan.three_trumps" = { value = false, kind = "switch", desc = "Jordan 2NT over their takeout double of 1M: three trumps will do" }
+
+[doubles]
+"penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
+
+[notrump]
+"super_accept.jump_minimum" = { value = false, kind = "switch", desc = "Over a Jacoby transfer the jump to three of the major is a minimum with four; maximums name a doubleton (cheapest level) or bid 2NT with 4-3-3-3" }
+"after_2nt.minor_slam_tries" = { value = true, kind = "switch", desc = "2NT-4C/4D: a slam try with a six-card minor (or five, unbalanced)" }
+"systems_on.after_own_opening" = { value = true, kind = "switch", desc = "The notrump system is on after our own notrump rebid once we opened (1x-1y-1NT), when partner named no suit" }
+"after_invite.pass_declined_major" = { value = true, kind = "switch", desc = "After opener declines a 3M invitation over 1NT, responder passes three of the major" }
+
+[slam]
+"after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
