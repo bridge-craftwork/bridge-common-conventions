@@ -42,3 +42,12 @@
 "responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
 "responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
 "after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
+
+[responses]
+"two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
+"raises_on_hcp" = { value = false, kind = "switch", desc = "Responder's major raises (2M, 4M, the fit-showing new suit, raising before a 2/1) on HCP and shape, tens counting nothing, instead of support points" }
+"limit_raise" = { value = "support_points", options = ["support_points", "four_trumps", "hcp_shape"], kind = "switch", desc = "1M-3M limit raise: support_points (11-12, or 10 with four and shortness), four_trumps (10-12 with four; three-card limit raises bid 1NT first), hcp_shape (three trumps 11-12 flat or 9-11 short, four trumps 9-10)" }
+"one_nt.weak_three_card_raise" = { value = true, kind = "switch", desc = "1M-1NT may hold a weak three-card raise (up to 7 support points, not by a passed hand)" }
+"single_raise.constructive_2_1" = { value = true, kind = "switch", desc = "On a 2/1 card the single raise with three trumps is constructive (8+ support points)" }
+"over_1s.two_hearts_on_10" = { value = false, kind = "switch", desc = "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough" }
+"soloway.hcp_16" = { value = false, kind = "switch", desc = "Soloway jump shifts: every type has 16+ HCP" }
