@@ -14,7 +14,7 @@
 [valuation]
 "nt_length_points" = { value = 4, min = 0, max = 5, kind = "judgment", desc = "Engine: total points in notrump count length from this length (0: none)" }
 "game_points.mp" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands (strength=invite/game), matchpoints" }
-"game_points.imps_nonvul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side not vulnerable" }
+"game_points.imps_nonvul" = { value = 24, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side not vulnerable" }
 "game_points.imps_vul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points of game in the strength bands, IMPs, our side vulnerable" }
 "invite_points.mp" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off (the bottom of strength=invite), matchpoints" }
 "invite_points.imps_nonvul" = { value = 25, min = 22, max = 27, kind = "judgment", desc = "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side not vulnerable" }
