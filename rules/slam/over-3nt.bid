@@ -18,7 +18,7 @@ module over-3nt "Slam after partner's 3NT"
   param  q4n   = bidding_conventions/quantitative_4nt default true
   param  tu    = bidding_conventions/texas:two_under default false
   param  o23   = bidding_conventions/jacoby_transfers:over_2c_3nt default true
-  param  system = general.system   # `brill`: Gerber here instead (gerber.bid)
+  param  gerber3n = tuning.slam.after_2c_3nt.gerber   # false; brill true: Gerber here instead (gerber.bid)
 
 # After 2♣–2♦–3NT (24+ shown, opener's second bid) Texas uses 4♦/4♥, or
 # 4♣/4♦ for 2-under (texas-transfers.bid): the tries and natural bids
@@ -77,7 +77,7 @@ when partner.last=3N, !they.bid, we.trump is none
 # jump over 3NT, so it is the club slam try, not Gerber (Rick,
 # 2026-10-31: Gerber needs a jump; without one 4♣ is a slam try).
 # Texas is off after interference, so the tries do not give way to it.
-after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when they.bid, system is not brill
+after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when they.bid, !gerber3n
   6N  "Small slam"
       shows hcp + partner.hcp.min >= 34
       priority -10

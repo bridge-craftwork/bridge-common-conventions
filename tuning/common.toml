@@ -42,3 +42,31 @@
 "responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
 "responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
 "after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
+
+[responses]
+"two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
+"raises_on_hcp" = { value = false, kind = "switch", desc = "Responder's major raises (2M, 4M, the fit-showing new suit, raising before a 2/1) on HCP and shape, tens counting nothing, instead of support points" }
+"limit_raise" = { value = "support_points", options = ["support_points", "four_trumps", "hcp_shape"], kind = "switch", desc = "1M-3M limit raise: support_points (11-12, or 10 with four and shortness), four_trumps (10-12 with four; three-card limit raises bid 1NT first), hcp_shape (three trumps 11-12 flat or 9-11 short, four trumps 9-10)" }
+"one_nt.weak_three_card_raise" = { value = true, kind = "switch", desc = "1M-1NT may hold a weak three-card raise (up to 7 support points, not by a passed hand)" }
+"single_raise.constructive_2_1" = { value = true, kind = "switch", desc = "On a 2/1 card the single raise with three trumps is constructive (8+ support points)" }
+"over_1s.two_hearts_on_10" = { value = false, kind = "switch", desc = "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough" }
+"soloway.hcp_16" = { value = false, kind = "switch", desc = "Soloway jump shifts: every type has 16+ HCP" }
+
+[competitive]
+"after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
+"after_double.splinters" = { value = false, kind = "switch", desc = "1M (X): double jumps in a new suit are splinters (four trumps, 10-15); 1H (X) 3S is no preempt" }
+"nt_overcall.semibalanced" = { value = false, kind = "switch", desc = "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one" }
+"cappelletti.hcp_10" = { value = false, kind = "switch", desc = "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18" }
+"jordan.three_trumps" = { value = false, kind = "switch", desc = "Jordan 2NT over their takeout double of 1M: three trumps will do" }
+
+[doubles]
+"penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
+
+[notrump]
+"super_accept.jump_minimum" = { value = false, kind = "switch", desc = "Over a Jacoby transfer the jump to three of the major is a minimum with four; maximums name a doubleton (cheapest level) or bid 2NT with 4-3-3-3" }
+"after_2nt.minor_slam_tries" = { value = true, kind = "switch", desc = "2NT-4C/4D: a slam try with a six-card minor (or five, unbalanced)" }
+"systems_on.after_own_opening" = { value = true, kind = "switch", desc = "The notrump system is on after our own notrump rebid once we opened (1x-1y-1NT), when partner named no suit" }
+"after_invite.pass_declined_major" = { value = true, kind = "switch", desc = "After opener declines a 3M invitation over 1NT, responder passes three of the major" }
+
+[slam]
+"after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }

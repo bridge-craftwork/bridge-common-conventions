@@ -7,12 +7,12 @@ module penalty-doubles "Penalty doubles: they are too high"
   needs  base
   skill  competitive_bidding/penalty_doubles
   param  dstyle = competitive.penalty_double_style default expert
-  param  system = general.system   # `brill`: the stricter doubles (below)
+  param  strict = tuning.doubles.penalty.strict   # false; brill true: the stricter doubles (below)
 
 # Expert-style doubles (Rick, 2026-11-30: tune Rusty's own doubling toward
 # the experts; the Brill card keeps the stricter doubles, which did better
 # against Brill in the 2026-11-28 field study).
-define expert_dbl = dstyle is expert, !(system is brill)
+define expert_dbl = dstyle is expert, !strict
 
 # The contract is theirs and undoubled: RHO has just bid (direct), or LHO
 # bid and both partner and RHO have passed since (passed round to me).
