@@ -12,7 +12,8 @@ module base "Natural opening bids"
   skill  basic_bidding/major_suit_openings
   skill  basic_bidding/minor_suit_openings
   param  min_open = general.min_hcp_open default 12
-  param  style = general.style
+  param  tenc = tuning.openings.one_level.ten_count_clause   # true; standard false: the 10-HCP opening's controls clause, 10 HCP and a six-card suit pass
+  param  light3 = tuning.openings.third_seat.light_major   # true; gib false
   # 1m with a five-card major and a longer minor (off: open the major)
   param  may5 = minor_openings.may_hold_5_card_major default true
   # 2C is the strong opening (off: no 2C, a strong hand opens at one;
@@ -54,34 +55,34 @@ define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, qualit
 when opening
   1S  "Major opening: 5+ spades"
       shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5
-      when  style is standard
+      when  !tenc
   1H  "Major opening: 5+ hearts"
       shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5
-      when  style is standard
+      when  !tenc
   1D  "3+ diamonds"
       shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5)
-      when  style is standard
+      when  !tenc
   1C  "3+ clubs"
       shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5)
-      when  style is standard
+      when  !tenc
   1S  "Major opening: 5+ spades"
       shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
-      when  style is not standard
+      when  tenc
   1H  "Major opening: 5+ hearts"
       shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
-      when  style is not standard
+      when  tenc
   1D  "3+ diamonds"
       shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
-      when  style is not standard
+      when  tenc
   1C  "3+ clubs"
       shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5), hcp>=11 | C<=5
-      when  style is not standard
+      when  tenc
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
       priority -10
   P   "No opening bid"
       shows hcp=10, longest=6
-      when  style is not standard
+      when  tenc
       priority -10
 
 # Third seat may open light with a good four-card major. Fourth seat: a
@@ -93,7 +94,7 @@ when opening
 # `general.third_fourth_light` opens it by the same rule (light_open).
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
-when opening, seat=3, style is not gib
+when opening, seat=3, light3
   1S  "Major opening: 4+ good spades, 10-11 HCP"
       shows S>=4, hcp=10..11, quality(S)>=good
   1H  "Major opening: 4+ good hearts, 10-11 HCP"
