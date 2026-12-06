@@ -537,6 +537,15 @@ total-tricks.bid was tried first and dropped: it became the reading of
 
 Opener's minimum rebid of the suit over 2NT reads the weak two's top (`two_level.two_<suit>.max_hcp`, 10); clubs keep 10.
 
+## Read as the raise (2026-12-06)
+
+4M over their bid after the weak two now also read the Law's compete on the same call (5+ HCP and the
+Law's trumps), which used to be read out of them by the raise's 7 or 8
+point floor (the readings check, rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
+versions tried and the measurements: total-tricks.notes.md, "Read as
+the raise".
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -575,3 +584,4 @@ Opener's minimum rebid of the suit over 2NT reads the weak two's top (`two_level
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree and Brill's `/explain` for the meanings (2H-3C "rebiddable C, 17+ total points, forcing to 3H"; 2D-3H "strong rebiddable H, 20+"; 2S-3NT "1- S, 18-21"; 2D-4H "6+ H, 17+"); thresholds by random deals. Standard practice: a new suit forcing, a jump strong, 3NT and the other major to play.
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).

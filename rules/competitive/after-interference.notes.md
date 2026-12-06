@@ -777,6 +777,15 @@ after-interference:84, 1N->Pass on 19 of 24 boards). 100k random deals:
 **+164** on the acting side's contract errors (halves +91 / +73),
 doubling -81, par -72. The 2NT invitation stays 11-12.
 
+## Read as the raise (2026-12-06)
+
+The raise of opener's suit over their overcall now also read the Law's compete on the same call (5+ HCP and the
+Law's trumps), which used to be read out of them by the raise's 7 or 8
+point floor (the readings check, rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
+versions tried and the measurements: total-tricks.notes.md, "Read as
+the raise".
+
 ## Sources
 
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
@@ -832,3 +841,4 @@ doubling -81, par -72. The 2NT invitation stays 11-12.
   thresholds in `dsi_defence` are standard practice, not yet cited.
 - BEN checkpoint 2026-12-02 (early-diffs, after-interference:258): the cue raise. GIB and BEN free-bid a five-card major and bid 3NT with a stopper; standard practice, not yet cited.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).

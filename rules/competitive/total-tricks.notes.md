@@ -276,6 +276,57 @@ compete. Before this ruling the file did not read the scoring.
   IMP daily of 2026-10-16 (board 2), not an MP event. Under this ruling
   it still passes there: unfavourable at IMPs is both hedges.
 
+## Read as the raise (2026-12-06)
+
+The Law's compete is a fallback (priority -4), so when its call is also
+a constructive raise, partner reads it by the raise, whose floor (7 or 8
+total points) the 5-7 HCP compete misses. The readings check
+(rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md,
+family 1; Rick 2026-12-06 approved its recommendations) counted 667
+such positions. A raise in competition on 5+ HCP and the Law's trumps
+is normal bridge, so the readers admit the compete rather than the
+compete being withheld: `lott_two`, `lott_three` and `lott_four` here
+are what each level's compete shows, and these raises take them as an
+alternative floor:
+
+- advances.bid, the raise to two over RHO's double or one-level bid
+  (two contexts) and over RHO's two-level bid;
+- advances.bid, the raise to three over RHO's two-level bid, only for
+  5-6 total points: a 7-point four-card hand raises to two, as it did;
+- after-interference.bid, opener's partner's raise over their overcall,
+  the two-level and the three-level copies;
+- weak-two-responses.bid, 4M over their bid: 18+ or ten trumps, to play.
+
+Because the raise outranks the compete, these hands are now bid by the
+raise, the same call. Two first versions changed the bidding and were
+narrowed: the raise to three took every Law hand with four trumps, so
+7-point hands jumped instead of raising to two (83 boards on the
+100,000); and `lott_three` took the unfavourable hedge (eight trumps
+counted at matchpoints) while two of the suit was still there, where
+the Law itself competes at two. `lott_three` takes the hedge only from
+rank 15 (the three level); total-tricks.bid's own 3x hedge rule reads
+`cheapest_rank(x) >= 11`, which holds at the two level too, and loses
+there only on descriptiveness (a question for Rick: was 15 meant?).
+
+Not covered: the compete read as opener's game or invitation
+(rebids.bid, 4M "19+", 4x "18+" after a jump raise, the 3x try) and as
+advancer's free bid over a takeout double (takeout-double.bid), about
+1,100 positions on the scenarios; and Law hands above the raise's top.
+
+Measured (rbb tuning-minlen ab445a9, one binary; base bottom-review
+fe5c7ef):
+- calls read as a higher rule than chose them, the Law's competes read
+  by these raises: 342 scenarios 948 -> 120; all the Law's competes
+  2,627 -> 1,801; 100,000 random deals 898 -> 129 by these raises,
+  2,232 -> 1,463 in all.
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 2
+  boards change, the acting side's contract errors -0.0 IMPs (a reading
+  change only).
+- Tripwire, 342 scenarios: 0 of 17,155 auctions change in the first 50
+  boards a scenario (4 of 171,133 in all).
+- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings, the answer cache):
+  no board changes (-1.172 IMPs a board, as the base). Adopted.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -304,3 +355,4 @@ compete. Before this ruling the file did not read the scoring.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
 - The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1, the Law's competes read as constructive raises), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
