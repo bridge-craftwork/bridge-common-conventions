@@ -475,14 +475,14 @@ after 1M (P) 1N (P) 2N (P) 3z (P) when z is not M
 # Not over an inverted raise: inverted-minors.bid has opener's rebids.
 after 1x (P) 2x (P) when !inverted | x is H | x is S
   P   "Minimum: no game"
-      shows (x is H | x is S, hcp+length_points<=15, hcp+length_points<=14 | partner.tp(x).max<=10) | (x is C | x is D, tp(x)<=16)
+      shows (x is H | x is S, hcp+length_points<=game_points-10, hcp+length_points<=game_points-11 | partner.tp(x).max<=10) | (x is C | x is D, tp(x)<=16)
       when  !tries_hcp | x is C | x is D
       priority -5
   3x  "Invitation: game try in {x}"
-      shows (x is H | x is S, hcp+length_points=16 | (hcp+length_points=15, partner.tp(x).max>=11)) | (x is C | x is D, tp(x)=17..18)
+      shows (x is H | x is S, hcp+length_points=game_points-9 | (hcp+length_points=game_points-10, partner.tp(x).max>=11)) | (x is C | x is D, tp(x)=17..18)
       when  !tries_hcp | x is C | x is D
 after 1M (P) 2M (P)
-  4M  "Game: 17+ with the fit"             shows hcp+length_points>=17
+  4M  "Game: 17+ with the fit"             shows hcp+length_points>=game_points-8
       when  !tries_hcp
   # BBA opposite a raise: pass up to 15 HCP whatever the shape (13 with
   # six trumps), invite with 16 (14-15 with six), bid game with 17, or 16
@@ -516,8 +516,8 @@ after 1m (P) 2m (P) when !inverted
 # 15-20 total points, 14+ HCP; pass 12-13); on 100k random deals game at
 # double dummy pays from 14 (rebids.notes.md, "Game thresholds").
 after 1M (P) 3M (P)
-  4M  "Accepts the limit raise"            shows hcp+length_points>=14
-  P   "Declines: minimum"                  shows hcp+length_points<=13
+  4M  "Accepts the limit raise"            shows hcp+length_points>=game_points-11
+  P   "Declines: minimum"                  shows hcp+length_points<=game_points-12
 after 1m (P) 3m (P)
   3N  "Accepts, balanced: 14+"             shows hcp>=14, balanced | semibalanced
   5m  "Accepts, unbalanced: game in the minor"   shows hcp>=14

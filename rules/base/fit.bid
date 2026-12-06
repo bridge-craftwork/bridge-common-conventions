@@ -31,8 +31,9 @@ define private_fit(x) = x + partner.x.min >= 8, shown.x.min + partner.x.min <= 7
 #
 # The long-trump hand counts declarer points (HCP + length), the short
 # hand support points (HCP + shortness, capped by its trumps), each on
-# partner's floor (`longer`, slam-entry.bid). Game at 25.
-define fit_game_values(t)   = (longer(t), hcp + length_points + partner.points.min >= 25) | (!longer(t), tp(t) + partner.points.min >= 25)
+# partner's floor (`longer`, slam-entry.bid). Game at 25 (`game_points`:
+# tuning valuation.game_points.*, by scoring and vulnerability).
+define fit_game_values(t)   = (longer(t), hcp + length_points + partner.points.min >= game_points) | (!longer(t), tp(t) + partner.points.min >= game_points)
 
 # A slam call the slam modules would make in the fit instead: the direct
 # slam on a card with no ask, the keycard ask agreeing it on one with

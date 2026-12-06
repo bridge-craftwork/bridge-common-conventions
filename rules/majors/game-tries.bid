@@ -110,19 +110,19 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
 # suit (8 before): rebalance step 2, 2026-12-02, game-tries.notes.md.
 when asked short_try(M), rho.last=P
   4M  "Accepts the short-suit try: the top of the raise"
-      shows tp(M)>=9
+      shows tp(M)>=game_points-16
       priority 3                       # ahead of responder's natural rebids
   3M  "Declines the short-suit try: the bottom of the raise"
-      shows tp(M)<=6
+      shows tp(M)<=game_points-19
       priority 3
   2N  "Where is the shortness?"  alert
-      shows tp(M)=7..8
+      shows tp(M)>=game_points-18, tp(M)<=game_points-17
       when  M is H
       sets  ask=where_short(M)
       artificial
       priority 3
   3C  "Where is the shortness?"  alert
-      shows tp(M)=7..8
+      shows tp(M)>=game_points-18, tp(M)<=game_points-17
       when  M is S
       sets  ask=where_short(M)
       artificial
@@ -162,7 +162,7 @@ when answered where_short(M), rho.last=P
 when asked help_try(x), rho.last=P
   # Help in the try suit, or the top of the raise.
   4{trump} "Accepts the help-suit try"
-      shows helps(x) | tp(trump)>=9 | (tp(trump)>=7, has(A,x) | has(K,x) | x=2)
+      shows helps(x) | tp(trump)>=game_points-16 | (tp(trump)>=game_points-18, has(A,x) | has(K,x) | x=2)
       priority 3
   3{trump} "Declines the help-suit try"
       priority 2
