@@ -44,9 +44,9 @@ module responder-rebids "Responder's second call"
 # opposite 12-14 weak 10 or less, invitational 11-12, game 13+; opposite
 # the weak-notrump card's 1NT, a good 14 to 17 (rebids.bid, Rick
 # 2026-11-07), 8 or less, 9-10, 11+.
-# (25 is `game_points`: tuning valuation.game_points.*.)
-define nt_rebid_signoff = points + partner.hcp.min <= game_points - 3
-define nt_rebid_invite = points + partner.hcp.min >= game_points - 2, points + partner.hcp.min <= game_points - 1
+# (25 is `game_points` and `invite_points`: tuning valuation.*_points.*.)
+define nt_rebid_signoff = points + partner.hcp.min <= invite_points - 3
+define nt_rebid_invite = points + partner.hcp.min >= invite_points - 2, points + partner.hcp.min <= game_points - 1
 define nt_rebid_game = points + partner.hcp.min >= game_points
 define nt_rebid_no_game = points + partner.hcp.min <= game_points - 1
 after 1x (P) 1y (P) 1N (P) when !tw(x)
@@ -101,14 +101,14 @@ after 1H (P) 1S (P) 1N (P)
 # ── Opener rebid his suit (6+, minimum) ──────────────────────────────
 after 1x (P) 1y (P) 2x (P) when !tw(x)
   # 10 / 11-12 / 13 at game_points 25 (tuning valuation.game_points.*).
-  P   "Weak: no game"                      shows points<=game_points-15
+  P   "Weak: no game"                      shows points<=invite_points-15
       priority -5
-  2y  "Weak: 6+ {y}"                       shows y>=6, points<=game_points-15   sets ask=signoff
-  3y  "Invitational: 6+ {y}, 11-12"        shows y>=6, points>=game_points-14, points<=game_points-13   sets ask=invite(y)
+  2y  "Weak: 6+ {y}"                       shows y>=6, points<=invite_points-15   sets ask=signoff
+  3y  "Invitational: 6+ {y}, 11-12"        shows y>=6, points>=invite_points-14, points<=game_points-13   sets ask=invite(y)
   3x  "Raise: 2+ {x}, 10-12"              shows x>=2, points=10..12   sets ask=invite(x)
   3x  "Raise: 3+ {x}, 7-9"  shows x>=3, points=7..9   sets ask=signoff
       when  minor7, x is C | x is D  # BBA raises opener's six-card minor on 7
-  2N  "Invitational: 11-12"                shows points>=game_points-14, points<=game_points-13, x<=1, y<=5  sets ask=nt_invite
+  2N  "Invitational: 11-12"                shows points>=invite_points-14, points<=game_points-13, x<=1, y<=5  sets ask=nt_invite
   # Opposite six, two is a fit: a doubleton in opener's major bids 4M,
   # not 3NT (Rick, 2026-10-02), as the 2NT invitation above already
   # needs a singleton.
@@ -118,9 +118,9 @@ after 1M (P) 1y (P) 2M (P)
 
 # ── Opener raised responder's suit (4+, minimum) ─────────────────────
 after 1x (P) 1y (P) 2y (P) when !tw(x)
-  P   "Weak: no game"                      shows tp(y)<=game_points-15
+  P   "Weak: no game"                      shows tp(y)<=invite_points-15
       priority -5
-  3y  "Invitational: 11-12"                shows tp(y)>=game_points-14, tp(y)<=game_points-13   sets ask=invite(y)
+  3y  "Invitational: 11-12"                shows tp(y)>=invite_points-14, tp(y)<=game_points-13   sets ask=invite(y)
 after 1x (P) 1M (P) 2M (P) when !tw(x)
   4M  "Game: 13+"                          shows tp(M)>=game_points-12
 after 1C (P) 1D (P) 2D (P) when !tw(C)

@@ -475,11 +475,11 @@ after 1M (P) 1N (P) 2N (P) 3z (P) when z is not M
 # Not over an inverted raise: inverted-minors.bid has opener's rebids.
 after 1x (P) 2x (P) when !inverted | x is H | x is S
   P   "Minimum: no game"
-      shows (x is H | x is S, hcp+length_points<=game_points-10, hcp+length_points<=game_points-11 | partner.tp(x).max<=10) | (x is C | x is D, tp(x)<=16)
+      shows (x is H | x is S, hcp+length_points<=invite_points-10, hcp+length_points<=invite_points-11 | partner.tp(x).max<=10) | (x is C | x is D, tp(x)<=16)
       when  !tries_hcp | x is C | x is D
       priority -5
   3x  "Invitation: game try in {x}"
-      shows (x is H | x is S, hcp+length_points=game_points-9 | (hcp+length_points=game_points-10, partner.tp(x).max>=11)) | (x is C | x is D, tp(x)=17..18)
+      shows (x is H | x is S, hcp+length_points>=invite_points-9 | (hcp+length_points=invite_points-10, partner.tp(x).max>=11), hcp+length_points<=game_points-9) | (x is C | x is D, tp(x)=17..18)
       when  !tries_hcp | x is C | x is D
 after 1M (P) 2M (P)
   4M  "Game: 17+ with the fit"             shows hcp+length_points>=game_points-8
