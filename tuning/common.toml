@@ -13,3 +13,16 @@
 
 [valuation]
 "nt_length_points" = { value = 4, min = 0, max = 5, kind = "judgment", desc = "Engine: total points in notrump count length from this length (0: none)" }
+
+[preempts]
+"weak_two.treatment" = { value = "modern", options = ["modern", "textbook", "no_side_four", "side_major_four"], kind = "switch", desc = "Weak two, 1st/2nd seat: modern (to 10, a side major only without the jack, the ace clause; read 1-4 in each side suit), textbook (4-9 a minor, no side four-card major, a good suit vulnerable), no_side_four (no side four-card suit but clubs; read 1-3), side_major_four (5+, a four-card side major allowed, never five)" }
+"weak_two.textbook_responses" = { value = false, kind = "switch", desc = "Responses to a weak two: textbook (2NT asks from 15, raise with four, no new-suit structure) instead of the probed modern ones" }
+"weak_two.feature_answers" = { value = "ace_king", options = ["ace_king", "any_honour"], kind = "switch", desc = "Feature answers to 2NT: ace_king (an ace or king, else a queen; 3NT AKQ), any_honour (8-10 with A, Kx or Qxx; 3NT a maximum without one; responder then places the game)" }
+"three_level.side_major_four" = { value = false, kind = "switch", desc = "Three-level preempts: a side major may be four cards (never five); off, three at most" }
+"three_level.six_four_minors" = { value = false, kind = "switch", desc = "Not vulnerable, 1st/2nd seat: six-four in the minors opens 3m" }
+"three_level.hcp_min" = { value = 4, min = 0, max = 8, kind = "agreement", desc = "Three-level preempt (and the 6-4 3m): HCP from" }
+"three_level.hcp_max" = { value = 9, min = 6, max = 12, kind = "agreement", desc = "Three-level preempt: HCP up to" }
+"three_level.six_four_hcp_max" = { value = 8, min = 6, max = 12, kind = "agreement", desc = "The 6-4 3m preempt: HCP up to" }
+"four_level.natural_minor" = { value = false, kind = "switch", desc = "4C/4D natural with eight (or seven and a void), 5C/5D with nine, a side major up to four; off, 5m with eight and side majors up to three" }
+"four_level.hcp_min" = { value = 4, min = 0, max = 8, kind = "agreement", desc = "Four- and five-level preempts: HCP from" }
+"four_level.hcp_max" = { value = 10, min = 6, max = 12, kind = "agreement", desc = "Four- and five-level preempts: HCP up to" }
