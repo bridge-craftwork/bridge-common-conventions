@@ -340,12 +340,11 @@ define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
 # "lack of sure tricks, and lack of good trumps"; then "we can make 1
 # or": either one is enough).
 define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A,C)) | (has(A,H), has(A,D)) | (has(A,H), has(A,C)) | (has(A,D), has(A,C))
-# Three of their trumps and a quick trick also double their five-level
+# Their trumps (below) and a quick trick also double their five-level
 # bid over my game, unless we have shown ten trumps in a major (Rick,
 # 2026-12-05, approving the expert doubling queue's item 1: the experts
 # double their bid over our game 58% of the time when it goes down,
-# Rusty 34%). Their fit is thin opposite three trumps, and the five
-# level is high. With ten trumps of ours the game was bid on shape (the
+# Rusty 34%). The five level is high. With ten trumps of ours the game was bid on shape (the
 # Law of Total Tricks), and their bid is the other half of a double fit
 # that often makes: BEN, holding the balance, made seven of ten such
 # five-level bids we doubled (2026-12-05, notes). Partner's floor after
@@ -355,7 +354,13 @@ define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A
 # game doubles.
 define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10
 define sac_sound = quick_tricks>=1, !ten_trumps, !lho.last_artificial
-define sac_trumps = they.strain>=3, sac_sound
+# Four of their trumps or a trump trick (an ace, a guarded king, Qxx,
+# Jxxx), not three of any kind: in the same study three trumps are set
+# little more often than one or two (experts 0.55 against 0.51-0.53),
+# while four (0.71) and a trump trick (0.64, two of them 0.90) predict
+# the set in every population (variant trick_or_known16).
+define sac_trump_trick = has(A,they.strain) | (has(K,they.strain), they.strain>=2) | (has(Q,they.strain), they.strain>=3) | (has(J,they.strain), they.strain>=4)
+define sac_trumps = they.strain>=4 | sac_trump_trick, sac_sound
 # Or the balance as the auction shows it: my HCP and partner's shown
 # floor make 16 or more (we.hcp.min), whatever my trumps, with the same
 # quick trick and no ten-card major fit. A double-dummy feature study
