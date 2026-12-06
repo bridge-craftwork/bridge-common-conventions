@@ -46,6 +46,11 @@
 "nmf.off_after_minor_rebid" = { value = false, kind = "switch", desc = "New Minor Forcing after opener's minor rebid (1m-1M-2m) is off: the new suit is natural" }
 "after_1c_1d.no_walsh_1nt" = { value = false, kind = "switch", desc = "1C-1D with Walsh on and a strong notrump: a four-card major up the line instead of the 1NT that may hold one" }
 "after_1m_1nt.two_nt_17_18" = { value = false, kind = "switch", desc = "1M-1NT-2NT: 17-18 with exactly five of the major, semi-balanced (and responder's answers), instead of 18-19 balanced" }
+"jump_shift.suit_points_min" = { value = 19, min = 16, max = 22, kind = "agreement", desc = "Opener's jump shift after a one-level response: suit points from" }
+"reverse.suit_points_min" = { value = 17, min = 15, max = 19, kind = "agreement", desc = "Opener's reverse: suit points from" }
+"new_suit.suit_points_max" = { value = 18, min = 15, max = 21, kind = "agreement", desc = "Opener's non-jump new suit (not a reverse): suit points up to" }
+"jump_rebid.suit_points_min" = { value = 16, min = 14, max = 18, kind = "agreement", desc = "Opener's jump rebid of his suit: suit points from" }
+"jump_rebid.suit_points_max" = { value = 18, min = 16, max = 21, kind = "agreement", desc = "Opener's jump rebid of his suit: suit points up to" }
 
 [responses]
 "two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
