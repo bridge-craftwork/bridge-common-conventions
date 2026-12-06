@@ -13,7 +13,7 @@ module exclusion "Exclusion Blackwood: a jump to five in a void asks for keycard
   convention  bidding_conventions/exclusion_blackwood
   needs  base
   skill  bidding_conventions/exclusion_blackwood
-  param  gstyle = general.style
+  param  exa = tuning.slam.exclusion.answers   # steps_1430; bba counted (0-3 keycards, any five-level bid asks)
   param  dopi   = bidding_conventions/dopi_ropi:dopi default false
   param  ropi   = bidding_conventions/dopi_ropi:ropi default false
 
@@ -28,11 +28,11 @@ module exclusion "Exclusion Blackwood: a jump to five in a void asks for keycard
 # A jump: the cheapest bid in v is at the four level or lower. In BBA's
 # style any five-level bid in v asks.
 define ex_jump(v) = (v is C, cheapest_rank(C) <= 20) | (v is D, cheapest_rank(D) <= 21) | (v is H, cheapest_rank(H) <= 22) | (v is S, cheapest_rank(S) <= 23)
-define ex_level(v) = ex_jump(v) | gstyle is bba
+define ex_level(v) = ex_jump(v) | exa is counted
 
 # The answer "no keycard" is at or below five of the trump suit: 1430's
 # second step, BBA's first.
-define ex_zero_room(v) = (gstyle is not bba, (v is C, trump is H | trump is S) | (v is D, trump is S)) | (gstyle is bba, (v is C, trump is not C) | (v is D, trump is H | trump is S) | (v is H, trump is S))
+define ex_zero_room(v) = (exa is steps_1430, (v is C, trump is H | trump is S) | (v is D, trump is S)) | (exa is counted, (v is C, trump is not C) | (v is D, trump is H | trump is S) | (v is H, trump is S))
 define ex_room(v) = keycards(trump) >= 3 | (keycards(trump) >= 2, ex_zero_room(v))
 
 define ex_values = slam_values | slam_values_limited
@@ -68,7 +68,7 @@ when we.trump is suit, !minor_given_way, !asked
 # Keycards outside the void suit: the trump king and the other three aces.
 define ex_keys(v) = keycards(trump) - has(A,v)
 
-when asked exclusion(v), rho.last = P, gstyle is not bba
+when asked exclusion(v), rho.last = P, exa is steps_1430
   5D  "1 or 4 keycards outside clubs"      shows ex_keys(v) in 1|4   artificial   when v is C
   5H  "0 or 3 keycards outside clubs"      shows ex_keys(v) in 0|3   artificial   when v is C
   5S  "2 keycards outside clubs, no {trump} queen"   shows ex_keys(v) = 2, !has(Q,trump)   artificial   when v is C
@@ -86,7 +86,7 @@ when asked exclusion(v), rho.last = P, gstyle is not bba
   6D  "2 keycards outside spades, no {trump} queen"   shows ex_keys(v) = 2, !has(Q,trump)   artificial   when v is S
   6H  "2 keycards outside spades and the {trump} queen"   shows ex_keys(v) = 2, has(Q,trump)   artificial   when v is S
 
-when asked exclusion(v), rho.last = P, gstyle is bba
+when asked exclusion(v), rho.last = P, exa is counted
   5D  "0 keycards outside clubs"      shows ex_keys(v) = 0   artificial   when v is C
   5H  "1 keycard outside clubs"       shows ex_keys(v) = 1   artificial   when v is C
   5S  "2 keycards outside clubs"      shows ex_keys(v) = 2   artificial   when v is C
@@ -108,15 +108,15 @@ when asked exclusion(v), rho.last = P, gstyle is bba
 # double or redouble the first step, pass the second; with two keycards
 # or more, partner's and mine make a slam, so bid it.
 when asked exclusion(v), dopi, rho_bid, rho.last <= 6S
-  X   "DOPI: first step"   shows ex_keys(v) in 1|4   artificial   when gstyle is not bba   priority 5
-  P   "DOPI: second step"  shows ex_keys(v) in 0|3   artificial   when gstyle is not bba   priority 5
-  X   "DOPI: no keycard"   shows ex_keys(v) = 0      artificial   when gstyle is bba       priority 5
-  P   "DOPI: one keycard"  shows ex_keys(v) = 1      artificial   when gstyle is bba       priority 5
+  X   "DOPI: first step"   shows ex_keys(v) in 1|4   artificial   when exa is steps_1430   priority 5
+  P   "DOPI: second step"  shows ex_keys(v) in 0|3   artificial   when exa is steps_1430   priority 5
+  X   "DOPI: no keycard"   shows ex_keys(v) = 0      artificial   when exa is counted       priority 5
+  P   "DOPI: one keycard"  shows ex_keys(v) = 1      artificial   when exa is counted       priority 5
 when asked exclusion(v), ropi, rho.last = X
-  XX  "ROPI: first step"   shows ex_keys(v) in 1|4   artificial   when gstyle is not bba   priority 5
-  P   "ROPI: second step"  shows ex_keys(v) in 0|3   artificial   when gstyle is not bba   priority 5
-  XX  "ROPI: no keycard"   shows ex_keys(v) = 0      artificial   when gstyle is bba       priority 5
-  P   "ROPI: one keycard"  shows ex_keys(v) = 1      artificial   when gstyle is bba       priority 5
+  XX  "ROPI: first step"   shows ex_keys(v) in 1|4   artificial   when exa is steps_1430   priority 5
+  P   "ROPI: second step"  shows ex_keys(v) in 0|3   artificial   when exa is steps_1430   priority 5
+  XX  "ROPI: no keycard"   shows ex_keys(v) = 0      artificial   when exa is counted       priority 5
+  P   "ROPI: one keycard"  shows ex_keys(v) = 1      artificial   when exa is counted       priority 5
 when asked exclusion(v), !rho.last = P
   6{trump}  "Small slam: two keycards outside the void"
       shows ex_keys(v) = 2
@@ -136,11 +136,11 @@ define ex_s4(v) = (v is C, partner.last = 5N) | (v is D, partner.last = 6C) | (v
 # double (redouble) is the first step and the pass the second.
 define ex_d1 = partner.last = X | partner.last = XX
 define ex_d2 = partner.last = P
-define ex_partner(v) = (gstyle is not bba, ex_s1(v) | ex_d1) + (gstyle is not bba, ex_s3(v) | ex_s4(v)) + (gstyle is not bba, ex_s3(v) | ex_s4(v)) + (gstyle is bba, ex_s2(v) | ex_d2) + (gstyle is bba, ex_s3(v)) + (gstyle is bba, ex_s3(v)) + (gstyle is bba, ex_s4(v)) + (gstyle is bba, ex_s4(v)) + (gstyle is bba, ex_s4(v))
+define ex_partner(v) = (exa is steps_1430, ex_s1(v) | ex_d1) + (exa is steps_1430, ex_s3(v) | ex_s4(v)) + (exa is steps_1430, ex_s3(v) | ex_s4(v)) + (exa is counted, ex_s2(v) | ex_d2) + (exa is counted, ex_s3(v)) + (exa is counted, ex_s3(v)) + (exa is counted, ex_s4(v)) + (exa is counted, ex_s4(v)) + (exa is counted, ex_s4(v))
 define ex_total(v) = keycards(trump) + ex_partner(v)
 
 # The trump queen: mine, or 1430's fourth step.
-define ex_queen(v) = has(Q,trump) | (gstyle is not bba, ex_s4(v))
+define ex_queen(v) = has(Q,trump) | (exa is steps_1430, ex_s4(v))
 
 when answered exclusion(v)
   7{trump}  "Grand slam"

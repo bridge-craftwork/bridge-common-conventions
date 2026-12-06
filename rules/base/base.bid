@@ -12,7 +12,8 @@ module base "Natural opening bids"
   skill  basic_bidding/major_suit_openings
   skill  basic_bidding/minor_suit_openings
   param  min_open = general.min_hcp_open default 12
-  param  style = general.style
+  param  tenc = tuning.openings.one_level.ten_count_clause   # true; standard false: the 10-HCP opening's controls clause, 10 HCP and a six-card suit pass
+  param  light3 = tuning.openings.third_seat.light_major   # true; gib false
   # 1m with a five-card major and a longer minor (off: open the major)
   param  may5 = minor_openings.may_hold_5_card_major default true
   # 2C is the strong opening (off: no 2C, a strong hand opens at one;
@@ -91,52 +92,52 @@ define controls_kept = controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D
 when opening
   1S  "Major opening: {mj12}+ spades"
       shows open_1s
-      when  style is standard, seat<=2 | mj34>=mj12
+      when  !tenc, seat<=2 | mj34>=mj12
   1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
       shows open_1s
-      when  style is standard, seat>=3, mj34<=mj12-1
+      when  !tenc, seat>=3, mj34<=mj12-1
   1H  "Major opening: {mj12}+ hearts"
       shows open_1h
-      when  style is standard, seat<=2 | mj34>=mj12
+      when  !tenc, seat<=2 | mj34>=mj12
   1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
       shows open_1h
-      when  style is standard, seat>=3, mj34<=mj12-1
+      when  !tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
       shows open_1d
-      when  style is standard
+      when  !tenc
   1C  "{c_len}+ clubs"
       shows open_1c
-      when  style is standard, d_len<=3
+      when  !tenc, d_len<=3
   1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c
-      when  style is standard, d_len>=4
+      when  !tenc, d_len>=4
   1S  "Major opening: {mj12}+ spades"
       shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
-      when  style is not standard, seat<=2 | mj34>=mj12
+      when  tenc, seat<=2 | mj34>=mj12
   1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
       shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
-      when  style is not standard, seat>=3, mj34<=mj12-1
+      when  tenc, seat>=3, mj34<=mj12-1
   1H  "Major opening: {mj12}+ hearts"
       shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
-      when  style is not standard, seat<=2 | mj34>=mj12
+      when  tenc, seat<=2 | mj34>=mj12
   1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
       shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
-      when  style is not standard, seat>=3, mj34<=mj12-1
+      when  tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
       shows open_1d, hcp>=11 | D<=5 | (H<=3, S<=3) | controls_kept
-      when  style is not standard
+      when  tenc
   1C  "{c_len}+ clubs"
       shows open_1c, hcp>=11 | C<=5
-      when  style is not standard, d_len<=3
+      when  tenc, d_len<=3
   1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c, hcp>=11 | C<=5
-      when  style is not standard, d_len>=4
+      when  tenc, d_len>=4
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
       priority -10
   P   "No opening bid"
       shows hcp=10, longest=6
-      when  style is not standard
+      when  tenc
       priority -10
 
 # Third seat may open light with a good four-card major, when the card
@@ -151,7 +152,7 @@ when opening
 # `general.third_fourth_light` opens it by the same rule (light_open).
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
-when opening, seat=3, style is not gib, mj34<=4
+when opening, seat=3, light3, mj34<=4
   1S  "Major opening: {mj34}+ good spades, 10-11 HCP"
       shows S>=mj34, hcp=10..11, quality(S)>=good
   1H  "Major opening: {mj34}+ good hearts, 10-11 HCP"

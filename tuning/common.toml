@@ -42,6 +42,10 @@
 "responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
 "responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
 "after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
+"impossible_2s.five_card_minor" = { value = false, kind = "switch", desc = "1H-1NT-2m-2S (Impossible 2S): five or more of the minor" }
+"nmf.off_after_minor_rebid" = { value = false, kind = "switch", desc = "New Minor Forcing after opener's minor rebid (1m-1M-2m) is off: the new suit is natural" }
+"after_1c_1d.no_walsh_1nt" = { value = false, kind = "switch", desc = "1C-1D with Walsh on and a strong notrump: a four-card major up the line instead of the 1NT that may hold one" }
+"after_1m_1nt.two_nt_17_18" = { value = false, kind = "switch", desc = "1M-1NT-2NT: 17-18 with exactly five of the major, semi-balanced (and responder's answers), instead of 18-19 balanced" }
 
 [responses]
 "two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
@@ -67,6 +71,21 @@
 "after_2nt.minor_slam_tries" = { value = true, kind = "switch", desc = "2NT-4C/4D: a slam try with a six-card minor (or five, unbalanced)" }
 "systems_on.after_own_opening" = { value = true, kind = "switch", desc = "The notrump system is on after our own notrump rebid once we opened (1x-1y-1NT), when partner named no suit" }
 "after_invite.pass_declined_major" = { value = true, kind = "switch", desc = "After opener declines a 3M invitation over 1NT, responder passes three of the major" }
+"transfers.spades_first_55" = { value = false, kind = "switch", desc = "With 5-5 in the majors over 1NT, transfer to spades first" }
+"transfers.completion_denies_four" = { value = false, kind = "switch", desc = "The plain completion of a Jacoby transfer denies four trumps (but a minimum 4-3-3-3); the other four-trump hands super-accept" }
+"transfers.splinters" = { value = false, kind = "switch", desc = "After the plain completion, responder's double jump is a splinter (six trumps, slam interest)" }
+"texas.over_3nt_opening" = { value = false, kind = "switch", desc = "Texas transfers over the 3NT opening" }
+"stayman.declined_invite_shows_spades" = { value = false, kind = "switch", desc = "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation" }
+"stayman.minor_try_continuations" = { value = false, kind = "switch", desc = "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)" }
 
 [slam]
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
+"over_3nt_opening.gerber" = { value = false, kind = "switch", desc = "3NT opening - 4C is Gerber (31 between the hands), not the club slam try" }
+"gerber.after_stayman_2d" = { value = true, kind = "switch", desc = "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)" }
+"exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
+
+[openings]
+"one_level.ten_count_clause" = { value = true, kind = "switch", desc = "A 10-HCP one-level opening with a long suit needs controls (or the other major short); 10 HCP and a six-card suit pass. Off: the textbook rule alone" }
+"third_seat.light_major" = { value = true, kind = "switch", desc = "Third seat may open 1M on a good four-card suit with 10-11 HCP" }
+"three_nt.no_five_major" = { value = false, kind = "switch", desc = "The balanced 3NT opening holds no five-card major (such hands open 2C)" }
+"strong_2c.natural_after_2nt" = { value = false, kind = "switch", desc = "2C-2M-2NT: responder's natural rebids (six of the major, a four-card suit, quantitative 4NT), systems off" }

@@ -41,7 +41,9 @@ module rebids "Opener's rebid"
   param  rkcb = bidding_conventions/roman_keycard default false
   param  nmf1 = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid answers 1m-1M-2m-new suit
-  param  nmfsys = general.system
+  param  no_w1n = tuning.rebids.after_1c_1d.no_walsh_1nt     # false; brill true: a four-card major up the line (strong notrump)
+  param  nt1718 = tuning.rebids.after_1m_1nt.two_nt_17_18     # false; brill true: 1M-1NT-2NT is 17-18 with five of the major
+  param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid    # false; brill true (as new-minor-forcing.bid)
   param  soloway = bidding_conventions/soloway default false   # soloway.bid answers its own jumps
 
 # A notrump jump reaches 3NT at most: the last bid is below 2NT, so the
@@ -141,10 +143,10 @@ after 1C (P) 1D (P) when !tw(C)
   # Brill; brill-gaps F17: 1C-P-1D-P with A65.KQJ2.Q5.9742, Brill's field
   # 1H 19 of 20; GIB's tree 1H too): a four-card major up the line.
   1N  "12-14 HCP, balanced, may hold a 4-card major"   shows balanced | shape 5-4-2-2, hcp=12..14
-      when  c1d is walsh, walsh, !weak_nt, nmfsys is not brill
+      when  c1d is walsh, walsh, !weak_nt, !no_w1n
       priority 2
   1N  "12-14 HCP, balanced, no four-card major"   shows balanced | shape 5-4-2-2, hcp=12..14, H<=3, S<=3
-      when  c1d is up_the_line | !walsh | nmfsys is brill
+      when  c1d is up_the_line | !walsh | no_w1n
       when  !weak_nt
       priority 2
   # With a weak notrump the same rebids show the hands above it, up to
@@ -248,12 +250,12 @@ after 1x (P) 1N (P)
       when  !jump_hcp
       priority -1
   2N  "18-19 HCP, balanced"                shows balanced, hcp=18..19
-      when  nmfsys is not brill | x is C | x is D
+      when  !nt1718 | x is C | x is D
   # The Brill card (Brill's /explain, 2026-12-02: "Invitational",
   # hcp 17-18 and exactly five in the major): five of the major and
   # 17-18, no singleton. Responder answers below (responder-rebids.bid).
   2N  "17-18 HCP, five {x}"                 shows x=5, hcp=17..18, semibalanced
-      when  nmfsys is brill, x is H | x is S
+      when  nt1718, x is H | x is S
   # 4-4-4-1 with 18+ and no suit to reverse into or jump in had no call
   # (Basic_Minor 78, AQJT.K765.AK72.Q: BBA 3NT).
   3N  "Game: 18+"   shows hcp>=18
@@ -417,27 +419,27 @@ after 1M (P) 1N (P) 2N (P) 3M (P)
 # 3♥ over 1♠, 10-12) and the 3♣ diamond bid. Brill's /explain: over 3♦
 # 3♥ is a minimum and 4♥ game; over 3♥ 4♠ is a minimum and 3♠ the
 # better hand (room for control bids); over 3♣ 3♦ is a minimum.
-after 1H (P) 1N (P) 2N (P) 3D (P) when nmfsys is brill
+after 1H (P) 1N (P) 2N (P) 3D (P) when nt1718
   3H  "Minimum: three-card fit agreed"     shows hcp<=17
       sets  trump=H
       priority 14                      # above the control bids (12)
   4H  "Game: the top of the 2NT rebid"     shows hcp>=18
       sets  trump=H
       priority 14                      # above the control bids (12)
-after 1S (P) 1N (P) 2N (P) 3H (P) when nmfsys is brill
+after 1S (P) 1N (P) 2N (P) 3H (P) when nt1718
   4S  "Minimum: game in the 5-3 fit"       shows hcp<=17
       sets  trump=S
       priority 14                      # above the control bids (12)
   3S  "The top of the 2NT rebid: slam interest"   shows hcp>=18
       sets  trump=S, forcing=game
       priority 14                      # above the control bids (12)
-after 1S (P) 1N (P) 2N (P) 3D (P) when nmfsys is brill
+after 1S (P) 1N (P) 2N (P) 3D (P) when nt1718
   4H  "Game in hearts: three or more"      shows H>=3
       sets  trump=H
       priority 14
   3N  "Game in notrump: at most two hearts"   shows H<=2
       priority 13
-after 1M (P) 1N (P) 2N (P) 3C (P) when nmfsys is brill
+after 1M (P) 1N (P) 2N (P) 3C (P) when nt1718
   3D  "Minimum: plays in diamonds"         shows hcp<=17
       priority 3
   3N  "The top of the 2NT rebid"           shows hcp>=18
@@ -1860,7 +1862,7 @@ when asked nt_invite, !partner.opened
 # responder's suit, forces one round (responder-rebids.bid). Opener
 # shows three of responder's suit first, then four of the new suit,
 # then no fit; a seventh card rebids the suit. Standard practice.
-after 1x (P) 1y (P) 2x (P) 2z (P) when z is not x, z is not y, cheapest_rank(y) <= 13, !(nmf1, nmfmr, nmfsys is not brill, x is C | x is D, y is H | y is S)
+after 1x (P) 1y (P) 2x (P) 2z (P) when z is not x, z is not y, cheapest_rank(y) <= 13, !(nmf1, nmfmr, !nmf_off, x is C | x is D, y is H | y is S)
   cheapest(y)  "Three-card support for {y}"   shows y>=3
       priority 3
   cheapest(z)  "Raise: 4+ {z}"                shows z>=4, y<=2

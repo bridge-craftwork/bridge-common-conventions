@@ -11,6 +11,8 @@ module stayman "Stayman"
   param  vs_double = bidding_conventions/jacoby_transfers:vs_double default false
   param  vs_2c = bidding_conventions/jacoby_transfers:vs_2c default false
   param  style = general.style
+  param  sp3 = tuning.notrump.stayman.declined_invite_shows_spades   # false; bba true
+  param  mtc = tuning.notrump.stayman.minor_try_continuations       # false; bba true: the continuations of the 3m and 4m slam tries
   param  jacoby = bidding_conventions/jacoby_transfers default true
   param  smolen = bidding_conventions/smolen default false
 
@@ -545,7 +547,7 @@ when asked spades_invite
 
 # BBA: after 2NT opener shows his four spades with 3S when he declines;
 # responder, who has them too, bids game with 9 (probed 2026-09-24).
-after 1N (P) 2C (P) 2H (P) 2N (P) 3S (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 2N (P) 3S (P) when sp3
   4S  "Game in the spade fit: the top of the invitation"  shows S>=4, hcp>=26-partner.hcp.max
   P   "Minimum: play 3S"                                  shows hcp<=25-partner.hcp.max
 
@@ -634,32 +636,32 @@ after 1N (P) 2C (P) 2S (P) 3D (P)
   3N  "To play"                      shows hcp>=15
 
 # Responder after opener's raise: game from 11 (half of the 11s pass).
-after 1N (P) 2C (P) 2D (P) 3C (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3C (P) 4C (P) when mtc
   5C  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
-after 1N (P) 2C (P) 2D (P) 3D (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3D (P) 4D (P) when mtc
   5D  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
-after 1N (P) 2C (P) 2H (P) 3C (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 3C (P) 4C (P) when mtc
   5C  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
-after 1N (P) 2C (P) 2H (P) 3D (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 3D (P) 4D (P) when mtc
   5D  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
-after 1N (P) 2C (P) 2S (P) 3C (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 3C (P) 4C (P) when mtc
   5C  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
-after 1N (P) 2C (P) 2S (P) 3D (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 3D (P) 4D (P) when mtc
   5D  "Game in the minor"  shows hcp>=11
   P   "Too weak for game"  shows hcp<=10
 
 # After opener's minimum: 3NT, or a quantitative 4NT with 15; over 4C
 # (five clubs) BBA bids its major (probes/stay-3m-resp-*.toml).
-after 1N (P) 2C (P) 2D (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2H (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3H (P) | 1N (P) 2C (P) 2S (P) 3D (P) 3H (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2H (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3H (P) | 1N (P) 2C (P) 2S (P) 3D (P) 3H (P) when mtc
   3N  "To play"                shows hcp>=9, hcp<=14
   4N  "Quantitative"           shows hcp>=15   sets ask=quant
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-after 1N (P) 2C (P) 2D (P) 3D (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 3D (P) 4C (P) when mtc
   4H  "Four hearts"  shows H>=4
   4S  "Four spades"  shows S>=4
 
@@ -667,57 +669,57 @@ after 1N (P) 2C (P) 2D (P) 3D (P) 4C (P) when style is bba
 # minor (five cards); responder bids the slam from 14
 # (probes/stay-4m-opener-*.toml, stay-4m-resp-*.toml; the slam decision
 # fits only ~70% on HCP, shape and controls).
-after 1N (P) 2C (P) 2D (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4C (P) when mtc
   4D  "Five diamonds, two clubs"   shows C<=2, D>=5   priority 1
   5C  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2D (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4D (P) when mtc
   5C  "Five clubs, two diamonds"   shows D<=2, C>=5   priority 1
   5D  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2D (P) 4C (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4C (P) 5C (P) when mtc
   6C  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2D (P) 4D (P) 5D (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4D (P) 5D (P) when mtc
   6D  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2D (P) 4C (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
   5C  "Game"            shows hcp<=13
-after 1N (P) 2C (P) 2D (P) 4D (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2D (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
   5D  "Game"            shows hcp<=13
-after 1N (P) 2C (P) 2H (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4C (P) when mtc
   4D  "Five diamonds, two clubs"   shows C<=2, D>=5   priority 1
   5C  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2H (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4D (P) when mtc
   5C  "Five clubs, two diamonds"   shows D<=2, C>=5   priority 1
   5D  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2H (P) 4C (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4C (P) 5C (P) when mtc
   6C  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2H (P) 4D (P) 5D (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4D (P) 5D (P) when mtc
   6D  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2H (P) 4C (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
   5C  "Game"            shows hcp<=13
-after 1N (P) 2C (P) 2H (P) 4D (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2H (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
   5D  "Game"            shows hcp<=13
-after 1N (P) 2C (P) 2S (P) 4C (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4C (P) when mtc
   4D  "Five diamonds, two clubs"   shows C<=2, D>=5   priority 1
   5C  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2S (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4D (P) when mtc
   5C  "Five clubs, two diamonds"   shows D<=2, C>=5   priority 1
   5D  "To play"                    shows hcp>=15
-after 1N (P) 2C (P) 2S (P) 4C (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4C (P) 5C (P) when mtc
   6C  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2S (P) 4D (P) 5D (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4D (P) 5D (P) when mtc
   6D  "Slam"            shows hcp>=14
   P   "Game is enough"  shows hcp<=13
-after 1N (P) 2C (P) 2S (P) 4C (P) 4D (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
   5C  "Game"            shows hcp<=13
-after 1N (P) 2C (P) 2S (P) 4D (P) 5C (P) when style is bba
+after 1N (P) 2C (P) 2S (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
   5D  "Game"            shows hcp<=13

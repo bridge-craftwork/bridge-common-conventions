@@ -49,15 +49,15 @@ module strong-openings "2♣ and 2NT openings"
   param  benjamin   = bidding_conventions/benjamin_2d default false
   # French 2♦ (openings/french-2d.bid) takes every 24+ hand: 2♣ stops at 23.
   param  french     = bidding_conventions/french_2d default false
-  param  style      = general.style
-  param  system     = general.system   # `brill`: the Brill card's treatments (3NT)
+  param  nf5        = tuning.openings.three_nt.no_five_major      # false; brill true: no five-card major (2C instead)
+  param  nat2n      = tuning.openings.strong_2c.natural_after_2nt  # false; bba true: 2C-2M-2NT, systems off
 
 when opening
   2N  "{two_nt_min}-{two_nt_max} HCP, balanced"
       shows hcp=two_nt_min..two_nt_max, balanced
   3N  "{three_nt_min}-{three_nt_max} HCP, balanced"
       shows hcp=three_nt_min..three_nt_max, balanced
-      shows S<=4 | system is not brill, H<=4 | system is not brill
+      shows S<=4 | !nf5, H<=4 | !nf5
       when  !gambling, !french
   # brill (the Brill card: 3NT 25-27): no five-card major in the 3NT
   # opening, which then opens 2C (below). Brill /explain, 2026-10-15,
@@ -66,7 +66,7 @@ when opening
   # Three ways in, written apart because one condition for all of them
   # cannot be read. Any of them is a 2♣ opening.
   2C  "Strong 2♣: {c_min}+ HCP"    alert
-      shows hcp>=c_min, !balanced | (system is not brill, hcp>=two_nt_max+1, hcp<=three_nt_min-1) | (system is brill, hcp>=two_nt_max+1, hcp<=three_nt_min-1 | S>=5 | H>=5) | hcp>=three_nt_max+1 | gambling   # the 3NT opening's range opens 3NT, unless 3NT is Gambling (brill: without a five-card major)
+      shows hcp>=c_min, !balanced | (!nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1) | (nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1 | S>=5 | H>=5) | hcp>=three_nt_max+1 | gambling   # the 3NT opening's range opens 3NT, unless 3NT is Gambling (brill: without a five-card major)
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=23
       sets  forcing=game, ask=strong_2c
@@ -272,7 +272,7 @@ after 2C (P) 2y (P) | 2C (P) 3y (P) when y is not D | partner.D>=5, y is not H |
 # That is BBA's treatment (`general.style = bba`). By default systems are
 # on over this 2NT (Rick, 2026-10-05; one-nt.bid, `systems on`): the 2NT
 # system of two-nt-responses.bid answers it, Stayman and transfers.
-after 2C (P) 2y (P) 2N (P) when y is H | y is S, y is not H | !bust_2h, style is bba
+after 2C (P) 2y (P) 2N (P) when y is H | y is S, y is not H | !bust_2h, nat2n
   3y  "Six or more {y}"      shows y>=6   sets trump=y
       priority 2                             # the fit first, before a side suit
   3S  "Four or more spades"                    shows S>=4
@@ -295,7 +295,7 @@ after 2C (P) 2y (P) 2N (P) when y is H | y is S, y is not H | !bust_2h, style is
 # for keycards at once: 30+ between us and a fit (BBA asks on almost
 # every hand after 2C P 2S P 2NT P 3S P, probes/strong2c-2S-2N-3S-opener.toml).
 # Without 1430 or 0314 on the card, game in the fit.
-after 2C (P) 2y (P) 2N (P) 3z (P) when y is H | y is S, z is H | z is S, z is not y, y is not H | !bust_2h, style is bba
+after 2C (P) 2y (P) 2N (P) 3z (P) when y is H | y is S, z is H | z is S, z is not y, y is not H | !bust_2h, nat2n
   4N  "Keycard ask in {z}: four-card support"  shows z>=4
       when  rkcb
       sets  trump=z, ask=keycards(z)
@@ -388,7 +388,7 @@ after 2C (P) 2D (P) 2y (P) 2N (P) when y is S | !kokish, y is H | y is S, !bust_
 # transfer and bid a quantitative 4NT, and the 5♣ that followed was
 # passed. The completion stays opener's own call (priority 0): these are
 # here so the 4m is read, and answered.
-after 2C (P) 2H (P) 2N (P) 3D (P) | 2C (P) 2S (P) 2N (P) 3H (P) when style is not bba, !bust_2h
+after 2C (P) 2H (P) 2N (P) 3D (P) | 2C (P) 2S (P) 2N (P) 3H (P) when !nat2n, !bust_2h
   4C  "Five or more clubs: slam interest, no fit"     shows C>=5
       sets  forcing=game
       priority -1
@@ -400,7 +400,7 @@ after 2C (P) 2H (P) 2N (P) 3D (P) | 2C (P) 2S (P) 2N (P) 3H (P) when style is no
 # with 30+ between us the keycard ask agrees it (0314 or 1430 as the
 # card and rkcb-1430.bid say); without RKCB, slam in the fit. No fit:
 # back to my major, which opener may pass or bid on over.
-after 2C (P) 2y (P) 2N (P) 3x (P) 4m (P) when y is H | y is S, x is D | y is S, x is H | y is H, m is C | m is D, style is not bba, !bust_2h
+after 2C (P) 2y (P) 2N (P) 3x (P) 4m (P) when y is H | y is S, x is D | y is S, x is H | y is H, m is C | m is D, !nat2n, !bust_2h
   4N  "Keycard ask in {m}: three or more {m}"   shows m>=3
       when  rkcb
       sets  trump=m, ask=keycards(m)

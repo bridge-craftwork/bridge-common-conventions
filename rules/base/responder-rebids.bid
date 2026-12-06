@@ -21,7 +21,8 @@ module responder-rebids "Responder's second call"
   skill  bidding_conventions/fourth_suit_forcing
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
-  param  nmfsys = general.system
+  param  nt1718 = tuning.rebids.after_1m_1nt.two_nt_17_18     # false; brill true (as rebids.bid)
+  param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid    # false; brill true (as new-minor-forcing.bid)
   param  fsf = bidding_conventions/fourth_suit_forcing default false
   # Tuning (tuning/common.toml; the profiles set what differs).
   param  minor7 = tuning.rebids.responder.raise_minor_on_7        # false; bba true
@@ -291,7 +292,7 @@ after 1m (P) 1y (P) 1N (P) when !tw(m), y is not m
 after 1x (P) 1y (P) 2x (P) when !tw(x)
   2z  "New suit: 4+ {z}, forcing"   shows z>=4, points>=11, y>=4
       when  z is not x, z is not y, cheapest_rank(z) < cheapest_rank(y)
-      when  !(nmf, nmfmr, nmfsys is not brill, x is C | x is D, y is H | y is S)   # NMF after a minor rebid: new-minor-forcing.bid
+      when  !(nmf, nmfmr, !nmf_off, x is C | x is D, y is H | y is S)   # NMF after a minor rebid: new-minor-forcing.bid
       sets  forcing=round
   2z  "Responder's reverse: 4+ {z}, 5+ {y}, game forcing"   shows z>=4, y>=5, points>=13
       when  z is not x, z is not y, cheapest_rank(z) > cheapest_rank(y)
@@ -406,7 +407,7 @@ after 1x (P) 1N (P) 3x (P)
   3N  "Game, no fit"                       shows points>=9, x<=1 | x is C | x is D
 after 1M (P) 1N (P) 3M (P)
   4M  "Game: 2+ {M}, 8+"                   shows M>=2, points>=8
-after 1x (P) 1N (P) 2N (P) when nmfsys is not brill | x is C | x is D
+after 1x (P) 1N (P) 2N (P) when !nt1718 | x is C | x is D
   P   "No game"                            shows points<=6
       priority -5
   3N  "Game: 7+"                           shows points>=7
@@ -415,7 +416,7 @@ after 1x (P) 1N (P) 2N (P) when nmfsys is not brill | x is C | x is D
 # call no rule reads too). Brill daily 2026-11-24 MP-strong b6: P 1S P
 # 1NT P 2NT P 3H (Brill's artificial three-card raise) P, and we passed
 # in 3H with 29 HCP.
-after 1M (P) 1N (P) 2N (P) when nmfsys is not brill
+after 1M (P) 1N (P) 2N (P) when !nt1718
   3M  "Three-card support, 10-12: game forcing, slam interest"
       shows M=3, points>=10
       sets  trump=M
@@ -437,7 +438,7 @@ after 1M (P) 1N (P) 2N (P) when nmfsys is not brill
 # points or less, as opposite 18-19 (at Brill's 9 HCP the passes lost
 # 90 IMPs of contract errors on 100,000 random deals, at 7 HCP still 50,
 # brill-conv), and the good raise takes 7+.
-after 1M (P) 1N (P) 2N (P) when nmfsys is brill
+after 1M (P) 1N (P) 2N (P) when nt1718
   P   "Minimum, at most two {M}"           shows points<=6, M<=2
       priority 2
   4M  "Game: three {M}, a minimum"         shows points<=6, M>=3
@@ -448,13 +449,13 @@ after 1M (P) 1N (P) 2N (P) when nmfsys is brill
   3C  "Six or more diamonds"  alert        shows D>=6, M<=2
       artificial
       priority 3
-after 1H (P) 1N (P) 2N (P) when nmfsys is brill
+after 1H (P) 1N (P) 2N (P) when nt1718
   3D  "Three hearts, 7-12: the good raise"  alert
       shows H=3, points>=7
       sets  trump=H, forcing=game
       artificial
       priority 3
-after 1S (P) 1N (P) 2N (P) when nmfsys is brill
+after 1S (P) 1N (P) 2N (P) when nt1718
   3H  "Three spades, 7-12: the good raise"  alert
       shows S=3, points>=7
       sets  trump=S, forcing=game
@@ -462,10 +463,10 @@ after 1S (P) 1N (P) 2N (P) when nmfsys is brill
       priority 3
   3D  "Five or more hearts"                shows H>=5, S<=2
       priority 2
-after 1M (P) 1N (P) 2N (P) 3C (P) 3D (P) when nmfsys is brill
+after 1M (P) 1N (P) 2N (P) 3C (P) 3D (P) when nt1718
   P   "Diamonds to play"                   shows D>=6
       priority 2
-after 1M (P) 1N (P) 2N (P) 3C (P) 3N (P) when nmfsys is brill
+after 1M (P) 1N (P) 2N (P) 3C (P) 3N (P) when nt1718
   P   "No further bid"
       priority 2
 

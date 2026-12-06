@@ -16,7 +16,7 @@ module new-minor-forcing "New Minor Forcing"
   param  twoway = bidding_conventions/two_way_nmf default false
   param  xyz = bidding_conventions/xyz default false
   param  mr0 = bidding_conventions/new_minor_forcing:after_minor_rebid default false
-  param  system = general.system   # `brill`: Brill plays 1C-1S-2C-2D natural (/explain), so not on the Brill card
+  param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid   # false; brill true: Brill plays 1C-1S-2C-2D natural (/explain)
 
 # Checkback, Roudi and two-way NMF each replace NMF when the card has
 # both (no PBS card does).
@@ -77,7 +77,7 @@ when answered nmf
 # a fit for opener's minor, or an unbid suit unstopped; balanced hands
 # with stoppers bid 3NT. Off on the Brill card, which follows Brill's
 # own system (Rick, 2026-11-28): Brill reads 1C-1S-2C-2D as natural.
-define mr = mr0, system is not brill
+define mr = mr0, !nmf_off
 after 1D (P) 1M (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
   3C  "New Minor Forcing: game forcing, asks for three-card support"  alert
       shows points>=13, M>=4, M>=5 | D>=3 | !stop(C) | (M is S, !stop(H)), M is S | S<=3   # four spades after 1H: the reverse

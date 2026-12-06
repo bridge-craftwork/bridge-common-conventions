@@ -9,7 +9,7 @@ module texas-transfers "Texas Transfers"
   param  tex1 = over_1nt default false
   param  tex2 = over_2nt default false
   param  o23 = bidding_conventions/jacoby_transfers:over_2c_3nt default true
-  param  system = general.system   # `brill`: Texas over the 3NT opening too
+  param  tex3n = tuning.notrump.texas.over_3nt_opening   # false; brill true
 
 # Texas shows a six-card major and one of two hands: game with no slam
 # interest (pass the completion), or slam values (keycard after it): 33 total
@@ -53,7 +53,7 @@ define texas_2nt = tex1 | tex2
 define auction texas_entry = systems 1N (*)   when tex1
   systems 2N (*)   when tex1 | tex2
   2C (*) 2D (*) 3N (P)   when o23, tex1 | tex2
-  3N (P)   when tex1, system is brill   # Brill's 25-27 3NT opening (Brill /explain 2026-12-02: "Texas after 3N-P-4D")
+  3N (P)   when tex1, tex3n   # Brill's 25-27 3NT opening (Brill /explain 2026-12-02: "Texas after 3N-P-4D")
 
 # The transferer holds the long trumps (six or more opposite two) and
 # counts his own points, HCP plus length, never support points (Rick,

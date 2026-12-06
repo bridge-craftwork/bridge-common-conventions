@@ -33,7 +33,9 @@ module gerber "Gerber: 4♣ asks for aces over partner's notrump"
   param  texas_4c = bidding_conventions/texas:bid_4c default false
   param  tu = bidding_conventions/texas:two_under default false   # 2-under Texas: 4C transfers
   param  style = general.style
-  param  system = general.system   # `brill`: the Brill card's treatments (over 3NT)
+  param  g3n = tuning.slam.over_3nt_opening.gerber    # false; brill true
+  param  g2c3n = tuning.slam.after_2c_3nt.gerber      # false; brill true (as over-3nt.bid)
+  param  gst = tuning.slam.gerber.after_stayman_2d    # true; bba false: 4C is the minor slam try
 
 # ── The ask ───────────────────────────────────────────────────────────
 # The hands that would bid 6NT directly (one-nt.bid, two-nt-responses.bid)
@@ -76,7 +78,7 @@ after nt2 when !tu
 # our default reads 4C as a club slam try (over-3nt.bid). Brill /explain,
 # 2026-10-15, after 3N P: "Gerber" `slammish`. Slam values: 31 between
 # the hands, as over-3nt.bid counts.
-after 3N (P) when system is brill
+after 3N (P) when g3n
   4C  "Gerber: how many aces?"  alert
       shows hcp>=31-partner.hcp.min
       sets  ask=gerber
@@ -87,7 +89,7 @@ after 3N (P) when system is brill
 # their overcall, 2♣ (2♥) P (P) 3NT, 2♣ P 2♦ (2♥) 3NT). Our default reads
 # 4♣ after 2♣–2♦–3NT as the club slam try, as over the 3NT opening
 # (over-3nt.bid), and has no rule after interference (notes, "Gaps").
-after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when system is brill
+after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when g2c3n
   4C  "Gerber: how many aces?"  alert
       shows hcp>=31-partner.hcp.min
       sets  ask=gerber
@@ -128,7 +130,7 @@ after 1N (2y) when y is not N, !texas_4c, !tu
 # agreed and clubs are not natural. The hands that bid 6NT there
 # (stayman.bid) check the aces first. The bba treatment keeps BBA's 4♣
 # minor slam try (stayman.bid).
-after 1N (P) 2C (P) 2D (P) when style is not bba
+after 1N (P) 2C (P) 2D (P) when gst
   4C  "Gerber: how many aces?"  alert
       shows balanced, points>=32-partner.hcp.min
       sets  ask=gerber
