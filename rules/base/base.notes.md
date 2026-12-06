@@ -187,9 +187,60 @@ Open_In_Fourth_13/14/Seat, errors against BBA -1185 -> -1152.
 ## Phase A: card fields read (2026-12-05)
 
 The one-level openings stop at `c_min-1` (`two_level.two_clubs.min_hcp`,
-22). The major and 1♦ minimum lengths are enum fields and stay literal;
-Natural-4CM's four-card majors and `min_length_3rd_4th` against the
-third-seat four-card major are Rick's to decide.
+22). The minimum lengths were enum fields and stayed literal; see the
+next section.
+
+## The minimum lengths read from the card (Rick, 2026-12-05)
+
+`major_openings.min_length_1st_2nd` / `min_length_3rd_4th` (4..5) and
+`minor_openings.one_club` / `one_diamond.min_length` (2..5) are numbers
+since card schema 3.2 (`migrations/3.1-to-3.2.toml`, `[retype]`). The
+openings read them: `maj_len(x)`, the seat's floor (1st/2nd or 3rd/4th),
+on 1♠ and 1♥; `short_maj(x)`, fewer cards than that floor, on 1♦ and 1♣
+(or a longer minor with `may5`); 1♦'s floor from `one_diamond.min_length`;
+the light opening's five-card major from `min_length_3rd_4th`. 1♣ has no
+floor of its own (it takes what 1♦ leaves) and does not read
+`one_club.min_length` (the alerts do). A 1♦ floor of 4 would leave 4-4-3-2
+hands with two clubs no opening: a card with it needs 1♣ "could be two",
+not built.
+
+Commit 1 changes no card at its defaults: the 342 scenarios (171,133
+boards), the 100k random deals (`--ew-set preempts.vul_one_honour=true`)
+and the 10k BEN match (against `sacdbl-8e91878-meanings`, every auction
+and explanation) identical. Natural-4CM (4 and 4) now opens four-card
+majors, as its card says (base.test). Measured with a twin of the pack
+that today's engine loads (the fields kept as enums, the rules reading
+int copies), since convention-card's `.bbsa` map still writes "5"; runs
+in `bcc-worktrees/minlen-runs/`.
+
+**Third seat** (Rick, 2026-12-05): the light four-card major (10-11 HCP,
+a good suit) opens only when `min_length_3rd_4th` is 4. At the default 5
+it is off, on every stock card but Natural-4CM. 342 scenarios: 310
+boards change (21GF-GIB 228, 21GF-DEFAULT 54, Precision 21,
+21GF-PolishTwoSuiters 7; `changed-h1-h2-by-card.txt`), errors verdict
++118.5 IMPs (halves +92.0 / +26.6). 100k random deals: 778 boards
+(21GF-GIB 393, 21GF-DEFAULT 385), verdict +331.1 IMPs (+0.43 a changed
+board; halves +127.2 / +204.0), distance from par +191 (+100 / +91). BEN
+(21GF-GIB, 10k): 69 boards, +90 IMPs (halves +44 / +46).
+
+**The default card at 4 in 3rd/4th, measured only** (Rick floated it;
+no default changed): 100k random deals, 21GF-DEFAULT with
+`min_length_3rd_4th=4` for one pair: NS -1,025.2 IMPs (2,292 boards;
+halves -142.4 / -882.7), EW -464.6 (2,357; halves -409.1 / -55.5), both
+halves losing each time; distance from par -718 and -337. The losses
+are the normal-strength four-card majors opened instead of a minor
+(1♣/1♦ -> 1♠/1♥): the responses still assume five (a raise on three
+cards), so the fits are seven-card ones. BEN (21GF-GIB at 4 against 5,
+10k): 449 boards, -209 IMPs (halves -128 / -81). Four-card majors in
+third seat lose until the raises read the opener's length.
+
+Not converted (derived numbers, a question for Rick): the raises and
+other responses that count on a five-card major (three-card support,
+`S + partner.S.min >= 8` already reads knowledge, but the raise rules'
+`S>=3` do not), the major rebid reading six, and 1♠ with 4-4 in the
+majors (Acol and most four-card-major styles open 1♥). The descriptions
+print `{mj12}` / `{d_len}`, so third and fourth seat show the 1st/2nd
+length where the two differ.
 
 ## Sources
 
@@ -204,6 +255,7 @@ third-seat four-card major are Rick's to decide.
   (bridge-classroom-bug-artifacts #94); 6NT as the reading of the answer
   is standard practice (a five-level suit accepts and offers a strain),
   not yet cited.
+- Minimum lengths from the card: Rick, 2026-12-05 (numeric fields; third seat follows `min_length_3rd_4th`); runs in `bcc-worktrees/minlen-runs/`.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB, Rick 2026-11-25: "The openings against GIB's tree".
 - Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
 - Light third- and fourth-seat openings (2026-12-03): Larry Cohen,
