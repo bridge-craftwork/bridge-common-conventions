@@ -34,7 +34,7 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
   param  drury   = bidding_conventions/drury default false
   param  rdrury  = bidding_conventions/drury:reverse default false
   param  tfr     = bidding_conventions/transfers_after_double default false
-  param  system  = general.system   # `brill`: the Brill card's treatments (Jordan 2NT)
+  param  jordan3 = tuning.competitive.jordan.three_trumps   # false; brill true
   param  jordan_min = vs_to_double.two_nt_raise_majors.range_min default 10   # Phase A, 2026-12-05
 
 # ── Jordan 2NT ───────────────────────────────────────────────────────
@@ -46,7 +46,7 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
       alert  artificial
       shows M>=4, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
-      when  system is not brill
+      when  !jordan3
       priority 2
   # brill (the Brill card): three trumps will do. Brill /explain,
   # 2026-10-15, "TruscottMajor, 10+ hcp": `(suitpoints('S') > 12 or hcp
@@ -55,7 +55,7 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
       alert  artificial
       shows M>=3, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
-      when  system is brill
+      when  jordan3
       priority 2
   3{M} "Preemptive raise: four or more {M}, up to 7"
       shows M>=4, tp(M)<=7

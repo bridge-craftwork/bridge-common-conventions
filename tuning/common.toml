@@ -1,0 +1,72 @@
+# Tuning: Rusty's private constants. Not card vocabulary; no stability promise.
+# A key is `tuning.<section>.<key>`. Attributes:
+#   value    the default: today's literal (int, bool, or an enum option)
+#   options  (enum) the values a profile may choose
+#   min/max  (int) bounds a profile or --set must respect
+#   kind     agreement | judgment | switch  (Phase A's kinds; `switch` is a
+#            yes/no or enum that replaced a `style is` block)
+#   desc     one line
+#   graduated  (instead of value) the card setting it became
+# Sections follow Phase A's PR groups: openings, responses, rebids,
+# competitive, doubles, majors, notrump, preempts, slam; `valuation` holds
+# the values the engine reads itself.
+
+[valuation]
+"nt_length_points" = { value = 4, min = 0, max = 5, kind = "judgment", desc = "Engine: total points in notrump count length from this length (0: none)" }
+
+[preempts]
+"weak_two.treatment" = { value = "modern", options = ["modern", "textbook", "no_side_four", "side_major_four"], kind = "switch", desc = "Weak two, 1st/2nd seat: modern (to 10, a side major only without the jack, the ace clause; read 1-4 in each side suit), textbook (4-9 a minor, no side four-card major, a good suit vulnerable), no_side_four (no side four-card suit but clubs; read 1-3), side_major_four (5+, a four-card side major allowed, never five)" }
+"weak_two.textbook_responses" = { value = false, kind = "switch", desc = "Responses to a weak two: textbook (2NT asks from 15, raise with four, no new-suit structure) instead of the probed modern ones" }
+"weak_two.feature_answers" = { value = "ace_king", options = ["ace_king", "any_honour"], kind = "switch", desc = "Feature answers to 2NT: ace_king (an ace or king, else a queen; 3NT AKQ), any_honour (8-10 with A, Kx or Qxx; 3NT a maximum without one; responder then places the game)" }
+"three_level.side_major_four" = { value = false, kind = "switch", desc = "Three-level preempts: a side major may be four cards (never five); off, three at most" }
+"three_level.six_four_minors" = { value = false, kind = "switch", desc = "Not vulnerable, 1st/2nd seat: six-four in the minors opens 3m" }
+"three_level.hcp_min" = { value = 4, min = 0, max = 8, kind = "agreement", desc = "Three-level preempt (and the 6-4 3m): HCP from" }
+"three_level.hcp_max" = { value = 9, min = 6, max = 12, kind = "agreement", desc = "Three-level preempt: HCP up to" }
+"three_level.six_four_hcp_max" = { value = 8, min = 6, max = 12, kind = "agreement", desc = "The 6-4 3m preempt: HCP up to" }
+"four_level.natural_minor" = { value = false, kind = "switch", desc = "4C/4D natural with eight (or seven and a void), 5C/5D with nine, a side major up to four; off, 5m with eight and side majors up to three" }
+"four_level.hcp_min" = { value = 4, min = 0, max = 8, kind = "agreement", desc = "Four- and five-level preempts: HCP from" }
+"four_level.hcp_max" = { value = 10, min = 6, max = 12, kind = "agreement", desc = "Four- and five-level preempts: HCP up to" }
+
+[rebids]
+"raise_on_hcp" = { value = false, kind = "switch", desc = "Opener's raise of a one-level response on HCP plus length (2y to 14, 3M 15-17, 4M 18, or 17 and 19 support points) instead of support points" }
+"jump_rebid_on_hcp" = { value = false, kind = "switch", desc = "Opener's jump rebid of his suit: 15-18 HCP instead of 16-18 suit points" }
+"after_1c_1d" = { value = "walsh", options = ["walsh", "up_the_line", "walsh_12_17"], kind = "switch", desc = "1C-1D rebids with Walsh on: walsh (1NT 12-14 may hold a four-card major), up_the_line (a four-card major first), walsh_12_17 (1NT 12-17 without both majors, 1H with both, a jump shift from 18 HCP)" }
+"after_1d_1m.nt_12_13" = { value = false, kind = "switch", desc = "1D-1M: balanced 1NT is 12-13 with four clubs (14 rebids 2C) instead of 12-14" }
+"major_game.seven_13" = { value = false, kind = "switch", desc = "Opener's 4M rebid with a six-card major: seven and 13+, or six and 19+ HCP, instead of 19+ total points" }
+"after_major_raise.on_hcp" = { value = false, kind = "switch", desc = "After 1M-2M: opener's pass, try and game, and responder's answer to the try, on HCP and shape instead of total and support points" }
+"after_overcall.spades_before_nt" = { value = false, kind = "switch", desc = "1x (overcall) 1H: four spades bid 1S before a 12-14 notrump rebid" }
+"after_1s_1nt.jump_shift_hearts_min" = { value = 19, min = 15, max = 22, kind = "agreement", desc = "1S-1NT-3H jump shift: suit points from" }
+"after_1m_1nt.jump_shift_minor_min" = { value = 19, min = 15, max = 22, kind = "agreement", desc = "1M-1NT-3m jump shift: suit points from" }
+"after_1m_1nt.jump_shift_priority" = { value = 0, min = -5, max = 5, kind = "switch", desc = "1M-1NT jump shifts: rank against the other rebids (1: ahead of a two-level rebid)" }
+"after_1s_1nt.majors_55_game" = { value = false, kind = "switch", desc = "1S-1NT-4H: five-five in the majors with 16+ HCP" }
+"responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
+"responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
+"after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
+
+[responses]
+"two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
+"raises_on_hcp" = { value = false, kind = "switch", desc = "Responder's major raises (2M, 4M, the fit-showing new suit, raising before a 2/1) on HCP and shape, tens counting nothing, instead of support points" }
+"limit_raise" = { value = "support_points", options = ["support_points", "four_trumps", "hcp_shape"], kind = "switch", desc = "1M-3M limit raise: support_points (11-12, or 10 with four and shortness), four_trumps (10-12 with four; three-card limit raises bid 1NT first), hcp_shape (three trumps 11-12 flat or 9-11 short, four trumps 9-10)" }
+"one_nt.weak_three_card_raise" = { value = true, kind = "switch", desc = "1M-1NT may hold a weak three-card raise (up to 7 support points, not by a passed hand)" }
+"single_raise.constructive_2_1" = { value = true, kind = "switch", desc = "On a 2/1 card the single raise with three trumps is constructive (8+ support points)" }
+"over_1s.two_hearts_on_10" = { value = false, kind = "switch", desc = "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough" }
+"soloway.hcp_16" = { value = false, kind = "switch", desc = "Soloway jump shifts: every type has 16+ HCP" }
+
+[competitive]
+"after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
+"after_double.splinters" = { value = false, kind = "switch", desc = "1M (X): double jumps in a new suit are splinters (four trumps, 10-15); 1H (X) 3S is no preempt" }
+"nt_overcall.semibalanced" = { value = false, kind = "switch", desc = "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one" }
+"cappelletti.hcp_10" = { value = false, kind = "switch", desc = "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18" }
+"jordan.three_trumps" = { value = false, kind = "switch", desc = "Jordan 2NT over their takeout double of 1M: three trumps will do" }
+
+[doubles]
+"penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
+
+[notrump]
+"super_accept.jump_minimum" = { value = false, kind = "switch", desc = "Over a Jacoby transfer the jump to three of the major is a minimum with four; maximums name a doubleton (cheapest level) or bid 2NT with 4-3-3-3" }
+"after_2nt.minor_slam_tries" = { value = true, kind = "switch", desc = "2NT-4C/4D: a slam try with a six-card minor (or five, unbalanced)" }
+"systems_on.after_own_opening" = { value = true, kind = "switch", desc = "The notrump system is on after our own notrump rebid once we opened (1x-1y-1NT), when partner named no suit" }
+"after_invite.pass_declined_major" = { value = true, kind = "switch", desc = "After opener declines a 3M invitation over 1NT, responder passes three of the major" }
+
+[slam]
+"after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }

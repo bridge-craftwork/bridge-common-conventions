@@ -21,6 +21,8 @@ module notrump-base "1NT opening and natural responses"
   param  systems_on = nt_overcalls.direct.systems_on default true
   param  vs_2c   = bidding_conventions/jacoby_transfers:vs_2c default false
   param  style   = general.style
+  param  so_own  = tuning.notrump.systems_on.after_own_opening    # true; bba false
+  param  pass3m  = tuning.notrump.after_invite.pass_declined_major # true; bba false
   param  five_major = notrump.one_nt.five_card_major default sometimes
   param  jacoby  = bidding_conventions/jacoby_transfers default true
   param  puppet_1nt = bidding_conventions/puppet_stayman:over_1nt default false
@@ -49,7 +51,7 @@ module notrump-base "1NT opening and natural responses"
 systems on when call = 1N | call = 2N, maybe shown.balanced, shown.second_longest.min <= 4
   !me.named(C), !me.named(D), !me.named(H), !me.named(S), !me.named(N)
   !partner.opened, !partner.named(N), !(lho.opened | rho.opened) | systems_on
-  (me.opened, style is not bba) | (!partner.named(C), !partner.named(D), !partner.named(H), !partner.named(S))
+  (me.opened, so_own) | (!partner.named(C), !partner.named(D), !partner.named(H), !partner.named(S))
 
 # The 1NT system's ways in (LANGUAGE.md §4, named auction patterns):
 # our 1NT where the system came on, RHO passing; with `nt1` also RHO's
@@ -372,7 +374,7 @@ when asked nt_invite
 # Responder after a decline in the fit: the invitation was answered.
 # (bba: over 3S responder bids game with the top of the invitation;
 # stayman.bid.)
-when answered nt_invite, partner.last=3H | partner.last=3S, style is not bba
+when answered nt_invite, partner.last=3H | partner.last=3S, pass3m
   P   "Partner declined: play three of the major"
 
 # Opener answers the quantitative 4NT: slam with 32 combined.

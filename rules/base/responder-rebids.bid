@@ -23,7 +23,10 @@ module responder-rebids "Responder's second call"
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
   param  nmfsys = general.system
   param  fsf = bidding_conventions/fourth_suit_forcing default false
-  param  style = general.style
+  # Tuning (tuning/common.toml; the profiles set what differs).
+  param  minor7 = tuning.rebids.responder.raise_minor_on_7        # false; bba true
+  param  tries_hcp = tuning.rebids.after_major_raise.on_hcp       # false; bba true (as rebids.bid)
+  param  nt_own_bid = tuning.rebids.responder.nt_game_after_own_bid  # false; bba true
   param  inverted = bidding_conventions/inverted_minors default false
   # Artificial calls after opener's 1NT rebid (checkback.bid, roudi.bid,
   # two-way-nmf.bid) switch off the natural calls they take.
@@ -101,7 +104,7 @@ after 1x (P) 1y (P) 2x (P) when !tw(x)
   3y  "Invitational: 6+ {y}, 11-12"        shows y>=6, points=11..12   sets ask=invite(y)
   3x  "Raise: 2+ {x}, 10-12"              shows x>=2, points=10..12   sets ask=invite(x)
   3x  "Raise: 3+ {x}, 7-9"  shows x>=3, points=7..9   sets ask=signoff
-      when  style is bba, x is C | x is D  # BBA raises opener's six-card minor on 7
+      when  minor7, x is C | x is D  # BBA raises opener's six-card minor on 7
   2N  "Invitational: 11-12"                shows points=11..12, x<=1, y<=5  sets ask=nt_invite
   # Opposite six, two is a fit: a doubleton in opener's major bids 4M,
   # not 3NT (Rick, 2026-10-02), as the 2NT invitation above already
@@ -653,16 +656,16 @@ after 1M (P) 3M (P) 3N (P)
 # ── After opener's invitation over a raise ───────────────────────────
 after 1M (P) 2M (P) 3M (P)
   4M  "Accepts: top of the raise"          shows tp(M)>=9
-      when  style is not bba
+      when  !tries_hcp
   P   "Declines"                           shows tp(M)<=8
-      when  style is not bba
+      when  !tries_hcp
   # BBA accepts with 10 HCP, or four trumps and a singleton; a flat 9
   # usually declines.
   4M  "Accepts: 10 HCP, or four trumps and a singleton"
       shows hcp>=10 | (M>=4, shortest<=1)
-      when  style is bba
+      when  tries_hcp
   P   "Declines"
-      when  style is bba
+      when  tries_hcp
       priority -5
 
 # ── After a two-over-one and opener's jump rebid (6+, 16-18) ─────────
@@ -1578,7 +1581,7 @@ after 1x (X) XX (1y) 2x (P) | 1x (X) XX (2y) 2x (P) | 1x (X) XX (1y) 3x (P) | 1x
 # a major (2026-09-28, NT_Ladder 426: 2C P 2S P 2NT P, where 2NT showed
 # two spades and six-card spades bid 3NT): game, or an invitation, in
 # the major instead.
-when partner.last=1N | partner.last=2N, me.has_bid | style is not bba, partner.balanced, !they.bid | lho.last=P, we.trump is none, !asked
+when partner.last=1N | partner.last=2N, me.has_bid | !nt_own_bid, partner.balanced, !they.bid | lho.last=P, we.trump is none, !asked
   3N  "Game in notrump"
       shows we.points.min >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -8
