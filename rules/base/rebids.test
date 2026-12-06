@@ -626,3 +626,14 @@ card    21GF-DEFAULT
 dealer  N
 N AKQ87.K6.T942.A5      | 1S P 3H P            | 4H | two hearts opposite the invitational jump shift's six
 N 84.AQ.AKT76.AK83      | 1D P 1H P 3C P 3H P  | 4H | two hearts opposite responder's six
+
+# Passes read as a minimum (the readings check, 2026-12-06): opener's
+# pass is read with no top where he had no stronger call. The calls
+# stay; these hands are the check's.
+card    21GF-DEFAULT
+scoring MP
+dealer  N
+vul     None
+N AKQ42.KQ95.K.K63        | 1S P P 2C              | P    | 19 HCP after their balancing 2C: no call fits (no double here), read with no top
+dealer  S
+S AKJ732.A3.96.A93        | 1S P P X 2S P 4S P     | P    | partner's 4S is game: pass with any hand

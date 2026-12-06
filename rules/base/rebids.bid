@@ -834,8 +834,14 @@ when asked signoff, !partner.opened
   # (GIB: 12-15 total points after 1♠ 1N 2♦ 2♠, 11-14 HCP after
   # 1♦ 1♥ 1♠ 1N; Rick 2026-11-25). A 16-18 hand the tries do not fit
   # still passes, by the fallback, which partner does not read.
+  # Only where the tries are there: not once partner's signoff is game,
+  # nor when they have bid, where the signoff is the Law's compete
+  # (total-tricks.bid) and opener passes it with any hand (the readings
+  # check, 2026-12-06: 16-20 HCP opposite 1♠ P P X 2♠ P 4♠, 2♣ P 4♣;
+  # rebids.notes.md, "Passes read as a minimum").
   P   "No further bid"
       shows suit_points<=15
+      when  !game_reached, !they.bid
       priority -5
   P   "No further bid"
       priority -6
@@ -1470,8 +1476,14 @@ after 1x (*) P (*) when they.bid
   # below, which partner does not read (BIDDING-MODEL 3.6). Not over a
   # double (1x P P (X) P): opener passes it with any strength, waiting for
   # partner's answer (GIB 12-22).
+  # Only in the reopening seat, 1x (1y) P (P), where opener's stronger
+  # hands have their calls (below). After their balancing bid (1x P P
+  # (1y)) or a second bid of theirs, opener has only the 18-19 notrump
+  # and the six-card rebid, and passes the rest (the readings check,
+  # 2026-12-06: 16-21 HCP read as at most 17; rebids.notes.md,
+  # "Passes read as a minimum").
   P   "No further bid"  shows hcp+length_points<=17  priority -10
-      when  !rho.last=X
+      when  rho.last=P
   P   "No further bid"  priority -11
 
 # ── They bought it and partner passed: opener reopens ────────────────

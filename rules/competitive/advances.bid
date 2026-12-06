@@ -194,11 +194,17 @@ after (1x) 1y (2z) | (1x) P (P) 1y (2z)
 #
 # `y is not x` throughout: their opening bid repeated by partner would
 # be a cue bid (Michaels), not an overcall.
-after (1x) 2y (*) | (1x) P (P) 2y (*) when y is not x
+after (1x) 2y (*) when y is not x
   # GIB: 10- total points (Rick 2026-11-25). Read only: advancer's bids
   # here are written only over some of RHO's calls, so a stronger hand
   # may still pass, by the unread fallback.
   P   "Not enough to advance"  shows hcp+length_points<=10  priority -10
+  P   "Not enough to advance"  priority -20
+# Over a balancing two-level overcall advancer has no bid at all (below),
+# so his pass says nothing beyond his first pass over the opening (the
+# readings check, 2026-12-06: 10-14 HCP read as at most 10 after
+# 1♠ P P 2♦; advances.notes.md, "Passes read as a minimum").
+after (1x) P (P) 2y (*) when y is not x
   P   "Not enough to advance"  priority -20
 
 # Advancer bids only while RHO has left him room: his pass, his double,
