@@ -1,7 +1,7 @@
 # Card settings: minor_openings. A setting's name is `minor_openings.<key>`.
 # The attributes are described in settings/README.md.
 
-"one_club.min_length"      = { kind = "enum", label = "1♣ min length", options = ["2", "3", "4", "5"], default = "3" }
+"one_club.min_length"      = { kind = "int", label = "1♣ min length", min = 2, max = 5, default = 3, desc = "The fewest cards a 1♣ opening holds (an enum of \"2\" to \"5\" before card schema 3.2)" }
 "one_club.unbalanced"      = { kind = "bool", label = "1♣ unbalanced" }
 "one_club.nf2"             = { kind = "bool", label = "1♣ NF2", choice = "minor_openings.one_club_forcing" }
 "one_club.nf1"             = { kind = "bool", label = "1♣ NF1", choice = "minor_openings.one_club_forcing" }
@@ -32,7 +32,7 @@
 "one_club.jump_raise_after_overcall.mixed" = { kind = "bool", label = "1♣ jump raise after overcall: mixed", level = 6, choice = "minor_openings.jump_raise_after_overcall" }
 "one_club.jump_raise_after_overcall.inv"   = { kind = "bool", label = "1♣ jump raise after overcall: invitational", level = 4, choice = "minor_openings.jump_raise_after_overcall" }
 "one_club.jump_raise_after_overcall.force" = { kind = "bool", label = "1♣ jump raise after overcall: forcing", level = 4, choice = "minor_openings.jump_raise_after_overcall" }
-"one_diamond.min_length"   = { kind = "enum", label = "1♦ min length", options = ["2", "3", "4", "5"], default = "3" }
+"one_diamond.min_length"   = { kind = "int", label = "1♦ min length", min = 2, max = 5, default = 3, desc = "The fewest cards a 1♦ opening holds (an enum of \"2\" to \"5\" before card schema 3.2)" }
 "one_diamond.unbalanced"   = { kind = "bool", label = "1♦ unbalanced" }
 "one_diamond.nf2_4432_only" = { kind = "bool", label = "1♦ NF2 (4-4-3-2 only)" }
 "one_diamond.same_as_1c"   = { kind = "bool", label = "1♦ responses same as over 1♣" }

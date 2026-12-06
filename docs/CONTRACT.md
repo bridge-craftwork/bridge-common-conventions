@@ -548,6 +548,15 @@ committed back to `main`.
   a minor step: a reader of 3.0 still reads a 3.1 card, keeping the setting
   it doesn't know, so `card_schema_version` stays 3. A card older than 3.0
   is taken to 3.0 first, then renamed.
+- `3.1-to-3.2.toml` gives settings another kind (`[retype]`: the setting,
+  its new `kind`, and `values`, every old value with the new value it
+  becomes). The name stays. The minimum suit lengths
+  (`major_openings.min_length_1st_2nd`, `min_length_3rd_4th`,
+  `minor_openings.one_club.min_length`, `one_diamond.min_length`) were
+  enums of digits and are now numbers, so the rules can read them. Also a
+  minor step: a reader converts a saved `"5"` to `5` when it loads a card,
+  and a reader of 3.1 still reads a 3.2 card (a number for an enum of
+  digits is the option it spells).
 - `lesson-sets.toml` is not a card schema step: its `[left]` table lists the
   IDs of the lesson sets that are no longer defined, each with its `name`,
   the collection it went `to`, its `lesson` there and what it `covers`. A
