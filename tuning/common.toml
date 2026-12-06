@@ -75,6 +75,8 @@
 "transfers.completion_denies_four" = { value = false, kind = "switch", desc = "The plain completion of a Jacoby transfer denies four trumps (but a minimum 4-3-3-3); the other four-trump hands super-accept" }
 "transfers.splinters" = { value = false, kind = "switch", desc = "After the plain completion, responder's double jump is a splinter (six trumps, slam interest)" }
 "texas.over_3nt_opening" = { value = false, kind = "switch", desc = "Texas transfers over the 3NT opening" }
+"stayman.declined_invite_shows_spades" = { value = false, kind = "switch", desc = "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation" }
+"stayman.minor_try_continuations" = { value = false, kind = "switch", desc = "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)" }
 
 [slam]
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
