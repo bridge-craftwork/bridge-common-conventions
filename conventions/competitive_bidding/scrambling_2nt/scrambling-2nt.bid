@@ -18,11 +18,13 @@ module scrambling-2nt "Scrambling 2NT"
   needs  takeout-double
   skill  competitive_bidding/scrambling_2nt
   convention  competitive_bidding/scrambling_2nt
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_scrambling_both_minors_hcp_max = tuning.doubles.scrambling_2nt.second_call.scrambling_both_minors.hcp_max   # 10
 
 after (1M) P (2M) X (P) | (1M) P (2M) P (P) X (P)
   2N  "Scrambling: both minors, pick one"
       alert  artificial
-      shows C>=4, D>=4, C<=5, D<=5, C+D>=8, hcp<=10, S<=3 | M is S, H<=3 | M is H
+      shows C>=4, D>=4, C<=5, D<=5, C+D>=8, hcp<=t_scrambling_both_minors_hcp_max, S<=3 | M is S, H<=3 | M is H
       sets  ask=scramble
       priority 1
 

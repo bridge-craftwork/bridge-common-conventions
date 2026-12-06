@@ -15,6 +15,21 @@ module stayman "Stayman"
   param  mtc = tuning.notrump.stayman.minor_try_continuations       # false; bba true: the continuations of the 3m and 4m slam tries
   param  jacoby = bidding_conventions/jacoby_transfers default true
   param  smolen = bidding_conventions/smolen default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_hcp_max = tuning.notrump.stayman.later.band.hcp_max   # 13
+  param  t_fit_suit_open_17_total_points_min = tuning.notrump.stayman.later.fit_suit_open_17.total_points_min   # 17
+  param  t_fit_suit_open_total_points_min = tuning.notrump.stayman.later.fit_suit_open.total_points_min   # 16
+  param  t_heart_fit_9_hcp_min = tuning.notrump.stayman.heart_fit_9.hcp_min   # 9
+  param  t_heart_fit_hcp_min = tuning.notrump.stayman.heart_fit.hcp_min   # 10
+  param  t_invitational_heart_fit_8_hcp_min = tuning.notrump.stayman.invitational_heart_fit_8.hcp_min   # 8
+  param  t_invitational_heart_fit_hcp_min = tuning.notrump.stayman.invitational_heart_fit.hcp_min   # 7
+  param  t_minor_hcp_min = tuning.notrump.stayman.later.minor.hcp_min   # 11
+  param  t_natural_hcp_max = tuning.notrump.stayman.natural.hcp_max   # 17
+  param  t_natural_total_points_min = tuning.notrump.stayman.natural.total_points_min   # 13
+  param  t_quantitative_hcp_min = tuning.notrump.stayman.later.quantitative.hcp_min   # 15
+  param  t_slam_values_wasted_working_hcp_max = tuning.notrump.stayman.later.slam_values_wasted.working_hcp_max   # 14
+  param  t_stayman_invitational_major_hcp_min = tuning.notrump.stayman.second_call.stayman_invitational_major.hcp_min   # 7
+  param  t_values_hcp_min = tuning.notrump.stayman.values.hcp_min   # 12
 
 after nt1 when !they.bid | systems_on
   2C  "Stayman: asks for a 4-card major"  alert
@@ -47,7 +62,7 @@ after nt1 when !they.bid | systems_on
   # HCP with five, probes/nt-van-5m-resp.toml). Below the 4-card-major
   # rule, which partner reads 2♣ by: the answer is the same.
   2C  "Stayman: invitational with a five-card major"  alert
-      shows H>=5 | S>=5, strength=invite, hcp>=7
+      shows H>=5 | S>=5, strength=invite, hcp>=t_stayman_invitational_major_hcp_min
       when  !jacoby, style is not bba
       sets  forcing=round, ask=majors
       artificial
@@ -269,11 +284,11 @@ when answered majors
   # two tens; with three of opener's major, 7 without a ten passes. IMPs:
   # 3NT from 9 with a ten or a singleton; 7 with three of the major and
   # at most one ten passes. Held-out: 91-97%.
-  3N  "Game, no heart fit"  shows H<=3, hcp>=10 | (hcp=9, tens>=2), strength<=game   sets ask=choice
+  3N  "Game, no heart fit"  shows H<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=2), strength<=game   sets ask=choice
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  2N  "Invitational, no heart fit"  shows H<=3, hcp>=7, hcp<=9, hcp<=8 | tens<=1, H<=2 | hcp>=8 | tens>=1
+  2N  "Invitational, no heart fit"  shows H<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | tens<=1, H<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=1
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       sets  ask=nt_invite
@@ -282,11 +297,11 @@ when answered majors
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  3N  "Game, no heart fit"  shows H<=3, hcp>=10 | (hcp=9, tens>=1 | shortest<=1), strength<=game   sets ask=choice
+  3N  "Game, no heart fit"  shows H<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=1 | shortest<=1), strength<=game   sets ask=choice
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  2N  "Invitational, no heart fit"  shows H<=3, hcp>=7, hcp<=9, hcp<=8 | (tens=0, shortest>=2), H<=2 | hcp>=8 | tens>=2
+  2N  "Invitational, no heart fit"  shows H<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | (tens=0, shortest>=2), H<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=2
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       sets  ask=nt_invite
@@ -295,11 +310,11 @@ when answered majors
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  3N  "Game, no spade fit"  shows S<=3, hcp>=10 | (hcp=9, tens>=2), strength<=game   sets ask=choice
+  3N  "Game, no spade fit"  shows S<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=2), strength<=game   sets ask=choice
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  2N  "Invitational, no spade fit"  shows S<=3, hcp>=7, hcp<=9, hcp<=8 | tens<=1, S<=2 | hcp>=8 | tens>=1
+  2N  "Invitational, no spade fit"  shows S<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | tens<=1, S<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=1
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       sets  ask=nt_invite
@@ -308,11 +323,11 @@ when answered majors
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  3N  "Game, no spade fit"  shows S<=3, hcp>=10 | (hcp=9, tens>=1 | shortest<=1), strength<=game   sets ask=choice
+  3N  "Game, no spade fit"  shows S<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=1 | shortest<=1), strength<=game   sets ask=choice
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority -1
-  2N  "Invitational, no spade fit"  shows S<=3, hcp>=7, hcp<=9, hcp<=8 | (tens=0, shortest>=2), S<=2 | hcp>=8 | tens>=2
+  2N  "Invitational, no spade fit"  shows S<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | (tens=0, shortest>=2), S<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=2
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       sets  ask=nt_invite
@@ -364,22 +379,22 @@ when answered majors
   # minor, 3m rather than 3NT. After 2D: 3m from 9 HCP without a diamond
   # stopper, from 12 with one (3NT and 2NT below that, by the counts).
   # After a major that does not fit: 3m from 10, whatever the stoppers.
-  3C  "Game values, five or more clubs"  shows C>=5, C>=D, (hcp>=9, !stop(D) | C>=6) | hcp>=12
+  3C  "Game values, five or more clubs"  shows C>=5, C>=D, (hcp>=t_heart_fit_9_hcp_min, !stop(D) | C>=6) | hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
-  3D  "Game values, five or more diamonds"  shows D>=5, D>C, (hcp>=9, !stop(D) | D>=6) | hcp>=12
+  3D  "Game values, five or more diamonds"  shows D>=5, D>C, (hcp>=t_heart_fit_9_hcp_min, !stop(D) | D>=6) | hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
-  3C  "Game values, five or more clubs, no heart fit"  shows C>=5, C>=D, H<=3, hcp>=10 | (C>=6, hcp>=9)
+  3C  "Game values, five or more clubs, no heart fit"  shows C>=5, C>=D, H<=3, hcp>=t_heart_fit_hcp_min | (C>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
-  3D  "Game values, five or more diamonds, no heart fit"  shows D>=5, D>C, H<=3, hcp>=10 | (D>=6, hcp>=9)
+  3D  "Game values, five or more diamonds, no heart fit"  shows D>=5, D>C, H<=3, hcp>=t_heart_fit_hcp_min | (D>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
-  3C  "Game values, five or more clubs, no spade fit"  shows C>=5, C>=D, S<=3, hcp>=10 | (C>=6, hcp>=9)
+  3C  "Game values, five or more clubs, no spade fit"  shows C>=5, C>=D, S<=3, hcp>=t_heart_fit_hcp_min | (C>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
-  3D  "Game values, five or more diamonds, no spade fit"  shows D>=5, D>C, S<=3, hcp>=10 | (D>=6, hcp>=9)
+  3D  "Game values, five or more diamonds, no spade fit"  shows D>=5, D>C, S<=3, hcp>=t_heart_fit_hcp_min | (D>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
 
@@ -407,11 +422,11 @@ when answered majors
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=12
+  4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=12
+  4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
@@ -423,11 +438,11 @@ when answered majors
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=12
+  4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=12
+  4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
@@ -439,11 +454,11 @@ when answered majors
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=12
+  4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=12
+  4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
@@ -455,10 +470,10 @@ when answered majors
   # on random deals against 3NT, 4NT and 6NT: kept at the standard
   # value as a follow-up problem for the higher levels (Rick,
   # 2026-11-28; notes). Opener's answers are BBA's (below), every style.
-  3C  "Natural: five or more clubs, game forcing"  shows C>=5, C>=D, points>=13, hcp<=17, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+  3C  "Natural: five or more clubs, game forcing"  shows C>=5, C>=D, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
       when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
       sets  forcing=game
-  3D  "Natural: five or more diamonds, game forcing"  shows D>=5, D>C, points>=13, hcp<=17, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+  3D  "Natural: five or more diamonds, game forcing"  shows D>=5, D>C, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
       when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
       sets  forcing=game
   # Opposite four of a major, three of the other major is a forcing raise
@@ -479,25 +494,25 @@ when answered majors
       artificial
       priority 1
   4C  "Splinter: four hearts, at most one club, slam interest"  alert
-      shows H>=4, C<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=10
+      shows H>=4, C<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
       when  partner.H>=4, partner.hcp.max<=17, style is not bba
       sets  trump=H, forcing=game
       artificial
       priority 2
   4D  "Splinter: four hearts, at most one diamond, slam interest"  alert
-      shows H>=4, D<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=10
+      shows H>=4, D<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
       when  partner.H>=4, partner.hcp.max<=17, style is not bba
       sets  trump=H, forcing=game
       artificial
       priority 2
   4C  "Splinter: four spades, at most one club, slam interest"  alert
-      shows S>=4, C<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=10
+      shows S>=4, C<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
       when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
       sets  trump=S, forcing=game
       artificial
       priority 2
   4D  "Splinter: four spades, at most one diamond, slam interest"  alert
-      shows S>=4, D<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=10
+      shows S>=4, D<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
       when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
       sets  trump=S, forcing=game
       artificial
@@ -521,12 +536,12 @@ after 1N (P) 2C (P) 2S (P) 3H (P) | 2N (P) 3C (P) 3S (P) 3H (P)
 # Opener over the splinter: game with values wasted opposite the
 # shortness; with working values, a control bid, never 4NT (as above).
 after 1N (P) 2C (P) 2H (P) 4y (P) when y is C | y is D
-  4H  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
+  4H  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       priority 1
   4H  "Game: no control bid to make"
       priority -5
 after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D
-  4S  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=14
+  4S  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       priority 1
   4S  "Game: no control bid to make"
       priority -5
@@ -599,67 +614,67 @@ after 1N (2C) X (P) when vs_2c
 # with four diamonds, and after 2S 3H with a flat 4-3-3-3 (responder has
 # four hearts).
 after 1N (P) 2C (P) 2D (P) 3C (P)
-  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=17   priority 3
-  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H))   priority 2
-  4C  "Fit, a flat minimum"          shows C>=4, shortest>=3, points<=15   priority 2
-  3D  "Minimum, no club fit"         shows C<=3, points<=15   priority 1
+  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=t_fit_suit_open_17_total_points_min   priority 3
+  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=t_fit_suit_open_total_points_min), !stop(D) | (S=2, !stop(S)) | (H=2, !stop(H))   priority 2
+  4C  "Fit, a flat minimum"          shows C>=4, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
+  3D  "Minimum, no club fit"         shows C<=3, points<=t_fit_suit_open_total_points_min-1   priority 1
   3N  "To play"                      shows hcp>=15
 after 1N (P) 2C (P) 2D (P) 3D (P)
-  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=17   priority 3
+  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C) | (S=2, !stop(S)) | (H=2, !stop(H)), points>=t_fit_suit_open_17_total_points_min   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C) | (S=2, !stop(S)) | (H=2, !stop(H))   priority 2
-  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=15   priority 2
-  4C  "Minimum, five clubs"          shows D<=2, C>=5, points<=15   priority 1
+  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
+  4C  "Minimum, five clubs"          shows D<=2, C>=5, points<=t_fit_suit_open_total_points_min-1   priority 1
   3N  "To play"                      shows hcp>=15
 after 1N (P) 2C (P) 2H (P) 3C (P)
-  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=17   priority 3
-  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D)   priority 2
-  4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=15   priority 2
-  3D  "Minimum, four diamonds"       shows D>=4, points<=15   priority 1
+  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=t_fit_suit_open_17_total_points_min   priority 3
+  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=t_fit_suit_open_total_points_min), !stop(D)   priority 2
+  4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
+  3D  "Minimum, four diamonds"       shows D>=4, points<=t_fit_suit_open_total_points_min-1   priority 1
   3N  "To play"                      shows hcp>=15
 after 1N (P) 2C (P) 2H (P) 3D (P)
-  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=17   priority 3
+  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=t_fit_suit_open_17_total_points_min   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C)   priority 2
-  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=15   priority 2
+  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
   3N  "To play"                      shows hcp>=15
 after 1N (P) 2C (P) 2S (P) 3C (P)
-  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=17   priority 3
-  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=16), !stop(D)   priority 2
-  4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=15   priority 2
-  3D  "Minimum, four diamonds"       shows D>=4, points<=15   priority 1
-  3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=15   priority 3
+  5C  "Fit, a suit open, a maximum"  shows C>=4, !stop(D), points>=t_fit_suit_open_17_total_points_min   priority 3
+  4C  "Fit, a suit open"             shows C>=4 | (C=3, points>=t_fit_suit_open_total_points_min), !stop(D)   priority 2
+  4C  "Fit, a flat minimum"          shows C>=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
+  3D  "Minimum, four diamonds"       shows D>=4, points<=t_fit_suit_open_total_points_min-1   priority 1
+  3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 3
   3N  "To play"                      shows hcp>=15
 after 1N (P) 2C (P) 2S (P) 3D (P)
-  3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=15   priority 3
-  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=17   priority 3
+  3H  "Minimum, flat, three hearts"  shows H=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 3
+  5D  "Fit, a suit open, a maximum"  shows D>=3, !stop(C), points>=t_fit_suit_open_17_total_points_min   priority 3
   4D  "Fit, a suit open"             shows D>=4 | D=3, !stop(C)   priority 2
-  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=15   priority 2
+  4D  "Fit, a flat minimum"          shows D>=3, shortest>=3, points<=t_fit_suit_open_total_points_min-1   priority 2
   3N  "To play"                      shows hcp>=15
 
 # Responder after opener's raise: game from 11 (half of the 11s pass).
 after 1N (P) 2C (P) 2D (P) 3C (P) 4C (P) when mtc
-  5C  "Game in the minor"  shows hcp>=11
+  5C  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 after 1N (P) 2C (P) 2D (P) 3D (P) 4D (P) when mtc
-  5D  "Game in the minor"  shows hcp>=11
+  5D  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 after 1N (P) 2C (P) 2H (P) 3C (P) 4C (P) when mtc
-  5C  "Game in the minor"  shows hcp>=11
+  5C  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 after 1N (P) 2C (P) 2H (P) 3D (P) 4D (P) when mtc
-  5D  "Game in the minor"  shows hcp>=11
+  5D  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 after 1N (P) 2C (P) 2S (P) 3C (P) 4C (P) when mtc
-  5C  "Game in the minor"  shows hcp>=11
+  5C  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 after 1N (P) 2C (P) 2S (P) 3D (P) 4D (P) when mtc
-  5D  "Game in the minor"  shows hcp>=11
+  5D  "Game in the minor"  shows hcp>=t_minor_hcp_min
   P   "Too weak for game"  shows hcp<=10
 
 # After opener's minimum: 3NT, or a quantitative 4NT with 15; over 4C
 # (five clubs) BBA bids its major (probes/stay-3m-resp-*.toml).
 after 1N (P) 2C (P) 2D (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2H (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3D (P) | 1N (P) 2C (P) 2S (P) 3C (P) 3H (P) | 1N (P) 2C (P) 2S (P) 3D (P) 3H (P) when mtc
   3N  "To play"                shows hcp>=9, hcp<=14
-  4N  "Quantitative"           shows hcp>=15   sets ask=quant
+  4N  "Quantitative"           shows hcp>=t_quantitative_hcp_min   sets ask=quant
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
 after 1N (P) 2C (P) 2D (P) 3D (P) 4C (P) when mtc
   4H  "Four hearts"  shows H>=4
@@ -683,10 +698,10 @@ after 1N (P) 2C (P) 2D (P) 4D (P) 5D (P) when mtc
   P   "Game is enough"  shows hcp<=13
 after 1N (P) 2C (P) 2D (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
-  5C  "Game"            shows hcp<=13
+  5C  "Game"            shows hcp<=t_band_hcp_max
 after 1N (P) 2C (P) 2D (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
-  5D  "Game"            shows hcp<=13
+  5D  "Game"            shows hcp<=t_band_hcp_max
 after 1N (P) 2C (P) 2H (P) 4C (P) when mtc
   4D  "Five diamonds, two clubs"   shows C<=2, D>=5   priority 1
   5C  "To play"                    shows hcp>=15
@@ -701,10 +716,10 @@ after 1N (P) 2C (P) 2H (P) 4D (P) 5D (P) when mtc
   P   "Game is enough"  shows hcp<=13
 after 1N (P) 2C (P) 2H (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
-  5C  "Game"            shows hcp<=13
+  5C  "Game"            shows hcp<=t_band_hcp_max
 after 1N (P) 2C (P) 2H (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
-  5D  "Game"            shows hcp<=13
+  5D  "Game"            shows hcp<=t_band_hcp_max
 after 1N (P) 2C (P) 2S (P) 4C (P) when mtc
   4D  "Five diamonds, two clubs"   shows C<=2, D>=5   priority 1
   5C  "To play"                    shows hcp>=15
@@ -719,7 +734,7 @@ after 1N (P) 2C (P) 2S (P) 4D (P) 5D (P) when mtc
   P   "Game is enough"  shows hcp<=13
 after 1N (P) 2C (P) 2S (P) 4C (P) 4D (P) when mtc
   6C  "Slam"            shows hcp>=14
-  5C  "Game"            shows hcp<=13
+  5C  "Game"            shows hcp<=t_band_hcp_max
 after 1N (P) 2C (P) 2S (P) 4D (P) 5C (P) when mtc
   6D  "Slam"            shows hcp>=14
-  5D  "Game"            shows hcp<=13
+  5D  "Game"            shows hcp<=t_band_hcp_max

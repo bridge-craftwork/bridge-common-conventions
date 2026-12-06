@@ -122,6 +122,50 @@
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
+"responsive_doubles.second_call.responsive_both_majors.points_min" = { value = 10, kind = "agreement", desc = "X: Responsive: both majors, 10+ total points" }
+"responsive_doubles.second_call.responsive_both_majors_6.points_min" = { value = 6, kind = "agreement", desc = "X: Responsive: both majors, 6+ total points" }
+"responsive_doubles.second_call.responsive_both_majors_8.points_min" = { value = 8, kind = "agreement", desc = "X: Responsive: both majors, 8+ total points" }
+"responsive_doubles.second_call.responsive_unbid_suits.points_min" = { value = 11, kind = "agreement", desc = "X: Responsive: the two unbid suits, 8+ total points" }
+"scrambling_2nt.second_call.scrambling_both_minors.hcp_max" = { value = 10, kind = "agreement", desc = "2N: Scrambling: both minors, pick one" }
+"snapdragon.rebid.fit.points_min" = { value = 15, kind = "agreement", desc = "jump(C): Fit for clubs and 15+" }
+"snapdragon.second_call.snapdragon_tolerance.hcp_min" = { value = 8, kind = "agreement", desc = "X: Snapdragon: five or more clubs, tolerance for {y}, 8+" }
+"support_doubles.band.total_points_min" = { value = 12, kind = "agreement", desc = "jump(M): Five or more {M}, 10-11, invitational" }
+"support_doubles.invitational.total_points_min" = { value = 10, kind = "agreement", desc = "cheapest(M): Five or more {M}, minimum" }
+"support_doubles.stopper.hcp_min" = { value = 18, kind = "agreement", desc = "jump(N): 18-19 balanced with a stopper in {z}" }
+"support_doubles.stopper.total_points_min" = { value = 13, kind = "agreement", desc = "2N: Four {M}, 11-12, a stopper in {z}, invitational" }
+"support_doubles.stopper_20.hcp_min" = { value = 20, kind = "agreement", desc = "jump(N): 18-19 balanced with a stopper in {z}" }
+"support_doubles.stopper_6.total_points_min" = { value = 6, kind = "agreement", desc = "1N: Four {M}, 6-10 balanced with a stopper in {z}" }
+"support_doubles.stopper_invitational.total_points_min" = { value = 11, kind = "agreement", desc = "1N: Four {M}, 6-10 balanced with a stopper in {z}" }
+"takeout.direct.takeout_limit_raise.hcp_min" = { value = 16, kind = "agreement", desc = "X: Takeout of their limit raise: the other major, the minors, 13+ HCP" }
+"takeout.direct.takeout_raise_short.hcp_min" = { value = 13, kind = "agreement", desc = "X: Takeout of their raise: short in {x}, the unbid suits, 13+ HCP" }
+"takeout.direct.takeout_unbid_suits.points_min" = { value = 12, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 18+" }
+"takeout.direct.takeout_unbid_suits_13.points_min" = { value = 13, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 18+" }
+"takeout.rebid.band.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(C): 16+ and five clubs" }
+"takeout.rebid.spade_suit.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and a five-card spade suit" }
+"takeout.rebid.strong_raise_support.hcp_min" = { value = 20, kind = "agreement", desc = "3y: Strong raise: three-card support, 20+" }
+"takeout.rebid.support.points_max" = { value = 21, kind = "agreement", desc = "3y: 20-21 total points, four-card support" }
+"takeout.rebid.support.points_min" = { value = 16, kind = "agreement", desc = "3y: 16+, four-card support" }
+"takeout.rebid.support_17.points_min" = { value = 17, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
+"takeout.rebid.support_20.points_min" = { value = 20, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
+"takeout.rebid.takeout.points_min" = { value = 8, kind = "agreement", desc = "jump(S): Takeout: four or more spades, 8+ total points" }
+"takeout.second_call.band.hcp_min" = { value = 10, kind = "agreement", desc = "1H: 0-8 total points, four or more hearts" }
+"takeout.second_call.band.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and five spades" }
+"takeout.second_call.band_16.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(S): 16+ and five spades" }
+"takeout.second_call.band_17.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(D): 16+ and six diamonds, or 17+ and five" }
+"takeout.second_call.band_20.points_min" = { value = 20, kind = "agreement", desc = "cheapest(S): 20+ total points and five, or 18+ and six spades" }
+"takeout.second_call.band_9.points_min" = { value = 9, kind = "agreement", desc = "1H: 0-8 total points, four or more hearts" }
+"takeout.second_call.cue_bid_asks.points_min" = { value = 12, kind = "agreement", desc = "2H: 9-11 total points, four or more hearts" }
+"takeout.second_call.free_bid.points_min" = { value = 6, kind = "agreement", desc = "1S: Free bid: 6+ total points, four or more spades" }
+"takeout.second_call.free_bid_8.points_min" = { value = 8, kind = "agreement", desc = "1N: 8-11 total points, balanced, a stopper in both their suits" }
+"takeout.second_call.stopper.hcp_max" = { value = 10, kind = "agreement", desc = "1N: 7-10 HCP, balanced, a stopper in {x}" }
+"takeout.second_call.stopper.hcp_min" = { value = 7, kind = "agreement", desc = "1N: 7-10 HCP, balanced, a stopper in {x}" }
+"takeout.second_call.stopper.points_max" = { value = 12, kind = "agreement", desc = "2N: 11-12 total points, balanced, a stopper in {x}" }
+"takeout.second_call.stopper.points_min" = { value = 11, kind = "agreement", desc = "2N: 11-12 total points, balanced, a stopper in {x}" }
+"takeout.second_call.suit_show.hcp_max" = { value = 8, kind = "agreement", desc = "1D: 0-8, no four-card suit to show: three diamonds" }
+"takeout.second_call.takeout_again_both.points_min" = { value = 15, kind = "agreement", desc = "X: Takeout again: four or more in both unbid suits, 17+ total points" }
+"takeout.second_call.takeout_again_both_17.points_min" = { value = 17, kind = "agreement", desc = "X: Takeout again: four or more in both unbid suits, 17+ total points" }
+"takeout.second_call.takeout_again_both_19.points_min" = { value = 19, kind = "agreement", desc = "X: Takeout again: four or more in both unbid suits, 19+ total points" }
+"takeout.second_call.takeout_again_short.hcp_min" = { value = 12, kind = "agreement", desc = "X: Takeout again: short in {x}" }
 
 [notrump]
 "super_accept.jump_minimum" = { value = false, kind = "switch", desc = "Over a Jacoby transfer the jump to three of the major is a minimum with four; maximums name a doubleton (cheapest level) or bid 2NT with 4-3-3-3" }
@@ -134,12 +178,55 @@
 "texas.over_3nt_opening" = { value = false, kind = "switch", desc = "Texas transfers over the 3NT opening" }
 "stayman.declined_invite_shows_spades" = { value = false, kind = "switch", desc = "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation" }
 "stayman.minor_try_continuations" = { value = false, kind = "switch", desc = "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)" }
+"interference.later.invitational_fit.total_points_max" = { value = 9, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
+"interference.later.invitational_fit.total_points_min" = { value = 8, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
+"interference.rebid.club_stopper.hcp_min" = { value = 8, kind = "agreement", desc = "2N: 8-9 HCP, a club stopper" }
+"interference.second_call.natural.total_points_min" = { value = 10, kind = "agreement", desc = "X: Negative double: four hearts, 5+ HCP" }
+"interference.second_call.negative_double.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Weak: five or more hearts, running from the double" }
+"interference.second_call.stayman_cue_bid.hcp_min" = { value = 10, kind = "agreement", desc = "2N: Invitational: 8-9 HCP, a stopper in {y}" }
+"interference.second_call.takeout_stopper.hcp_min" = { value = 9, kind = "agreement", desc = "X: Takeout: 9+, no stopper in {y}" }
+"interference.second_call.values.hcp_min" = { value = 8, kind = "agreement", desc = "2N: Invitational: 8-9 HCP, a stopper in {y}" }
+"interference.second_call.values_suit_show.hcp_min" = { value = 6, kind = "agreement", desc = "XX: Values: 6+ HCP, no suit to show" }
+"interference.second_call.weak_running_double.length_min" = { value = 6, kind = "agreement", desc = "2C: Weak: six or more clubs, running from the double" }
+"jacoby_transfers.rebid.completes_transfer_minimum.hcp_max" = { value = 15, kind = "agreement", desc = "2H: Completes transfer: 2-3 ♥, or a minimum 3=4=3=3" }
+"jacoby_transfers.second_call.transfer.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Transfer to spades" }
+"jacoby_transfers.splinter_slam_interest.hcp_min" = { value = 11, kind = "agreement", desc = "3S: Splinter: 6+ hearts, 0-1 spades, slam interest" }
+"jacoby_transfers.splinter_slam_interest.suit_points_min" = { value = 14, kind = "agreement", desc = "3S: Splinter: 6+ hearts, 0-1 spades, slam interest" }
+"minor_transfers.later.fit_slam_interest.hcp_min" = { value = 16, kind = "agreement", desc = "4D: Fit, slam interest, nothing wasted in hearts" }
+"minor_transfers.second_call.transfer.hcp_min" = { value = 10, kind = "agreement", desc = "2S: Transfer to clubs" }
+"minor_transfers.second_call.transfer_14.hcp_min" = { value = 14, kind = "agreement", desc = "2S: Transfer to clubs" }
+"minor_transfers.second_call.transfer_5.hcp_min" = { value = 5, kind = "agreement", desc = "2S: Relay to 3♣: a weak hand with a long minor" }
+"minor_transfers.slam_try.hcp_min" = { value = 14, kind = "agreement", desc = "4m: Slam try: 6+ {m}, 14+" }
+"minor_transfers.splinter_values.hcp_min" = { value = 10, kind = "agreement", desc = "3D: Splinter: 6+ clubs, 0-1 diamonds, game values" }
+"responses.later.fit.total_points_max" = { value = 16, kind = "agreement", desc = "5trump: Game in the fit" }
+"responses.rebid.club_fit_maximum.hcp_max" = { value = 16, kind = "agreement", desc = "4C: A club fit, not a maximum: responder decides" }
+"stayman.heart_fit.hcp_min" = { value = 10, kind = "agreement", desc = "3N: Game, no heart fit" }
+"stayman.heart_fit_9.hcp_min" = { value = 9, kind = "agreement", desc = "3N: Game, no heart fit" }
+"stayman.invitational_heart_fit.hcp_min" = { value = 7, kind = "agreement", desc = "2N: Invitational, no heart fit" }
+"stayman.invitational_heart_fit_8.hcp_min" = { value = 8, kind = "agreement", desc = "2N: Invitational, no heart fit" }
+"stayman.later.band.hcp_max" = { value = 13, kind = "agreement", desc = "5C: Game" }
+"stayman.later.fit_suit_open.total_points_min" = { value = 16, kind = "agreement", desc = "4C: Fit, a suit open" }
+"stayman.later.fit_suit_open_17.total_points_min" = { value = 17, kind = "agreement", desc = "5C: Fit, a suit open, a maximum" }
+"stayman.later.minor.hcp_min" = { value = 11, kind = "agreement", desc = "5C: Game in the minor" }
+"stayman.later.quantitative.hcp_min" = { value = 15, kind = "agreement", desc = "4N: Quantitative" }
+"stayman.later.slam_values_wasted.working_hcp_max" = { value = 14, kind = "agreement", desc = "4H: No slam: values wasted in {y}, or a minimum" }
+"stayman.natural.hcp_max" = { value = 17, kind = "agreement", desc = "3C: Natural: five or more clubs, game forcing" }
+"stayman.natural.total_points_min" = { value = 13, kind = "agreement", desc = "3C: Natural: five or more clubs, game forcing" }
+"stayman.second_call.stayman_invitational_major.hcp_min" = { value = 7, kind = "agreement", desc = "2C: Stayman: invitational with a five-card major" }
+"stayman.values.hcp_min" = { value = 12, kind = "agreement", desc = "3C: Game values, five or more clubs" }
+"super_accept.rebid.minimum.hcp_max" = { value = 15, kind = "agreement", desc = "3H: Four or more hearts, a minimum" }
+"texas.second_call.texas_only_slam.hcp_min" = { value = 4, kind = "agreement", desc = "4D: Texas: 6+ ♥, game only or slam values" }
 
 [slam]
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
 "over_3nt_opening.gerber" = { value = false, kind = "switch", desc = "3NT opening - 4C is Gerber (31 between the hands), not the club slam try" }
 "gerber.after_stayman_2d" = { value = true, kind = "switch", desc = "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)" }
 "exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
+"gerber.king.controls_keycards_n_keycards_n_min" = { value = 1, kind = "agreement", desc = "5H: 1 king" }
+"gerber.kings.controls_keycards_n_keycards_n_min" = { value = 0, kind = "agreement", desc = "5D: 0 or 4 kings" }
+"gerber.kings_2.controls_keycards_n_keycards_n_min" = { value = 2, kind = "agreement", desc = "5S: 2 kings" }
+"gerber.kings_3.controls_keycards_n_keycards_n_min" = { value = 3, kind = "agreement", desc = "5N: 3 kings" }
+"gerber.kings_4.controls_keycards_n_keycards_n_min" = { value = 4, kind = "agreement", desc = "5D: 0 or 4 kings" }
 
 [openings]
 "one_level.ten_count_clause" = { value = true, kind = "switch", desc = "A 10-HCP one-level opening with a long suit needs controls (or the other major short); 10 HCP and a six-card suit pass. Off: the textbook rule alone" }
