@@ -363,10 +363,11 @@ after 1N (P) 3C (P) 3N (P) | 1N (P) 3D (P) 3N (P)
 # Opener answers the invitation: accept only when game is certain (17
 # opposite 8-9). With a 4-4 major fit found through Stayman, play there.
 when asked nt_invite
-  4H  "Accepts, in the 4-4 heart fit"   shows H>=4, strength>=game    when partner.H>=4
-  4S  "Accepts, in the 4-4 spade fit"   shows S>=4, strength>=game    when partner.S>=4
-  3H  "Declines, in the 4-4 heart fit"  shows H>=4, strength<=invite  when partner.H>=4
-  3S  "Declines, in the 4-4 spade fit"  shows S>=4, strength<=invite  when partner.S>=4
+  # Three opposite a known five is the fit too (2026-12-06).
+  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, strength>=game    when partner.H>=4
+  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, strength>=game    when partner.S>=4
+  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, strength<=invite  when partner.H>=4
+  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, strength<=invite  when partner.S>=4
   3N  "Accepts the invitation"          shows strength>=game
   P   "Declines: not a maximum"         shows strength<=invite
 

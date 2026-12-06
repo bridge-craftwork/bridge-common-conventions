@@ -2,8 +2,8 @@
 # The attributes are described in settings/README.md.
 
 "five_card_majors"         = { kind = "bool", label = "Five-card majors", default = true }
-"min_length_1st_2nd"       = { kind = "enum", label = "Min length 1st/2nd seat", options = ["4", "5"], default = "5" }
-"min_length_3rd_4th"       = { kind = "enum", label = "Min length 3rd/4th seat", options = ["4", "5"], default = "5" }
+"min_length_1st_2nd"       = { kind = "int", label = "Min length 1st/2nd seat", min = 4, max = 5, default = 5, desc = "The fewest cards a 1♥ or 1♠ opening holds in first or second seat (an enum of \"4\" and \"5\" before card schema 3.2)" }
+"min_length_3rd_4th"       = { kind = "int", label = "Min length 3rd/4th seat", min = 4, max = 5, default = 5, desc = "The fewest cards a 1♥ or 1♠ opening holds in third or fourth seat (an enum of \"4\" and \"5\" before card schema 3.2)" }
 "one_nt_response.forcing"  = { kind = "bool", label = "Forcing 1NT response", skill = "bidding_conventions/forcing_1nt", level = 4, choice = "major_openings.one_nt_response" }
 "one_nt_response.semi_forcing" = { kind = "bool", label = "Semi-forcing 1NT response", skill = "bidding_conventions/semi_forcing_1nt", level = 5, choice = "major_openings.one_nt_response" }
 "one_nt_response.bypass_1s" = { kind = "bool", label = "1NT may bypass 1♠ over 1♥", level = 4 }

@@ -1212,6 +1212,50 @@ Rebalance step 1 (placement; rusty-bidding-bot BIDDING-MODEL 3.12). Against BEN 
 - 1S-1NT-2m with six hearts: 2H to play with a doubleton spade too (up to 9), 3H invitational 10-12 opposite the 2/1 cards' 6-12 1NT (GIB at 1S-1N-2C: 2H "5+ H, 2- S, 6-9", 2NT "2- S, 10-12").
 - Measured with opener's half (rebids.notes.md) on 100,000 random deals against 2078ae6: the acting side's contract errors +439 IMPs (halves +229 / +210), distance from par +483, 480 boards changed. Largest gains: 1D-1S-2C 3NT -> 2H/2S, +149 together; 1C-1S-... 3NT -> 2D (FSF) +58. Losses: after FSF, 4S opposite opener's void or singleton where 3NT made (part of "P 3C P: 3N -> 4S", -47 on 13 boards).
 
+## 3NT with a known eight-card major fit plays the major (2026-12-06)
+
+The simulation offline check (rusty-bidding-bot 40a8e5c,
+docs/reviews/2026-12-06-sim-offline-check.md) found final 3NTs with a known
+8-card major fit (my length plus partner's shown minimum) in 2% of strain
+spots, 4M better by +1.67 IMPs a decision there. On the 100,000
+Random_Pavlicek_21GF deals there were 332 such final 3NTs; 4M scored better
+at double dummy by +827 IMPs in all, and the rules that bid them were fixed
+where 4M won clearly:
+
+- responses.bid, 1M-3NT 13-15 balanced: now denies three-card support (48
+  boards, +74; 2C or the limit raise or 4M instead);
+- one-nt.bid, accepting a notrump invitation: in a known 5-3 fit as in 4-4
+  (21, +92);
+- responder-rebids.bid, 3NT after opener's 2NT, second suit or three-level
+  new suit: opener's second major and my own long major count, and a 4M
+  game rule catches the fit where fit.bid does not reach it (Basic-Bridge
+  slam-values hands passed 2NT without it) (53, +72);
+- rebids.bid, opener over the invitational jump shift and after
+  responder's 3M rebid: two opposite six is the fit (31, +135);
+- new-minor-forcing.bid: a long major opposite opener's known two (19, +74);
+- preempts.bid, 3NT over 3M: a singleton raises with 15+, 3NT keeps the
+  void (20, +111). This replaces the call grid's 3NT on a singleton
+  (2026-11-28, `preempts.test`); question for Rick below.
+
+Left alone (mixed or flat at double dummy): vs-preempts.bid's 18+ 3NT
+after a takeout double and a major advance (34 boards, +5),
+responder-rebids.bid's competitive 3NT with a stopper (1513, about even),
+rebids.bid "No fit: notrump" (-1), Stayman's 3NT with a six-card major
+(8, +27, the long-suit case: Smolen or a transfer belongs there first).
+
+Measured: 100,000 random deals (`--ew-set preempts.vul_one_honour=true`,
+`--rules-at` 67b524a against 74f2c23, one binary), the actor's contract
+errors p-weighted **+562 IMPs** on 219 boards (halves +216 / +346), p = 1
++566; distance from par +519. BEN, 10,000 Pavlicek boards: -11,814 against
+-11,904 at 67b524a (+90; even -1.165 / odd -1.198 against -1.169 / -1.211).
+Tripwire (`compare --limit 50`, all scenarios): 21 boards change, every one
+a 3NT that now bids the major or explores.
+
+Question for Rick: the 3NT over partner's 3M preempt on a singleton came
+from the call grid (GIB/Brill floors, 2026-11-28). Double dummy prefers 4M
+there (17 of 20 boards better, none worse). Kept 4M; say if the grid's 3NT
+should stand.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1300,3 +1344,4 @@ Rebalance step 1 (placement; rusty-bidding-bot BIDDING-MODEL 3.12). Against BEN 
 - Brill problem boards, docs/reviews/2026-11-27-brill-gaps.md (rusty-bidding-bot), families F5, F13, F17; BIDDING-MODEL 8.14(e)-(f); Rick 2026-12-02.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).

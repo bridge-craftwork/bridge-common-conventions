@@ -1,0 +1,35 @@
+# Card schema 3.1 -> 3.2: settings given another kind.
+#
+# Permanent once published: it is how cards, files and PDFs already in
+# people's hands keep loading. A minor step, as 3.0 -> 3.1:
+# `card_schema_version` in bridge-pack.toml stays 3.
+#
+# [retype]  "setting" = { kind = "<new kind>", values = { "<old value>" =
+#           <new value>, ... } }: the setting keeps its name and takes the
+#           new kind. A value saved under the old kind is replaced by the
+#           value `values` gives for it; `values` lists every value the old
+#           kind allowed, so none is lost. A value already of the new kind
+#           is kept. A card older than 3.1 is taken to 3.1 first.
+#
+# The minimum suit lengths were enums whose options were digits ("5"),
+# which no rule can compare with a suit length. As numbers the opening
+# rules read them (Rick Wilson, 2026-12-05).
+
+from = "3.1"
+to = "3.2"
+
+[retype."major_openings.min_length_1st_2nd"]
+kind = "int"
+values = { "4" = 4, "5" = 5 }
+
+[retype."major_openings.min_length_3rd_4th"]
+kind = "int"
+values = { "4" = 4, "5" = 5 }
+
+[retype."minor_openings.one_club.min_length"]
+kind = "int"
+values = { "2" = 2, "3" = 3, "4" = 4, "5" = 5 }
+
+[retype."minor_openings.one_diamond.min_length"]
+kind = "int"
+values = { "2" = 2, "3" = 3, "4" = 4, "5" = 5 }

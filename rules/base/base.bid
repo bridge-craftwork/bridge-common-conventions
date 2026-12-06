@@ -24,6 +24,12 @@ module base "Natural opening bids"
   param  c_min = two_level.two_clubs.min_hcp default 22
   # light openings in third and fourth seat (off: the normal floor in every seat)
   param  light34 = general.third_fourth_light default false
+  # The opening suits' minimum lengths (numbers since card schema 3.2;
+  # Rick, 2026-12-05). A major's floor is the seat's: 1st/2nd or 3rd/4th.
+  param  mj12 = major_openings.min_length_1st_2nd default 5
+  param  mj34 = major_openings.min_length_3rd_4th default 5
+  param  d_len = minor_openings.one_diamond.min_length default 3
+  param  c_len = minor_openings.one_club.min_length default 3
 
 # Light third- and fourth-seat openings (`general.third_fourth_light`):
 # below the normal floor, 10-11 HCP, in a five-card major. Third seat:
@@ -32,7 +38,34 @@ module base "Natural opening bids"
 # one the normal rules choose; only the strength floor changes. Partner,
 # a passed hand, reads the opening from 10 HCP. Light minor openings
 # were measured and lost (base.notes.md), so they keep the normal floor.
-define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
+#
+# A major opening holds the seat's minimum length (`maj_len`); a minor
+# opening holds fewer cards in a major (`short_maj`), unless the minor is
+# longer and the card lets 1m hold a five-card major (`may5`).
+define maj_len(x) = (seat<=2, x>=mj12) | (seat>=3, x>=mj34)
+define short_maj(x) = (seat<=2, x<=mj12-1) | (seat>=3, x<=mj34-1)
+define light_open(x) = (light34, hcp>=10, x>=mj34, x is S | x is H, (seat=3, quality(x)>=good) | (seat=4, hcp+S>=15))
+#
+# 4-4 in the majors and no five-card suit open a minor (Rick, 2026-12-05):
+# with four-card majors (`min_length_1st_2nd` 4) the hand opens 1♣ or 1♦,
+# not 1♠. With five-card majors it cannot open a major anyway.
+define majors44 = H=4, S=4, longest<=4
+#
+# 1♣ takes the hands 1♦ cannot: when 1♦ promises four
+# (`one_diamond.min_length` 4), 4-4-3-2 with two clubs opens 1♣, which
+# may then be as short as two and is announced ("Could be short"; ACBL).
+# The rules derive this rather than trust `one_club.min_length`, which a
+# card can leave at 3 beside a four-card 1♦ (Rick, 2026-12-05;
+# base.notes.md). Otherwise 1♣'s floor is the card's.
+define short_d = D<=d_len-1
+#
+# The one-level suit openings, shared by the styles and seats below.
+define open_floor = hcp>=10, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c)
+define open_1s = open_floor, hcp+length_points>=min_open | light_open(S), maj_len(S), S>=H, (S>=D, S>=C) | !may5, S>=5 | H<=3 | longest>=5
+define open_1h = open_floor, hcp+length_points>=min_open | light_open(H), maj_len(H), H>S, (H>=D, H>=C) | !may5
+define open_1d = open_floor, hcp+length_points>=min_open, D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5) | majors44, short_maj(S) | (S<D, may5) | majors44
+define open_1c = open_floor, hcp+length_points>=min_open, C>=c_len | short_d, C>D | (C=3, D=3) | short_d, short_maj(H) | (H<C, may5) | majors44, short_maj(S) | (S<C, may5) | majors44
+define controls_kept = controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
 
 # An opening needs 12 total points: HCP plus one for each card beyond four
 # in every suit (12 flat, 11 with a five-card suit, 10 with a six-card one).
@@ -52,31 +85,53 @@ define light_open(x) = (light34, hcp>=10, x>=5, x is S | x is H, (seat=3, qualit
 # spades and 25 declarer points would almost always open 2♣; GIB's 1♠ is
 # 12-22 total points). `hcp<=18` keeps the freak hands that reach 23 on
 # length alone at the one level.
+# A third- or fourth-seat major that may hold fewer cards than in first
+# or second (`min_length_3rd_4th` below `min_length_1st_2nd`) says so in
+# its explanation. It is not alerted: the card shows it, and responder
+# still reads five (Rick, 2026-12-05).
 when opening
-  1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5
+  1S  "Major opening: {mj12}+ spades"
+      shows open_1s
+      when  !tenc, seat<=2 | mj34>=mj12
+  1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
+      shows open_1s
+      when  !tenc, seat>=3, mj34<=mj12-1
+  1H  "Major opening: {mj12}+ hearts"
+      shows open_1h
+      when  !tenc, seat<=2 | mj34>=mj12
+  1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
+      shows open_1h
+      when  !tenc, seat>=3, mj34<=mj12-1
+  1D  "{d_len}+ diamonds"
+      shows open_1d
       when  !tenc
-  1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5
-      when  !tenc
-  1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5)
-      when  !tenc
-  1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5)
-      when  !tenc
-  1S  "Major opening: 5+ spades"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(S), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), S>=5, S>=H, (S>=D, S>=C) | !may5, hcp>=11 | S<=5 | H<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
+  1C  "{c_len}+ clubs"
+      shows open_1c
+      when  !tenc, d_len<=3
+  1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
+      shows open_1c
+      when  !tenc, d_len>=4
+  1S  "Major opening: {mj12}+ spades"
+      shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
+      when  tenc, seat<=2 | mj34>=mj12
+  1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
+      shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
+      when  tenc, seat>=3, mj34<=mj12-1
+  1H  "Major opening: {mj12}+ hearts"
+      shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
+      when  tenc, seat<=2 | mj34>=mj12
+  1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
+      shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
+      when  tenc, seat>=3, mj34<=mj12-1
+  1D  "{d_len}+ diamonds"
+      shows open_1d, hcp>=11 | D<=5 | (H<=3, S<=3) | controls_kept
       when  tenc
-  1H  "Major opening: 5+ hearts"
-      shows hcp>=10, hcp+length_points>=min_open | light_open(H), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), H>=5, H>S, (H>=D, H>=C) | !may5, hcp>=11 | H<=5 | S<=3 | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
-      when  tenc
-  1D  "3+ diamonds"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), D>=3, D>C | D>=4, D>=C, H<=4 | (H<D, may5), S<=4 | (S<D, may5), hcp>=11 | D<=5 | (H<=3, S<=3) | controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D), !has(A,C))
-      when  tenc
-  1C  "3+ clubs"
-      shows hcp>=10, hcp+length_points>=min_open, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c), C>D | (C=3, D=3), H<=4 | (H<C, may5), S<=4 | (S<C, may5), hcp>=11 | C<=5
-      when  tenc
+  1C  "{c_len}+ clubs"
+      shows open_1c, hcp>=11 | C<=5
+      when  tenc, d_len<=3
+  1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
+      shows open_1c, hcp>=11 | C<=5
+      when  tenc, d_len>=4
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
       priority -10
@@ -85,7 +140,10 @@ when opening
       when  tenc
       priority -10
 
-# Third seat may open light with a good four-card major. Fourth seat: a
+# Third seat may open light with a good four-card major, when the card
+# opens four-card majors there (`major_openings.min_length_3rd_4th` 4;
+# Rick, 2026-12-05: the rule reads the card; at the default 5 it is off).
+# Fourth seat: a
 # hand that meets the normal floor (12 total points, `min_open`) opens as
 # in any seat; the rule of 15 (HCP plus spade length) only decides the
 # borderline hands below it (Larry Cohen, "Rule of 15 and CRIFS"; Rick
@@ -94,11 +152,11 @@ when opening
 # `general.third_fourth_light` opens it by the same rule (light_open).
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
-when opening, seat=3, light3
-  1S  "Major opening: 4+ good spades, 10-11 HCP"
-      shows S>=4, hcp=10..11, quality(S)>=good
-  1H  "Major opening: 4+ good hearts, 10-11 HCP"
-      shows H>=4, hcp=10..11, quality(H)>=good, S<=3
+when opening, seat=3, light3, mj34<=4
+  1S  "Major opening: {mj34}+ good spades, 10-11 HCP"
+      shows S>=mj34, hcp=10..11, quality(S)>=good
+  1H  "Major opening: {mj34}+ good hearts, 10-11 HCP"
+      shows H>=mj34, hcp=10..11, quality(H)>=good, S<=3
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"
       shows hcp<=14
