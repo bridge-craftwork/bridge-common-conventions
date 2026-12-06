@@ -64,18 +64,19 @@ after (1x)
 after (1x)
   X   "Takeout: the unbid suits and 12+"
       shows hcp+length_points>=12
-      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | both_majors_over_minor(x)
-      shows (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)   # a five-card major or six-card minor: the double that fits no overcall (2026-12-06)
+      # A five-card major or six-card minor with the unbid suits: the
+      # double that fits no overcall (2026-12-06). The both-majors double
+      # keeps its four-four, so the doubler's other suit stays known.
+      shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)) | (both_majors_over_minor(x), S<=4, H<=4)
       # Short in their suit, the normal takeout shape (GIB's tree: 2- in
-      # their suit; Rick 2026-11-25, BIDDING-MODEL 3.6), or three or more
-      # of theirs where the double above allows it: over a minor, or 15+
-      # over a major. And the Qx/Jx mark-down, as above. Until 2026-12-06
-      # these hands, and the five-card major and six-card minor (above),
-      # were read out of the double (the readings check: 402 positions;
-      # takeout-double.notes.md, "Read as bid"). The power double still
-      # borrows the call.
-      shows x<=2 | hcp+length_points>=15 | x is C | x is D
-      shows hcp+length_points>=13 | x>=3 | has(A,x) | has(K,x) | (!has(Q,x), !has(J,x)) | !vul | they.vul
+      # their suit; Rick 2026-11-25, BIDDING-MODEL 3.6). A 4-3-3-3 with
+      # three of theirs still doubles, by the licence above, and is still
+      # read out: reading it in (2026-12-06) left their suit's length
+      # open, so the Law's guard on the doubler's shape
+      # (total-tricks.bid, doubler_four) could no longer be settled and
+      # advancer stopped competing: -206 IMPs on the acting side's
+      # contract errors (takeout-double.notes.md, "Read as bid").
+      shows x<=2
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
 
