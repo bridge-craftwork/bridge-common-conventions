@@ -17,13 +17,18 @@ module kokish "Kokish relay after 2♣–2♦"
   convention  bidding_conventions/kokish
   needs  strong-openings
   skill  bidding_conventions/kokish
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_hcp_max = tuning.openings.kokish.band.hcp_max   # 25
+  param  t_band_hcp_min = tuning.openings.kokish.band.hcp_min   # 24
+  param  t_kokish_hcp_max = tuning.openings.kokish.rebid.kokish.hcp_max   # 25
+  param  t_kokish_hcp_min = tuning.openings.kokish.rebid.kokish.hcp_min   # 24
 
 # ── Opener's 2♥: the relay ───────────────────────────────────────────
 # Priority 1: it replaces the natural 2♥ and the 3NT rebid of
 # strong-openings.bid for the hands it takes.
 after 2C (P) 2D (P)
   2H  "Kokish: hearts, or 24-25 balanced"   alert
-      shows (H>=5, !balanced) | (balanced, hcp=24..25)
+      shows (H>=5, !balanced) | (balanced, hcp=t_kokish_hcp_min..t_kokish_hcp_max)
       sets  ask=kokish
       artificial
       priority 1
@@ -36,7 +41,7 @@ when asked kokish
 
 # ── Opener says which ────────────────────────────────────────────────
 when answered kokish
-  2N  "24-25 balanced"                        shows balanced, hcp=24..25
+  2N  "24-25 balanced"                        shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
       priority 1
   3H  "Six or more hearts, one-suited"        shows H>=6, S<=3, D<=3, C<=3
       priority 1

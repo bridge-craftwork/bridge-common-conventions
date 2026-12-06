@@ -32,6 +32,52 @@
 "four_level.natural_minor" = { value = false, kind = "switch", desc = "4C/4D natural with eight (or seven and a void), 5C/5D with nine, a side major up to four; off, 5m with eight and side majors up to three" }
 "four_level.hcp_min" = { value = 4, min = 0, max = 8, kind = "agreement", desc = "Four- and five-level preempts: HCP from" }
 "four_level.hcp_max" = { value = 10, min = 6, max = 12, kind = "agreement", desc = "Four- and five-level preempts: HCP up to" }
+"mccabe.second_call.asks_how_good.hcp_min" = { value = 15, kind = "agreement", desc = "3y: McCabe: a raise, lead {y}" }
+"open_2d.length_max" = { value = 6, kind = "agreement", desc = "2D: Weak two: five or six diamonds, {d_min}-{d_max3}" }
+"open_2d.total_points_max" = { value = 15, kind = "agreement", desc = "2D: Fourth seat: six diamonds, 12-15" }
+"open_2d.total_points_min" = { value = 12, kind = "agreement", desc = "2D: Fourth seat: six diamonds, 12-15" }
+"open_2h.length_max" = { value = 6, kind = "agreement", desc = "2H: Weak two: five or six hearts, {h_min}-{h_max3}" }
+"open_2h.total_points_max" = { value = 15, kind = "agreement", desc = "2H: Fourth seat: six hearts, 12-15" }
+"open_2h.total_points_min" = { value = 12, kind = "agreement", desc = "2H: Fourth seat: six hearts, 12-15" }
+"open_2s.length_max" = { value = 6, kind = "agreement", desc = "2S: Weak two: five or six spades, {s_min}-{s_max3}" }
+"open_2s.total_points_max" = { value = 15, kind = "agreement", desc = "2S: Fourth seat: six spades, 12-15" }
+"open_2s.total_points_min" = { value = 12, kind = "agreement", desc = "2S: Fourth seat: six spades, 12-15" }
+"open_3c.length_min" = { value = 6, kind = "agreement", desc = "3C: Preempt: six clubs and four diamonds, {p3_min}-{p64_max}" }
+"open_3c_7.length_min" = { value = 7, kind = "agreement", desc = "3C: Preempt: seven clubs, {p3_min}-{p3_max}" }
+"open_3d.length_min" = { value = 6, kind = "agreement", desc = "3D: Preempt: six diamonds and four clubs, {p3_min}-{p64_max}" }
+"open_3d_7.length_min" = { value = 7, kind = "agreement", desc = "3D: Preempt: seven diamonds, {p3_min}-{p3_max}" }
+"open_3h.length_min" = { value = 7, kind = "agreement", desc = "3H: Preempt: seven hearts, {p3_min}-{p3_max}" }
+"open_3s.length_min" = { value = 7, kind = "agreement", desc = "3S: Preempt: seven spades, {p3_min}-{p3_max}" }
+"open_4c.length_min" = { value = 7, kind = "agreement", desc = "4C: Preempt: seven or eight clubs, no five-card major" }
+"open_4c_8.length_min" = { value = 8, kind = "agreement", desc = "4C: Preempt: seven or eight clubs, no five-card major" }
+"open_4d.length_min" = { value = 7, kind = "agreement", desc = "4D: Preempt: seven or eight diamonds, no five-card major" }
+"open_4d_8.length_min" = { value = 8, kind = "agreement", desc = "4D: Preempt: seven or eight diamonds, no five-card major" }
+"open_4h.length_min" = { value = 8, kind = "agreement", desc = "4H: Preempt: eight hearts" }
+"open_4s.length_min" = { value = 8, kind = "agreement", desc = "4S: Preempt: eight spades" }
+"open_5c.length_min" = { value = 8, kind = "agreement", desc = "5C: Preempt: eight clubs" }
+"open_5c_9.length_min" = { value = 9, kind = "agreement", desc = "5C: Preempt: nine or more clubs" }
+"open_5d.length_min" = { value = 8, kind = "agreement", desc = "5D: Preempt: eight diamonds" }
+"open_5d_9.length_min" = { value = 9, kind = "agreement", desc = "5D: Preempt: nine or more diamonds" }
+"second_call.invitational_raise.hcp_min" = { value = 9, kind = "agreement", desc = "4C: Invitational raise" }
+"second_call.natural.hcp_min" = { value = 15, kind = "agreement", desc = "4C: Invitational raise" }
+"second_call.natural_17.hcp_min" = { value = 17, kind = "agreement", desc = "4C: Natural, forcing: 6+ clubs, 17+" }
+"second_call.natural_19.hcp_min" = { value = 19, kind = "agreement", desc = "4D: Natural, forcing: 6+ diamonds, 19+" }
+"second_call.preemptive_raise.hcp_max" = { value = 11, kind = "agreement", desc = "4C: Preemptive raise" }
+"weak_two_responses.later.suit_asks_doubleton.hcp_min" = { value = 19, kind = "agreement", desc = "3y: Six-card suit, 19+: forcing, asks for a doubleton" }
+"weak_two_responses.maximum_ak_suit.hcp_min" = { value = 8, kind = "agreement", desc = "3C: Feature: the club ace or king, maximum" }
+"weak_two_responses.minimum_nothing_outside.hcp_max" = { value = 10, kind = "agreement", desc = "3t: Minimum, or nothing outside the suit" }
+"weak_two_responses.second_call.asks_how_good.hcp_min" = { value = 15, kind = "agreement", desc = "2N: Asks: how good is the weak two?" }
+"weak_two_responses.second_call.asks_how_good_18.hcp_min" = { value = 18, kind = "agreement", desc = "5x: Game in diamonds: three-card support, 18-20" }
+"weak_two_responses.second_call.cue_bid_help.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(y): Cue bid: 17+, help in diamonds, asks for a stopper in {y}" }
+"weak_two_responses.second_call.natural.hcp_min" = { value = 13, kind = "agreement", desc = "2N: Asks: how good is the weak two?" }
+"weak_two_responses.second_call.natural_14.hcp_min" = { value = 14, kind = "agreement", desc = "2N: Asks: how good is the weak two?" }
+"weak_two_responses.second_call.natural_16.hcp_min" = { value = 16, kind = "agreement", desc = "3C: Natural, forcing: 5+ clubs, 16+" }
+"weak_two_responses.second_call.natural_20.hcp_min" = { value = 20, kind = "agreement", desc = "4x: Game in the fit" }
+"weak_two_responses.second_call.preemptive_raise_support.hcp_max" = { value = 11, kind = "agreement", desc = "3x: Preemptive raise: four-card support" }
+"weak_two_responses.second_call.preemptive_raise_support.hcp_min" = { value = 5, kind = "agreement", desc = "3x: Preemptive raise: four-card support" }
+"weak_two_responses.second_call.preemptive_raise_trumps.hcp_max" = { value = 9, kind = "agreement", desc = "4x: Preemptive game raise: four trumps and a singleton" }
+"weak_two_responses.second_call.support.hcp_max" = { value = 20, kind = "agreement", desc = "5x: Game in diamonds: three-card support, 18-20" }
+"weak_two_responses.weak_suit.hcp_min" = { value = 17, kind = "agreement", desc = "4t: Doubt about 3NT: 15-16" }
 
 [rebids]
 "raise_on_hcp" = { value = false, kind = "switch", desc = "Opener's raise of a one-level response on HCP plus length (2y to 14, 3M 15-17, 4M 18, or 17 and 19 support points) instead of support points" }
@@ -100,3 +146,89 @@
 "third_seat.light_major" = { value = true, kind = "switch", desc = "Third seat may open 1M on a good four-card suit with 10-11 HCP" }
 "three_nt.no_five_major" = { value = false, kind = "switch", desc = "The balanced 3NT opening holds no five-card major (such hands open 2C)" }
 "strong_2c.natural_after_2nt" = { value = false, kind = "switch", desc = "2C-2M-2NT: responder's natural rebids (six of the major, a four-card suit, quantitative 4NT), systems off" }
+"benjamin_2d.later.raise_some_values.hcp_min" = { value = 4, kind = "agreement", desc = "3M: Three or more {M}: a raise with some values" }
+"benjamin_2d.later.weak.hcp_max" = { value = 5, kind = "agreement", desc = "4M: Weak: 0-5, game" }
+"benjamin_2d.open_2c.hcp_max" = { value = 23, kind = "agreement", desc = "2C: Benjamin 2♣: 22-23, or a strong two" }
+"benjamin_2d.open_2c.hcp_min" = { value = 20, kind = "agreement", desc = "2C: Benjamin 2♣: 22-23, or a strong two" }
+"benjamin_2d.open_2c_22.hcp_min" = { value = 22, kind = "agreement", desc = "2C: Benjamin 2♣: 22-23, or a strong two" }
+"benjamin_2d.open_2d.hcp_min" = { value = 22, kind = "agreement", desc = "2D: Benjamin 2♦: game in hand, 22+ and at most one loser" }
+"benjamin_2d.open_2d_23.hcp_min" = { value = 23, kind = "agreement", desc = "2D: Benjamin 2♦: game forcing, 24+" }
+"benjamin_2d.open_2d_24.hcp_min" = { value = 24, kind = "agreement", desc = "2D: Benjamin 2♦: game forcing, 24+" }
+"benjamin_2d.positive_major_minor.hcp_min" = { value = 7, kind = "agreement", desc = "3N: Positive: 7+ HCP, no five-card major or six-card minor" }
+"benjamin_2d.rebid.invites.hcp_min" = { value = 28, kind = "agreement", desc = "4N: Balanced 28+: invites 6NT" }
+"benjamin_2d.rebid.slam_maximum.hcp_min" = { value = 23, kind = "agreement", desc = "5N: Slam: 6NT, or 7NT with a maximum" }
+"flannery.maximum.hcp_min" = { value = 14, kind = "agreement", desc = "3H: 4-5-2-2, minimum, 11-13" }
+"flannery.open_2d.hcp_max" = { value = 15, kind = "agreement", desc = "2D: Flannery: 11-15 HCP, four spades and five hearts" }
+"flannery.open_2d.hcp_min" = { value = 11, kind = "agreement", desc = "2D: Flannery: 11-15 HCP, four spades and five hearts" }
+"flannery.second_call.asks_opener_s.hcp_min" = { value = 11, kind = "agreement", desc = "2N: Asks opener's shape: game interest" }
+"flannery.second_call.invitational.hcp_max" = { value = 12, kind = "agreement", desc = "3D: Six or more diamonds, invitational" }
+"flannery.second_call.invitational.hcp_min" = { value = 10, kind = "agreement", desc = "3D: Six or more diamonds, invitational" }
+"flannery.second_call.invitational.support_points_min" = { value = 10, kind = "agreement", desc = "3H: Invitational: three or more hearts, 10-12" }
+"flannery.second_call.transfer_slam_interest.support_points_max" = { value = 18, kind = "agreement", desc = "4C: Transfer to 4♥: game, no slam interest" }
+"flannery.second_call.transfer_slam_interest.support_points_min" = { value = 13, kind = "agreement", desc = "3H: Invitational: three or more hearts, 10-12" }
+"french_2d.ace.hcp_min" = { value = 8, kind = "agreement", desc = "3H: No ace, 0-7: five or more hearts" }
+"french_2d.open_2d.hcp_min" = { value = 24, kind = "agreement", desc = "2D: French 2♦: game forcing, 24+ HCP" }
+"kokish.band.hcp_max" = { value = 25, kind = "agreement", desc = "2N: 24-25 balanced" }
+"kokish.band.hcp_min" = { value = 24, kind = "agreement", desc = "2N: 24-25 balanced" }
+"kokish.rebid.kokish.hcp_max" = { value = 25, kind = "agreement", desc = "2H: Kokish: hearts, or 24-25 balanced" }
+"kokish.rebid.kokish.hcp_min" = { value = 24, kind = "agreement", desc = "2H: Kokish: hearts, or 24-25 balanced" }
+"mini_roman_2d.open_2d.hcp_max" = { value = 15, kind = "agreement", desc = "2D: Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0" }
+"mini_roman_2d.open_2d.hcp_min" = { value = 11, kind = "agreement", desc = "2D: Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0" }
+"mini_roman_2d.second_call.band.hcp_min" = { value = 11, kind = "agreement", desc = "2N: Asks for the short suit: 11+, game forcing" }
+"mini_roman_2d.second_call.invitational.hcp_min" = { value = 9, kind = "agreement", desc = "3H: Invitational: five or more hearts" }
+"multi_2d.later.opposite_maximum.hcp_min" = { value = 18, kind = "agreement", desc = "4H: Game opposite a maximum" }
+"multi_2d.later.opposite_minimum.hcp_min" = { value = 16, kind = "agreement", desc = "4H: Game opposite a minimum" }
+"multi_2d.maximum.hcp_min" = { value = 8, kind = "agreement", desc = "3C: Maximum with hearts: 8-10" }
+"multi_2d.open_2d.hcp_max" = { value = 9, kind = "agreement", desc = "2D: Multi: a weak two in hearts or spades" }
+"multi_2d.open_2d.hcp_min" = { value = 5, kind = "agreement", desc = "2D: Multi: a weak two in hearts or spades" }
+"multi_2d.open_2d_10.hcp_max" = { value = 10, kind = "agreement", desc = "2D: Multi: a weak two in hearts or spades" }
+"multi_2d.second_call.bid_your_major.hcp_min" = { value = 15, kind = "agreement", desc = "2H: Pass or correct: no game interest" }
+"multi_2d.second_call.pass_correct_both.hcp_max" = { value = 12, kind = "agreement", desc = "4H: Pass or correct to game: 4+ in both majors" }
+"multi_2d.second_call.pass_correct_preemptive.hcp_max" = { value = 10, kind = "agreement", desc = "3H: Pass or correct, preemptive: three or more in both majors" }
+"multi_2d.second_call.pass_correct_short.hcp_min" = { value = 6, kind = "agreement", desc = "2S: Pass or correct: three or more hearts, short spades" }
+"namyats.open_4c.hcp_max" = { value = 13, kind = "agreement", desc = "4C: Namyats: a strong preempt in hearts, 8-9 tricks" }
+"namyats.open_4c.hcp_min" = { value = 9, kind = "agreement", desc = "4C: Namyats: a strong preempt in hearts, 8-9 tricks" }
+"namyats.open_4d.hcp_max" = { value = 13, kind = "agreement", desc = "4D: Namyats: a strong preempt in spades, 8-9 tricks" }
+"namyats.open_4d.hcp_min" = { value = 9, kind = "agreement", desc = "4D: Namyats: a strong preempt in spades, 8-9 tricks" }
+"namyats.second_call.relay_slam_interest.hcp_min" = { value = 15, kind = "agreement", desc = "4D: Relay: slam interest in hearts" }
+"one_level.open_1c.hcp_min" = { value = 11, kind = "agreement", desc = "1C: {c_len}+ clubs" }
+"one_level.open_1d.hcp_min" = { value = 11, kind = "agreement", desc = "1D: {d_len}+ diamonds" }
+"one_level.open_1h.hcp_max" = { value = 11, kind = "agreement", desc = "1H: Major opening: {mj34}+ good hearts, 10-11 HCP" }
+"one_level.open_1h.hcp_min" = { value = 10, kind = "agreement", desc = "1H: Major opening: {mj34}+ good hearts, 10-11 HCP" }
+"one_level.open_1h_11.hcp_min" = { value = 11, kind = "agreement", desc = "1H: Major opening: {mj12}+ hearts" }
+"one_level.open_1s.hcp_max" = { value = 11, kind = "agreement", desc = "1S: Major opening: {mj34}+ good spades, 10-11 HCP" }
+"one_level.open_1s.hcp_min" = { value = 10, kind = "agreement", desc = "1S: Major opening: {mj34}+ good spades, 10-11 HCP" }
+"one_level.open_1s_11.hcp_min" = { value = 11, kind = "agreement", desc = "1S: Major opening: {mj12}+ spades" }
+"polish_two_suiters.notrump.hcp_min" = { value = 16, kind = "agreement", desc = "3N: Game in notrump" }
+"polish_two_suiters.open_2h.hcp_max" = { value = 11, kind = "agreement", desc = "2H: Polish: five hearts and another five-card suit, 5-11" }
+"polish_two_suiters.open_2h.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Polish: five hearts and another five-card suit, 5-11" }
+"polish_two_suiters.open_2s.hcp_max" = { value = 11, kind = "agreement", desc = "2S: Polish: five spades and a five-card minor, 5-11" }
+"polish_two_suiters.open_2s.hcp_min" = { value = 5, kind = "agreement", desc = "2S: Polish: five spades and a five-card minor, 5-11" }
+"polish_two_suiters.second_call.band.hcp_min" = { value = 15, kind = "agreement", desc = "2S: Pass or correct: no heart fit" }
+"polish_two_suiters.second_call.preemptive_raise.hcp_max" = { value = 9, kind = "agreement", desc = "3H: Preemptive raise: four or more hearts" }
+"precision_2d.band.hcp_min" = { value = 14, kind = "agreement", desc = "3H: 4-4-1-4, 11-13" }
+"precision_2d.open_2d.hcp_max" = { value = 15, kind = "agreement", desc = "2D: Precision 2♦: 11-15, short diamonds" }
+"precision_2d.open_2d.hcp_min" = { value = 11, kind = "agreement", desc = "2D: Precision 2♦: 11-15, short diamonds" }
+"precision_2d.second_call.asks_shape_strength.hcp_min" = { value = 11, kind = "agreement", desc = "2N: Asks for shape and strength: 11+, game forcing" }
+"precision_2d.second_call.invites.hcp_min" = { value = 9, kind = "agreement", desc = "3D: Six or more diamonds: invites 3NT" }
+"precision_2d.second_call.preemptive.length_min" = { value = 6, kind = "agreement", desc = "3H: Preemptive: six or more hearts" }
+"reverse_flannery.majors.hcp_min" = { value = 7, kind = "agreement", desc = "3C: 5-4 in the majors, 5-6 HCP" }
+"reverse_flannery.rebid.asks_which_shape.hcp_min" = { value = 16, kind = "agreement", desc = "2N: Asks: which shape and which half of the range?" }
+"reverse_flannery.rebid.minimum_invites.support_points_max" = { value = 14, kind = "agreement", desc = "3S: Three or more spades, a minimum: invites game" }
+"reverse_flannery.rebid.short_minimum_fit.hcp_max" = { value = 14, kind = "agreement", desc = "2N: Short spades, a minimum: no fit" }
+"reverse_flannery.second_call.reverse_flannery.hcp_max" = { value = 10, kind = "agreement", desc = "2S: Reverse Flannery: five spades, four hearts, 9-10 HCP" }
+"reverse_flannery.second_call.reverse_flannery.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
+"reverse_flannery.second_call.reverse_flannery_9.hcp_min" = { value = 9, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
+"strong.later.band.hcp_min" = { value = 3, kind = "agreement", desc = "3C: Second negative: fewer than 3 HCP" }
+"strong.open_2c.hcp_max" = { value = 23, kind = "agreement", desc = "2C: Strong 2♣: {c_min}+ HCP" }
+"strong.open_2c.hcp_min" = { value = 17, kind = "agreement", desc = "2C: Strong 2♣: nine tricks with a major" }
+"strong.rebid.quantitative_invites.hcp_max" = { value = 24, kind = "agreement", desc = "4N: Quantitative: 23-24 balanced, invites 6NT" }
+"strong.rebid.quantitative_invites.hcp_min" = { value = 23, kind = "agreement", desc = "4N: Quantitative: 23-24 balanced, invites 6NT" }
+"strong.second_call.bust_fewer.hcp_max" = { value = 2, kind = "agreement", desc = "2H: Bust: fewer than 3 HCP" }
+"strong.second_call.positive.hcp_min" = { value = 8, kind = "agreement", desc = "2H: Positive: five or more hearts, 8+" }
+"wilkosz.open_2d.hcp_max" = { value = 10, kind = "agreement", desc = "2D: Wilkosz: 5-5 in two suits, one a major, 5-10" }
+"wilkosz.open_2d.hcp_min" = { value = 5, kind = "agreement", desc = "2D: Wilkosz: 5-5 in two suits, one a major, 5-10" }
+"wilkosz.rebid.maximum.hcp_min" = { value = 9, kind = "agreement", desc = "4S: Maximum, spades" }
+"wilkosz.second_call.asks_suits.hcp_min" = { value = 14, kind = "agreement", desc = "2N: Asks for the suits: 14+" }
+"wilkosz.second_call.bid_your_major.hcp_min" = { value = 12, kind = "agreement", desc = "4D: Game: bid your major" }
+"wilkosz.second_call.invitational_both_majors.hcp_min" = { value = 10, kind = "agreement", desc = "3D: Invitational: three or more in both majors" }
