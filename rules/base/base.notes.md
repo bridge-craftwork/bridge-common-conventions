@@ -260,6 +260,17 @@ third seat lose until the raises read the opener's length.
   rule across fields; a card with that pair is still a card people play
   (they mean "1♣ could be short"), and refusing it would only stop it
   loading. The 1♣ floor is the card's wherever 1♦ can take the hand.
+- **Measured on the real branch** (2026-12-06, rbb with bridge-card
+  v0.62.0, `bcc-worktrees/minlen-runs/real-*`): commit 1 (ee76171) against
+  the base (98b6228) identical on the 342 scenarios and the 100k random
+  deals; commit 2 (53dc6bd) as the stand-in measured it (310 and 778
+  boards, verdict +118.5 and +331.1 IMPs, halves agree; BEN +90 on 69
+  boards); these follow-ups (f4646a9) identical to commit 2 on the
+  scenarios, the 100k and the BEN match (auctions, explanations and
+  scores; 6 boards' record of what BEN's explanation added changed, a
+  diagnostic). No stock card reaches them but Natural-4CM (4-4 majors),
+  which no scenario plays: no stock card has a four-card 1♦ or a 3rd/4th
+  length below the 1st/2nd.
 - **Open, no work now** (Rick): the major rebid reads six whatever the
   opening length (kept as it is); the descriptions print the 1st/2nd
   length on the main 1♠/1♥ rules when the two are equal and the third-
