@@ -8,10 +8,14 @@ module jacoby-2nt "Jacoby 2NT"
   param  modified = bidding_conventions/modified_jacoby_2nt default false
   param  rkcb     = bidding_conventions/roman_keycard default false
   param  bw       = bidding_conventions/blackwood default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_jacoby_support_points_min = tuning.majors.jacoby_2nt.second_call.jacoby.support_points_min   # 13
+  param  t_shortness_18_hcp_min = tuning.majors.jacoby_2nt.rebid.shortness_18.hcp_min   # 18
+  param  t_shortness_hcp_min = tuning.majors.jacoby_2nt.rebid.shortness.hcp_min   # 15
 
 after 1M (P) when !passed_hand, jacoby | modified
   2N  "Jacoby 2NT: 4+ {M}, game forcing"  alert
-      shows M>=4, tp(M)>=13
+      shows M>=4, tp(M)>=t_jacoby_support_points_min
       sets  trump=M, forcing=game, ask=jacoby   # trump agreed from here on
       artificial
       priority 1                       # ahead of a natural new suit (responses.bid)
@@ -20,8 +24,8 @@ after 1M (P) when !passed_hand, jacoby | modified
 after 1M (P) 2N (P) when jacoby, !modified, seat<=2   # a passed hand's 2NT is natural (responses.bid)
   3x  "Singleton or void in {x}"      shows x<=1                when x is not M  artificial
   4x  "Good 5-card side suit"         shows x>=5, quality(x)>=good  when x is not M
-  3M  "18+, no shortness"             shows hcp>=18, shortest>=2
-  3N  "15-17, no shortness"           shows hcp=15..17, shortest>=2
+  3M  "18+, no shortness"             shows hcp>=t_shortness_18_hcp_min, shortest>=2
+  3N  "15-17, no shortness"           shows hcp=t_shortness_hcp_min..t_shortness_18_hcp_min-1, shortest>=2
   4M  "Minimum, no shortness"         shows hcp<=14, shortest>=2
 
 # Responder after the shortness (Rick, 2026-11-07: the goal of Jacoby

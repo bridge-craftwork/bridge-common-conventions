@@ -178,6 +178,40 @@
 "fourth_suit_forcing.later.fourth_suit_level.total_points_min" = { value = 10, kind = "agreement", desc = "cheapest(w): Fourth suit forcing at the three level: game values" }
 "fourth_suit_forcing.later.fourth_suit_values.total_points_min" = { value = 13, kind = "agreement", desc = "cheapest(w): Fourth suit forcing: game values" }
 "nmf_after_2nt.later.new_minor_other.total_points_min" = { value = 7, kind = "agreement", desc = "3D: New Minor Forcing: three {M}? four of the other major?" }
+"responder.band.hcp_max" = { value = 11, kind = "agreement", desc = "cheapest(M): Four or more {M}, up to 11" }
+"responder.cue_bid_stopper.hcp_min" = { value = 10, kind = "agreement", desc = "cheapest(y): Cue bid: 10+, no stopper in {y}, forcing to game" }
+"responder.invitational_stopper.hcp_min" = { value = 8, kind = "agreement", desc = "2N: Invitational: 8-9 with a stopper in {y}" }
+"responder.later.band.hcp_min" = { value = 9, kind = "agreement", desc = "cheapest(z): Six or more {z}, 9+" }
+"responder.later.band.total_points_min" = { value = 6, kind = "agreement", desc = "3H: Four hearts, five or more diamonds, forcing" }
+"responder.later.band_8.total_points_min" = { value = 8, kind = "agreement", desc = "2C: 5+ clubs, 8-10" }
+"responder.later.choose.total_points_min" = { value = 9, kind = "agreement", desc = "3M: Five {M}, forcing: choose 3NT or 4{M}" }
+"responder.later.cue_bid_heart.hcp_min" = { value = 13, kind = "agreement", desc = "3H: Invitational: six or more hearts, 10-12" }
+"responder.later.cue_bid_stopper.hcp_min" = { value = 12, kind = "agreement", desc = "cheapest(y): Cue bid: 12+, no stopper in {y}, forcing to game" }
+"responder.later.cue_bid_stopper.points_min" = { value = 13, kind = "agreement", desc = "cheapest(z): Raise: an eight-card fit in {z}, 11-12" }
+"responder.later.cue_bid_stopper.total_points_min" = { value = 13, kind = "agreement", desc = "3x: Raise: 2+ {x}, 10-12" }
+"responder.later.fit.hcp_min" = { value = 18, kind = "agreement", desc = "2N: Game forcing, no fit: 12-14 or 18+" }
+"responder.later.invitational.hcp_min" = { value = 10, kind = "agreement", desc = "3H: Invitational: six or more hearts, 10-12" }
+"responder.later.invitational.suit_points_max" = { value = 12, kind = "agreement", desc = "3x: Invitational: 6+ {x}, 11-12" }
+"responder.later.invitational.suit_points_min" = { value = 11, kind = "agreement", desc = "3x: Invitational: 6+ {x}, 11-12" }
+"responder.later.invitational.support_points_max" = { value = 12, kind = "agreement", desc = "3M: Invitational: 11-12" }
+"responder.later.invitational.support_points_min" = { value = 11, kind = "agreement", desc = "3M: Invitational: 11-12" }
+"responder.later.invitational.total_points_min" = { value = 11, kind = "agreement", desc = "1N: 6-10, no fit" }
+"responder.later.invitational_11.hcp_min" = { value = 11, kind = "agreement", desc = "2x: Preference: two {x}, or three with a weak raise (5-7 support points)" }
+"responder.later.invitational_raise.hcp_min" = { value = 8, kind = "agreement", desc = "3x: Invitational raise: 2+ {x}, 8-10" }
+"responder.later.limit_raise_support.support_points_min" = { value = 10, kind = "agreement", desc = "3M: Limit raise: three-card support, 10-12" }
+"responder.later.natural.total_points_min" = { value = 7, kind = "agreement", desc = "3x: Raise: 3+ {x}, 7-9" }
+"responder.later.new_suit.hcp_min" = { value = 15, kind = "agreement", desc = "cheapest(z): New suit: 4+ {z}, game forcing" }
+"responder.later.preference_weak_raise.support_points_max" = { value = 7, kind = "agreement", desc = "3S: Four spades, a minimum" }
+"responder.later.quantitative_invites.hcp_max" = { value = 20, kind = "agreement", desc = "4N: Quantitative: 18-20, invites 6NT" }
+"responder.later.raise.total_points_min" = { value = 10, kind = "agreement", desc = "3x: Raise: 2+ {x}, 10-12" }
+"responder.later.raise_fit.points_min" = { value = 11, kind = "agreement", desc = "cheapest(z): Raise: an eight-card fit in {z}, 11-12" }
+"responder.later.raise_slam_interest.total_points_min" = { value = 15, kind = "agreement", desc = "4z: Raise: 4+ {z}, no slam interest" }
+"responder.later.stopper_looking.total_points_min" = { value = 12, kind = "agreement", desc = "3M: Six or more {M}, slam interest" }
+"responder.later.support_slam_interest.support_points_min" = { value = 16, kind = "agreement", desc = "3M: Support for {M}, slam interest: forcing" }
+"responder.rebid.cue_bid_stopper.hcp_min" = { value = 12, kind = "agreement", desc = "cheapest(x): Back to partner's suit: three or more, 10-11" }
+"responder.rebid.preference_partner_s.total_points_max" = { value = 12, kind = "agreement", desc = "cheapest(x): Preference to partner's suit with 11-12" }
+"responder.rebid.preference_partner_s.total_points_min" = { value = 11, kind = "agreement", desc = "cheapest(x): Preference to partner's suit with 11-12" }
+"responder.slam_interest.hcp_min" = { value = 7, kind = "agreement", desc = "2N: A stopper in {y}, a minimum" }
 
 [responses]
 "two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
@@ -460,3 +494,52 @@
 "wilkosz.second_call.asks_suits.hcp_min" = { value = 14, kind = "agreement", desc = "2N: Asks for the suits: 14+" }
 "wilkosz.second_call.bid_your_major.hcp_min" = { value = 12, kind = "agreement", desc = "4D: Game: bid your major" }
 "wilkosz.second_call.invitational_both_majors.hcp_min" = { value = 10, kind = "agreement", desc = "3D: Invitational: three or more in both majors" }
+
+[majors]
+"bergen.rebid.try_opposite_constructive.points_max" = { value = 16, kind = "agreement", desc = "3D: Game try opposite a constructive raise: 15-16" }
+"bergen.rebid.try_opposite_constructive.points_min" = { value = 15, kind = "agreement", desc = "3D: Game try opposite a constructive raise: 15-16" }
+"bergen.second_call.bergen_constructive_raise.hcp_min" = { value = 5, kind = "agreement", desc = "3C: Bergen: constructive raise, 4 {M}, 7-10 support points" }
+"bergen.second_call.bergen_limit_raise.hcp_max" = { value = 12, kind = "agreement", desc = "3D: Bergen: limit raise, 4 {M}, 11-12 support points" }
+"bergen.second_call.bergen_preemptive_raise.hcp_min" = { value = 2, kind = "agreement", desc = "3M: Bergen: preemptive raise, four {M}, about 3-6" }
+"bergen.second_call.bergen_preemptive_raise.support_points_max" = { value = 7, kind = "agreement", desc = "3M: Bergen: preemptive raise, four {M}, about 3-6" }
+"bergen.second_call.bergen_preemptive_raise_6.hcp_max" = { value = 6, kind = "agreement", desc = "3M: Bergen: preemptive raise, four {M}, about 3-6" }
+"drury.reverse_drury_full.points_max" = { value = 14, kind = "agreement", desc = "2D: Reverse Drury: a full opening, 13-14 points" }
+"drury.reverse_drury_full.points_min" = { value = 13, kind = "agreement", desc = "2M: Sub-minimum: no game opposite a limit raise" }
+"drury.second_call.drury_limit_raise.hcp_max" = { value = 12, kind = "agreement", desc = "2C: Drury: 3+ {M}, limit-raise values" }
+"drury.second_call.drury_limit_raise.support_points_max" = { value = 12, kind = "agreement", desc = "2C: Drury: 3+ {M}, limit-raise values" }
+"drury.second_call.drury_limit_raise.support_points_min" = { value = 10, kind = "agreement", desc = "2C: Drury: 3+ {M}, limit-raise values" }
+"drury.slam_try.points_min" = { value = 19, kind = "agreement", desc = "3M: Slam try: 19+ points" }
+"game_tries.help_help_if.support_points_max" = { value = 8, kind = "agreement", desc = "3y: No help in {x}, help in {y}: game if that is the suit" }
+"game_tries.help_help_if.support_points_min" = { value = 7, kind = "agreement", desc = "3y: No help in {x}, help in {y}: game if that is the suit" }
+"game_tries.partner_s_help.points_min" = { value = 17, kind = "agreement", desc = "4trump: Partner's help in {y} is what I need: game" }
+"impossible_2s.later.stopped.support_points_min" = { value = 15, kind = "agreement", desc = "3C: Minimum: no game opposite the good raise" }
+"jacoby_2nt.rebid.shortness.hcp_min" = { value = 15, kind = "agreement", desc = "3N: 15-17, no shortness" }
+"jacoby_2nt.rebid.shortness_18.hcp_min" = { value = 18, kind = "agreement", desc = "3M: 18+, no shortness" }
+"jacoby_2nt.second_call.jacoby.support_points_min" = { value = 13, kind = "agreement", desc = "2N: Jacoby 2NT: 4+ {M}, game forcing" }
+"jump_raises.second_call.mixed_raise_support.hcp_min" = { value = 5, kind = "agreement", desc = "3M: Mixed raise: four {M}, 7-10 support points" }
+"jump_raises.second_call.weak_jump_raise.hcp_min" = { value = 2, kind = "agreement", desc = "3M: Weak jump raise: four {M}, about 3-6" }
+"jump_raises.second_call.weak_jump_raise.support_points_max" = { value = 7, kind = "agreement", desc = "3M: Weak jump raise: four {M}, about 3-6" }
+"jump_raises.second_call.weak_jump_raise_6.hcp_max" = { value = 6, kind = "agreement", desc = "3M: Weak jump raise: four {M}, about 3-6" }
+"modified_jacoby_2nt.later.asks_opener_describe.hcp_min" = { value = 15, kind = "agreement", desc = "3D: Asks opener to describe the minimum" }
+"modified_jacoby_2nt.rebid.minimum_nothing_extra.hcp_max" = { value = 12, kind = "agreement", desc = "4M: Minimum, 5-3-3-2, nothing extra" }
+"modified_jacoby_2nt.rebid.step.hcp_min" = { value = 15, kind = "agreement", desc = "3C: Minimum, 14 HCP or less: 3♦ asks" }
+"roudi.later.band.total_points_min" = { value = 13, kind = "agreement", desc = "2N: Invitational, no fit" }
+"roudi.later.invitational_fit.total_points_min" = { value = 11, kind = "agreement", desc = "2C: Roudi: invitational or better, asks for support and strength" }
+"roudi.later.maximum.hcp_min" = { value = 14, kind = "agreement", desc = "2D: Minimum, at most two {M}" }
+"splinters.later.slam_try_control.hcp_length_points_wasted_hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(C): Slam try: control bid in ♣" }
+"splinters.later.slam_try_control.tp_wasted_hcp_min" = { value = 11, kind = "agreement", desc = "cheapest(C): Slam try: control bid in ♣" }
+"splinters.later.slam_try_control_14.tp_wasted_hcp_min" = { value = 14, kind = "agreement", desc = "cheapest(C): Slam try: control bid in ♣" }
+"splinters.later.slam_try_control_15.tp_wasted_hcp_min" = { value = 15, kind = "agreement", desc = "cheapest(C): Slam try: control bid in ♣" }
+"splinters.later.splinter_slam_interest.support_points_min" = { value = 18, kind = "agreement", desc = "3S: Splinter: 4+ hearts, slam interest, at most one spade" }
+"splinters.rebid.slam_try_control.hcp_length_points_wasted_hcp_min" = { value = 14, kind = "agreement", desc = "cheapest(C): Slam try: control bid in ♣" }
+"splinters.rebid.splinter_most_spade.hcp_max" = { value = 21, kind = "agreement", desc = "3S: Splinter: 4 hearts, 17-21, at most one spade" }
+"splinters.rebid.splinter_most_spade.hcp_min" = { value = 16, kind = "agreement", desc = "3S: Splinter: 4 hearts, 17-21, at most one spade" }
+"splinters.rebid.splinter_most_spade.support_points_min" = { value = 19, kind = "agreement", desc = "3S: Splinter: 4 hearts, 17-21, at most one spade" }
+"splinters.rebid.splinter_most_spade_17.hcp_min" = { value = 17, kind = "agreement", desc = "3S: Splinter: 4 hearts, 17-21, at most one spade" }
+"splinters.second_call.splinter_values_most.hcp_max" = { value = 12, kind = "agreement", desc = "3S: Splinter: 4+ hearts, game values, at most one spade" }
+"splinters.second_call.splinter_values_most.hcp_min" = { value = 10, kind = "agreement", desc = "3S: Splinter: 4+ hearts, game values, at most one spade" }
+"splinters.second_call.splinter_values_most.support_points_min" = { value = 13, kind = "agreement", desc = "3S: Splinter: 4+ hearts, game values, at most one spade" }
+"splinters.second_call.splinter_values_most_11.hcp_min" = { value = 11, kind = "agreement", desc = "4x: Splinter: 4+ {M}, game values, at most one {x} (their suit)" }
+"splinters.second_call.splinter_values_most_12.hcp_min" = { value = 12, kind = "agreement", desc = "3S: Splinter: 4+ hearts, 10-11, at most one spade" }
+"splinters.second_call.splinter_values_most_14.support_points_min" = { value = 14, kind = "agreement", desc = "3x: Splinter: 5+ {m}, game values, at most one {x}" }
+"splinters.second_call.splinter_values_most_15.hcp_max" = { value = 15, kind = "agreement", desc = "4x: Splinter: 4+ {M}, game values, at most one {x} (their suit)" }

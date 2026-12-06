@@ -34,6 +34,24 @@ module splinters "Splinters over 1♥ / 1♠"
   # Under Transfer Walsh 1C-1D/1H are transfers: opener's splinters
   # read them as natural and agreed the wrong major (self A/B, 2026-10-05).
   param  twalsh  = bidding_conventions/transfer_walsh default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_slam_try_control_14_tp_wasted_hcp_min = tuning.majors.splinters.later.slam_try_control_14.tp_wasted_hcp_min   # 14
+  param  t_slam_try_control_15_tp_wasted_hcp_min = tuning.majors.splinters.later.slam_try_control_15.tp_wasted_hcp_min   # 15
+  param  t_slam_try_control_hcp_length_points_wasted_hcp_ = tuning.majors.splinters.rebid.slam_try_control.hcp_length_points_wasted_hcp_min   # 14
+  param  t_slam_try_control_hcp_length_points_wasted_hcp__2 = tuning.majors.splinters.later.slam_try_control.hcp_length_points_wasted_hcp_min   # 16
+  param  t_slam_try_control_tp_wasted_hcp_min = tuning.majors.splinters.later.slam_try_control.tp_wasted_hcp_min   # 11
+  param  t_splinter_most_spade_17_hcp_min = tuning.majors.splinters.rebid.splinter_most_spade_17.hcp_min   # 17
+  param  t_splinter_most_spade_hcp_max = tuning.majors.splinters.rebid.splinter_most_spade.hcp_max   # 21
+  param  t_splinter_most_spade_hcp_min = tuning.majors.splinters.rebid.splinter_most_spade.hcp_min   # 16
+  param  t_splinter_most_spade_support_points_min = tuning.majors.splinters.rebid.splinter_most_spade.support_points_min   # 19
+  param  t_splinter_slam_interest_support_points_min = tuning.majors.splinters.later.splinter_slam_interest.support_points_min   # 18
+  param  t_splinter_values_most_11_hcp_min = tuning.majors.splinters.second_call.splinter_values_most_11.hcp_min   # 11
+  param  t_splinter_values_most_12_hcp_min = tuning.majors.splinters.second_call.splinter_values_most_12.hcp_min   # 12
+  param  t_splinter_values_most_14_support_points_min = tuning.majors.splinters.second_call.splinter_values_most_14.support_points_min   # 14
+  param  t_splinter_values_most_15_hcp_max = tuning.majors.splinters.second_call.splinter_values_most_15.hcp_max   # 15
+  param  t_splinter_values_most_hcp_max = tuning.majors.splinters.second_call.splinter_values_most.hcp_max   # 12
+  param  t_splinter_values_most_hcp_min = tuning.majors.splinters.second_call.splinter_values_most.hcp_min   # 10
+  param  t_splinter_values_most_support_points_min = tuning.majors.splinters.second_call.splinter_values_most.support_points_min   # 13
 
 # ── Responder ────────────────────────────────────────────────────────
 # 10-12 HCP, 13-15 support points: a limited raise (Rick 2026-11-25;
@@ -43,14 +61,14 @@ module splinters "Splinters over 1♥ / 1♠"
 # splinters with a maximum, 10-11 and four trumps.
 after 1H (P) when by_resp
   3S  "Splinter: 4+ hearts, game values, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=13
-      shows hcp=10..12
+      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=t_splinter_values_most_support_points_min
+      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  !passed_hand
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of Jacoby 2NT
   3S  "Splinter: 4+ hearts, 10-11, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), hcp=10..11, tp(H)>=13
+      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(H)>=t_splinter_values_most_support_points_min
       when  passed_hand
       sets  trump=H, forcing=game
       artificial
@@ -59,13 +77,13 @@ after 1H (P) when by_resp
 after 1M (P) when by_resp
   4x  "Splinter: 4+ {M}, game values, at most one {x}"  alert
       shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), tp(M)>=13
-      shows hcp=10..12
+      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  x is not M, M is S | x is not S, !passed_hand
       sets  trump=M, forcing=game
       artificial
       priority 2
   4x  "Splinter: 4+ {M}, 10-11, at most one {x}"  alert
-      shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), hcp=10..11, tp(M)>=13
+      shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(M)>=13
       when  x is not M, M is S | x is not S, passed_hand
       sets  trump=M, forcing=game
       artificial
@@ -79,7 +97,7 @@ after 1M (P) when by_resp
 after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
   4x  "Splinter: 4+ {M}, game values, at most one {x} (their suit)"  alert
       shows M>=4, spl_short(x), tp(M)>=15
-      shows hcp=12..15 | (hcp=11, x=0)
+      shows hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max | (hcp=t_splinter_values_most_11_hcp_min, x=0)
       sets  trump=M, forcing=game
       artificial
       priority 2
@@ -91,8 +109,8 @@ after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
 # limit raise or better.
 after 1H (1S) when by_resp, !passed_hand
   3S  "Splinter: 4+ hearts, game values, at most one spade (their suit)"  alert
-      shows H>=4, spl_short(S), tp(H)>=13
-      shows hcp=10..15
+      shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
+      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max
       sets  trump=H, forcing=game
       artificial
       priority 2
@@ -105,15 +123,15 @@ after 1H (1S) when by_resp, !passed_hand
 # same hands raise to game (rebids.bid).
 after 1m (P) 1H (P) when by_open, !(twalsh, m is C)
   3S  "Splinter: 4 hearts, 17-21, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=19
-      shows hcp=17..21 | (hcp=16, S=0)
+      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=t_splinter_most_spade_support_points_min
+      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, S=0)
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of the raise to game
 after 1x (P) 1M (P) when by_open, !(twalsh, x is C)
   4y  "Splinter: 4 {M}, 17-21, at most one {y}"  alert
       shows M>=4, y<=1, !has(A,y), !has(K,y), !has(Q,y), !has(J,y), tp(M)>=19
-      shows hcp=17..21 | (hcp=16, y=0)
+      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, y=0)
       when  y is not M, y is not x, M is S | y is not S
       sets  trump=M, forcing=game
       artificial
@@ -140,7 +158,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       shows !(hcp + length_points - wasted_hcp >= 14)
       priority 13                      # ahead of the control bids (12) and any natural reading
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, H is not C, S is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(C), ladder=control
@@ -148,7 +166,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, H is not D, S is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(D), ladder=control
@@ -156,7 +174,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, H is not H, S is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(H), ladder=control
@@ -164,7 +182,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, H is not S, S is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(S), ladder=control
@@ -172,7 +190,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -182,7 +200,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
       shows !(hcp + length_points - wasted_hcp >= 14)
       priority 13                      # ahead of the control bids (12) and any natural reading
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, M is not C, x is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  (M is not C, x is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, x is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, x is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, x is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(C), ladder=control
@@ -190,7 +208,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, M is not D, x is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  (M is not C, x is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, x is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, x is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, x is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(D), ladder=control
@@ -198,7 +216,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, M is not H, x is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  (M is not C, x is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, x is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, x is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, x is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(H), ladder=control
@@ -206,7 +224,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  cue, M is not S, x is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  (M is not C, x is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, x is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, x is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, x is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(S), ladder=control
@@ -214,7 +232,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows hcp + length_points - wasted_hcp >= 14
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp_
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -228,7 +246,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       shows !(tp(H) - wasted_hcp >= 11)
       priority 13                      # ahead of the control bids (12) and any natural reading
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows tp(H) - wasted_hcp >= 11
+      shows tp(H) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, H is not C, S is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(C), ladder=control
@@ -236,7 +254,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows tp(H) - wasted_hcp >= 11
+      shows tp(H) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, H is not D, S is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(D), ladder=control
@@ -244,7 +262,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows tp(H) - wasted_hcp >= 11
+      shows tp(H) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, H is not H, S is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(H), ladder=control
@@ -252,7 +270,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows tp(H) - wasted_hcp >= 11
+      shows tp(H) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, H is not S, S is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  (H is not C, S is not C, C>=2, !has(A,C), !has(K,C)) | (H is not D, S is not D, D>=2, !has(A,D), !has(K,D)) | (H is not H, S is not H, H>=2, !has(A,H), !has(K,H)) | (H is not S, S is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(S), ladder=control
@@ -260,7 +278,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows tp(H) - wasted_hcp >= 11
+      shows tp(H) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -270,7 +288,7 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
       shows !(tp(M) - wasted_hcp >= 11)
       priority 13                      # ahead of the control bids (12) and any natural reading
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows tp(M) - wasted_hcp >= 11
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, M is not C, y is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  (M is not C, y is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, y is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, y is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, y is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(C), ladder=control
@@ -278,7 +296,7 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows tp(M) - wasted_hcp >= 11
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, M is not D, y is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  (M is not C, y is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, y is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, y is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, y is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(D), ladder=control
@@ -286,7 +304,7 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows tp(M) - wasted_hcp >= 11
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, M is not H, y is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  (M is not C, y is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, y is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, y is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, y is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(H), ladder=control
@@ -294,7 +312,7 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows tp(M) - wasted_hcp >= 11
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  cue, M is not S, y is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  (M is not C, y is not C, C>=2, !has(A,C), !has(K,C)) | (M is not D, y is not D, D>=2, !has(A,D), !has(K,D)) | (M is not H, y is not H, H>=2, !has(A,H), !has(K,H)) | (M is not S, y is not S, S>=2, !has(A,S), !has(K,S))
       sets  ask=control(S), ladder=control
@@ -302,7 +320,7 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows tp(M) - wasted_hcp >= 11
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -341,7 +359,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       shows !(hcp + length_points - wasted_hcp >= 16)
       priority 13
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows hcp + length_points - wasted_hcp >= 16
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp__2
       when  cue, H is not C, y is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  spl_bare(H,y)
       sets  ask=control(C), ladder=control
@@ -349,7 +367,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows hcp + length_points - wasted_hcp >= 16
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp__2
       when  cue, H is not D, y is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  spl_bare(H,y)
       sets  ask=control(D), ladder=control
@@ -357,7 +375,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows hcp + length_points - wasted_hcp >= 16
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp__2
       when  cue, H is not H, y is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  spl_bare(H,y)
       sets  ask=control(H), ladder=control
@@ -365,7 +383,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows hcp + length_points - wasted_hcp >= 16
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp__2
       when  cue, H is not S, y is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  spl_bare(H,y)
       sets  ask=control(S), ladder=control
@@ -373,7 +391,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows hcp + length_points - wasted_hcp >= 16
+      shows hcp + length_points - wasted_hcp>=t_slam_try_control_hcp_length_points_wasted_hcp__2
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -386,7 +404,7 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
 # less waste.
 after 1x (P) 1H (P) 2H (P) when by_resp, x is not H, !(twalsh, x is C)
   3S  "Splinter: 4+ hearts, slam interest, at most one spade"  alert
-      shows H>=4, spl_short(S), tp(H)>=18
+      shows H>=4, spl_short(S), tp(H)>=t_splinter_slam_interest_support_points_min
       sets  trump=H, forcing=game
       artificial
       priority 2
@@ -402,7 +420,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       shows !tp(H) - wasted_hcp >= 15
       priority 13
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows tp(H) - wasted_hcp >= 15
+      shows tp(H) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, H is not C, S is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  spl_bare(H,S)
       sets  ask=control(C), ladder=control
@@ -410,7 +428,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows tp(H) - wasted_hcp >= 15
+      shows tp(H) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, H is not D, S is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  spl_bare(H,S)
       sets  ask=control(D), ladder=control
@@ -418,7 +436,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows tp(H) - wasted_hcp >= 15
+      shows tp(H) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, H is not H, S is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  spl_bare(H,S)
       sets  ask=control(H), ladder=control
@@ -426,7 +444,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows tp(H) - wasted_hcp >= 15
+      shows tp(H) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, H is not S, S is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  spl_bare(H,S)
       sets  ask=control(S), ladder=control
@@ -434,7 +452,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows tp(H) - wasted_hcp >= 15
+      shows tp(H) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -444,7 +462,7 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
       shows !tp(M) - wasted_hcp >= 15
       priority 13
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows tp(M) - wasted_hcp >= 15
+      shows tp(M) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, M is not C, y is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  spl_bare(M,y)
       sets  ask=control(C), ladder=control
@@ -452,7 +470,7 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows tp(M) - wasted_hcp >= 15
+      shows tp(M) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, M is not D, y is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  spl_bare(M,y)
       sets  ask=control(D), ladder=control
@@ -460,7 +478,7 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows tp(M) - wasted_hcp >= 15
+      shows tp(M) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, M is not H, y is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  spl_bare(M,y)
       sets  ask=control(H), ladder=control
@@ -468,7 +486,7 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows tp(M) - wasted_hcp >= 15
+      shows tp(M) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  cue, M is not S, y is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  spl_bare(M,y)
       sets  ask=control(S), ladder=control
@@ -476,7 +494,7 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows tp(M) - wasted_hcp >= 15
+      shows tp(M) - wasted_hcp>=t_slam_try_control_15_tp_wasted_hcp_min
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -499,7 +517,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       shows !tp(S) - wasted_hcp >= 14
       priority 13
   cheapest(C)  "Slam try: control bid in ♣"  alert
-      shows tp(S) - wasted_hcp >= 14
+      shows tp(S) - wasted_hcp>=t_slam_try_control_14_tp_wasted_hcp_min
       when  cue, S is not C, y is not C, under_game(C), has(A,C) | C<=0 | (style is first_or_second_round, has(K,C) | C<=1)
       when  spl_bare(S,y)
       sets  ask=control(C), ladder=control
@@ -507,7 +525,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       prefer 0 - cheapest_rank(C)
       priority 14
   cheapest(D)  "Slam try: control bid in ♦"  alert
-      shows tp(S) - wasted_hcp >= 14
+      shows tp(S) - wasted_hcp>=t_slam_try_control_14_tp_wasted_hcp_min
       when  cue, S is not D, y is not D, under_game(D), has(A,D) | D<=0 | (style is first_or_second_round, has(K,D) | D<=1)
       when  spl_bare(S,y)
       sets  ask=control(D), ladder=control
@@ -515,7 +533,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       prefer 0 - cheapest_rank(D)
       priority 14
   cheapest(H)  "Slam try: control bid in ♥"  alert
-      shows tp(S) - wasted_hcp >= 14
+      shows tp(S) - wasted_hcp>=t_slam_try_control_14_tp_wasted_hcp_min
       when  cue, S is not H, y is not H, under_game(H), has(A,H) | H<=0 | (style is first_or_second_round, has(K,H) | H<=1)
       when  spl_bare(S,y)
       sets  ask=control(H), ladder=control
@@ -523,7 +541,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       prefer 0 - cheapest_rank(H)
       priority 14
   cheapest(S)  "Slam try: control bid in ♠"  alert
-      shows tp(S) - wasted_hcp >= 14
+      shows tp(S) - wasted_hcp>=t_slam_try_control_14_tp_wasted_hcp_min
       when  cue, S is not S, y is not S, under_game(S), has(A,S) | S<=0 | (style is first_or_second_round, has(K,S) | S<=1)
       when  spl_bare(S,y)
       sets  ask=control(S), ladder=control
@@ -531,7 +549,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
       prefer 0 - cheapest_rank(S)
       priority 14
   4N  "Keycard ask in {trump}"
-      shows tp(S) - wasted_hcp >= 14
+      shows tp(S) - wasted_hcp>=t_slam_try_control_14_tp_wasted_hcp_min
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -548,7 +566,7 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
 after 1m (P) when by_resp, !passed_hand
   3x  "Splinter: 5+ {m}, game values, at most one {x}"  alert
       shows m>=5, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), H<=3, S<=3
-      shows hcp=11..15, tp(m)>=14
+      shows hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max, tp(m)>=t_splinter_values_most_14_support_points_min
       when  x is not m, m is C | x is not C
       sets  trump=m, forcing=game
       artificial
