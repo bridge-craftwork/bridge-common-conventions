@@ -1990,6 +1990,60 @@ Measured (100k random deals, acting side's contract errors):
 See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (two opposite six is the fit over the invitational jump shift and after responder's 3M).
 
 
+## Passes read as a minimum (2026-12-06)
+
+Two passes of opener's were read with a top that the hands passing
+them do not keep (the readings check, rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 4; Rick
+2026-12-06 approved its recommendations: 16-20 HCP read as at most
+15-17):
+
+- **After partner's signoff** (`when asked signoff`), "No further bid"
+  read as at most 15 suit points. The signoff is also the Law's compete
+  (total-tricks.bid sets `ask=signoff`), up to game: 1S P P X 2S P 4S,
+  2C P 4C. There opener has no try and passes any hand. The cap now
+  applies only below game and when they have not bid, where the tries
+  are (Rick 2026-11-25, GIB's 12-15).
+- **Partner passed and they bid again** (`1x (*) P (*)`), read as at
+  most 17. Opener's stronger calls (the double, a second suit, 2NT) are
+  written only for the reopening seat, `1x (1y) P (P)`; after their
+  balancing bid (1x P P (1y)) or a second bid of theirs opener has only
+  the 18-19 notrump and the six-card rebid. The cap now applies only in
+  the reopening seat (RHO passed).
+
+Should opener bid instead? After 1S P P 2C with 18-21 unbalanced, a
+double (strong, takeout) is the standard call, and we have none there.
+Not added now: the F5 measurements (above, 2026-12-02) found the
+second-suit rebids over their balancing calls lost on the opener's
+contract errors, and the double needs its own measurement and its
+follow-ups. A question for Rick; until then the pass is read honestly.
+
+Measured (rbb tuning-minlen ab445a9, one binary; base bottom-review
+fe5c7ef; the opener's two passes and advancer's together):
+- calls read as a higher rule than chose them, the three pairs: 100,000
+  random deals 2,841 -> 761 (opener after a signoff 1,112 -> 611, the
+  uncontested signoff below game, where the tries are there; opener
+  after their second bid 1,142 -> 0; advancer 587 -> 150, the direct
+  overcall only); 342 scenarios 2,689 -> 720.
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 14
+  boards change, nearly all the opponents' doubles now that opener's
+  pass is not capped; the acting side's contract errors +6.8 IMPs
+  (halves +5.4 / +1.4, agree; p = 1: +4).
+- Tripwire, 342 scenarios: 4 of 17,155 auctions change in the first 50
+  boards a scenario (15 of 171,133 in all), all penalty doubles.
+- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings, the answer cache):
+  3 boards change, -20 IMPs (-11,742 against -11,722; 95% interval of
+  the paired difference -0.005 .. +0.001 a board). All three are our
+  penalty doubles of a making contract (2HX, 2SX, 4SX): with opener's
+  pass no longer capped, partner reckons our side stronger and doubles.
+
+**Not adopted** (2026-12-06): the 100,000 gain, but the BEN check is
+not "no worse", if only by three boards. The rules stay as they were;
+the branch `readas-pass` keeps the change. A question for Rick: adopt
+it anyway (the readings are right, the loss is three doubles), or first
+have the penalty doubles read partner's uncapped pass as its likely
+range rather than its widest?
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2103,3 +2157,4 @@ See responder-rebids.notes.md, the section of the same name: the 3NT here now le
 - Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 4, passes read as the capped sibling), and Rick's approval of its recommendations, 2026-12-06: "Passes read as a minimum" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
