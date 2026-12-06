@@ -90,27 +90,38 @@ define natural_last(x) = (direct, rho.named(x), !rho.last_artificial, !lho.last=
 # with 22 known still doubles (after our redouble, say).
 define fit_pen(x) = they.level>=3 | they.fit(x).min<=6 | hcp>=12 | good_trumps(x) | (x>=4, we.hcp.min>=22)
 
+# Priority -5 (was -6; 2026-12-06): a penalty double outranks the pass
+# that says nothing more at -5 ("No further bid", "Minimum: no
+# further bid"), not a bid. A double-dummy study (rusty-bidding-bot
+# docs/reviews/2026-12-06-partscore-double-features.md, step 1) found
+# this block's test holding where a natural rebid won, the double
+# better than passing; letting it win over the bids as well lost 3,111
+# IMPs of doubling errors on 100,000 random deals (the bid, often our
+# game, beat the double). Over the passes it gains (notes). Every
+# penalty double here moved with it, so that partner still reads each
+# one as before; the over-our-game and sacrifice doubles stay above
+# them at -4.
 when they.bid, direct | passed_round, !asked, they.level>=2, !responder_first
   X   "Penalty double of their spades"
       shows pen_suit(S), fit_pen(S)
       when  pen_spot(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their hearts"
       shows pen_suit(H), fit_pen(H)
       when  pen_spot(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their diamonds"
       shows pen_suit(D)
       when  pen_spot(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their clubs"
       shows pen_suit(C)
       when  pen_spot(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Their notrump after they have both bid (not an opening 1NT or 2NT,
 # which vs-1nt.bid and the defences answer).
@@ -118,13 +129,15 @@ when they.bid, passed_round | (direct, they.game_reached), !asked, !responder_fi
   X   "Penalty double of their notrump"
       shows we.hcp.min>=21 | big_hand_vs_game
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # They bid over our game: the side that bid game owns the hand, so the
 # player with values (12+ in my hand, or 20 known between us) and two of
 # their trumps doubles (2026-10-02). After partner's signoff too: the
 # signoff's "nothing to add" pass (rebids.bid, priority -5) would
-# otherwise sell out, so this double sits at -5.
+# otherwise sell out, so this double sits above it, and above the
+# general penalty doubles (-5, below) so that partner reads it as this
+# one: -4.
 define our_game_bid = me.last=3N | me.last=4H | me.last=4S | me.last=5C | me.last=5D | me.last=5H | me.last=5S | partner.last=3N | partner.last=4H | partner.last=4S | partner.last=5C | partner.last=5D | partner.last=5H | partner.last=5S
 define over_our_game(x) = x>=2, hcp>=12 | we.hcp.min>=20
 
@@ -133,22 +146,22 @@ when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they
       shows over_our_game(S)
       when  natural_theirs(S), !partner_nt
       sets  ask=penalty
-      priority -5
+      priority -4
   X   "Penalty double of their hearts"
       shows over_our_game(H)
       when  natural_theirs(H), !partner_nt
       sets  ask=penalty
-      priority -5
+      priority -4
   X   "Penalty double of their diamonds"
       shows over_our_game(D)
       when  natural_theirs(D), !partner_nt
       sets  ask=penalty
-      priority -5
+      priority -4
   X   "Penalty double of their clubs"
       shows over_our_game(C)
       when  natural_theirs(C), !partner_nt
       sets  ask=penalty
-      priority -5
+      priority -4
 
 # ── Expert-style doubles (Rick, 2026-11-30) ──────────────────────────
 # Rusty doubled their sacrifices and pushed contracts far less often than
@@ -181,64 +194,64 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       shows e1(S)
       when  e_spot(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, the balance is ours"
       shows e1(H)
       when  e_spot(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, the balance is ours"
       shows e1(D)
       when  e_spot(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, the balance is ours"
       shows e1(C)
       when  e_spot(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.game_reached, they.strain is not N, !our_game_bid, we_competed
   X   "Penalty: their game pushed over ours, defence in spades"
       shows e4(S)
       when  e_spot(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game pushed over ours, defence in hearts"
       shows e4(H)
       when  e_spot(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game pushed over ours, defence in diamonds"
       shows e4(D)
       when  e_spot(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game pushed over ours, defence in clubs"
       shows e4(C)
       when  e_spot(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=3, they.strain is not N
   X   "Penalty: their three-level part score, the balance is ours"
       shows e2(S)
       when  e_spot(S), settled(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their three-level part score, the balance is ours"
       shows e2(H)
       when  e_spot(H), settled(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their three-level part score, the balance is ours"
       shows e2(D)
       when  e_spot(D), settled(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their three-level part score, the balance is ours"
       shows e2(C)
       when  e_spot(C), settled(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 # Item 2, their two-level part score (rebalance step 5, +25 alone): 21 known, three of
 # their trumps with an honour, two quick tricks.
 define e2b(x) = we.hcp.min>=21, x>=3, quality(x)>=fair, quick_tricks>=2
@@ -247,22 +260,22 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       shows e2b(S)
       when  e_spot(S), settled(S), natural_last(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(H)
       when  e_spot(H), settled(H), natural_last(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(D)
       when  e_spot(D), settled(D), natural_last(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(C)
       when  e_spot(C), settled(C), natural_last(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # A trump stack (rebalance step 5, +80 alone): five or more of their suit with a top
 # honour and 8 HCP, partner has bid, their part score at the two
@@ -273,22 +286,22 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       shows stack(S)
       when  pen_spot(S), natural_last(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: a trump stack in their suit"
       shows stack(H)
       when  pen_spot(H), natural_last(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: a trump stack in their suit"
       shows stack(D)
       when  pen_spot(D), natural_last(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: a trump stack in their suit"
       shows stack(C)
       when  pen_spot(C), natural_last(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Their uncontested game (rebalance step 5, +786 alone): trump tricks of my own, four with
 # three of the top five or five with two.
@@ -298,22 +311,22 @@ when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.
       shows trump_tricks(S)
       when  natural_theirs(S), natural_last(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(H)
       when  natural_theirs(H), natural_last(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(D)
       when  natural_theirs(D), natural_last(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty: their game, trump tricks"
       shows trump_tricks(C)
       when  natural_theirs(C), natural_last(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Their sacrifice over my game, passed round to me: partner's pass is
 # not forcing, and the double keeps partner in the loop (Rick,
@@ -376,15 +389,15 @@ when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
       shows (hcp>=18 | sac_defence, quick_tricks>=2) | sac_trumps | sac_balance
       shows !offence_hand
       sets  ask=dsi
-      priority -5
+      priority -4
   5H  "Bids on: an all-offence two-suiter"
       shows offence_hand
       when  me.last=4H
-      priority -5
+      priority -4
   5S  "Bids on: an all-offence two-suiter"
       shows offence_hand
       when  me.last=4S
-      priority -5
+      priority -4
 
 # Partner bids on over the sacrifice double with a trump more than he
 # showed and no defence of his own (GIB: 5S 4+ spades, pass 3; Rick,
@@ -477,22 +490,22 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
       shows vs_overcall_of_preempt(S)
       when  natural_theirs(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their hearts"
       shows vs_overcall_of_preempt(H)
       when  natural_theirs(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their diamonds"
       shows vs_overcall_of_preempt(D)
       when  natural_theirs(D)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their clubs"
       shows vs_overcall_of_preempt(C)
       when  natural_theirs(C)
       sets  ask=penalty
-      priority -6
+      priority -5
 # Their 2NT over partner's weak two: penalty, as over their suits (Rick,
 # 2026-11-28), at GIB's floor: GIB's tree at P-2S-2N passes on 13 or
 # fewer total points, so the double is 14+ (its 2NT is 16-18). Rick
@@ -503,7 +516,7 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
       shows hcp+length_points>=14
       when  they.strain is N, they.level=2
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Their one-level overcall after we have both bid, passed round to me:
 # opener's pass denied a fit and extras, so the hand is a misfit for
@@ -518,17 +531,17 @@ when they.bid, passed_round, !asked, they.level=1, me.has_bid, partner.has_bid
       shows one_level_pen(S)
       when  natural_theirs(S)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their hearts"
       shows one_level_pen(H)
       when  natural_theirs(H)
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their diamonds"
       shows one_level_pen(D)
       when  natural_theirs(D)
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Their slam, bid on their own (not a sacrifice over our game): double
 # with two sure tricks, two aces, or an ace and a sure trump trick
@@ -544,12 +557,12 @@ when they.bid, direct | passed_round, !asked, they.level>=6, !our_game_bid
       shows two_sure_tricks
       when  they.strain is not N
       sets  ask=penalty
-      priority -6
+      priority -5
   X   "Penalty double of their notrump slam: two aces"
       shows keycards(N)>=2
       when  they.strain is N
       sets  ask=penalty
-      priority -6
+      priority -5
 
 # Partner sits when RHO passed; when they run, the double of the
 # runout above answers it (2026-10-09).
