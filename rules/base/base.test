@@ -115,3 +115,33 @@ S KQ32.A32.K32.Q32      | P P     | 1S     | 4CM: third seat, the same
 card    21GF-DEFAULT
 N KQ32.A32.K32.Q32      |         | 1C     | five-card majors: four spades open a minor
 N AQ32.K32.KJ32.32      |         | 1D     | five-card majors: four spades and four diamonds open 1D
+
+# 4-4 in the majors and no five-card suit open a minor in a
+# four-card-major style (Rick, 2026-12-05).
+card    Natural-4CM
+dealer  N
+vul     None
+N AQ32.KJ32.K32.32      |         | 1D     | 4CM: 4-4 majors, three diamonds and two clubs: 1D
+N AQ32.KJ32.32.K32      |         | 1C     | 4CM: 4-4 majors, three clubs: 1C
+N AQ32.KJ32.K432.2      |         | 1D     | 4CM: 4-4-4-1: 1D
+S AQ32.KJ32.K32.32      | P P     | 1D     | 4CM: third seat, the same
+N AQ432.KJ32.K32.2      |         | 1S     | 4CM: five spades and four hearts: the five-card major
+
+# A third- and fourth-seat four-card major on a five-card-major card
+# (min_length_3rd_4th 4): opened there, not in first seat. Not alerted.
+card    21GF-DEFAULT major_openings.min_length_3rd_4th=4
+dealer  N
+vul     None
+S KQ32.A32.K32.Q32      | P P     | 1S     | third seat: four spades open the major
+N KQ32.A32.K32.Q32      |         | 1C     | first seat: five-card majors
+
+# 1♦ promises four (one_diamond.min_length 4): 1♣ takes the hands 1♦
+# cannot, so it may be as short as two, and is announced (Rick, 2026-12-05).
+card    21GF-DEFAULT minor_openings.one_diamond.min_length=4
+dealer  N
+vul     None
+N AQ32.KJ32.Q32.32      |         | 1C     | 1D 4+: 4-4-3-2 with two clubs opens 1C
+N KQ32.A32.KJ32.32      |         | 1D     | 1D 4+: four diamonds open 1D
+N KQ32.A32.K32.Q32      |         | 1C     | 1D 4+: 4-3-3-3 opens 1C
+N K32.AQ32.Q32.J32      |         | 1C     | 1D 4+: 3-4-3-3 opens 1C
+N 32.AQ32.KJ32.K32      |         | 1D     | 1D 4+: four diamonds and three clubs: 1D

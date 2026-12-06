@@ -198,11 +198,8 @@ since card schema 3.2 (`migrations/3.1-to-3.2.toml`, `[retype]`). The
 openings read them: `maj_len(x)`, the seat's floor (1st/2nd or 3rd/4th),
 on 1♠ and 1♥; `short_maj(x)`, fewer cards than that floor, on 1♦ and 1♣
 (or a longer minor with `may5`); 1♦'s floor from `one_diamond.min_length`;
-the light opening's five-card major from `min_length_3rd_4th`. 1♣ has no
-floor of its own (it takes what 1♦ leaves) and does not read
-`one_club.min_length` (the alerts do). A 1♦ floor of 4 would leave 4-4-3-2
-hands with two clubs no opening: a card with it needs 1♣ "could be two",
-not built.
+the light opening's five-card major from `min_length_3rd_4th`. 1♣'s floor
+is `one_club.min_length`, and it takes whatever 1♦ cannot (next section).
 
 Commit 1 changes no card at its defaults: the 342 scenarios (171,133
 boards), the 100k random deals (`--ew-set preempts.vul_one_honour=true`)
@@ -234,13 +231,42 @@ cards), so the fits are seven-card ones. BEN (21GF-GIB at 4 against 5,
 10k): 449 boards, -209 IMPs (halves -128 / -81). Four-card majors in
 third seat lose until the raises read the opener's length.
 
-Not converted (derived numbers, a question for Rick): the raises and
-other responses that count on a five-card major (three-card support,
-`S + partner.S.min >= 8` already reads knowledge, but the raise rules'
-`S>=3` do not), the major rebid reading six, and 1♠ with 4-4 in the
-majors (Acol and most four-card-major styles open 1♥). The descriptions
-print `{mj12}` / `{d_len}`, so third and fourth seat show the 1st/2nd
-length where the two differ.
+## Rick's follow-ups on the minimum lengths (2026-12-05)
+
+- **Third/fourth-seat four-card majors** (`min_length_3rd_4th` 4): responder
+  still reads the opening as a five-card suit; the responses are not
+  changed. The card entry is there for the opponents, and there is **no
+  alert or announcement** (Rick, correcting the first ruling the same day:
+  it is marked on the card, and the opponents look or ask). Where the
+  3rd/4th length is below the 1st/2nd one, the opening's explanation says
+  so ("in third or fourth seat may be only 4"; explanations on request are
+  fine); no `alerts.toml` entry and no flag on the rule.
+- **4-4 in the majors** with no five-card suit opens a minor in a
+  four-card-major style (`majors44`: not 1♠; the minors take it). Five-card
+  major cards never open a major with it, so they are unchanged. Tests on
+  Natural-4CM in base.test.
+- **1♦ promising four** (`one_diamond.min_length` 4): 1♣ takes every hand
+  1♦ cannot (`short_d`), so 4-4-3-2 with two clubs opens 1♣, which may be
+  as short as two. The 1♣ rule under a four-card 1♦ carries `announce
+  "Could be short"`, and the `alerts.toml` entry "1♣ that may be short"
+  (now for `one_club.min_length` and `one_diamond.min_length`) makes it an
+  announcement in the ACBL and EBU, an alert in the WBF. The ACBL also
+  wants it pre-alerted face to face: a pre-alert is the players' job,
+  nothing for the engine to build.
+  **Derived, not enforced:** the rules let 1♣ go below
+  `one_club.min_length` where 1♦ cannot open (`C>=c_len | short_d`),
+  instead of check.py or the card schema refusing a card with 1♦ 4+ and
+  1♣ 3+. check.py checks the pack, not cards, and the card schema has no
+  rule across fields; a card with that pair is still a card people play
+  (they mean "1♣ could be short"), and refusing it would only stop it
+  loading. The 1♣ floor is the card's wherever 1♦ can take the hand.
+- **Open, no work now** (Rick): the major rebid reads six whatever the
+  opening length (kept as it is); the descriptions print the 1st/2nd
+  length on the main 1♠/1♥ rules when the two are equal and the third-
+  and fourth-seat note only when 3rd/4th is shorter, which is minor.
+  Still not converted: the raises that count on a five-card major
+  (three-card support; `S + partner.S.min >= 8` reads knowledge, the raise
+  rules' `S>=3` do not), as Rick ruled responder reads five.
 
 ## Sources
 
@@ -255,7 +281,8 @@ length where the two differ.
   (bridge-classroom-bug-artifacts #94); 6NT as the reading of the answer
   is standard practice (a five-level suit accepts and offers a strain),
   not yet cited.
-- Minimum lengths from the card: Rick, 2026-12-05 (numeric fields; third seat follows `min_length_3rd_4th`); runs in `bcc-worktrees/minlen-runs/`.
+- Minimum lengths from the card: Rick, 2026-12-05 (numeric fields; third seat follows `min_length_3rd_4th`; 4-4 majors open a minor in four-card-major styles; 1♦ 4+ makes 1♣ could-be-short, announced; no alert for a third-seat four-card major); runs in `bcc-worktrees/minlen-runs/`.
+- ACBL Alert Procedures (the 1♣ announcement "could be short" and its pre-alert): our reading, as in alerts.toml.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB, Rick 2026-11-25: "The openings against GIB's tree".
 - Rebalance step 3 style A/B (2026-12-03): `compare --set` on 100k random deals against `rebal-games-runs/b4dac89.json`, `errors_diff.py`; runs in `bcc-worktrees/rebal-compete-runs/`.
 - Light third- and fourth-seat openings (2026-12-03): Larry Cohen,
