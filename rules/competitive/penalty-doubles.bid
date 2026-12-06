@@ -348,13 +348,11 @@ define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A
 # level is high. With ten trumps of ours the game was bid on shape (the
 # Law of Total Tricks), and their bid is the other half of a double fit
 # that often makes: BEN, holding the balance, made seven of ten such
-# five-level bids we doubled (2026-12-05, notes). What the auction shows
-# of our strength does not separate these: partner's floor after a
-# competitive game is low (20 known between us in 2 of the 61
-# three-trump doubles on 100,000 random deals; 16 known kept 9).
-# Their bid is not artificial (`lho.last_artificial`: passed round, LHO
-# made it), as in the other game doubles. A void still needs the tests
-# above: KQ854.A85..KQJ94 passes.
+# five-level bids we doubled (2026-12-05, notes). Partner's floor after
+# a competitive game is often low, so the balance shown (below) is a
+# second way in, not a test on this one. Their bid is not artificial
+# (`lho.last_artificial`: passed round, LHO made it), as in the other
+# game doubles.
 define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10
 define sac_sound = quick_tricks>=1, !ten_trumps, !lho.last_artificial
 define sac_trumps = they.strain>=3, sac_sound
