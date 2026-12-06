@@ -368,6 +368,28 @@ outranked the 3NT opening). Unchanged: the cards that play a Gambling
 3NT stays 24-27) and the Brill card (`cards/json/Brill.json`, cap
 already 24).
 
+**Checked** (rbb 0.20.0, against 98b6228): `bid test` 3,863 cases pass
+(strong-openings.test: the 22 example is now 22, a 25 line opens 3NT;
+two-nt-responses.test: the Kokish block plays Gambling, so the relay
+keeps 24-25 and the quantitative 4NT its room). Scenarios (all 342,
+`--rules-at`): 368 boards change, every one at the 3NT opening (318,
+2♣ → 3NT: the 3N scenario, We_Overcall_Their_2C, After_2_Passes,
+Gerber_By_Opener) or responder over it (50: 3NT P 4NT → P 45, 4♣/4♦
+slam try → P 4, one 6NT → P). Responder's quantitative 4NT
+(over-3nt.bid, `hcp + partner.hcp.min >= 32`) needs 7 opposite 25-27
+where it took 6 opposite 26-27: the 6-counts now pass, and on the 3N
+scenario (BBA's 21GF-GIB opens 3NT on 26-27 there) that costs. Actor's
+contract errors, p-weighted: −21.7 (halves −87.8 / +66.0): openings
++196, responder −195. 100,000 random deals (`--ew-set
+preempts.vul_one_honour=true`): 32 boards, all East-West (21GF-GIB;
+NS's 21GF-DEFAULT plays Gambling): 27 openings 2♣ → 3NT, 5 responder;
+−3.0. BEN match (10,000 boards, run
+`nt3-8b6c9f8-meanings-vs-ben-pavlicek-5000000-10k`): 3 auctions
+change, each a balanced 25 opening 3NT; IMPs unchanged (−11,927).
+Open question for Rick: should the quantitative 4NT over 3NT count from
+the top of the range (invite when `hcp + partner.hcp.max >= 33`), so a
+6-count still invites opposite 25-27?
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
