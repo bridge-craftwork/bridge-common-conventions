@@ -28,6 +28,13 @@ module cappelletti "Cappelletti and Modified Cappelletti over their 1NT"
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
   param  capp10 = tuning.competitive.cappelletti.hcp_10   # false; brill true: every bid 10+ HCP, 2D 5-5
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_cappelletti_both_majors_hcp_max = tuning.competitive.cappelletti.direct.cappelletti_both_majors.hcp_max   # 17
+  param  t_cappelletti_both_minors_points_min = tuning.competitive.cappelletti.direct.cappelletti_both_minors.points_min   # 8
+  param  t_cappelletti_long_suit_hcp_max = tuning.competitive.cappelletti.direct.cappelletti_long_suit.hcp_max   # 18
+  param  t_cappelletti_minor_hcp_min = tuning.competitive.cappelletti.direct.cappelletti_minor.hcp_min   # 10
+  param  t_cappelletti_minor_points_min = tuning.competitive.cappelletti.direct.cappelletti_minor.points_min   # 10
+  param  t_modified_cappelletti_points_min = tuning.competitive.cappelletti.direct.modified_cappelletti.points_min   # 12
 
 # ── Direct and balancing: the calls both versions share ──────────────
 after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is competitive_bidding/modified_cappelletti
@@ -35,11 +42,11 @@ after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is com
       shows hcp>=15
       sets  ask=nt_penalty
   2D  "Cappelletti: both majors, 5-4 or longer"   alert
-      shows H>=4, S>=4, H+S>=9, hcp+length_points>=10, hcp<=17
+      shows H>=4, S>=4, H+S>=9, hcp+length_points>=t_cappelletti_minor_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       when  !capp10
       sets  ask=nt_majors
   2N  "Cappelletti: both minors, 5-5 or longer"   alert
-      shows C>=5, D>=5, hcp+length_points>=8, hcp<=17
+      shows C>=5, D>=5, hcp+length_points>=t_cappelletti_both_minors_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       when  !capp10
       sets  ask=nt_minors
 
@@ -52,26 +59,26 @@ after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is com
 # >= 4) and loserlevel >= 2 and totalpoints >= 12 and hcp >= 10`.
 after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is competitive_bidding/modified_cappelletti, capp10
   2D  "Cappelletti: both majors, 5-5 or longer, 10+ HCP"   alert
-      shows H>=5, S>=5, hcp>=10, hcp<=17
+      shows H>=5, S>=5, hcp>=t_cappelletti_minor_hcp_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_majors
   2N  "Cappelletti: both minors, 5-5 or longer, 10+ HCP"   alert
-      shows C>=5, D>=5, hcp>=10, hcp<=17
+      shows C>=5, D>=5, hcp>=t_cappelletti_minor_hcp_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_minors
 
 # ── Cappelletti ──────────────────────────────────────────────────────
 after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti
   2C  "Cappelletti: one long suit, six or more"   alert
-      shows longest>=6, second_longest<=4, hcp+length_points>=12, hcp<=17 | (capp10, hcp<=18)
+      shows longest>=6, second_longest<=4, hcp+length_points>=t_modified_cappelletti_points_min, hcp<=t_cappelletti_both_majors_hcp_max | (capp10, hcp<=t_cappelletti_long_suit_hcp_max)
       shows hcp>=10 | !capp10
       sets  ask=capp_one
   2H  "Cappelletti: five hearts and a four-card minor"   alert
       shows H>=5, S<=3, ((C>=4, quality(C)>=fair) | (D>=4, quality(D)>=fair))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_cappelletti_minor_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       shows hcp>=10 | !capp10
       sets  ask=nt_mm(H)
   2S  "Cappelletti: five spades and a four-card minor"   alert
       shows S>=5, H<=3, ((C>=4, quality(C)>=fair) | (D>=4, quality(D)>=fair))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_cappelletti_minor_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       shows hcp>=10 | !capp10
       sets  ask=nt_mm(S)
 
@@ -98,14 +105,14 @@ when asked capp_relay, rho.last=P | rho.last=X
 # 2♣ is a long minor or a major-minor two-suiter; 2♥/2♠ one-suited.
 after (1N) | (1N) P (P) when def is competitive_bidding/modified_cappelletti
   2C  "Modified Cappelletti: a long minor, or a major and a minor"   alert
-      shows ((C>=6 | D>=6), second_longest<=4, hcp+length_points>=12) | (((H>=5, S<=3) | (S>=5, H<=3)), (C>=4 | D>=4), hcp+length_points>=10)
-      shows hcp<=17
+      shows ((C>=6 | D>=6), second_longest<=4, hcp+length_points>=t_modified_cappelletti_points_min) | (((H>=5, S<=3) | (S>=5, H<=3)), (C>=4 | D>=4), hcp+length_points>=t_cappelletti_minor_points_min)
+      shows hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=mcapp_one
   2H  "Modified Cappelletti: six or more hearts"  alert
-      shows H>=6, second_longest<=4, hcp+length_points>=12, hcp<=17
+      shows H>=6, second_longest<=4, hcp+length_points>=t_modified_cappelletti_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_one(H)
   2S  "Modified Cappelletti: six or more spades"  alert
-      shows S>=6, second_longest<=4, hcp+length_points>=12, hcp<=17
+      shows S>=6, second_longest<=4, hcp+length_points>=t_modified_cappelletti_points_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_one(S)
 
 # Advancer relays: 2♣ may be diamonds or a major, so it is not passed.

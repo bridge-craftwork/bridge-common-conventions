@@ -20,35 +20,38 @@ module sandwich-nt "Sandwich 1NT: the two unbid suits"
   skill  competitive_bidding/sandwich_nt
   convention  competitive_bidding/sandwich_nt
   param  u1n = competitive_bidding/unusual_notrump:at_1nt default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_sandwich_unbid_suits_hcp_max = tuning.competitive.sandwich_nt.direct.sandwich_unbid_suits.hcp_max   # 15
+  param  t_sandwich_unbid_suits_hcp_min = tuning.competitive.sandwich_nt.direct.sandwich_unbid_suits.hcp_min   # 8
 
 after (1x) P (1y) when y is not x, !passed_hand | !u1n
   1N  "Sandwich 1NT: the two unbid suits, hearts and spades"
       alert
-      shows H>=4, S>=4, H>=5 | S>=5, hcp>=8, hcp<=15
+      shows H>=4, S>=4, H>=5 | S>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is C, y is D
       priority 1
   1N  "Sandwich 1NT: the two unbid suits, diamonds and spades"
       alert
-      shows D>=4, S>=4, D>=5 | S>=5, hcp>=8, hcp<=15
+      shows D>=4, S>=4, D>=5 | S>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is C, y is H
       priority 1
   1N  "Sandwich 1NT: the two unbid suits, diamonds and hearts"
       alert
-      shows D>=4, H>=4, D>=5 | H>=5, hcp>=8, hcp<=15
+      shows D>=4, H>=4, D>=5 | H>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is C, y is S
       priority 1
   1N  "Sandwich 1NT: the two unbid suits, clubs and spades"
       alert
-      shows C>=4, S>=4, C>=5 | S>=5, hcp>=8, hcp<=15
+      shows C>=4, S>=4, C>=5 | S>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is D, y is H
       priority 1
   1N  "Sandwich 1NT: the two unbid suits, clubs and hearts"
       alert
-      shows C>=4, H>=4, C>=5 | H>=5, hcp>=8, hcp<=15
+      shows C>=4, H>=4, C>=5 | H>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is D, y is S
       priority 1
   1N  "Sandwich 1NT: the two unbid suits, both minors"
       alert
-      shows C>=4, D>=4, C>=5 | D>=5, hcp>=8, hcp<=15
+      shows C>=4, D>=4, C>=5 | D>=5, hcp>=t_sandwich_unbid_suits_hcp_min, hcp<=t_sandwich_unbid_suits_hcp_max
       when  x is H, y is S
       priority 1
