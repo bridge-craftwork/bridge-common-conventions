@@ -121,7 +121,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
   # Only when two of the suit is gone: the two level keeps its hedge.
   3x  "Competes: to play"
       shows lott_trumps(x) = 8
-      when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 11
+      when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15   # two of the suit gone: 3C is 15
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
       shows hcp>=5, hcp+partner.hcp.min<=24
