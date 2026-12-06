@@ -608,6 +608,25 @@ Preempts, Preempt_Keycard and Slam_after_Preempt agree more with BBA
 (75.9 -> 76.8%, 73.9 -> 75.0%, 76.8 -> 79.3%); errors against BBA
 unchanged within 6 IMPs.
 
+**Re-check, two pair samples (2026-12-05; parked).** Cherry-picked onto
+bottom-review 98b6228 (branch `open-fourth-4m-rebased`). 100,000 random
+deals, both runs with `--ew-set preempts.vul_one_honour=true --ew-set
+bidding_conventions/namyats=false`, so both pairs play without Namyats
+(runs in `bcc-worktrees/open4-runs2/`): 179 boards change, NS 92 and EW
+87 by the side of the first differing call (every one 5m → 4m at the
+opening). The actor's contract errors, p-weighted (default model):
+NS **−26.5** (halves −25.3 / −1.3), EW **+57.5** (+27.8 / +29.7),
+pooled +31.0. Taken as doubled (p = 1): NS +85 (the earlier figure,
+reproduced), EW +167. Distance from par: NS −55, EW +25. By call and
+vulnerability no cell pattern stands out (small cells, both signs). The
+pairs disagree on the p-weighted verdict, so the adoption rule ("both
+halves agree") is not met: **not adopted**. Tripwire (Preempts,
+Preempt_Keycard, Slam_after_Preempt, 500 boards each): 99 boards,
+−50.5 p-weighted (−10 at p = 1), agreement with BBA 78.4 → 77.2%. BEN
+match (21GF-GIB plays Namyats): every auction as before. The
+preemptive 4m–5m raise not vulnerable appeared on three boards of the
+random set (EW raising), not measured on its own.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
