@@ -1,0 +1,7 @@
+# BBA (EPBot), as far as probes and the corpus show: only keys that differ
+# from common.toml. Picked by `general.style = bba` during the migration.
+[profile]
+description = "BBA (EPBot) as probed; for A/B tests against BBA"
+
+[tuning]
+"valuation.nt_length_points" = 0    # BBA counts no length in notrump (LANGUAGE.md, "Points")

@@ -1,0 +1,15 @@
+# Tuning: Rusty's private constants. Not card vocabulary; no stability promise.
+# A key is `tuning.<section>.<key>`. Attributes:
+#   value    the default: today's literal (int, bool, or an enum option)
+#   options  (enum) the values a profile may choose
+#   min/max  (int) bounds a profile or --set must respect
+#   kind     agreement | judgment | switch  (Phase A's kinds; `switch` is a
+#            yes/no or enum that replaced a `style is` block)
+#   desc     one line
+#   graduated  (instead of value) the card setting it became
+# Sections follow Phase A's PR groups: openings, responses, rebids,
+# competitive, doubles, majors, notrump, preempts, slam; `valuation` holds
+# the values the engine reads itself.
+
+[valuation]
+"nt_length_points" = { value = 4, min = 0, max = 5, kind = "judgment", desc = "Engine: total points in notrump count length from this length (0: none)" }
