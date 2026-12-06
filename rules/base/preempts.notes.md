@@ -563,39 +563,6 @@ SAYC, Natural and Natural-4CM cards state 5-11 and now play it (no
 See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (over 3M a singleton raises with 15+; 3NT keeps the void).
 
 
-## Read as bid (2026-12-06)
-
-The weak twos of first and second seat (the default `modern` treatment
-and the gib style) and third seat had a described-only copy of each
-rule, never chosen and one priority higher, that partner read the call
-by: one to four cards in every side suit (one to three for gib's
-non-club side suits), the description narrower than the licence (Rick
-2026-11-25, BIDDING-MODEL 3.6). The rules that bid still open a side
-void or a five-card side suit without honours, so those hands were read
-out of the call. The readings check (rusty-bidding-bot
-docs/reviews/2026-12-06-readings-competitive.md, family 5; Rick
-2026-12-06 approved its recommendations) found 221 positions where the
-real hand was excluded this way.
-
-Fixed by reading the call as it is bid: the described-only copies are
-gone, so the rules that bid are the description. The other way, not
-opening these hands, was not taken: the modern weak two (BBA's, the
-default) opens them, and that is a style choice the card keeps; the
-reader, not the bidding, was wrong.
-
-Measured (rbb tuning-minlen ab445a9, one binary; base bottom-review
-fe5c7ef):
-- calls read as a higher rule than chose them, weak twos: 100,000
-  random deals 6,785 -> 0 (891 of them the real hand outside the old
-  reading); 342 scenarios 9,125 -> 0 (685).
-- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 5
-  boards change, the acting side's contract errors +0.0 (a reading
-  change only).
-- Tripwire, 342 scenarios: 0 of 17,155 auctions change in the first 50
-  boards a scenario (2 of 171,133 in all).
-- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings, the answer cache):
-  no board changes (-1.172 IMPs a board, as the base). Adopted.
-
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -635,4 +602,3 @@ fe5c7ef):
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
-- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 5, weak twos read as the stricter sibling), and Rick's approval of its recommendations, 2026-12-06: "Read as bid" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
