@@ -183,10 +183,14 @@ after (1x) 1y (X) | (1x) 1y (1z) | (1x) 1y (1N)
 
 after (1x) 1y (2z) | (1x) P (P) 1y (2z)
   # Or the Law's compete on 5+ HCP (total-tricks.bid), read as these raises.
+  # The raise to three takes the Law's three-level compete only below the
+  # raise to two's 7 points: a 7-point four-card hand raises to two, as it
+  # did (taking the Law's jump there changed the bidding, 2026-12-06;
+  # advances.notes.md "Read as the raise").
   2{y} "Raise: 7-11 total points, three-card support, or 5+ competing"
       shows y>=3, hcp+length_points>=7 | lott_two(y), hcp+length_points<=11
-  3{y} "Raise: four-card support, 8-11 total points, or 5+ competing"
-      shows y>=4, hcp+length_points>=8 | lott_three(y), hcp+length_points<=11
+  3{y} "Raise: four-card support, 8-11 total points, or 5-6 competing"
+      shows y>=4, hcp+length_points>=8 | (lott_three(y), hcp+length_points<=6), hcp+length_points<=11
   # GIB: 11- total points (Rick 2026-11-25), the raises' top. Read only.
   P   "Not enough to advance"  shows hcp+length_points<=11  priority -10
   P   "Not enough to advance"  priority -20
