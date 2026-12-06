@@ -794,6 +794,11 @@ rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
 
 Six or more spades, game values, no slam interest, on cards that transfer. With Texas the transfer wins by priority, so the rule bids only on a card without Texas or when Texas cannot be used. 4♥ natural was not added: it would collide with Texas.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (opener accepts the invitation in a known 5-3 fit).
+
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -851,3 +856,4 @@ Six or more spades, game values, no slam interest, on cards that transfer. With 
 - BEN checkpoint 2026-12-02 (early-diffs, notrump-base:163) and the 100k random A/B above (bcc-worktrees/ben-early-runs/B-diff.txt): the invitation's bottom point.
 
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
