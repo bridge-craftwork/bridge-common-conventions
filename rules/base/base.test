@@ -53,11 +53,20 @@ dealer  N
 vul     None
 S K73.AQT43.J94.A2      | 1N P 2D P 2H P 4N P 5C P   | 6NT  | an unread 5C over quantitative 4NT: slam, not pass
 
-# The gib style (general.style=gib; settings/styles.md): no light
-# four-card major in third seat.
+# The light four-card major in third seat follows the card's
+# major_openings.min_length_3rd_4th (Rick, 2026-12-05): at the default 5
+# it is off; at 4 it opens. The gib style (general.style=gib;
+# settings/styles.md) keeps it off either way.
 card    21GF-GIB
 dealer  N
-S AQJ4.K73.9432.82      | P P     | 1S     | default: third seat, four good spades, 10 HCP
+S AQJ4.K73.9432.82      | P P     | P      | default: third seat, five-card majors: four good spades pass
+card    21GF-GIB major_openings.min_length_3rd_4th=4
+S AQJ4.K73.9432.82      | P P     | 1S     | 3rd/4th minimum 4: third seat, four good spades, 10 HCP
+S K32.AQJ4.9432.82      | P P     | 1H     | 3rd/4th minimum 4: third seat, four good hearts, 10 HCP
+card    Natural-4CM
+S AQJ4.K73.9432.82      | P P     | 1S     | 4CM: third seat, four good spades, 10 HCP
+card    21GF-GIB general.style=gib major_openings.min_length_3rd_4th=4
+S AQJ4.K73.9432.82      | P P     | P      | gib: no light four-card major
 card    21GF-GIB general.style=gib
 S AQJ4.K73.9432.82      | P P     | P      | gib: 1S promises five in every seat
 
@@ -90,3 +99,49 @@ dealer  E
 W 32.KJ4.AQT85.432      | P P 1D P 1N P | P | 1NT from a passed hand: no game
 W 32.KJ4.AQT85.432      | P P 1D P 1H P | 1NT | the minimum rebid
 N QJ54.K4.A62.J743      | P P P 1C P 1N P | P | fourth seat, 1NT: pass
+
+# The opening suits' minimum lengths are the card's (numbers since card
+# schema 3.2; Rick, 2026-12-05). Natural-4CM opens four-card majors in
+# every seat (major_openings.min_length_1st_2nd and _3rd_4th = 4).
+card    Natural-4CM
+dealer  N
+vul     None
+N KQ32.A32.K32.Q32      |         | 1S     | 4CM: four spades and 3-3-3, the major
+N AQ32.K32.KJ32.32      |         | 1S     | 4CM: four spades and four diamonds, the major
+N 32.AQ32.KJ32.K32      |         | 1H     | 4CM: four hearts and four diamonds, the major
+N 32.AK32.KQ432.32      |         | 1D     | 4CM: five diamonds, four hearts: the longer minor
+N 32.K32.AKJ32.Q32      |         | 1D     | 4CM: no four-card major, the minor
+S KQ32.A32.K32.Q32      | P P     | 1S     | 4CM: third seat, the same
+card    21GF-DEFAULT
+N KQ32.A32.K32.Q32      |         | 1C     | five-card majors: four spades open a minor
+N AQ32.K32.KJ32.32      |         | 1D     | five-card majors: four spades and four diamonds open 1D
+
+# 4-4 in the majors and no five-card suit open a minor in a
+# four-card-major style (Rick, 2026-12-05).
+card    Natural-4CM
+dealer  N
+vul     None
+N AQ32.KJ32.K32.32      |         | 1D     | 4CM: 4-4 majors, three diamonds and two clubs: 1D
+N AQ32.KJ32.32.K32      |         | 1C     | 4CM: 4-4 majors, three clubs: 1C
+N AQ32.KJ32.K432.2      |         | 1D     | 4CM: 4-4-4-1: 1D
+S AQ32.KJ32.K32.32      | P P     | 1D     | 4CM: third seat, the same
+N AQ432.KJ32.K32.2      |         | 1S     | 4CM: five spades and four hearts: the five-card major
+
+# A third- and fourth-seat four-card major on a five-card-major card
+# (min_length_3rd_4th 4): opened there, not in first seat. Not alerted.
+card    21GF-DEFAULT major_openings.min_length_3rd_4th=4
+dealer  N
+vul     None
+S KQ32.A32.K32.Q32      | P P     | 1S     | third seat: four spades open the major
+N KQ32.A32.K32.Q32      |         | 1C     | first seat: five-card majors
+
+# 1♦ promises four (one_diamond.min_length 4): 1♣ takes the hands 1♦
+# cannot, so it may be as short as two, and is announced (Rick, 2026-12-05).
+card    21GF-DEFAULT minor_openings.one_diamond.min_length=4
+dealer  N
+vul     None
+N AQ32.KJ32.Q32.32      |         | 1C     | 1D 4+: 4-4-3-2 with two clubs opens 1C
+N KQ32.A32.KJ32.32      |         | 1D     | 1D 4+: four diamonds open 1D
+N KQ32.A32.K32.Q32      |         | 1C     | 1D 4+: 4-3-3-3 opens 1C
+N K32.AQ32.Q32.J32      |         | 1C     | 1D 4+: 3-4-3-3 opens 1C
+N 32.AQ32.KJ32.K32      |         | 1D     | 1D 4+: four diamonds and three clubs: 1D

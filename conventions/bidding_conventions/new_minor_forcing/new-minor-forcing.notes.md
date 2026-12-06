@@ -99,6 +99,11 @@ game"). After 1m-1M-2m:
 Without the treatment the new suit stays forcing one round
 (responder-rebids.bid, rebids.bid), as before.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (a long major opposite opener's known two).
+
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -115,3 +120,4 @@ Without the treatment the new suit stays forcing one round
 - **Rick's rulings (2026-11-28):** NMF after a minor rebid (quoted in
   the section above); the ask needs what it claims. Brill's reading of
   1C-1S-2C-2D: `/explain` cache, 2026-11-28.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).

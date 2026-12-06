@@ -1985,6 +1985,11 @@ Measured (100k random deals, acting side's contract errors):
   old rebid stays there (V2d). A first gate on our four-level rebid
   (V2c) hit the wrong boards: -395.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (two opposite six is the fit over the invitational jump shift and after responder's 3M).
+
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2097,3 +2102,4 @@ Measured (100k random deals, acting side's contract errors):
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
 - Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).

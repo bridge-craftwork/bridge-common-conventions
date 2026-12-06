@@ -558,6 +558,11 @@ suit, the fourth-seat and three-level preempts. Changed on purpose: the
 SAYC, Natural and Natural-4CM cards state 5-11 and now play it (no
 `.bbsa` card maps these fields). `.test` cases at the end of preempts.test.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (over 3M a singleton raises with 15+; 3NT keeps the void).
+
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -596,3 +601,4 @@ SAYC, Natural and Natural-4CM cards state 5-11 and now play it (no
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).

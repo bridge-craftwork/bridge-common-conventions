@@ -537,3 +537,12 @@ card    21GF-GIB
 dealer  S
 N 74.KQJ962.K98.Q2      | 1S P 1NT P 2C P  | 3H     | six hearts, 11: invitational, not 2NT
 N 74.KQT962.98.Q32      | 1S P 1NT P 2D P  | 2H     | six hearts, weak, two spades: hearts, not the spade preference
+# ── A known eight-card major fit plays the major, not 3NT (2026-12-06)
+card    21GF-DEFAULT
+dealer  N
+S T72.K84.AKQ5.T54      | 1H P 2D P 2NT P  | 4H     | three hearts opposite five: game in the fit
+S A6.AQJ4.J6432.K8      | 1S P 2D P 2H P   | 3H     | four hearts opposite opener's second suit: raise, not 3NT
+card    Basic-Bridge
+dealer  N
+S A72.K84.AKQ5.T54      | 1H P 2D P 2NT P  | 4H     | the fit outside a game force: game in hearts, never a pass
+S 87.AKQT95.AQJ5.5      | 1S P 2H P 2NT P  | 4H     | six strong hearts opposite the 2NT rebid's two: game in hearts
