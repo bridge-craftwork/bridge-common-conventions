@@ -1417,6 +1417,54 @@ Complexity (`pack_complexity.py --diff`): change 1 adds one `|` and one
 literal threshold (16, in the define `sac_balance_floor`); change 2 and
 the variant add nothing.
 
+## Part-score doubles by the double-dummy study: measured, not adopted (2026-12-06)
+
+Rick approved (2026-12-06) two steps of the part-score double study
+(rusty-bidding-bot 1b5d73e, docs/reviews/2026-12-06-partscore-double-features.md):
+(a) let the first block's test win where a natural rebid outranks the
+double, except competitive raises and advances; (b) at IMPs only, their
+vulnerable three-level part score needs four trumps, two trump tricks or
+three quick tricks, and their vulnerable two level gets no new doubles.
+Measured on 100,000 random deals (`compare Random_Pavlicek_21GF --ew-set
+preempts.vul_one_honour=true`, `--rules-at` with one binary, base
+67b524a; `errors_diff.py --judge doubling`) and the 10,000-board BEN match
+(base 67b524a: -11,904 IMPs, -1.169 / -1.211 a board by halves). Neither
+step is in the rules.
+
+**(a) as specified loses.** A copy of the first block at priority 10
+(the double over every bid) changed 1,648 boards: the actor's doubling
+errors **-3,111** (halves -1,601 / -1,510). The study scored the double
+against passing; in play the call it displaces is often our own game
+(board 5700, 1C 1D 2C 2D: 3NT, now a double of 3D), a raise or a rebid that
+scores more. A double at so high a priority is also read first, so
+partner left in takeout and reopening doubles as penalty (-1,534 at
+"Leaves the double in", -501 at responder's pass of a reopening double).
+
+**(a) over passes only gains a little at home, loses a little against
+BEN.** Every penalty double here from -6 to -5, so it outranks the -5
+passes that say nothing more ("No further bid", "Minimum: no further
+bid"), with the over-our-game and sacrifice doubles moved to -4 so that
+partner reads them as before (at -5 a tie made partner read the
+sacrifice double as penalty and sit instead of bidding on). 100,000
+deals: **+82** doubling errors on 82 boards (halves +38 / +44); at IMPs
+(the same deals with `[Scoring "IMP"]`) the -5 step alone +66 (+22 /
++44). Tripwire (`--limit 50`, all scenarios): 11 boards, each a pass
+that now doubles. BEN: **-11,944** (-40; -1.173 / -1.216), nine boards
+changed, the losses doubles of their part score or of a runout from our redouble. The checks
+disagree, so the rule stays at -6 (branch `partscore-double`, 4ea9d63,
+for the record). The "Minimum, no fit" pass at -4 (rebids.bid) still
+outranks the double; the double over it was not tried separately.
+
+**(b) loses in self-play at IMPs.** On top of the -5 step, at IMPs:
+**-82** doubling errors on 151 boards (halves -78 / -4); restricted to
+auctions where our side had bid, -63 with halves that disagree (-83 /
++20). BEN: -11,921 against -11,922 for the -5 step alone (+1). The study
+had said so: self-play (+95) and Rusty against local Brill (+187) keep
+these doubles, BBA's auctions (-777), the experts (-1,606) and the Brill
+field (-91) drop them. Not adopted; whether to build it for the expert
+opponents is Rick's call. The scoring term exists already (`imps`,
+`they.vul`): no engine change was needed.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1530,3 +1578,4 @@ the variant add nothing.
   Kx, Qxx, Jxxx) come from it; the measurements of each change are the
   100,000 random deals (`errors_diff.py --judge doubling`) and the
   10,000-board BEN match above.
+- Rick, 2026-12-06 (through the measurement session): approval to build steps 1, 2 and 4 of the part-score double study (rusty-bidding-bot 1b5d73e, docs/reviews/2026-12-06-partscore-double-features.md) under the adoption rule; the measurements above (100,000 random deals at MP and at IMPs, the 10,000-board BEN match) decided against them.
