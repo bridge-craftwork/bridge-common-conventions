@@ -33,6 +33,7 @@ module rebids "Opener's rebid"
   param  ns_max = tuning.rebids.new_suit.suit_points_max          # 18: a new suit below a reverse
   param  jr_min = tuning.rebids.jump_rebid.suit_points_min        # 16
   param  jr_max = tuning.rebids.jump_rebid.suit_points_max        # 18
+  param  ns21 = tuning.rebids.two_over_one.new_suit_extras_min  # 16; brill 14: 1M-2x-3y extras (Lawrence, Schuler)
   param  new_suit_forcing = competitive.new_suit_after_overcall_forcing default true
   param  support_x = competitive_bidding/support_doubles default false
   param  support_through = competitive_bidding/support_doubles:through
@@ -684,16 +685,16 @@ after 1S (P) 2C (P)
 # Bergen style, where it is shape alone (the table above).
 after 1S (P) 2D (P)
   2H  "4+ hearts"                          shows H>=4
-  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=16
+  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=ns21
       when  !bergen21
   3C  "4+ clubs, no extras promised"   shows C>=4
       when  bergen21
 after 1S (P) 2H (P)
   3H  "Raise: 3+ hearts"                   shows H>=3
   4H  "Game raise: 3+ hearts, 14-17"       shows H>=3, suit_points=14..17
-  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=16
+  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=ns21
       when  !bergen21
-  3D  "4+ diamonds, extras"                shows D>=4, suit_points>=16
+  3D  "4+ diamonds, extras"                shows D>=4, suit_points>=ns21
       when  !bergen21
   3C  "4+ clubs, no extras promised"   shows C>=4
       when  bergen21
@@ -712,7 +713,7 @@ after 1H (P) 2D (P)
       priority 1
   2S  "4+ spades, no extras promised"   shows S>=4
       when  bergen21
-  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=16
+  3C  "4+ clubs, extras"                   shows C>=4, suit_points>=ns21
       when  !bergen21
   3C  "4+ clubs, no extras promised"   shows C>=4
       when  bergen21
