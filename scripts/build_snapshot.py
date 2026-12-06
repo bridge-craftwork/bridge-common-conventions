@@ -40,7 +40,7 @@ TEXT = (".bid", ".test", ".notes.md", ".dlr")
 # change the snapshot.
 SOURCES = ["bridge-pack.toml", "conventions", "skills", "rules", "settings", "contexts.toml",
            "functions.toml", "levels.toml", "alerts.toml", "announced-names.toml", "deals.toml",
-           "migrations"]
+           "migrations", "tuning"]
 # Source files that cannot change a bid. A commit that changes only these
 # changes the snapshot but not the rules number.
 NOT_RULES = [":(exclude,glob)**/*.notes.md", ":(exclude,glob)**/*.test"]
@@ -66,6 +66,15 @@ def history(root):
 
 def toml(path):
     return tomllib.loads(path.read_text())
+
+
+def tuning(root, read):
+    """`tuning/`: common.toml and one document per profile, or {} without it."""
+    d = root / "tuning"
+    if not (d / "common.toml").is_file():
+        return {}
+    return {"common": read(d / "common.toml"),
+            "profiles": {f.stem: read(f) for f in sorted(d.glob("*.toml")) if f.name != "common.toml"}}
 
 
 def build(root):
@@ -105,6 +114,9 @@ def build(root):
         "announced_names": read(root / "announced-names.toml") if (root / "announced-names.toml").is_file() else {},
         "deals": read(root / "deals.toml") if (root / "deals.toml").is_file() else {},
         "migrations": {f.stem: read(f) for f in sorted((root / "migrations").glob("*.toml"))},
+        # Rusty's tuning values and profiles (rule language 3): not card
+        # vocabulary; an engine that does not read it ignores the key.
+        "tuning": tuning(root, read),
         "files": files,
     }
     return pack, sources

@@ -225,6 +225,9 @@ class Pack:
                 # A retired name stays so cards still load; nothing uses it.
                 if "retired" in a and "implements" in a:
                     self.bad(tw, "a retired treatment fills no function")
+        if (self.root / "settings" / "tuning.toml").exists():
+            # `tuning.` names Rusty's tuning values (tuning/), not card settings.
+            self.bad("settings/tuning.toml", "the section name `tuning` is reserved for tuning/")
         for name, a in self.settings.items():
             self.attrs(f"settings {name}", a)
             for i in a.get("plays", {}).values():

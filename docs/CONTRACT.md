@@ -42,7 +42,7 @@ have numbers, and a reader states which it reads.
 |---|---|---|
 | `pack_format_version` | The layout of a pack and the format of its definition, setting, context, level, alert and migration files | 1 |
 | `card_schema_version` | The shape of a card, and so what treatments and settings a card can hold | 3 |
-| `rule_language_version` | The grammar and meaning of `.bid` files | 2 |
+| `rule_language_version` | The grammar and meaning of `.bid` files | 3 |
 
 - **A number changes only when an existing reader would misread the new
   form.** Adding an optional key, a definition, a treatment, an enum option
@@ -75,6 +75,8 @@ contexts.toml  functions.toml  levels.toml  alerts.toml
 announced-names.toml                   what an opponent's announced name sets on their card
 deals.toml                             where dealer scripts kept elsewhere are found
 migrations/<from>-to-<to>.toml         every rename, permanent
+tuning/common.toml  tuning/<profile>.toml   Rusty's tuning values and profiles
+                                       (rule language 3; not card vocabulary)
 ```
 
 `bridge-pack.toml`:
@@ -84,7 +86,7 @@ name = "bridge-common-conventions"
 description = "bridge-craftwork's conventions, card settings and bidding rules"
 pack_format_version = 1
 card_schema_version = 3
-rule_language_version = 2
+rule_language_version = 3
 ```
 
 - `name` and `pack_format_version` are required. `card_schema_version` is
@@ -491,6 +493,16 @@ module texas-transfers "Texas Transfers"
   file path. Module names are unique across everything loaded, so the order
   is repeatable and does not depend on where a file sits.
 
+Rule language 3 is rule language 2 plus **tuning values**:
+`param x = tuning.<section>.<key>` reads a value declared in
+`tuning/common.toml` (with no `default`: the default is there), and
+`priority <param>` may rank a rule by an int param. The `tuning.` prefix is
+reserved: no settings section may be called `tuning`. Tuning values are
+Rusty's private constants, set per robot by the profiles in
+`tuning/<profile>.toml`; they are not card vocabulary, and no card, editor
+or `.bbsa` export reads them (`tuning/README.md`; rusty-bidding-bot's
+`docs/CONTRACT.md`, "Tuning").
+
 ### 10. The published snapshot
 
 Readers do not read `main`. On every push to `main`, CI checks the pack,
@@ -502,6 +514,9 @@ committed back to `main`.
 | `pack.json` | Everything in the pack as one JSON document: the pack file, every definition (`conventions`), every skill and judgement entry (`skills`), the settings, contexts, levels, alerts and migrations, and every rule, test and notes file as its source text, keyed by path |
 | `manifest.json` | For each source file its hash and the date it last changed; the commit of `main` it was built from; the three format numbers; the rules number |
 
+- **Tuning** (`tuning`): `{"common": <common.toml>, "profiles": {<name>:
+  <profile file>}}`, each file as its TOML reads, or `{}` for a pack without
+  `tuning/`.
 - **Rules are published as source text**, never compiled.
 - **The snapshot is all or nothing.** A rule file that fails its check, a
   failing `.test` case, or a definition that breaks this contract blocks the
@@ -557,6 +572,11 @@ meaning without a migration in the same push:
 
 These may change freely: display names and labels, summaries, descriptions,
 levels, `names`, references, the display order of contexts.
+
+**Tuning values are outside the promise.** A key of `tuning/` may be renamed,
+removed or re-valued in any push, and a profile changed or dropped: nothing
+outside Rusty may read them. A value that people should choose graduates to
+a setting, and from then on the promise covers it.
 
 One full refresh of the names is allowed, while nothing outside
 bridge-craftwork depends on them. It would be one migration and one new card

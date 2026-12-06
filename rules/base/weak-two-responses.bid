@@ -12,7 +12,9 @@ module weak-two-responses "Responses to a weak two"
   skill  bidding_conventions/ogust
   param  ask2nt = two_level.weak_two_2nt_response default feature
   param  two_c  = two_level.two_clubs.meaning default strong
-  param  style  = general.style
+  # Tuning (tuning/common.toml; the profiles set what differs).
+  param  textbook = tuning.preempts.weak_two.textbook_responses  # false; standard true
+  param  feat = tuning.preempts.weak_two.feature_answers          # ace_king; bba any_honour
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  aces   = bidding_conventions/blackwood default false
   param  mccabe = bidding_conventions/mccabe default false   # over the double: mccabe.bid
@@ -29,7 +31,7 @@ module weak-two-responses "Responses to a weak two"
 # card says it is natural. Without the guard, responder's 2NT over a
 # strong 2♣ was read as the weak-two ask and opener answered with a
 # feature (95 boards in the Basic_* scenarios, -478 IMPs).
-after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, style is standard
+after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, textbook
   2N  "Asks: how good is the weak two?"   alert
       shows hcp>=15
       sets  forcing=round, ask=weak_two(x)
@@ -51,7 +53,7 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 # preemptive raise stops at 11. A new major is natural and forcing: over
 # 2D six cards from 13, five with exactly 14; over 2H five
 # spades from 13 with at most one heart (with two, 2NT).
-after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, style is not standard
+after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !textbook
   2N  "Asks: how good is the weak two?"   alert
       shows hcp>=13
       when  hcp>=20 | (x>=2, hcp>=15) | (x<=1, hcp>=18) | (x is H | x is S, x=2, hcp>=14, vul | !they.vul) | (x is H | x is S, x>=3, vul) | (x is H | x is S, x>=4, !they.vul)
@@ -164,7 +166,7 @@ after 2x (*) 3y (P) 4y (P) when weak_two_suit(x), x is not C | two_c is natural,
       priority -5
 
 # Opener after a new suit (default and bba). Raise with three, else rebid the suit.
-after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard
+after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook
   4y  "Three-card support: game"   shows y>=3
       when  y is H | y is S
   3y  "Three-card support"                 shows y>=3
@@ -175,7 +177,7 @@ after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, style 
 # up to about 18 unless it has seven of its major (game from 13), bids
 # three of the major with six and 19+, and 3NT or four of opener's major
 # from 20.
-after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard, y is H | y is S
+after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook, y is H | y is S
   4y  "To play: 7+ {y}"   shows y>=7
   4y  "To play: 6+ {y}, four top honours"      shows y>=6, top5(y)>=4, hcp>=16
   3y  "Six-card suit, 19+: forcing, asks for a doubleton"   shows y>=6, hcp>=19
@@ -186,7 +188,7 @@ after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural,
       when  x is D
   P   "No game"          shows hcp<=19
 
-after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard, y is H | y is S
+after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook, y is H | y is S
   4y  "A doubleton: game in partner's suit"        shows y>=2
   3N  "A singleton or void: 3NT"                   shows y<=1
 
@@ -323,7 +325,7 @@ after 2x (X) 2y (P) 3x (P) | 2x (2z) 2y (P) 3x (P) when weak_two_suit(x), x is n
 # king; without one a queen; a jack only with AK of the suit. 3NT is kept for AKQ in the
 # suit. The minimum, or a maximum with nothing outside, rebids the suit.
 # (bba: 3NT is a maximum with no side honour; below.)
-when asked weak_two(t), ask2nt is feature, style is not bba
+when asked weak_two(t), ask2nt is feature, feat is ace_king
   3N  "Solid suit: AKQ"                            shows has(A,t), has(K,t), has(Q,t)
       priority 1
   3C  "Feature: the club ace or king, maximum"     shows has(A,C) | has(K,C), hcp>=8   when t is not C
@@ -351,7 +353,7 @@ when asked weak_two(t), ask2nt is feature, style is not bba
 
 # bba: a maximum is 8-10; it shows a side ace, king (not singleton) or
 # queen third, and bids 3NT without one. A minimum (5-7) rebids the suit.
-when asked weak_two(t), ask2nt is feature, style is bba
+when asked weak_two(t), ask2nt is feature, feat is any_honour
   3C  "Feature: 8-10, A, Kx or Qxx in clubs"      shows hcp>=8, has(A,C) | (has(K,C), C>=2) | (has(Q,C), C>=3)   when t is not C
   3D  "Feature: 8-10, A, Kx or Qxx in diamonds"   shows hcp>=8, has(A,D) | (has(K,D), D>=2) | (has(Q,D), D>=3)   when t is not D
   3H  "Feature: 8-10, A, Kx or Qxx in hearts"     shows hcp>=8, has(A,H) | (has(K,H), H>=2) | (has(Q,H), H>=3)   when t is not H
@@ -372,7 +374,7 @@ when asked weak_two(t), ask2nt is ogust
   3N  "Ogust: the top three honours"      shows quality(t)=3
       priority 1
 
-after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, style is bba
+after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, feat is any_honour
   5x  "A shortness: game in the minor"   shows shortest<=1
   P   "No shortness: play four"          shows shortest>=2
 
@@ -382,7 +384,7 @@ after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, style 
 # bids game: four of a major, 3NT over a minor-suit feature. Over a 3NT
 # answer to 2D it passes with 17+ and bids 4D with 15-16; opener then
 # bids 5D with a singleton or void, and passes without.
-when answered weak_two(t), style is bba, !partner.last=3{t}
+when answered weak_two(t), feat is any_honour, !partner.last=3{t}
   4{t}  "Game: to play"   shows hcp>=13
         when  t is H | t is S
         priority 1
@@ -402,7 +404,7 @@ define w2_slam(t) = hcp + partner.hcp.min >= 33 | (fit_slam_values(t), !two_bare
 
 # Partner's 3NT answer showed AKQ of the suit (Ogust, or the standard
 # feature answers; bba's 3NT is a maximum with no side honour).
-define w2_solid = partner.last=3N, ask2nt is ogust | style is not bba
+define w2_solid = partner.last=3N, ask2nt is ogust | feat is ace_king
 
 # The ask: two trumps and the values, or a singleton opposite AKQ with
 # 21 of mine and no five-card major of my own (Ogust 45, 271: a minor
