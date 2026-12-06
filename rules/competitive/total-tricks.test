@@ -51,3 +51,12 @@ W AT54.J52.854.T76        | 2S 3D           | 4S   | ten trumps over their bid: 
 dealer  S
 vul     None
 W Q965.82.AT8.7643        | P P 1H 1S 2H    | 3S   | four spades after partner's overcall and their raise
+
+# The unfavourable matchpoint hedge rule (3x on eight counted trumps in a
+# major) only once two of the suit is gone, as lott_three (2026-12-06):
+# below that the Law competes at two. Random_Pavlicek_21GF 55075.
+card    21GF-DEFAULT
+scoring MP
+dealer  S
+vul     EW
+W K642.KJ83.AQ84.6        | 1C X 1D 1H P           | !3H  | nine hearts at unfavourable: two of the suit is still there, no jump to 3H
