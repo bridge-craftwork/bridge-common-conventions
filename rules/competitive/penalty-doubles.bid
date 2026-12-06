@@ -352,7 +352,7 @@ define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A
 # second way in, not a test on this one. Their bid is not artificial
 # (`lho.last_artificial`: passed round, LHO made it), as in the other
 # game doubles.
-define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10
+define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10 | we.fit(D).min>=10 | we.fit(C).min>=10
 define sac_sound = quick_tricks>=1, !ten_trumps, !lho.last_artificial
 # Four of their trumps or a trump trick (an ace, a guarded king, Qxx,
 # Jxxx), not three of any kind: in the same study three trumps are set
