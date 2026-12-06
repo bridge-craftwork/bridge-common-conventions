@@ -167,6 +167,61 @@ bids four of it to play (the hands texas-transfers.bid carries there).
 The same natural game bids serve a card with Texas off. Cases in
 `notrump/texas-transfers.test`.
 
+## Over the 3NT opening (Rick, 2026-12-06)
+
+The 3NT opening became 25-27 (bottom review, 1c67bcb). Counted by the
+general block above (32 on partner's minimum for 4NT, 34 for 6NT), a
+6-count passed 3NT, and the 3N scenario lost about 195 IMPs against BBA
+on those boards. Rick ruled: responder bids a quantitative 4NT with 6-7
+HCP and 6NT with 8+. Written as a count on opener's minimum (31-32
+between the hands invites, 33 bids the slam), which is Rick's 6-7 / 8+
+on the 25-27 card and follows a card that moves the range. Its own
+block (`after 3N (P)`, priority -5) so partner reads 4NT as 6-7; it is
+off on a Gambling 3NT card and without the card's quantitative 4NT.
+Gerber over the 3NT opening is the brill profile's only
+(`tuning.slam.over_3nt_opening.gerber`, priority 1), so the Brill card
+still asks with these hands; on the default card 4♣ stays the club
+slam try (31 on the minimum), outranked by 4NT with 6-7.
+
+**Opener's answer: every 3NT opening accepts.** Rick's ruling was
+"accept with a maximum, otherwise pass"; on the 3N scenario both
+readings of "maximum" lost, and par decides. Double-dummy make rate of
+6NT by South, 3N scenario (500 boards, opener HCP x responder HCP):
+
+| opener | resp 5 | resp 6 | resp 7 | resp 8 |
+|---|---|---|---|---|
+| 25 | 37% (65) | 61% (82) | 84% (50) | 94% (50) |
+| 26 | 43% (42) | 67% (33) | 88% (26) | 100% (21) |
+| 27 | 91% (11) | 100% (15) | 100% (13) | 100% (4) |
+
+Opposite 6-7 every opener is at 61% or better (31+ between the hands),
+so a decline gives up slams that make. Double dummy flatters slams, but
+not by enough to turn 61-84% into a pass at 25. The 3N scenario
+(21GF-GIB, 500 boards, rbb tuning-minlen ab445a9; base bottom-review
+d0d237e, which bid 4NT on 7-8 and 6NT on 9+, opener accepting by
+one-nt.bid's points count):
+
+| version | vs BBA, par | vs BBA, errors | actor's contract errors vs base (p default) |
+|---|---|---|---|
+| base | -444 | -334 | |
+| opener accepts 26-27 (25 passes) | -530 | -437 | -86 (halves -6 / -80) |
+| opener accepts 27 only | -764 | -621 | -320 |
+| 26-27, or 25 with a point of shape | -400 | -353 | +44 (halves +50 / -6) |
+| **every opener accepts (adopted)** | **-7** | **-38** | **+437 (halves +298 / +139)** |
+
+Responder's half of the ruling alone was worth +195 (121 boards where
+a 6-count now bids 4NT instead of passing); the declines with 25 gave
+back 293 on 49 boards. With every opener accepting, the 4NT invitation
+reaches the same contract as 6NT; it is kept as written so that Rick's
+answer is one line to restore if he prefers it (question for him).
+
+
+The 2NT analogue (2NT 20-21: 4NT on 12 total points, 6NT on 13+, 4♣
+Gerber above) is unchanged by this block. Seen while checking it, not
+changed: opener's generic answer there reads `points>=32-partner.points.min`
+= 20 against the 4NT's 12 points, so every 2NT opener accepts. A
+question for Rick, not part of this ruling.
+
 ## Sources
 
 - **The thresholds:** the textbook combined counts for 6NT and a
@@ -193,3 +248,10 @@ The same natural game bids serve a card with Texas off. Cases in
   The textbook 33/31 HCP count there is standard practice, not yet
   cited.
 - Rick, 2026-11-07: the `over_2c_3nt` field on the Jacoby Transfer card, default on; off, 4♦/4♥ natural (the field's description).
+- **Rick, 2026-12-06** (relayed by the measurement session): over the
+  25-27 3NT opening a quantitative 4NT with 6-7 HCP, 6NT with 8+;
+  opener accepts with a maximum. **Where we differ:** opener accepts
+  with every 25-27, measured on the 3N scenario (section above); a
+  question for Rick. Quantitative 4NT itself (invite 6NT, opener
+  bids it with a maximum, passes with a minimum) is standard practice,
+  not yet cited to a book.
