@@ -52,7 +52,7 @@ after (1x) P (P)
   X   "Reopening double: 8+ total points and the unbid suits"
       shows hcp+length_points>=8
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
-      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
+      shows (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)   # a five-card major or six-card minor: the double that fits no overcall (2026-12-06)
       when  bare(C), !bare(C)
       priority 1
   1S  "Reopening: five spades, 8-15 total points"

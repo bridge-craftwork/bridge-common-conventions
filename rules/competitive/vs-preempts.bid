@@ -75,7 +75,7 @@ after (2x) when x is not N, rho.hcp.max <= 12
   X   "Takeout: the unbid suits and 12+"
       shows hcp+length_points>=12
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
-      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
+      shows (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)   # a five-card major or six-card minor: the double that fits no overcall (2026-12-06)
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "Overcall: five or more spades, 12-16"
@@ -134,7 +134,7 @@ after (2x) P (P) when x is not N, lho.hcp.max <= 12
   X   "Reopening double: 12+, short in {x}, the unbid suits"
       shows hcp+length_points>=12
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
-      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
+      shows (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)   # a five-card major or six-card minor: the double that fits no overcall (2026-12-06)
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "Balancing: five or more spades"
@@ -183,7 +183,7 @@ after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
   X   "Takeout: 12+, short in {x}, the unbid suits"
       shows hcp+length_points>=12
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
-      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
+      shows (S<=5 | x is S), (H<=5 | x is H), (D<=6 | x is D), (C<=6 | x is C)   # a five-card major or six-card minor: the double that fits no overcall (2026-12-06)
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "Overcall: five or more spades"
