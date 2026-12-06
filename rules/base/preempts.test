@@ -179,3 +179,16 @@ S J32.KQ9765.54.43      |         | 2H     | 6 HCP: within SAYC's 5-11
 card    21GF-DEFAULT
 dealer  N
 S A.A953.AK32.A975      | 3S P    | 4S     | 21 HCP and a singleton spade: game in the 7-1 fit, not 3NT
+
+# Read as bid (the readings check, 2026-12-06): the modern weak two opens
+# a side void or a five-card side suit, and is now read so (the
+# described-only readers of one to four in each side suit are gone).
+card    21GF-DEFAULT
+scoring MP
+dealer  E
+vul     NS
+E Q96542..T85.AT92        |             | 2S   | a void in hearts, not vulnerable
+vul     None
+E 6.KQ8642.8.KJT85        |             | 2H   | six hearts and five clubs
+dealer  W
+W .KT8632.Q9875.43        |             | 2H   | six-five with a spade void
