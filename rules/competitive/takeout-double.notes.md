@@ -472,6 +472,49 @@ The minimum double (`hcp<=16`) and the strong double then a suit
 (`hcp>=17`) read the module's `oc_max` (`overcalls.one_level_max`, 16),
 which it declared but used once.
 
+## Read as bid: tried, not adopted (2026-12-06)
+
+The takeout doubles (direct over a one-level opening and over a weak
+two, reopening over a one-level opening and over a weak two) are read
+by a described-only copy, one priority higher: the unbid suits, at most
+four of an unbid major and five of a minor, two or fewer of theirs
+(Rick 2026-11-25, BIDDING-MODEL 3.6). The rules that bid also double
+with three of their minor (or 15+ and three of their major), with a
+five-card major or six-card minor that fits no overcall, and the power
+double on any shape. The readings check (rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 2; Rick
+2026-12-06 approved its recommendations) counted 713 positions with the
+real hand read out, missing by one card at a suit end.
+
+Two widenings of the reading, measured (rbb tuning-minlen ab445a9;
+base bottom-review fe5c7ef; hand-checked against each version's reader,
+since a described-only reader is "read as" on every double):
+
+| version | reading admits | doubles read out, 342 scenarios | 100,000: boards changed, acting side's contract errors (p default) | BEN |
+|---|---|---:|---|---|
+| base | | 4,604 of 14,596 | | -1.172 a board |
+| 1 (4d4d8e1) | caps 5/6, three of theirs where the double allows it | 3,115 | 387, -206.5 (halves -75.5 / -131.0, agree) | +11 IMPs, 32 boards |
+| 3 (baf3a47) | caps 5/6 only, both-majors kept 4-4 | 3,844 | 180, -71.8 (halves +18.2 / -90.1, differ) | -7 IMPs, 15 boards |
+
+Why the bidding moves: the reading feeds what partner and the opponents
+know of the doubler. Version 1 left their suit's length open, so the
+Law's guard on the doubler's shape (total-tricks.bid, `doubler_four`,
+"known either way") could no longer be settled and advancer stopped
+competing (1D X 1N: 2S -> pass). Version 2 (caps only, not measured
+whole) let the both-majors double hold 5-5, which left the doubler's
+clubs at 1+ and shut the same guard. Version 3 keeps that, and still
+loses: fewer reopening and penalty doubles (2C P P: X -> pass), and the
+doubler's own continuations.
+
+**Not adopted.** The rules stay as they were; the branch `readas-tx`
+keeps the attempt. The remaining mismatch is mostly the power double
+(1,219 + 558 + 253 of the 4,498 on the 100,000, by design: it converts
+when the doubler bids again) and the three-of-their-minor licence (a
+least lie, 3.6). A question for Rick: narrow the bidding instead (a
+12-14 hand with three of their minor passes; a five-card major
+overcalls), or leave the reading as described and let the simulator
+(B2) widen its conditions for these doubles?
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -507,3 +550,4 @@ which it declared but used once.
   in the direct seat's ticket b197 structure; 100,000 random deals.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 2, wide takeout doubles read as the narrow sibling), and Rick's approval of its recommendations, 2026-12-06: "Read as bid: tried, not adopted" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
