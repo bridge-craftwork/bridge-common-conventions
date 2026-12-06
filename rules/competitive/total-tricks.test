@@ -30,3 +30,23 @@ scoring IMP
 S AQJ974.A3.T.J632         | 1D 1S 2D 2S 3D         | P    | unfavourable at IMPs: both hedges, one level lower
 vul     None
 S AQJ974.A3.T.J632         | 1D 1S 2D 2S 3D         | 3S   | equal vulnerability at IMPs: no hedge
+
+# Read as the raise (the readings check, 2026-12-06): the Law's compete
+# on 5-7 HCP and three trumps is the same call as the constructive raise,
+# which now reads it (advances.bid, after-interference.bid,
+# weak-two-responses.bid). The call stays; these hands are the check's.
+card    21GF-DEFAULT
+scoring MP
+dealer  E
+vul     All
+N J9432.K53.T92.QT        | 1C 1D 1H        | 2D   | 6 HCP, three diamonds: compete over their one-level bid
+vul     EW
+N QT87.KJ8.T972.87        | 1C 1D 2D        | 3D   | four diamonds and nine trumps over their cue bid
+dealer  N
+vul     None
+S Q64.J532.K987.T2        | 1S 2C           | 2S   | the free raise on 6 HCP and three trumps
+dealer  E
+vul     NS
+W AT54.J52.854.T76        | 2S 3D           | 4S   | ten trumps over their bid: 4S to play, weak or strong
+vul     None
+W Q965.82.AT8.7643        | P P 1H 1S 2H    | 3S   | four spades after partner's overcall and their raise

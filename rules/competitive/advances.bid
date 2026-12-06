@@ -134,8 +134,9 @@ after (1x) P (P) 1y (P)
 # RHO has doubled or bid over the overcall. Support is still the first
 # thing to show, and raising at once takes bidding room from them.
 after (1x) 1y (X) | (1x) P (P) 1y (X)
-  2{y} "Raise: 8-11 with three {y}, up to 11 with four"
-      shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4
+  # Or the Law's compete on 5-7 HCP (total-tricks.bid), read as this raise.
+  2{y} "Raise: 8-11 with three {y}, up to 11 with four, or 5+ competing"
+      shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4 | lott_two(y)
   3{y} "Preemptive raise: five {y}, four at favourable; under 8 points"
       shows y>=4, hcp+length_points<=7
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
@@ -146,8 +147,9 @@ after (1x) 1y (X) | (1x) P (P) 1y (X)
   P   "Not enough to advance"  priority -20
 
 after (1x) 1y (1z) | (1x) P (P) 1y (1z)
-  2{y} "Raise: 8-11 with three {y}, up to 11 with four"
-      shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4
+  # Or the Law's compete on 5-7 HCP (total-tricks.bid), read as this raise.
+  2{y} "Raise: 8-11 with three {y}, up to 11 with four, or 5+ competing"
+      shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4 | lott_two(y)
   3{y} "Preemptive raise: five {y}, four at favourable; under 8 points"
       shows y>=4, hcp+length_points<=7
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
@@ -180,10 +182,11 @@ after (1x) 1y (X) | (1x) 1y (1z) | (1x) 1y (1N)
       priority 2                        # ahead of the raise to two and the preemptive raise, which these hands also fit
 
 after (1x) 1y (2z) | (1x) P (P) 1y (2z)
-  2{y} "Raise: 7-11 total points, three-card support"
-      shows y>=3, hcp+length_points>=7, hcp+length_points<=11
-  3{y} "Raise: four-card support, 8-11 total points"
-      shows y>=4, hcp+length_points>=8, hcp+length_points<=11
+  # Or the Law's compete on 5+ HCP (total-tricks.bid), read as these raises.
+  2{y} "Raise: 7-11 total points, three-card support, or 5+ competing"
+      shows y>=3, hcp+length_points>=7 | lott_two(y), hcp+length_points<=11
+  3{y} "Raise: four-card support, 8-11 total points, or 5+ competing"
+      shows y>=4, hcp+length_points>=8 | lott_three(y), hcp+length_points<=11
   # GIB: 11- total points (Rick 2026-11-25), the raises' top. Read only.
   P   "Not enough to advance"  shows hcp+length_points<=11  priority -10
   P   "Not enough to advance"  priority -20

@@ -74,6 +74,16 @@ define lott_trumps(x) = we.fit(x).min + (!defending_named(x), doubler_four(x)) -
 # The hedge's two parts, each weighing 1: vulnerability and scoring.
 define hedge_weight = unfavourable + imps
 
+# What each level's compete shows (the rules below), for the rules that
+# read the same call: a raise in competition is read as its own range or
+# the Law's compete (the readings check, 2026-12-06: our 5-7 HCP competes
+# with three trumps were read as 7-11 or 8-11 raises; total-tricks.notes.md,
+# "Read as the raise"). The hedge for nine trumps in a major at the three
+# level is in lott_three, as in the rule.
+define lott_two(x)   = lott_trumps(x) = 8, hcp>=5, hcp+partner.hcp.min<=24
+define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 11), hcp>=5, hcp+partner.hcp.min<=24
+define lott_four(x)  = lott_trumps(x) >= 10, hcp>=5, hcp+partner.hcp.min<=24
+
 # They are competing: the last bid or double at the table is theirs, made
 # over our side's last bid (RHO's call, or LHO's when partner and RHO have
 # both passed since). A lone overcall or opening that we have bid over,

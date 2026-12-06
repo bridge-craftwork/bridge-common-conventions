@@ -293,9 +293,16 @@ after 1x (2y) | 1x (3y) when y is not x
       when   cue_raise
       sets   forcing=round
       priority 1
-  cheapest(x) "Raise: 7-10, three-card support, five in a minor"
-      shows x>=3, hcp+length_points>=7, hcp+length_points<=10
+  # Or the Law's compete on 5+ HCP (total-tricks.bid), read as this raise:
+  # its two-level compete, or at the three level its three-level one.
+  cheapest(x) "Raise: 7-10, three-card support, five in a minor, or 5+ competing"
+      shows x>=3, hcp+length_points>=7 | lott_two(x), hcp+length_points<=10
       shows minor_raise(x)                # eight trumps: five over a minor (total-tricks.bid)
+      when  cheapest_rank(x)<=13
+  cheapest(x) "Raise: 7-10, three-card support, five in a minor, or 5+ competing"
+      shows x>=3, hcp+length_points>=7 | lott_three(x), hcp+length_points<=10
+      shows minor_raise(x)                # eight trumps: five over a minor (total-tricks.bid)
+      when  cheapest_rank(x)>=15
   cheapest(S) "10+ total points, five or more spades"
       shows S>=5, hcp+length_points>=10
       when  x is not S, y is not S, new_suit_forcing
