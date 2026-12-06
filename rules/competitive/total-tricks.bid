@@ -79,9 +79,12 @@ define hedge_weight = unfavourable + imps
 # the Law's compete (the readings check, 2026-12-06: our 5-7 HCP competes
 # with three trumps were read as 7-11 or 8-11 raises; total-tricks.notes.md,
 # "Read as the raise"). The hedge for nine trumps in a major at the three
-# level is in lott_three, as in the rule.
+# level is in lott_three only once two of the suit is gone (rank 15 and
+# up): below that the same hand competes at the two level, the rule
+# below that bids it winning on descriptiveness, and the raise to three
+# must not take it.
 define lott_two(x)   = lott_trumps(x) = 8, hcp>=5, hcp+partner.hcp.min<=24
-define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 11), hcp>=5, hcp+partner.hcp.min<=24
+define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15), hcp>=5, hcp+partner.hcp.min<=24
 define lott_four(x)  = lott_trumps(x) >= 10, hcp>=5, hcp+partner.hcp.min<=24
 
 # They are competing: the last bid or double at the table is theirs, made
