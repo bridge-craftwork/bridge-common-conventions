@@ -18,6 +18,7 @@
 "vs_1nt_strong_includes"   = { kind = "int", label = "Their 1NT is strong if its range includes", min = 8, max = 20, desc = "Which defense to play: a 1NT whose range includes this point count gets vs_1nt_strong, any other vs_1nt_weak. BBO cards write 16 as Strong 16+ and Weak No 16", level = 5 }
 "new_suit_after_overcall_forcing" = { kind = "bool", label = "1X–(Y)–2Z new suit forcing", level = 4 }
 "jump_shift_after_overcall" = { kind = "enum", label = "1X–(1Y)–2Z jump shift", options = ["weak", "strong"] }
+"jump_raise_after_overcall_four_trumps" = { kind = "bool", default = false, label = "1M–(1Y)–3M preemptive jump raise may hold four trumps", desc = "The jump raise of partner's major over their one-level overcall is preemptive with four or more trumps and 2-8 HCP (Brill plays it); off, it promises five", level = 4 }
 "direct_jump_cuebid_major" = { kind = "enum", label = "Direct jump cuebid over a major", options = ["gambling", "minor", "strong"] }
 "direct_jump_cuebid_minor" = { kind = "enum", label = "Direct jump cuebid over a minor", options = ["gambling", "majors", "preempt"] }
 "penalty_double_style"     = { kind = "enum", label = "Penalty doubles of their sacrifices and part scores", options = ["expert", "strict"], desc = "expert: double their sacrifices and pushed contracts about as often as expert players do (docs/reviews/2026-11-30-expert-doubling.md on rusty-bidding-bot); strict: the older, stricter doubles, which did better against Brill (2026-11-28 doubling review). The Brill card (general.system brill) plays strict" }
