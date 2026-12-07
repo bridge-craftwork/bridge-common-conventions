@@ -352,9 +352,11 @@ Measured (rbb ab445a9, one binary; base bottom-review d0d237e):
 - BEN, 10,000 Pavlicek boards: no board changes (-1.172 IMPs a board).
   Adopted.
 
-**Open:** the doubler has no raise of partner's free bid over their
-bid (1♣ X 1♦ 1♥ P: advances.bid's "No further bid"), so with four
-trumps and a sound double he now passes where 2♥ is the normal call.
+**Open, since closed:** the doubler had no raise of partner's free bid
+over their bid (1♣ X 1♦ 1♥ P: advances.bid's "No further bid"), so with
+four trumps and a sound double he passed where 2♥ is the normal call.
+Rick ruled the raise in (2026-12-07; takeout-double.notes.md, "The
+doubler raises advancer's free bid"): K642.KJ83.AQ84.6 now bids 2♥.
 
 ## Read as opener's game (2026-12-06)
 
