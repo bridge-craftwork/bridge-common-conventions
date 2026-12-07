@@ -13,8 +13,9 @@ opening, and opener's answer to a negative double. Cases:
 - **Redouble is 10+** and says we own the hand.
 - Raises are 6-9 with support over an overcall. **Over a double the raise
   starts at 4 total points**: BBA raises on 5 HCP with three trumps, and
-  taking the level away from a doubler is worth it. The jump raise is
-  five-card support for a major with less than 8; a minor raises to two,
+  taking the level away from a doubler is worth it. The jump raise over
+  an overcall is four-card support for a major, 2-8 HCP (Rick, 2026-12-07;
+  it was five); a minor raises to two,
   which is what BBA does with the same hands.
 - 1NT denies an unbid four-card major (partner would hear about it from
   the double) and denies three-card support for partner's major.
@@ -809,14 +810,30 @@ Deviation: Brill's three-level double jump (1C (1D) 3S) has no rule in
 Brill; ours keeps none either with `strong`.
 
 Brill's 1H (1S) 3H is preemptive with **four** trumps, 2-8 HCP (item 1;
-4H 5+ and 0-8). No card field reached it, so a setting:
-`competitive.jump_raise_after_overcall_four_trumps` (default off, on in
-the Brill card), a major only, priority 1 so four trumps jump rather
-than raise once. Off, the jump raise stays five-card. 1H (X) 3S remains
-the splinter (Rick, 2026-11-28); 1H (1S) 3S was already the splinter.
+4H 5+ and 0-8). This first came in as a Brill-card setting; since
+2026-12-07 it is the default (below). 1H (X) 3S remains the splinter
+(Rick, 2026-11-28); 1H (1S) 3S was already the splinter.
+
+## The preemptive jump raise shows four trumps on every card (Rick, 2026-12-07)
+
+Rick: "1H (1S) 3H normally shows four trumps; we are the outlier." The
+jump raise of partner's major over their one-level overcall is now four
+or more trumps and 2-8 HCP on every card (tuning
+`after_interference.second_call.preemptive_raise.hcp_min/max`), priority
+1 so four trumps jump rather than raise once; partner reads 4+ and
+2-8. The setting `competitive.jump_raise_after_overcall_four_trumps`
+(Brill card only, 2026-12-06) is dropped rather than flipped: one rule,
+no field (the simpler of the two). A jump raise of a minor is unchanged:
+five-card support, six over a minor that may be short (total-tricks.bid),
+under 8 total points. Consequence: four trumps and 8 HCP now jump too
+(the "support first" test at line 102 moved from 2H to 3H). Measurement:
+the commit message and below.
 
 ## Sources
 
+- **The preemptive jump raise over an overcall, four trumps** (Rick,
+  2026-12-07: the normal treatment, we were the outlier); Brill's 1H (1S)
+  3H "4+ hearts, 2-8 HCP" (local /explain, 2026-12-06) for the range.
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
   "Jump shift in competition: weak / strong"; BBA's alerts
   ("1X-(1Y)-2Z weak") for the range and the two-level limit. Weak jump

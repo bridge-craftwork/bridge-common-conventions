@@ -99,7 +99,7 @@ E KJT32.QT6.KJ.KJ7      | 1S 2D P P X P 3C P | P | partner's forced answer: no g
 
 # ── Support first; forcing free bids (2026-09-25)
 dealer  S
-N J6.KQ95.J975.J92      | 1H 1S            | 2H  | four hearts: raise, not the negative double
+N J6.KQ95.J975.J92      | 1H 1S            | 3H  | four hearts and 8 HCP: the preemptive jump raise, not the negative double (Rick, 2026-12-07)
 
 # ── Opener answers the cue-bid raise of a minor (2026-09-26)
 card    Basic-Bridge
@@ -289,12 +289,14 @@ N K3.A54.KJ62.Q983          | 1C 1D 2S P | 2N | no fit, diamonds stopped
 N 3.A54.K62.AQJ983          | 1C 1D 2S P | 3C | no fit, six clubs
 N 3.A542.762.AKJ98          | 1C 1D 2S P | 3C | no fit, no stopper: five clubs
 
-# The jump raise of a major over their one-level overcall with four
-# trumps (competitive.jump_raise_after_overcall_four_trumps, the Brill
-# card): Brill's 1H (1S) 3H is 4+ hearts, 2-8 HCP.
-card    Brill competitive.jump_raise_after_overcall_four_trumps=true
+# The jump raise of a major over their one-level overcall shows four
+# or more trumps, 2-8 HCP, on every card (Rick, 2026-12-07; Brill's
+# 1H (1S) 3H is 4+ hearts, 2-8 HCP).
+card    Brill
 S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive
 S 85.KT84.Q732.K85          | 1H 1S      | 3H | four hearts, 8 HCP
 S 853.KT8.Q732.K85          | 1H 1S      | 2H | three hearts: the simple raise
-card    Brill
-S 85.KT84.Q732.K85          | 1H 1S      | 2H | off: four hearts and 8 HCP raise once
+card    21GF-DEFAULT
+S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive on every card
+S 85.KT842.Q732.85          | 1H 1S      | 3H | five hearts, 4 HCP
+N K94.AQ854.K93.72          | 1H 1S 3H P | P  | a minimum opposite four trumps and 2-8: no game
