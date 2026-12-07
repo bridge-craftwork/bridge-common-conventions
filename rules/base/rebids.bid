@@ -136,18 +136,22 @@ after 1x (P) 1y (P) when !tw(x)
   3y  "Jump raise: 4+ {y}, 16+"             shows y>=4, tp(y)>=t_jump_raise_support_points_min   sets trump=y
       when  y is C | y is D                  # a minor: there is no four-level game
   2x  "Rebids {x}: 6+, minimum"            shows x>=6, suit_points<=t_jump_rebid_suit_points_min-1
+      denies y>=4
       when  x is H | x is S
       priority -1                          # a new suit first
   # A minor's rebid is read as five or more (2026-10-09): 5-4 too weak to
   # reverse rebids it too (below). Six-card hands bid it here.
   2x  "Rebids {x}: 5+, minimum"   shows x>=5, suit_points<=t_jump_rebid_suit_points_min-1
+      denies y>=4
       when  x is C | x is D
       when  x>=6
       priority -1                          # a new suit first
   3x  "Jump rebid: 6+ {x}, {jr_min}-{jr_max}"          shows x>=6, suit_points=jr_min..jr_max
+      denies y>=4
       when  !jump_hcp
       priority -1                          # a new suit first
   3x  "Jump rebid: 6+ {x}, 15-18"    shows x>=6, hcp=t_band_15_hcp_min..t_reverse_longer_hcp_min-1
+      denies y>=4
       when  jump_hcp
       priority -1
   2x  "Rebids {x}: 5+"
@@ -235,16 +239,23 @@ after 1C (P) 1H (P) when !tw(C)
       shows H<=3                           # four hearts: raise first (shown: GIB 3- hearts, Rick 2026-11-25)
       priority 2                           # four spades: 1S before 1NT
   2D  "Reverse: 4+ diamonds, longer clubs, {rev}+"  shows D>=4, C>D, suit_points>=rev  sets forcing=round
+      denies H>=4
       priority 1
   2S  "Jump shift: 4+ spades, {js1}+"         shows S>=4, suit_points>=js1   sets forcing=game, ask=js(S, C, H)
+      denies H>=4
   3D  "Jump shift: 4+ diamonds, {js1}+"       shows D>=4, suit_points>=js1   sets forcing=game, ask=js(D, C, H)
+      denies H>=4
 after 1C (P) 1S (P) when !tw(C)
   2D  "Reverse: 4+ diamonds, longer clubs, {rev}+"  shows D>=4, C>D, suit_points>=rev  sets forcing=round
+      denies S>=4
       priority 1
   2H  "Reverse: 4+ hearts, longer clubs, {rev}+"    shows H>=4, C>H, suit_points>=rev  sets forcing=round
+      denies S>=4
       priority 1
   3D  "Jump shift: 4+ diamonds, {js1}+"       shows D>=4, suit_points>=js1   sets forcing=game, ask=js(D, C, S)
+      denies S>=4
   3H  "Jump shift: 4+ hearts, {js1}+"         shows H>=4, suit_points>=js1   sets forcing=game, ask=js(H, C, S)
+      denies S>=4
 after 1D (P) 1H (P)
   1S  "4+ spades, up to {ns_max}"                shows S>=4, suit_points<=ns_max
       shows H<=3                           # four hearts: raise first (shown: GIB 3- hearts, Rick 2026-11-25)
@@ -260,10 +271,14 @@ after 1D (P) 1H (P)
       when  nt1213
       priority 1                           # BBA: 1NT before 2C, but 2C with 14
   2C  "4+ clubs, up to {ns_max}"                 shows C>=4, suit_points<=ns_max, D>=C
+      denies H>=4
   2S  "Jump shift: 4+ spades, {js1}+"         shows S>=4, suit_points>=js1   sets forcing=game, ask=js(S, D, H)
+      denies H>=4
   3C  "Jump shift: 4+ clubs, {js1}+"          shows C>=4, suit_points>=js1   sets forcing=game, ask=js(C, D, H)
+      denies H>=4
 after 1D (P) 1S (P)
   2C  "4+ clubs, up to {ns_max}"                 shows C>=4, suit_points<=ns_max, D>=C
+      denies S>=4
   1N  "12-14 HCP, balanced"                shows balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1, S<=3
       when  !nt1213, !weak_nt     # Rick: balanced rebids 1NT, not 2C
       priority 1
@@ -275,14 +290,21 @@ after 1D (P) 1S (P)
       when  nt1213
       priority 1                           # BBA: 1NT before 2C, but 2C with 14
   2H  "Reverse: 4+ hearts, longer diamonds, {rev}+"  shows H>=4, D>H, suit_points>=rev  sets forcing=round
+      denies S>=4
       priority 1
   3C  "Jump shift: 4+ clubs, {js1}+"          shows C>=4, suit_points>=js1   sets forcing=game, ask=js(C, D, S)
+      denies S>=4
   3H  "Jump shift: 4+ hearts, {js1}+"         shows H>=4, suit_points>=js1   sets forcing=game, ask=js(H, D, S)
+      denies S>=4
 after 1H (P) 1S (P)
   2C  "4+ clubs, up to {ns_max}"                 shows C>=4, suit_points<=ns_max
+      denies S>=4
   2D  "4+ diamonds, up to {ns_max}"              shows D>=4, suit_points<=ns_max, D>=C | C<=3
+      denies S>=4
   3C  "Jump shift: 4+ clubs, {js1}+"          shows C>=4, suit_points>=js1   sets forcing=game
+      denies S>=4
   3D  "Jump shift: 4+ diamonds, {js1}+"       shows D>=4, suit_points>=js1   sets forcing=game
+      denies S>=4
 
 # ── After 1NT (not forcing) ──────────────────────────────────────────
 after 1x (P) 1N (P)
@@ -1034,17 +1056,20 @@ after 1x (*) 1z (*) when they.bid, z is not x
   # six-card hands bid it here.
   cheapest(x) "Rebids {x}: six or more, minimum"
       shows x>=6, suit_points<=t_jump_rebid_suit_points_min-1
+      denies z>=4
       when  x is H | x is S
       sets  ask=signoff
       priority -1
   cheapest(x) "Rebids {x}: 5+, minimum"
       shows x>=5, suit_points<=t_jump_rebid_suit_points_min-1
+      denies z>=4
       when  x is C | x is D
       when  x>=6
       sets  ask=signoff
       priority -1
   jump(x) "Jump rebid: six or more {x}, 16-18"
       shows x>=6, suit_points=t_jump_rebid_suit_points_min..t_cue_bid_19_suit_points_min-1
+      denies z>=4
       sets  ask=invite(x)
       priority -1
   4{x} "Game: six or more {x}, 19+"
@@ -1062,37 +1087,44 @@ after 1x (*) 1z (P) when they.bid, z is not x
   # four cards, at the two level four cards below opener's first suit,
   # and above it a reverse, 17+ with the first suit longer.
   1H  "Four or more hearts, up to 18"
+      denies z>=4
       shows H>=4, suit_points<=t_cue_bid_19_suit_points_min-1
       when  x is not H, z is not H
       when  maybe lho.H<=4, maybe rho.H<=4
   1S  "Four or more spades, up to 18"
+      denies z>=4
       shows S>=4, suit_points<=t_cue_bid_19_suit_points_min-1
       when  x is not S, z is not S
       when  maybe lho.S<=4, maybe rho.S<=4
   cheapest(C) "Four or more clubs, up to 18"
       shows C>=4, suit_points<=t_cue_bid_19_suit_points_min-1
+      denies z>=4
       when  x is not C, z is not C
       when  maybe lho.C<=4, maybe rho.C<=4
       priority -2
   cheapest(D) "Four or more diamonds, up to 18"
       shows D>=4, suit_points<=t_cue_bid_19_suit_points_min-1
+      denies z>=4
       when  x is H | x is S
       when  z is not D
       when  maybe lho.D<=4, maybe rho.D<=4
       priority -2
   2H  "Reverse: four or more hearts, longer {x}, 17+"
       shows H>=4, x>H, suit_points>=t_reverse_longer_suit_points_min
+      denies z>=4
       when  x is C | x is D
       when  z is not H
       when  maybe lho.H<=4, maybe rho.H<=4
       sets  forcing=round
   2S  "Reverse: four or more spades, longer {x}, 17+"
       shows S>=4, x>S, suit_points>=t_reverse_longer_suit_points_min
+      denies z>=4
       when  x is not S, z is not S
       when  maybe lho.S<=4, maybe rho.S<=4
       sets  forcing=round
   2D  "Reverse: four or more diamonds, longer clubs, 17+"
       shows D>=4, C>D, suit_points>=t_reverse_longer_suit_points_min
+      denies z>=4
       when  x is C, z is not D
       when  maybe lho.D<=4, maybe rho.D<=4
       sets  forcing=round
