@@ -11,6 +11,11 @@ module jacoby-transfers "Jacoby Transfers"
   param  sp55 = tuning.notrump.transfers.spades_first_55        # false; bba true
   param  deny4 = tuning.notrump.transfers.completion_denies_four  # false; brill true
   param  tspl = tuning.notrump.transfers.splinters               # false; brill true
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_completes_transfer_minimum_hcp_max = tuning.notrump.jacoby_transfers.rebid.completes_transfer_minimum.hcp_max   # 15
+  param  t_splinter_slam_interest_hcp_min = tuning.notrump.jacoby_transfers.splinter_slam_interest.hcp_min   # 11
+  param  t_splinter_slam_interest_suit_points_min = tuning.notrump.jacoby_transfers.splinter_slam_interest.suit_points_min   # 14
+  param  t_transfer_hcp_min = tuning.notrump.jacoby_transfers.second_call.transfer.hcp_min   # 5
 
 # The transfer is a question: "bid my suit". Opener's next call answers it,
 # whether a plain completion or a super-accept.
@@ -38,10 +43,10 @@ after nt1 2H (P)
 # four-trump hands super-accept: super-accept.bid, superaccept-doubleton.bid.
 after nt1 2D (P) when deny4
   2H  "Completes transfer: 2-3 ♥, or a minimum 3=4=3=3"
-      shows H<=3 | (H=4, shortest=3, hcp<=15)
+      shows H<=3 | (H=4, shortest=3, hcp<=t_completes_transfer_minimum_hcp_max)
 after nt1 2H (P) when deny4
   2S  "Completes transfer: 2-3 ♠, or a minimum 4=3=3=3"
-      shows S<=3 | (S=4, shortest=3, hcp<=15)
+      shows S<=3 | (S=4, shortest=3, hcp<=t_completes_transfer_minimum_hcp_max)
 
 # Responder's second call, once opener has answered. There is no auction
 # pattern: `answered transfer(M)` holds after any auction where partner
@@ -60,13 +65,13 @@ after nt1 2H (P) when deny4
 # in 4M with a minimum, or asks for keycards (slam/).
 when answered transfer(M), tspl, partner.last=2{M}
   3S  "Splinter: 6+ hearts, 0-1 spades, slam interest"  alert
-      shows H>=6, S<=1, hcp>=11, suit_points>=14
+      shows H>=6, S<=1, hcp>=t_splinter_slam_interest_hcp_min, suit_points>=t_splinter_slam_interest_suit_points_min
       when  M is H
       sets  trump=H, forcing=game
       artificial
       priority 2
   4z  "Splinter: 6+ {M}, 0-1 {z}, slam interest"  alert
-      shows M>=6, z<=1, hcp>=11, suit_points>=14
+      shows M>=6, z<=1, hcp>=t_splinter_slam_interest_hcp_min, suit_points>=t_splinter_slam_interest_suit_points_min
       when  z is C | z is D                  # 4♥ over spades: the splinter below, every card
       sets  trump=M, forcing=game
       artificial
@@ -311,8 +316,8 @@ after 1N (X) when vs_double
 # BBA leaves the auction alone rather than push to the two level with
 # nothing. (Over the double there is no floor — running is the point.)
 after 1N (2C) when vs_2c
-  2H  "Transfer to spades"  announce "Transfer"  shows S>=5, hcp>=5  when S>=H  sets forcing=round, ask=transfer(S)  artificial
-  2D  "Transfer to hearts"  announce "Transfer"  shows H>=5, hcp>=5  when H>S   sets forcing=round, ask=transfer(H)  artificial
+  2H  "Transfer to spades"  announce "Transfer"  shows S>=5, hcp>=t_transfer_hcp_min  when S>=H  sets forcing=round, ask=transfer(S)  artificial
+  2D  "Transfer to hearts"  announce "Transfer"  shows H>=5, hcp>=t_transfer_hcp_min  when H>S   sets forcing=round, ask=transfer(H)  artificial
 
 after 1N (X) 2D (P) when vs_double
   2H  "Completes transfer"

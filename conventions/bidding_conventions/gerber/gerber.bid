@@ -36,6 +36,12 @@ module gerber "Gerber: 4♣ asks for aces over partner's notrump"
   param  g3n = tuning.slam.over_3nt_opening.gerber    # false; brill true
   param  g2c3n = tuning.slam.after_2c_3nt.gerber      # false; brill true (as over-3nt.bid)
   param  gst = tuning.slam.gerber.after_stayman_2d    # true; bba false: 4C is the minor slam try
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_king_controls_keycards_n_keycards_n_min = tuning.slam.gerber.king.controls_keycards_n_keycards_n_min   # 1
+  param  t_kings_2_controls_keycards_n_keycards_n_min = tuning.slam.gerber.kings_2.controls_keycards_n_keycards_n_min   # 2
+  param  t_kings_3_controls_keycards_n_keycards_n_min = tuning.slam.gerber.kings_3.controls_keycards_n_keycards_n_min   # 3
+  param  t_kings_4_controls_keycards_n_keycards_n_min = tuning.slam.gerber.kings_4.controls_keycards_n_keycards_n_min   # 4
+  param  t_kings_controls_keycards_n_keycards_n_min = tuning.slam.gerber.kings.controls_keycards_n_keycards_n_min   # 0
 
 # ── The ask ───────────────────────────────────────────────────────────
 # The hands that would bid 6NT directly (one-nt.bid, two-nt-responses.bid)
@@ -203,10 +209,10 @@ when answered gerber
       priority -1
 
 when asked gerber_kings
-  5D  "0 or 4 kings"  shows (controls - keycards(N) - keycards(N) = 0) | (controls - keycards(N) - keycards(N) = 4)   artificial
-  5H  "1 king"        shows controls - keycards(N) - keycards(N) = 1   artificial
-  5S  "2 kings"       shows controls - keycards(N) - keycards(N) = 2   artificial
-  5N  "3 kings"       shows controls - keycards(N) - keycards(N) = 3   artificial
+  5D  "0 or 4 kings"  shows (controls - keycards(N) - keycards(N)=t_kings_controls_keycards_n_keycards_n_min) | (controls - keycards(N) - keycards(N)=t_kings_4_controls_keycards_n_keycards_n_min)   artificial
+  5H  "1 king"        shows controls - keycards(N) - keycards(N)=t_king_controls_keycards_n_keycards_n_min   artificial
+  5S  "2 kings"       shows controls - keycards(N) - keycards(N)=t_kings_2_controls_keycards_n_keycards_n_min   artificial
+  5N  "3 kings"       shows controls - keycards(N) - keycards(N)=t_kings_3_controls_keycards_n_keycards_n_min   artificial
 
 # All four aces are ours (the king ask needs them): seven with all four
 # kings as well, else six. Kings are controls less two for each ace.
