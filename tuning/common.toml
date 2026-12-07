@@ -295,6 +295,66 @@
 "nt_overcall.semibalanced" = { value = false, kind = "switch", desc = "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one" }
 "cappelletti.hcp_10" = { value = false, kind = "switch", desc = "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18" }
 "jordan.three_trumps" = { value = false, kind = "switch", desc = "Jordan 2NT over their takeout double of 1M: three trumps will do" }
+"after_interference.rebid.band.hcp_max" = { value = 18, kind = "agreement", desc = "jump(x): Six cards in {x}, 16-18" }
+"after_interference.rebid.band.hcp_min" = { value = 13, kind = "agreement", desc = "cheapest(x): Six or more {x}, 13+" }
+"after_interference.rebid.band.support_points_max" = { value = 18, kind = "agreement", desc = "jump(S): Four spades, 16-18" }
+"after_interference.rebid.band.support_points_min" = { value = 14, kind = "agreement", desc = "cheapest(S): Four spades, 14+ total points" }
+"after_interference.rebid.band_16.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(x): Rebids {x}: six or more, minimum" }
+"after_interference.rebid.band_16.support_points_min" = { value = 16, kind = "agreement", desc = "cheapest(S): Four spades, minimum" }
+"after_interference.rebid.cue_bid.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(y): Cue bid: 17+, forcing to game" }
+"after_interference.rebid.raise.points_min" = { value = 15, kind = "agreement", desc = "3z: Raise: three or more {z}, 15+" }
+"after_interference.rebid.stopper.hcp_max" = { value = 14, kind = "agreement", desc = "cheapest(N): 12-14 balanced with a stopper in {y}" }
+"after_interference.rebid.stopper.hcp_min" = { value = 14, kind = "agreement", desc = "cheapest(N): 14+ balanced with a stopper in {y}" }
+"after_interference.rebid.stopper_18.hcp_min" = { value = 18, kind = "agreement", desc = "jump(N): 18-19 balanced with a stopper in {y}" }
+"after_interference.rebid.stopper_19.hcp_max" = { value = 19, kind = "agreement", desc = "jump(N): 18-19 balanced with a stopper in {y}" }
+"after_interference.second_call.band.hcp_min" = { value = 13, kind = "agreement", desc = "cheapest(C): 8-12 total points, five or more clubs, not forcing" }
+"after_interference.second_call.band.points_min" = { value = 10, kind = "agreement", desc = "2x: Raise: 6-9 total points, support for partner's suit" }
+"after_interference.second_call.band_15.points_min" = { value = 15, kind = "agreement", desc = "jump(S): 15+ total points, six or more spades: forcing to game" }
+"after_interference.second_call.band_6.points_min" = { value = 6, kind = "agreement", desc = "X: Negative double: 6+ total points, the unbid suits" }
+"after_interference.second_call.band_8.points_min" = { value = 8, kind = "agreement", desc = "1N: 8-10 total points, balanced, a stopper in {y}" }
+"after_interference.second_call.cue_bid_limit.points_min" = { value = 11, kind = "agreement", desc = "1N: 8-10 total points, balanced, a stopper in {y}" }
+"after_interference.second_call.free_bid_good.points_max" = { value = 11, kind = "agreement", desc = "2C: Free bid: a good five or more clubs, 9-11, not forcing" }
+"after_interference.second_call.free_bid_good.points_min" = { value = 9, kind = "agreement", desc = "2C: Free bid: a good five or more clubs, 9-11, not forcing" }
+"after_interference.second_call.preempt.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive jump: seven or more spades, 3-8 HCP" }
+"after_interference.second_call.preemptive_raise.points_min" = { value = 4, kind = "agreement", desc = "3D: Preemptive raise: five or more diamonds, 4-9 total points" }
+"after_interference.second_call.redouble.hcp_min" = { value = 12, kind = "agreement", desc = "cheapest(S): 6-9 total points, four or more spades, or 10-11 with five" }
+"after_interference.second_call.redouble_8.hcp_min" = { value = 8, kind = "agreement", desc = "X: Negative double: 6+ total points, the unbid suits" }
+"after_interference.second_call.splinter_singleton_void.hcp_max" = { value = 15, kind = "agreement", desc = "3S: Splinter: four or more {M}, a singleton or void in spades, 10-15" }
+"after_interference.second_call.splinter_singleton_void.hcp_min" = { value = 10, kind = "agreement", desc = "2N: Truscott 2NT: limit raise or better, five or more {x}" }
+"after_interference.second_call.stopper.points_max" = { value = 12, kind = "agreement", desc = "2N: 11-12 total points, balanced, a stopper in {y}" }
+"after_interference.second_call.weak_jump_shift.hcp_max" = { value = 8, kind = "agreement", desc = "jump(S): Weak jump shift: seven or more spades, 3-8 HCP" }
+"after_interference.second_call.weak_jump_shift.hcp_min" = { value = 2, kind = "agreement", desc = "jump(S): Weak jump shift: six or more spades, 2-7 HCP" }
+"after_interference.second_call.weak_jump_shift_3.hcp_min" = { value = 3, kind = "agreement", desc = "jump(S): Weak jump shift: seven or more spades, 3-8 HCP" }
+"after_interference.second_call.weak_jump_shift_5.hcp_min" = { value = 5, kind = "agreement", desc = "X: Negative double: 6+ total points, the unbid suits" }
+"overcalls.two_suited.direct.jump_cue_bid.hcp_max" = { value = 10, kind = "agreement", desc = "3m: Jump cue bid: five or more in each major, preemptive" }
+"overcalls.two_suited.direct.michaels_each_major.points_min" = { value = 11, kind = "agreement", desc = "2m: Michaels: five or more in each major" }
+"overcalls.two_suited.direct.michaels_minor.hcp_max" = { value = 17, kind = "agreement", desc = "2m: Michaels: five or more in each major" }
+"overcalls.two_suited.direct.michaels_minor.hcp_min" = { value = 12, kind = "agreement", desc = "2m: Michaels: five or more in each major, weak or 16+" }
+"overcalls.two_suited.direct.michaels_minor.points_min" = { value = 10, kind = "agreement", desc = "2m: Michaels: five or more in each major, 10-17" }
+"overcalls.two_suited.direct.michaels_minor_13.points_min" = { value = 13, kind = "agreement", desc = "3x: Michaels: five or more in each major" }
+"overcalls.two_suited.direct.michaels_minor_values.points_min" = { value = 16, kind = "agreement", desc = "4x: Michaels: both majors, game values" }
+"overcalls.two_suited.direct.michaels_minor_weak.hcp_min" = { value = 16, kind = "agreement", desc = "2m: Michaels: five or more in each major, weak or 16+" }
+"overcalls.two_suited.direct.unusual.points_min" = { value = 9, kind = "agreement", desc = "2m: Michaels: five or more in each major" }
+"overcalls.two_suited.direct.unusual_suits_they.points_min" = { value = 12, kind = "agreement", desc = "2N: Unusual 2NT: five-five in the two suits they have not bid" }
+"overcalls.two_suited.direct.unusual_unbid_suits.hcp_min" = { value = 6, kind = "agreement", desc = "1N: Unusual 1NT: diamonds and hearts, five-four or better" }
+"overcalls.two_suited.later.invites_partner_s.hcp_min" = { value = 10, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
+"overcalls.two_suited.later.maximum_my_minor.hcp_min" = { value = 13, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
+"overcalls.two_suited.later.strong_suiter_invites.hcp_max" = { value = 16, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
+"overcalls.two_suited.later.strong_suiter_invites.hcp_min" = { value = 15, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
+"overcalls.two_suited.rebid.cue_bid_heart.hcp_min" = { value = 12, kind = "agreement", desc = "3S: Cue bid: a heart raise, 12+, game interest" }
+"overcalls.two_suited.rebid.cue_bid_slam.hcp_min" = { value = 16, kind = "agreement", desc = "3m: Cue bid: 16+, game or slam interest" }
+"overcalls.two_suited.rebid.jump_preference_invitational.hcp_max" = { value = 12, kind = "agreement", desc = "3H: Jump preference: invitational, 10-12 with three hearts" }
+"overcalls.two_suited.rebid.jump_preference_invitational.hcp_min" = { value = 10, kind = "agreement", desc = "3H: Jump preference: invitational, 10-12 with three hearts" }
+"overcalls.two_suited.second_call.cue_bid.points_min" = { value = 12, kind = "agreement", desc = "2S: Cue bid: five or more diamonds, 12+, forcing" }
+"overcalls.two_suited.second_call.cue_bid_force.hcp_min" = { value = 13, kind = "agreement", desc = "2N: 11-12, spades held, no fit" }
+"overcalls.two_suited.second_call.cue_bid_limit.points_min" = { value = 10, kind = "agreement", desc = "2S: Cue bid: limit raise or better in hearts" }
+"overcalls.two_suited.second_call.cue_bid_limit_11.points_min" = { value = 11, kind = "agreement", desc = "2H: Cue bid: limit raise or better in {m}" }
+"overcalls.two_suited.second_call.cue_bid_slam.hcp_min" = { value = 16, kind = "agreement", desc = "3M: Cue bid: 16+, game or slam interest" }
+"overcalls.two_suited.second_call.invitational.hcp_min" = { value = 11, kind = "agreement", desc = "2N: 11-12, spades held, no fit" }
+"overcalls.two_suited.second_call.natural.hcp_min" = { value = 12, kind = "agreement", desc = "4H: Game in hearts: weak with four, or 12-15" }
+"overcalls.two_suited.second_call.natural.points_min" = { value = 7, kind = "agreement", desc = "3S: Natural: five or more spades, 7-10" }
+"overcalls.two_suited.second_call.natural_8.points_min" = { value = 8, kind = "agreement", desc = "2D: Natural: five or more diamonds, 8+" }
+"overcalls.two_suited.second_call.preemptive.hcp_max" = { value = 8, kind = "agreement", desc = "4C: Preemptive: four or more clubs, up to 8" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
