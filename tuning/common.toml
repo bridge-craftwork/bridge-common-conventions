@@ -82,6 +82,7 @@
 
 [rebids]
 "raise_on_hcp" = { value = false, kind = "switch", desc = "Opener's raise of a one-level response on HCP plus length (2y to 14, 3M 15-17, 4M 18, or 17 and 19 support points) instead of support points" }
+"three_card_raise" = { value = false, kind = "switch", desc = "1m-1M-2M: a minimum opener raises with three trumps and a singleton or void when no other natural rebid fits (no six-card minor, no four-card suit below a reverse); partner reads 2M as three or more. Measured 2026-12-07 and not adopted (rebids.notes.md)" }
 "jump_rebid_on_hcp" = { value = false, kind = "switch", desc = "Opener's jump rebid of his suit: 15-18 HCP instead of 16-18 suit points" }
 "after_1c_1d" = { value = "walsh", options = ["walsh", "up_the_line", "walsh_12_17"], kind = "switch", desc = "1C-1D rebids with Walsh on: walsh (1NT 12-14 may hold a four-card major), up_the_line (a four-card major first), walsh_12_17 (1NT 12-17 without both majors, 1H with both, a jump shift from 18 HCP)" }
 "after_1d_1m.nt_12_13" = { value = false, kind = "switch", desc = "1D-1M: balanced 1NT is 12-13 with four clubs (14 rebids 2C) instead of 12-14" }

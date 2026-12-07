@@ -644,3 +644,13 @@ N AQJ76.K4.83.QJ84      | 1S P 2H P            | 2S | 13 HCP: the waiting 2S
 card    21GF-DEFAULT
 dealer  E
 W Q8765.A964.864.8      | 1D P 1S P 2H P 2NT P 3NT P | 4H | the reverse denies four spades: the heart fit is known
+# ── The three-card raise with a singleton (2026-12-07): measured, not
+# adopted. Opener raises with four only, as BBA, GIB and Brill; the
+# singleton hands rebid 1NT (the least lie). The rule is kept behind
+# tuning rebids.three_card_raise (off everywhere; rebids.notes.md).
+card    Basic-Bridge
+dealer  S
+S KJ4.A932.AQ872.5      | 1D P 1S P    | 1NT    | three spades and a singleton: no three-card raise (measured, not adopted)
+S 5.KJ4.AQ82.KJ432      | 1C P 1H P    | 1NT    | 1=3=4=5 minimum: 1NT
+S KJ4.5.AQ872.KJ32      | 1D P 1S P    | 2C     | four clubs: the new suit
+S KJ4.5.AQ8.KJ8432      | 1C P 1S P    | 2C     | six clubs: rebid them

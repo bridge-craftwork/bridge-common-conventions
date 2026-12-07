@@ -96,6 +96,7 @@ module rebids "Opener's rebid"
   param  t_stopper_invites_hcp_min = tuning.rebids.opener.later.stopper_invites.hcp_min   # 17
   param  t_strong_longer_total_points_min = tuning.rebids.opener.rebid.strong_longer.total_points_min   # 18
   param  t_top_rebid_slam_hcp_min = tuning.rebids.opener.later.top_rebid_slam.hcp_min   # 18
+  param  raise3 = tuning.rebids.three_card_raise              # false (measured 2026-12-07, not adopted): 1m-1M-2M with three and a singleton
 
 # A notrump jump reaches 3NT at most: the last bid is below 2NT, so the
 # cheapest notrump bid is 2NT or lower. In a suit's terms: the cheapest
@@ -131,6 +132,21 @@ after 1x (P) 1y (P) when !tw(x)
   # and 19 support points (rebids.notes.md, "BBA treatment").
   2y  "Raise: 4+ {y}, minimum"       shows y>=4, hcp+length_points<=t_jump_raise_points_min-1   sets trump=y
       when  raise_hcp
+  # The three-card raise (2026-12-07): a minimum 1m opener with three of
+  # responder's major and a singleton or void, and nothing else natural
+  # to say, raises rather than rebid 1NT with a singleton or a five-card
+  # minor. Only when no other rebid fits: no six-card minor (rebid it), no
+  # four spades after 1H (1S), no four clubs after 1D (2C), the other
+  # four-card suit a reverse. In practice 1C-1H 1=3=4=5, 1C-1S 3=1=4=5
+  # and 3=4=1=5, 1D-1S 3=4=5=1. Same priority as the four-card raise, so
+  # partner reads 2M as three or more. Off: on 100,000 random deals it
+  # lost on the raiser's contract errors (rebids.notes.md, "Three-card
+  # raise"); kept behind the switch for a later look.
+  2y  "Raise: 3 {y} and a singleton, minimum"   shows y=3, shortest<=1, hcp<=t_band_15_hcp_min-1   sets trump=y
+      when  raise3, y is H | y is S, x is C | x is D
+      when  x<=5
+      when  y is S | S<=3
+      when  x is C | C<=3
   3y  "Jump raise: 4+ {y}, 15-17"    shows y>=4, hcp+length_points>=t_jump_raise_points_min, hcp<=t_band_18_hcp_min-1, hcp<=t_band_17_hcp_min-1 | tp(y)<=t_jump_raise_support_points_max   sets trump=y
       when  y is H | y is S, raise_hcp
   3y  "Jump raise: 4+ {y}, 16+"             shows y>=4, tp(y)>=t_jump_raise_support_points_min   sets trump=y

@@ -2044,6 +2044,41 @@ p-weighted contract errors +127.9 IMPs (+6.40 a board; halves +76.0 /
 (`compare --limit 50`, all scenarios): 3 boards changed, the same
 position, +9.0 (halves agree). The 10k BEN match (21GF-GIB, meanings):
 identical to the base, -1.168 a board both. Adopted.
+## Three-card raise (2026-12-07)
+The question: does a minimum 1m opener raise 1M to 2M with three trumps
+and a singleton? Before this, no rule let him: those hands rebid 1NT
+with the singleton ("Minimum, no fit", the least lie) or rebid a
+five-card minor.
+**The rule** (`tuning.rebids.three_card_raise`): 2M with exactly three,
+a singleton or void, and a minimum (up to 14 HCP, as the 1NT it
+replaces), only when nothing natural fits: no six-card minor, no four
+spades after 1H (1S), no four clubs after 1D (2C). That leaves 1C-1H
+1=3=4=5, 1C-1S 3=1=4=5 and 3=4=1=5, 1D-1S 3=4=5=1 (the other four-card
+suit would be a reverse). It sits at the four-card raise's priority so
+partner reads 2M as three or more; the hand-only `when` keeps the new
+suits and the six-card rebid ahead, and the denial it gives the other
+rebids carries those conditions, so it is sound.
+**The robots raise with four only.** BBA (21GF-DEFAULT,
+`three-raise-*` grids in bcc-worktrees/q3-runs/grid): 1=3=4=5 after 1C-1H
+rebid 1NT 21 of 21, 3=4=5=1 after 1D-1S 1NT 18 of 18; GIB's tree
+"Simple raise -- 4 !M" after 1C-1H, 1C-1S, 1D-1S; Brill `/explain`
+"M >= 4 and hcp <= 14". So the switch is off on the gib, brill and bba
+profiles (the Brill card follows Brill, Rick 2026-11-28).
+**Measured (100,000 random deals, Random_Pavlicek_21GF, EW
+`preempts.vul_one_honour=true`, rbb 374ba1b, against bottom-review
+4efb510), switch on by default:** 154 boards changed (74 even, 80 odd). The raiser's contract errors, p-weighted (default): -15.7
+IMPs (-0.10 a board; halves -23.8 / +8.1, they differ). Taken as doubled
+(p = 1) +81 (halves +4 / +77). Distance from par -34. Most changes are
+1C/1D-1S-2S instead of 1NT (86 boards, -1 p-weighted) and 1m-1H-2H (18,
+-3); the losses are in the competitive rounds that follow (X P 2S: 3H ->
+P, -10). **Not adopted** (adoption rule: no gain, halves disagree): the
+switch stays, off everywhere (`value = false`), so every card bids as
+before, which is also what BBA, GIB and Brill do. The scenario tripwire
+and the BEN match were not run, as the 100k verdict already failed.
+Question for Rick: the textbook raise does not pay here as built. Worth
+another try with responder's follow-ups taught the three-card case (a
+4-3 fit: 3NT with a balanced game hand, no game try on four trumps), or
+leave it?
 
 ## Sources
 
@@ -2161,3 +2196,4 @@ identical to the base, -1.168 a board both. Adopted.
 - Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` and `/bid` of 1S-2D-3C and 1S-2H-3C; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md item 7.
 - The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.
 - Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
+- Three-card raise (2026-12-07): raising partner's major with three and a ruffing value when no other rebid fits is standard practice, not yet cited to a book. BBA grids `three-raise-1C-1H`, `three-raise-1D-1S`, `three-raise-1C-1S` (bcc-worktrees/q3-runs/grid, 21GF-DEFAULT); GIB tree (`gib_tree.py show 1D-P-1S-P`, `1C-P-1H-P`, `1C-P-1S-P`); Brill `/explain` cache; 100k random deals and the BEN match (section above).
