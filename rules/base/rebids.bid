@@ -853,8 +853,10 @@ when asked signoff, !partner.opened
       when  partner.y>=5
       sets  ask=signoff
       priority -2
-  4M  "Game: 6+ {M}, 19+"                     shows M>=6, suit_points>=19
-  4M  "Game: 3+ {M}, 19+"                  shows M>=3, suit_points>=19
+  # Or the Law's compete to four (total-tricks.bid): over their bid 4M is
+  # to play, weak or strong.
+  4M  "Game: 6+ {M}, 19+, or to play on ten trumps"   shows (M>=6, suit_points>=19) | (lott_live(M), lott_four(M))
+  4M  "Game: 3+ {M}, 19+, or to play on ten trumps"   shows (M>=3, suit_points>=19) | (lott_live(M), lott_four(M))
       when  partner.M>=4
 
 # The same question put to responder, by opener's minimum rebid in a
@@ -1274,11 +1276,14 @@ after 1x (*) 2x (*) when they.bid
   P   "Minimum: no game"
       shows (x is H | x is S, hcp+length_points<=15) | (x is C | x is D, tp(x)<=16)
       priority -5
+  # Or the Law's compete to four (total-tricks.bid), read as the game. Not
+  # the three-level compete as the try: admitting it there cost the
+  # acceptances (2026-12-06; total-tricks.notes.md).
   cheapest(x) "Invitation: game try with the fit"
       shows (x is H | x is S, hcp+length_points=16) | (x is C | x is D, tp(x)=17..18)
       sets  trump=x, ask=invite(x)
-  4{x} "Game: 17+ with the fit"
-      shows hcp+length_points>=17
+  4{x} "Game: 17+ with the fit, or to play on ten trumps"
+      shows hcp+length_points>=17 | (lott_live(x), lott_four(x))
       when  x is H | x is S
       sets  trump=x
   # Their suit stopped (Rick, 2026-10-16: no stopper prohibits 3NT).
@@ -1296,8 +1301,9 @@ after 1x (*) 2x (*) when they.bid
 # In a major, opener's own points (Rick, 2026-11-25): 18 HCP plus length
 # where 19 support points stood.
 after 1x (*) 3x (*) when they.bid
-  4{x} "Game: 18+"
-      shows hcp+length_points>=18
+  # Or the Law's compete to four (total-tricks.bid).
+  4{x} "Game: 18+, or to play on ten trumps"
+      shows hcp+length_points>=18 | (lott_live(x), lott_four(x))
       when  x is H | x is S
       sets  trump=x
   5{x} "Game: 19+"
