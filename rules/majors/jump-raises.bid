@@ -24,16 +24,21 @@ module jump-raises "Weak and mixed jump raises of a major"
   param  inv     = major_openings.jump_raise.inv default true
   param  bergen  = bidding_conventions/bergen_raises default false
   param  reverse = bidding_conventions/bergen_raises:reverse default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_mixed_raise_support_hcp_min = tuning.majors.jump_raises.second_call.mixed_raise_support.hcp_min   # 5
+  param  t_weak_jump_raise_6_hcp_max = tuning.majors.jump_raises.second_call.weak_jump_raise_6.hcp_max   # 6
+  param  t_weak_jump_raise_hcp_min = tuning.majors.jump_raises.second_call.weak_jump_raise.hcp_min   # 2
+  param  t_weak_jump_raise_support_points_max = tuning.majors.jump_raises.second_call.weak_jump_raise.support_points_max   # 7
 
 after 1M (P) when !bergen, !reverse, !inv
   3M  "Weak jump raise: four {M}, about 3-6"
-      shows M>=4, tp(M)<=7, hcp<=6, hcp>=2
+      shows M>=4, tp(M)<=t_weak_jump_raise_support_points_max, hcp<=t_weak_jump_raise_6_hcp_max, hcp>=t_weak_jump_raise_hcp_min
       when  weak
       when  M=4 | hcp<=3               # five trumps and a weak hand: 4M (responses.bid)
       sets  trump=M, ask=preemptive_raise(M)
       priority 1
   3M  "Mixed raise: four {M}, 7-10 support points"
-      shows M>=4, tp(M)=7..10, hcp>=5
+      shows M>=4, tp(M)=7..10, hcp>=t_mixed_raise_support_hcp_min
       when  mixed, !weak
       sets  trump=M, ask=mixed_raise(M)
       priority 1                       # the four-card raise, ahead of 2M or a new suit

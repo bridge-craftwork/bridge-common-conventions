@@ -24,6 +24,10 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
   skill  bidding_conventions/two_way_game_tries
   param  two_way = bidding_conventions/two_way_game_tries default false
   param  help    = bidding_conventions/help_suit_game_try default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_help_help_if_support_points_max = tuning.majors.game_tries.help_help_if.support_points_max   # 8
+  param  t_help_help_if_support_points_min = tuning.majors.game_tries.help_help_if.support_points_min   # 7
+  param  t_partner_s_help_points_min = tuning.majors.game_tries.partner_s_help.points_min   # 17
 
 # The invitational range of rebids.bid's 3M, with 14 HCP at least: BBA
 # passes 15 HCP and a singleton opposite a raise (Two-Way_Game_Try).
@@ -170,7 +174,7 @@ when asked help_try(x), rho.last=P
   # middle of the raise (Rick, 2026-11-26): show it. Opener tried in his
   # cheapest suit that needs help, so he may need it here too.
   3y  "No help in {x}, help in {y}: game if that is the suit"
-      shows tp(trump)=7..8, !helps(x), !has(A,x), !has(K,x), x>=3, helps(y)
+      shows tp(trump)=t_help_help_if_support_points_min..t_help_help_if_support_points_max, !helps(x), !has(A,x), !has(K,x), x>=3, helps(y)
       when  y is not trump, y is not x, y is not S           # below 3M
       sets  ask=help_shown(y), forcing=round
       prefer 0 - cheapest_rank(y)
@@ -180,7 +184,7 @@ when asked help_try(x), rho.last=P
 # needed help too, or at the top of the try.
 when asked help_shown(y), rho.last=P
   4{trump} "Partner's help in {y} is what I need: game"
-      shows needs_help(y) | hcp+length_points>=17
+      shows needs_help(y) | hcp+length_points>=t_partner_s_help_points_min
       priority 3
   3{trump} "No help where I need it: sign off"
       priority 2

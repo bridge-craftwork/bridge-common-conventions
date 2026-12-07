@@ -12,34 +12,38 @@ module roudi "Roudi"
   convention  bidding_conventions/roudi
   needs  responder-rebids
   skill  bidding_conventions/roudi
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_total_points_min = tuning.majors.roudi.later.band.total_points_min   # 13
+  param  t_invitational_fit_total_points_min = tuning.majors.roudi.later.invitational_fit.total_points_min   # 11
+  param  t_maximum_hcp_min = tuning.majors.roudi.later.maximum.hcp_min   # 14
 
 after 1m (P) 1M (P) 1N (P) when !tw(m)
   2C  "Roudi: invitational or better, asks for support and strength"   alert
-      shows M>=5 | (H>=4, S>=4), points>=11
+      shows M>=5 | (H>=4, S>=4), points>=t_invitational_fit_total_points_min
       sets  forcing=round, ask=roudi
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 
 # Minimum is 12-13 HCP, maximum 14 (the 1NT rebid's range).
 after 1m (P) 1M (P) 1N (P) 2C (P) when !tw(m)
-  2D  "Minimum, at most two {M}"           alert   shows hcp<=13, M<=2   artificial
-  2H  "Minimum with three {M}"             alert   shows hcp<=13, M=3    artificial
-  2S  "Maximum with three {M}"             alert   shows hcp>=14, M=3    artificial
-  2N  "Maximum, at most two {M}"           alert   shows hcp>=14, M<=2
-  3m  "Maximum with three {M} and five {m}"  alert shows hcp>=14, M=3, m>=5
+  2D  "Minimum, at most two {M}"           alert   shows hcp<=t_maximum_hcp_min-1, M<=2   artificial
+  2H  "Minimum with three {M}"             alert   shows hcp<=t_maximum_hcp_min-1, M=3    artificial
+  2S  "Maximum with three {M}"             alert   shows hcp>=t_maximum_hcp_min, M=3    artificial
+  2N  "Maximum, at most two {M}"           alert   shows hcp>=t_maximum_hcp_min, M<=2
+  3m  "Maximum with three {M} and five {m}"  alert shows hcp>=t_maximum_hcp_min, M=3, m>=5
 
 # Responder. After a minimum: with a fit invite or bid game; without one
 # 2NT invites and 3NT is game. After a maximum: game.
 after 1m (P) 1M (P) 1N (P) 2C (P) 2D (P) when !tw(m)
-  2N  "Invitational, no fit"               shows points=11..12, M<=5   sets ask=nt_invite
-  3M  "Invitational: six {M}"              shows M>=6, points=11..12   sets ask=invite(M)
-  3N  "Game"                               shows points>=13, M<=5
-  4M  "Game: six {M}"                      shows M>=6, points>=13
+  2N  "Invitational, no fit"               shows points=t_invitational_fit_total_points_min..t_band_total_points_min-1, M<=5   sets ask=nt_invite
+  3M  "Invitational: six {M}"              shows M>=6, points=t_invitational_fit_total_points_min..t_band_total_points_min-1   sets ask=invite(M)
+  3N  "Game"                               shows points>=t_band_total_points_min, M<=5
+  4M  "Game: six {M}"                      shows M>=6, points>=t_band_total_points_min
 after 1m (P) 1M (P) 1N (P) 2C (P) 2H (P) when !tw(m)
-  3M  "Invitational, in the fit"           shows M>=5, points=11..12   sets trump=M, ask=invite(M)
-  4M  "Game in the fit"                    shows M>=5, points>=13      sets trump=M
-  2N  "Invitational, four {M}"             shows M=4, points=11..12    sets ask=nt_invite
-  3N  "Game, four {M}"                     shows M=4, points>=13
+  3M  "Invitational, in the fit"           shows M>=5, points=t_invitational_fit_total_points_min..t_band_total_points_min-1   sets trump=M, ask=invite(M)
+  4M  "Game in the fit"                    shows M>=5, points>=t_band_total_points_min      sets trump=M
+  2N  "Invitational, four {M}"             shows M=4, points=t_invitational_fit_total_points_min..t_band_total_points_min-1    sets ask=nt_invite
+  3N  "Game, four {M}"                     shows M=4, points>=t_band_total_points_min
 after 1m (P) 1M (P) 1N (P) 2C (P) 2S (P) | 1m (P) 1M (P) 1N (P) 2C (P) 3m (P) when !tw(m)
   4M  "Game in the fit"                    shows M>=5                  sets trump=M
   3N  "Game, four {M}"                     shows M=4
