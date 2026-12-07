@@ -59,6 +59,8 @@ module strong-openings "2♣ and 2NT openings"
   param  t_positive_hcp_min = tuning.openings.strong.second_call.positive.hcp_min   # 8
   param  t_quantitative_invites_hcp_max = tuning.openings.strong.rebid.quantitative_invites.hcp_max   # 24
   param  t_quantitative_invites_hcp_min = tuning.openings.strong.rebid.quantitative_invites.hcp_min   # 23
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_open_2c_hcp_max_2 = tuning.openings.strong.open_2c.hcp_max   # 23
 
 when opening
   2N  "{two_nt_min}-{two_nt_max} HCP, balanced"
@@ -84,7 +86,7 @@ when opening
       shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=23
       shows (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | (H>=5, S>=5)
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
-      shows !french | hcp<=23
+      shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1
@@ -92,7 +94,7 @@ when opening
       shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=23
       shows (C>=6, quality(C)>=good) | (D>=6, quality(D)>=good) | (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | shape 5-5-x-x
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
-      shows !french | hcp<=23
+      shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1
@@ -102,7 +104,7 @@ when opening
   2C  "Strong 2♣: 23+ declarer points"  alert
       shows hcp>=19, hcp+length_points>=23, !balanced
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
-      shows !french | hcp<=23
+      shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1

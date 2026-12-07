@@ -30,32 +30,36 @@ module bergen "Bergen raises: four-card raises at the three level"
   param  t_bergen_preemptive_raise_support_points_max = tuning.majors.bergen.second_call.bergen_preemptive_raise.support_points_max   # 7
   param  t_try_opposite_constructive_points_max = tuning.majors.bergen.rebid.try_opposite_constructive.points_max   # 16
   param  t_try_opposite_constructive_points_min = tuning.majors.bergen.rebid.try_opposite_constructive.points_min   # 15
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_bergen_constructive_raise_support_points_min = tuning.majors.bergen.second_call.bergen_constructive_raise.support_points_min   # 7
+  param  t_bergen_limit_raise_support_points_max = tuning.majors.bergen.second_call.bergen_limit_raise.support_points_max   # 12
+  param  t_bergen_limit_raise_support_points_min = tuning.majors.bergen.second_call.bergen_limit_raise.support_points_min   # 11
 
 # ── Responder ────────────────────────────────────────────────────────
 after 1M (P) when bergen | reverse
   3C  "Bergen: constructive raise, 4 {M}, 7-10 support points"  alert
-      shows M>=4, tp(M)=7..10, hcp>=t_bergen_constructive_raise_hcp_min
+      shows M>=4, tp(M)=t_bergen_constructive_raise_support_points_min..t_bergen_limit_raise_support_points_min-1, hcp>=t_bergen_constructive_raise_hcp_min
       when  !reverse
       when  M=4 | hcp>=8               # five trumps and 5-7 HCP: the jump to game
       sets  trump=M
       artificial
       priority 1                       # the four-card raise, ahead of 2M or a new suit
   3D  "Bergen: limit raise, 4 {M}, 11-12 support points"  alert
-      shows M>=4, tp(M)=11..12, hcp<=t_bergen_limit_raise_hcp_max
+      shows M>=4, tp(M)=t_bergen_limit_raise_support_points_min..t_bergen_limit_raise_support_points_max, hcp<=t_bergen_limit_raise_hcp_max
       when  !reverse
       when  !passed_hand | (!drury, !drury_r)   # a passed hand's limit raise is Drury's 2♣
       sets  trump=M
       artificial
       priority 1
   3D  "Reverse Bergen: constructive raise, 4 {M}, 7-10 support points"  alert
-      shows M>=4, tp(M)=7..10, hcp>=t_bergen_constructive_raise_hcp_min
+      shows M>=4, tp(M)=t_bergen_constructive_raise_support_points_min..t_bergen_limit_raise_support_points_min-1, hcp>=t_bergen_constructive_raise_hcp_min
       when  reverse
       when  M=4 | hcp>=8
       sets  trump=M
       artificial
       priority 1
   3C  "Reverse Bergen: limit raise, 4 {M}, 11-12 support points"  alert
-      shows M>=4, tp(M)=11..12, hcp<=t_bergen_limit_raise_hcp_max
+      shows M>=4, tp(M)=t_bergen_limit_raise_support_points_min..t_bergen_limit_raise_support_points_max, hcp<=t_bergen_limit_raise_hcp_max
       when  reverse
       when  !passed_hand | (!drury, !drury_r)
       sets  trump=M

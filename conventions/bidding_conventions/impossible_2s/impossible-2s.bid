@@ -18,6 +18,8 @@ module impossible-2s "Impossible 2♠"
   param  five_m = tuning.rebids.impossible_2s.five_card_minor   # false; brill true
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_stopped_support_points_min = tuning.majors.impossible_2s.later.stopped.support_points_min   # 15
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_impossible_good_raise_total_points_min = tuning.majors.impossible_2s.later.impossible_good_raise.total_points_min   # 11
 
 # ── Responder: the good raise ────────────────────────────────────────
 # Our 1NT is 6-10 HCP, so the raise to 3m (9-10 points) is the courtesy
@@ -29,7 +31,7 @@ module impossible-2s "Impossible 2♠"
 # changed nothing (convention score, 2026-10-07).
 after 1H (P) 1N (P) 2m (P)
   2S  "Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points"  alert
-      shows m>=4, H<=2, points>=11
+      shows m>=4, H<=2, points>=t_impossible_good_raise_total_points_min
       # The Brill card (Brill's /explain 2026-12-02: "Impossible 2S, 5+
       # clubs, max"): five or more of the minor.
       shows m>=5 | !five_m

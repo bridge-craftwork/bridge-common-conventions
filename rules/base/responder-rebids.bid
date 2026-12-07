@@ -72,6 +72,8 @@ module responder-rebids "Responder's second call"
   param  t_slam_interest_hcp_min = tuning.rebids.responder.slam_interest.hcp_min   # 7
   param  t_stopper_looking_total_points_min = tuning.rebids.responder.later.stopper_looking.total_points_min   # 12
   param  t_support_slam_interest_support_points_min = tuning.rebids.responder.later.support_slam_interest.support_points_min   # 16
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_preference_weak_raise_support_points_max_2 = tuning.rebids.responder.later.preference_weak_raise.support_points_max   # 7
 
 # ── Opener rebid 1NT (12-14, or above a weak notrump) ───────────────
 # The counts are against opener's shown minimum (a three-point range),
@@ -367,7 +369,7 @@ after 1x (P) 1N (P) 2z (P) when z is not x
   # shows it (Rick, 2026-11-06, bridge-classroom-bug-artifacts #87: "2S
   # or 3S with 5-7 support pts"; 2026-11-07: support points, not HCP).
   2x  "Preference: two {x}, or three with a weak raise (5-7 support points)"
-      shows (x=2, z<=3, hcp<=t_invitational_11_hcp_min-1) | (x=3, tp(x)<=7)
+      shows (x=2, z<=3, hcp<=t_invitational_11_hcp_min-1) | (x=3, tp(x)<=t_preference_weak_raise_support_points_max_2)
       when  x is H | x is S, shown.x.max>=3
       sets  ask=signoff
   # A three-card raise worth more (8+ support points) raises at once
