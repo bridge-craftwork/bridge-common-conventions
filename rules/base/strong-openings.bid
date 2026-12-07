@@ -56,6 +56,7 @@ module strong-openings "2♣ and 2NT openings"
   param  t_bust_fewer_hcp_max = tuning.openings.strong.second_call.bust_fewer.hcp_max   # 2
   param  t_open_2c_hcp_max = tuning.openings.strong.open_2c.hcp_max   # 23
   param  t_open_2c_hcp_max_2 = tuning.openings.strong.open_2c.hcp_max   # 23
+  param  t_kokish_rebid_hcp_max = tuning.openings.kokish.rebid.kokish.hcp_max   # 25: the Kokish relay's 24-25; 2C-2D-3NT starts above it
   param  t_open_2c_hcp_min = tuning.openings.strong.open_2c.hcp_min   # 17
   param  t_positive_hcp_min = tuning.openings.strong.second_call.positive.hcp_min   # 8
   param  t_quantitative_invites_hcp_max = tuning.openings.strong.rebid.quantitative_invites.hcp_max   # 24
@@ -152,7 +153,7 @@ after 2C (P) 2D (P) | 2C (X) 2D (P)
   # Gambling: 85 boards, 59 at 26 and 26 at 27; the relay's 2NT 93 at 25).
   # Without a Gambling 3NT the 26-27 opens 3NT and we never rebid this,
   # but partner's 3NT reads the same (2026-11-07).
-  3N  "26-27 HCP, balanced"   shows balanced, hcp>=26, hcp<=27
+  3N  "26-{three_nt_max} HCP, balanced"   shows balanced, hcp>=t_kokish_rebid_hcp_max+1, hcp<=three_nt_max
       when  kokish
   4N  "Balanced, above the {three_nt_min}-{three_nt_max} 3NT opening"   shows hcp>=three_nt_max+1, balanced
   2H  "5+ hearts"                      shows H>=5
