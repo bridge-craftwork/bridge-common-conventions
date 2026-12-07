@@ -17,6 +17,10 @@ module new-minor-forcing "New Minor Forcing"
   param  xyz = bidding_conventions/xyz default false
   param  mr0 = bidding_conventions/new_minor_forcing:after_minor_rebid default false
   param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid   # false; brill true: Brill plays 1C-1S-2C-2D natural (/explain)
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_maximum_invites_hcp_min = tuning.rebids.new_minor_forcing.later.maximum_invites.hcp_min   # 14
+  param  t_natural_total_points_min = tuning.rebids.new_minor_forcing.later.natural.total_points_min   # 6
+  param  t_new_minor_asks_total_points_min = tuning.rebids.new_minor_forcing.later.new_minor_asks.total_points_min   # 13
 
 # Checkback, Roudi and two-way NMF each replace NMF when the card has
 # both (no PBS card does).
@@ -80,32 +84,32 @@ when answered nmf
 define mr = mr0, !nmf_off
 after 1D (P) 1M (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
   3C  "New Minor Forcing: game forcing, asks for three-card support"  alert
-      shows points>=13, M>=4, M>=5 | D>=3 | !stop(C) | (M is S, !stop(H)), M is S | S<=3   # four spades after 1H: the reverse
+      shows points>=t_new_minor_asks_total_points_min, M>=4, M>=5 | D>=3 | !stop(C) | (M is S, !stop(H)), M is S | S<=3   # four spades after 1H: the reverse
       sets  forcing=game, ask=nmf_gf
       artificial
       priority 1
 after 1C (P) 1M (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: game forcing, asks for three-card support"  alert
-      shows points>=13, M>=4, M>=5 | C>=3 | !stop(D) | (M is S, !stop(H)) | (M is H, !stop(S)), M is S | S<=3   # four spades after 1H: the reverse
+      shows points>=t_new_minor_asks_total_points_min, M>=4, M>=5 | C>=3 | !stop(D) | (M is S, !stop(H)) | (M is H, !stop(S)), M is S | S<=3   # four spades after 1H: the reverse
       sets  forcing=game, ask=nmf_gf
       artificial
       priority 1
 after 1D (P) 1S (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=6, points<=12
+  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 after 1C (P) 1S (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=6, points<=12
+  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 
 # Opener over the non-forcing 2♥: pass, prefer spades, or with a
 # maximum raise hearts or bid 2NT.
 after 1m (P) 1S (P) 2m (P) 2H (P) when mr, m is C | m is D
-  3H  "Four hearts, a maximum: invites"   shows H>=4, hcp>=14
+  3H  "Four hearts, a maximum: invites"   shows H>=4, hcp>=t_maximum_invites_hcp_min
       sets  ask=invite(H)
       priority 2
   2S  "Preference: two or three spades"   shows S>=2, S>=H | H<=2
       priority 2
-  2N  "A maximum, no fit: invites"        shows hcp>=14, H<=3, S<=2
+  2N  "A maximum, no fit: invites"        shows hcp>=t_maximum_invites_hcp_min, H<=3, S<=2
       sets  ask=nt_invite
       priority 2
   P   "Plays 2♥"

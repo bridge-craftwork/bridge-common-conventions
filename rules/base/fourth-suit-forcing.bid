@@ -24,6 +24,10 @@ module fourth-suit-forcing "Fourth suit forcing"
   param  fsf_play  = bidding_conventions/fourth_suit_forcing default false
   param  fsf_round = bidding_conventions/fourth_suit_forcing:one_round default false
   param  fsf_gf    = bidding_conventions/fourth_suit_forcing:game_force default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_fourth_suit_level_total_points_min = tuning.rebids.fourth_suit_forcing.later.fourth_suit_level.total_points_min   # 10
+  param  t_fourth_suit_total_points_min = tuning.rebids.fourth_suit_forcing.later.fourth_suit.total_points_min   # 12
+  param  t_fourth_suit_values_total_points_min = tuning.rebids.fourth_suit_forcing.later.fourth_suit_values.total_points_min   # 13
 
 # Played at all; and whether it forces to game (the card's game_force, or
 # Bridge-Classroom's plain `play` without one_round).
@@ -33,12 +37,12 @@ define fsf_game = fsf_gf | (fsf_play, !fsf_round)
 
 after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y, !tw(x)
   cheapest(w)  "Fourth suit forcing: game values"  alert
-      shows points>=13
+      shows points>=t_fourth_suit_values_total_points_min
       when  fsf_on, fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=game
       artificial
   cheapest(w)  "Fourth suit forcing: 12+"  alert
-      shows points>=12
+      shows points>=t_fourth_suit_total_points_min
       when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=round
       artificial
@@ -49,7 +53,7 @@ after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z
   # 1H-1S-2D-3C, 8+ HCP after a reverse; Brill's 4SF rule set reads it
   # too). Standard practice.
   cheapest(w)  "Fourth suit forcing at the three level: game values"  alert
-      shows points>=13 | (points>=10, partner.hcp.min>=16)
+      shows points>=t_fourth_suit_values_total_points_min | (points>=t_fourth_suit_level_total_points_min, partner.hcp.min>=16)
       when  fsf_on, w is not x, w is not y, w is not z, cheapest_rank(w) >= 15, cheapest_rank(w) <= 17, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=game
       artificial

@@ -104,6 +104,81 @@
 "new_suit.suit_points_max" = { value = 18, min = 15, max = 21, kind = "agreement", desc = "Opener's non-jump new suit (not a reverse): suit points up to" }
 "jump_rebid.suit_points_min" = { value = 16, min = 14, max = 18, kind = "agreement", desc = "Opener's jump rebid of his suit: suit points from" }
 "jump_rebid.suit_points_max" = { value = 18, min = 16, max = 21, kind = "agreement", desc = "Opener's jump rebid of his suit: suit points up to" }
+"opener.invitation.suit_points_max" = { value = 18, kind = "agreement", desc = "3x: Invitation: six or more {x}, 16-18" }
+"opener.invitation.suit_points_min" = { value = 16, kind = "agreement", desc = "3x: Invitation: six or more {x}, 16-18" }
+"opener.later.band.suit_points_max" = { value = 15, kind = "agreement", desc = "2x: Six or more {x}" }
+"opener.later.fit.hcp_max" = { value = 18, kind = "agreement", desc = "2N: 16-18, no fit for {M}" }
+"opener.later.fit.hcp_min" = { value = 16, kind = "agreement", desc = "1N: Minimum, no fit for {M}" }
+"opener.later.fit_minimum.total_points_max" = { value = 14, kind = "agreement", desc = "2N: No fit, minimum, balanced" }
+"opener.later.jump_raise.support_points_max" = { value = 18, kind = "agreement", desc = "3M: Jump raise: 4+ {M}, 16-18" }
+"opener.later.jump_raise.support_points_min" = { value = 16, kind = "agreement", desc = "2M: Raise: 4+ {M}, minimum" }
+"opener.later.stopper.hcp_max" = { value = 19, kind = "agreement", desc = "cheapest(N): 18-19 balanced with a stopper in {y}" }
+"opener.later.stopper_invites.hcp_min" = { value = 17, kind = "agreement", desc = "2N: 17-18 with a stopper in {y}: invites" }
+"opener.later.top_rebid_slam.hcp_min" = { value = 18, kind = "agreement", desc = "3H: Minimum: three-card fit agreed" }
+"opener.rebid.band.hcp_max" = { value = 19, kind = "agreement", desc = "2N: 18-19 HCP, balanced" }
+"opener.rebid.band.hcp_min" = { value = 12, kind = "agreement", desc = "1N: 12-14 HCP, balanced" }
+"opener.rebid.band.total_points_max" = { value = 19, kind = "agreement", desc = "3C: Four or more clubs, five or more diamonds, 13-19" }
+"opener.rebid.band.total_points_min" = { value = 13, kind = "agreement", desc = "2C: Five or more clubs and diamonds, 13-17" }
+"opener.rebid.band_14.hcp_min" = { value = 14, kind = "agreement", desc = "1N: 12-13 HCP, balanced" }
+"opener.rebid.band_15.hcp_min" = { value = 15, kind = "agreement", desc = "3x: Jump rebid: 6+ {x}, 15-18" }
+"opener.rebid.band_17.hcp_min" = { value = 17, kind = "agreement", desc = "3y: Jump raise: 4+ {y}, 15-17" }
+"opener.rebid.band_18.hcp_min" = { value = 18, kind = "agreement", desc = "3y: Jump raise: 4+ {y}, 15-17" }
+"opener.rebid.cue_bid.suit_points_min" = { value = 18, kind = "agreement", desc = "cheapest(y): Cue bid: 18+, forcing to game" }
+"opener.rebid.cue_bid_19.suit_points_min" = { value = 19, kind = "agreement", desc = "2x: Rebids {x}: 5+" }
+"opener.rebid.invitation_try.hcp_min" = { value = 16, kind = "agreement", desc = "3M: Invitation: game try in {M}" }
+"opener.rebid.invitation_try.support_points_min" = { value = 17, kind = "agreement", desc = "3x: Invitation: game try in {x}" }
+"opener.rebid.invitation_try_fit.points_min" = { value = 16, kind = "agreement", desc = "cheapest(x): Invitation: game try with the fit" }
+"opener.rebid.jump.total_points_min" = { value = 16, kind = "agreement", desc = "1S: Four spades, 11-15" }
+"opener.rebid.jump_raise.points_min" = { value = 15, kind = "agreement", desc = "2y: Raise: 4+ {y}, minimum" }
+"opener.rebid.jump_raise.support_points_max" = { value = 18, kind = "agreement", desc = "3y: Jump raise: 4+ {y}, 16-18" }
+"opener.rebid.jump_raise.support_points_min" = { value = 16, kind = "agreement", desc = "2y: Raise: 4+ {y}, minimum" }
+"opener.rebid.jump_rebid.suit_points_min" = { value = 16, kind = "agreement", desc = "2x: Rebids {x}: 6+, minimum" }
+"opener.rebid.raise_extras.support_points_min" = { value = 18, kind = "agreement", desc = "cheapest(z): Raise: three or more {z}" }
+"opener.rebid.reverse_longer.hcp_min" = { value = 19, kind = "agreement", desc = "3x: Jump rebid: 6+ {x}, 15-18" }
+"opener.rebid.reverse_longer.suit_points_min" = { value = 17, kind = "agreement", desc = "2S: Reverse: 4+ spades, longer hearts, 17+" }
+"opener.rebid.reverse_longer.total_points_min" = { value = 19, kind = "agreement", desc = "2H: Reverse: four or more hearts, longer {m}, 19+, forcing to game" }
+"opener.rebid.stopper.hcp_max" = { value = 21, kind = "agreement", desc = "3N: 19-21 with a stopper in {y}" }
+"opener.rebid.stopper.hcp_min" = { value = 13, kind = "agreement", desc = "cheapest(N): 13-16 balanced with a stopper in {y}" }
+"opener.rebid.strong_longer.total_points_min" = { value = 18, kind = "agreement", desc = "3D: Strong: four or more diamonds, longer clubs, 18+, forcing to game" }
+"opener.second_call.band.suit_points_min" = { value = 14, kind = "agreement", desc = "cheapest(S): Five or more spades, 14+" }
+"opener.second_call.rebids.suit_points_min" = { value = 17, kind = "agreement", desc = "cheapest(x): Rebids {x}: six or more, 17+" }
+"opener.second_call.rebids_extras.suit_points_min" = { value = 13, kind = "agreement", desc = "cheapest(x): Rebids {x}: six or more, extras" }
+"opener.second_call.rebids_extras_15.suit_points_min" = { value = 15, kind = "agreement", desc = "cheapest(x): Rebids {x}: six or more, extras" }
+"opener.second_call.reopening_double_short.hcp_min" = { value = 12, kind = "agreement", desc = "X: Reopening double: short in {y}, support for the other suits" }
+"opener.second_call.reopening_double_short_16.hcp_min" = { value = 16, kind = "agreement", desc = "X: Reopening double: short in {y}, support for the other suits" }
+"opener.second_call.stopper.hcp_max" = { value = 19, kind = "agreement", desc = "cheapest(N): 18-19 balanced with a stopper in {y}" }
+"opener.second_call.stopper.hcp_min" = { value = 18, kind = "agreement", desc = "cheapest(N): 18-19 balanced with a stopper in {y}" }
+"checkback.heart_fit.total_points_min" = { value = 13, kind = "agreement", desc = "4H: Game in the heart fit" }
+"checkback.invitational_heart_fit.total_points_min" = { value = 11, kind = "agreement", desc = "3H: Invitational, heart fit" }
+"checkback.later.checkback_invitational_better.total_points_min" = { value = 11, kind = "agreement", desc = "2C: Checkback: invitational or better, asks about the majors" }
+"gazzilli.band.hcp_min" = { value = 21, kind = "agreement", desc = "3M: Invites with six or more {M}: 19-20" }
+"gazzilli.define_gazzilli_strong.hcp_min" = { value = 18, kind = "agreement", desc = "2N: Gazzilli: 16-17, balanced" }
+"gazzilli.gazzilli.hcp_min" = { value = 16, kind = "agreement", desc = "2M: Gazzilli: the natural minimum, four or more clubs" }
+"gazzilli.gazzilli_20.hcp_min" = { value = 20, kind = "agreement", desc = "3N: Gazzilli: 20-21, balanced" }
+"gazzilli.gazzilli_asks.hcp_min" = { value = 8, kind = "agreement", desc = "2D: Gazzilli: 8+, asks" }
+"gazzilli.invites.hcp_min" = { value = 19, kind = "agreement", desc = "3M: Invites with six or more {M}: 19-20" }
+"gazzilli.later.band.total_points_min" = { value = 9, kind = "agreement", desc = "4M: Game in {M}: two or more and 9+" }
+"gazzilli.later.fit.total_points_min" = { value = 10, kind = "agreement", desc = "3N: No fit for {M}, 10+" }
+"gazzilli.later.fit_11.total_points_min" = { value = 11, kind = "agreement", desc = "2N: No fit for {M}, 8-10" }
+"gazzilli.later.gazzilli.hcp_min" = { value = 16, kind = "agreement", desc = "2S: Gazzilli: 16+, four or more spades" }
+"gazzilli.later.opposite_minimum.total_points_min" = { value = 12, kind = "agreement", desc = "4M: Game opposite a minimum: 12+ with two or more {M}" }
+"gazzilli.rebid.band.hcp_min" = { value = 13, kind = "agreement", desc = "3x: Five-five, 13-15: {M} and {x}" }
+"gazzilli.rebid.gazzilli.hcp_max" = { value = 15, kind = "agreement", desc = "2C: Gazzilli: 11-15 with four or more clubs, or any 16+" }
+"ingberman.later.band.total_points_min" = { value = 8, kind = "agreement", desc = "4y: Game" }
+"ingberman.later.band_9.total_points_min" = { value = 9, kind = "agreement", desc = "2N: Ingberman: weak, relay to 3♣" }
+"ingberman.later.fit.hcp_min" = { value = 19, kind = "agreement", desc = "3N: 19+, no fit" }
+"ingberman.later.round.total_points_min" = { value = 6, kind = "agreement", desc = "2y: Five or more {y}, forcing one round" }
+"new_minor_forcing.later.maximum_invites.hcp_min" = { value = 14, kind = "agreement", desc = "3H: Four hearts, a maximum: invites" }
+"new_minor_forcing.later.natural.total_points_min" = { value = 6, kind = "agreement", desc = "2H: Natural: 4+ hearts, 5+ spades, not forcing" }
+"new_minor_forcing.later.new_minor_asks.total_points_min" = { value = 13, kind = "agreement", desc = "3C: New Minor Forcing: game forcing, asks for three-card support" }
+"xyz.later.invitational.total_points_min" = { value = 11, kind = "agreement", desc = "2y: Invitational: five {y}" }
+"xyz.later.invitational_raise.support_points_max" = { value = 12, kind = "agreement", desc = "3z: Invitational raise: four {z}" }
+"xyz.later.invitational_raise.support_points_min" = { value = 11, kind = "agreement", desc = "3z: Invitational raise: four {z}" }
+"xyz.later.xyz_artificial_force.total_points_min" = { value = 13, kind = "agreement", desc = "2D: XYZ: artificial game force" }
+"fourth_suit_forcing.later.fourth_suit.total_points_min" = { value = 12, kind = "agreement", desc = "cheapest(w): Fourth suit forcing: 12+" }
+"fourth_suit_forcing.later.fourth_suit_level.total_points_min" = { value = 10, kind = "agreement", desc = "cheapest(w): Fourth suit forcing at the three level: game values" }
+"fourth_suit_forcing.later.fourth_suit_values.total_points_min" = { value = 13, kind = "agreement", desc = "cheapest(w): Fourth suit forcing: game values" }
+"nmf_after_2nt.later.new_minor_other.total_points_min" = { value = 7, kind = "agreement", desc = "3D: New Minor Forcing: three {M}? four of the other major?" }
 
 [responses]
 "two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
