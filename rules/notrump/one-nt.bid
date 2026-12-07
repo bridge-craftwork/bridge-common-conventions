@@ -194,7 +194,7 @@ after nt1 when !they.bid | systems_on
       shows strength>=game
       priority -5                      # a strong hand never passes 1NT
   P   "No game interest: {signoff} total points"
-      shows strength=signoff | (strength=invite, hcp<=25-partner.hcp.max, C<=4, D<=4, points<=hcp)
+      shows strength=signoff | (strength=invite, hcp<=invite_points-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  style is not bba
       priority -10                     # only if nothing else fits
 
