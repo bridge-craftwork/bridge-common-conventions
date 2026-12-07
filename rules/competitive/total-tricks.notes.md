@@ -411,6 +411,39 @@ Measured (rbb 374ba1b, one binary; base bottom-review ca69937):
 - BEN, 10,000 Pavlicek boards: no board changes (-1.168 IMPs a board,
   as the base). Adopted.
 
+## The free bids read the Law's compete (2026-12-07)
+
+The held-out variant of "Read as opener's game": advancer's free bid
+over a takeout double reads the Law's compete in the suit as well
+(`lott_cheapest`: four cards opposite the double's four), so the doubler
+counts the free bid from four, not five. Rerun on top of the doubler's
+raise of the free bid (takeout-double.notes.md, Rick 2026-12-07), whose
+game rules now bid 4♠ where the variant alone had the doubler stop in
+3♠ with five spades (the largest loss of 2026-12-06: 3 boards, -22).
+
+Rick asked as well for the doubler's count to take its own length
+(2026-12-07). Tried as `doubler_own_five`: the doubler with five counts
+the free bid at its natural five. Not kept: on the 100,000 deals it
+scored +44.9 p-weighted with halves -2.6 / +47.5, which disagree; it
+reached the redouble auctions and the minors (XX 2♥ 2♠: 3♥ -> 4♥ -9 on
+6 boards; 2♦ 2♥: 3♦ -> 4♦ -8 on 2). On branch `lott-free-read`
+(c0bfddc).
+
+Measured (rbb 374ba1b, one binary; base: bottom-review with the
+doubler's raise):
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 128
+  boards change; the acting side's contract errors (p-weighted) +41.6
+  IMPs, halves +4.8 / +36.8, which agree (p = 1 +117; distance from
+  par -57; the other side's contract errors -131, its doubling errors
+  +140). Largest: (1♥) X (2♥) 2♠ (P) 3♠ -> pass +23 on 25 boards
+  (the doubler with four spades), 1♠ 2♦ P: 3♦ -> P +8 on 10.
+- Tripwire, 342 scenarios: 15 of 17,205 auctions change in the first
+  50 boards a scenario, all after a free bid over a takeout double.
+- BEN, 10,000 Pavlicek boards: 12 boards change, -7 IMPs (-1.169 IMPs
+  a board against -1.168).
+- Calls read as a higher rule than chose them, 342 scenarios: 5,660 ->
+  5,645.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -450,3 +483,4 @@ now reads `game_points-1` (the g24 follow-up the coordinator listed): the
 same where game is 25 (matchpoints, IMPs not vulnerable); at IMPs
 vulnerable, where game is 24, the cap falls to 23. Measured in the PR
 (tuning-14-g24-literals).
+- The free bids read the Law's compete (2026-12-07): the readings check of 2026-12-06; Rick's 2026-12-07 instructions (rerun the variant after the doubler's fix); measured on 100,000 random deals, the 342 scenarios and the BEN match.
