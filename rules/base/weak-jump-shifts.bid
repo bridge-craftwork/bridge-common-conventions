@@ -14,6 +14,11 @@ module weak-jump-shifts "Weak jump shifts"
   param  weak2 = bidding_conventions/weak_jump_shifts:two_level default false
   param  weak2_nc = bidding_conventions/weak_jump_shifts:not_in_comp default false
   param  weak3 = bidding_conventions/weak_jump_shifts:three_level default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_maximum_feature_hcp_min = tuning.responses.weak_jump_shift.later.maximum_feature.hcp_min   # 4
+  param  t_new_suit_hcp_min = tuning.responses.weak_jump_shift.rebid.new_suit.hcp_min   # 17
+  param  t_raise_invitational_hcp_min = tuning.responses.weak_jump_shift.rebid.raise_invitational.hcp_min   # 16
+  param  t_rebids_hcp_min = tuning.responses.weak_jump_shift.rebid.rebids.hcp_min   # 18
 
 # Weak jump shifts with no interference: the two-level box, or the
 # "not in competition" box other card formats have (#74). The modules
@@ -30,20 +35,20 @@ after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumpe
   P   "To play: two of {y}"          priority -5
   4y  "Game: 18+ with two or more {y}"           shows y>=2, hcp>=18
       when  y is H | y is S
-  3y  "Raise: 3+ {y}, 16-17, invitational"       shows y>=3, hcp=16..17
+  3y  "Raise: 3+ {y}, 16-17, invitational"       shows y>=3, hcp=t_raise_invitational_hcp_min..t_rebids_hcp_min-1
   2N  "Forcing game try: asks for a feature"     alert
-      shows y>=3, hcp>=16, hcp<=17 | y is C | y is D
+      shows y>=3, hcp>=t_raise_invitational_hcp_min, hcp<=t_rebids_hcp_min-1 | y is C | y is D
       sets  forcing=round, ask=wjs_feature
       artificial
-  3x  "Rebids {x}: seven or more, not forcing"   shows x>=7, y<=1, hcp<=17
+  3x  "Rebids {x}: seven or more, not forcing"   shows x>=7, y<=1, hcp<=t_rebids_hcp_min-1
   # 18-21 with a long minor: rebids.bid's 3NT is off here (the conv-ab
   # run, 2026-10-07: 3NT opposite 2-5 and a misfit rarely makes).
-  3x  "Rebids {x}: six or more, 18+, not forcing"   shows x>=6, y<=1, hcp>=18
+  3x  "Rebids {x}: six or more, 18+, not forcing"   shows x>=6, y<=1, hcp>=t_rebids_hcp_min
       when  x is C | x is D
   4x  "Game in my own major: seven, or six good ones, 18+"
       shows x>=7 | (x>=6, quality(x)>=good), y<=1, hcp>=18
       when  x is H | x is S
-  cheapest(z)  "New suit: 4+ {z}, 17+, forcing"  shows z>=4, hcp>=17, y<=1
+  cheapest(z)  "New suit: 4+ {z}, 17+, forcing"  shows z>=4, hcp>=t_new_suit_hcp_min, y<=1
       when  z is not x, z is not y
       sets  forcing=round
 
@@ -53,7 +58,7 @@ after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumpe
 after 1x (P) 2y (P) 2N (P) when wjs_on, y is not x, two_level_jump(y, x)
   3N  "Maximum: 4-5, two of the top three honours"   shows hcp>=4, quality(y)>=good
   3z  "Maximum: 4-5, a feature in {z}"
-      shows hcp>=4, has(A,z) | has(K,z)
+      shows hcp>=t_maximum_feature_hcp_min, has(A,z) | has(K,z)
       when  z is not y
       prefer 0 - z
   3y  "Minimum: 2-3, or no feature"

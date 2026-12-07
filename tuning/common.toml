@@ -113,6 +113,72 @@
 "single_raise.constructive_2_1" = { value = true, kind = "switch", desc = "On a 2/1 card the single raise with three trumps is constructive (8+ support points)" }
 "over_1s.two_hearts_on_10" = { value = false, kind = "switch", desc = "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough" }
 "soloway.hcp_16" = { value = false, kind = "switch", desc = "Soloway jump shifts: every type has 16+ HCP" }
+"inverted_minors.later.band.hcp_min" = { value = 12, kind = "agreement", desc = "3N: Game values" }
+"inverted_minors.later.band_15.hcp_min" = { value = 15, kind = "agreement", desc = "3N: Game" }
+"inverted_minors.later.heart_stopper.hcp_min" = { value = 10, kind = "agreement", desc = "3N: A heart stopper" }
+"inverted_minors.later.values.hcp_min" = { value = 11, kind = "agreement", desc = "3N: Game values" }
+"inverted_minors.later.values_13.hcp_min" = { value = 13, kind = "agreement", desc = "5C: Game values" }
+"inverted_minors.rebid.extras_shape_heart.hcp_min" = { value = 15, kind = "agreement", desc = "2N: 12-14 balanced" }
+"inverted_minors.rebid.opposite_weak_raise.hcp_min" = { value = 18, kind = "agreement", desc = "3N: Game opposite the weak raise: 18+, balanced" }
+"inverted_minors.rebid.slam_try_extras.hcp_min" = { value = 16, kind = "agreement", desc = "4C: Slam try, extras and a fit" }
+"inverted_minors.rebid.splinter_heart_shortness.hcp_min" = { value = 13, kind = "agreement", desc = "3H: Splinter: heart shortness, four clubs" }
+"inverted_minors.second_call.inverted_raise_major.hcp_min" = { value = 10, kind = "agreement", desc = "2m: Inverted raise: 10+, 4+ {m}, no 4-card major, forcing" }
+"inverted_minors.second_call.weak_raise_major.hcp_min" = { value = 5, kind = "agreement", desc = "3m: Weak raise: 5-9, 5+ {m}, no 4-card major" }
+"second_call.band.hcp_min" = { value = 11, kind = "agreement", desc = "2H: 11+ points, 5+ hearts" }
+"second_call.band.suit_points_min" = { value = 10, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
+"second_call.band.support_points_min" = { value = 11, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
+"second_call.band.total_points_min" = { value = 11, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
+"second_call.band_13.support_points_min" = { value = 13, kind = "agreement", desc = "3H: Limit raise: 11-12 support points, 3+ hearts" }
+"second_call.heart_fit_weak.points_max" = { value = 13, kind = "agreement", desc = "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
+"second_call.invitational_jump_shift.total_points_min" = { value = 10, kind = "agreement", desc = "3C: Invitational jump shift: 10-12 points, 6+ clubs" }
+"second_call.limit_raise_invitational.hcp_min" = { value = 9, kind = "agreement", desc = "2M: Raise: 3+ {M}" }
+"second_call.limit_raise_invitational.support_points_max" = { value = 13, kind = "agreement", desc = "3M: Limit raise: 3+ {M}, invitational" }
+"second_call.limit_raise_major.hcp_min" = { value = 10, kind = "agreement", desc = "3m: Limit raise: 10-12 HCP, 5+ {m}, no 4-card major" }
+"second_call.limit_raise_support.support_points_min" = { value = 10, kind = "agreement", desc = "1N: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
+"second_call.major.total_points_max" = { value = 17, kind = "agreement", desc = "3N: 16-17, balanced, no 4-card major" }
+"second_call.major.total_points_min" = { value = 16, kind = "agreement", desc = "3N: 13-15, balanced, no 4-card major" }
+"second_call.over.hcp_min" = { value = 12, kind = "agreement", desc = "1D: Walsh: 4+ diamonds, no 4-card major unless 12+ HCP" }
+"second_call.over.total_points_min" = { value = 13, kind = "agreement", desc = "2C: Two over one, game forcing: 4+ clubs" }
+"second_call.over_13.hcp_min" = { value = 13, kind = "agreement", desc = "2C: Two over one, game forcing: 4+ clubs" }
+"second_call.preemptive_raise_weak.hcp_min" = { value = 5, kind = "agreement", desc = "4M: Preemptive raise: 5+ {M}, weak" }
+"second_call.raise.support_points_max" = { value = 11, kind = "agreement", desc = "2M: Raise: 3+ {M}" }
+"second_call.raise.support_points_min" = { value = 6, kind = "agreement", desc = "2M: Raise: 3+ {M}" }
+"second_call.raise.tp_m_max" = { value = 14, kind = "agreement", desc = "2M: Raise: 3+ {M}" }
+"second_call.raise_8.support_points_min" = { value = 8, kind = "agreement", desc = "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
+"second_call.strong_jump_shift.hcp_min" = { value = 15, kind = "agreement", desc = "2D: Strong jump shift: 15+, 5+ diamonds" }
+"second_call.weak_jump_shift.hcp_max" = { value = 6, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
+"second_call.weak_jump_shift.hcp_min" = { value = 2, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
+"second_call.weak_jump_shift.length_min" = { value = 7, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
+"transfer_walsh.band.hcp_max" = { value = 14, kind = "agreement", desc = "1N: 12-14 HCP, balanced, not three {M}" }
+"transfer_walsh.band.hcp_min" = { value = 12, kind = "agreement", desc = "1N: 12-14 HCP, balanced, not three {M}" }
+"transfer_walsh.band.suit_points_max" = { value = 18, kind = "agreement", desc = "1S: 4+ spades, not three hearts" }
+"transfer_walsh.band.suit_points_min" = { value = 16, kind = "agreement", desc = "2C: 6+ clubs, minimum, not three {M}" }
+"transfer_walsh.band_18.hcp_min" = { value = 18, kind = "agreement", desc = "2N: 18-19 HCP, balanced, not three {M}" }
+"transfer_walsh.band_19.hcp_max" = { value = 19, kind = "agreement", desc = "2N: 18-19 HCP, balanced, not three {M}" }
+"transfer_walsh.band_21.hcp_max" = { value = 21, kind = "agreement", desc = "3N: 18-21 with six or more clubs, not three {M}" }
+"transfer_walsh.later.band.hcp_max" = { value = 19, kind = "agreement", desc = "2N: 18-19, balanced" }
+"transfer_walsh.later.band.hcp_min" = { value = 18, kind = "agreement", desc = "2N: 18-19, balanced" }
+"transfer_walsh.later.band.support_points_max" = { value = 18, kind = "agreement", desc = "3S: Four spades, 16-18" }
+"transfer_walsh.later.band.support_points_min" = { value = 16, kind = "agreement", desc = "2S: Four spades, minimum" }
+"transfer_walsh.later.band.total_points_min" = { value = 8, kind = "agreement", desc = "2H: Four or more hearts as well, 8-10" }
+"transfer_walsh.later.fit_minimum_reverse.hcp_max" = { value = 18, kind = "agreement", desc = "2N: No fit, minimum reverse" }
+"transfer_walsh.later.force_longer.total_points_min" = { value = 13, kind = "agreement", desc = "2N: Invitational: 11-12" }
+"transfer_walsh.later.invitational.points_max" = { value = 12, kind = "agreement", desc = "3H: Invitational: five or more hearts, 11-12" }
+"transfer_walsh.later.invitational.points_min" = { value = 11, kind = "agreement", desc = "3H: Invitational: five or more hearts, 11-12" }
+"transfer_walsh.later.invitational.total_points_min" = { value = 11, kind = "agreement", desc = "2N: Invitational: 11-12" }
+"transfer_walsh.later.invitational_raise.support_points_max" = { value = 12, kind = "agreement", desc = "3S: Invitational raise: four spades" }
+"transfer_walsh.later.invitational_raise.support_points_min" = { value = 11, kind = "agreement", desc = "3S: Invitational raise: four spades" }
+"transfer_walsh.later.minimum.hcp_max" = { value = 14, kind = "agreement", desc = "1N: Minimum, no four spades" }
+"transfer_walsh.later.minimum.suit_points_max" = { value = 15, kind = "agreement", desc = "2H: Four hearts, minimum" }
+"transfer_walsh.later.weak.length_min" = { value = 6, kind = "agreement", desc = "2H: Weak: six or more hearts" }
+"transfer_walsh.raise.support_points_max" = { value = 18, kind = "agreement", desc = "2M: Raise: four {M}, 16-18" }
+"transfer_walsh.raise.support_points_min" = { value = 16, kind = "agreement", desc = "2M: Raise: four {M}, 16-18" }
+"transfer_walsh.reverse_longer.suit_points_min" = { value = 17, kind = "agreement", desc = "2H: Reverse: 4+ hearts, longer clubs, 17+, not three spades" }
+"transfer_walsh.second_call.transfer_walsh_major.hcp_min" = { value = 12, kind = "agreement", desc = "1D: Transfer: 4+ hearts, 6+ HCP" }
+"weak_jump_shift.later.maximum_feature.hcp_min" = { value = 4, kind = "agreement", desc = "3z: Maximum: 4-5, a feature in {z}" }
+"weak_jump_shift.rebid.new_suit.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(z): New suit: 4+ {z}, 17+, forcing" }
+"weak_jump_shift.rebid.raise_invitational.hcp_min" = { value = 16, kind = "agreement", desc = "3y: Raise: 3+ {y}, 16-17, invitational" }
+"weak_jump_shift.rebid.rebids.hcp_min" = { value = 18, kind = "agreement", desc = "3y: Raise: 3+ {y}, 16-17, invitational" }
 
 [competitive]
 "after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
