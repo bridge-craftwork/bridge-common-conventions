@@ -355,6 +355,52 @@
 "overcalls.two_suited.second_call.natural.points_min" = { value = 7, kind = "agreement", desc = "3S: Natural: five or more spades, 7-10" }
 "overcalls.two_suited.second_call.natural_8.points_min" = { value = 8, kind = "agreement", desc = "2D: Natural: five or more diamonds, 8+" }
 "overcalls.two_suited.second_call.preemptive.hcp_max" = { value = 8, kind = "agreement", desc = "4C: Preemptive: four or more clubs, up to 8" }
+"vs_preempts.direct.balancing.points_min" = { value = 11, kind = "agreement", desc = "cheapest(S): Balancing: five or more spades" }
+"vs_preempts.direct.balancing_9.points_min" = { value = 9, kind = "agreement", desc = "cheapest(S): Balancing: five or more spades" }
+"vs_preempts.direct.band.points_min" = { value = 15, kind = "agreement", desc = "cheapest(D): Five or more diamonds, 15+" }
+"vs_preempts.direct.band_16.points_min" = { value = 16, kind = "agreement", desc = "cheapest(D): Five or more diamonds, 16+" }
+"vs_preempts.direct.band_18.points_min" = { value = 18, kind = "agreement", desc = "cheapest(D): Six or more diamonds, 18+" }
+"vs_preempts.direct.lead_directing_good.hcp_min" = { value = 6, kind = "agreement", desc = "X: Lead-directing: good clubs" }
+"vs_preempts.direct.natural_good_suit.hcp_min" = { value = 5, kind = "agreement", desc = "2D: Natural: five or more diamonds, a good suit" }
+"vs_preempts.direct.overcall.hcp_max" = { value = 17, kind = "agreement", desc = "cheapest(N): 15-17 balanced, {x} stopped, no five-card major" }
+"vs_preempts.direct.overcall.points_min" = { value = 12, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 17+" }
+"vs_preempts.direct.overcall_13.points_min" = { value = 13, kind = "agreement", desc = "4S: Seven or more spades: game" }
+"vs_preempts.direct.overcall_14.points_min" = { value = 14, kind = "agreement", desc = "X: Takeout: 14+, short in hearts" }
+"vs_preempts.direct.preempt_good.hcp_max" = { value = 10, kind = "agreement", desc = "3C: Preempt: seven or more clubs, or a good six" }
+"vs_preempts.direct.preempt_good.hcp_min" = { value = 4, kind = "agreement", desc = "3C: Preempt: seven or more clubs, or a good six" }
+"vs_preempts.direct.preempt_good.length_min" = { value = 6, kind = "agreement", desc = "3C: Preempt: seven or more clubs, or a good six" }
+"vs_preempts.direct.preempt_good_7.length_min" = { value = 7, kind = "agreement", desc = "3C: Preempt: seven or more clubs, or a good six" }
+"vs_preempts.direct.reopening_double_short.hcp_min" = { value = 17, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 17+" }
+"vs_preempts.direct.stopped.hcp_max" = { value = 18, kind = "agreement", desc = "cheapest(N): 16-18 balanced, {x} stopped" }
+"vs_preempts.direct.stopped.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(N): 16-18 balanced, {x} stopped" }
+"vs_preempts.direct.stopped_20.hcp_max" = { value = 20, kind = "agreement", desc = "3N: 17-20 with {x} stopped" }
+"vs_preempts.direct.stopped_21.hcp_max" = { value = 21, kind = "agreement", desc = "3N: 17-21 with {x} stopped" }
+"vs_preempts.direct.strong_jump_overcall.hcp_min" = { value = 15, kind = "agreement", desc = "2D: Natural: five or more diamonds, a good suit" }
+"vs_preempts.later.slow_cue_values.hcp_min" = { value = 13, kind = "agreement", desc = "cheapest(x): Slow cue: game values, four of an unbid major, {x} stopped" }
+"vs_preempts.rebid.band.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(y): Raise: four-card support, 17+" }
+"vs_preempts.second_call.band.points_min" = { value = 11, kind = "agreement", desc = "4S: Game: four or more spades, 11+" }
+"vs_preempts.second_call.band_18.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): Six or more spades, 18+ total points" }
+"vs_preempts.second_call.constructive.hcp_min" = { value = 9, kind = "agreement", desc = "2N: Lebensohl: relay to 3C, weak or game values" }
+"vs_preempts.second_call.cue_bid.points_min" = { value = 13, kind = "agreement", desc = "cheapest(x): Cue bid: 13+, forcing to game" }
+"vs_preempts.second_call.invitational.points_min" = { value = 8, kind = "agreement", desc = "jump(S): Invitational: five or more spades, 8-10" }
+"vs_preempts.second_call.lebensohl_relay_weak.hcp_min" = { value = 13, kind = "agreement", desc = "2N: Lebensohl: relay to 3C, weak or game values" }
+"vs_preempts.second_call.raise_support.points_max" = { value = 11, kind = "agreement", desc = "cheapest(y): Raise: three-card support, 8-11" }
+"overcalls.direct.level_1.hcp_max" = { value = 18, kind = "agreement", desc = "1S: Overcall: five spades, {one_min}-18 total points" }
+"overcalls.direct.level_2.hcp_max" = { value = 10, kind = "agreement", desc = "2D: Weak jump overcall: six diamonds, 4-10" }
+"overcalls.direct.level_2.hcp_min" = { value = 16, kind = "agreement", desc = "2S: Overcall: six spades (11+), or five with 16-18" }
+"overcalls.direct.level_2.length_min" = { value = 6, kind = "agreement", desc = "2D: Weak jump overcall: six diamonds, 4-10" }
+"overcalls.direct.level_2.points_min" = { value = 10, kind = "agreement", desc = "2S: Overcall over their raise: five or more spades" }
+"overcalls.direct.level_2_12.points_min" = { value = 12, kind = "agreement", desc = "2S: Natural: five spades, 12+ total points" }
+"overcalls.direct.level_2_17.hcp_max" = { value = 17, kind = "agreement", desc = "2S: Natural: five spades, 12+ total points" }
+"overcalls.direct.level_2_18.hcp_max" = { value = 18, kind = "agreement", desc = "2C: Overcall: five clubs, {two_min}-18 total points" }
+"overcalls.direct.level_2_4.hcp_min" = { value = 4, kind = "agreement", desc = "2D: Weak jump overcall: six diamonds, 4-10" }
+"overcalls.direct.level_3.hcp_max" = { value = 10, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
+"overcalls.direct.level_3.hcp_min" = { value = 14, kind = "agreement", desc = "3H: Overcall over their raise: five or more hearts" }
+"overcalls.direct.level_3.length_min" = { value = 6, kind = "agreement", desc = "3S: Weak jump over their raise: six spades, 4-10" }
+"overcalls.direct.level_3_4.hcp_min" = { value = 4, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
+"overcalls.direct.level_3_7.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
+"overcalls.direct.takeout.hcp_min" = { value = 12, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
+"overcalls.direct.takeout_15.hcp_min" = { value = 15, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
