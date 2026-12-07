@@ -2044,6 +2044,41 @@ p-weighted contract errors +127.9 IMPs (+6.40 a board; halves +76.0 /
 (`compare --limit 50`, all scenarios): 3 boards changed, the same
 position, +9.0 (halves agree). The 10k BEN match (21GF-GIB, meanings):
 identical to the base, -1.168 a board both. Adopted.
+## Walsh style: 1m-1H-1NT may hide four spades (card setting, 2026-12-07)
+`bidding_conventions/walsh:one_nt_hides_spades` (a treatment of Walsh,
+off by default). With it on and Walsh on, opener's balanced 12-14 rebids
+1NT over 1H even with four spades (`define hides_sp`; the 1S rule's
+`when` steps aside for that hand), so partner reads 1NT as 0-4 spades
+(the denial of 1S carries the `when`), and 1S is an unbalanced hand or
+one outside the 1NT range. With a weak notrump nothing changes.
+Responder finds the 4-4 spade fit through New Minor Forcing: the ask
+also takes four of each major, opener answers 2S with four spades and
+at most two hearts, and responder invites or bids game in spades with
+four (new-minor-forcing.bid). Checkback, two-way NMF and XYZ cards are
+not taught the spade answer yet: on those cards the setting hides the
+fit (question for Rick below).
+**Who plays it.** No stock robot: BBA with Walsh on (Basic-Bridge) bid
+1S with four spades on all 40 balanced 12-14 hands of
+`walsh1n-1C-1H-Basic-Bridge` (4=3=3=3 17, 4=3=2=4 9, 4=2=3=4 6, 4=2=2=5
+8); GIB's tree reads 1C-P-1H-P-1N as 2-3 spades; Brill ranks 1S (priority
+95) above its 1NT (80) and its 1NT denies the natural 1S (`/explain`,
+cache). So the setting is on for no card; the stock cards and the
+default card are unchanged.
+**Default unchanged (checked, rbb 374ba1b against bottom-review
+4efb510):** 100,000 random deals (Random_Pavlicek_21GF, EW
+`preempts.vul_one_honour=true`) and `compare --limit 50` over every
+scenario: no auction changed. bid test passes with the new cases.
+**With the setting on (both sides, Walsh on for both runs, 100,000
+random deals):** 973 boards changed (487 even, 486 odd), nearly all
+1m-1H-1NT instead of 1S (784) and responder's New Minor Forcing ask
+with four of each major. The acting side's p-weighted contract errors
++120.0 IMPs (+0.12 a board; halves +70.8 / +49.2, agree), +129 taken as
+doubled, distance from par +123. BEN match with it on (21GF-GIB):
+BEN_I3ON. So it pays on random deals, but no robot plays it and the
+default card is Rick's to change: off everywhere for now.
+Question for Rick: turn it on for the default card (or a robot card),
+given the gain? (Walsh itself is off on 21GF-DEFAULT's .bbsa; the
+setting needs Walsh on.)
 
 ## Sources
 
@@ -2161,3 +2196,4 @@ identical to the base, -1.168 a board both. Adopted.
 - Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` and `/bid` of 1S-2D-3C and 1S-2H-3C; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md item 7.
 - The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.
 - Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
+- Walsh style 1NT (2026-12-07): Larry Cohen, "Walsh Style" (larryco.com) and Robert S. Todd, "Thinking and Responding: Walsh and Extended Walsh" (advinbridge.com), cited in conventions/bidding_conventions/walsh; whether the 1NT rebid bypasses a four-card spade suit is a partnership agreement, so a card setting. Evidence that the robots do not play it: BBA grid `walsh1n-1C-1H-Basic-Bridge` (bcc-worktrees/q3-runs/grid, 2026-12-07), GIB tree `gib_tree.py show 1C-P-1H-P`, Brill `/explain` cache.

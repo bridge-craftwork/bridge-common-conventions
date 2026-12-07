@@ -21,6 +21,7 @@ module new-minor-forcing "New Minor Forcing"
   param  t_maximum_invites_hcp_min = tuning.rebids.new_minor_forcing.later.maximum_invites.hcp_min   # 14
   param  t_natural_total_points_min = tuning.rebids.new_minor_forcing.later.natural.total_points_min   # 6
   param  t_new_minor_asks_total_points_min = tuning.rebids.new_minor_forcing.later.new_minor_asks.total_points_min   # 13
+  param  w1n_sp = bidding_conventions/walsh:one_nt_hides_spades default false   # 1m-1H-1NT may hold four spades (rebids.bid)
 
 # Checkback, Roudi and two-way NMF each replace NMF when the card has
 # both (no PBS card does).
@@ -31,13 +32,13 @@ module new-minor-forcing "New Minor Forcing"
 # 2NT and 3NT describe: opener's 1NT denies four of responder's major).
 after 1C (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
   2C  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
@@ -49,6 +50,9 @@ when asked nmf
   2H  "Three hearts"                       shows H=3        when partner.H>=4
   2S  "Three spades"                       shows S=3        when partner.S>=4
   2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4
+  # Walsh style (`walsh:one_nt_hides_spades`): 1NT over 1H may hold four
+  # spades, and responder's ask may be four of each major.
+  2S  "Four spades, not three hearts"      shows S>=4, H<=2  when partner.H>=4, w1n_sp
   2N  "No fit, minimum"            shows hcp<=shown.hcp.max-1
       priority -1
   3N  "No fit, maximum"               shows hcp>=shown.hcp.max
@@ -60,8 +64,8 @@ when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
   4H  "Game in the heart fit"              shows points+partner.hcp.min>=25, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
   3H  "Invitational, heart fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows points+partner.hcp.min>=25, S>=5   when partner.S>=3 | S+partner.S.min>=8
-  3S  "Invitational, spade fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, S>=5   when partner.S>=3   sets ask=invite(S)
+  4S  "Game in the spade fit"              shows points+partner.hcp.min>=25, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8
+  3S  "Invitational, spade fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
   3N  "Game, no fit"                       shows points+partner.hcp.min>=25, H+partner.H.min<=7, S+partner.S.min<=7
   2N  "Invitational, no fit"               shows points+partner.hcp.min>=23, points+partner.hcp.min<=24   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N

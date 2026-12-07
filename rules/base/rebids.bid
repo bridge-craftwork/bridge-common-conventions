@@ -96,6 +96,7 @@ module rebids "Opener's rebid"
   param  t_stopper_invites_hcp_min = tuning.rebids.opener.later.stopper_invites.hcp_min   # 17
   param  t_strong_longer_total_points_min = tuning.rebids.opener.rebid.strong_longer.total_points_min   # 18
   param  t_top_rebid_slam_hcp_min = tuning.rebids.opener.later.top_rebid_slam.hcp_min   # 18
+  param  w1n_sp = bidding_conventions/walsh:one_nt_hides_spades default false   # 1m-1H-1NT may hold four spades
 
 # A notrump jump reaches 3NT at most: the last bid is below 2NT, so the
 # cheapest notrump bid is 2NT or lower. In a suit's terms: the cheapest
@@ -110,6 +111,14 @@ define nt_jump_to_game = cheapest_rank(S) <= 13 | partner.last=2S | rho.last=2S
 # and responder that read the response as a suit stand aside there
 # (transfer-walsh.bid has the auction instead). Used across base/.
 define tw(x) = twalsh, x is C
+
+# Walsh style, `bidding_conventions/walsh:one_nt_hides_spades` (off by
+# default; 2026-12-07): after 1m-1H a balanced 12-14 rebids 1NT with four
+# spades, so 1S is an unbalanced hand or one outside the 1NT range. Only
+# with a strong notrump (the 12-14 rebid). Partner reads 1NT as 0-4
+# spades by the denial of 1S, whose `when` carries this; New Minor
+# Forcing finds the 4-4 fit (new-minor-forcing.bid).
+define hides_sp = w1n_sp, walsh, !weak_nt, balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1
 
 # Opener's rebid after 1M-2x in a 2/1 game force, by the card's style
 # (`major_openings.two_over_one.rebid_style`; Vic Quiros, ACBL Bridge
@@ -237,6 +246,7 @@ after 1C (P) 1D (P) when !tw(C)
 after 1C (P) 1H (P) when !tw(C)
   1S  "4+ spades, up to {ns_max}"                shows S>=4, suit_points<=ns_max
       shows H<=3                           # four hearts: raise first (shown: GIB 3- hearts, Rick 2026-11-25)
+      when  !hides_sp                      # Walsh style: balanced 12-14 rebids 1NT
       priority 2                           # four spades: 1S before 1NT
   2D  "Reverse: 4+ diamonds, longer clubs, {rev}+"  shows D>=4, C>D, suit_points>=rev  sets forcing=round
       denies H>=4
@@ -259,6 +269,7 @@ after 1C (P) 1S (P) when !tw(C)
 after 1D (P) 1H (P)
   1S  "4+ spades, up to {ns_max}"                shows S>=4, suit_points<=ns_max
       shows H<=3                           # four hearts: raise first (shown: GIB 3- hearts, Rick 2026-11-25)
+      when  !hides_sp                      # Walsh style: balanced 12-14 rebids 1NT
       priority 2                           # four spades: 1S before 1NT
   1N  "12-14 HCP, balanced"                shows balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1, H<=3
       when  !nt1213, !weak_nt     # Rick: balanced rebids 1NT, not 2C
