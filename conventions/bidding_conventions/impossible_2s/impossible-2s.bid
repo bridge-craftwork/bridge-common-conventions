@@ -15,7 +15,11 @@ module impossible-2s "Impossible 2♠"
   convention  bidding_conventions/impossible_2s
   needs  responder-rebids
   skill  bidding_conventions/impossible_2s
-  param  system = general.system   # `brill`: five of the minor (below)
+  param  five_m = tuning.rebids.impossible_2s.five_card_minor   # false; brill true
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_stopped_support_points_min = tuning.majors.impossible_2s.later.stopped.support_points_min   # 15
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_impossible_good_raise_total_points_min = tuning.majors.impossible_2s.later.impossible_good_raise.total_points_min   # 11
 
 # ── Responder: the good raise ────────────────────────────────────────
 # Our 1NT is 6-10 HCP, so the raise to 3m (9-10 points) is the courtesy
@@ -26,11 +30,11 @@ module impossible-2s "Impossible 2♠"
 # description and took every hand, so switching the convention off
 # changed nothing (convention score, 2026-10-07).
 after 1H (P) 1N (P) 2m (P)
-  2S  "Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points"  alert
-      shows m>=4, H<=2, points>=11
+  2S  "Impossible 2♠: good raise of {m}, 4+ {m}, {t_impossible_good_raise_total_points_min}+ points"  alert
+      shows m>=4, H<=2, points>=t_impossible_good_raise_total_points_min
       # The Brill card (Brill's /explain 2026-12-02: "Impossible 2S, 5+
       # clubs, max"): five or more of the minor.
-      shows m>=5 | system is not brill
+      shows m>=5 | !five_m
       sets  trump=m, forcing=round
       artificial
       priority 1
@@ -44,33 +48,33 @@ after 1H (P) 1N (P) 2m (P)
 # of the minor. With a minimum he signs off in three of the minor.
 after 1H (P) 1N (P) 2C (P) 2S (P)
   3C  "Minimum: no game opposite the good raise"
-      shows tp(C)<=14
+      shows tp(C)<=t_stopped_support_points_min-1
       sets  ask=signoff
-  3N  "Game: 15+, spades and diamonds stopped"
-      shows tp(C)>=15, stop(S), stop(D)
+  3N  "Game: {t_stopped_support_points_min}+, spades and diamonds stopped"
+      shows tp(C)>=t_stopped_support_points_min, stop(S), stop(D)
   3D  "Diamond stopper, not spades: looking for 3NT"
-      shows tp(C)>=15, stop(D), !stop(S)
+      shows tp(C)>=t_stopped_support_points_min, stop(D), !stop(S)
       sets  ask=stoppers, ladder=stopper, forcing=game
   3S  "Spade stopper, not diamonds: looking for 3NT"
-      shows tp(C)>=15, stop(S), !stop(D)
+      shows tp(C)>=t_stopped_support_points_min, stop(S), !stop(D)
       sets  ask=stoppers, ladder=stopper, forcing=game
-  5C  "Game in clubs: 15+, neither suit stopped"
-      shows tp(C)>=15
+  5C  "Game in clubs: {t_stopped_support_points_min}+, neither suit stopped"
+      shows tp(C)>=t_stopped_support_points_min
       priority -1
 after 1H (P) 1N (P) 2D (P) 2S (P)
   3D  "Minimum: no game opposite the good raise"
-      shows tp(D)<=14
+      shows tp(D)<=t_stopped_support_points_min-1
       sets  ask=signoff
-  3N  "Game: 15+, spades and clubs stopped"
-      shows tp(D)>=15, stop(S), stop(C)
+  3N  "Game: {t_stopped_support_points_min}+, spades and clubs stopped"
+      shows tp(D)>=t_stopped_support_points_min, stop(S), stop(C)
   3C  "Club stopper, not spades: looking for 3NT"
-      shows tp(D)>=15, stop(C), !stop(S)
+      shows tp(D)>=t_stopped_support_points_min, stop(C), !stop(S)
       sets  ask=stoppers, ladder=stopper, forcing=game
   3S  "Spade stopper, not clubs: looking for 3NT"
-      shows tp(D)>=15, stop(S), !stop(C)
+      shows tp(D)>=t_stopped_support_points_min, stop(S), !stop(C)
       sets  ask=stoppers, ladder=stopper, forcing=game
-  5D  "Game in diamonds: 15+, neither suit stopped"
-      shows tp(D)>=15
+  5D  "Game in diamonds: {t_stopped_support_points_min}+, neither suit stopped"
+      shows tp(D)>=t_stopped_support_points_min
       priority -1
 
 # ── Responder after opener's minimum ─────────────────────────────────

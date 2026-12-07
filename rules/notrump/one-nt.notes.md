@@ -794,6 +794,45 @@ rule answers partner's 1NT overcall (1x 1N P 2N -> P, +104 of it).
 
 Six or more spades, game values, no slam interest, on cards that transfer. With Texas the transfer wins by priority, so the rule bids only on a card without Texas or when Texas cannot be used. 4♥ natural was not added: it would collide with Texas.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (opener accepts the invitation in a known 5-3 fit).
+
+
+## Game at 24 vulnerable at IMPs (Rick, 2026-12-06)
+
+**Decided (Rick, 2026-12-06):** "yes 24 HCP is enough for a vul game at
+imps. some of our NT decisions are based on 5- and 6-card suits. the
+live sims may be the final answer here". The pack plays the g24 variant
+of the game-threshold study (rusty-bidding-bot
+docs/reviews/2026-12-06-game-thresholds-ab.md): `tuning
+valuation.game_points.imps_vul = 24`; invitations (`invite_points`),
+matchpoints and non-vulnerable stay at 25.
+
+Here that makes 1NT-3NT on 9 opposite 15-17 vulnerable at IMPs (was
+2NT), and opener accepts 1NT-2NT with 16. The invitation is left with
+the single point 8 (24 - 16 at the top, the invitation floor 25 - 17 at
+the bottom), and a flat 8 still passes ("The invitation's bottom
+point"), so vulnerable at IMPs 2NT is mostly 7 with tens.
+
+**What the threshold counts.** Not HCP: the strength bands compare
+`points`, HCP plus ½ a ten plus 1 a card beyond four (a five-card suit
++1, a six-card suit +2; `valuation.nt_length_points` 4 quarters, 0 on
+the BBA profile), against partner's shown range (for the 1NT opening its
+HCP, 15-17). So "24" is 24 combined with the bidder's own length counted
+and partner's not, which is what Rick's remark describes: a 5-3-3-2 8
+bids 3NT vulnerable over 1NT. The notrump rebid counts
+(`nt_rebid_*`, responder-rebids.bid) count the same way, `points +
+partner.hcp.min`. Whether 24 with length points is too low a game (24
+HCP flat is what Rick named) is for the live sims; not changed here.
+
+**Ruled (Rick, 2026-12-07): keep total points** for now, as a short-term
+answer. Simulation should settle it, and a game valuation primitive
+(Phase C) should improve the count later. His examples of what a flat
+length count gets wrong: a suit like 65432 may not earn its length
+points, and 9s and 8s together with higher cards may be worth something.
+(Not ruled: the 8-point vulnerable 2NT invitation is unchanged meanwhile.)
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -851,3 +890,6 @@ Six or more spades, game values, no slam interest, on cards that transfer. With 
 - BEN checkpoint 2026-12-02 (early-diffs, notrump-base:163) and the 100k random A/B above (bcc-worktrees/ben-early-runs/B-diff.txt): the invitation's bottom point.
 
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- **Rick, 2026-12-07**: keep total points for the game bands, short term; simulation and a Phase C valuation primitive to settle it (relayed by the measurement session).
+- **Rick, 2026-12-06**: game at 24 vulnerable at IMPs (quoted in "Game at 24 vulnerable at IMPs"); measured in rusty-bidding-bot docs/reviews/2026-12-06-game-thresholds-ab.md (100k random deals at IMPs, the BEN check, real-play rescoring).

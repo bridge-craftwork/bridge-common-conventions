@@ -276,6 +276,141 @@ compete. Before this ruling the file did not read the scoring.
   IMP daily of 2026-10-16 (board 2), not an MP event. Under this ruling
   it still passes there: unfavourable at IMPs is both hedges.
 
+## Read as the raise (2026-12-06)
+
+The Law's compete is a fallback (priority -4), so when its call is also
+a constructive raise, partner reads it by the raise, whose floor (7 or 8
+total points) the 5-7 HCP compete misses. The readings check
+(rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md,
+family 1; Rick 2026-12-06 approved its recommendations) counted 667
+such positions. A raise in competition on 5+ HCP and the Law's trumps
+is normal bridge, so the readers admit the compete rather than the
+compete being withheld: `lott_two`, `lott_three` and `lott_four` here
+are what each level's compete shows, and these raises take them as an
+alternative floor:
+
+- advances.bid, the raise to two over RHO's double or one-level bid
+  (two contexts) and over RHO's two-level bid;
+- advances.bid, the raise to three over RHO's two-level bid, only for
+  5-6 total points: a 7-point four-card hand raises to two, as it did;
+- after-interference.bid, opener's partner's raise over their overcall,
+  the two-level and the three-level copies;
+- weak-two-responses.bid, 4M over their bid: 18+ or ten trumps, to play.
+
+Because the raise outranks the compete, these hands are now bid by the
+raise, the same call. Two first versions changed the bidding and were
+narrowed: the raise to three took every Law hand with four trumps, so
+7-point hands jumped instead of raising to two (83 boards on the
+100,000); and `lott_three` took the unfavourable hedge (eight trumps
+counted at matchpoints) while two of the suit was still there, where
+the Law itself competes at two. `lott_three` takes the hedge only from
+rank 15 (the three level); total-tricks.bid's own 3x hedge rule reads
+`cheapest_rank(x) >= 11`, which holds at the two level too, and loses
+there only on descriptiveness (fixed the same day: "The hedge rule's
+rank" below).
+
+Not covered: the compete read as opener's game or invitation
+(rebids.bid, 4M "19+", 4x "18+" after a jump raise, the 3x try) and as
+advancer's free bid over a takeout double (takeout-double.bid), about
+1,100 positions on the scenarios (the games since: "Read as opener's
+game" below); and Law hands above the raise's top.
+
+Measured (rbb tuning-minlen ab445a9, one binary; base bottom-review
+fe5c7ef):
+- calls read as a higher rule than chose them, the Law's competes read
+  by these raises: 342 scenarios 948 -> 120; all the Law's competes
+  2,627 -> 1,801; 100,000 random deals 898 -> 129 by these raises,
+  2,232 -> 1,463 in all.
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 2
+  boards change, the acting side's contract errors -0.0 IMPs (a reading
+  change only).
+- Tripwire, 342 scenarios: 0 of 17,155 auctions change in the first 50
+  boards a scenario (4 of 171,133 in all).
+- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings, the answer cache):
+  no board changes (-1.172 IMPs a board, as the base). Adopted.
+
+## The hedge rule's rank (2026-12-06)
+
+The 3x rule for the unfavourable matchpoint hedge (eight counted trumps
+in a major) read `cheapest_rank(x) >= 11`, with the comment "only when
+two of the suit is gone". `cheapest_rank` is level x 5 + C0 D1 H2 S3
+(`rbb bid terms`), so 2H is 12 and 2S 13: the test held at the two level
+too, where the Law competes at two. Rick's ruling of 2026-11-28 (303b813,
+kept by c38ce75) is about 3M once 2M is gone, so 11 was a slip; the rule
+now reads 15 (the three level), as `lott_three` does. Where 2x is not
+available to the Law (they are not competing) the rule jumped to 3M:
+1♣ X 1♦ 1♥ P, the doubler with K642.KJ83.AQ84.6 at unfavourable bid 3♥.
+
+Measured (rbb ab445a9, one binary; base bottom-review d0d237e):
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 7
+  boards change; the acting side's contract errors (p-weighted) +2.6
+  IMPs, halves +2.6 / +0.0 (the odd half's 2 boards are even); p = 1
+  +9. Five of the seven are the doubler's 3♥ after partner's free 1♥,
+  which now passes.
+- Tripwire, 342 scenarios: 1 of 17,155 auctions changes in the first 50
+  boards a scenario (4 of 171,133 in all).
+- BEN, 10,000 Pavlicek boards: no board changes (-1.172 IMPs a board).
+  Adopted.
+
+**Open, since closed:** the doubler had no raise of partner's free bid
+over their bid (1♣ X 1♦ 1♥ P: advances.bid's "No further bid"), so with
+four trumps and a sound double he passed where 2♥ is the normal call.
+Rick ruled the raise in (2026-12-07; takeout-double.notes.md, "The
+doubler raises advancer's free bid"): K642.KJ83.AQ84.6 now bids 2♥.
+
+## Read as opener's game (2026-12-06)
+
+The leftovers of "Read as the raise": the Law's competes were still read
+as opener's game or game try and as advancer's free bid over a takeout
+double, 1,116 positions on the 342 scenarios (804 on the 100,000 random
+deals): rebids.bid's 4M "6+, 19+" and "3+, 19+" after partner signs off
+(246), 4x "18+" after a jump raise over their call (184), the try and
+4M "17+" after a raise over their call (190, 13), the 3x invitation
+after a signoff (114), and takeout-double.bid's free bids (225).
+
+**Adopted: opener's game.** Those 4M/4x calls read `lott_four` as an
+alternative, "or to play on ten trumps", under `lott_live(x)`: the Law's
+rules' own conditions (they have bid and are still bidding, our side
+has not bid game, partner has three, the double's bonus known either
+way). Without that guard the reader bid what the Law does not: in
+1♠ P 2♠ 3♥ the Law is silent while the double's bonus may apply (an
+open question above, the opening side's miscount), and the reader took
+KQJ9854.9.J.K932 to 4♠.
+
+**Held out, with the evidence:**
+- **The game tries** (the cheapest 3x after a raise over their call, and
+  the 3x invitation after a signoff). Admitting the Law's three-level
+  compete into the try's reading makes the try ambiguous, and partner's
+  answers to it changed: 1♦ X 1N 2♠ P 3♠ P, accepted with 4♠ before,
+  declined after (13 boards, -46 IMPs). The call is both the try and the
+  compete in this system; separating them (a maximal double, or 2NT as
+  the try in competition) is a system question for Rick.
+- **The free bids over a takeout double** (four cards opposite the
+  double's four). Read honestly, the doubler counts one trump fewer and
+  stops competing a level lower: (1♥) X (2♥) 2♠ (P) 3♠ becomes a pass.
+  On the 100,000 deals (games and free bids, without the tries) 137
+  boards change: the acting side's contract errors +25.6 IMPs
+  p-weighted, halves -14.2 / +39.9, which disagree (p = 1: +102, halves
+  +15 / +87); the largest loss, the doubler's 3♠ for 4♠ with five
+  spades (3 boards, -22). Not adopted under the adoption rule.
+- With the tries as well, 174 boards change: -7.8 IMPs p-weighted
+  (halves -19.0 / +11.2), p = 1 +82; BEN 21 IMPs worse.
+
+Measured (rbb 374ba1b, one binary; base bottom-review ca69937):
+- calls read as a higher rule than chose them, the Law's competes:
+  342 scenarios 1,801 -> 1,358 (by rebids.bid 793 -> 350; all calls
+  57,572 -> 57,126); 100,000 random deals 1,463 -> 1,202 (rebids.bid
+  528 -> 267). With the free bids and the tries as well it would be
+  1,801 -> 874.
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 5
+  boards change, the acting side's contract errors +3.0 IMPs, halves
+  +3.0 / +0.0 (the odd half's one board is even).
+- Tripwire, 342 scenarios: 4 of 17,155 auctions change in the first
+  50 boards a scenario (31 of 171,133 in all), penalty doubles later in
+  the auction.
+- BEN, 10,000 Pavlicek boards: no board changes (-1.168 IMPs a board,
+  as the base). Adopted.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -304,3 +439,14 @@ compete. Before this ruling the file did not read the scoring.
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - No hedge at the three level in a major (2026-11-28): Rick's ruling; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`).
 - The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1, the Law's competes read as constructive raises), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
+- The hedge rule's rank (2026-12-06): the rank encoding from `rbb bid terms`; the intent from Rick's ruling of 2026-11-28 and the rule's own comment; measured on 100,000 random deals, the 342 scenarios and the BEN match.
+- Read as opener's game (2026-12-06): the same readings check and Rick's approval (BIDDING-MODEL 3.6: the Law's competes are normal bidding, so readers admit them); measured on 100,000 random deals, the 342 scenarios and the BEN match, with the held-out variants' figures.
+
+## The cap reads game_points (2026-12-06)
+
+The "not clearly our hand" cap on the LoTT bids, `hcp+partner.hcp.min<=24`,
+now reads `game_points-1` (the g24 follow-up the coordinator listed): the
+same where game is 25 (matchpoints, IMPs not vulnerable); at IMPs
+vulnerable, where game is 24, the cap falls to 23. Measured in the PR
+(tuning-14-g24-literals).

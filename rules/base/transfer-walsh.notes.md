@@ -75,6 +75,10 @@ opposite three) count HCP plus length, 11-12 and 13+ as before, the
 ladder of his 2M (8-10 points). Opener's raises (four opposite four) keep
 support points.
 
+## Phase A: card fields read (2026-12-05)
+
+The responses' 6 HCP floor reads `general.min_hcp_respond`.
+
 ## Sources
 
 - **Wikipedia, "Transfer Walsh"** (https://en.wikipedia.org/wiki/Transfer_Walsh):

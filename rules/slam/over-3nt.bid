@@ -18,7 +18,9 @@ module over-3nt "Slam after partner's 3NT"
   param  q4n   = bidding_conventions/quantitative_4nt default true
   param  tu    = bidding_conventions/texas:two_under default false
   param  o23   = bidding_conventions/jacoby_transfers:over_2c_3nt default true
-  param  system = general.system   # `brill`: Gerber here instead (gerber.bid)
+  param  gerber3n = tuning.slam.after_2c_3nt.gerber   # false; brill true: Gerber here instead (gerber.bid)
+  param  gambling = bidding_conventions/gambling_3nt default false
+  param  three_nt_min = notrump.three_nt.range_min default 25   # the 3NT opening (strong-openings.bid)
 
 # After 2♣–2♦–3NT (24+ shown, opener's second bid) Texas uses 4♦/4♥, or
 # 4♣/4♦ for 2-under (texas-transfers.bid): the tries and natural bids
@@ -27,6 +29,7 @@ module over-3nt "Slam after partner's 3NT"
 # default on, Rick 2026-11-07); off, 4♦ and 4♥ are natural.
 define big_3n = partner.hcp.min>=24, partner.bids>=2
 define texas_3n = big_3n, o23
+define opened_3n = partner.opened, partner.bids<=1
 
 when partner.last=3N, !they.bid, we.trump is none
   # Without Texas over 2♣–2♦–3NT, a six-card major goes to game
@@ -43,7 +46,7 @@ when partner.last=3N, !they.bid, we.trump is none
       shows hcp + partner.hcp.min >= 34
       priority -10
   4N  "Quantitative: invites 6NT"
-      when  q4n                            # the card plays a quantitative 4NT
+      when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
       shows hcp + partner.hcp.min >= 32, hcp + partner.hcp.max <= 35
       sets  ask=quant
       priority -10
@@ -72,12 +75,21 @@ when partner.last=3N, !they.bid, we.trump is none
       when  !(texas_3n, texas_2nt, !tu)
       priority -10
 
+# Over the 3NT opening (25-27): 6NT with 6+ HCP, no quantitative 4NT
+# (Rick, 2026-12-07: opener would accept every invitation, so responder
+# bids the slam). Counted on the card's range: 31 between the hands at
+# opener's minimum. Off on a Gambling 3NT card.
+after 3N (P) when !gambling
+  6N  "Small slam: 6+ HCP opposite the 3NT opening"
+      shows hcp + three_nt_min >= 31
+      priority -5
+
 # The same after their overcall of our 2♣ (2♣ (2♥) P (P) 3NT, 2♣ P 2♦
 # (2♥) 3NT), where the block above stops at `!they.bid`. 4♣ is not a
 # jump over 3NT, so it is the club slam try, not Gerber (Rick,
 # 2026-10-31: Gerber needs a jump; without one 4♣ is a slam try).
 # Texas is off after interference, so the tries do not give way to it.
-after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when they.bid, system is not brill
+after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when they.bid, !gerber3n
   6N  "Small slam"
       shows hcp + partner.hcp.min >= 34
       priority -10
@@ -109,7 +121,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y
       shows points + partner.points.min >= 33, !shortest<=1
       priority 1
   4N  "Quantitative: invites 6NT"
-      when  q4n                            # the card plays a quantitative 4NT
+      when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
       shows points + partner.points.min >= 31, points + partner.points.max <= 36, !shortest<=1
       when  no_ask                         # with Blackwood or RKCB, keycard in the last suit (Rick, 2026-10-03)
       sets  ask=quant
@@ -119,7 +131,7 @@ after 1x (P) 1y (P) 1z (P)
       shows points + partner.points.min >= 33, !shortest<=1
       priority 1
   4N  "Quantitative: invites 6NT"
-      when  q4n                            # the card plays a quantitative 4NT
+      when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
       shows points + partner.points.min >= 31, points + partner.points.max <= 36, !shortest<=1
       when  no_ask                         # with Blackwood or RKCB, keycard in the last suit (Rick, 2026-10-03)
       sets  ask=quant
@@ -129,7 +141,7 @@ after 1x (P) 2y (P) 2z (P) when z is not x, z is not y
       shows points + partner.points.min >= 33, !shortest<=1
       priority 1
   4N  "Quantitative: invites 6NT"
-      when  q4n                            # the card plays a quantitative 4NT
+      when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
       shows points + partner.points.min >= 31, points + partner.points.max <= 36, !shortest<=1
       when  no_ask                         # with Blackwood or RKCB, keycard in the last suit (Rick, 2026-10-03)
       sets  ask=quant
@@ -147,7 +159,7 @@ after 1y (P) 2x (P) 2z (P) 3N (P) when x is not y, we.gf
       shows hcp + partner.hcp.min >= 33
       priority 1
   4N  "Quantitative: invites 6NT"
-      when  q4n                            # the card plays a quantitative 4NT
+      when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
       shows hcp + partner.hcp.min >= 31, hcp + partner.hcp.min <= 32
       sets  ask=quant
       priority 1

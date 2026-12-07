@@ -25,28 +25,34 @@ module meckwell "Meckwell over their 1NT"
   skill  competitive_bidding/meckwell
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_meckwell_both_minors_points_min = tuning.competitive.meckwell.direct.meckwell_both_minors.points_min   # 8
+  param  t_meckwell_long_minor_points_min = tuning.competitive.meckwell.direct.meckwell_long_minor.points_min   # 12
+  param  t_meckwell_major_hcp_max = tuning.competitive.meckwell.direct.meckwell_major.hcp_max   # 17
+  param  t_meckwell_major_points_min = tuning.competitive.meckwell.direct.meckwell_major.points_min   # 10
+  param  t_natural_good_points_min = tuning.competitive.meckwell.direct.natural_good.points_min   # 11
 
 after (1N) | (1N) P (P) when def is competitive_bidding/meckwell
   X   "Meckwell: a long minor, or both majors"   alert
-      shows ((C>=6 | D>=6), second_longest<=3, hcp+length_points>=12) | (H>=4, S>=4, H+S>=9, hcp+length_points>=10)
-      shows hcp<=17
+      shows ((C>=6 | D>=6), second_longest<=3, hcp+length_points>=t_meckwell_long_minor_points_min) | (H>=4, S>=4, H+S>=9, hcp+length_points>=t_meckwell_major_points_min)
+      shows hcp<=t_meckwell_major_hcp_max
       sets  ask=meck_one
   2C  "Meckwell: clubs and a major"              alert
       shows (C>=5, (H>=4 | S>=4)) | (C>=4, (H>=5 | S>=5))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_meckwell_major_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_pc(C)
   2D  "Meckwell: diamonds and a major"           alert
       shows (D>=5, (H>=4 | S>=4)) | (D>=4, (H>=5 | S>=5))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_meckwell_major_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_pc(D)
   2H  "Natural: six or more hearts, or a good five"
-      shows H>=6 | (H>=5, quality(H)>=good, C<=3, D<=3), S<=3, hcp+length_points>=11, hcp<=17
+      shows H>=6 | (H>=5, quality(H)>=good, C<=3, D<=3), S<=3, hcp+length_points>=t_natural_good_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_one(H)
   2S  "Natural: six or more spades, or a good five"
-      shows S>=6 | (S>=5, quality(S)>=good, C<=3, D<=3), H<=3, hcp+length_points>=11, hcp<=17
+      shows S>=6 | (S>=5, quality(S)>=good, C<=3, D<=3), H<=3, hcp+length_points>=t_natural_good_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_one(S)
   2N  "Meckwell: both minors, 5-5 or longer"     alert
-      shows C>=5, D>=5, hcp+length_points>=8, hcp<=17
+      shows C>=5, D>=5, hcp+length_points>=t_meckwell_both_minors_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_minors
 
 # Advancer relays over the double; the doubler passes with clubs, bids

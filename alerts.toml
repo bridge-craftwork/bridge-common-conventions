@@ -1782,15 +1782,16 @@ by = "opener"
 rule = "none"
 note = "Natural; only the 1NT range is announced."
 
-# 1♣ that may be short
+# 1♣ that may be short: its own floor, or a 1♦ that promises four, which
+# leaves 4-4-3-2 with two clubs to 1♣
 [[alert]]
-fields = ["minor_openings.one_club.min_length"]
+fields = ["minor_openings.one_club.min_length", "minor_openings.one_diamond.min_length"]
 call = "1♣"
 after = "opening"
 by = "opener"
 rule = "announce"
 wbf = "alert"
-note = "Partner announces the minimum length (\"Could be two\"). The WBF has no rule for it but alerts a 1♣ that may be short (uncertain)."
+note = "Partner announces it (\"Could be short\", or the minimum: \"May be as short as two\"), as when 1♦ promises four cards; the ACBL also wants it pre-alerted face to face. The WBF has no rule for it but alerts a 1♣ that may be short (uncertain)."
 
 # 1♦ that may be short
 [[alert]]

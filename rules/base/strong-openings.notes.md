@@ -8,12 +8,14 @@
 
 | | | | |
 |---|---|---|---|
-| 2NT | 20-21 | 2♣ then 3NT | 24-25 |
-| 2♣ then 2NT | 22-23 | 3NT | 26-27 |
+| 2NT | 20-21 | 2♣ then 3NT | 24 |
+| 2♣ then 2NT | 22-23 | 3NT | 25-27 |
 | | | 2♣ then 4NT | 28+ |
 
 So the 22+ HCP branch of 2♣ steps around the two notrump openings: a
-balanced 26-27 opens 3NT, not 2♣.
+balanced 25-27 opens 3NT, not 2♣. (Until 2026-12-05 the 3NT opening
+was 26-27 and 2♣ then 3NT 24-25; Rick then ruled the 3NT opening 25-27,
+as the stock cards say: "Phase A" below.)
 
 **Unbalanced hands** open 2♣ on 23 total points (HCP plus one for each
 card beyond four), or on playing strength — within one trick of game,
@@ -290,7 +292,7 @@ Brill's treatment, played on the Brill card only (`cards/json/Brill.json`, `gene
 3NT is 25-27 (the card) with no five-card major ("Balanced hand, 25-27
 HCP": `(balanced or semibalanced) and hcp>= 25 and hcp<= 27 and H<= 4 and S
 <= 4`); a balanced 25-27 with a five-card major opens 2C. The 2C rule's
-`hcp<=25` stays for every other card (their 3NT is 26-27 or the card's).
+`hcp<=25` stayed for every other card until 2026-12-05; now every card stops the balanced 2♣ below its 3NT opening.
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): 0% -> 100% of 1,170 boards.
 
@@ -335,11 +337,87 @@ major (or any six) is shown at the three level; 3NT has none. +74 IMPs
 boards (it gave up 3NT on weak hands) and was dropped; slam-entry's
 4m agreement still raises with values.
 
+## Phase A: card fields read (2026-12-05)
+
+The 2♣ floor reads `two_level.two_clubs.min_hcp` (`c_min`, default 22),
+and a balanced 2♣ and the 2♣ rebids start above the 2NT opening
+(`two_nt_max+1`). The 2♣ cuts that are not its floor (19 HCP, 23
+declarer points) stay literal, and so do the 23 tops of the 2NT rebids
+(no field).
+
+**The 3NT opening is 25-27** (Rick, 2026-12-05): the param default moved
+from 26-27 to 25-27, what the SAYC, Natural and Brill cards already say.
+No migration: the setting declares no default (settings/notrump.toml),
+the rule's param does. The 3NT rungs now read the field: the balanced 2♣
+stops at `three_nt_min-1` and starts again at `three_nt_max+1` (the 4NT
+rebids, both after 2♦ and after the 2♥ bust), and 2♣ then 3NT is 24 to
+`three_nt_min-1` (24 to `three_nt_max` with a Gambling 3NT). Left
+literal: Kokish's 2♣–2♦–3NT 26-27 (the rung above the relay's 24-25,
+BBA's own numbers on a Gambling card, not the 3NT opening) and the
+relay's 24-25 in kokish.bid; without a Gambling 3NT the 2♣ no longer
+holds a balanced 25, so the relay reads 24 there. Benjamin's 4NT 28+
+(benjamin.bid) is the same rung but declares no param; left for now.
+Cards whose bidding changes (a balanced 25 opens 3NT instead of 2♣
+then 3NT): every card with a natural 3NT opening, Gambling off:
+21GF-GIB, 21GF-GIB-Bergen, 21GF-SPECIALS2, BEN-GIB-BBO, Basic-Bridge,
+SAYC, Natural, Natural-4CM (`.bbsa` and `cards/json/`), and Brill.bbsa
+(the `.bbsa` import is not `general.system = brill`). SAYC and Natural
+already said 25-27, but their 25 opened 2♣ (the `hcp<=25` cap
+outranked the 3NT opening). Unchanged: the cards that play a Gambling
+3NT (21GF-DEFAULT and the other 21GF-* cards, Precision; their 2♣ then
+3NT stays 24-27) and the Brill card (`cards/json/Brill.json`, cap
+already 24).
+
+**Checked** (rbb 0.20.0, against 98b6228): `bid test` 3,863 cases pass
+(strong-openings.test: the 22 example is now 22, a 25 line opens 3NT;
+two-nt-responses.test: the Kokish block plays Gambling, so the relay
+keeps 24-25 and the quantitative 4NT its room). Scenarios (all 342,
+`--rules-at`): 368 boards change, every one at the 3NT opening (318,
+2♣ → 3NT: the 3N scenario, We_Overcall_Their_2C, After_2_Passes,
+Gerber_By_Opener) or responder over it (50: 3NT P 4NT → P 45, 4♣/4♦
+slam try → P 4, one 6NT → P). Responder's quantitative 4NT
+(over-3nt.bid, `hcp + partner.hcp.min >= 32`) needs 7 opposite 25-27
+where it took 6 opposite 26-27: the 6-counts now pass, and on the 3N
+scenario (BBA's 21GF-GIB opens 3NT on 26-27 there) that costs. Actor's
+contract errors, p-weighted: −21.7 (halves −87.8 / +66.0): openings
++196, responder −195. 100,000 random deals (`--ew-set
+preempts.vul_one_honour=true`): 32 boards, all East-West (21GF-GIB;
+NS's 21GF-DEFAULT plays Gambling): 27 openings 2♣ → 3NT, 5 responder;
+−3.0. BEN match (10,000 boards, run
+`nt3-8b6c9f8-meanings-vs-ben-pavlicek-5000000-10k`): 3 auctions
+change, each a balanced 25 opening 3NT; IMPs unchanged (−11,927).
+Open question for Rick: should the quantitative 4NT over 3NT count from
+the top of the range (invite when `hcp + partner.hcp.max >= 33`), so a
+6-count still invites opposite 25-27?
+
+**Tuning follow-up, the card-field sites (2026-12-07).** The Phase A
+inventory mapped 25 literals to existing card fields; most of the
+mappings do not hold, so only one moves to the card:
+- Kokish's 2♣–2♦–3NT top, 27, reads `three_nt_max`: the 4NT rung right
+  after it starts at `three_nt_max+1`, so the two now meet on every
+  card. Its floor, 26, reads the relay's own top (`tuning.openings.
+  kokish.rebid.kokish.hcp_max` + 1, kokish.bid's 24-25): the rung above
+  the relay, as above, not the 3NT opening (identical: no profile moves
+  it). Bidding changes only on a card that plays Kokish with a 3NT
+  opening whose top is not 27.
+- Left literal, questions for Rick: the 2♣ cuts 19 HCP and 23 declarer
+  points (the inventory read them as the 2♣ floor, 22 on the stock
+  cards; they pair with base.bid's one-level top, `hcp<=18` and 22
+  declarer points, not with the card); 2♣ (their overcall) P then 3NT
+  24-25 (`hcp<=25`: the inventory read it as `three_nt_min-1`, which is
+  24 on the stock cards; the uncontested 3NT rebid reads
+  `three_nt_min-1 | gambling, three_nt_max`; should this one too?).
+- Not card values (inventory misreadings, left as they are): the weak
+  twos' `hcp>=6` in the `vul_one_honour` clause is that setting's own
+  "6+ HCP", not the weak two's floor (4 on the stock cards); the weak
+  jump shifts' `D>=6` is a suit length, not `general.min_hcp_respond`.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
 - **Rick's rulings (2026-09-23):** the balanced ladder (2NT 20-21, 2♣
-  then 2NT 22-23, 2♣ then 3NT 24-25, 3NT 26-27, 2♣ then 4NT 28+); the
+  then 2NT 22-23, 2♣ then 3NT 24-25, 3NT 26-27, 2♣ then 4NT 28+;
+  2026-12-05: the 3NT opening is 25-27, so 2♣ then 3NT is 24); the
   unbalanced 2♣ on 23 total points or within a trick of game; responder's
   2♦ waiting, positives with a real suit and 8+, the second negative.
   Rick's guidance also stands against BBA's lighter positives and against

@@ -14,33 +14,38 @@ module ingberman "Ingberman 2NT after opener's reverse"
   convention  bidding_conventions/ingberman
   needs  responder-rebids
   skill  bidding_conventions/ingberman
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_9_total_points_min = tuning.rebids.ingberman.later.band_9.total_points_min   # 9
+  param  t_band_total_points_min = tuning.rebids.ingberman.later.band.total_points_min   # 8
+  param  t_fit_hcp_min = tuning.rebids.ingberman.later.fit.hcp_min   # 19
+  param  t_round_total_points_min = tuning.rebids.ingberman.later.round.total_points_min   # 6
 
 # A reverse is the one two-level new suit that forces one round: a jump
 # shift forces to game, and a new suit below the first does not force.
 after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, we.forcing = round, !tw(x)
   2N  "Ingberman: weak, relay to 3♣"   alert
-      shows points<=8
+      shows points<=t_band_9_total_points_min-1
       sets  ask=ingberman
       artificial
       priority 2
   2y  "Five or more {y}, forcing one round"
-      shows y>=5, points>=6
+      shows y>=5, points>=t_round_total_points_min
       sets  forcing=round, ask=ing_suit
       priority 3
   3x  "Three or more {x}: game forcing"
-      shows x>=3, points>=9
+      shows x>=3, points>=t_band_9_total_points_min
       sets  forcing=game
       priority 2
   3z  "Four or more {z}: game forcing"
-      shows z>=4, points>=9
+      shows z>=4, points>=t_band_9_total_points_min
       sets  forcing=game, trump=z
       priority 3
   3y  "Six or more {y}: game forcing"
-      shows y>=6, points>=9
+      shows y>=6, points>=t_band_9_total_points_min
       sets  forcing=game
       priority 2
-  3N  "Game: no fit, 9+"
-      shows points>=9, z<=3
+  3N  "Game: no fit, {t_band_9_total_points_min}+"
+      shows points>=t_band_9_total_points_min, z<=3
       priority 1
 
 when asked ingberman
@@ -72,22 +77,22 @@ after 1x (P) 1y (P) 2z (P) 2y (P) when asked ing_suit
       priority 1
   3z  "Five or more {z}"                   shows z>=5, y<=2
       priority 1
-  3N  "19+, no fit"                        shows hcp>=19, y<=2
+  3N  "{t_fit_hcp_min}+, no fit"                        shows hcp>=t_fit_hcp_min, y<=2
   2N  "No fit for {y}"       shows y<=2
       priority -1
 after 1x (P) 1y (P) 2z (P) 2y (P) 2N (P) when answered ing_suit
   P   "Weak: no game"                      shows points<=8
       priority -5
   3y  "Six or more {y}: to play"           shows y>=6, points<=8   sets ask=signoff
-  3N  "Game: 9+"                           shows points>=9
+  3N  "Game: {t_band_9_total_points_min}+"                           shows points>=t_band_9_total_points_min
 after 1x (P) 1y (P) 2z (P) 2y (P) 3y (P) when answered ing_suit
   P   "Weak: no game"                      shows points<=7
       priority -5
-  4y  "Game"                               shows points>=8
+  4y  "Game"                               shows points>=t_band_total_points_min
       when  y is H | y is S
-  3N  "Game"                               shows points>=8
+  3N  "Game"                               shows points>=t_band_total_points_min
       when  y is C | y is D
 after 1x (P) 1y (P) 2z (P) 2y (P) 3x (P) | 1x (P) 1y (P) 2z (P) 2y (P) 3z (P) when answered ing_suit
   P   "Weak: no game"                      shows points<=7
       priority -5
-  3N  "Game"                               shows points>=8
+  3N  "Game"                               shows points>=t_band_total_points_min

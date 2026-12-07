@@ -99,6 +99,23 @@ game"). After 1m-1M-2m:
 Without the treatment the new suit stays forcing one round
 (responder-rebids.bid, rebids.bid), as before.
 
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (a long major opposite opener's known two).
+
+
+## Walsh style: four spades behind 1m-1H-1NT (2026-12-07)
+
+With `bidding_conventions/walsh:one_nt_hides_spades` on (off by default;
+rebids.notes.md, "Walsh style"), opener's 1NT over 1H may hold four
+spades. The ask then also takes four of each major (invitational or
+better); opener answers 2S with four spades and at most two hearts
+(three hearts still come first, 2H), and responder raises spades with
+four (3S invites, 4S game: `S>=5 | (S>=4, partner.S.min>=4)`, which is
+the old `S>=5` while the setting is off). Checkback, two-way NMF and XYZ
+are not taught the spade answer yet. Standard practice for Walsh players
+(the checkback finds the spade fit), not yet cited to a book.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -115,3 +132,5 @@ Without the treatment the new suit stays forcing one round
 - **Rick's rulings (2026-11-28):** NMF after a minor rebid (quoted in
   the section above); the ask needs what it claims. Brill's reading of
   1C-1S-2C-2D: `/explain` cache, 2026-11-28.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- Walsh-style spade answer (2026-12-07): standard practice, not yet cited; measured with the setting in rebids.notes.md.

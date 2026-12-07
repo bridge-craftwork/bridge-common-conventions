@@ -1,0 +1,35 @@
+# BBA (EPBot), as far as probes and the corpus show: only keys that differ
+# from common.toml. Picked by `general.style = bba` during the migration.
+[profile]
+description = "BBA (EPBot) as probed; for A/B tests against BBA"
+
+[tuning]
+"valuation.nt_length_points" = 0    # BBA counts no length in notrump (LANGUAGE.md, "Points")
+"preempts.three_level.six_four_minors" = true            # preempts.bid, was `style is bba`
+"preempts.weak_two.feature_answers" = "any_honour"       # weak-two-responses.bid, was `style is bba`
+"rebids.raise_on_hcp" = true                           # rebids.bid, was `style is bba` (rebids.notes.md, "BBA treatment")
+"rebids.jump_rebid_on_hcp" = true
+"rebids.after_1c_1d" = "walsh_12_17"
+"rebids.after_1d_1m.nt_12_13" = true
+"rebids.major_game.seven_13" = true
+"rebids.after_major_raise.on_hcp" = true                # rebids.bid and responder-rebids.bid
+"rebids.after_1s_1nt.jump_shift_hearts_min" = 17        # BBA jumps sooner
+"rebids.after_1m_1nt.jump_shift_minor_min" = 18
+"rebids.after_1m_1nt.jump_shift_priority" = 1
+"rebids.after_1s_1nt.majors_55_game" = true
+"rebids.responder.raise_minor_on_7" = true              # responder-rebids.bid, was `style is bba`
+"rebids.responder.nt_game_after_own_bid" = true
+"responses.two_over_one.hcp_only" = true                # responses.bid, was `style is bba`
+"responses.raises_on_hcp" = true                        # responses.notes.md, "BBA treatment"
+"responses.limit_raise" = "hcp_shape"
+"responses.one_nt.weak_three_card_raise" = false
+"responses.over_1s.two_hearts_on_10" = true
+"notrump.after_2nt.minor_slam_tries" = false             # two-nt-responses.bid, was `style is not bba`
+"notrump.systems_on.after_own_opening" = false           # one-nt.bid: BBA keeps its natural rebids
+"notrump.after_invite.pass_declined_major" = false       # one-nt.bid; stayman.bid has bba's game
+"openings.strong_2c.natural_after_2nt" = true           # strong-openings.bid, was `style is bba`
+"notrump.transfers.spades_first_55" = true               # jacoby-transfers.bid, was `style is bba`
+"slam.gerber.after_stayman_2d" = false                   # gerber.bid: BBA keeps 4C as the minor slam try
+"slam.exclusion.answers" = "counted"                     # exclusion.bid, was `style is bba`
+"notrump.stayman.declined_invite_shows_spades" = true  # stayman.bid, was `style is bba` (probed 2026-09-24)
+"notrump.stayman.minor_try_continuations" = true       # stayman.bid (probes/stay-3m-*, stay-4m-*)

@@ -466,6 +466,56 @@ Both lose, so 15 stays. A shortness exception was not run: none of
 the BEN boards has a short side suit. The BEN cost is about 1 IMP a
 board on few boards; the random deals say the pass is right.
 
+## Phase A: card fields read (2026-12-05)
+
+The minimum double (`hcp<=16`) and the strong double then a suit
+(`hcp>=17`) read the module's `oc_max` (`overcalls.one_level_max`, 16),
+which it declared but used once.
+
+## The doubler raises advancer's free bid (Rick, 2026-12-07)
+
+Rick's ruling: after 1♣ X 1♦ 1♥ P (and the same class, the doubler
+raising advancer's free suit bid over responder's bid) the doubler with
+four trumps raises. The free bid is limited (here 6-11 total points over
+a one-level response, 8-11 over a two-level one: the cue bid takes 12+),
+so the raise shows more than a minimum and invites; advancer accepts
+with the top of his free bid. Before this the doubler had no raise
+(advances.bid's "No further bid"), so K642.KJ83.AQ84.6 passed
+(total-tricks.notes.md, "The hedge rule's rank").
+
+- Over a one-level response: the single raise is four trumps and 15-17
+  support points (`tp`), invitational; advancer bids game from 9 total
+  points (the top of 6-11) and passes below.
+- 18+ with four trumps bids game, over a one- or two-level response.
+  When the single raise is already game (1♠ X 2♠ 3♥) the raise to 4♥
+  takes 15+.
+- Over a two-level response no invitation is written: the single raise
+  to three is the Law's compete (nine trumps, to play), and the
+  invitation would make the Law's 3x read as 15-17 and be accepted. The
+  game reads the Law's ten-trump compete as well (`| lott_four(z)`).
+- Majors only. Not after a balancing double (balancing.bid).
+- The values are tuning keys (`doubles.takeout.free_bid_raise.*`: 15,
+  17, accept 9).
+
+Rick's premise was a 0-8 free bid; ours reads 6-11 (6+ below the 12+
+cue). The ranges above are sized to ours: the uncontested raise is
+18-19 opposite 0-8, and a free bid holds about three points more.
+
+Measured (rbb 374ba1b, one binary; base bottom-review d21e4ec):
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 40
+  boards change; the acting side's contract errors (p-weighted) +90.4
+  IMPs, halves +63.9 / +26.5, which agree (p = 1: +66; distance from
+  par +103). By position: the games gain (2♠ 3♥ P -> 4♥ +39 on 10
+  boards, 3♠ -> 4♠ over 2♦ 2♠, 1♥ 1♠, 2♣ 2♠ and 2♥ 2♠ +45 on 8), the
+  invitation itself loses a little (1♥ 1♠ P -> 2♠ -12 on 13 boards).
+- Tripwire, 342 scenarios: 2 of 17,205 auctions change in the first
+  50 boards a scenario, both 1♠ X 2♠ 3♥ P -> 4♥ (After_Partner_Takeout_Double).
+- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings): one board changes,
+  0 IMPs (-1.168 IMPs a board, as the base). Adopted.
+
+Open for Rick: the minor free bids (no raise written); whether the
+invitation's small loss (13 boards, -12) means 15 is a point light.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -501,3 +551,4 @@ board on few boards; the random deals say the pass is right.
   in the direct seat's ticket b197 structure; 100,000 random deals.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The doubler's raise of the free bid (2026-12-07): Rick's ruling that day; sized to our free-bid ranges; measured on 100,000 random deals, the 342 scenarios and the BEN match. The invitational ranges are standard practice, not yet cited.

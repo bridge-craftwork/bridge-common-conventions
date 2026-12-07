@@ -21,11 +21,16 @@ module notrump-base "1NT opening and natural responses"
   param  systems_on = nt_overcalls.direct.systems_on default true
   param  vs_2c   = bidding_conventions/jacoby_transfers:vs_2c default false
   param  style   = general.style
+  param  so_own  = tuning.notrump.systems_on.after_own_opening    # true; bba false
+  param  pass3m  = tuning.notrump.after_invite.pass_declined_major # true; bba false
   param  five_major = notrump.one_nt.five_card_major default sometimes
   param  jacoby  = bidding_conventions/jacoby_transfers default true
   param  puppet_1nt = bidding_conventions/puppet_stayman:over_1nt default false
   param  allow_5422 = notrump.one_nt.allow_5422 default false
   param  allow_4441 = notrump.one_nt.allow_4441 default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_club_fit_maximum_hcp_max = tuning.notrump.responses.rebid.club_fit_maximum.hcp_max   # 16
+  param  t_fit_total_points_max = tuning.notrump.responses.later.fit.total_points_max   # 16
 
 # ── Systems on (Rick, 2026-10-05) ────────────────────────────────────
 # One notion: partner's last call is a natural notrump showing a
@@ -49,7 +54,7 @@ module notrump-base "1NT opening and natural responses"
 systems on when call = 1N | call = 2N, maybe shown.balanced, shown.second_longest.min <= 4
   !me.named(C), !me.named(D), !me.named(H), !me.named(S), !me.named(N)
   !partner.opened, !partner.named(N), !(lho.opened | rho.opened) | systems_on
-  (me.opened, style is not bba) | (!partner.named(C), !partner.named(D), !partner.named(H), !partner.named(S))
+  (me.opened, so_own) | (!partner.named(C), !partner.named(D), !partner.named(H), !partner.named(S))
 
 # The 1NT system's ways in (LANGUAGE.md §4, named auction patterns):
 # our 1NT where the system came on, RHO passing; with `nt1` also RHO's
@@ -189,7 +194,7 @@ after nt1 when !they.bid | systems_on
       shows strength>=game
       priority -5                      # a strong hand never passes 1NT
   P   "No game interest: {signoff} total points"
-      shows strength=signoff | (strength=invite, hcp<=25-partner.hcp.max, C<=4, D<=4, points<=hcp)
+      shows strength=signoff | (strength=invite, hcp<=invite_points-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  style is not bba
       priority -10                     # only if nothing else fits
 
@@ -340,19 +345,19 @@ when answered choose_game(M), partner.last=4{M}
 # Basic_What_To_Open 320).
 after 1N (P) 3C (P) when !three_c_transfer, !(mtp, minors is bba), !puppet_1nt
   6C  "Accepts: a club fit and a maximum"   shows C>=3, hcp>=17
-  4C  "A club fit, not a maximum: responder decides"   shows C>=3, hcp<=16
+  4C  "A club fit, not a maximum: responder decides"   shows C>=3, hcp<=t_club_fit_maximum_hcp_max
       sets  trump=C, forcing=game
   3N  "Declines: no club fit"               shows C<=2
 after 1N (P) 3D (P) when three_d is natural
   6D  "Accepts: a diamond fit and a maximum"   shows D>=3, hcp>=17
-  4D  "A diamond fit, not a maximum: responder decides"   shows D>=3, hcp<=16
+  4D  "A diamond fit, not a maximum: responder decides"   shows D>=3, hcp<=t_club_fit_maximum_hcp_max
       sets  trump=D, forcing=game
   3N  "Declines: no diamond fit"               shows D<=2
 # Responder after the answer: with the fit known, slam from 17 total
 # points (32+ between the hands); without it, 6NT only with slam values.
 after 1N (P) 3C (P) 4C (P) | 1N (P) 3D (P) 4D (P)
   6{trump} "Slam in the fit: 17+"          shows points>=17
-  5{trump} "Game in the fit"               shows points<=16
+  5{trump} "Game in the fit"               shows points<=t_fit_total_points_max
 after 1N (P) 3C (P) 3N (P) | 1N (P) 3D (P) 3N (P)
   6N  "No fit, but slam values: {slam} total points"   shows strength>=slam
   P   "No fit: 3NT"
@@ -361,17 +366,18 @@ after 1N (P) 3C (P) 3N (P) | 1N (P) 3D (P) 3N (P)
 # Opener answers the invitation: accept only when game is certain (17
 # opposite 8-9). With a 4-4 major fit found through Stayman, play there.
 when asked nt_invite
-  4H  "Accepts, in the 4-4 heart fit"   shows H>=4, strength>=game    when partner.H>=4
-  4S  "Accepts, in the 4-4 spade fit"   shows S>=4, strength>=game    when partner.S>=4
-  3H  "Declines, in the 4-4 heart fit"  shows H>=4, strength<=invite  when partner.H>=4
-  3S  "Declines, in the 4-4 spade fit"  shows S>=4, strength<=invite  when partner.S>=4
+  # Three opposite a known five is the fit too (2026-12-06).
+  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, strength>=game    when partner.H>=4
+  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, strength>=game    when partner.S>=4
+  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, strength<=invite  when partner.H>=4
+  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, strength<=invite  when partner.S>=4
   3N  "Accepts the invitation"          shows strength>=game
   P   "Declines: not a maximum"         shows strength<=invite
 
 # Responder after a decline in the fit: the invitation was answered.
 # (bba: over 3S responder bids game with the top of the invitation;
 # stayman.bid.)
-when answered nt_invite, partner.last=3H | partner.last=3S, style is not bba
+when answered nt_invite, partner.last=3H | partner.last=3S, pass3m
   P   "Partner declined: play three of the major"
 
 # Opener answers the quantitative 4NT: slam with 32 combined.

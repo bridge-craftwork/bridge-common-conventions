@@ -7,12 +7,12 @@ module penalty-doubles "Penalty doubles: they are too high"
   needs  base
   skill  competitive_bidding/penalty_doubles
   param  dstyle = competitive.penalty_double_style default expert
-  param  system = general.system   # `brill`: the stricter doubles (below)
+  param  strict = tuning.doubles.penalty.strict   # false; brill true: the stricter doubles (below)
 
 # Expert-style doubles (Rick, 2026-11-30: tune Rusty's own doubling toward
 # the experts; the Brill card keeps the stricter doubles, which did better
 # against Brill in the 2026-11-28 field study).
-define expert_dbl = dstyle is expert, !(system is brill)
+define expert_dbl = dstyle is expert, !strict
 
 # The contract is theirs and undoubled: RHO has just bid (direct), or LHO
 # bid and both partner and RHO have passed since (passed round to me).
@@ -340,6 +340,31 @@ define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
 # "lack of sure tricks, and lack of good trumps"; then "we can make 1
 # or": either one is enough).
 define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A,C)) | (has(A,H), has(A,D)) | (has(A,H), has(A,C)) | (has(A,D), has(A,C))
+# Three of their trumps and a quick trick also double their five-level
+# bid over my game, unless we have shown ten trumps in a major (Rick,
+# 2026-12-05, approving the expert doubling queue's item 1: the experts
+# double their bid over our game 58% of the time when it goes down,
+# Rusty 34%). Their fit is thin opposite three trumps, and the five
+# level is high. With ten trumps of ours the game was bid on shape (the
+# Law of Total Tricks), and their bid is the other half of a double fit
+# that often makes: BEN, holding the balance, made seven of ten such
+# five-level bids we doubled (2026-12-05, notes). Partner's floor after
+# a competitive game is often low, so the balance shown (below) is a
+# second way in, not a test on this one. Their bid is not artificial
+# (`lho.last_artificial`: passed round, LHO made it), as in the other
+# game doubles.
+define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10
+define sac_sound = quick_tricks>=1, !ten_trumps, !lho.last_artificial
+define sac_trumps = they.strain>=3, sac_sound
+# Or the balance as the auction shows it: my HCP and partner's shown
+# floor make 16 or more (we.hcp.min), whatever my trumps, with the same
+# quick trick and no ten-card major fit. A double-dummy feature study
+# (rusty-bidding-bot docs/reviews/2026-12-05-sacrifice-double-features.md;
+# Rick, 2026-12-05: conditions on doubles come from such studies) found
+# it the largest gain in all four populations; the held-out threshold
+# is 14-16, and 16 the conservative choice.
+define sac_balance_floor = we.hcp.min>=16
+define sac_balance = sac_balance_floor, sac_sound
 define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (hcp>=12 | we.hcp.min>=20)
 # Partner's decision after a DSI double weighs defence against offence
 # (Rick, 2026-11-30): leave it in with a source of tricks, aces or trump
@@ -348,8 +373,8 @@ define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (h
 define sac_pull_defence = quick_tricks>=3 | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
-      shows hcp>=18 | sac_defence
-      shows !offence_hand, quick_tricks>=2
+      shows (hcp>=18 | sac_defence, quick_tricks>=2) | sac_trumps | sac_balance
+      shows !offence_hand
       sets  ask=dsi
       priority -5
   5H  "Bids on: an all-offence two-suiter"

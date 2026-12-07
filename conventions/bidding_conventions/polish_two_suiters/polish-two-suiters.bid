@@ -20,39 +20,47 @@ module polish-two-suiters "Polish two-suiters: 2♥ and 2♠"
   convention  bidding_conventions/polish_two_suiters
   needs  preempts
   skill  bidding_conventions/polish_two_suiters
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_hcp_min = tuning.openings.polish_two_suiters.second_call.band.hcp_min   # 15
+  param  t_notrump_hcp_min = tuning.openings.polish_two_suiters.notrump.hcp_min   # 16
+  param  t_open_2h_hcp_max = tuning.openings.polish_two_suiters.open_2h.hcp_max   # 11
+  param  t_open_2h_hcp_min = tuning.openings.polish_two_suiters.open_2h.hcp_min   # 5
+  param  t_open_2s_hcp_max = tuning.openings.polish_two_suiters.open_2s.hcp_max   # 11
+  param  t_open_2s_hcp_min = tuning.openings.polish_two_suiters.open_2s.hcp_min   # 5
+  param  t_preemptive_raise_hcp_max = tuning.openings.polish_two_suiters.second_call.preemptive_raise.hcp_max   # 9
 
 # ── The openings ─────────────────────────────────────────────────────
 when opening, seat<=3
-  2H  "Polish: five hearts and another five-card suit, 5-11"   alert
-      shows H>=5, S>=5 | D>=5 | C>=5, hcp=5..11
+  2H  "Polish: five hearts and another five-card suit, {t_open_2h_hcp_min}-{t_open_2h_hcp_max}"   alert
+      shows H>=5, S>=5 | D>=5 | C>=5, hcp=t_open_2h_hcp_min..t_open_2h_hcp_max
       priority 1
-  2S  "Polish: five spades and a five-card minor, 5-11"   alert
-      shows S>=5, H<=4, D>=5 | C>=5, hcp=5..11
+  2S  "Polish: five spades and a five-card minor, {t_open_2s_hcp_min}-{t_open_2s_hcp_max}"   alert
+      shows S>=5, H<=4, D>=5 | C>=5, hcp=t_open_2s_hcp_min..t_open_2s_hcp_max
       priority 1
 
 # ── Responder to 2♥ ──────────────────────────────────────────────────
 after 2H (P) | 2H (X)
   P   "Hearts: to play"                        shows H>=3, hcp<=14
-  2S  "Pass or correct: no heart fit"   alert  shows H<=2, hcp<=14
+  2S  "Pass or correct: no heart fit"   alert  shows H<=2, hcp<=t_band_hcp_min-1
       artificial
-  3H  "Preemptive raise: four or more hearts"  shows H>=4, hcp<=9
-  4H  "Game in hearts"                         shows H>=3, hcp>=15
+  3H  "Preemptive raise: four or more hearts"  shows H>=4, hcp<=t_preemptive_raise_hcp_max
+  4H  "Game in hearts"                         shows H>=3, hcp>=t_band_hcp_min
       priority 1
   2N  "Asks for the second suit: game interest"   alert
-      shows hcp>=15
+      shows hcp>=t_band_hcp_min
       sets  forcing=round, ask=polish(H)
       artificial
 
 # ── Responder to 2♠ ──────────────────────────────────────────────────
 after 2S (P) | 2S (X)
   P   "Spades: to play"                        shows S>=2, hcp<=14
-  3C  "Pass or correct: no spade fit"   alert  shows S<=1, hcp<=14
+  3C  "Pass or correct: no spade fit"   alert  shows S<=1, hcp<=t_band_hcp_min-1
       artificial
-  3S  "Preemptive raise: four or more spades"  shows S>=4, hcp<=9
-  4S  "Game in spades"                         shows S>=3, hcp>=15
+  3S  "Preemptive raise: four or more spades"  shows S>=4, hcp<=t_preemptive_raise_hcp_max
+  4S  "Game in spades"                         shows S>=3, hcp>=t_band_hcp_min
       priority 1
   2N  "Asks for the minor: game interest"   alert
-      shows hcp>=15
+      shows hcp>=t_band_hcp_min
       sets  forcing=round, ask=polish(S)
       artificial
 
@@ -86,7 +94,7 @@ when answered polish(t)
   4S    "Game in spades: opener's second suit"  shows S>=3
         when  t is H, partner.last=3H
         priority 2
-  3N    "Game in notrump"                        shows hcp>=16
+  3N    "Game in notrump"                        shows hcp>=t_notrump_hcp_min
   5C    "Game in clubs"                          shows C>=3
         when  partner.last=3C
   5D    "Game in diamonds"                       shows D>=3

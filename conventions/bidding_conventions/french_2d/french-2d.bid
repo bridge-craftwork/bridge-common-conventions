@@ -22,13 +22,16 @@ module french-2d "French 2♦ (game forcing)"
   convention  bidding_conventions/french_2d
   needs  strong-openings
   skill  bidding_conventions/french_2d
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_ace_hcp_min = tuning.openings.french_2d.ace.hcp_min   # 8
+  param  t_open_2d_hcp_min = tuning.openings.french_2d.open_2d.hcp_min   # 24
 
 # ── The opening ──────────────────────────────────────────────────────
 # Above every 2♣ opening and the 3NT opening (BBA opens 2♦ with a
 # balanced 26 too).
 when opening
-  2D  "French 2♦: game forcing, 24+ HCP"   alert
-      shows hcp>=24
+  2D  "French 2♦: game forcing, {t_open_2d_hcp_min}+ HCP"   alert
+      shows hcp>=t_open_2d_hcp_min
       sets  forcing=game, ask=french_2d
       artificial
       priority 2
@@ -47,11 +50,11 @@ when asked french_2d
   3D  "One ace: the ♦A"                  shows keycards(N)=1, has(A,D)
       artificial
       priority 1
-  3H  "No ace, 0-7: five or more hearts"   shows keycards(N)=0, hcp<=7, H>=5, H>=S
-  3S  "No ace, 0-7: five or more spades"   shows keycards(N)=0, hcp<=7, S>=5, S>H
-  2N  "No ace, 8+"                       shows keycards(N)=0, hcp>=8
+  3H  "No ace, 0-7: five or more hearts"   shows keycards(N)=0, hcp<=t_ace_hcp_min-1, H>=5, H>=S
+  3S  "No ace, 0-7: five or more spades"   shows keycards(N)=0, hcp<=t_ace_hcp_min-1, S>=5, S>H
+  2N  "No ace, {t_ace_hcp_min}+"                       shows keycards(N)=0, hcp>=t_ace_hcp_min
       artificial
-  2H  "No ace, 0-7"                      shows keycards(N)=0, hcp<=7
+  2H  "No ace, 0-7"                      shows keycards(N)=0, hcp<=t_ace_hcp_min-1
       artificial
       priority -1
 

@@ -30,3 +30,57 @@ scoring IMP
 S AQJ974.A3.T.J632         | 1D 1S 2D 2S 3D         | P    | unfavourable at IMPs: both hedges, one level lower
 vul     None
 S AQJ974.A3.T.J632         | 1D 1S 2D 2S 3D         | 3S   | equal vulnerability at IMPs: no hedge
+
+# Read as the raise (the readings check, 2026-12-06): the Law's compete
+# on 5-7 HCP and three trumps is the same call as the constructive raise,
+# which now reads it (advances.bid, after-interference.bid,
+# weak-two-responses.bid). The call stays; these hands are the check's.
+card    21GF-DEFAULT
+scoring MP
+dealer  E
+vul     All
+N J9432.K53.T92.QT        | 1C 1D 1H        | 2D   | 6 HCP, three diamonds: compete over their one-level bid
+vul     EW
+N QT87.KJ8.T972.87        | 1C 1D 2D        | 3D   | four diamonds and nine trumps over their cue bid
+dealer  N
+vul     None
+S Q64.J532.K987.T2        | 1S 2C           | 2S   | the free raise on 6 HCP and three trumps
+dealer  E
+vul     NS
+W AT54.J52.854.T76        | 2S 3D           | 4S   | ten trumps over their bid: 4S to play, weak or strong
+dealer  S
+vul     None
+W Q965.82.AT8.7643        | P P 1H 1S 2H    | 3S   | four spades after partner's overcall and their raise
+
+# The unfavourable matchpoint hedge rule (3x on eight counted trumps in a
+# major) only once two of the suit is gone, as lott_three (2026-12-06):
+# below that the Law competes at two. Random_Pavlicek_21GF 55075.
+card    21GF-DEFAULT
+scoring MP
+dealer  S
+vul     EW
+W K642.KJ83.AQ84.6        | 1C X 1D 1H P           | !3H  | nine hearts at unfavourable: two of the suit is still there, no jump to 3H
+
+# Read as opener's game (2026-12-06): the Law's compete to four is the
+# same call as opener's game, which now reads it (rebids.bid). The three-
+# level compete and the free bids over a takeout double are still read
+# by the try and the free bid (held out: total-tricks.notes.md, "Read as
+# opener's game"); their calls are checked here all the same. The hands
+# are the scenarios'.
+card    21GF-DEFAULT
+scoring MP
+dealer  N
+vul     All
+S K87432.T2.A54.96        | P P 2S 3H 3S P          | 4S   | ten trumps after partner's raise: to play
+dealer  E
+vul     NS
+E KJT8653..AQ8.853        | 1S X 3S 4H              | 4S   | ten trumps over their bid after the jump raise
+dealer  S
+vul     EW
+S 32.KT3.AJ972.AT6        | 1D P 2D 2S              | 3D   | nine diamonds over their bid: the Law's three
+dealer  W
+vul     None
+S Q975.J742.A63.65        | 1H X 2H                 | 2S   | four spades opposite the double's four over their raise
+dealer  E
+vul     All
+N Q43.95.K842.6532        | 1H X 1S                 | 2D   | four diamonds opposite the double's four over their bid

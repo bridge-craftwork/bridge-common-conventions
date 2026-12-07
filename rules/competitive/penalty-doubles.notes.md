@@ -1269,6 +1269,202 @@ as artificial (1S 2H 3H 4C 4S, 1S 2N 4C 4D 5C, 1S 3S 5D 5S, ...), which
 `rho.named(x)` let through. The engine change alone (the new binary
 against the old one, rules at dd73167) changes none of the 100,000.
 
+## Their five-level bid over my game: three trumps (2026-12-05)
+
+Rick (2026-12-05) approved the expert doubling queue's item 1 as a
+doubling change: their bid over our game, where the experts double 58%
+of the contracts that go down above par and Rusty 34%
+(rusty-bidding-bot `docs/reviews/2026-11-30-expert-doubling.md`; the
+Brill field, `docs/reviews/2026-12-05-doubling-headroom.md`: Rusty
+15.8%, the robots 37.5%, IMP experts 46.5%).
+
+**Where the undoubled ones are** (100,000 random deals, base 7e86657,
+NS 21GF-DEFAULT, EW 21GF-GIB with `preempts.vul_one_honour`): their bid
+over a game of ours ended 830 auctions; 470 went down, 241 of those
+doubled; 360 made, 84 doubled. Doubling every one passed round to the
+game bidder (503 positions), at double dummy:
+
+| cell | positions | down | IMPs if doubled |
+|---|---|---|---|
+| four level | 259 | 93 | -738 |
+| five level | 222 | 124 | +54 |
+| five level, three or more of their trumps | 91 | 61 | +175 |
+| five level, our side 18+ HCP (actual) | 94 | 72 | +295 |
+
+The four level loses in every cell, three trumps too (-74 over 73), so
+it is left alone. At the five level the gain is in three trumps, and in
+our side holding the balance.
+
+**The balance is not visible in the auction.** These games are mostly
+competitive (1D 2S 3C 4S 5C, 1C 3S P 4S 5C, 1S 2S 4S 5H), so partner's
+floor is low: of the 61 positions with three trumps and a quick trick,
+`we.hcp.min>=20` holds in 2, `>=16` in 9, `they.hcp.max<=28` in 9. A
+test on the known balance (Rick's spec) keeps too little; the test is
+the hand's own defence instead.
+
+**Built** (`sac_trumps`, a third branch of the sacrifice double):
+three of their trumps, a quick trick, their bid not artificial
+(`lho.last_artificial`), and not ten trumps of ours in a major
+(`ten_trumps`). It sets `ask=dsi` as before; partner's extra-trump pull
+is unchanged.
+
+| version | 100,000 deals: boards, actor's doubling errors (halves) | contract | par | BEN: boards, IMPs |
+|---|---|---|---|---|
+| three trumps, a quick trick (effa201) | 61, **+142** (+99 / +43, agree) | other side -11 | -71 | 10, **-10** |
+| the same, not ten trumps in a major (8e91878, kept) | 24, **+106** (+55 / +51, agree) | other side -7 | -5 | 2, **+4** |
+
+**BEN.** The first version's ten doubles against BEN (10,000 Pavlicek
+boards from record 5,000,000, paired against the bottom-review baseline
+pa1-existing-fields): BEN never ran and never redoubled; three were set
+(+2, +7, +1) and seven made (-1 to -7), -10 IMPs. All ten were our
+shape games (a preemptive 4S raise, 2S 3S 4S, 1D 2S P 4S) where BEN,
+holding the balance, bid five with a fit of its own. Self-play
+opponents sacrifice on weak hands, so the 100,000 deals favoured the
+double. The fix keeps the double where the game was not bid on ten
+trumps: by the Law of Total Tricks their bid over our ten-card fit is
+the other half of a double fit. Tried on the same positions (static,
+the 100,000 deals' 222 five-level positions and BEN's ten):
+
+| extra condition | 100,000: doubles, IMPs | BEN: doubles, IMPs |
+|---|---|---|
+| none | 61, +171 | 10, -10 |
+| `hcp>=8` | 36, +99 | 7, -1 |
+| `we.hcp.min>=12` | 42, +134 | 8, 0 |
+| `we.hcp.min>=16` | 9, +46 | 2, +6 |
+| `they.hcp.max<=28` | 9, +53 | 4, +2 |
+| not ten trumps in a major (kept) | 24, +115 | 2, +4 |
+| not ten trumps in any suit | 24, +115 | 1, -3 |
+
+The kept version against BEN (`.rbb-cache/match/sacdbl-8e91878-...`):
+two boards changed, 2217 (1C 1D 1H 2D 3H P 4H 5D P P X, set three, +7)
+and 2415 (1H 2H X 4S 5H P P X, made with an overtrick, -3); +4 IMPs,
+BEN neither ran nor redoubled. The ten-trump condition was chosen on
+these same BEN positions, so the BEN figure is in-sample; the 100,000
+deals (+106, halves agree) are the out-of-sample check that it still
+gains.
+
+New literals (in defines, not counted as thresholds by
+pack_complexity): three trumps, one quick trick, a fit of ten.
+
+## The sacrifice double by a double-dummy feature study (2026-12-05)
+
+Rick (2026-12-05): conditions on doubles are set by double-dummy studies
+of whether they predict a set, not by eye. The study of this double is
+rusty-bidding-bot `docs/reviews/2026-12-05-sacrifice-double-features.md`
+(80afb61; tool `probes/tools/double_features.py`, config
+`probes/double-features-sacrifice.toml`, method docs/TOOLS.md 4,
+"Setting a condition on a double"): Rusty self-play on 300,000 deals,
+BBA's auctions of 100,000, expert team games (bridge_deals_db, in
+aggregate) and the Brill field. Its verdicts: keep the quick trick
+(below one, the set rate is 0.27-0.45 and doubling loses); keep the
+ten-card fit exclusion ("ten in any suit" scores the same or better);
+three trumps predict little (experts 0.55 against 0.51-0.53 for one or
+two), four trumps and a trump trick predict well; and my HCP plus
+partner's shown floor of 16 or more, with a quick trick and no ten-card
+fit, gains in all four populations whatever my trumps.
+
+Each change was judged by the actor's doubling errors on the 100,000
+random deals (Random_Pavlicek_21GF, rbb 0.20.0, EW
+`preempts.vul_one_honour`, `errors_diff.py --judge doubling`) and by the
+10,000-board BEN match (21GF-GIB with BEN's explanations, Pavlicek from
+record 5,000,000, answer cache), paired against the previous head.
+Runs: `bcc-worktrees/sacdbl2-runs/` (base 98b6228, c1 b2c69b7, c2
+4fbc371, v3 f9495e5) and `.rbb-cache/match/sacdbl2-<commit>-meanings-vs-ben-pavlicek-5000000-10k/`.
+
+| change | 100,000: boards, actor's doubling errors (halves) | contract | par | BEN: boards, IMPs (even / odd) |
+|---|---|---|---|---|
+| 1. or 16 known, any trumps (b2c69b7, **kept**) | 9, **+22** (+13 / +9, agree) | actor +11 | -2 | 7, **+23** (+18 / +5) |
+| 2. four trumps or a trump trick, not three (4fbc371, **not kept**) | 7, **-8** (-4 / -4, agree) | +0 | -4 | 0, 0 |
+| ten trumps in any suit, not a major (f9495e5, on 2; report only) | 0 | 0 | 0 | not run |
+
+**1. The balance branch** (`sac_balance`: `we.hcp.min>=16` as
+`sac_balance_floor`, a quick trick, not ten trumps in a major, their bid
+not artificial; any trumps). The threshold is the held-out study's
+conservative end (14 in the expert games, 14-16 in BBA's). Against BEN
+seven boards changed, all new doubles of their five-level bid: two set
+(9684 5C set two, +7; 2226 5D set one, +2), three made (3131 -1, 6925
+-2, 7387 -3), and two where partner pulled the DSI double to our own
+five-level game, which made (5016 5H, +9; 6677 5S, +11). BEN never ran
+and never redoubled. Three earlier test cases now double on the balance:
+two built to show that two small trumps pass, and Rick's
+KQ854.A85..KQJ94 at (P) 1S (2D) 2S (3D) 4S (5D) P (P) (2026-11-30: no
+double, "lack of sure tricks, and lack of good trumps"; 16 HCP opposite
+partner's 3 known, a void in theirs). **Question for Rick:** the study's
+rule doubles that hand; his ruling predates the 2026-12-05 rule that
+studies set these conditions. A void in their suit could be excluded
+from the balance branch if he holds to it (0 trumps: experts 0.63 set,
+BBA's auctions 0.40, Rusty 0.46; not measured as a variant).
+
+**2. Four trumps or a trump trick** (an ace, a guarded king, Qxx, Jxxx;
+`sac_trump_trick`, written with `has` and the length, no engine term
+needed). Not kept: on the 100,000 deals it drops the double of
+three-trump hands on six boards (four of them were worth keeping, -10;
+two gain +2) and adds one neutral double (-8, halves agree), and it
+changes nothing against BEN. The study predicted exactly this split
+(slightly worse in self-play, better in the expert, BBA and Brill
+populations), and said self-play cannot separate trump conditions
+because doubling all of Rusty's weak sacrifices gains; BEN, the check
+that was to decide, has no board where the two rules differ once the
+balance branch is in. So the evidence disagrees (study for, 100,000
+against, BEN silent) and the three-trump test stays. It is on pack
+branch `sacrifice-double-dd-trumps` (4fbc371) for a later, larger
+check (BBA's or Brill's auctions replayed).
+
+**Ten in any suit** (report only): no board changes on the 100,000
+deals, on top of change 2. Not adopted; nothing to gain.
+
+Complexity (`pack_complexity.py --diff`): change 1 adds one `|` and one
+literal threshold (16, in the define `sac_balance_floor`); change 2 and
+the variant add nothing.
+
+## Part-score doubles by the double-dummy study: measured, not adopted (2026-12-06)
+
+Rick approved (2026-12-06) two steps of the part-score double study
+(rusty-bidding-bot 1b5d73e, docs/reviews/2026-12-06-partscore-double-features.md):
+(a) let the first block's test win where a natural rebid outranks the
+double, except competitive raises and advances; (b) at IMPs only, their
+vulnerable three-level part score needs four trumps, two trump tricks or
+three quick tricks, and their vulnerable two level gets no new doubles.
+Measured on 100,000 random deals (`compare Random_Pavlicek_21GF --ew-set
+preempts.vul_one_honour=true`, `--rules-at` with one binary, base
+67b524a; `errors_diff.py --judge doubling`) and the 10,000-board BEN match
+(base 67b524a: -11,904 IMPs, -1.169 / -1.211 a board by halves). Neither
+step is in the rules.
+
+**(a) as specified loses.** A copy of the first block at priority 10
+(the double over every bid) changed 1,648 boards: the actor's doubling
+errors **-3,111** (halves -1,601 / -1,510). The study scored the double
+against passing; in play the call it displaces is often our own game
+(board 5700, 1C 1D 2C 2D: 3NT, now a double of 3D), a raise or a rebid that
+scores more. A double at so high a priority is also read first, so
+partner left in takeout and reopening doubles as penalty (-1,534 at
+"Leaves the double in", -501 at responder's pass of a reopening double).
+
+**(a) over passes only gains a little at home, loses a little against
+BEN.** Every penalty double here from -6 to -5, so it outranks the -5
+passes that say nothing more ("No further bid", "Minimum: no further
+bid"), with the over-our-game and sacrifice doubles moved to -4 so that
+partner reads them as before (at -5 a tie made partner read the
+sacrifice double as penalty and sit instead of bidding on). 100,000
+deals: **+82** doubling errors on 82 boards (halves +38 / +44); at IMPs
+(the same deals with `[Scoring "IMP"]`) the -5 step alone +66 (+22 /
++44). Tripwire (`--limit 50`, all scenarios): 11 boards, each a pass
+that now doubles. BEN: **-11,944** (-40; -1.173 / -1.216), nine boards
+changed, the losses doubles of their part score or of a runout from our redouble. The checks
+disagree, so the rule stays at -6 (branch `partscore-double`, 4ea9d63,
+for the record). The "Minimum, no fit" pass at -4 (rebids.bid) still
+outranks the double; the double over it was not tried separately.
+
+**(b) loses in self-play at IMPs.** On top of the -5 step, at IMPs:
+**-82** doubling errors on 151 boards (halves -78 / -4); restricted to
+auctions where our side had bid, -63 with halves that disagree (-83 /
++20). BEN: -11,921 against -11,922 for the -5 step alone (+1). The study
+had said so: self-play (+95) and Rusty against local Brill (+187) keep
+these doubles, BBA's auctions (-777), the experts (-1,606) and the Brill
+field (-91) drop them. Not adopted; whether to build it for the expert
+opponents is Rick's call. The scoring term exists already (`imps`,
+`they.vul`): no engine change was needed.
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high
@@ -1365,3 +1561,21 @@ against the old one, rules at dd73167) changes none of the 100,000.
   random deals scored by `probes/tools/errors_diff.py --judge doubling`
   (tables above). That a new suit under the agreed suit's game is a cue
   bid or a try is standard practice, not yet cited.
+- **Rick, 2026-12-05:** approval of the sacrifice double (expert doubling
+  queue item 1, rusty-bidding-bot `docs/reviews/2026-11-30-expert-doubling.md`
+  and `docs/reviews/2026-12-05-doubling-headroom.md`); his 2026-11-28
+  ruling that the double beats an iffy 5M. Three trumps and a quick trick
+  are calibrated here (100,000 random deals, the BEN match); that a
+  ten-card fit makes their bid over it a double fit is the Law of Total
+  Tricks (standard practice, not yet cited).
+- **Rick, 2026-12-05:** conditions on doubles are set by double-dummy
+  feature studies. The study: rusty-bidding-bot
+  `docs/reviews/2026-12-05-sacrifice-double-features.md` (80afb61),
+  `probes/tools/double_features.py` with
+  `probes/double-features-sacrifice.toml` (Rusty self-play, BBA's
+  auctions, bridge_deals_db v2.1 in aggregate, internal measurement
+  only, the Brill field). The 16 known and the trump-trick holdings (A,
+  Kx, Qxx, Jxxx) come from it; the measurements of each change are the
+  100,000 random deals (`errors_diff.py --judge doubling`) and the
+  10,000-board BEN match above.
+- Rick, 2026-12-06 (through the measurement session): approval to build steps 1, 2 and 4 of the part-score double study (rusty-bidding-bot 1b5d73e, docs/reviews/2026-12-06-partscore-double-features.md) under the adoption rule; the measurements above (100,000 random deals at MP and at IMPs, the 10,000-board BEN match) decided against them.

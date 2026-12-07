@@ -24,14 +24,19 @@ module mini-roman "Mini-Roman 2♦"
   convention  bidding_conventions/mini_roman_2d
   needs  preempts
   skill  bidding_conventions/mini_roman_2d
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_hcp_min = tuning.openings.mini_roman_2d.second_call.band.hcp_min   # 11
+  param  t_invitational_hcp_min = tuning.openings.mini_roman_2d.second_call.invitational.hcp_min   # 9
+  param  t_open_2d_hcp_max = tuning.openings.mini_roman_2d.open_2d.hcp_max   # 15
+  param  t_open_2d_hcp_min = tuning.openings.mini_roman_2d.open_2d.hcp_min   # 11
 
 define three_suiter = (longest=4, shortest=1) | (longest=5, second_longest=4, shortest=0, S<=4, H<=4)
 
 # ── The opening ──────────────────────────────────────────────────────
 # Priority 1: it takes these hands from the one-level openings.
 when opening
-  2D  "Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0"   alert
-      shows hcp=11..15, three_suiter
+  2D  "Mini-Roman: {t_open_2d_hcp_min}-{t_open_2d_hcp_max}, 4-4-4-1 or 5-4-4-0"   alert
+      shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, three_suiter
       artificial
       priority 1
 
@@ -39,20 +44,20 @@ when opening
 # The weak calls: the cheapest four-card suit, which opener holds unless
 # it is his short suit; a diamond pass needs five.
 after 2D (P) | 2D (X)
-  2N  "Asks for the short suit: 11+, game forcing"   alert
-      shows hcp>=11
+  2N  "Asks for the short suit: {t_band_hcp_min}+, game forcing"   alert
+      shows hcp>=t_band_hcp_min
       sets  forcing=game, ask=mini_roman
       artificial
   4H  "To play"                         shows H>=6, hcp=8..14
   4S  "To play"                         shows S>=6, hcp=8..14
-  3H  "Invitational: five or more hearts"   shows H>=5, hcp=9..10
-  3S  "Invitational: five or more spades"   shows S>=5, hcp=9..10
+  3H  "Invitational: five or more hearts"   shows H>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
+  3S  "Invitational: five or more spades"   shows S>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
   P   "Five or more diamonds: to play"    shows D>=5, hcp<=10
       priority 1
   2H  "To play: four or more hearts"     shows H>=4, hcp<=10
   2S  "To play: four or more spades"     shows S>=4, hcp<=10, H<=3
   3C  "To play: five or more clubs"      shows C>=5, hcp<=10, H<=3, S<=3
-  2H  "Weak: pass or correct"            shows hcp<=10
+  2H  "Weak: pass or correct"            shows hcp<=t_band_hcp_min-1
       priority -2
 
 # ── Opener: pass, or correct from the short suit ─────────────────────
@@ -113,15 +118,15 @@ after 2D (P) 2N (P) 3x (P)
 # or for opener to describe. Weaker hands pass. Standard practice for a
 # three-suited opening, not yet cited.
 after 2D (2y) | 2D (3y) when y is not D
-  4S  "Game: 11+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=11
+  4S  "Game: {t_band_hcp_min}+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=t_band_hcp_min
       when  y is not S
       priority 2
-  4H  "Game: 11+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=11
+  4H  "Game: {t_band_hcp_min}+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=t_band_hcp_min
       when  y is not H
       priority 2
-  3N  "Game: 11+, {y} stopped"         shows hcp>=11, stop(y)
+  3N  "Game: {t_band_hcp_min}+, {y} stopped"         shows hcp>=t_band_hcp_min, stop(y)
       priority 1
-  X   "11+: values, defence or a game for opener to choose"   shows hcp>=11
+  X   "{t_band_hcp_min}+: values, defence or a game for opener to choose"   shows hcp>=t_band_hcp_min
   P   "Not enough to act"
       priority -3
 

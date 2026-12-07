@@ -13,8 +13,9 @@ opening, and opener's answer to a negative double. Cases:
 - **Redouble is 10+** and says we own the hand.
 - Raises are 6-9 with support over an overcall. **Over a double the raise
   starts at 4 total points**: BBA raises on 5 HCP with three trumps, and
-  taking the level away from a doubler is worth it. The jump raise is
-  five-card support for a major with less than 8; a minor raises to two,
+  taking the level away from a doubler is worth it. The jump raise over
+  an overcall is four-card support for a major, 2-8 HCP (Rick, 2026-12-07;
+  it was five); a minor raises to two,
   which is what BBA does with the same hands.
 - 1NT denies an unbid four-card major (partner would hear about it from
   the double) and denies three-card support for partner's major.
@@ -777,8 +778,71 @@ after-interference:84, 1N->Pass on 19 of 24 boards). 100k random deals:
 **+164** on the acting side's contract errors (halves +91 / +73),
 doubling -81, par -72. The 2NT invitation stays 11-12.
 
+## Read as the raise (2026-12-06)
+
+The raise of opener's suit over their overcall now also read the Law's compete on the same call (5+ HCP and the
+Law's trumps), which used to be read out of them by the raise's 7 or 8
+point floor (the readings check, rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
+versions tried and the measurements: total-tricks.notes.md, "Read as
+the raise".
+
+## The Brill card follows Brill: strong jump shifts, the four-trump jump raise (2026-12-06)
+
+Brill's 1C (1D) 2S is a strong jump shift (local Brill, `/explain` and
+`/bid`, rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md
+item 2): 6+ cards, 13+ total points, single-suited, game forcing. The
+Brill card now sets `competitive.jump_shift_after_overcall = strong` and
+keeps `vs_to_double.jump_shift = weak` (Brill's 1C (X) 2S is 6-9).
+
+With `strong` and a forcing new suit there was **no jump shift at all**
+here (the 13+ jumps were written only for a non-forcing new suit), so
+the strong jump shift is new: six or more, 13+ total points,
+`second_longest<=4` (Brill's `singlesuited`), game forcing, priority 2,
+two or three level. Opener's minimum continuations: support with three
+(cheapest), his own suit with length (six in a major, five in a minor),
+notrump with their suit stopped, else his suit as the least lie; the
+game-force machinery takes it from there. It is gated by the field, so
+it also reaches the other cards that set `strong` with a forcing new suit
+(SAYC, Natural, Natural-4CM, BEN-GIB-BBO, and PBS cards with BBA's
+`1X-(1Y)-2Z strong`): they gain the jump shift their card claims.
+Deviation: Brill's three-level double jump (1C (1D) 3S) has no rule in
+Brill; ours keeps none either with `strong`.
+
+Brill's 1H (1S) 3H is preemptive with **four** trumps, 2-8 HCP (item 1;
+4H 5+ and 0-8). This first came in as a Brill-card setting; since
+2026-12-07 it is the default (below). 1H (X) 3S remains the splinter
+(Rick, 2026-11-28); 1H (1S) 3S was already the splinter.
+
+## The preemptive jump raise shows four trumps on every card (Rick, 2026-12-07)
+
+Rick: "1H (1S) 3H normally shows four trumps; we are the outlier." The
+jump raise of partner's major over their one-level overcall is now four
+or more trumps and 2-8 HCP on every card (tuning
+`after_interference.second_call.preemptive_raise.hcp_min/max`), priority
+1 so four trumps jump rather than raise once; partner reads 4+ and
+2-8. The setting `competitive.jump_raise_after_overcall_four_trumps`
+(Brill card only, 2026-12-06) is dropped rather than flipped: one rule,
+no field (the simpler of the two). A jump raise of a minor is unchanged:
+five-card support, six over a minor that may be short (total-tricks.bid),
+under 8 total points. Consequence: four trumps and 8 HCP now jump too
+(the "support first" test at line 102 moved from 2H to 3H).
+
+Measured against pack d21e4ec (rbb 374ba1b; bcc-worktrees/jrk-runs):
+100k Random_Pavlicek_21GF (`--ew-set preempts.vul_one_honour=true`),
+182 boards changed, the acting side's contract errors +135.5 IMPs
+(p default; halves +51.9 / +83.6, agree), +125 at p = 1; distance from
+par +40. Most from 1H (1S) P -> 3H (+88, 37 boards) and 2H -> 3H (+12,
+91 boards). BEN check (10k Pavlicek, 21GF-GIB with meanings): -11680 ->
+-11679 IMPs, even. Scenario tripwire (`--limit 50`): 20 boards changed,
+all at 1H (1S) or its continuations (five trumps and 0-1 HCP now pass:
+Game_Overcalls 13).
+
 ## Sources
 
+- **The preemptive jump raise over an overcall, four trumps** (Rick,
+  2026-12-07: the normal treatment, we were the outlier); Brill's 1H (1S)
+  3H "4+ hearts, 2-8 HCP" (local /explain, 2026-12-06) for the range.
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
   "Jump shift in competition: weak / strong"; BBA's alerts
   ("1X-(1Y)-2Z weak") for the range and the two-level limit. Weak jump
@@ -832,3 +896,5 @@ doubling -81, par -72. The 2NT invitation stays 11-12.
   thresholds in `dsi_defence` are standard practice, not yet cited.
 - BEN checkpoint 2026-12-02 (early-diffs, after-interference:258): the cue raise. GIB and BEN free-bid a five-card major and bid 3NT with a stopper; standard practice, not yet cited.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
+- Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` of 1C-1D-2S, 1D-1H-2S, 1H-1S-3H and `/bid` with made-up hands; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md, items 1 and 2.

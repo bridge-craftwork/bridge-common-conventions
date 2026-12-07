@@ -1,0 +1,11 @@
+# The textbook treatments where our default is modern (`style is standard`).
+# Picked by `general.style = standard` during the migration; a card that
+# leaves the style unset plays no profile.
+[profile]
+description = "Textbook (standard) treatments where the default is modern"
+
+[tuning]
+"preempts.weak_two.treatment" = "textbook"          # preempts.bid, was `style is standard`
+"preempts.weak_two.textbook_responses" = true      # weak-two-responses.bid, was `style is standard`
+"rebids.after_1c_1d" = "up_the_line"                  # rebids.bid, was `style is standard`
+"openings.one_level.ten_count_clause" = false          # base.bid, was `style is standard`

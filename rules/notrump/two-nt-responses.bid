@@ -38,6 +38,7 @@ module two-nt-responses "Responses to a 2NT opening"
   param  gerber  = bidding_conventions/gerber default false
   param  tu      = bidding_conventions/texas:two_under default false
   param  style   = general.style
+  param  mtries  = tuning.notrump.after_2nt.minor_slam_tries   # true; bba false
 
 # The 2NT system's way in: our 2NT where the system came on (`systems on`
 # in one-nt.bid), RHO passing.
@@ -117,17 +118,17 @@ after nt2
 # responder then bids 6NT with slam values.
 # With Gerber on the card 4♣ asks for aces instead (gerber.bid): the club
 # hands ask and bid 6♣. The diamond try stays.
-after nt2 when style is not bba
+after nt2 when mtries
   4C  "Slam try: six or more clubs, or five and unbalanced"
       shows C>=6 | (C>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  !gerber, !tu                          # 4♣ is 2-under Texas
   4D  "Slam try: six or more diamonds, or five and unbalanced"
       shows D>=6 | (D>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  !texas_2nt                                # 4♦ is Texas (texas-transfers.bid)
-after nt2 4x (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), style is not bba
+after nt2 4x (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), mtries
   6{x}  "A fit: slam"                       shows x>=3
   4N    "No fit"                            shows x<=2
-after nt2 4x (P) 4N (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), style is not bba
+after nt2 4x (P) 4N (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), mtries
   6N  "No fit, but slam values"                  shows strength>=slam
   P   "No fit: 4NT"
       priority -5

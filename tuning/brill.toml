@@ -1,0 +1,34 @@
+# Thorvald Aagaard's Brill: only keys that differ from common.toml. Picked
+# by `general.system = brill` (Brill.json) during the migration. The Brill
+# card leaves `general.style` unset, so it never read `style is standard`.
+[profile]
+description = "Brill robots (the dailies)"
+
+[tuning]
+"preempts.weak_two.treatment" = "side_major_four"      # Brill /explain 2026-10-15, was `system is brill`
+"preempts.three_level.side_major_four" = true          # Brill /explain 2026-10-15 ("Preempt")
+"preempts.four_level.natural_minor" = true             # Brill /explain 2026-10-15 (4- and 5-level openings)
+"rebids.after_overcall.spades_before_nt" = true          # rebids.bid, was `system is brill` (brill-gaps F17)
+"rebids.after_1m_1nt_2nt.club_stop" = true             # game-force.bid, was `system is brill`
+"responses.limit_raise" = "four_trumps"                # Brill /explain 2026-10-15 ("Nat, Inv, 10-12"), was `system is brill`
+"responses.one_nt.weak_three_card_raise" = false
+"responses.single_raise.constructive_2_1" = false      # the Brill card's raises are Brill's
+"responses.soloway.hcp_16" = true                       # Brill /explain 2026-10-15 ("Soloway")
+"competitive.after_double.truscott_minor" = true        # after-interference.bid, was `system is brill`
+"competitive.after_double.splinters" = true             # Rick 2026-11-28, the Brill card only
+"competitive.nt_overcall.semibalanced" = true           # Brill /explain 2026-10-15 ("Overcalling ... with 1N")
+"competitive.cappelletti.hcp_10" = true                 # Brill /explain 2026-10-15 ("Cappelletti")
+"competitive.jordan.three_trumps" = true                # Brill /explain 2026-10-15 ("TruscottMajor")
+"doubles.penalty.strict" = true                         # Rick 2026-11-30: the Brill card keeps the stricter doubles
+"notrump.super_accept.jump_minimum" = true              # Brill /explain 2026-10-15, 2026-12-02 ("Superaccept")
+"slam.after_2c_3nt.gerber" = true                       # over-3nt.bid, was `system is brill`
+"openings.three_nt.no_five_major" = true                # Brill /explain 2026-10-15 ("Balanced hand, 25-27 HCP")
+"rebids.impossible_2s.five_card_minor" = true          # Brill /explain 2026-12-02 ("Impossible 2S")
+"rebids.nmf.off_after_minor_rebid" = true              # Rick 2026-11-28: Brill reads 1C-1S-2C-2D as natural
+"notrump.transfers.completion_denies_four" = true      # Brill /explain 2026-10-15 ("No superaccept")
+"notrump.transfers.splinters" = true                   # Brill /explain 2026-12-02 (after 1NT-2D-2H)
+"notrump.texas.over_3nt_opening" = true                # Brill /explain 2026-12-02 ("Texas after 3N-P-4D")
+"slam.over_3nt_opening.gerber" = true                  # Brill /explain 2026-10-15 (after 3N P: "Gerber")
+"rebids.after_1c_1d.no_walsh_1nt" = true              # Rick 2026-11-28 (brill-gaps F17), was `nmfsys is brill`
+"rebids.after_1m_1nt.two_nt_17_18" = true              # Brill /explain 2026-12-02 ("Invitational")
+"rebids.two_over_one.new_suit_extras_min" = 14           # Brill /explain and /bid 2026-12-06: 1S-2H-3C 15+ total, 1S-2D-3C 14+ HCP

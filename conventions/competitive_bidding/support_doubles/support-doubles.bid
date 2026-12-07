@@ -22,6 +22,14 @@ module support-doubles "Support doubles and redoubles"
   skill  competitive_bidding/support_doubles
   param  rdbl = rdbl default false
   param  through = through
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_total_points_min = tuning.doubles.support_doubles.band.total_points_min   # 12
+  param  t_invitational_total_points_min = tuning.doubles.support_doubles.invitational.total_points_min   # 10
+  param  t_stopper_20_hcp_min = tuning.doubles.support_doubles.stopper_20.hcp_min   # 20
+  param  t_stopper_6_total_points_min = tuning.doubles.support_doubles.stopper_6.total_points_min   # 6
+  param  t_stopper_hcp_min = tuning.doubles.support_doubles.stopper.hcp_min   # 18
+  param  t_stopper_invitational_total_points_min = tuning.doubles.support_doubles.stopper_invitational.total_points_min   # 11
+  param  t_stopper_total_points_min = tuning.doubles.support_doubles.stopper.total_points_min   # 13
 
 # ── Opener: the double shows three, the raise four ───────────────────
 # BBA doubles on every hand with three of partner's major, 11 to 21, and
@@ -39,17 +47,17 @@ after 1x (*) 1M (1z) | 1x (*) 1M (2z) | 1x (*) 1M (3z) when M is not x, z is not
     # hand (rebids.bid, ticket b6), which gives way to the support double
     # here. The strong hands without three of the major still need a
     # call: BBA bids 2NT or 3NT with 18 (probes/support-x-1C-X-1H-1S.toml).
-    jump(N) "18-19 balanced with a stopper in {z}"
+    jump(N) "{t_stopper_hcp_min}-19 balanced with a stopper in {z}"
         when  nt_jump_to_game                  # 3NT at most (rebids.bid)
-        shows  balanced, hcp=18..19, M<=2, stop(z)
+        shows  balanced, hcp=t_stopper_hcp_min..t_stopper_20_hcp_min-1, M<=2, stop(z)
         when   lho.last=X
-    3N  "20+ with a stopper in {z}"
-        shows  hcp>=20, M<=2, stop(z)
+    3N  "{t_stopper_20_hcp_min}+ with a stopper in {z}"
+        shows  hcp>=t_stopper_20_hcp_min, M<=2, stop(z)
         when   lho.last=X
         priority -1
-    cheapest(z) "Cue bid: 18+, forcing to game"
+    cheapest(z) "Cue bid: {t_stopper_hcp_min}+, forcing to game"
         alert  artificial
-        shows  hcp>=18, M<=2
+        shows  hcp>=t_stopper_hcp_min, M<=2
         when   lho.last=X
         sets   forcing=game
         priority -3
@@ -69,47 +77,47 @@ after 1x (*) 1M (X) when M is not x, rdbl
 # probes/support-x-resp-1C-1H-1S.toml).
 when asked support(M, x, z), rho.last=P, partner.last=X
   cheapest(M) "Five or more {M}, minimum"
-      shows M>=5, points<=9
+      shows M>=5, points<=t_invitational_total_points_min-1
       sets  trump=M, ask=signoff
-  jump(M) "Five or more {M}, 10-11, invitational"
-      shows M>=5, points=10..11
+  jump(M) "Five or more {M}, {t_invitational_total_points_min}-11, invitational"
+      shows M>=5, points=t_invitational_total_points_min..t_band_total_points_min-1
       sets  trump=M, ask=invite(M)
-  4M  "Five or more {M}, 12+: game"
-      shows M>=5, points>=12
+  4M  "Five or more {M}, {t_band_total_points_min}+: game"
+      shows M>=5, points>=t_band_total_points_min
       sets  trump=M
-  1N  "Four {M}, 6-10 balanced with a stopper in {z}"
-      shows M=4, balanced, points=6..10, stop(z)
+  1N  "Four {M}, {t_stopper_6_total_points_min}-10 balanced with a stopper in {z}"
+      shows M=4, balanced, points=t_stopper_6_total_points_min..t_stopper_invitational_total_points_min-1, stop(z)
       sets  ask=signoff
-  2N  "Four {M}, 11-12, a stopper in {z}, invitational"
-      shows M=4, semibalanced, points=11..12, stop(z)
+  2N  "Four {M}, {t_stopper_invitational_total_points_min}-12, a stopper in {z}, invitational"
+      shows M=4, semibalanced, points=t_stopper_invitational_total_points_min..t_stopper_total_points_min-1, stop(z)
       sets  ask=nt_invite
-  3N  "Four {M}, 13+ with a stopper in {z}"
-      shows M=4, semibalanced, points>=13, stop(z)
+  3N  "Four {M}, {t_stopper_total_points_min}+ with a stopper in {z}"
+      shows M=4, semibalanced, points>=t_stopper_total_points_min, stop(z)
   # The minor bids only at the two level, and never in a suit LHO has
   # shown (2026-09-28: 1C (1D) 1S (2H) X (P) 3D left us in a 5-card fit).
   cheapest(x) "Raise: four or more {x}, minimum"
-      shows x>=4, M=4, points<=10
+      shows x>=4, M=4, points<=t_stopper_invitational_total_points_min-1
       when  x is C | x is D, z is not x, cheapest_rank(x)<=14
       sets  ask=signoff
   cheapest(D) "Four or more diamonds, minimum"
-      shows D>=4, M=4, points<=10
+      shows D>=4, M=4, points<=t_stopper_invitational_total_points_min-1
       when  x is C, z is not D, cheapest_rank(D)<=14
       when  maybe lho.D<=4
       sets  ask=signoff
       priority -1
   cheapest(C) "Four or more clubs, minimum"
-      shows C>=4, M=4, points<=10
+      shows C>=4, M=4, points<=t_stopper_invitational_total_points_min-1
       when  x is not C, z is not C, cheapest_rank(C)<=14
       when  maybe lho.C<=4
       sets  ask=signoff
       priority -1
-  cheapest(z) "Cue bid: four {M}, 13+, no stopper in {z}"
+  cheapest(z) "Cue bid: four {M}, {t_stopper_total_points_min}+, no stopper in {z}"
       alert  artificial
-      shows M=4, points>=13
+      shows M=4, points>=t_stopper_total_points_min
       sets  forcing=game, ask=support_cue(M, z)
       priority -1
-  jump(M) "Four {M}, 11-12, invitational"
-      shows M=4, points=11..12
+  jump(M) "Four {M}, {t_stopper_invitational_total_points_min}-12, invitational"
+      shows M=4, points=t_stopper_invitational_total_points_min..t_stopper_total_points_min-1
       sets  trump=M, ask=invite(M)
       priority -2
   # BBA converts the double on 30 of 184 hands with four of partner's
@@ -127,8 +135,8 @@ when asked support(M, x, z), rho.last=P, partner.last=X
 # probes/support-xx-resp-1C-1H-X.toml).
 when asked support(M), rho.last=P, partner.last=XX
   P   "Plays one {M} redoubled"
-  4M  "Five or more {M}, 13+: game"
-      shows M>=5, points>=13
+  4M  "Five or more {M}, {t_stopper_total_points_min}+: game"
+      shows M>=5, points>=t_stopper_total_points_min
       sets  trump=M
       priority -1
 
@@ -139,8 +147,8 @@ when asked support(M), rho.last!=P
   cheapest(M) "Competes: five or more {M}"
       shows M>=5, points<=11
       sets  trump=M, ask=signoff     # opener goes on only with 19+ (rebids.bid)
-  4M  "Five or more {M}, 12+: game"
-      shows M>=5, points>=12
+  4M  "Five or more {M}, {t_band_total_points_min}+: game"
+      shows M>=5, points>=t_band_total_points_min
       sets  trump=M
   P   "No further bid"
       priority -10

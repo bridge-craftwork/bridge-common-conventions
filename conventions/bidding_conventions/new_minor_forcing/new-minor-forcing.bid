@@ -16,7 +16,12 @@ module new-minor-forcing "New Minor Forcing"
   param  twoway = bidding_conventions/two_way_nmf default false
   param  xyz = bidding_conventions/xyz default false
   param  mr0 = bidding_conventions/new_minor_forcing:after_minor_rebid default false
-  param  system = general.system   # `brill`: Brill plays 1C-1S-2C-2D natural (/explain), so not on the Brill card
+  param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid   # false; brill true: Brill plays 1C-1S-2C-2D natural (/explain)
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_maximum_invites_hcp_min = tuning.rebids.new_minor_forcing.later.maximum_invites.hcp_min   # 14
+  param  t_natural_total_points_min = tuning.rebids.new_minor_forcing.later.natural.total_points_min   # 6
+  param  t_new_minor_asks_total_points_min = tuning.rebids.new_minor_forcing.later.new_minor_asks.total_points_min   # 13
+  param  w1n_sp = bidding_conventions/walsh:one_nt_hides_spades default false   # 1m-1H-1NT may hold four spades (rebids.bid)
 
 # Checkback, Roudi and two-way NMF each replace NMF when the card has
 # both (no PBS card does).
@@ -27,13 +32,13 @@ module new-minor-forcing "New Minor Forcing"
 # 2NT and 3NT describe: opener's 1NT denies four of responder's major).
 after 1C (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
   2C  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
@@ -45,6 +50,9 @@ when asked nmf
   2H  "Three hearts"                       shows H=3        when partner.H>=4
   2S  "Three spades"                       shows S=3        when partner.S>=4
   2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4
+  # Walsh style (`walsh:one_nt_hides_spades`): 1NT over 1H may hold four
+  # spades, and responder's ask may be four of each major.
+  2S  "Four spades, not three hearts"      shows S>=4, H<=2  when partner.H>=4, w1n_sp
   2N  "No fit, minimum"            shows hcp<=shown.hcp.max-1
       priority -1
   3N  "No fit, maximum"               shows hcp>=shown.hcp.max
@@ -53,11 +61,12 @@ when asked nmf
 # Responder places the contract: with a fit, invite (3M) or bid game (4M);
 # without one, 2NT invites and 3NT is game.
 when answered nmf
-  4H  "Game in the heart fit"              shows points+partner.hcp.min>=25, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3
+  # A long major opposite opener's known two is a fit too (2026-12-06).
+  4H  "Game in the heart fit"              shows points+partner.hcp.min>=25, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
   3H  "Invitational, heart fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows points+partner.hcp.min>=25, S>=5   when partner.S>=3
-  3S  "Invitational, spade fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, S>=5   when partner.S>=3   sets ask=invite(S)
-  3N  "Game, no fit"                       shows points+partner.hcp.min>=25
+  4S  "Game in the spade fit"              shows points+partner.hcp.min>=25, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8
+  3S  "Invitational, spade fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
+  3N  "Game, no fit"                       shows points+partner.hcp.min>=25, H+partner.H.min<=7, S+partner.S.min<=7
   2N  "Invitational, no fit"               shows points+partner.hcp.min>=23, points+partner.hcp.min<=24   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N
   P   "No game: opener is minimum"         shows points+partner.hcp.min<=24   when partner.last=2N
@@ -76,35 +85,35 @@ when answered nmf
 # a fit for opener's minor, or an unbid suit unstopped; balanced hands
 # with stoppers bid 3NT. Off on the Brill card, which follows Brill's
 # own system (Rick, 2026-11-28): Brill reads 1C-1S-2C-2D as natural.
-define mr = mr0, system is not brill
+define mr = mr0, !nmf_off
 after 1D (P) 1M (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
   3C  "New Minor Forcing: game forcing, asks for three-card support"  alert
-      shows points>=13, M>=4, M>=5 | D>=3 | !stop(C) | (M is S, !stop(H)), M is S | S<=3   # four spades after 1H: the reverse
+      shows points>=t_new_minor_asks_total_points_min, M>=4, M>=5 | D>=3 | !stop(C) | (M is S, !stop(H)), M is S | S<=3   # four spades after 1H: the reverse
       sets  forcing=game, ask=nmf_gf
       artificial
       priority 1
 after 1C (P) 1M (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: game forcing, asks for three-card support"  alert
-      shows points>=13, M>=4, M>=5 | C>=3 | !stop(D) | (M is S, !stop(H)) | (M is H, !stop(S)), M is S | S<=3   # four spades after 1H: the reverse
+      shows points>=t_new_minor_asks_total_points_min, M>=4, M>=5 | C>=3 | !stop(D) | (M is S, !stop(H)) | (M is H, !stop(S)), M is S | S<=3   # four spades after 1H: the reverse
       sets  forcing=game, ask=nmf_gf
       artificial
       priority 1
 after 1D (P) 1S (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=6, points<=12
+  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 after 1C (P) 1S (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=6, points<=12
+  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 
 # Opener over the non-forcing 2♥: pass, prefer spades, or with a
 # maximum raise hearts or bid 2NT.
 after 1m (P) 1S (P) 2m (P) 2H (P) when mr, m is C | m is D
-  3H  "Four hearts, a maximum: invites"   shows H>=4, hcp>=14
+  3H  "Four hearts, a maximum: invites"   shows H>=4, hcp>=t_maximum_invites_hcp_min
       sets  ask=invite(H)
       priority 2
   2S  "Preference: two or three spades"   shows S>=2, S>=H | H<=2
       priority 2
-  2N  "A maximum, no fit: invites"        shows hcp>=14, H<=3, S<=2
+  2N  "A maximum, no fit: invites"        shows hcp>=t_maximum_invites_hcp_min, H<=3, S<=2
       sets  ask=nt_invite
       priority 2
   P   "Plays 2♥"
@@ -130,9 +139,9 @@ when asked nmf_gf
 
 # Responder places the game: the major with a fit, else notrump.
 when answered nmf_gf
-  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3
+  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
       sets  trump=H
-  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3
+  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8
       sets  trump=S
-  3N  "Game in notrump"
+  3N  "Game in notrump"         shows H+partner.H.min<=7, S+partner.S.min<=7
       priority -1

@@ -27,28 +27,32 @@ module modified-jacoby-2nt "Modified Jacoby 2NT"
   param  rkcb  = bidding_conventions/roman_keycard default false
   param  bw    = bidding_conventions/blackwood default false
   param  cue   = bidding_conventions/control_bids default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_asks_opener_describe_hcp_min = tuning.majors.modified_jacoby_2nt.later.asks_opener_describe.hcp_min   # 15
+  param  t_minimum_nothing_extra_hcp_max = tuning.majors.modified_jacoby_2nt.rebid.minimum_nothing_extra.hcp_max   # 12
+  param  t_step_hcp_min = tuning.majors.modified_jacoby_2nt.rebid.step.hcp_min   # 15
 
 # ── Opener's rebid ───────────────────────────────────────────────────
 after 1M (P) 2N (P) when seat<=2   # a passed hand's 2NT is natural (responses.bid)
   4M  "Minimum, 5-3-3-2, nothing extra"
-      shows hcp<=12, shape 5-3-3-2, M=5
+      shows hcp<=t_minimum_nothing_extra_hcp_max, shape 5-3-3-2, M=5
       priority 1                       # ahead of 3♣, which these hands also fit
   3C  "Minimum, 14 HCP or less: 3♦ asks"  alert
-      shows hcp<=14
+      shows hcp<=t_step_hcp_min-1
       artificial
-  3D  "15+, a singleton or void: 3♥ asks where"  alert
-      shows hcp>=15, shortest<=1
+  3D  "{t_step_hcp_min}+, a singleton or void: 3♥ asks where"  alert
+      shows hcp>=t_step_hcp_min, shortest<=1
       artificial
-  3H  "15+, 5-4-2-2: 3♠ asks for the four-card suit"  alert
-      shows hcp>=15, shape 5-4-2-2, M=5
+  3H  "{t_step_hcp_min}+, 5-4-2-2: 3♠ asks for the four-card suit"  alert
+      shows hcp>=t_step_hcp_min, shape 5-4-2-2, M=5
       artificial
-  3S  "15+, six or more trumps, no singleton or void"  alert
-      shows hcp>=15, M>=6, shortest>=2
+  3S  "{t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
+      shows hcp>=t_step_hcp_min, M>=6, shortest>=2
       artificial
-  3N  "15+, 5-3-3-2"
-      shows hcp>=15, shape 5-3-3-2, M=5
-  4x  "15+, a good five-card side suit"
-      shows hcp>=15, x>=5, quality(x)>=good
+  3N  "{t_step_hcp_min}+, 5-3-3-2"
+      shows hcp>=t_step_hcp_min, shape 5-3-3-2, M=5
+  4x  "{t_step_hcp_min}+, a good five-card side suit"
+      shows hcp>=t_step_hcp_min, x>=5, quality(x)>=good
       when  x is not M, M is S | x is not S
 
 # ── They bid over the 2NT ────────────────────────────────────────────
@@ -63,11 +67,11 @@ after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M, seat<=2
       shows x<=1
       artificial
       priority 16                      # ahead of everything else here, as the shortness is the news
-  3N  "15+, balanced, the ace or king of {x}"
-      shows hcp>=15, balanced, has(A,x) | has(K,x)
+  3N  "{t_step_hcp_min}+, balanced, the ace or king of {x}"
+      shows hcp>=t_step_hcp_min, balanced, has(A,x) | has(K,x)
       priority 15
   4M  "Dead minimum, 6-3-2-2"
-      shows hcp<=12, shape 6-3-2-2, M=6
+      shows hcp<=t_minimum_nothing_extra_hcp_max, shape 6-3-2-2, M=6
       priority 15
   3y  "Natural or a control in {y}"
       shows (y>=5, quality(y)>=good) | has(A,y) | has(K,y)
@@ -112,20 +116,20 @@ after 1M (P) 2N (X) when seat<=2
       shows hcp<=14
       artificial
       priority 15
-  step(1)  "Step 2: 15+, a singleton or void"  alert
-      shows hcp>=15, shortest<=1
+  step(1)  "Step 2: {t_step_hcp_min}+, a singleton or void"  alert
+      shows hcp>=t_step_hcp_min, shortest<=1
       artificial
       priority 15
-  step(2)  "Step 3: 15+, 5-4-2-2"  alert
-      shows hcp>=15, shape 5-4-2-2, M=5
+  step(2)  "Step 3: {t_step_hcp_min}+, 5-4-2-2"  alert
+      shows hcp>=t_step_hcp_min, shape 5-4-2-2, M=5
       artificial
       priority 15
-  step(3)  "Step 4: 15+, six or more trumps, no singleton or void"  alert
-      shows hcp>=15, M>=6, shortest>=2
+  step(3)  "Step 4: {t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
+      shows hcp>=t_step_hcp_min, M>=6, shortest>=2
       artificial
       priority 15
-  step(4)  "Step 5: 15+, 5-3-3-2"  alert
-      shows hcp>=15, shape 5-3-3-2, M=5
+  step(4)  "Step 5: {t_step_hcp_min}+, 5-3-3-2"  alert
+      shows hcp>=t_step_hcp_min, shape 5-3-3-2, M=5
       artificial
       priority 15
 
@@ -254,12 +258,12 @@ define mj_try(t) = slam_interest(t) | tp(t) + partner.hcp.max >= mj_relay_floor
 
 after 1M (P) 2N (P) 3C (P)
   3D  "Asks opener to describe the minimum"  alert
-      shows hcp >= 15
+      shows hcp>=t_asks_opener_describe_hcp_min
       sets  ask=mj_relay
       artificial
       priority 15                      # the relay, ahead of the control bids (12-14)
   4M  "Game: no slam interest opposite a minimum"
-      shows hcp <= 14
+      shows hcp<=t_asks_opener_describe_hcp_min-1
       priority 15                      # Rick 2026-11-07: tell the defenders nothing
 
 after 1M (P) 2N (P) 3D (P)

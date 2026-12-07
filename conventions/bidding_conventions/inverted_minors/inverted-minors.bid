@@ -19,52 +19,64 @@ module inverted-minors "Inverted minor raises"
   convention  bidding_conventions/inverted_minors
   needs  responses
   skill  bidding_conventions/inverted_minors
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_15_hcp_min = tuning.responses.inverted_minors.later.band_15.hcp_min   # 15
+  param  t_band_hcp_min = tuning.responses.inverted_minors.later.band.hcp_min   # 12
+  param  t_extras_shape_heart_hcp_min = tuning.responses.inverted_minors.rebid.extras_shape_heart.hcp_min   # 15
+  param  t_heart_stopper_hcp_min = tuning.responses.inverted_minors.later.heart_stopper.hcp_min   # 10
+  param  t_inverted_raise_major_hcp_min = tuning.responses.inverted_minors.second_call.inverted_raise_major.hcp_min   # 10
+  param  t_opposite_weak_raise_hcp_min = tuning.responses.inverted_minors.rebid.opposite_weak_raise.hcp_min   # 18
+  param  t_slam_try_extras_hcp_min = tuning.responses.inverted_minors.rebid.slam_try_extras.hcp_min   # 16
+  param  t_splinter_heart_shortness_hcp_min = tuning.responses.inverted_minors.rebid.splinter_heart_shortness.hcp_min   # 13
+  param  t_values_13_hcp_min = tuning.responses.inverted_minors.later.values_13.hcp_min   # 13
+  param  t_values_hcp_min = tuning.responses.inverted_minors.later.values.hcp_min   # 11
+  param  t_weak_raise_major_hcp_min = tuning.responses.inverted_minors.second_call.weak_raise_major.hcp_min   # 5
 
 after 1m (P)
-  2m  "Inverted raise: 10+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=10, H<=3, S<=3
+  2m  "Inverted raise: {t_inverted_raise_major_hcp_min}+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=t_inverted_raise_major_hcp_min, H<=3, S<=3
       sets  forcing=round, trump=m
-  3m  "Weak raise: 5-9, 5+ {m}, no 4-card major"  shows m>=5, hcp=5..9, H<=3, S<=3
+  3m  "Weak raise: {t_weak_raise_major_hcp_min}-9, 5+ {m}, no 4-card major"  shows m>=5, hcp=t_weak_raise_major_hcp_min..t_inverted_raise_major_hcp_min-1, H<=3, S<=3
       sets  trump=m
 
 # Opener over the weak raise (5-9): game needs about 18 (rebids.bid's
 # 14+ is for the limit raise without inverted minors; conv-ab 2026-10-07
 # found 14-counts bidding 3NT opposite 5-9).
 after 1m (P) 3m (P)
-  3N  "Game opposite the weak raise: 18+, balanced"   shows hcp>=18, balanced | semibalanced
+  3N  "Game opposite the weak raise: {t_opposite_weak_raise_hcp_min}+, balanced"   shows hcp>=t_opposite_weak_raise_hcp_min, balanced | semibalanced
       priority 1
-  5m  "Game opposite the weak raise: 18+, unbalanced"  shows hcp>=18
+  5m  "Game opposite the weak raise: {t_opposite_weak_raise_hcp_min}+, unbalanced"  shows hcp>=t_opposite_weak_raise_hcp_min
       priority 1
   P   "No game opposite the weak raise"              shows hcp<=17
       priority 1
 
 # ── 1C-2C ─────────────────────────────────────────────────────────
 after 1C (P) 2C (P)
-  2N  "12-14 balanced"                        shows balanced, hcp<=14
-  3N  "18-19 balanced"                        shows balanced, hcp>=18
-  3C  "Minimum, unbalanced"                   shows !balanced, hcp<=14
-  2D  "Extras or shape, a diamond stopper"    shows stop(D), hcp>=15 | !balanced
+  2N  "12-14 balanced"                        shows balanced, hcp<=t_extras_shape_heart_hcp_min-1
+  3N  "{t_opposite_weak_raise_hcp_min}-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
+  3C  "Minimum, unbalanced"                   shows !balanced, hcp<=t_extras_shape_heart_hcp_min-1
+  2D  "Extras or shape, a diamond stopper"    shows stop(D), hcp>=t_extras_shape_heart_hcp_min | !balanced
       priority -1
-  2H  "Extras or shape, a heart stopper"      shows stop(H), hcp>=15 | !balanced, !stop(D)
+  2H  "Extras or shape, a heart stopper"      shows stop(H), hcp>=t_extras_shape_heart_hcp_min | !balanced, !stop(D)
       priority -1
-  2S  "Extras or shape, a spade stopper"      shows stop(S), hcp>=15 | !balanced, !stop(H), !stop(D)
+  2S  "Extras or shape, a spade stopper"      shows stop(S), hcp>=t_extras_shape_heart_hcp_min | !balanced, !stop(H), !stop(D)
       priority -1
-  3H  "Splinter: heart shortness, four clubs"  shows H<=1, C>=4, hcp>=13
+  3H  "Splinter: heart shortness, four clubs"  shows H<=1, C>=4, hcp>=t_splinter_heart_shortness_hcp_min
       priority 1
-  3S  "Splinter: spade shortness, four clubs"  shows S<=1, C>=4, hcp>=13
+  3S  "Splinter: spade shortness, four clubs"  shows S<=1, C>=4, hcp>=t_splinter_heart_shortness_hcp_min
       priority 1
-  4C  "Slam try, extras and a fit"            shows C>=4, hcp>=16, !balanced
+  4C  "Slam try, extras and a fit"            shows C>=4, hcp>=t_slam_try_extras_hcp_min, !balanced
 # Opposite 12-14 and a nine-card minor fit, game from 12 (11 with a
 # fifth trump): 3NT makes about half the time there (conv-ab, 2026-10-07).
 after 1C (P) 2C (P) 2N (P)
-  3N  "Game values"                           shows hcp>=12 | (hcp>=11, C>=5)
+  3N  "Game values"                           shows hcp>=t_band_hcp_min | (hcp>=t_values_hcp_min, C>=5)
   3C  "Minimum, to play"                      shows hcp<=11, hcp<=10 | C<=4, !balanced
   P   "Minimum, balanced"      shows hcp<=11, hcp<=10 | C<=4, balanced
 after 1C (P) 2C (P) 2N (P) 3C (P)
   P   "No further bid"
       priority -1
 after 1C (P) 2C (P) 3C (P)
-  3N  "Game values, the majors held"          shows hcp>=12, stop(S), stop(H)
-  5C  "Game values"                           shows hcp>=13
+  3N  "Game values, the majors held"          shows hcp>=t_band_hcp_min, stop(S), stop(H)
+  5C  "Game values"                           shows hcp>=t_values_13_hcp_min
       priority -1
   P   "Minimum"                               shows hcp<=12
       priority -2
@@ -74,53 +86,53 @@ after 1C (P) 2C (P) 4C (P)
   5C  "Declines the slam try"
       priority -1
 after 1C (P) 2C (P) 2D (P) | 1C (P) 2C (P) 2H (P) | 1C (P) 2C (P) 2S (P)
-  2N  "10-12, balanced"                       shows hcp<=12, balanced
-  3N  "Game values"                           shows hcp>=13
-  3C  "10-12, unbalanced"                     shows hcp<=12
+  2N  "10-12, balanced"                       shows hcp<=t_values_13_hcp_min-1, balanced
+  3N  "Game values"                           shows hcp>=t_values_13_hcp_min
+  3C  "10-12, unbalanced"                     shows hcp<=t_values_13_hcp_min-1
       priority -1
 after 1C (P) 2C (P) 2D (P) 2N (P) | 1C (P) 2C (P) 2H (P) 2N (P) | 1C (P) 2C (P) 2S (P) 2N (P)
-  3N  "Game"                                  shows hcp>=15
-  3C  "Minimum, unbalanced"                   shows hcp<=14
+  3N  "Game"                                  shows hcp>=t_band_15_hcp_min
+  3C  "Minimum, unbalanced"                   shows hcp<=t_band_15_hcp_min-1
       priority -1
 after 1C (P) 2C (P) 3H (P)
-  3N  "A heart stopper"                           shows hcp>=10, stop(H)
-  5C  "Game in clubs"                        shows hcp>=12
+  3N  "A heart stopper"                           shows hcp>=t_heart_stopper_hcp_min, stop(H)
+  5C  "Game in clubs"                        shows hcp>=t_band_hcp_min
       priority -1
-  4C  "Minimum"                               shows hcp<=11
+  4C  "Minimum"                               shows hcp<=t_band_hcp_min-1
       priority -1
 after 1C (P) 2C (P) 3S (P)
-  3N  "A spade stopper"                           shows hcp>=10, stop(S)
-  5C  "Game in clubs"                        shows hcp>=12
+  3N  "A spade stopper"                           shows hcp>=t_heart_stopper_hcp_min, stop(S)
+  5C  "Game in clubs"                        shows hcp>=t_band_hcp_min
       priority -1
-  4C  "Minimum"                               shows hcp<=11
+  4C  "Minimum"                               shows hcp<=t_band_hcp_min-1
       priority -1
 
 # ── 1D-2D ─────────────────────────────────────────────────────────
 after 1D (P) 2D (P)
-  2N  "12-14 balanced"                        shows balanced, hcp<=14
-  3N  "18-19 balanced"                        shows balanced, hcp>=18
-  3D  "Minimum, unbalanced"                   shows !balanced, hcp<=14
-  2H  "Extras or shape, a heart stopper"      shows stop(H), hcp>=15 | !balanced
+  2N  "12-14 balanced"                        shows balanced, hcp<=t_extras_shape_heart_hcp_min-1
+  3N  "{t_opposite_weak_raise_hcp_min}-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
+  3D  "Minimum, unbalanced"                   shows !balanced, hcp<=t_extras_shape_heart_hcp_min-1
+  2H  "Extras or shape, a heart stopper"      shows stop(H), hcp>=t_extras_shape_heart_hcp_min | !balanced
       priority -1
-  2S  "Extras or shape, a spade stopper"      shows stop(S), hcp>=15 | !balanced, !stop(H)
+  2S  "Extras or shape, a spade stopper"      shows stop(S), hcp>=t_extras_shape_heart_hcp_min | !balanced, !stop(H)
       priority -1
-  3H  "Splinter: heart shortness, four diamonds"  shows H<=1, D>=4, hcp>=13
+  3H  "Splinter: heart shortness, four diamonds"  shows H<=1, D>=4, hcp>=t_splinter_heart_shortness_hcp_min
       priority 1
-  3S  "Splinter: spade shortness, four diamonds"  shows S<=1, D>=4, hcp>=13
+  3S  "Splinter: spade shortness, four diamonds"  shows S<=1, D>=4, hcp>=t_splinter_heart_shortness_hcp_min
       priority 1
-  4D  "Slam try, extras and a fit"            shows D>=4, hcp>=16, !balanced
+  4D  "Slam try, extras and a fit"            shows D>=4, hcp>=t_slam_try_extras_hcp_min, !balanced
 # Opposite 12-14 and a nine-card minor fit, game from 12 (11 with a
 # fifth trump): 3NT makes about half the time there (conv-ab, 2026-10-07).
 after 1D (P) 2D (P) 2N (P)
-  3N  "Game values"                           shows hcp>=12 | (hcp>=11, D>=5)
+  3N  "Game values"                           shows hcp>=t_band_hcp_min | (hcp>=t_values_hcp_min, D>=5)
   3D  "Minimum, to play"                      shows hcp<=11, hcp<=10 | D<=4, !balanced
   P   "Minimum, balanced"      shows hcp<=11, hcp<=10 | D<=4, balanced
 after 1D (P) 2D (P) 2N (P) 3D (P)
   P   "No further bid"
       priority -1
 after 1D (P) 2D (P) 3D (P)
-  3N  "Game values, the majors held"          shows hcp>=12, stop(S), stop(H)
-  5D  "Game values"                           shows hcp>=13
+  3N  "Game values, the majors held"          shows hcp>=t_band_hcp_min, stop(S), stop(H)
+  5D  "Game values"                           shows hcp>=t_values_13_hcp_min
       priority -1
   P   "Minimum"                               shows hcp<=12
       priority -2
@@ -130,40 +142,40 @@ after 1D (P) 2D (P) 4D (P)
   5D  "Declines the slam try"
       priority -1
 after 1D (P) 2D (P) 2H (P) | 1D (P) 2D (P) 2S (P)
-  2N  "10-12, balanced"                       shows hcp<=12, balanced
-  3N  "Game values"                           shows hcp>=13
-  3D  "10-12, unbalanced"                     shows hcp<=12
+  2N  "10-12, balanced"                       shows hcp<=t_values_13_hcp_min-1, balanced
+  3N  "Game values"                           shows hcp>=t_values_13_hcp_min
+  3D  "10-12, unbalanced"                     shows hcp<=t_values_13_hcp_min-1
       priority -1
 # Four diamonds: game values, unbalanced, the other major unguarded
 # (Rick, 2026-12-02 grid round; call grid 2026-11-27: GIB's tree "5+ D,
 # 12+ HCP, 13+ total points", Brill's "InvertedMinor after 1D-P-2D":
 # natural). Forcing: opener signs off in 5♦ or goes on toward slam.
 after 1D (P) 2D (P) 2H (P)
-  4D  "Game values, unbalanced, no spade stopper"   shows D>=5, hcp>=13, !balanced, !stop(S)
+  4D  "Game values, unbalanced, no spade stopper"   shows D>=5, hcp>=t_values_13_hcp_min, !balanced, !stop(S)
       sets  trump=D, forcing=round
       priority 1
 after 1D (P) 2D (P) 2S (P)
-  4D  "Game values, unbalanced, no heart stopper"   shows D>=5, hcp>=13, !balanced, !stop(H)
+  4D  "Game values, unbalanced, no heart stopper"   shows D>=5, hcp>=t_values_13_hcp_min, !balanced, !stop(H)
       sets  trump=D, forcing=round
       priority 1
 after 1D (P) 2D (P) 2H (P) 4D (P) | 1D (P) 2D (P) 2S (P) 4D (P)
   5D  "Minimum: game in diamonds"
       priority -1
 after 1D (P) 2D (P) 2H (P) 2N (P) | 1D (P) 2D (P) 2S (P) 2N (P)
-  3N  "Game"                                  shows hcp>=15
-  3D  "Minimum, unbalanced"                   shows hcp<=14
+  3N  "Game"                                  shows hcp>=t_band_15_hcp_min
+  3D  "Minimum, unbalanced"                   shows hcp<=t_band_15_hcp_min-1
       priority -1
 after 1D (P) 2D (P) 3H (P)
-  3N  "A heart stopper"                           shows hcp>=10, stop(H)
-  5D  "Game in diamonds"                        shows hcp>=12
+  3N  "A heart stopper"                           shows hcp>=t_heart_stopper_hcp_min, stop(H)
+  5D  "Game in diamonds"                        shows hcp>=t_band_hcp_min
       priority -1
-  4D  "Minimum"                               shows hcp<=11
+  4D  "Minimum"                               shows hcp<=t_band_hcp_min-1
       priority -1
 after 1D (P) 2D (P) 3S (P)
-  3N  "A spade stopper"                           shows hcp>=10, stop(S)
-  5D  "Game in diamonds"                        shows hcp>=12
+  3N  "A spade stopper"                           shows hcp>=t_heart_stopper_hcp_min, stop(S)
+  5D  "Game in diamonds"                        shows hcp>=t_band_hcp_min
       priority -1
-  4D  "Minimum"                               shows hcp<=11
+  4D  "Minimum"                               shows hcp<=t_band_hcp_min-1
       priority -1
 
 

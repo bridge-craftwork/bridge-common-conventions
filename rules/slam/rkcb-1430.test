@@ -114,3 +114,19 @@ card    21GF-GIB
 dealer  S
 N Q763.Q54.KT.AKT3      | 1D P 1S P 4S P                 | 4NT    | 15 support points on partner's 19: 34
 N Q763.Q54.KT.QJT3      | 1D P 1S P 4S P                 | P      | two bare side suits: no ask
+
+# The Brill card answers specific kings (Brill's /bid, 2026-12-06).
+card    Brill bidding_conventions/roman_keycard:king_ask_specific=true
+dealer  S
+S AQJ52.K73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P               | 6C     | the club king
+S AQJ52.K73.8.AJ43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P               | 6H     | no minor king: the heart king
+# The follow-up ask (checked 2026-12-07): a suit between the answer and
+# trumps asks for that king; seven of trumps with it, six of trumps
+# without, six of a higher suit below trumps with that king instead.
+N K874.A642.AK2.Q5      | 1S P 2NT P 3D P 4NT P 5S P 5NT P 6C P          | 6H     | the heart king the only one missing: ask for it
+S AQJ52.K73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P 6C P 6H P     | 7S     | holds the heart king: the grand
+S AQJ52.Q73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P 6C P 6H P     | 6S     | no heart king: six
+S AQJ52.K73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P 6C P 6D P     | 6H     | no diamond king, the heart king instead
+N A8.AQ952.A4.AK43      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P          | 6S     | hearts trumps: the spade king asked above six
+S KQ74.KJ3.KJ7.Q52      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P 6S P     | 7H     | holds the spade king: the grand
+S Q974.KJ3.KJ7.Q52      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P 6S P     | 6N     | no spade king: 6NT

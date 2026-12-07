@@ -34,7 +34,15 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
   param  drury   = bidding_conventions/drury default false
   param  rdrury  = bidding_conventions/drury:reverse default false
   param  tfr     = bidding_conventions/transfers_after_double default false
-  param  system  = general.system   # `brill`: the Brill card's treatments (Jordan 2NT)
+  param  jordan3 = tuning.competitive.jordan.three_trumps   # false; brill true
+  param  jordan_min = vs_to_double.two_nt_raise_majors.range_min default 10   # Phase A, 2026-12-05
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_bromad_constructive_raise_support_points_min = tuning.competitive.vs_to_double.second_call.bromad_constructive_raise.support_points_min   # 7
+  param  t_bromad_limit_raise_support_points_min = tuning.competitive.vs_to_double.second_call.bromad_limit_raise.support_points_min   # 10
+  param  t_bromad_weak_better_hcp_max = tuning.competitive.vs_to_double.second_call.bromad_weak_better.hcp_max   # 6
+  param  t_invites_points_max = tuning.competitive.vs_to_double.rebid.invites.points_max   # 16
+  param  t_invites_points_min = tuning.competitive.vs_to_double.rebid.invites.points_min   # 15
+  param  t_preemptive_raise_support_points_max = tuning.competitive.vs_to_double.second_call.preemptive_raise.support_points_max   # 7
 
 # ── Jordan 2NT ───────────────────────────────────────────────────────
 # Above the redouble (priority 1): with a four-card fit the raise comes
@@ -43,54 +51,54 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
 after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
   2N  "Jordan 2NT: limit raise or better, four or more {M}"
       alert  artificial
-      shows M>=4, tp(M)>=10
+      shows M>=4, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
-      when  system is not brill
+      when  !jordan3
       priority 2
   # brill (the Brill card): three trumps will do. Brill /explain,
   # 2026-10-15, "TruscottMajor, 10+ hcp": `(suitpoints('S') > 12 or hcp
   # >= 10) and S >= 3`.
   2N  "Jordan 2NT: limit raise or better, three or more {M}"
       alert  artificial
-      shows M>=3, tp(M)>=10
+      shows M>=3, tp(M)>=jordan_min
       sets  forcing=round, ask=limit_raise(M)
-      when  system is brill
+      when  jordan3
       priority 2
-  3{M} "Preemptive raise: four or more {M}, up to 7"
-      shows M>=4, tp(M)<=7
+  3{M} "Preemptive raise: four or more {M}, up to {t_preemptive_raise_support_points_max}"
+      shows M>=4, tp(M)<=t_preemptive_raise_support_points_max
       when  !bromad
       priority 1
 
 # ── BROMAD ───────────────────────────────────────────────────────────
 after 1M (X) when bromad, !tfr, !passed_hand | !drury_comp | !(drury | rdrury)
-  2C  "BROMAD: constructive raise, three {M}, 7-9"
+  2C  "BROMAD: constructive raise, three {M}, {t_bromad_constructive_raise_support_points_min}-9"
       alert  artificial
-      shows M=3, tp(M)>=7, tp(M)<=9
+      shows M=3, tp(M)>=t_bromad_constructive_raise_support_points_min, tp(M)<=t_bromad_limit_raise_support_points_min-1
       priority 2
   2D  "BROMAD: limit raise or better, three {M}"
       alert  artificial
-      shows M=3, tp(M)>=10
+      shows M=3, tp(M)>=t_bromad_limit_raise_support_points_min
       sets  forcing=round, ask=limit_raise(M)
       priority 2
-  3C  "BROMAD: constructive raise, four or more {M}, 7-9"
+  3C  "BROMAD: constructive raise, four or more {M}, {t_bromad_constructive_raise_support_points_min}-9"
       alert  artificial
-      shows M>=4, tp(M)>=7, tp(M)<=9
+      shows M>=4, tp(M)>=t_bromad_constructive_raise_support_points_min, tp(M)<=t_bromad_limit_raise_support_points_min-1
       priority 2
   2{M} "BROMAD: preemptive raise, three {M}, up to 6"
-      shows M=3, tp(M)<=6
+      shows M=3, tp(M)<=t_bromad_constructive_raise_support_points_min-1
       priority 1
   3{M} "BROMAD: preemptive raise, four or more {M}, up to 6"
-      shows M>=4, tp(M)<=6
+      shows M>=4, tp(M)<=t_bromad_constructive_raise_support_points_min-1
       priority 1
 after 1M (X) when bromad, !jordan, !tfr
   3D  "BROMAD: limit raise or better, four or more {M}"
       alert  artificial
-      shows M>=4, tp(M)>=10
+      shows M>=4, tp(M)>=t_bromad_limit_raise_support_points_min
       sets  forcing=round, ask=limit_raise(M)
       priority 2
   2N  "BROMAD: weak, five-five or better in the minors"
       alert  artificial
-      shows C>=5, D>=5, hcp<=6, M<=2
+      shows C>=5, D>=5, hcp<=t_bromad_weak_better_hcp_max, M<=2
       priority 2
 
 # Opener after the constructive raises: the game with 17+ opposite 2♣
@@ -100,7 +108,7 @@ after 1M (X) when bromad, !jordan, !tfr
 # a 5-3-3-2 hand counts the same either way).
 after 1M (X) 2C (P) | 1M (X) 2C (XX) when bromad
   4{M} "Game: 17+"     shows hcp+length_points>=17
-  3{M} "Invites game: 15-16"                           shows hcp+length_points>=15, hcp+length_points<=16
+  3{M} "Invites game: {t_invites_points_min}-{t_invites_points_max}"                           shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
   2{M} "Minimum: nothing more"                         priority -1
 after 1M (X) 3C (P) | 1M (X) 3C (XX) when bromad
   4{M} "Game: 15+"   shows hcp+length_points>=15

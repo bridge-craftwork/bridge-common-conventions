@@ -9,7 +9,9 @@ module texas-transfers "Texas Transfers"
   param  tex1 = over_1nt default false
   param  tex2 = over_2nt default false
   param  o23 = bidding_conventions/jacoby_transfers:over_2c_3nt default true
-  param  system = general.system   # `brill`: Texas over the 3NT opening too
+  param  tex3n = tuning.notrump.texas.over_3nt_opening   # false; brill true
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_texas_only_slam_hcp_min = tuning.notrump.texas.second_call.texas_only_slam.hcp_min   # 4
 
 # Texas shows a six-card major and one of two hands: game with no slam
 # interest (pass the completion), or slam values (keycard after it): 33 total
@@ -53,7 +55,7 @@ define texas_2nt = tex1 | tex2
 define auction texas_entry = systems 1N (*)   when tex1
   systems 2N (*)   when tex1 | tex2
   2C (*) 2D (*) 3N (P)   when o23, tex1 | tex2
-  3N (P)   when tex1, system is brill   # Brill's 25-27 3NT opening (Brill /explain 2026-12-02: "Texas after 3N-P-4D")
+  3N (P)   when tex1, tex3n   # Brill's 25-27 3NT opening (Brill /explain 2026-12-02: "Texas after 3N-P-4D")
 
 # The transferer holds the long trumps (six or more opposite two) and
 # counts his own points, HCP plus length, never support points (Rick,
@@ -108,12 +110,12 @@ after texas_entry
   # no values BBA transfers straight to game rather than to the two
   # level, and takes the auction away from them.
   4D  "Texas: 6+ ♥, game only or slam values"  announce "Transfer"
-      shows H>=7, hcp>=4, suit_strength=signoff
+      shows H>=7, hcp>=t_texas_only_slam_hcp_min, suit_strength=signoff
       when  !(rho.last=P | rho.last=X), texas_room_d
       sets  ask=texas(H)
       artificial
   4H  "Texas: 6+ ♠, game only or slam values"  announce "Transfer"
-      shows S>=7, hcp>=4, suit_strength=signoff
+      shows S>=7, hcp>=t_texas_only_slam_hcp_min, suit_strength=signoff
       when  !(rho.last=P | rho.last=X), texas_room_h
       sets  ask=texas(S)
       artificial
@@ -150,12 +152,12 @@ after texas_entry
       sets  ask=texas2(S)
       artificial
   4C  "2-under Texas: 6+ ♥, game only or slam values"  announce "Transfer"
-      shows H>=7, hcp>=4, suit_strength=signoff
+      shows H>=7, hcp>=t_texas_only_slam_hcp_min, suit_strength=signoff
       when  !(rho.last=P | rho.last=X), texas2_room_c
       sets  ask=texas2(H)
       artificial
   4D  "2-under Texas: 6+ ♠, game only or slam values"  announce "Transfer"
-      shows S>=7, hcp>=4, suit_strength=signoff
+      shows S>=7, hcp>=t_texas_only_slam_hcp_min, suit_strength=signoff
       when  !(rho.last=P | rho.last=X), texas2_room_d
       sets  ask=texas2(S)
       artificial

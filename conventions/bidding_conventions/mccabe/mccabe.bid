@@ -19,20 +19,22 @@ module mccabe "McCabe adjunct"
   convention  bidding_conventions/mccabe
   needs  weak-two-responses
   skill  bidding_conventions/mccabe
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_asks_how_good_hcp_min = tuning.preempts.mccabe.second_call.asks_how_good.hcp_min   # 15
 
 # ── Responder over the double ────────────────────────────────────────
 after 2x (X) when weak_two_suit(x), x is D | x is H | x is S
   3y  "McCabe: a raise, lead {y}"   alert
-      shows x>=3, quality(y)>=good, hcp<=14
+      shows x>=3, quality(y)>=good, hcp<=t_asks_how_good_hcp_min-1
       when  y is not x, y is C | (y is D, x is not D) | (y is H, x is S)
       artificial
       priority 1
   2N  "Asks: how good is the weak two?"   alert
-      shows hcp>=15, x>=2
+      shows hcp>=t_asks_how_good_hcp_min, x>=2
       sets  forcing=round, ask=weak_two(x)
       artificial
   XX  "McCabe: own long suit, asks for the next step"   alert
-      shows x<=1, longest>=6, hcp<=14
+      shows x<=1, longest>=6, hcp<=t_asks_how_good_hcp_min-1
       artificial
       priority 1
 

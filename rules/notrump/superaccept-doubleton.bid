@@ -5,20 +5,20 @@ module superaccept-doubleton "Superaccept doubleton"
   card   bidding_conventions/jacoby_transfers:super_accept_doubleton
   needs  super-accept
   skill  bidding_conventions/super_accept
-  param  system = general.system   # `brill`: the Brill card's treatments
+  param  jmin = tuning.notrump.super_accept.jump_minimum   # false; brill true: the jump is a minimum, maximums name a doubleton
 
 # Four-card support, a maximum and a doubleton: bid the doubleton when it is
 # cheaper than 2NT, otherwise 2NT. (BBA calls this "Extended acceptance".)
 # With the queen in a spade doubleton BBA bids 2NT: the queen is worth
 # more as a stopper than the shortness is for ruffs.
-after nt1 2D (P) when system is not brill
+after nt1 2D (P) when !jmin
   2S  "Super-accept: 4+ hearts, maximum, doubleton spade"  alert
       shows H>=4, hcp>=16, S=2, !has(Q,S)      # with Qx, KQ or AQ: 2NT, as BBA
       artificial
   2N  "Super-accept: 4+ hearts, maximum, a doubleton"      alert
       shows H>=4, hcp>=16, shortest=2
       artificial
-after nt1 2H (P) when system is not brill
+after nt1 2H (P) when !jmin
   2N  "Super-accept: 4+ spades, maximum, a doubleton"      alert
       shows S>=4, hcp>=16, shortest=2
       artificial
@@ -33,7 +33,7 @@ after nt1 2H (P) when system is not brill
 # at 3♣, and the same for 2♠, 3♦ over 2♦ and 3♣, 3♦, 3♥ over 2♥; after
 # a 1NT overcall too, where their suit may be the one named). Partner
 # reads a known fit: 3M signs off, 4M is game (jacoby-transfers.bid).
-after nt1 2D (P) when system is brill
+after nt1 2D (P) when jmin
   2S  "Super-accept: 4+ hearts, maximum, doubleton spade"  alert
       shows H>=4, hcp>=16, S=2
       artificial
@@ -43,7 +43,7 @@ after nt1 2D (P) when system is brill
   3D  "Super-accept: 4+ hearts, maximum, doubleton diamond"  alert
       shows H>=4, hcp>=16, D=2
       artificial
-after nt1 2H (P) when system is brill
+after nt1 2H (P) when jmin
   3C  "Super-accept: 4+ spades, maximum, doubleton club"  alert
       shows S>=4, hcp>=16, C=2
       artificial
@@ -53,11 +53,11 @@ after nt1 2H (P) when system is brill
   3H  "Super-accept: 4+ spades, maximum, doubleton heart"  alert
       shows S>=4, hcp>=16, H=2
       artificial
-after nt1 2D (P) when system is brill
+after nt1 2D (P) when jmin
   2N  "Super-accept: 4 hearts, maximum, 3=4=3=3"   alert
       shows H=4, S=3, D=3, C=3, hcp>=16
       artificial
-after nt1 2H (P) when system is brill
+after nt1 2H (P) when jmin
   2N  "Super-accept: 4 spades, maximum, 4=3=3=3"   alert
       shows S=4, H=3, D=3, C=3, hcp>=16
       artificial

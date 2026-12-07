@@ -544,6 +544,25 @@ Complexity: no rule, priority line or `|` alternative added (102 rules,
 49 priority lines, 114 `|`); one `param` and 16 condition parts
 (`vul1` in each one-honour alternative).
 
+## Phase A: card fields read (2026-12-05)
+
+The weak twos read `two_level.two_<suit>.min_hcp`, `max_hcp` and
+`min_length` instead of the literals 4, 10 and 6 (Rick's "plays my card"
+bug: a 5-11 card bid 4-10). The fields have no default, so an unset card
+bids exactly as before; where a rule's own number differs (standard's 2♦
+4-9, the Brill card's floor 5, third seat's top 9) it reads the same field
+under its own param and default. The ace clause's 9 is the top less one;
+the six-card suit is `min_length..6` (seven opens at three). Left literal:
+the vul1 `hcp>=6` (that setting's own number), third seat's five-card
+suit, the fourth-seat and three-level preempts. Changed on purpose: the
+SAYC, Natural and Natural-4CM cards state 5-11 and now play it (no
+`.bbsa` card maps these fields). `.test` cases at the end of preempts.test.
+
+## 3NT with a known eight-card major fit (2026-12-06)
+
+See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (over 3M a singleton raises with 15+; 3NT keeps the void).
+
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -582,3 +601,4 @@ Complexity: no rule, priority line or `|` alternative added (102 rules,
 - Call grid, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`): the holes; GIB's tree (3D-3S "twice rebiddable S, 16+ total points, forcing"; 3S-3NT "13+ HCP, 2- S, the side suits stopped"; 3S-4H "19+ total points") and Brill's rule sets ("Responses to 3Ma-PX: To play") for the meanings; thresholds by random deals.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.
+- Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).

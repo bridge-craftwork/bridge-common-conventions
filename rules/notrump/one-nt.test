@@ -121,7 +121,8 @@ S KJ5.Q74.A963.K82      |          | 1D     | 13 vulnerable: no weak notrump
 S KJ5.Q74.AJ63.K82      |          | 1D     | a plain 14 is not a good 14
 S KJ5.QT4.AJT3.K82      |          | 1NT    | a good 14: two tens
 S AQ5.K74.AJ63.K82      |          | 1NT    | 17
-N 982.K74.A632.Q82      | 1NT P    | 2NT    | 9 opposite 15-17 points: invite
+N 982.K74.A632.Q82      | 1NT P    | 3NT    | 9 opposite 15-17, vulnerable at IMPs: game at 24 (Rick, 2026-12-06: "24 HCP is enough for a vul game at imps"; 8 invites)
+N T82.KT4.A632.982      | 1NT P    | 2NT    | 7 and two tens is 8 opposite 15-17, vulnerable at IMPs: still an invitation (invitations unchanged, Rick 2026-12-06)
 N Q85.K74.A632.Q82      | 1NT P    | 3NT    | 11 opposite 15-17: game
 # By seat: the weak notrump only in third and fourth seat.
 card    21GF-DEFAULT notrump.one_nt_alt.range_min=12 notrump.one_nt_alt.range_max=14 notrump.one_nt_alt.seat_vul=3rd/4th
@@ -136,3 +137,7 @@ N KJ5.Q74.A963.K82      | P        | 1D     | 13 in second seat (dealer W: North
 card    Brill
 dealer  N
 S AQJ9754.K3.Q4.32      | 1N P         | 4H | with Texas the transfer comes first
+# ── Accepting a notrump invitation with a known 5-3 major fit (2026-12-06)
+card    21GF-DEFAULT
+dealer  N
+N Q83.T.AQJ9.AQ982      | 1C P 1S P 2C P 2NT P | 4S | three spades opposite five: accept in the spade fit, not 3NT

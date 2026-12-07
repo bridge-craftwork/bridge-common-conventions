@@ -13,22 +13,24 @@ module nmf-after-2nt "New Minor Forcing after a 2NT rebid"
   needs  responder-rebids
   skill  bidding_conventions/new_minor_forcing
   param  wolff = bidding_conventions/wolff_signoff default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_new_minor_other_total_points_min = tuning.rebids.nmf_after_2nt.later.new_minor_other.total_points_min   # 7
 
 after 1C (P) 1M (P) 2N (P) when !tw(C)
   3D  "New Minor Forcing: three {M}? four of the other major?"   alert
-      shows M>=5 | (H>=4, S>=4), M<=5, points>=7
+      shows M>=5 | (H>=4, S>=4), M<=5, points>=t_new_minor_other_total_points_min
       sets  ask=nmf2n
       artificial
       priority 1
 after 1D (P) 1M (P) 2N (P) when !wolff
   3C  "New Minor Forcing: three {M}? four of the other major?"   alert
-      shows M>=5 | (H>=4, S>=4), M<=5, points>=7
+      shows M>=5 | (H>=4, S>=4), M<=5, points>=t_new_minor_other_total_points_min
       sets  ask=nmf2n
       artificial
       priority 1
 after 1H (P) 1S (P) 2N (P)
   3C  "New Minor Forcing: three spades?"   alert
-      shows S=5, points>=7
+      shows S=5, points>=t_new_minor_other_total_points_min
       sets  ask=nmf2n
       artificial
       priority 1

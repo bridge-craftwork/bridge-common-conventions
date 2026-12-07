@@ -525,6 +525,15 @@ Measured (acting side's contract errors, 100k random deals):
   their raise ((1x) 2y (2x) 3y (P) 4y with 15+, BEN s2 board 6756):
   -9 on 9 boards, backed out.
 
+## Read as the raise (2026-12-06)
+
+The raises of partner's overcall over RHO's double or bid now also read the Law's compete on the same call (5+ HCP and the
+Law's trumps), which used to be read out of them by the raise's 7 or 8
+point floor (the readings check, rusty-bidding-bot
+docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
+versions tried and the measurements: total-tricks.notes.md, "Read as
+the raise".
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -563,3 +572,4 @@ Measured (acting side's contract errors, 100k random deals):
 - Brill daily problem boards, 2026-10-08..11-26 (rusty-bidding-bot `docs/reviews/2026-11-27-brill-gaps.md`, patterns F2/F3/F4): the field's calls at each position, scored at double dummy; GIB's tree at the same positions as a check (`gib_tree.py show`).
 - The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
+- The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).

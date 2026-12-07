@@ -167,6 +167,35 @@ bids four of it to play (the hands texas-transfers.bid carries there).
 The same natural game bids serve a card with Texas off. Cases in
 `notrump/texas-transfers.test`.
 
+## Over the 3NT opening (Rick, 2026-12-07)
+
+The 3NT opening became 25-27 (bottom review, 1c67bcb). Counted by the
+general block above (32 on partner's minimum for 4NT, 34 for 6NT), a
+6-count passed 3NT, and the 3N scenario lost about 195 IMPs against BBA
+on those boards. **Rick's ruling (2026-12-07):** opener always accepts a
+quantitative invitation, so responder bids **6NT with 6+ HCP** and there
+is no quantitative 4NT over the 3NT opening. These hands are very rare:
+kept minimal, with no 5-HCP-plus-long-suit variant and no further study.
+
+Written as a count on the card's 3NT minimum
+(`notrump.three_nt.range_min`, 25): 31 between the hands, so it follows
+a card that moves the range. Its own block (`after 3N (P)`, priority
+-5), off on a Gambling 3NT card; the general 4NT excludes the 3NT
+opening (`opened_3n`). Gerber over the 3NT opening is unchanged: the
+brill profile's only (priority 1), so the Brill card still asks with
+these hands.
+
+The road there (branch `quant-4nt-3nt`, 5842296, merged into
+bottom-review and reverted in 800d95b pending Rick): a quantitative 4NT
+on 6-7 and 6NT on 8+, opener answering. On the 3N scenario (21GF-GIB,
+500 boards) every reading of "accept with a maximum" lost (26-27: -86,
+27 only: -320 actor's contract errors), while opener accepting with all
+25-27 gained **+437** (halves +298 / +139) against the base; 100k random
+deals +19; BEN match identical. Double-dummy 6NT made on 61-100% of the
+3N scenario's boards with 31-34 between the hands. Accepting every
+invitation reaches the same contracts as bidding 6NT directly on 6+,
+which is what Rick adopted.
+
 ## Sources
 
 - **The thresholds:** the textbook combined counts for 6NT and a
@@ -193,3 +222,9 @@ The same natural game bids serve a card with Texas off. Cases in
   The textbook 33/31 HCP count there is standard practice, not yet
   cited.
 - Rick, 2026-11-07: the `over_2c_3nt` field on the Jacoby Transfer card, default on; off, 4♦/4♥ natural (the field's description).
+- **Rick, 2026-12-07:** over the 25-27 3NT opening, opener always
+  accepts a quantitative invitation, so responder bids 6NT with 6+ HCP
+  and the 4NT invite goes; rare hands, keep it minimal. Measurements
+  from branch `quant-4nt-3nt` (5842296; section above). The 31 combined
+  HCP for 6NT here is below the textbook 33 by Rick's ruling and the
+  double-dummy make rates.

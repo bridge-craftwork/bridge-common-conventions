@@ -24,6 +24,13 @@ module drury "Drury: a passed hand's 2♣ limit raise"
   param  reverse = bidding_conventions/drury:reverse default false
   param  two_way = bidding_conventions/drury:two_d default false
   param  in_comp = bidding_conventions/drury:in_comp default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_drury_limit_raise_hcp_max = tuning.majors.drury.second_call.drury_limit_raise.hcp_max   # 12
+  param  t_drury_limit_raise_support_points_max = tuning.majors.drury.second_call.drury_limit_raise.support_points_max   # 12
+  param  t_drury_limit_raise_support_points_min = tuning.majors.drury.second_call.drury_limit_raise.support_points_min   # 10
+  param  t_reverse_drury_full_points_max = tuning.majors.drury.reverse_drury_full.points_max   # 14
+  param  t_reverse_drury_full_points_min = tuning.majors.drury.reverse_drury_full.points_min   # 13
+  param  t_slam_try_points_min = tuning.majors.drury.slam_try.points_min   # 19
 
 # ── Responder: the limit raise, at the two level ─────────────────────
 # 10-12 support points: a point below the unpassed limit raise
@@ -33,19 +40,19 @@ module drury "Drury: a passed hand's 2♣ limit raise"
 # hand's jump to 3M, and natural 2♣ goes with it.
 after 1M (P) when passed_hand, drury | reverse
   2C  "Drury: 3+ {M}, limit-raise values"  alert
-      shows M>=3, tp(M)=10..12, hcp<=12
+      shows M>=3, tp(M)=t_drury_limit_raise_support_points_min..t_drury_limit_raise_support_points_max, hcp<=t_drury_limit_raise_hcp_max
       when  !two_way
       sets  trump=M, ask=drury(M), forcing=round
       artificial
       priority 1                       # ahead of the natural calls a fit could make
   2C  "Drury: exactly three {M}, limit-raise values"  alert
-      shows M=3, tp(M)=10..12, hcp<=12
+      shows M=3, tp(M)=t_drury_limit_raise_support_points_min..t_drury_limit_raise_support_points_max, hcp<=t_drury_limit_raise_hcp_max
       when  two_way
       sets  trump=M, ask=drury(M), forcing=round
       artificial
       priority 1
   2D  "Two-way Drury: 4+ {M}, limit-raise values"  alert
-      shows M>=4, tp(M)=10..12, hcp<=12
+      shows M>=4, tp(M)=t_drury_limit_raise_support_points_min..t_drury_limit_raise_support_points_max, hcp<=t_drury_limit_raise_hcp_max
       when  two_way
       sets  trump=M, ask=drury(M), forcing=round
       artificial
@@ -53,7 +60,7 @@ after 1M (P) when passed_hand, drury | reverse
 
 after 1M (X) | 1M (1x) when passed_hand, in_comp, drury | reverse
   2C  "Drury: 3+ {M}, limit-raise values"  alert
-      shows M>=3, tp(M)=10..12, hcp<=12
+      shows M>=3, tp(M)=t_drury_limit_raise_support_points_min..t_drury_limit_raise_support_points_max, hcp<=t_drury_limit_raise_hcp_max
       sets  trump=M, ask=drury(M), forcing=round
       artificial
       priority 1
@@ -68,21 +75,21 @@ after 1M (X) | 1M (1x) when passed_hand, in_comp, drury | reverse
 # BBA's sub-minimum 2♥ is 11-12 total points (drury-opener-21GF-DEFAULT).
 when asked drury(M), rho.last=P, partner.last=2C
   2M  "Sub-minimum: no game opposite a limit raise"
-      shows hcp+length_points<=12
+      shows hcp+length_points<=t_reverse_drury_full_points_min-1
       when  reverse
       priority 3                       # the answer, ahead of opener's natural rebids
-  2D  "Reverse Drury: a full opening, 13-14 points"  alert
-      shows hcp+length_points=13..14
+  2D  "Reverse Drury: a full opening, {t_reverse_drury_full_points_min}-{t_reverse_drury_full_points_max} points"  alert
+      shows hcp+length_points=t_reverse_drury_full_points_min..t_reverse_drury_full_points_max
       when  reverse
       artificial
       priority 3                       # the answer, ahead of opener's natural rebids
   2D  "Drury: a sub-minimum opening"  alert
-      shows hcp+length_points<=12
+      shows hcp+length_points<=t_reverse_drury_full_points_min-1
       when  !reverse
       artificial
       priority 3                       # the answer, ahead of opener's natural rebids
-  2M  "A full opening, 13-14 points"
-      shows hcp+length_points=13..14
+  2M  "A full opening, {t_reverse_drury_full_points_min}-{t_reverse_drury_full_points_max} points"
+      shows hcp+length_points=t_reverse_drury_full_points_min..t_reverse_drury_full_points_max
       when  !reverse
       priority 3                       # the answer, ahead of opener's natural rebids
   4M  "Game: 15-18 points"
@@ -91,8 +98,8 @@ when asked drury(M), rho.last=P, partner.last=2C
   # With more, opener (the captain: responder's pass and Drury limited
   # him) tries for slam. Rick 2026-11-25: 4M does not go up to 28; GIB's
   # 4M is 14-18 total points, its 3M 19-22 and forcing.
-  3M  "Slam try: 19+ points"
-      shows hcp+length_points>=19
+  3M  "Slam try: {t_slam_try_points_min}+ points"
+      shows hcp+length_points>=t_slam_try_points_min
       sets  forcing=game
       priority 3
 
@@ -100,7 +107,7 @@ when asked drury(M), rho.last=P, partner.last=2C
 # point: 13 bids game.
 when asked drury(M), rho.last=P, partner.last=2D
   2M  "Sub-minimum: no game opposite a four-card limit raise"
-      shows hcp+length_points<=12
+      shows hcp+length_points<=t_reverse_drury_full_points_min-1
       priority 3                       # the answer, ahead of opener's natural rebids
   4M  "Game opposite a four-card limit raise"
       shows hcp+length_points>=13

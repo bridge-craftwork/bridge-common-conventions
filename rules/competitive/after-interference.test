@@ -99,7 +99,7 @@ E KJT32.QT6.KJ.KJ7      | 1S 2D P P X P 3C P | P | partner's forced answer: no g
 
 # ── Support first; forcing free bids (2026-09-25)
 dealer  S
-N J6.KQ95.J975.J92      | 1H 1S            | 2H  | four hearts: raise, not the negative double
+N J6.KQ95.J975.J92      | 1H 1S            | 3H  | four hearts and 8 HCP: the preemptive jump raise, not the negative double (Rick, 2026-12-07)
 
 # ── Opener answers the cue-bid raise of a minor (2026-09-26)
 card    Basic-Bridge
@@ -255,13 +255,20 @@ S Q85.AJ.KQJT.JT65          | 1C 2S               | 3NT    | balanced, spades st
 S Q764.A6.KJT4.K86          | 1C 3D               | 3NT    | diamonds stopped
 S KQ5.84.AJ75.Q963          | 1D 2H               | 3H     | four diamonds, no stopper: the cue raise
 
-# Call-grid holes on the Brill card (2026-12-02).
-card    Brill
+# Call-grid holes on the Brill card (2026-12-02), written when it played
+# weak jump shifts over an overcall. Since the 2026-12-06 review it plays
+# them strong (Brill's own), so the weak setting is named here: these cases
+# test the double jump below the weak jump.
+card    Brill competitive.jump_shift_after_overcall=weak
 dealer  N
 vul     None
 S 54.KQJ8642.Q3.95          | 1C 1D   | 3H | double jump over their overcall: preemptive, seven hearts, 8 HCP (2-7 bids the weak jump)
 S KQJ9762.54.Q3.95          | 1C 1H   | 3S | double jump: seven spades, 8 HCP
 S KQJ9762.54.Q3.95          | 1D 1H   | 3S | the same over 1D
+
+card    Brill
+dealer  N
+vul     None
 S AKQJ86.4.A73.952          | 1C 2H   | 3S | jump over a two-level overcall: six good spades, 15+, forcing to game
 S 54.A3.AKQJ86.952          | 1H 2C   | 3D | the strong jump in diamonds
 S 54.932.KJ8763.95          | 1D 2C   | 3D | the jump raise over 2C is preemptive
@@ -273,3 +280,30 @@ dealer  N
 vul     None
 S Q87.953.9743.KJ6       | 1C 1S            | P  | 6 HCP: too weak for 1NT
 S KT8.Q92.J75.KT82       | 1C 1S            | 1N | 9 HCP, spades stopped
+
+# The Brill card follows Brill (docs/reviews/2026-12-06-brill-card-for-
+# thorvald.md on rusty-bidding-bot): strong jump shifts over their
+# one-level overcall, 6+ and 13+ total points, game forcing.
+card    Brill competitive.jump_shift_after_overcall=strong
+dealer  N
+vul     None
+S AKQJ76.K4.Q73.85          | 1C 1D      | 2S | six spades, 16 HCP: strong jump shift
+S AKJ976.K4.Q73.85          | 1C 1D      | 2S | six spades, 14 HCP and a doubleton: 16 total points
+S KQT874.82.93.854          | 1C 1D      | 1S | six spades and 5 HCP: the one-level response, not a weak jump
+S AKJ76.K4.Q73.K85          | 1C 1D      | 1S | five spades: the forcing new suit
+N KJ3.A5.K962.Q932          | 1C 1D 2S P | 3S | opener supports with three
+N K3.A54.KJ62.Q983          | 1C 1D 2S P | 2N | no fit, diamonds stopped
+N 3.A54.K62.AQJ983          | 1C 1D 2S P | 3C | no fit, six clubs
+N 3.A542.762.AKJ98          | 1C 1D 2S P | 3C | no fit, no stopper: five clubs
+
+# The jump raise of a major over their one-level overcall shows four
+# or more trumps, 2-8 HCP, on every card (Rick, 2026-12-07; Brill's
+# 1H (1S) 3H is 4+ hearts, 2-8 HCP).
+card    Brill
+S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive
+S 85.KT84.Q732.K85          | 1H 1S      | 3H | four hearts, 8 HCP
+S 853.KT8.Q732.K85          | 1H 1S      | 2H | three hearts: the simple raise
+card    21GF-DEFAULT
+S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive on every card
+S 85.KT842.Q732.85          | 1H 1S      | 3H | five hearts, 4 HCP
+N K94.AQ854.K93.72          | 1H 1S 3H P | P  | a minimum opposite four trumps and 2-8: no game

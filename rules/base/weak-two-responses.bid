@@ -12,10 +12,32 @@ module weak-two-responses "Responses to a weak two"
   skill  bidding_conventions/ogust
   param  ask2nt = two_level.weak_two_2nt_response default feature
   param  two_c  = two_level.two_clubs.meaning default strong
-  param  style  = general.style
+  # Tuning (tuning/common.toml; the profiles set what differs).
+  param  textbook = tuning.preempts.weak_two.textbook_responses  # false; standard true
+  param  feat = tuning.preempts.weak_two.feature_answers          # ace_king; bba any_honour
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  aces   = bidding_conventions/blackwood default false
   param  mccabe = bidding_conventions/mccabe default false   # over the double: mccabe.bid
+  # Opener's top from the card, as preempts.bid reads it (Phase A, 2026-12-05)
+  param  d_max  = two_level.two_diamonds.max_hcp default 10
+  param  h_max  = two_level.two_hearts.max_hcp default 10
+  param  s_max  = two_level.two_spades.max_hcp default 10
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_asks_how_good_18_hcp_min = tuning.preempts.weak_two_responses.second_call.asks_how_good_18.hcp_min   # 18
+  param  t_asks_how_good_hcp_min = tuning.preempts.weak_two_responses.second_call.asks_how_good.hcp_min   # 15
+  param  t_cue_bid_help_hcp_min = tuning.preempts.weak_two_responses.second_call.cue_bid_help.hcp_min   # 17
+  param  t_maximum_ak_suit_hcp_min = tuning.preempts.weak_two_responses.maximum_ak_suit.hcp_min   # 8
+  param  t_minimum_nothing_outside_hcp_max = tuning.preempts.weak_two_responses.minimum_nothing_outside.hcp_max   # 10
+  param  t_natural_14_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_14.hcp_min   # 14
+  param  t_natural_16_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_16.hcp_min   # 16
+  param  t_natural_20_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_20.hcp_min   # 20
+  param  t_natural_hcp_min = tuning.preempts.weak_two_responses.second_call.natural.hcp_min   # 13
+  param  t_preemptive_raise_support_hcp_max = tuning.preempts.weak_two_responses.second_call.preemptive_raise_support.hcp_max   # 11
+  param  t_preemptive_raise_support_hcp_min = tuning.preempts.weak_two_responses.second_call.preemptive_raise_support.hcp_min   # 5
+  param  t_preemptive_raise_trumps_hcp_max = tuning.preempts.weak_two_responses.second_call.preemptive_raise_trumps.hcp_max   # 9
+  param  t_suit_asks_doubleton_hcp_min = tuning.preempts.weak_two_responses.later.suit_asks_doubleton.hcp_min   # 19
+  param  t_support_hcp_max = tuning.preempts.weak_two_responses.second_call.support.hcp_max   # 20
+  param  t_weak_suit_hcp_min = tuning.preempts.weak_two_responses.weak_suit.hcp_min   # 17
 
 # Standard responder (the default until 2026-09-24): 2NT from 15, raises
 # with four. The default is now BBA's, below: par preferred it (+453 IMPs
@@ -25,12 +47,12 @@ module weak-two-responses "Responses to a weak two"
 # card says it is natural. Without the guard, responder's 2NT over a
 # strong 2♣ was read as the weak-two ask and opener answered with a
 # feature (95 boards in the Basic_* scenarios, -478 IMPs).
-after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, style is standard
+after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, textbook
   2N  "Asks: how good is the weak two?"   alert
-      shows hcp>=15
+      shows hcp>=t_asks_how_good_hcp_min
       sets  forcing=round, ask=weak_two(x)
       artificial
-  3x  "Preemptive raise: four-card support"    shows x>=4, hcp<=14
+  3x  "Preemptive raise: four-card support"    shows x>=4, hcp<=t_asks_how_good_hcp_min-1
   4x  "Game in the fit"                        shows x>=4, hcp>=14
       when  x is H | x is S                    # with three, ask first
   P   "No interest"                            shows hcp<=14
@@ -47,23 +69,23 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 # preemptive raise stops at 11. A new major is natural and forcing: over
 # 2D six cards from 13, five with exactly 14; over 2H five
 # spades from 13 with at most one heart (with two, 2NT).
-after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, style is not standard
+after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !textbook
   2N  "Asks: how good is the weak two?"   alert
-      shows hcp>=13
+      shows hcp>=t_natural_hcp_min
       when  hcp>=20 | (x>=2, hcp>=15) | (x<=1, hcp>=18) | (x is H | x is S, x=2, hcp>=14, vul | !they.vul) | (x is H | x is S, x>=3, vul) | (x is H | x is S, x>=4, !they.vul)
       sets  forcing=round, ask=weak_two(x)
       artificial
   # Probed 2026-09-24 (notes): flat 0-4 with four trumps raises only at
   # love all; with a singleton and four trumps, game unless vulnerable.
-  3x  "Preemptive raise: four-card support"    shows x>=4, hcp<=11, hcp>=5 | shortest<=1
-  3x  "Preemptive raise: four-card support"   shows x>=4, hcp<=4
+  3x  "Preemptive raise: four-card support"    shows x>=4, hcp<=t_preemptive_raise_support_hcp_max, hcp>=t_preemptive_raise_support_hcp_min | shortest<=1
+  3x  "Preemptive raise: four-card support"   shows x>=4, hcp<=t_preemptive_raise_support_hcp_min-1
       when  !vul, !they.vul
-  4x  "Preemptive game raise: four trumps and a singleton"   shows x>=4, shortest<=1, hcp<=9
+  4x  "Preemptive game raise: four trumps and a singleton"   shows x>=4, shortest<=1, hcp<=t_preemptive_raise_trumps_hcp_max
       when  !vul
-  4x  "Game in the fit"                        shows x>=3, hcp=15..19
+  4x  "Game in the fit"                        shows x>=3, hcp=t_asks_how_good_hcp_min..t_natural_20_hcp_min-1
       when  x is H | x is S
       when  vul | (!they.vul, hcp>=16 | x>=4) | hcp>=18
-  4x  "Game with five-card support"            shows x>=5, hcp=13..19
+  4x  "Game with five-card support"            shows x>=5, hcp=t_natural_hcp_min..t_natural_20_hcp_min-1
       when  x is H | x is S
   # 3NT before five of the minor (Rick, 2026-09-27, ticket
   # basic-weak-2-b104): nine tricks instead of eleven, and it scores
@@ -74,15 +96,15 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
       shows hcp>=16, x>=2, stop(S), stop(H), stop(C), H<=5, S<=5
       when  x is D
       priority 1
-  5x  "Game in diamonds: three-card support, 18-20"   shows x>=3, hcp=18..20
+  5x  "Game in diamonds: three-card support, {t_asks_how_good_18_hcp_min}-{t_support_hcp_max}"   shows x>=3, hcp=t_asks_how_good_18_hcp_min..t_support_hcp_max
       when  x is D
-  2H  "Natural, forcing: 5+ hearts, 13+"   shows H>=5, hcp>=13
+  2H  "Natural, forcing: 5+ hearts, {t_natural_hcp_min}+"   shows H>=5, hcp>=t_natural_hcp_min
       when  x is D, H>=6 | hcp=14
       sets  forcing=round
-  2S  "Natural, forcing: 5+ spades, 13+"   shows S>=5, hcp>=13
+  2S  "Natural, forcing: 5+ spades, {t_natural_hcp_min}+"   shows S>=5, hcp>=t_natural_hcp_min
       when  x is D, S>=6 | hcp=14
       sets  forcing=round
-  2S  "Natural, forcing: 5+ spades, 13+"   shows S>=5, hcp>=13, H<=1
+  2S  "Natural, forcing: 5+ spades, {t_natural_hcp_min}+"   shows S>=5, hcp>=t_natural_hcp_min, H<=1
       when  x is H
       sets  forcing=round
   # Read as at most 14 total points (GIB's tree: 14- total points;
@@ -105,18 +127,18 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, s
 # takeout double the same calls (call grid, competitive round,
 # 2026-11-28; GIB and Brill read them as over a pass).
 after 2x (P) | 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !mccabe | rho.last=P
-  3C  "Natural, forcing: 5+ clubs, 16+"     shows C>=5, hcp>=16, x<=2
+  3C  "Natural, forcing: 5+ clubs, {t_natural_16_hcp_min}+"     shows C>=5, hcp>=t_natural_16_hcp_min, x<=2
       sets  forcing=round
-  3D  "Natural, forcing: 5+ diamonds, 16+"  shows D>=5, hcp>=16, x<=2
+  3D  "Natural, forcing: 5+ diamonds, {t_natural_16_hcp_min}+"  shows D>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is H | x is S
       sets  forcing=round
-  3H  "Natural, forcing: 5+ hearts, 16+"    shows H>=5, hcp>=16, x<=2
+  3H  "Natural, forcing: 5+ hearts, {t_natural_16_hcp_min}+"    shows H>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is S
       sets  forcing=round
-  3H  "Natural, game forcing: 6+ hearts, 20+"   shows H>=6, hcp>=20, x<=2
+  3H  "Natural, game forcing: 6+ hearts, {t_natural_20_hcp_min}+"   shows H>=6, hcp>=t_natural_20_hcp_min, x<=2
       when  x is D
       sets  forcing=game
-  3S  "Natural, game forcing: 6+ spades, 20+"   shows S>=6, hcp>=20, x<=2
+  3S  "Natural, game forcing: 6+ spades, {t_natural_20_hcp_min}+"   shows S>=6, hcp>=t_natural_20_hcp_min, x<=2
       when  x is D | x is H
       sets  forcing=game
   3N  "To play: 16+, the side suits stopped"    shows hcp>=16, H<=1, S<=5, stop(S), stop(D), stop(C)
@@ -160,7 +182,7 @@ after 2x (*) 3y (P) 4y (P) when weak_two_suit(x), x is not C | two_c is natural,
       priority -5
 
 # Opener after a new suit (default and bba). Raise with three, else rebid the suit.
-after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard
+after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook
   4y  "Three-card support: game"   shows y>=3
       when  y is H | y is S
   3y  "Three-card support"                 shows y>=3
@@ -171,10 +193,10 @@ after 2x (P) 2y (P) when weak_two_suit(x), x is not C | two_c is natural, style 
 # up to about 18 unless it has seven of its major (game from 13), bids
 # three of the major with six and 19+, and 3NT or four of opener's major
 # from 20.
-after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard, y is H | y is S
+after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook, y is H | y is S
   4y  "To play: 7+ {y}"   shows y>=7
   4y  "To play: 6+ {y}, four top honours"      shows y>=6, top5(y)>=4, hcp>=16
-  3y  "Six-card suit, 19+: forcing, asks for a doubleton"   shows y>=6, hcp>=19
+  3y  "Six-card suit, {t_suit_asks_doubleton_hcp_min}+: forcing, asks for a doubleton"   shows y>=6, hcp>=t_suit_asks_doubleton_hcp_min
       sets  forcing=round
   4x  "Game in partner's suit: 20+"   shows hcp>=20
       when  x is H | x is S
@@ -182,7 +204,7 @@ after 2x (P) 2y (P) 3x (P) when weak_two_suit(x), x is not C | two_c is natural,
       when  x is D
   P   "No game"          shows hcp<=19
 
-after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, style is not standard, y is H | y is S
+after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is natural, !textbook, y is H | y is S
   4y  "A doubleton: game in partner's suit"        shows y>=2
   3N  "A singleton or void: 3NT"                   shows y<=1
 
@@ -199,19 +221,19 @@ after 2x (P) 2y (P) 3x (P) 3y (P) when weak_two_suit(x), x is not C | two_c is n
 # take 16, a common value). The three-level new suits over the double
 # are the uncontested block above. Opener answers as over a pass.
 after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !mccabe
-  XX  "Redouble: 16+, two or fewer {x}: the balance of strength"
-      shows hcp>=16, x<=2
+  XX  "Redouble: {t_natural_16_hcp_min}+, two or fewer {x}: the balance of strength"
+      shows hcp>=t_natural_16_hcp_min, x<=2
       when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
       priority 2
   2N  "Asks: how good is the weak two?"   alert
-      shows hcp>=14, x>=2
+      shows hcp>=t_natural_14_hcp_min, x>=2
       when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
       sets  forcing=round, ask=weak_two(x)
       artificial
-  2H  "Natural, forcing: 5+ hearts, 14+"   shows H>=5, hcp>=14, x<=2
+  2H  "Natural, forcing: 5+ hearts, {t_natural_14_hcp_min}+"   shows H>=5, hcp>=t_natural_14_hcp_min, x<=2
       when  x is D
       sets  forcing=round
-  2S  "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
+  2S  "Natural, forcing: 5+ spades, {t_natural_14_hcp_min}+"   shows S>=5, hcp>=t_natural_14_hcp_min, x<=2
       when  x is D | x is H
       sets  forcing=round
   # 3NT to play over the double, as over a pass (call grid, 2026-12-02:
@@ -223,36 +245,36 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
 
 after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is natural, y is not x, y is not N
   2N  "Asks: how good is the weak two?"   alert
-      shows hcp>=15, x>=2
+      shows hcp>=t_asks_how_good_hcp_min, x>=2
       when  y<=3                         # with four of theirs, the penalty double
       sets  forcing=round, ask=weak_two(x)
       artificial
-  cheapest(S) "Natural, forcing: 5+ spades, 14+"   shows S>=5, hcp>=14, x<=2
+  cheapest(S) "Natural, forcing: 5+ spades, {t_natural_14_hcp_min}+"   shows S>=5, hcp>=t_natural_14_hcp_min, x<=2
       when  x is not S, y is not S, cheapest_rank(S)<=13
       sets  forcing=round
-  cheapest(S) "Natural, forcing: 5+ spades, 16+"   shows S>=5, hcp>=16, x<=2
+  cheapest(S) "Natural, forcing: 5+ spades, {t_natural_16_hcp_min}+"   shows S>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not S, y is not S, cheapest_rank(S)=18
       sets  forcing=round
-  cheapest(H) "Natural, forcing: 5+ hearts, 16+"   shows H>=5, hcp>=16, x<=2
+  cheapest(H) "Natural, forcing: 5+ hearts, {t_natural_16_hcp_min}+"   shows H>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not H, y is not H, cheapest_rank(H)=17
       sets  forcing=round
-  cheapest(D) "Natural, forcing: 5+ diamonds, 16+"   shows D>=5, hcp>=16, x<=2
+  cheapest(D) "Natural, forcing: 5+ diamonds, {t_natural_16_hcp_min}+"   shows D>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not D, y is not D, cheapest_rank(D)=16
       sets  forcing=round
-  cheapest(C) "Natural, forcing: 5+ clubs, 16+"   shows C>=5, hcp>=16, x<=2
+  cheapest(C) "Natural, forcing: 5+ clubs, {t_natural_16_hcp_min}+"   shows C>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not C, y is not C, cheapest_rank(C)=15
       sets  forcing=round
   # Over 2♦ and their major (call grid, 2026-12-02; GIB's tree at
   # 2D-2H-3H, 2D-2S-3S, 2D-2H-3S): the cue bid is a strong hand with
   # diamond help, forcing, asking for a stopper for 3NT (GIB: 2+ ♦, 17+
   # HCP); the jump in spades over 2♥ is natural, 18+, forcing.
-  cheapest(y) "Cue bid: 17+, help in diamonds, asks for a stopper in {y}"
+  cheapest(y) "Cue bid: {t_cue_bid_help_hcp_min}+, help in diamonds, asks for a stopper in {y}"
       alert  artificial
-      shows hcp>=17, x>=2, y<=2, !stop(y)
+      shows hcp>=t_cue_bid_help_hcp_min, x>=2, y<=2, !stop(y)
       when  x is D, y is H | y is S, cheapest_rank(y)<=18
       sets  forcing=round, ask=stopper(y)
       priority -1                        # the 2NT ask first (measured)
-  jump(S) "Natural, forcing: 5+ spades, 18+"   shows S>=5, hcp>=18, x<=2
+  jump(S) "Natural, forcing: 5+ spades, {t_asks_how_good_18_hcp_min}+"   shows S>=5, hcp>=t_asks_how_good_18_hcp_min, x<=2
       when  x is D, y is H
       sets  forcing=round
       priority 1
@@ -260,7 +282,9 @@ after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is
   # "competes to play" took 2H (3C) 3H with KJ32.QJ7.KQT7.AQ, 21 HCP; BEN
   # bid game (8 boards in the s2 BEN match, BEN's game made on all 8).
   # GIB's tree reads the Law's raise to three as 4-17 total points.
-  4{x} "Game: 18+ with support"   shows tp(x)>=18, x>=2
+  # Or the Law's compete to four (total-tricks.bid), read as this call:
+  # over their bid 4M is to play, weak or strong.
+  4{x} "Game: 18+ with support, or to play on ten trumps"   shows (tp(x)>=18, x>=2) | lott_four(x)
       when  x is H | x is S, cheapest_rank(x)<=18, they.level>=3   # over a two-level bid the 2NT ask first
   # With four of theirs, the penalty double (penalty-doubles.bid).
   3N  "To play: 16+, a stopper in {y}"   shows hcp>=16, stop(y), S<=4 | x is S, H<=4 | x is H
@@ -281,16 +305,16 @@ after 2x (3N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
       sets  ask=penalty
 
 after 2x (2N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
-  3C  "Natural, forcing: 5+ clubs, 16+"      shows C>=5, hcp>=16, x<=2
+  3C  "Natural, forcing: 5+ clubs, {t_natural_16_hcp_min}+"      shows C>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not C
       sets  forcing=round
-  3D  "Natural, forcing: 5+ diamonds, 16+"   shows D>=5, hcp>=16, x<=2
+  3D  "Natural, forcing: 5+ diamonds, {t_natural_16_hcp_min}+"   shows D>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not D
       sets  forcing=round
-  3H  "Natural, forcing: 5+ hearts, 16+"     shows H>=5, hcp>=16, x<=2
+  3H  "Natural, forcing: 5+ hearts, {t_natural_16_hcp_min}+"     shows H>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not H
       sets  forcing=round
-  3S  "Natural, forcing: 5+ spades, 16+"     shows S>=5, hcp>=16, x<=2
+  3S  "Natural, forcing: 5+ spades, {t_natural_16_hcp_min}+"     shows S>=5, hcp>=t_natural_16_hcp_min, x<=2
       when  x is not S
       sets  forcing=round
 
@@ -319,41 +343,41 @@ after 2x (X) 2y (P) 3x (P) | 2x (2z) 2y (P) 3x (P) when weak_two_suit(x), x is n
 # king; without one a queen; a jack only with AK of the suit. 3NT is kept for AKQ in the
 # suit. The minimum, or a maximum with nothing outside, rebids the suit.
 # (bba: 3NT is a maximum with no side honour; below.)
-when asked weak_two(t), ask2nt is feature, style is not bba
+when asked weak_two(t), ask2nt is feature, feat is ace_king
   3N  "Solid suit: AKQ"                            shows has(A,t), has(K,t), has(Q,t)
       priority 1
-  3C  "Feature: the club ace or king, maximum"     shows has(A,C) | has(K,C), hcp>=8   when t is not C
-  3D  "Feature: the diamond ace or king, maximum"  shows has(A,D) | has(K,D), hcp>=8   when t is not D
-  3H  "Feature: the heart ace or king, maximum"    shows has(A,H) | has(K,H), hcp>=8   when t is not H
-  3S  "Feature: the spade ace or king, maximum"    shows has(A,S) | has(K,S), hcp>=8   when t is not S
-  3C  "Maximum: the club queen, no side ace or king"      shows has(Q,C), hcp>=8   when t is not C
+  3C  "Feature: the club ace or king, maximum"     shows has(A,C) | has(K,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
+  3D  "Feature: the diamond ace or king, maximum"  shows has(A,D) | has(K,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
+  3H  "Feature: the heart ace or king, maximum"    shows has(A,H) | has(K,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
+  3S  "Feature: the spade ace or king, maximum"    shows has(A,S) | has(K,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
+  3C  "Maximum: the club queen, no side ace or king"      shows has(Q,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
       priority -1
-  3D  "Maximum: the diamond queen, no side ace or king"   shows has(Q,D), hcp>=8   when t is not D
+  3D  "Maximum: the diamond queen, no side ace or king"   shows has(Q,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
       priority -1
-  3H  "Maximum: the heart queen, no side ace or king"     shows has(Q,H), hcp>=8   when t is not H
+  3H  "Maximum: the heart queen, no side ace or king"     shows has(Q,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
       priority -1
-  3S  "Maximum: the spade queen, no side ace or king"     shows has(Q,S), hcp>=8   when t is not S
+  3S  "Maximum: the spade queen, no side ace or king"     shows has(Q,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
       priority -1
-  3C  "Maximum: AK of the suit and the club jack"     shows has(A,t), has(K,t), has(J,C), hcp>=8   when t is not C
+  3C  "Maximum: AK of the suit and the club jack"     shows has(A,t), has(K,t), has(J,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
       priority -2
-  3D  "Maximum: AK of the suit and the diamond jack"  shows has(A,t), has(K,t), has(J,D), hcp>=8   when t is not D
+  3D  "Maximum: AK of the suit and the diamond jack"  shows has(A,t), has(K,t), has(J,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
       priority -2
-  3H  "Maximum: AK of the suit and the heart jack"    shows has(A,t), has(K,t), has(J,H), hcp>=8   when t is not H
+  3H  "Maximum: AK of the suit and the heart jack"    shows has(A,t), has(K,t), has(J,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
       priority -2
-  3S  "Maximum: AK of the suit and the spade jack"    shows has(A,t), has(K,t), has(J,S), hcp>=8   when t is not S
+  3S  "Maximum: AK of the suit and the spade jack"    shows has(A,t), has(K,t), has(J,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
       priority -2
-  3{t}  "Minimum, or nothing outside the suit"     shows hcp<=10
+  3{t}  "Minimum, or nothing outside the suit"     shows (t is C, hcp<=t_minimum_nothing_outside_hcp_max) | (t is D, hcp<=d_max) | (t is H, hcp<=h_max) | (t is S, hcp<=s_max)
         priority -3
 
 # bba: a maximum is 8-10; it shows a side ace, king (not singleton) or
 # queen third, and bids 3NT without one. A minimum (5-7) rebids the suit.
-when asked weak_two(t), ask2nt is feature, style is bba
-  3C  "Feature: 8-10, A, Kx or Qxx in clubs"      shows hcp>=8, has(A,C) | (has(K,C), C>=2) | (has(Q,C), C>=3)   when t is not C
-  3D  "Feature: 8-10, A, Kx or Qxx in diamonds"   shows hcp>=8, has(A,D) | (has(K,D), D>=2) | (has(Q,D), D>=3)   when t is not D
-  3H  "Feature: 8-10, A, Kx or Qxx in hearts"     shows hcp>=8, has(A,H) | (has(K,H), H>=2) | (has(Q,H), H>=3)   when t is not H
-  3S  "Feature: 8-10, A, Kx or Qxx in spades"     shows hcp>=8, has(A,S) | (has(K,S), S>=2) | (has(Q,S), S>=3)   when t is not S
+when asked weak_two(t), ask2nt is feature, feat is any_honour
+  3C  "Feature: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in clubs"      shows hcp>=t_maximum_ak_suit_hcp_min, has(A,C) | (has(K,C), C>=2) | (has(Q,C), C>=3)   when t is not C
+  3D  "Feature: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in diamonds"   shows hcp>=t_maximum_ak_suit_hcp_min, has(A,D) | (has(K,D), D>=2) | (has(Q,D), D>=3)   when t is not D
+  3H  "Feature: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in hearts"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,H) | (has(K,H), H>=2) | (has(Q,H), H>=3)   when t is not H
+  3S  "Feature: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in spades"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,S) | (has(K,S), S>=2) | (has(Q,S), S>=3)   when t is not S
   3N  "Maximum: 8-10, no side feature"               shows hcp>=8
-  3{t}  "Minimum, 5-7"                                      shows hcp<=7
+  3{t}  "Minimum, 5-7"                                      shows hcp<=t_maximum_ak_suit_hcp_min-1
 
 # Ogust (bridgebum.com/ogust.php): a minimum is 5-7, a maximum 8-10
 # (the feature answers' maximum too); a good suit two of the top three
@@ -361,14 +385,14 @@ when asked weak_two(t), ask2nt is feature, style is bba
 # every 7-count to the maximum answers (BBA: 7 is a minimum on all 77
 # corpus boards) and game opposite it (notes).
 when asked weak_two(t), ask2nt is ogust
-  3C  "Ogust: minimum, poor suit"   shows hcp<=7, quality(t)<=1   artificial
-  3D  "Ogust: minimum, good suit"   shows hcp<=7, quality(t)>=2   artificial
-  3H  "Ogust: maximum, poor suit"  shows hcp>=8, quality(t)<=1   artificial
-  3S  "Ogust: maximum, good suit"  shows hcp>=8, quality(t)>=2   artificial
+  3C  "Ogust: minimum, poor suit"   shows hcp<=t_maximum_ak_suit_hcp_min-1, quality(t)<=1   artificial
+  3D  "Ogust: minimum, good suit"   shows hcp<=t_maximum_ak_suit_hcp_min-1, quality(t)>=2   artificial
+  3H  "Ogust: maximum, poor suit"  shows hcp>=t_maximum_ak_suit_hcp_min, quality(t)<=1   artificial
+  3S  "Ogust: maximum, good suit"  shows hcp>=t_maximum_ak_suit_hcp_min, quality(t)>=2   artificial
   3N  "Ogust: the top three honours"      shows quality(t)=3
       priority 1
 
-after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, style is bba
+after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, feat is any_honour
   5x  "A shortness: game in the minor"   shows shortest<=1
   P   "No shortness: play four"          shows shortest>=2
 
@@ -378,7 +402,7 @@ after 2x (P) 2N (P) 3N (P) 4x (P) when weak_two_suit(x), x is C | x is D, style 
 # bids game: four of a major, 3NT over a minor-suit feature. Over a 3NT
 # answer to 2D it passes with 17+ and bids 4D with 15-16; opener then
 # bids 5D with a singleton or void, and passes without.
-when answered weak_two(t), style is bba, !partner.last=3{t}
+when answered weak_two(t), feat is any_honour, !partner.last=3{t}
   4{t}  "Game: to play"   shows hcp>=13
         when  t is H | t is S
         priority 1
@@ -388,7 +412,7 @@ when answered weak_two(t), style is bba, !partner.last=3{t}
   P     "To play: 3NT"          shows hcp>=17
         when  t is C | t is D, partner.last=3N
         priority 1
-  4{t}  "Doubt about 3NT: 15-16"         shows hcp<=16
+  4{t}  "Doubt about 3NT: 15-16"         shows hcp<=t_weak_suit_hcp_min-1
         when  t is C | t is D, partner.last=3N
         priority 1
 
@@ -398,7 +422,7 @@ define w2_slam(t) = hcp + partner.hcp.min >= 33 | (fit_slam_values(t), !two_bare
 
 # Partner's 3NT answer showed AKQ of the suit (Ogust, or the standard
 # feature answers; bba's 3NT is a maximum with no side honour).
-define w2_solid = partner.last=3N, ask2nt is ogust | style is not bba
+define w2_solid = partner.last=3N, ask2nt is ogust | feat is ace_king
 
 # The ask: two trumps and the values, or a singleton opposite AKQ with
 # 21 of mine and no five-card major of my own (Ogust 45, 271: a minor
@@ -443,7 +467,7 @@ when answered weak_two(t)
         when  t is not H, partner.last=3C | partner.last=3D
         sets  forcing=game
         priority 3
-  4{t}  "Game in the weak two suit"   shows hcp>=17
+  4{t}  "Game in the weak two suit"   shows hcp>=t_weak_suit_hcp_min
         when  t is H | t is S
   3N    "Game in notrump"             shows hcp>=17
         when  t is C | t is D

@@ -30,6 +30,15 @@ module vs-1nt "Over their 1NT: what every defence shares"
   needs  base
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_invitational_raise_hcp_max = tuning.competitive.vs_1nt.invitational_raise.hcp_max   # 12
+  param  t_invitational_raise_hcp_min = tuning.competitive.vs_1nt.invitational_raise.hcp_min   # 11
+  param  t_invitational_support_points_max = tuning.competitive.vs_1nt.invitational.support_points_max   # 12
+  param  t_invitational_support_points_min = tuning.competitive.vs_1nt.invitational.support_points_min   # 10
+  param  t_preemptive_hcp_min = tuning.competitive.vs_1nt.direct.preemptive.hcp_min   # 4
+  param  t_preemptive_length_min = tuning.competitive.vs_1nt.direct.preemptive.length_min   # 7
+  param  t_preemptive_points_max = tuning.competitive.vs_1nt.direct.preemptive.points_max   # 11
+  param  t_weak_hcp_max = tuning.competitive.vs_1nt.weak.hcp_max   # 4
 
 # ── Preempts and the pass ────────────────────────────────────────────
 # With a conventional defence a seven-card suit jumps to the three level
@@ -39,13 +48,13 @@ module vs-1nt "Over their 1NT: what every defence shares"
 # beyond four, one below the one-suiter's 12: 4-8 HCP with seven cards.
 # The natural defence keeps its own 4-10 (overcalls.bid).
 after (1N) when !(def is none)
-  3S  "Preemptive: seven spades"                  shows S>=7, hcp>=4, hcp+length_points<=11
+  3S  "Preemptive: seven spades"                  shows S>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3H  "Preemptive: seven hearts"                  shows H>=7, hcp>=4, hcp+length_points<=11
+  3H  "Preemptive: seven hearts"                  shows H>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3D  "Preemptive: seven diamonds"                shows D>=7, hcp>=4, hcp+length_points<=11
+  3D  "Preemptive: seven diamonds"                shows D>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3C  "Preemptive: seven clubs"                   shows C>=7, hcp>=4, hcp+length_points<=11
+  3C  "Preemptive: seven clubs"                   shows C>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
 after (1N) | (1N) P (P)
   P   "No overcall"             priority -10
@@ -60,8 +69,8 @@ when asked nt_majors, rho.last=P | rho.last=X
       when  partner.last=2H
   2H  "Preference: hearts"               shows H>=S
   2S  "Preference: spades"               shows S>H
-  3H  "Invitational: four hearts"        shows H>=4, H>=S, tp(H)=10..12
-  3S  "Invitational: four spades"        shows S>=4, S>H, tp(S)=10..12
+  3H  "Invitational: four hearts"        shows H>=4, H>=S, tp(H)=t_invitational_support_points_min..t_invitational_support_points_max
+  3S  "Invitational: four spades"        shows S>=4, S>H, tp(S)=t_invitational_support_points_min..t_invitational_support_points_max
   4H  "Game in hearts"                   shows H>=3, H>=S, tp(H)>=13
   4S  "Game in spades"                   shows S>=3, S>H, tp(S)>=13
   P   "Long clubs: to play"              shows C>=6, H<=2, S<=2
@@ -79,7 +88,7 @@ when asked nt_majors, rho.last=P | rho.last=X
 # singleton or void; a six-card suit of my own is to play.
 when asked nt_mm(M), rho.last=P | rho.last=X
   P    "{M} to play"                            shows M>=2
-  3{M} "Invitational raise"                     shows M>=3, tp(M)=10..12
+  3{M} "Invitational raise"                     shows M>=3, tp(M)=t_invitational_support_points_min..t_invitational_support_points_max
   4{M} "Game in {M}"                            shows M>=3, tp(M)>=13
   2N   "Which is your minor?"                   alert  artificial
        shows M<=1
@@ -138,7 +147,7 @@ when asked nt_other, rho.last=P | rho.last=X
 # Multi-Landy 2♦. Raise a major with two or more: invite with 11-12,
 # game from 13.
 when asked nt_one(x), rho.last=P | rho.last=X
-  3{x} "Invitational raise"                     shows x>=2, hcp=11..12
+  3{x} "Invitational raise"                     shows x>=2, hcp=t_invitational_raise_hcp_min..t_invitational_raise_hcp_max
        when  x is H | x is S
   4{x} "Game in {x}"                            shows x>=2, hcp>=13
        when  x is H | x is S
@@ -149,7 +158,7 @@ when asked nt_one(x), rho.last=P | rho.last=X
 # HCP, or with nowhere to go; run to a five-card suit with less.
 when asked nt_penalty, rho.last=P | rho.last=XX
   P   "Leaves the double in"          priority -1
-  2C  "Weak: five or more clubs"                shows C>=5, hcp<=4
-  2D  "Weak: five or more diamonds"             shows D>=5, hcp<=4
-  2H  "Weak: five or more hearts"               shows H>=5, hcp<=4
-  2S  "Weak: five or more spades"               shows S>=5, hcp<=4
+  2C  "Weak: five or more clubs"                shows C>=5, hcp<=t_weak_hcp_max
+  2D  "Weak: five or more diamonds"             shows D>=5, hcp<=t_weak_hcp_max
+  2H  "Weak: five or more hearts"               shows H>=5, hcp<=t_weak_hcp_max
+  2S  "Weak: five or more spades"               shows S>=5, hcp<=t_weak_hcp_max

@@ -18,45 +18,50 @@ module responsive-doubles "Responsive doubles"
   convention  competitive_bidding/responsive_doubles
   needs  base
   skill  competitive_bidding/responsive_doubles
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_responsive_both_majors_6_points_min = tuning.doubles.responsive_doubles.second_call.responsive_both_majors_6.points_min   # 6
+  param  t_responsive_both_majors_8_points_min = tuning.doubles.responsive_doubles.second_call.responsive_both_majors_8.points_min   # 8
+  param  t_responsive_both_majors_points_min = tuning.doubles.responsive_doubles.second_call.responsive_both_majors.points_min   # 10
+  param  t_responsive_unbid_suits_points_min = tuning.doubles.responsive_doubles.second_call.responsive_unbid_suits.points_min   # 11
 
 # ── After partner's takeout double ───────────────────────────────────
 # Partner has the other three suits, so the double picks the two he can
 # hold four of: the majors over a minor, the minors over a major.
 after (1x) X (2x) when x is C | x is D
-  X   "Responsive: both majors, 6+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_6_points_min}+ total points"
       alert  artificial
-      shows  S>=4, H>=4, hcp+length_points>=6
+      shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_6_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (3x) when x is C | x is D
-  X   "Responsive: both majors, 8+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_8_points_min}+ total points"
       alert  artificial
-      shows  S>=4, H>=4, hcp+length_points>=8
+      shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_8_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (4x) when x is C | x is D
-  X   "Responsive: both majors, 10+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_points_min}+ total points"
       alert  artificial
-      shows  S>=4, H>=4, hcp+length_points>=10
+      shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
       priority 1
 
 after (1x) X (2x) when x is H | x is S
-  X   "Responsive: both minors, 6+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_6_points_min}+ total points"
       alert  artificial
-      shows  D>=4, C>=4, hcp+length_points>=6
+      shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_6_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (3x) when x is H | x is S
-  X   "Responsive: both minors, 8+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_8_points_min}+ total points"
       alert  artificial
-      shows  D>=4, C>=4, hcp+length_points>=8
+      shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_8_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (4x) when x is H | x is S
-  X   "Responsive: both minors, 10+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_points_min}+ total points"
       alert  artificial
-      shows  D>=4, C>=4, hcp+length_points>=10
+      shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
       priority 1
 
@@ -68,14 +73,14 @@ after (1x) 1y (2x) | (1x) 2y (3x) | (1x) P (P) 1y (2x)
       alert  artificial
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
       shows  (D>=4 | x is D | y is D), (C>=4 | x is C | y is C)
-      shows  y=2, x<=3, hcp+length_points>=10
+      shows  y=2, x<=3, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
 after (1x) 1y (3x) | (1x) 2y (4x)
   X   "Responsive: the two unbid suits, 8+ total points"
       alert  artificial
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
       shows  (D>=4 | x is D | y is D), (C>=4 | x is C | y is C)
-      shows  y=2, x<=3, hcp+length_points>=11
+      shows  y=2, x<=3, hcp+length_points>=t_responsive_unbid_suits_points_min
       sets   ask=responsive
 
 # ── Answering a responsive double ────────────────────────────────────
