@@ -40,6 +40,9 @@ module takeout-double "Takeout doubles"
   param  t_cue_bid_asks_points_min = tuning.doubles.takeout.second_call.cue_bid_asks.points_min   # 12
   param  t_free_bid_8_points_min = tuning.doubles.takeout.second_call.free_bid_8.points_min   # 8
   param  t_free_bid_points_min = tuning.doubles.takeout.second_call.free_bid.points_min   # 6
+  param  t_free_raise_points_min = tuning.doubles.takeout.free_bid_raise.points_min   # 15
+  param  t_free_raise_points_max = tuning.doubles.takeout.free_bid_raise.points_max   # 17
+  param  t_free_raise_accept_points_min = tuning.doubles.takeout.free_bid_raise.accept_points_min   # 9
   param  t_spade_suit_points_min = tuning.doubles.takeout.rebid.spade_suit.points_min   # 18
   param  t_stopper_hcp_max = tuning.doubles.takeout.second_call.stopper.hcp_max   # 10
   param  t_stopper_hcp_min = tuning.doubles.takeout.second_call.stopper.hcp_min   # 7
@@ -524,6 +527,48 @@ after (1x) X (2y) | (1x) P (P) X (2y)
       shows balanced, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(x)
   P   "No free bid"  priority -10
+
+# ── The doubler raises advancer's free bid (Rick, 2026-12-07) ────────
+# Advancer bid his major freely over responder's bid, so he holds values
+# (6+ over a one-level bid, 8+ over a two-level one, below the 12+ cue
+# bid). Until then the doubler had no raise here (advances.bid's "No
+# further bid"; total-tricks.notes.md, "The hedge rule's rank": 1C X 1D
+# 1H P with K642.KJ83.AQ84.6 passed).
+#
+# Over a one-level response the minimum double passes; with four trumps
+# the raise shows more than a minimum and invites, and advancer accepts
+# with the top of his free bid. The Law's compete is not the same call
+# there: its raise to two needs them to compete (total-tricks.bid,
+# they_compete), and its nine-trump jump to three stays the Law's.
+# Over a two-level response the single raise to three is the Law's
+# compete (nine trumps, to play), so no invitation is written there;
+# 18+ bids the game, at either level, and the game reads the Law's
+# ten-trump compete as well. Not after a balancing double, whose doubler
+# is lighter (balancing.bid). The majors only: a minor free bid raised
+# is a question for Rick.
+after (1x) X (1y) 1z (P) | (1x) X (1y) 2z (P) when !partner.jumped, z is not x, z is not y
+  cheapest(z) "Raise: four or more {z}, {t_free_raise_points_min}-{t_free_raise_points_max} total points, invitational"
+      shows z>=4, tp(z)=t_free_raise_points_min..t_free_raise_points_max
+      when  z is H | z is S
+after (1x) X (1y) 1z (P) | (1x) X (1y) 2z (P) | (1x) X (2y) 2z (P) | (1x) X (2y) 3z (P) when !partner.jumped, z is not x, z is not y
+  4{z} "Game: four or more {z}, above {t_free_raise_points_max} total points, or the Law's compete"
+      shows (z>=4, tp(z)>=t_free_raise_points_max+1) | lott_four(z)
+      when  z is H | z is S
+      when  cheapest_rank(z) <= 19
+  # 1S X 2S 3H: the raise is the game.
+  4{z} "Game: four or more {z}, {t_free_raise_points_min}+ total points, or the Law's compete"
+      shows (z>=4, tp(z)>=t_free_raise_points_min) | lott_four(z)
+      when  z is H | z is S
+      when  cheapest_rank(z) >= 20
+
+# Advancer over the doubler's invitational raise: the top of the free
+# bid accepts, the rest passes.
+after (1x) X (1y) 1z (P) 2z (P) | (1x) X (1y) 2z (P) 3z (P) when z is H | z is S, z is not x, z is not y
+  4{z} "Accepts: the top of the free bid, {t_free_raise_accept_points_min}+ total points"
+      shows hcp+length_points>=t_free_raise_accept_points_min
+  P   "Declines: the bottom of the free bid"
+      shows hcp+length_points<=t_free_raise_accept_points_min-1
+      priority -5
 
 # RHO redoubled: partner still wants to hear a suit, so advancer names
 # his cheapest four-card suit however weak he is.
