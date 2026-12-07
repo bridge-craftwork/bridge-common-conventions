@@ -35,7 +35,7 @@ define three_suiter = (longest=4, shortest=1) | (longest=5, second_longest=4, sh
 # ── The opening ──────────────────────────────────────────────────────
 # Priority 1: it takes these hands from the one-level openings.
 when opening
-  2D  "Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0"   alert
+  2D  "Mini-Roman: {t_open_2d_hcp_min}-{t_open_2d_hcp_max}, 4-4-4-1 or 5-4-4-0"   alert
       shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, three_suiter
       artificial
       priority 1
@@ -44,7 +44,7 @@ when opening
 # The weak calls: the cheapest four-card suit, which opener holds unless
 # it is his short suit; a diamond pass needs five.
 after 2D (P) | 2D (X)
-  2N  "Asks for the short suit: 11+, game forcing"   alert
+  2N  "Asks for the short suit: {t_band_hcp_min}+, game forcing"   alert
       shows hcp>=t_band_hcp_min
       sets  forcing=game, ask=mini_roman
       artificial
@@ -118,15 +118,15 @@ after 2D (P) 2N (P) 3x (P)
 # or for opener to describe. Weaker hands pass. Standard practice for a
 # three-suited opening, not yet cited.
 after 2D (2y) | 2D (3y) when y is not D
-  4S  "Game: 11+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=t_band_hcp_min
+  4S  "Game: {t_band_hcp_min}+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=t_band_hcp_min
       when  y is not S
       priority 2
-  4H  "Game: 11+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=t_band_hcp_min
+  4H  "Game: {t_band_hcp_min}+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=t_band_hcp_min
       when  y is not H
       priority 2
-  3N  "Game: 11+, {y} stopped"         shows hcp>=t_band_hcp_min, stop(y)
+  3N  "Game: {t_band_hcp_min}+, {y} stopped"         shows hcp>=t_band_hcp_min, stop(y)
       priority 1
-  X   "11+: values, defence or a game for opener to choose"   shows hcp>=t_band_hcp_min
+  X   "{t_band_hcp_min}+: values, defence or a game for opener to choose"   shows hcp>=t_band_hcp_min
   P   "Not enough to act"
       priority -3
 

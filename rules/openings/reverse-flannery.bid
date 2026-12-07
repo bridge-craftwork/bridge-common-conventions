@@ -34,11 +34,11 @@ define rf_2s_on = rf_2s
 
 # ── Responder ────────────────────────────────────────────────────────
 after 1m (P)
-  2H  "Reverse Flannery: five spades, four or five hearts, 5-8 HCP"   alert
+  2H  "Reverse Flannery: five spades, four or five hearts, {t_reverse_flannery_hcp_min}-8 HCP"   alert
       shows S=5, H=4..5, hcp=t_reverse_flannery_hcp_min..t_reverse_flannery_9_hcp_min-1
       when  rf_2h
       priority 2
-  2S  "Reverse Flannery: five spades, four hearts, 9-10 HCP"   alert
+  2S  "Reverse Flannery: five spades, four hearts, {t_reverse_flannery_9_hcp_min}-{t_reverse_flannery_hcp_max} HCP"   alert
       shows S=5, H=4, hcp=t_reverse_flannery_9_hcp_min..t_reverse_flannery_hcp_max
       when  rf_2s
       priority 2
@@ -64,9 +64,9 @@ after 1m (P) 2H (P) when rf_2h
 
 when asked reverse_flannery
   3C  "5-4 in the majors, 5-6 HCP"   shows H=4, hcp<=t_majors_hcp_min-1   artificial   priority 2
-  3D  "5-4 in the majors, 7-8 HCP"   shows H=4, hcp>=t_majors_hcp_min   artificial   priority 2
+  3D  "5-4 in the majors, {t_majors_hcp_min}-8 HCP"   shows H=4, hcp>=t_majors_hcp_min   artificial   priority 2
   3H  "5-5 in the majors, 5-6 HCP"   shows H=5, hcp<=t_majors_hcp_min-1   priority 2
-  3S  "5-5 in the majors, 7-8 HCP"   shows H=5, hcp>=t_majors_hcp_min   priority 2
+  3S  "5-5 in the majors, {t_majors_hcp_min}-8 HCP"   shows H=5, hcp>=t_majors_hcp_min   priority 2
 
 # Opener places the contract: game with 23 between us counting partner
 # at the floor of his answer, else the cheapest call in the better major.

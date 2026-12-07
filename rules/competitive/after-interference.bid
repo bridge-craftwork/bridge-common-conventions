@@ -79,7 +79,7 @@ after 1x (1y) when neg
   # 5 HCP as well as 6 total points (Rick 2026-11-25, the GIB
   # comparison: GIB 5+ HCP, ours read from 2, a long minor and almost
   # nothing).
-  X   "Negative double: 6+ total points, the unbid suits"
+  X   "Negative double: {t_band_6_points_min}+ total points, the unbid suits"
       alert  artificial
       shows  hcp+length_points>=t_band_6_points_min, hcp>=t_weak_jump_shift_5_hcp_min
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
@@ -111,22 +111,22 @@ after 1x (1y) | 1x (2y) when y is not x, neg
       priority 2
 
 after 1x (1y)
-  1S  "6+ total points, four or more spades"
+  1S  "{t_band_6_points_min}+ total points, four or more spades"
       shows S>=4, hcp+length_points>=t_band_6_points_min
       when  x is not S, y is not S
       when  S>=5 | (x is not H, y is not H, H<=3)
-  1H  "6+ total points, four or more hearts"
+  1H  "{t_band_6_points_min}+ total points, four or more hearts"
       shows H>=4, hcp+length_points>=t_band_6_points_min
       when  x is not H, y is not H, y is not S
       when  H>=5 | (x is not S, y is not S, S<=3)
   # 8-10 (rebalance step 3, 2026-12-02): GIB's tree 8-11 HCP, ours was
   # 6-10, two points lower; against BEN the light 1NT was a loss
   # (ck2 after-interference:84, 1N->Pass 19 of 24 boards).
-  1N  "8-10 total points, balanced, a stopper in {y}"
+  1N  "{t_band_8_points_min}-10 total points, balanced, a stopper in {y}"
       shows balanced, hcp+length_points>=t_band_8_points_min, hcp+length_points<=t_cue_bid_limit_points_min-1
       when  stop(y)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
-  2{x} "Raise: 6-9 total points, support for partner's suit"
+  2{x} "Raise: {t_band_6_points_min}-9 total points, support for partner's suit"
       shows x>=3, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1
       shows minor_raise(x)                # eight trumps: five over a minor (total-tricks.bid)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
@@ -141,44 +141,44 @@ after 1x (1y)
   # hearts with 4 or 7 HCP bid 3H; with 9, the 2S cue; three hearts and
   # 8, 2H). Above the simple raise, so four trumps jump. Not the double's
   # auction: 1H (X) 3S stays a splinter (Rick, 2026-11-28).
-  jump(x) "Preemptive raise: four or more {x}, 2-8 HCP"
+  jump(x) "Preemptive raise: four or more {x}, {t_preemptive_raise_hcp_min}-{t_preemptive_raise_hcp_max} HCP"
       shows x>=4, hcp=t_preemptive_raise_hcp_min..t_preemptive_raise_hcp_max
       when  x is H | x is S, jr4
       priority 1
-  cheapest(C) "8+ total points, five or more clubs"
+  cheapest(C) "{t_band_8_points_min}+ total points, five or more clubs"
       shows C>=5, hcp+length_points>=t_band_8_points_min
       when  x is not C, y is not C, new_suit_forcing
       sets  forcing=round
-  cheapest(D) "8+ total points, five or more diamonds"
+  cheapest(D) "{t_band_8_points_min}+ total points, five or more diamonds"
       shows D>=5, hcp+length_points>=t_band_8_points_min
       when  x is not D, y is not D, new_suit_forcing
       sets  forcing=round
-  2H  "8+ total points, five or more hearts"
+  2H  "{t_band_8_points_min}+ total points, five or more hearts"
       shows H>=5, hcp+length_points>=t_band_8_points_min
       when  y is S, x is not H, new_suit_forcing
       sets  forcing=round
   # Not forcing (Basic-Bridge): limited to 12, and 13+ jumps, forcing to
   # game, as over a two-level overcall (below).
-  cheapest(C) "8-12 total points, five or more clubs, not forcing"
+  cheapest(C) "{t_band_8_points_min}-12 total points, five or more clubs, not forcing"
       shows C>=5, hcp+length_points>=t_band_8_points_min, hcp<=t_band_hcp_min-1
       when  x is not C, y is not C, !new_suit_forcing
-  cheapest(D) "8-12 total points, five or more diamonds, not forcing"
+  cheapest(D) "{t_band_8_points_min}-12 total points, five or more diamonds, not forcing"
       shows D>=5, hcp+length_points>=t_band_8_points_min, hcp<=t_band_hcp_min-1
       when  x is not D, y is not D, !new_suit_forcing
-  2H  "8-12 total points, five or more hearts, not forcing"
+  2H  "{t_band_8_points_min}-12 total points, five or more hearts, not forcing"
       shows H>=5, hcp+length_points>=t_band_8_points_min, hcp<=t_band_hcp_min-1
       when  y is S, x is not H, !new_suit_forcing
-  jump(C) "13+ total points, five or more clubs: forcing to game"
+  jump(C) "{t_band_hcp_min}+ total points, five or more clubs: forcing to game"
       shows C>=5, hcp>=t_band_hcp_min
       when  x is not C, y is not C, !new_suit_forcing, js is strong
       when  H<=4 | y is not S | x is H     # 5-5 with hearts: the higher suit
       sets  forcing=game
-  jump(D) "13+ total points, five or more diamonds: forcing to game"
+  jump(D) "{t_band_hcp_min}+ total points, five or more diamonds: forcing to game"
       shows D>=5, hcp>=t_band_hcp_min
       when  x is not D, y is not D, !new_suit_forcing, js is strong
       when  H<=4 | y is not S | x is H     # 5-5 with hearts: the higher suit
       sets  forcing=game
-  3H  "13+ total points, five or more hearts: forcing to game"
+  3H  "{t_band_hcp_min}+ total points, five or more hearts: forcing to game"
       shows H>=5, hcp>=t_band_hcp_min
       when  y is S, x is not H, !new_suit_forcing, js is strong
       sets  forcing=game
@@ -192,7 +192,7 @@ after 1x (1y)
       when   cue_raise, x is H | x is S | x>=4
       sets   forcing=round
       priority 1
-  2N  "11-12 total points, balanced, a stopper in {y}"
+  2N  "{t_cue_bid_limit_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {y}"
       shows balanced, hcp+length_points>=t_cue_bid_limit_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(y)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
@@ -251,12 +251,12 @@ after 1x (1y) 2y (3y) 4x (P) when x is C | x is D, y is not x
 # is fit-showing when the card plays those (fit-showing-jumps.bid).
 # With `strong`, the 13+ jumps above (when a new suit is not forcing).
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  jump(S) "Weak jump shift: six or more spades, 2-7 HCP"
+  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_hcp_min}-7 HCP"
       shows S>=6, hcp=t_weak_jump_shift_hcp_min..t_redouble_8_hcp_min-1
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x<=2 | x is C | x is D
       priority 2
-  jump(H) "Weak jump shift: six or more hearts, 2-7 HCP"
+  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_hcp_min}-7 HCP"
       shows H>=6, hcp=t_weak_jump_shift_hcp_min..t_redouble_8_hcp_min-1
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x<=2 | x is C | x is D
@@ -268,22 +268,22 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
 # the two-level suit, as BBA bids it: after-interference.test). GIB reads these as strong (free bid, 15+) and
 # Brill as natural; with a strong hand we bid the forcing new suit.
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  jump(S) "Weak jump shift: seven or more spades, 3-8 HCP"
+  jump(S) "Weak jump shift: seven or more spades, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows S>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not S, y is not S, cheapest_rank(S) >= 10, cheapest_rank(S) <= 13
       when  x<=2 | x is C | x is D
       priority 2
-  jump(H) "Weak jump shift: seven or more hearts, 3-8 HCP"
+  jump(H) "Weak jump shift: seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows H>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not H, y is not H, cheapest_rank(H) >= 10, cheapest_rank(H) <= 13
       when  x<=2 | x is C | x is D
       priority 2
-  jump(D) "Weak jump shift: seven or more diamonds, 3-8 HCP"
+  jump(D) "Weak jump shift: seven or more diamonds, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows D>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not D, y is not D, cheapest_rank(D) >= 10, cheapest_rank(D) <= 13
       when  x<=2 | x is C | x is D
       priority 2
-  jump(C) "Weak jump shift: seven or more clubs, 3-8 HCP"
+  jump(C) "Weak jump shift: seven or more clubs, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows C>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not C, y is not C, cheapest_rank(C) >= 10, cheapest_rank(C) <= 13
       when  x<=2 | x is C | x is D
@@ -297,12 +297,12 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
 # priority: 7-card hands it takes bid it (measured: 1C (1D) 3H took
 # weak jumps and lost).
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  3S  "Preemptive jump: seven or more spades, 3-8 HCP"
+  3S  "Preemptive jump: seven or more spades, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows S>=t_preempt_length_min, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x is C | x is D
       priority 1
-  3H  "Preemptive jump: seven or more hearts, 3-8 HCP"
+  3H  "Preemptive jump: seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x is C | x is D
@@ -324,25 +324,25 @@ after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not 
 # forcing new suit or doubles; with a fit for partner's major, the
 # raise or the cue comes first.
 after 1x (1y) when y is not x, js is strong, new_suit_forcing, !passed_hand
-  jump(S) "Strong jump shift: six or more spades, 13+ total points, forcing to game"
+  jump(S) "Strong jump shift: six or more spades, {t_strong_jump_shift_points_min}+ total points, forcing to game"
       shows S>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not S, y is not S
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
-  jump(H) "Strong jump shift: six or more hearts, 13+ total points, forcing to game"
+  jump(H) "Strong jump shift: six or more hearts, {t_strong_jump_shift_points_min}+ total points, forcing to game"
       shows H>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not H, y is not H
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
-  jump(D) "Strong jump shift: six or more diamonds, 13+ total points, forcing to game"
+  jump(D) "Strong jump shift: six or more diamonds, {t_strong_jump_shift_points_min}+ total points, forcing to game"
       shows D>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not D, y is not D
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
-  jump(C) "Strong jump shift: six or more clubs, 13+ total points, forcing to game"
+  jump(C) "Strong jump shift: six or more clubs, {t_strong_jump_shift_points_min}+ total points, forcing to game"
       shows C>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not C, y is not C
       when  x<=2 | x is C | x is D
@@ -374,7 +374,7 @@ after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is strong, new_sui
 # cards and forcing, and the negative double is 8+ with four. At the three
 # level the free bid needs another point.
 after 1x (2y) | 1x (3y) when y is not x
-  X   "Negative double: 8+ total points, the unbid suits"
+  X   "Negative double: {t_band_8_points_min}+ total points, the unbid suits"
       alert  artificial
       shows  hcp+length_points>=t_band_8_points_min
       shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
@@ -407,19 +407,19 @@ after 1x (2y) | 1x (3y) when y is not x
       shows x>=3, hcp+length_points>=7 | lott_three(x), hcp+length_points<=10
       shows minor_raise(x)                # eight trumps: five over a minor (total-tricks.bid)
       when  cheapest_rank(x)>=15
-  cheapest(S) "10+ total points, five or more spades"
+  cheapest(S) "{t_band_points_min}+ total points, five or more spades"
       shows S>=5, hcp+length_points>=t_band_points_min
       when  x is not S, y is not S, new_suit_forcing
       sets  forcing=round
-  cheapest(H) "10+ total points, five or more hearts"
+  cheapest(H) "{t_band_points_min}+ total points, five or more hearts"
       shows H>=5, S<=4, hcp+length_points>=t_band_points_min
       when  x is not H, y is not H, new_suit_forcing
       sets  forcing=round
-  cheapest(D) "10+ total points, five or more diamonds"
+  cheapest(D) "{t_band_points_min}+ total points, five or more diamonds"
       shows D>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min
       when  x is not D, y is not D, new_suit_forcing
       sets  forcing=round
-  cheapest(C) "10+ total points, five or more clubs"
+  cheapest(C) "{t_band_points_min}+ total points, five or more clubs"
       shows C>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min
       when  x is not C, y is not C, new_suit_forcing
       sets  forcing=round
@@ -435,28 +435,28 @@ after 1x (2y) | 1x (3y) when y is not x
 # below), so a strong six-card hand jumps rather than free-bids.
 # And over 1♦ (2♣) the jump raise 3♦ is preemptive (GIB: 5+ ♦, 4-9).
 after 1x (2y) when y is not x, new_suit_forcing
-  jump(S) "15+ total points, six or more spades: forcing to game"
+  jump(S) "{t_band_15_points_min}+ total points, six or more spades: forcing to game"
       shows S>=6, hcp+length_points>=t_band_15_points_min
       when  x is not S, y is not S, cheapest_rank(S) <= 13
       sets  forcing=game
       priority 3
-  jump(H) "15+ total points, six or more hearts: forcing to game"
+  jump(H) "{t_band_15_points_min}+ total points, six or more hearts: forcing to game"
       shows H>=6, S<=4, hcp+length_points>=t_band_15_points_min
       when  x is not H, y is not H, cheapest_rank(H) <= 13
       sets  forcing=game
       priority 3
-  jump(D) "15+ total points, six or more diamonds: forcing to game"
+  jump(D) "{t_band_15_points_min}+ total points, six or more diamonds: forcing to game"
       shows D>=6, S<=4, H<=4, hcp+length_points>=t_band_15_points_min
       when  x is not D, y is not D, cheapest_rank(D) <= 13
       sets  forcing=game
       priority 3
-  jump(C) "15+ total points, six or more clubs: forcing to game"
+  jump(C) "{t_band_15_points_min}+ total points, six or more clubs: forcing to game"
       shows C>=6, S<=4, H<=4, hcp+length_points>=t_band_15_points_min
       when  x is not C, y is not C, cheapest_rank(C) <= 13
       sets  forcing=game
       priority 3
 after 1D (2C)
-  3D  "Preemptive raise: five or more diamonds, 4-9 total points"
+  3D  "Preemptive raise: five or more diamonds, {t_preemptive_raise_points_min}-9 total points"
       shows D>=5, hcp+length_points>=t_preemptive_raise_points_min, hcp+length_points<=t_band_points_min-1
       priority 1
 
@@ -467,31 +467,31 @@ after 1D (2C)
 # forcing to game (BBA: 13-21; probes/free-bid-1D-1S.toml, 2026-09-25).
 # Before, a 14-count made the non-forcing bid and was passed.
 after 1x (2y) | 1x (3y) when y is not x, !new_suit_forcing
-  cheapest(S) "10+ total points, five or more spades, not forcing"
+  cheapest(S) "{t_band_points_min}+ total points, five or more spades, not forcing"
       shows S>=5, hcp+length_points>=t_band_points_min, hcp<=t_band_hcp_min-1
       when  x is not S, y is not S
-  cheapest(H) "10+ total points, five or more hearts, not forcing"
+  cheapest(H) "{t_band_points_min}+ total points, five or more hearts, not forcing"
       shows H>=5, S<=4, hcp+length_points>=t_band_points_min, hcp<=t_band_hcp_min-1
       when  x is not H, y is not H
-  cheapest(D) "10+ total points, five or more diamonds, not forcing"
+  cheapest(D) "{t_band_points_min}+ total points, five or more diamonds, not forcing"
       shows D>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min, hcp<=t_band_hcp_min-1
       when  x is not D, y is not D
-  cheapest(C) "10+ total points, five or more clubs, not forcing"
+  cheapest(C) "{t_band_points_min}+ total points, five or more clubs, not forcing"
       shows C>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min, hcp<=t_band_hcp_min-1
       when  x is not C, y is not C
-  jump(S) "13+ total points, five or more spades: forcing to game"
+  jump(S) "{t_band_hcp_min}+ total points, five or more spades: forcing to game"
       shows S>=5, hcp>=t_band_hcp_min
       when  x is not S, y is not S
       sets  forcing=game
-  jump(H) "13+ total points, five or more hearts: forcing to game"
+  jump(H) "{t_band_hcp_min}+ total points, five or more hearts: forcing to game"
       shows H>=5, S<=4, hcp>=t_band_hcp_min
       when  x is not H, y is not H
       sets  forcing=game
-  jump(D) "13+ total points, five or more diamonds: forcing to game"
+  jump(D) "{t_band_hcp_min}+ total points, five or more diamonds: forcing to game"
       shows D>=5, S<=4, H<=4, hcp>=t_band_hcp_min
       when  x is not D, y is not D
       sets  forcing=game
-  jump(C) "13+ total points, five or more clubs: forcing to game"
+  jump(C) "{t_band_hcp_min}+ total points, five or more clubs: forcing to game"
       shows C>=5, S<=4, H<=4, hcp>=t_band_hcp_min
       when  x is not C, y is not C
       sets  forcing=game
@@ -507,12 +507,12 @@ after 1x (1y) 2z (P) | 1x (1y) 3z (P) | 1x (2y) 3z (P) when partner.jumped, z is
 # Over our minor, a five-card major and a balanced game with their suit
 # stopped come before the cue raise (above, BEN checkpoint 2026-12-02).
 after 1m (2y) | 1m (3y) when y is not m, new_suit_forcing
-  cheapest(S) "10+ total points, five or more spades"
+  cheapest(S) "{t_band_points_min}+ total points, five or more spades"
       shows S>=5, hcp+length_points>=t_band_points_min
       when  y is not S
       sets  forcing=round
       priority 2
-  cheapest(H) "10+ total points, five or more hearts"
+  cheapest(H) "{t_band_points_min}+ total points, five or more hearts"
       shows H>=5, S<=4, hcp+length_points>=t_band_points_min
       when  y is not H
       sets  forcing=round
@@ -524,7 +524,7 @@ after 1m (2y) | 1m (3y) when y is not m
       priority 2
 
 after 1x (2y) | 1x (3y) when y is not x
-  2N  "11-12 total points, balanced, a stopper in {y}"
+  2N  "{t_cue_bid_limit_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {y}"
       shows balanced, hcp+length_points>=t_cue_bid_limit_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(y)
   3N  "13+ total points, balanced, a stopper in {y}"
@@ -577,29 +577,29 @@ after 1x (4y) X (P) when y is not x
 after 1x (X)
   # 8 HCP as well as 10 total points (Rick 2026-11-25, the GIB
   # comparison: GIB 10+ HCP, ours read from 6).
-  XX  "Redouble: 10+ total points"
+  XX  "Redouble: {t_band_points_min}+ total points"
       alert  artificial
       shows hcp+length_points>=t_band_points_min, hcp>=t_redouble_8_hcp_min
       when  S<=4 | x is S | hcp>=12        # BBA: a five-card spade suit with 10-11 bids 1S
       when  H<=4 | x is H | x is S | hcp>=12   # and five hearts over a minor bid 1H
       priority 1
-  cheapest(S) "6-9 total points, four or more spades, or 10-11 with five"
+  cheapest(S) "{t_band_6_points_min}-9 total points, four or more spades, or 10-11 with five"
       shows S>=4, S>H, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1 | (S>=5, hcp<=t_redouble_hcp_min-1)
       when  x is not S
-  cheapest(H) "6-9 total points, four or more hearts, or 10-11 with five"
+  cheapest(H) "{t_band_6_points_min}-9 total points, four or more hearts, or 10-11 with five"
       shows H>=4, H>=S, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1 | (H>=5, hcp<=t_redouble_hcp_min-1)
       when  x is not H, x is not S
-  cheapest(D) "6-9 total points, four or more diamonds"
+  cheapest(D) "{t_band_6_points_min}-9 total points, four or more diamonds"
       shows D>=4, S<=3, H<=3, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1
       when  x is not D, x is not H, x is not S
-  2{x} "Raise: 4-9 total points, support for partner's suit"
+  2{x} "Raise: {t_preemptive_raise_points_min}-9 total points, support for partner's suit"
       shows x>=3, hcp+length_points>=t_preemptive_raise_points_min, hcp+length_points<=t_band_points_min-1
       when  x is H | x is S | x>=5
       when  (S<=3 | x is S | x is H), (H<=3 | x is H | x is S)   # over a major, support first (BBA)
   3{x} "Preemptive raise: five-card support for a major, less than 8"
       shows x>=5, hcp+length_points<=t_band_8_points_min-1
       when  x is H | x is S
-  1N  "6-9 total points, balanced"
+  1N  "{t_band_6_points_min}-9 total points, balanced"
       shows balanced, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1
       when  (S<=3 | x is S), (H<=3 | x is H)
       when  x<=2 | x is C | x is D
@@ -659,13 +659,13 @@ after 1x (4y) when y is not x, y is not N
 # - 3NT: to play, 13-15 balanced with no fit (GIB "14-21 HCP"; Brill
 #   "Nat"), above the redouble.
 after 1x (X) when !tfr | x is C | x is D
-  2C  "Free bid: a good five or more clubs, 9-11, not forcing"
+  2C  "Free bid: a good five or more clubs, {t_free_bid_good_points_min}-{t_free_bid_good_points_max}, not forcing"
       shows C>=5, quality(C)>=good | C>=6, hcp+length_points=t_free_bid_good_points_min..t_free_bid_good_points_max, x<=2 | x is D
       when  x is not C
-  2D  "Free bid: a good five or more diamonds, 9-11, not forcing"
+  2D  "Free bid: a good five or more diamonds, {t_free_bid_good_points_min}-{t_free_bid_good_points_max}, not forcing"
       shows D>=5, quality(D)>=good | D>=6, hcp+length_points=t_free_bid_good_points_min..t_free_bid_good_points_max, x<=2
       when  x is H | x is S
-  2H  "Free bid: a good five or more hearts, 9-11, not forcing"
+  2H  "Free bid: a good five or more hearts, {t_free_bid_good_points_min}-{t_free_bid_good_points_max}, not forcing"
       shows H>=5, quality(H)>=good | H>=6, hcp+length_points=t_free_bid_good_points_min..t_free_bid_good_points_max, x<=2
       when  x is S
   2N  "Truscott 2NT: limit raise or better, five or more {x}"
@@ -677,16 +677,16 @@ after 1x (X) when !tfr | x is C | x is D
   3{x} "Preemptive raise: six or more {x}, under 8"
       shows x>=6, hcp+length_points<=t_band_8_points_min-1
       when  x is C | x is D
-  3S  "Preempt: seven or more spades, 5-9 HCP"
+  3S  "Preempt: seven or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows S>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
       when  x is C | x is D | x is H
       when  x is not H | !spl
       priority 2
-  3H  "Preempt: seven or more hearts, 5-9 HCP"
+  3H  "Preempt: seven or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
       when  x is C | x is D
       priority 2
-  3D  "Preempt: seven or more diamonds, 5-9 HCP"
+  3D  "Preempt: seven or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows D>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is C
       priority 2
@@ -700,23 +700,23 @@ after 1x (X) when !tfr | x is C | x is D
 # 10-15 HCP (Brill "Splinter: Splinter, 4+ H, 0-1 S"; Rick 2026-11-28,
 # the Brill card only). Opener bids game, or goes on by the slam rules.
 after 1M (X) when spl
-  3S  "Splinter: four or more {M}, a singleton or void in spades, 10-15"
+  3S  "Splinter: four or more {M}, a singleton or void in spades, {t_splinter_singleton_void_hcp_min}-{t_splinter_singleton_void_hcp_max}"
       alert  artificial
       shows M>=4, S<=1, hcp=t_splinter_singleton_void_hcp_min..t_splinter_singleton_void_hcp_max
       when  M is H
       sets  trump=M, forcing=game
       priority 2
-  4C  "Splinter: four or more {M}, a singleton or void in clubs, 10-15"
+  4C  "Splinter: four or more {M}, a singleton or void in clubs, {t_splinter_singleton_void_hcp_min}-{t_splinter_singleton_void_hcp_max}"
       alert  artificial
       shows M>=4, C<=1, hcp=t_splinter_singleton_void_hcp_min..t_splinter_singleton_void_hcp_max
       sets  trump=M, forcing=game
       priority 2
-  4D  "Splinter: four or more {M}, a singleton or void in diamonds, 10-15"
+  4D  "Splinter: four or more {M}, a singleton or void in diamonds, {t_splinter_singleton_void_hcp_min}-{t_splinter_singleton_void_hcp_max}"
       alert  artificial
       shows M>=4, D<=1, hcp=t_splinter_singleton_void_hcp_min..t_splinter_singleton_void_hcp_max
       sets  trump=M, forcing=game
       priority 2
-  4H  "Splinter: four or more {M}, a singleton or void in hearts, 10-15"
+  4H  "Splinter: four or more {M}, a singleton or void in hearts, {t_splinter_singleton_void_hcp_min}-{t_splinter_singleton_void_hcp_max}"
       alert  artificial
       shows M>=4, H<=1, hcp=t_splinter_singleton_void_hcp_min..t_splinter_singleton_void_hcp_max
       when  M is S
@@ -728,7 +728,7 @@ after 1M (X) 3S (P) | 1M (X) 4C (P) | 1M (X) 4D (P) | 1M (X) 4H (P) when spl
 
 # Opener after the free bid: pass, or raise with three and extras.
 after 1x (X) 2z (P) when z is not x, !partner.jumped
-  3{z} "Raise: three or more {z}, 15+"   shows z>=3, hcp+length_points>=t_raise_points_min
+  3{z} "Raise: three or more {z}, {t_raise_points_min}+"   shows z>=3, hcp+length_points>=t_raise_points_min
       when  cheapest_rank(z)<=13
   P   "No further bid"                   priority -4
 
@@ -752,19 +752,19 @@ after 1x (X) 2N (P) 3x (P) when x is C | x is D, jordan_m | trus_m
 # the fit-showing jump there (fit-showing-jumps.bid gives way). Opener
 # passes unless something else fits better.
 after 1x (X) when xjs is weak, !passed_hand
-  jump(S) "Weak jump shift: six or more spades, 5-9 HCP"
+  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows S>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
       when  x is not S
       priority 2
-  jump(H) "Weak jump shift: six or more hearts, 5-9 HCP"
+  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows H>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
       when  x is not H
       priority 2
-  jump(D) "Weak jump shift: six or more diamonds, 5-9 HCP"
+  jump(D) "Weak jump shift: six or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows D>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is not D
       priority 2
-  jump(C) "Weak jump shift: six or more clubs, 5-9 HCP"
+  jump(C) "Weak jump shift: six or more clubs, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows C>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is not C
       priority 2
@@ -785,13 +785,13 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
   cheapest(H) "Four hearts, minimum"
       shows H>=4, tp(H)<=t_band_16_support_points_min-1
       when  x is not H, y is not H
-  jump(S) "Four spades, 16-18"
+  jump(S) "Four spades, {t_band_16_support_points_min}-{t_band_support_points_max}"
       shows S>=4, tp(S)=t_band_16_support_points_min..t_band_support_points_max
       when  x is not S, y is not S
-  jump(H) "Four hearts, 16-18"
+  jump(H) "Four hearts, {t_band_16_support_points_min}-{t_band_support_points_max}"
       shows H>=4, tp(H)=t_band_16_support_points_min..t_band_support_points_max
       when  x is not H, y is not H
-  cheapest(N) "12-14 balanced with a stopper in {y}"
+  cheapest(N) "12-{t_stopper_hcp_max} balanced with a stopper in {y}"
       shows balanced, hcp<=t_stopper_hcp_max
       when  stop(y), !weak_nt
   # With a weak notrump the balanced hands above it, up to 17 (Rick,
@@ -799,7 +799,7 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
   cheapest(N) "Balanced, above the weak notrump: up to 17, a stopper in {y}"
       shows balanced, above_weak_nt
       when  stop(y), weak_nt
-  jump(N) "18-19 balanced with a stopper in {y}"
+  jump(N) "{t_stopper_18_hcp_min}-{t_stopper_19_hcp_max} balanced with a stopper in {y}"
       when  nt_jump_to_game                  # 3NT at most (rebids.bid)
       shows balanced, hcp=t_stopper_18_hcp_min..t_stopper_19_hcp_max
       when  stop(y)
@@ -814,7 +814,7 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
       shows x>=5, hcp<=t_band_16_hcp_min-1
       when  x is C | x is D
       when  x>=6
-  jump(x) "Six cards in {x}, 16-18"
+  jump(x) "Six cards in {x}, {t_band_16_hcp_min}-{t_band_hcp_max}"
       shows x>=6, hcp=t_band_16_hcp_min..t_band_hcp_max
   # Partner promised four, so three is an eight-card fit and BBA bids it:
   # `1D (1S) X (P) 2H` on KQ6.832.KT84.A64. Below the four-card bids and
@@ -860,7 +860,7 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
       shows hcp>=17, stop(y)
       when  lho.last=1{y} | lho.last=2{y}
       priority -1
-  cheapest(y) "Cue bid: 17+, forcing to game"
+  cheapest(y) "Cue bid: {t_cue_bid_hcp_min}+, forcing to game"
       alert  artificial
       shows hcp>=t_cue_bid_hcp_min
       when  lho.last=1{y} | lho.last=2{y}
@@ -942,10 +942,10 @@ after 1x (1y) X (1N) | 1x (1y) X (2z) when y is not x
   cheapest(H) "Four hearts, minimum"
       shows H>=4, tp(H)<=t_band_16_support_points_min-1
       when  x is not H, y is not H
-  jump(S) "Four spades, 16-18"
+  jump(S) "Four spades, {t_band_16_support_points_min}-{t_band_support_points_max}"
       shows S>=4, tp(S)=t_band_16_support_points_min..t_band_support_points_max
       when  x is not S, y is not S
-  jump(H) "Four hearts, 16-18"
+  jump(H) "Four hearts, {t_band_16_support_points_min}-{t_band_support_points_max}"
       shows H>=4, tp(H)=t_band_16_support_points_min..t_band_support_points_max
       when  x is not H, y is not H
   # Game in the fit partner promised comes before notrump (2026-11-17
@@ -964,13 +964,13 @@ after 1x (1y) X (1N) | 1x (1y) X (2z) when y is not x
   cheapest(N) "Balanced, above the weak notrump: up to 17, a stopper in {y}"
       shows balanced, above_weak_nt
       when  stop(y), weak_nt
-  jump(N) "18-19 balanced with a stopper in {y}"
+  jump(N) "{t_stopper_18_hcp_min}-{t_stopper_19_hcp_max} balanced with a stopper in {y}"
       when  nt_jump_to_game                  # 3NT at most (rebids.bid)
       shows balanced, hcp=t_stopper_18_hcp_min..t_stopper_19_hcp_max
       when  stop(y)
   # 2026-10-13 MP-strong board 3: A942.Q.K7.AJT953 over 1C (1S) X (1N)
   # had no rule; field 2C 10 of 13.
-  cheapest(x) "Six or more {x}, 13+"
+  cheapest(x) "Six or more {x}, {t_band_hcp_min_2}+"
       shows x>=6, hcp>=t_band_hcp_min_2
   P   "No further bid"  priority -10
 
@@ -994,10 +994,10 @@ after 1x (2y) X (3z) when y is not x
       when  x is not H, y is not H
   # Partner's double at the two level is 8 or more, so 3NT needs a
   # maximum: 14+ (the old 12-15 bid game on 20 HCP between us).
-  cheapest(N) "14+ balanced with a stopper in {y}"
+  cheapest(N) "{t_stopper_hcp_min}+ balanced with a stopper in {y}"
       shows balanced, hcp>=t_stopper_hcp_min
       when  stop(y)
-  cheapest(x) "Six or more {x}, 13+"
+  cheapest(x) "Six or more {x}, {t_band_hcp_min_2}+"
       shows x>=6, hcp>=t_band_hcp_min_2
   P   "No further bid"  priority -10
 
@@ -1011,13 +1011,13 @@ after 1x (2y) X (3z) when y is not x
 # game in the major with 17+ (-13 IMPs) and a six-card suit short in
 # theirs (2026-11-22 IMP board 5, T74.6.AJT.AKJT62, -10).
 after 1x (1y) X (3z) | 1x (1y) X (4z) | 1x (2y) X (4z) | 1x (3y) X (4z) when y is not x
-  cheapest(S) "Four spades, 14+ total points"
+  cheapest(S) "Four spades, {t_band_support_points_min}+ total points"
       shows S>=4, tp(S)>=t_band_support_points_min
       when  x is not S, y is not S
-  cheapest(H) "Four hearts, 14+ total points"
+  cheapest(H) "Four hearts, {t_band_support_points_min}+ total points"
       shows H>=4, tp(H)>=t_band_support_points_min
       when  x is not H, y is not H
-  cheapest(N) "13+ balanced with a stopper in {y}"
+  cheapest(N) "{t_band_hcp_min_2}+ balanced with a stopper in {y}"
       shows balanced, hcp>=t_band_hcp_min_2
       when  stop(y)
   P   "No further bid"  priority -10

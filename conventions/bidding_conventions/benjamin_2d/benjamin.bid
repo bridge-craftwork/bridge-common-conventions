@@ -38,19 +38,19 @@ module benjamin "Benjamin 2♣ and 2♦"
 
 when opening
 # The strong two: about nine tricks.
-  2C  "Benjamin 2♣: 22-23, or a strong two"   alert
+  2C  "Benjamin 2♣: {t_open_2c_22_hcp_min}-{t_open_2c_hcp_max}, or a strong two"   alert
       shows hcp=t_open_2c_22_hcp_min..t_open_2c_hcp_max | (!balanced, hcp=t_open_2c_hcp_min..t_open_2c_hcp_max, losers<=4, (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | shape 5-5-x-x | shape 6-5-x-x)
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1
-  2D  "Benjamin 2♦: game forcing, 24+"   alert
+  2D  "Benjamin 2♦: game forcing, {t_open_2d_24_hcp_min}+"   alert
       shows hcp>=t_open_2d_24_hcp_min | (hcp=t_open_2d_23_hcp_min, longest<=4)
       sets  forcing=game, ask=benjamin
       artificial
       priority 1
   # Game in hand (Wikipedia: 2♦ is the game force on playing tricks):
   # BBA opens 2♦ with 22-23 and at most one loser (Benjamin_2D: 4 of 4).
-  2D  "Benjamin 2♦: game in hand, 22+ and at most one loser"   alert
+  2D  "Benjamin 2♦: game in hand, {t_open_2d_hcp_min}+ and at most one loser"   alert
       shows hcp>=t_open_2d_hcp_min, losers<=1
       sets  forcing=game, ask=benjamin
       artificial
@@ -80,7 +80,7 @@ when asked benjamin
   2H  "Five or more hearts, any strength"         shows H>=5, H>S
   3C  "Six or more clubs, no five-card major"      shows C>=6, C>=D, H<=4, S<=4
   3D  "Six or more diamonds, no five-card major"   shows D>=6, D>C, H<=4, S<=4
-  3N  "Positive: 7+ HCP, no five-card major or six-card minor"   shows hcp>=t_positive_major_minor_hcp_min, H<=4, S<=4, D<=5, C<=5
+  3N  "Positive: {t_positive_major_minor_hcp_min}+ HCP, no five-card major or six-card minor"   shows hcp>=t_positive_major_minor_hcp_min, H<=4, S<=4, D<=5, C<=5
   2N  "Negative: 0-6, no five-card major or six-card minor"      artificial
       priority -1
 
@@ -104,7 +104,7 @@ after 2D (P) 2y (P) | 2D (P) 3y (P) when y is not N
 # to game (BBA: 4 of 4 with 0-6 there, two of them 3NT); more cue-bids
 # (control-bids.bid) or asks.
 after 2D (P) 2M (P) 3M (P)
-  4M  "Weak: 0-5, game"    shows hcp<=t_weak_hcp_max
+  4M  "Weak: 0-{t_weak_hcp_max}, game"    shows hcp<=t_weak_hcp_max
       priority 2
 
 # Opener over responder's game in the agreed major (0-5 after the raise,
@@ -153,7 +153,7 @@ after 2D (P) 2N (P)
   3S  "Five or more spades"      shows S>=5
   3N  "Balanced"                 shows balanced
       priority 1
-  4N  "Balanced 28+: invites 6NT"   shows balanced, hcp>=t_invites_hcp_min
+  4N  "Balanced {t_invites_hcp_min}+: invites 6NT"   shows balanced, hcp>=t_invites_hcp_min
       sets  ask=quant
       priority 2
 

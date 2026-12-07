@@ -34,13 +34,13 @@ module jump-raises "Weak and mixed jump raises of a major"
   param  t_mixed_raise_support_support_points_min = tuning.majors.jump_raises.second_call.mixed_raise_support.support_points_min   # 7
 
 after 1M (P) when !bergen, !reverse, !inv
-  3M  "Weak jump raise: four {M}, about 3-6"
+  3M  "Weak jump raise: four {M}, about 3-{t_weak_jump_raise_6_hcp_max}"
       shows M>=4, tp(M)<=t_weak_jump_raise_support_points_max, hcp<=t_weak_jump_raise_6_hcp_max, hcp>=t_weak_jump_raise_hcp_min
       when  weak
       when  M=4 | hcp<=3               # five trumps and a weak hand: 4M (responses.bid)
       sets  trump=M, ask=preemptive_raise(M)
       priority 1
-  3M  "Mixed raise: four {M}, 7-10 support points"
+  3M  "Mixed raise: four {M}, {t_mixed_raise_support_support_points_min}-{t_mixed_raise_support_support_points_max} support points"
       shows M>=4, tp(M)=t_mixed_raise_support_support_points_min..t_mixed_raise_support_support_points_max, hcp>=t_mixed_raise_support_hcp_min
       when  mixed, !weak
       sets  trump=M, ask=mixed_raise(M)

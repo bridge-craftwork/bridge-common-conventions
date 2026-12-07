@@ -38,43 +38,43 @@ after 1x (1N)
       when  C<=5, D<=5
       priority 1
 
-  2{x} "Raise: 6-9 total points, support for partner's suit"
+  2{x} "Raise: {t_raise_support_partner_support_points_min}-{t_raise_support_partner_support_points_max} total points, support for partner's suit"
       shows x>=3, tp(x)>=t_raise_support_partner_support_points_min, tp(x)<=t_raise_support_partner_support_points_max
       when  x is H | x is S | x>=5
       priority 1                      # a fit first, even holding a suit of our own
 
-  2H  "9+ total points, five or more hearts"
+  2H  "{t_band_points_min}+ total points, five or more hearts"
       shows H>=5, hcp+length_points>=t_band_points_min
       when  x is not H
 
-  2S  "9+ total points, five or more spades"
+  2S  "{t_band_points_min}+ total points, five or more spades"
       shows S>=5, hcp+length_points>=t_band_points_min
       when  x is not S
 
-  2C  "9+ total points, six or more clubs"
+  2C  "{t_band_points_min}+ total points, six or more clubs"
       shows C>=6, hcp+length_points>=t_band_points_min
       when  x is not C
 
-  2D  "9+ total points, six or more diamonds"
+  2D  "{t_band_points_min}+ total points, six or more diamonds"
       shows D>=6, hcp+length_points>=t_band_points_min
       when  x is not D
 
   # Seven cards and too little to bid them at the two level and be
   # raised: jump instead and take the room away. At nine total points
   # both this and the 2-level bid fit, and the seven-card suit says more.
-  3C  "Preemptive: seven or more clubs, 5-9 total points"
+  3C  "Preemptive: seven or more clubs, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows C>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is not C
-  3D  "Preemptive: seven or more diamonds, 5-9 total points"
+  3D  "Preemptive: seven or more diamonds, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows D>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is not D
   # The other major the same way (GIB's tree at 1H-1N-3S and 1S-1N-3H:
   # 7+ cards, 8- HCP; Brill's Responses to 1Ma-1N; call grid,
   # 2026-12-02). Partner's major is raised, not jumped over.
-  3H  "Preemptive: seven or more hearts, 5-9 total points"
+  3H  "Preemptive: seven or more hearts, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows H>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is S
-  3S  "Preemptive: seven or more spades, 5-9 total points"
+  3S  "Preemptive: seven or more spades, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows S>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is H
 

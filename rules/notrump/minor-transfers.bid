@@ -111,7 +111,7 @@ when answered transfer(m), style is two_nt_three_c, partner.last=3{m}
       sets  trump=D, forcing=game, ask=mt_splinter(C)
       artificial
       priority 2
-  4{m} "Slam try: 6+ {m}, 14+"
+  4{m} "Slam try: 6+ {m}, {t_slam_try_hcp_min}+"
       shows m>=6, hcp>=t_slam_try_hcp_min
       sets  trump=m, forcing=game
       priority 2
@@ -142,7 +142,7 @@ when answered transfer(m)
 # named, game values: opener chooses 3NT with that suit held, else the
 # minor game, or moves toward slam with a fit and the top of the range.
 when answered transfer(m), partner.last=3{m}
-  4{m} "Slam try: 6+ {m}, 14+"
+  4{m} "Slam try: 6+ {m}, {t_slam_try_hcp_min}+"
       shows m>=6, hcp>=t_slam_try_hcp_min, H>=2, S>=2
       when  style is not two_nt_three_c     # that style has its own, above
       sets  trump=m, forcing=game

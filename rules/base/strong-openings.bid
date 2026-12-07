@@ -117,21 +117,21 @@ after 2C (P) | 2C (X)
   2D  "Waiting"                        artificial
       when  two_d_resp is waiting | two_d_resp is negative
       priority -1
-  2H  "Positive: five or more hearts, 8+"
+  2H  "Positive: five or more hearts, {t_positive_hcp_min}+"
       shows H>=5, hcp>=t_positive_hcp_min
       when  !bust_2h, (H>=6, top5(H)>=3) | quality(H)>=good
-  2S  "Positive: five or more spades, 8+"
+  2S  "Positive: five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min
       when  (S>=6, top5(S)>=3) | quality(S)>=good
-  3C  "Positive: five or more clubs, 8+"
+  3C  "Positive: five or more clubs, {t_positive_hcp_min}+"
       shows C>=5, hcp>=t_positive_hcp_min
       when  (C>=6, top5(C)>=3) | quality(C)>=good
       priority -1                      # balanced hands bid 2NT
-  3D  "Positive: five or more diamonds, 8+"
+  3D  "Positive: five or more diamonds, {t_positive_hcp_min}+"
       shows D>=5, hcp>=t_positive_hcp_min
       when  (D>=6, top5(D)>=3) | quality(D)>=good
       priority -1
-  2N  "Positive: balanced, 8+"         shows balanced, hcp>=t_positive_hcp_min
+  2N  "Positive: balanced, {t_positive_hcp_min}+"         shows balanced, hcp>=t_positive_hcp_min
   2H  "Bust: fewer than 3 HCP"         shows hcp<=t_bust_fewer_hcp_max
       when  bust_2h
       sets  forcing=none                # opener may stop below game
@@ -172,26 +172,26 @@ after 2C (2x) | 2C (3x) when x is not N
   X   "Penalty: four or more {x}, 7+"
       shows x>=4, top5(x)>=2, hcp>=7
       priority 1
-  cheapest(S) "Positive: five or more spades, 8+"
+  cheapest(S) "Positive: five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min, quality(S)>=good | S>=6
       when  x is not S, cheapest_rank(S)<=18
-  cheapest(H) "Positive: five or more hearts, 8+"
+  cheapest(H) "Positive: five or more hearts, {t_positive_hcp_min}+"
       shows H>=5, hcp>=t_positive_hcp_min, quality(H)>=good | H>=6
       when  x is not H, cheapest_rank(H)<=17
-  cheapest(D) "Positive: five or more diamonds, 8+"
+  cheapest(D) "Positive: five or more diamonds, {t_positive_hcp_min}+"
       shows D>=5, hcp>=t_positive_hcp_min, quality(D)>=good | D>=6
       when  x is not D, cheapest_rank(D)<=16
       priority -1
-  cheapest(C) "Positive: five or more clubs, 8+"
+  cheapest(C) "Positive: five or more clubs, {t_positive_hcp_min}+"
       shows C>=5, hcp>=t_positive_hcp_min, quality(C)>=good | C>=6
       when  x is not C, cheapest_rank(C)<=15
       priority -1
-  2N  "Positive: balanced, 8+, a stopper in {x}"
+  2N  "Positive: balanced, {t_positive_hcp_min}+, a stopper in {x}"
       shows balanced, hcp>=t_positive_hcp_min, stop(x)
   # The cue bid of their two-level major: a positive with shortness
   # there and no five-card suit to bid (GIB's tree at 2C-2H-3H:
   # "Shortness in ♥, 1- ♥, 8+ total points"; call grid, 2026-12-02).
-  cheapest(x) "Cue bid: positive, 8+, at most one {x}"
+  cheapest(x) "Cue bid: positive, {t_positive_hcp_min}+, at most one {x}"
       alert  artificial
       shows x<=1, hcp>=t_positive_hcp_min, (S<=4 | x is S), (H<=4 | x is H)
       when  x is H | x is S, cheapest_rank(x)<=18
@@ -322,7 +322,7 @@ after 2C (P) 2N (P)
   3C  "Five or more clubs"                    shows C>=5
   3N  "Balanced 22, no suit to show"         shows balanced, hcp>=two_nt_max+1   # 23+ bids 4NT or 6NT
       priority -1
-  4N  "Quantitative: 23-24 balanced, invites 6NT"  shows balanced, hcp=t_quantitative_invites_hcp_min..t_quantitative_invites_hcp_max
+  4N  "Quantitative: {t_quantitative_invites_hcp_min}-{t_quantitative_invites_hcp_max} balanced, invites 6NT"  shows balanced, hcp=t_quantitative_invites_hcp_min..t_quantitative_invites_hcp_max
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
   6N  "Slam in notrump"            shows hcp>=25, balanced

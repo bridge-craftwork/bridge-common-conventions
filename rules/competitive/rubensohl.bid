@@ -263,7 +263,7 @@ after (2x) X (P) | (2x) P (P) X (P) when after_x, x is not C
       shows H>=4, H>=S | x is S, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is S
       priority 3
-  3D  "Rubensohl: transfer to hearts, five or more, 9-12"
+  3D  "Rubensohl: transfer to hearts, five or more, {t_rubensohl_transfer_hcp_min}-12"
       alert  artificial
       shows H>=5, H>=S, hcp>=t_rubensohl_transfer_hcp_min, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is D
@@ -273,7 +273,7 @@ after (2x) X (P) | (2x) P (P) X (P) when after_x, x is not C
       shows hcp>=t_rubensohl_stayman_values_13_hcp_min, S=4
       when  x is H
       priority 3
-  3H  "Rubensohl: transfer to spades, five or more, 9-12"
+  3H  "Rubensohl: transfer to spades, five or more, {t_rubensohl_transfer_hcp_min}-12"
       alert  artificial
       shows S>=5, hcp>=t_rubensohl_transfer_hcp_min, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is D | x is H

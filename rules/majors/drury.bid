@@ -78,7 +78,7 @@ when asked drury(M), rho.last=P, partner.last=2C
       shows hcp+length_points<=t_reverse_drury_full_points_min-1
       when  reverse
       priority 3                       # the answer, ahead of opener's natural rebids
-  2D  "Reverse Drury: a full opening, 13-14 points"  alert
+  2D  "Reverse Drury: a full opening, {t_reverse_drury_full_points_min}-{t_reverse_drury_full_points_max} points"  alert
       shows hcp+length_points=t_reverse_drury_full_points_min..t_reverse_drury_full_points_max
       when  reverse
       artificial
@@ -88,7 +88,7 @@ when asked drury(M), rho.last=P, partner.last=2C
       when  !reverse
       artificial
       priority 3                       # the answer, ahead of opener's natural rebids
-  2M  "A full opening, 13-14 points"
+  2M  "A full opening, {t_reverse_drury_full_points_min}-{t_reverse_drury_full_points_max} points"
       shows hcp+length_points=t_reverse_drury_full_points_min..t_reverse_drury_full_points_max
       when  !reverse
       priority 3                       # the answer, ahead of opener's natural rebids
@@ -98,7 +98,7 @@ when asked drury(M), rho.last=P, partner.last=2C
   # With more, opener (the captain: responder's pass and Drury limited
   # him) tries for slam. Rick 2026-11-25: 4M does not go up to 28; GIB's
   # 4M is 14-18 total points, its 3M 19-22 and forcing.
-  3M  "Slam try: 19+ points"
+  3M  "Slam try: {t_slam_try_points_min}+ points"
       shows hcp+length_points>=t_slam_try_points_min
       sets  forcing=game
       priority 3

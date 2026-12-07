@@ -44,7 +44,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, we.forcing = round, !tw(
       shows y>=6, points>=t_band_9_total_points_min
       sets  forcing=game
       priority 2
-  3N  "Game: no fit, 9+"
+  3N  "Game: no fit, {t_band_9_total_points_min}+"
       shows points>=t_band_9_total_points_min, z<=3
       priority 1
 
@@ -77,14 +77,14 @@ after 1x (P) 1y (P) 2z (P) 2y (P) when asked ing_suit
       priority 1
   3z  "Five or more {z}"                   shows z>=5, y<=2
       priority 1
-  3N  "19+, no fit"                        shows hcp>=t_fit_hcp_min, y<=2
+  3N  "{t_fit_hcp_min}+, no fit"                        shows hcp>=t_fit_hcp_min, y<=2
   2N  "No fit for {y}"       shows y<=2
       priority -1
 after 1x (P) 1y (P) 2z (P) 2y (P) 2N (P) when answered ing_suit
   P   "Weak: no game"                      shows points<=8
       priority -5
   3y  "Six or more {y}: to play"           shows y>=6, points<=8   sets ask=signoff
-  3N  "Game: 9+"                           shows points>=t_band_9_total_points_min
+  3N  "Game: {t_band_9_total_points_min}+"                           shows points>=t_band_9_total_points_min
 after 1x (P) 1y (P) 2z (P) 2y (P) 3y (P) when answered ing_suit
   P   "Weak: no game"                      shows points<=7
       priority -5

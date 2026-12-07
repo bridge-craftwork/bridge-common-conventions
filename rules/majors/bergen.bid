@@ -37,28 +37,28 @@ module bergen "Bergen raises: four-card raises at the three level"
 
 # ── Responder ────────────────────────────────────────────────────────
 after 1M (P) when bergen | reverse
-  3C  "Bergen: constructive raise, 4 {M}, 7-10 support points"  alert
+  3C  "Bergen: constructive raise, 4 {M}, {t_bergen_constructive_raise_support_points_min}-10 support points"  alert
       shows M>=4, tp(M)=t_bergen_constructive_raise_support_points_min..t_bergen_limit_raise_support_points_min-1, hcp>=t_bergen_constructive_raise_hcp_min
       when  !reverse
       when  M=4 | hcp>=8               # five trumps and 5-7 HCP: the jump to game
       sets  trump=M
       artificial
       priority 1                       # the four-card raise, ahead of 2M or a new suit
-  3D  "Bergen: limit raise, 4 {M}, 11-12 support points"  alert
+  3D  "Bergen: limit raise, 4 {M}, {t_bergen_limit_raise_support_points_min}-{t_bergen_limit_raise_support_points_max} support points"  alert
       shows M>=4, tp(M)=t_bergen_limit_raise_support_points_min..t_bergen_limit_raise_support_points_max, hcp<=t_bergen_limit_raise_hcp_max
       when  !reverse
       when  !passed_hand | (!drury, !drury_r)   # a passed hand's limit raise is Drury's 2♣
       sets  trump=M
       artificial
       priority 1
-  3D  "Reverse Bergen: constructive raise, 4 {M}, 7-10 support points"  alert
+  3D  "Reverse Bergen: constructive raise, 4 {M}, {t_bergen_constructive_raise_support_points_min}-10 support points"  alert
       shows M>=4, tp(M)=t_bergen_constructive_raise_support_points_min..t_bergen_limit_raise_support_points_min-1, hcp>=t_bergen_constructive_raise_hcp_min
       when  reverse
       when  M=4 | hcp>=8
       sets  trump=M
       artificial
       priority 1
-  3C  "Reverse Bergen: limit raise, 4 {M}, 11-12 support points"  alert
+  3C  "Reverse Bergen: limit raise, 4 {M}, {t_bergen_limit_raise_support_points_min}-{t_bergen_limit_raise_support_points_max} support points"  alert
       shows M>=4, tp(M)=t_bergen_limit_raise_support_points_min..t_bergen_limit_raise_support_points_max, hcp<=t_bergen_limit_raise_hcp_max
       when  reverse
       when  !passed_hand | (!drury, !drury_r)
@@ -66,7 +66,7 @@ after 1M (P) when bergen | reverse
       artificial
       priority 1
   # Five trumps and a weak hand keep the jump to game (responses.bid).
-  3M  "Bergen: preemptive raise, four {M}, about 3-6"
+  3M  "Bergen: preemptive raise, four {M}, about 3-{t_bergen_preemptive_raise_6_hcp_max}"
       shows M>=4, tp(M)<=t_bergen_preemptive_raise_support_points_max, hcp<=t_bergen_preemptive_raise_6_hcp_max, hcp>=t_bergen_preemptive_raise_hcp_min
       when  M=4 | hcp<=3
       sets  trump=M, ask=preemptive_raise(M)
@@ -101,12 +101,12 @@ after 1M (P) 3x (P) when x is C | x is D, bergen | reverse, bergen_constructive(
   # which would otherwise read it as a control bid opposite a limited
   # raise and send responder cue-bidding to the five level (as in
   # game-tries.bid).
-  3D  "Game try opposite a constructive raise: 15-16"  alert
+  3D  "Game try opposite a constructive raise: {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
       shows hcp+length_points=t_try_opposite_constructive_points_min..t_try_opposite_constructive_points_max
       when  x is C
       artificial
       priority 13
-  3H  "Game try opposite a constructive raise: 15-16"  alert
+  3H  "Game try opposite a constructive raise: {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
       shows hcp+length_points=t_try_opposite_constructive_points_min..t_try_opposite_constructive_points_max
       when  x is D, M is S
       artificial

@@ -30,7 +30,7 @@ module french-2d "French 2♦ (game forcing)"
 # Above every 2♣ opening and the 3NT opening (BBA opens 2♦ with a
 # balanced 26 too).
 when opening
-  2D  "French 2♦: game forcing, 24+ HCP"   alert
+  2D  "French 2♦: game forcing, {t_open_2d_hcp_min}+ HCP"   alert
       shows hcp>=t_open_2d_hcp_min
       sets  forcing=game, ask=french_2d
       artificial
@@ -52,7 +52,7 @@ when asked french_2d
       priority 1
   3H  "No ace, 0-7: five or more hearts"   shows keycards(N)=0, hcp<=t_ace_hcp_min-1, H>=5, H>=S
   3S  "No ace, 0-7: five or more spades"   shows keycards(N)=0, hcp<=t_ace_hcp_min-1, S>=5, S>H
-  2N  "No ace, 8+"                       shows keycards(N)=0, hcp>=t_ace_hcp_min
+  2N  "No ace, {t_ace_hcp_min}+"                       shows keycards(N)=0, hcp>=t_ace_hcp_min
       artificial
   2H  "No ace, 0-7"                      shows keycards(N)=0, hcp<=t_ace_hcp_min-1
       artificial

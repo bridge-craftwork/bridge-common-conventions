@@ -41,43 +41,43 @@ module fit-showing-jumps "Fit-showing jumps"
 # 10-12 support points (a passed hand), four of partner's suit, five of
 # the side suit with an ace, king or queen.
 after 1x (P) | 1x (X) | 1x (1N) when passed_hand
-  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12"  alert
+  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, S>=5, quality(S)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not S
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, 10-12"  alert
+  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, H>=5, quality(H)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not H
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, 10-12"  alert
+  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, D>=5, quality(D)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not D
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, 10-12"  alert
+  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, C>=5, quality(C)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not C
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
 after 1x (1y) | 1x (2y) when passed_hand, y is not x
-  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12"  alert
+  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, S>=5, quality(S)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not S, y is not S
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, 10-12"  alert
+  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, H>=5, quality(H)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not H, y is not H
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, 10-12"  alert
+  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, D>=5, quality(D)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not D, y is not D
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, 10-12"  alert
+  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, {t_fit_showing_jump_points_min}-{t_fit_showing_jump_points_max}"  alert
       shows x>=4, C>=5, quality(C)>=fair, hcp+length_points=t_fit_showing_jump_points_min..t_fit_showing_jump_points_max, hcp<=t_fit_showing_jump_hcp_max
       when  x is not C, y is not C
       sets  trump=x, forcing=round, ask=fit_jump(x)
@@ -89,22 +89,22 @@ after 1x (1y) | 1x (2y) when passed_hand, y is not x
 # double is weak (`vs_to_double.jump_shift`) plays that instead
 # (after-interference.bid).
 after 1x (X) when !passed_hand, xjs is not weak
-  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10+"  alert
+  jump(S) "Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows x>=4, S>=5, quality(S)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not S
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, 10+"  alert
+  jump(H) "Fit-showing jump: 4+ {x}, 5+ ♥ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows x>=4, H>=5, quality(H)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not H
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, 10+"  alert
+  jump(D) "Fit-showing jump: 4+ {x}, 5+ ♦ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows x>=4, D>=5, quality(D)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not D
       sets  trump=x, forcing=round, ask=fit_jump(x)
       priority 2
-  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, 10+"  alert
+  jump(C) "Fit-showing jump: 4+ {x}, 5+ ♣ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows x>=4, C>=5, quality(C)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not C
       sets  trump=x, forcing=round, ask=fit_jump(x)
@@ -114,25 +114,25 @@ after 1x (X) when !passed_hand, xjs is not weak
 # Partner's overcall is five cards, so four-card support is nine trumps.
 # Forcing one round; a passed advancer is limited to 12.
 after (1x) 1y (P) | (1x) 1y (X) | (1x) P (P) 1y (P)
-  jump(S) "Fit-showing jump: 4+ {y}, 5+ ♠ with an honour, 10+"  alert
+  jump(S) "Fit-showing jump: 4+ {y}, 5+ ♠ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows y>=4, S>=5, quality(S)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not S, y is not S
       when  !passed_hand | hcp<=11
       sets  trump=y, forcing=round, ask=fit_jump(y)
       priority 2
-  jump(H) "Fit-showing jump: 4+ {y}, 5+ ♥ with an honour, 10+"  alert
+  jump(H) "Fit-showing jump: 4+ {y}, 5+ ♥ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows y>=4, H>=5, quality(H)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not H, y is not H
       when  !passed_hand | hcp<=11
       sets  trump=y, forcing=round, ask=fit_jump(y)
       priority 2
-  jump(D) "Fit-showing jump: 4+ {y}, 5+ ♦ with an honour, 10+"  alert
+  jump(D) "Fit-showing jump: 4+ {y}, 5+ ♦ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows y>=4, D>=5, quality(D)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not D, y is not D
       when  !passed_hand | hcp<=11
       sets  trump=y, forcing=round, ask=fit_jump(y)
       priority 2
-  jump(C) "Fit-showing jump: 4+ {y}, 5+ ♣ with an honour, 10+"  alert
+  jump(C) "Fit-showing jump: 4+ {y}, 5+ ♣ with an honour, {t_fit_showing_jump_points_min}+"  alert
       shows y>=4, C>=5, quality(C)>=fair, hcp+length_points>=t_fit_showing_jump_points_min
       when  x is not C, y is not C
       when  !passed_hand | hcp<=11
@@ -159,19 +159,19 @@ after (1x) 1y (P) | (1x) 1y (X) | (1x) P (P) 1y (P)
 # 12-14 or 18-19, so in practice the strong notrump hand), or 18+ with
 # any shape (2026-10-09: 14 balanced bid 3NT opposite 8-11 HCP).
 after 1x (P) 2z (P) | 1x (P) 3z (P) | 1x (X) 2z (P) | 1x (X) 3z (P) | 1x (1y) 2z (P) | 1x (1y) 3z (P) | 1x (2y) 2z (P) | 1x (2y) 3z (P) | (1y) 1x (P) 2z (P) | (1y) 1x (P) 3z (P) | (1y) 1x (X) 2z (P) | (1y) 1x (X) 3z (P) | (1y) P (P) 1x (P) 2z (P) | (1y) P (P) 1x (P) 3z (P) when asked fit_jump(t), z is not t
-  4{t} "Game: 14+ total points, or 12+ with a fit in {z}"
+  4{t} "Game: {t_fit_points_min}+ total points, or {t_fit_hcp_min}+ with a fit in {z}"
       shows hcp+length_points>=t_fit_points_min | (hcp>=t_fit_hcp_min, z>=3 | quality(z)>=fair, z>=2)
       when  t is H | t is S
       priority 2
-  4{z} "Game in {z}: three or more, 14+ total points"
+  4{z} "Game in {z}: three or more, {t_band_support_points_min}+ total points"
       shows z>=3, tp(z)>=t_band_support_points_min
       when  t is C | t is D, z is H | z is S
       priority 3
-  3N  "Game in notrump: 16+ with {z} covered, or 18+"
+  3N  "Game in notrump: {t_notrump_covered_hcp_min}+ with {z} covered, or {t_notrump_covered_18_hcp_min}+"
       shows (hcp>=t_notrump_covered_hcp_min, z>=2, balanced) | hcp>=t_notrump_covered_18_hcp_min
       when  t is C | t is D
       priority 2
-  5{t} "Game in {t}: 16+, a fit in {z}"
+  5{t} "Game in {t}: {t_notrump_covered_hcp_min}+, a fit in {z}"
       shows hcp>=t_notrump_covered_hcp_min, z>=3 | quality(z)>=fair, !balanced
       when  t is C | t is D
       priority 2
@@ -185,7 +185,7 @@ after 1x (P) 2z (P) | 1x (P) 3z (P) | 1x (X) 2z (P) | 1x (X) 3z (P) | 1x (1y) 2z
 # one (2026-10-09: 1D-2H-3D read as a two-over-one, and the passed hand
 # bid 3NT over the sign-off).
 after 1x (P) 2z (P) 3x (P) | 1x (P) 3z (P) 3x (P) | 1x (P) 3z (P) 4x (P) | 1x (X) 2z (P) 3x (P) | 1x (X) 3z (P) 3x (P) | 1x (X) 3z (P) 4x (P) | 1x (1y) 2z (P) 3x (P) | 1x (1y) 3z (P) 3x (P) | 1x (1y) 3z (P) 4x (P) | 1x (2y) 3z (P) 3x (P) | 1x (2y) 3z (P) 4x (P) | (1y) 1x (P) 2z (P) 3x (P) | (1y) 1x (P) 3z (P) 3x (P) | (1y) 1x (P) 3z (P) 4x (P) when answered fit_jump(x), z is not x
-  4{x} "Game: 13+"                 shows hcp+length_points>=t_band_points_min
+  4{x} "Game: {t_band_points_min}+"                 shows hcp+length_points>=t_band_points_min
       when  x is H | x is S, !passed_hand
       priority 4
   P   "No further bid"               priority 3

@@ -129,19 +129,19 @@ after (1S)
 # After the cue bid of a minor and after 3♣ (the cue bid of a major is
 # advanced as Michaels, above). Partner's two suits are known.
 after (1m) 2m (P) | (1m) 2m (X) | (1x) 3C (P) | (1x) 3C (X)
-  4S  "Game: three or more spades, 12+"
+  4S  "Game: three or more spades, {t_band_points_min}+"
       shows S>=3, S>=H, hcp+length_points>=t_band_points_min
       when  partner.S>=5
       priority 3
-  4H  "Game: three or more hearts, 12+"
+  4H  "Game: three or more hearts, {t_band_points_min}+"
       shows H>=3, hcp+length_points>=t_band_points_min
       when  partner.H>=5
       priority 3
-  jump(S) "Invitational: four or more spades, 10-11"
+  jump(S) "Invitational: four or more spades, {t_invitational_points_min}-11"
       shows S>=4, hcp+length_points>=t_invitational_points_min, hcp+length_points<=t_band_points_min-1
       when  partner.S>=5, cheapest_rank(S) <= 13
       priority 2
-  jump(H) "Invitational: four or more hearts, 10-11"
+  jump(H) "Invitational: four or more hearts, {t_invitational_points_min}-11"
       shows H>=4, hcp+length_points>=t_invitational_points_min, hcp+length_points<=t_band_points_min-1
       when  partner.H>=5, cheapest_rank(H) <= 13
       priority 2

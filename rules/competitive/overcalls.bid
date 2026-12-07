@@ -173,18 +173,18 @@ after (1x) 1N (2y) when y is not x, y is not N
 # (multi-landy.bid).
 # `natural` is the card's explicit word for it (convention-card 0.43; it used to load as `other`).
 after (1N) when nt_def is none | nt_def is competitive_bidding/landy
-  2S  "Natural: five spades, 12+ total points"    shows S>=5, S>=H, S>=D, S>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
-  2H  "Natural: five hearts, 12+ total points"    shows H>=5, H>S, H>=D, H>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
-  2D  "Natural: five diamonds, 12+ total points"  shows D>=5, D>S, D>H, D>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
+  2S  "Natural: five spades, {t_level_2_12_points_min}+ total points"    shows S>=5, S>=H, S>=D, S>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
+  2H  "Natural: five hearts, {t_level_2_12_points_min}+ total points"    shows H>=5, H>S, H>=D, H>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
+  2D  "Natural: five diamonds, {t_level_2_12_points_min}+ total points"  shows D>=5, D>S, D>H, D>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
 after (1N) when nt_def is none
-  2C  "Natural: five clubs, 12+ total points"     shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
-  3S  "Preemptive: seven spades, 4-10"            shows S>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  2C  "Natural: five clubs, {t_level_2_12_points_min}+ total points"     shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
+  3S  "Preemptive: seven spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"            shows S>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       priority 1
-  3H  "Preemptive: seven hearts, 4-10"            shows H>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3H  "Preemptive: seven hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"            shows H>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       priority 1
-  3D  "Preemptive: seven diamonds, 4-10"          shows D>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3D  "Preemptive: seven diamonds, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"          shows D>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       priority 1
-  3C  "Preemptive: seven clubs, 4-10"             shows C>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3C  "Preemptive: seven clubs, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"             shows C>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       priority 1
 
 # ── Weak jump overcalls ──────────────────────────────────────────────
@@ -193,29 +193,29 @@ after (1N) when nt_def is none
 # A jump is only a jump where the suit was biddable more cheaply, so
 # each rule names the openings it applies to.
 after (1x) when jump is weak
-  2D  "Weak jump overcall: six diamonds, 4-10"   shows D=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, H<=3, S<=3
+  2D  "Weak jump overcall: six diamonds, {t_level_2_4_hcp_min}-{t_level_2_hcp_max}"   shows D=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, H<=3, S<=3
       when  x is not D, x is not H, x is not S
       when  !vul | quality(D)>=good | top5(D)>=3
-  2H  "Weak jump overcall: six hearts, 4-10"     shows H=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, S<=3
+  2H  "Weak jump overcall: six hearts, {t_level_2_4_hcp_min}-{t_level_2_hcp_max}"     shows H=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, S<=3
       when  x is not H, x is not S
       when  !vul | quality(H)>=good | top5(H)>=3
-  2S  "Weak jump overcall: six spades, 4-10"     shows S=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max
+  2S  "Weak jump overcall: six spades, {t_level_2_4_hcp_min}-{t_level_2_hcp_max}"     shows S=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
 # Seven-card suits jump to the three level, as they open at the three
 # level uncontested.
 after (1x) when jump is weak
-  3C  "Jump overcall: seven clubs, 4-10"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3C  "Jump overcall: seven clubs, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not C
       when  !vul | quality(C)>=good | top5(C)>=3
-  3D  "Jump overcall: seven diamonds, 4-10" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3D  "Jump overcall: seven diamonds, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not D
       when  !vul | quality(D)>=good | top5(D)>=3
-  3H  "Jump overcall: seven hearts, 4-10"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
+  3H  "Jump overcall: seven hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
       when  x is not H
       when  !vul | quality(H)>=good | top5(H)>=3
-  3S  "Jump overcall: seven spades, 4-10"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3S  "Jump overcall: seven spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
@@ -224,7 +224,7 @@ after (1x) when jump is weak
 # overcall, 7+, 10- HCP", Brill's 1Mi rule set "Preemptive"). Their
 # 1♣/1♦ may be three cards, and two-suited cue bids take 2♣/2♦.
 after (1m) when jump is weak
-  3{m} "Jump overcall in their minor: seven {m}, 4-10, natural"
+  3{m} "Jump overcall in their minor: seven {m}, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}, natural"
       shows m>=7, quality(m)>=good, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  !vul | top5(m)>=3
 
@@ -248,27 +248,27 @@ after (1m) when jump is weak
 # BBA's 2NT for the two lowest unbid suits and its natural bids in
 # responder's suit (2H, 3H over 1D P 1H with six or seven hearts).
 after (1x) P (1y) when y is not x
-  1S  "Overcall: five spades, {one_min}-18 total points"
+  1S  "Overcall: five spades, {one_min}-{t_level_1_hcp_max} total points"
       shows S>=5, S>=H | x is H | y is H, S>=D | x is D | y is D, S>=C | x is C | y is C
       shows hcp+length_points>=one_min, hcp>=one_min-1, hcp<=t_level_1_hcp_max
       when  x is not S, y is not S
       when  quality(S)>=good | top5(S)>=3 | hcp+length_points>=12
-  1H  "Overcall: five hearts, {one_min}-18 total points"
+  1H  "Overcall: five hearts, {one_min}-{t_level_1_hcp_max} total points"
       shows H>=5, H>S | x is S | y is S, H>=D | x is D | y is D, H>=C | x is C | y is C
       shows hcp+length_points>=one_min, hcp>=one_min-1, hcp<=t_level_1_hcp_max
       when  x is not H, y is not H, y is not S
       when  quality(H)>=good | top5(H)>=3 | hcp+length_points>=12
-  2C  "Overcall: five clubs, {two_min}-18 total points"
+  2C  "Overcall: five clubs, {two_min}-{t_level_2_18_hcp_max} total points"
       shows C>=5, C>S | x is S | y is S, C>H | x is H | y is H, C>D | x is D | y is D
       shows hcp>=two_min | (C>=6, hcp>=two_min-1), hcp<=t_level_2_18_hcp_max
       when  x is not C, y is not C
       when  C>=6 | quality(C)>=good | top5(C)>=4
-  2D  "Overcall: five diamonds, {two_min}-18 total points"
+  2D  "Overcall: five diamonds, {two_min}-{t_level_2_18_hcp_max} total points"
       shows D>=5, D>S | x is S | y is S, D>H | x is H | y is H, D>=C | x is C | y is C
       shows hcp>=two_min | (D>=6, hcp>=two_min-1), hcp<=t_level_2_18_hcp_max
       when  x is not D, y is not D
       when  D>=6 | quality(D)>=good | top5(D)>=4
-  2H  "Overcall: five hearts, {two_min}-18 total points"
+  2H  "Overcall: five hearts, {two_min}-{t_level_2_18_hcp_max} total points"
       shows H>=5, H>S | x is S | y is S, H>=D | x is D | y is D, H>=C | x is C | y is C
       shows hcp>=two_min | (H>=6, hcp>=two_min-1), hcp<=t_level_2_18_hcp_max
       when  x is not H, y is S
@@ -277,42 +277,42 @@ after (1x) P (1y) when y is not x
       shows balanced, hcp>=nt_min, hcp<=nt_max, S<=4, H<=4
       when  stop(x), stop(y), !passed_hand, !sandwich   # Sandwich 1NT shows the two unbid suits
   # The takeout double of the two suits they have not bid.
-  X   "Takeout: hearts and spades, 12+"   shows H>=3, S>=3, H+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: hearts and spades, {t_takeout_hcp_min}+"   shows H>=3, S>=3, H+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is C, y is D
       priority -1
-  X   "Takeout: diamonds and spades, 12+" shows D>=3, S>=3, D+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: diamonds and spades, {t_takeout_hcp_min}+" shows D>=3, S>=3, D+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is C, y is H
       priority -1
-  X   "Takeout: diamonds and hearts, 12+" shows D>=3, H>=3, D+H>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: diamonds and hearts, {t_takeout_hcp_min}+" shows D>=3, H>=3, D+H>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is C, y is S
       priority -1
-  X   "Takeout: clubs and spades, 12+"    shows C>=3, S>=3, C+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: clubs and spades, {t_takeout_hcp_min}+"    shows C>=3, S>=3, C+S>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is D, y is H
       priority -1
-  X   "Takeout: clubs and hearts, 12+"    shows C>=3, H>=3, C+H>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: clubs and hearts, {t_takeout_hcp_min}+"    shows C>=3, H>=3, C+H>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is D, y is S
       priority -1
-  X   "Takeout: both minors, 12+"         shows C>=3, D>=3, C+D>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
+  X   "Takeout: both minors, {t_takeout_hcp_min}+"         shows C>=3, D>=3, C+D>=8 | hcp>=t_takeout_15_hcp_min, hcp>=t_takeout_hcp_min
       when  x is H, y is S
       priority -1
   # With 15+, four or more in both and not balanced (1NT), the double
   # comes before an overcall.
-  X   "Takeout: hearts and spades, 15+"     shows H>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: hearts and spades, {t_takeout_15_hcp_min}+"     shows H>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is C, y is D
       priority 1
-  X   "Takeout: diamonds and spades, 15+"   shows D>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: diamonds and spades, {t_takeout_15_hcp_min}+"   shows D>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is C, y is H
       priority 1
-  X   "Takeout: diamonds and hearts, 15+"   shows D>=4, H>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: diamonds and hearts, {t_takeout_15_hcp_min}+"   shows D>=4, H>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is C, y is S
       priority 1
-  X   "Takeout: clubs and spades, 15+"      shows C>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: clubs and spades, {t_takeout_15_hcp_min}+"      shows C>=4, S>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is D, y is H
       priority 1
-  X   "Takeout: clubs and hearts, 15+"      shows C>=4, H>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: clubs and hearts, {t_takeout_15_hcp_min}+"      shows C>=4, H>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is D, y is S
       priority 1
-  X   "Takeout: both minors, 15+"           shows C>=4, D>=4, hcp>=t_takeout_15_hcp_min, !balanced
+  X   "Takeout: both minors, {t_takeout_15_hcp_min}+"           shows C>=4, D>=4, hcp>=t_takeout_15_hcp_min, !balanced
       when  x is H, y is S
       priority 1
   # GIB: 20- total points (Rick 2026-11-25); read only, as in the direct seat.
@@ -320,22 +320,22 @@ after (1x) P (1y) when y is not x
   P   "No overcall"  priority -20
 
 after (1x) P (1y) when y is not x, jump is weak
-  2S  "Weak jump overcall: six spades, 4-10"   shows S=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max
+  2S  "Weak jump overcall: six spades, {t_level_2_4_hcp_min}-{t_level_2_hcp_max}"   shows S=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max
       when  x is not S, y is not S
       when  !vul | quality(S)>=good | top5(S)>=3
-  2H  "Weak jump overcall: six hearts, 4-10"   shows H=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, S<=3
+  2H  "Weak jump overcall: six hearts, {t_level_2_4_hcp_min}-{t_level_2_hcp_max}"   shows H=t_level_2_length_min, hcp=t_level_2_4_hcp_min..t_level_2_hcp_max, S<=3
       when  x is not H, y is not H, y is not S
       when  !vul | quality(H)>=good | top5(H)>=3
-  3C  "Jump overcall: seven clubs, 4-10"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3C  "Jump overcall: seven clubs, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not C, y is not C
       when  !vul | quality(C)>=good | top5(C)>=3
-  3D  "Jump overcall: seven diamonds, 4-10" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3D  "Jump overcall: seven diamonds, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not D, y is not D
       when  !vul | quality(D)>=good | top5(D)>=3
-  3H  "Jump overcall: seven hearts, 4-10"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
+  3H  "Jump overcall: seven hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
       when  x is not H, y is not H
       when  !vul | quality(H)>=good | top5(H)>=3
-  3S  "Jump overcall: seven spades, 4-10"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3S  "Jump overcall: seven spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       when  x is not S, y is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
@@ -364,36 +364,36 @@ after (1x) P (1y) when y is not x, jump is weak
 # 1C-P-1N): two-level suits 13-18 total points, the double 13+, jumps
 # to three seven-card preempts, the pass 16- (over a minor 20-).
 after (1x) P (1N)
-  2S  "Overcall: six spades (11+), or five with 16-18"
+  2S  "Overcall: six spades (11+), or five with {t_level_2_hcp_min}-{t_level_2_18_hcp_max}"
       shows S>=5, S>=H | x is H, S>=D | x is D, S>=C | x is C
       shows (S>=6, hcp>=two_min-1) | hcp>=t_level_2_hcp_min, hcp<=t_level_2_18_hcp_max
       when  x is not S
       when  S>=6 | quality(S)>=good | top5(S)>=4
-  2H  "Overcall: six hearts (11+), or five with 16-18"
+  2H  "Overcall: six hearts (11+), or five with {t_level_2_hcp_min}-{t_level_2_18_hcp_max}"
       shows H>=5, H>S | x is S, H>=D | x is D, H>=C | x is C
       shows (H>=6, hcp>=two_min-1) | hcp>=t_level_2_hcp_min, hcp<=t_level_2_18_hcp_max
       when  x is not H
       when  H>=6 | quality(H)>=good | top5(H)>=4
-  2D  "Overcall: six diamonds (11+), or five with 16-18"
+  2D  "Overcall: six diamonds (11+), or five with {t_level_2_hcp_min}-{t_level_2_18_hcp_max}"
       shows D>=5, D>S | x is S, D>H | x is H, D>=C | x is C
       shows (D>=6, hcp>=two_min-1) | hcp>=t_level_2_hcp_min, hcp<=t_level_2_18_hcp_max
       when  x is not D
       when  D>=6 | quality(D)>=good | top5(D)>=4
-  2C  "Overcall: six clubs (11+), or five with 16-18"
+  2C  "Overcall: six clubs (11+), or five with {t_level_2_hcp_min}-{t_level_2_18_hcp_max}"
       shows C>=5, C>S | x is S, C>H | x is H, C>D | x is D
       shows (C>=6, hcp>=two_min-1) | hcp>=t_level_2_hcp_min, hcp<=t_level_2_18_hcp_max
       when  x is not C
       when  C>=6 | quality(C)>=good | top5(C)>=4
   # The takeout double of the unbid suits.
-  X   "Takeout: hearts and the minors, 12+, short in spades"
+  X   "Takeout: hearts and the minors, {t_takeout_hcp_min}+, short in spades"
       shows H>=4, C>=3, D>=3, S<=1, hcp>=t_takeout_hcp_min
       when  x is S
       priority -1
-  X   "Takeout: spades and the minors, 12+, short in hearts"
+  X   "Takeout: spades and the minors, {t_takeout_hcp_min}+, short in hearts"
       shows S>=4, C>=3, D>=3, H<=1, hcp>=t_takeout_hcp_min
       when  x is H
       priority -1
-  X   "Takeout: the majors, 12+, short in {x}"
+  X   "Takeout: the majors, {t_takeout_hcp_min}+, short in {x}"
       shows H>=4, S>=4, x<=1, hcp>=t_takeout_hcp_min
       when  x is C | x is D
       priority -1
@@ -403,16 +403,16 @@ after (1x) P (1N)
   P   "No overcall"  priority -20
 
 after (1x) P (1N) when jump is weak
-  3C  "Jump overcall: seven clubs, 4-10"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3C  "Jump overcall: seven clubs, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"    shows C=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not C
       when  !vul | quality(C)>=good | top5(C)>=3
-  3D  "Jump overcall: seven diamonds, 4-10" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3D  "Jump overcall: seven diamonds, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}" shows D=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not D
       when  !vul | quality(D)>=good | top5(D)>=3
-  3H  "Jump overcall: seven hearts, 4-10"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
+  3H  "Jump overcall: seven hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows H=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
       when  x is not H
       when  !vul | quality(H)>=good | top5(H)>=3
-  3S  "Jump overcall: seven spades, 4-10"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3S  "Jump overcall: seven spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows S=7, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
@@ -467,13 +467,13 @@ after (1x) P (2x)
   P   "No overcall over their raise"  priority -20
 
 after (1x) P (2x) when jump is weak
-  3S  "Weak jump over their raise: six spades, 4-10"   shows S=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+  3S  "Weak jump over their raise: six spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows S=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
-  3H  "Weak jump over their raise: six hearts, 4-10"   shows H=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
+  3H  "Weak jump over their raise: six hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows H=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
       when  x is C | x is D
       when  !vul | quality(H)>=good | top5(H)>=3
-  3D  "Weak jump over their raise: six diamonds, 4-10" shows D=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
+  3D  "Weak jump over their raise: six diamonds, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}" shows D=t_level_3_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is C
       when  !vul | quality(D)>=good | top5(D)>=3
 

@@ -24,8 +24,8 @@ after 1M (P) when !passed_hand, jacoby | modified
 after 1M (P) 2N (P) when jacoby, !modified, seat<=2   # a passed hand's 2NT is natural (responses.bid)
   3x  "Singleton or void in {x}"      shows x<=1                when x is not M  artificial
   4x  "Good 5-card side suit"         shows x>=5, quality(x)>=good  when x is not M
-  3M  "18+, no shortness"             shows hcp>=t_shortness_18_hcp_min, shortest>=2
-  3N  "15-17, no shortness"           shows hcp=t_shortness_hcp_min..t_shortness_18_hcp_min-1, shortest>=2
+  3M  "{t_shortness_18_hcp_min}+, no shortness"             shows hcp>=t_shortness_18_hcp_min, shortest>=2
+  3N  "{t_shortness_hcp_min}-17, no shortness"           shows hcp=t_shortness_hcp_min..t_shortness_18_hcp_min-1, shortest>=2
   4M  "Minimum, no shortness"         shows hcp<=14, shortest>=2
 
 # Responder after the shortness (Rick, 2026-11-07: the goal of Jacoby

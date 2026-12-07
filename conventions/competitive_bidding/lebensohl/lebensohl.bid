@@ -71,7 +71,7 @@ after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !r
       artificial
       priority 2
   # Game in notrump: fast denies a stopper, slow shows one.
-  3N  "Game: 10+ HCP, no stopper in {y}"        shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y)
+  3N  "Game: {t_lebensohl_relays_then_hcp_min}+ HCP, no stopper in {y}"        shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y)
   2N  "Lebensohl: relays to 3♣, then 3NT with a stopper in {y}"  alert
       shows hcp>=t_lebensohl_relays_then_hcp_min, stop(y)
       sets  ask=leb_relay

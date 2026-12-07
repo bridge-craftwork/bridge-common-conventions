@@ -28,38 +28,38 @@ module responsive-doubles "Responsive doubles"
 # Partner has the other three suits, so the double picks the two he can
 # hold four of: the majors over a minor, the minors over a major.
 after (1x) X (2x) when x is C | x is D
-  X   "Responsive: both majors, 6+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_6_points_min}+ total points"
       alert  artificial
       shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_6_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (3x) when x is C | x is D
-  X   "Responsive: both majors, 8+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_8_points_min}+ total points"
       alert  artificial
       shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_8_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (4x) when x is C | x is D
-  X   "Responsive: both majors, 10+ total points"
+  X   "Responsive: both majors, {t_responsive_both_majors_points_min}+ total points"
       alert  artificial
       shows  S>=4, H>=4, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
       priority 1
 
 after (1x) X (2x) when x is H | x is S
-  X   "Responsive: both minors, 6+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_6_points_min}+ total points"
       alert  artificial
       shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_6_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (3x) when x is H | x is S
-  X   "Responsive: both minors, 8+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_8_points_min}+ total points"
       alert  artificial
       shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_8_points_min
       sets   ask=responsive
       priority 1
 after (1x) X (4x) when x is H | x is S
-  X   "Responsive: both minors, 10+ total points"
+  X   "Responsive: both minors, {t_responsive_both_majors_points_min}+ total points"
       alert  artificial
       shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
