@@ -19,8 +19,6 @@ module over-3nt "Slam after partner's 3NT"
   param  tu    = bidding_conventions/texas:two_under default false
   param  o23   = bidding_conventions/jacoby_transfers:over_2c_3nt default true
   param  gerber3n = tuning.slam.after_2c_3nt.gerber   # false; brill true: Gerber here instead (gerber.bid)
-  param  gambling = bidding_conventions/gambling_3nt default false
-  param  three_nt_min = notrump.three_nt.range_min default 25   # the 3NT opening (strong-openings.bid)
 
 # After 2♣–2♦–3NT (24+ shown, opener's second bid) Texas uses 4♦/4♥, or
 # 4♣/4♦ for 2-under (texas-transfers.bid): the tries and natural bids
@@ -73,25 +71,6 @@ when partner.last=3N, !they.bid, we.trump is none
       shows (S<=2, !stop(S)) | (D<=2, !stop(D)) | (C<=2, !stop(C))
       when  !(texas_3n, texas_2nt, !tu)
       priority -10
-
-# Over the 3NT opening (25-27; Rick, 2026-12-06): a quantitative 4NT
-# with 6-7 HCP, 6NT with 8+. Counted on opener's minimum: 31-32 between
-# the hands invites, 33 bids the slam. The general count above (32 on the
-# minimum, 6NT at 34) passed every 6-count. Opener accepts with every
-# 25-27: 31-34 between the hands, where 6NT made double dummy on 61-100%
-# of the 3N scenario's boards, and declining with 25 lost (notes; Rick
-# ruled "accept with a maximum": a question for him).
-after 3N (P) when !gambling, q4n
-  6N  "Small slam"
-      shows hcp + partner.hcp.min >= 33
-      priority -5
-  4N  "Quantitative: invites 6NT"
-      shows hcp + partner.hcp.min >= 31, hcp + partner.hcp.min <= 32
-      sets  ask=quant
-      priority -5
-after 3N (P) 4N (P) when !gambling, q4n
-  6N  "Accepts the slam invitation"   shows hcp>=three_nt_min
-      priority 1
 
 # The same after their overcall of our 2♣ (2♣ (2♥) P (P) 3NT, 2♣ P 2♦
 # (2♥) 3NT), where the block above stops at `!they.bid`. 4♣ is not a
