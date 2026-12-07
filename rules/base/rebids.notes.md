@@ -1990,6 +1990,29 @@ Measured (100k random deals, acting side's contract errors):
 See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (two opposite six is the fit over the invitational jump shift and after responder's 3M).
 
 
+## The Brill card's Lawrence extras (2026-12-06)
+
+The Brill card plays `two_over_one:rebid_style = lawrence` (Brill:
+1S-2H-3C 4+ clubs and 15+ total points, 1S-2D-3C 14+ HCP; a minimum
+rebids 2S, five or more and any strength; rusty-bidding-bot
+docs/reviews/2026-12-06-brill-card-for-thorvald.md item 7). Our new suit
+at the three level read `suit_points>=16`, about 16 HCP with five-four:
+two points above Brill. The floor is now
+`tuning.rebids.two_over_one.new_suit_extras_min` (16; brill 14, about 14
+HCP with five-four, matching both of Brill's floors). Other cards
+unchanged. Not changed: Brill's 2NT is 12-14 balanced, ours balanced
+with the unbid suits stopped up to 17.
+
+## The Law's compete read as opener's game (2026-12-06)
+
+Opener's 4M "19+" after partner signs off, 4x "17+" after a raise over
+their call and 4x "18+" after a jump raise over their call also read
+the Law's compete to four (`lott_live`, `lott_four`, total-tricks.bid):
+over their bid that call is to play, weak or strong. The game tries and
+the 3x invitation do not read the three-level compete: that made the
+try ambiguous and lost the acceptances. Measurement and the held-out
+variants: total-tricks.notes.md, "Read as opener's game".
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2103,3 +2126,5 @@ See responder-rebids.notes.md, the section of the same name: the 3NT here now le
 - Rebalance step 2 (2026-12-02): 100k Random_Pavlicek_21GF deals at double dummy, runs in bcc-worktrees/rebal-games-runs/ (pack branch rebal-games).
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` and `/bid` of 1S-2D-3C and 1S-2H-3C; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md item 7.
+- The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.

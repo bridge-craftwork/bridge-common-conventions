@@ -273,3 +273,28 @@ dealer  N
 vul     None
 S Q87.953.9743.KJ6       | 1C 1S            | P  | 6 HCP: too weak for 1NT
 S KT8.Q92.J75.KT82       | 1C 1S            | 1N | 9 HCP, spades stopped
+
+# The Brill card follows Brill (docs/reviews/2026-12-06-brill-card-for-
+# thorvald.md on rusty-bidding-bot): strong jump shifts over their
+# one-level overcall, 6+ and 13+ total points, game forcing.
+card    Brill competitive.jump_shift_after_overcall=strong
+dealer  N
+vul     None
+S AKQJ76.K4.Q73.85          | 1C 1D      | 2S | six spades, 16 HCP: strong jump shift
+S AKJ976.K4.Q73.85          | 1C 1D      | 2S | six spades, 14 HCP and a doubleton: 16 total points
+S KQT874.82.93.854          | 1C 1D      | 1S | six spades and 5 HCP: the one-level response, not a weak jump
+S AKJ76.K4.Q73.K85          | 1C 1D      | 1S | five spades: the forcing new suit
+N KJ3.A5.K962.Q932          | 1C 1D 2S P | 3S | opener supports with three
+N K3.A54.KJ62.Q983          | 1C 1D 2S P | 2N | no fit, diamonds stopped
+N 3.A54.K62.AQJ983          | 1C 1D 2S P | 3C | no fit, six clubs
+N 3.A542.762.AKJ98          | 1C 1D 2S P | 3C | no fit, no stopper: five clubs
+
+# The jump raise of a major over their one-level overcall with four
+# trumps (competitive.jump_raise_after_overcall_four_trumps, the Brill
+# card): Brill's 1H (1S) 3H is 4+ hearts, 2-8 HCP.
+card    Brill competitive.jump_raise_after_overcall_four_trumps=true
+S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive
+S 85.KT84.Q732.K85          | 1H 1S      | 3H | four hearts, 8 HCP
+S 853.KT8.Q732.K85          | 1H 1S      | 2H | three hearts: the simple raise
+card    Brill
+S 85.KT84.Q732.K85          | 1H 1S      | 2H | off: four hearts and 8 HCP raise once
