@@ -401,6 +401,69 @@
 "overcalls.direct.level_3_7.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
 "overcalls.direct.takeout.hcp_min" = { value = 12, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
 "overcalls.direct.takeout_15.hcp_min" = { value = 15, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
+"balancing.direct.balancing.hcp_min" = { value = 10, kind = "agreement", desc = "3H: Double jump: a good seven-card heart suit, 10-15" }
+"balancing.direct.balancing.points_min" = { value = 11, kind = "agreement", desc = "cheapest(S): Balancing: five or more spades, 11+ total points" }
+"balancing.direct.balancing_8.points_min" = { value = 8, kind = "agreement", desc = "X: Reopening double: 8+ total points and the unbid suits" }
+"balancing.direct.balancing_double_singleton.hcp_min" = { value = 8, kind = "agreement", desc = "X: Balancing double: a singleton or void in {x}, the unbid suits, 8+ HCP" }
+"balancing.direct.intermediate_jump.hcp_max" = { value = 15, kind = "agreement", desc = "jump(S): Intermediate jump: six or more spades, 11-15" }
+"balancing.direct.intermediate_jump.hcp_min" = { value = 11, kind = "agreement", desc = "jump(S): Intermediate jump: six or more spades, 11-15" }
+"balancing.direct.natural_good.hcp_min" = { value = 12, kind = "agreement", desc = "3C: Natural: six or more good clubs, 12-15" }
+"balancing.direct.reopening_double_unbid.points_min" = { value = 16, kind = "agreement", desc = "X: Reopening double: 8+ total points and the unbid suits" }
+"balancing.direct.stopper.hcp_min" = { value = 19, kind = "agreement", desc = "2N: 19-21 balanced with a stopper in {x}" }
+"balancing.direct.stopper_22.hcp_min" = { value = 22, kind = "agreement", desc = "2N: 19-21 balanced with a stopper in {x}" }
+"balancing.rebid.spade_suit.hcp_min" = { value = 15, kind = "agreement", desc = "cheapest(S): 16+ total points and a five-card spade suit" }
+"balancing.rebid.spade_suit.points_min" = { value = 16, kind = "agreement", desc = "cheapest(S): 16+ total points and a five-card spade suit" }
+"balancing.rebid.strong_raise_support.hcp_min" = { value = 14, kind = "agreement", desc = "3y: Strong raise: four-card support, 15+" }
+"balancing.rebid.strong_raise_support.points_min" = { value = 15, kind = "agreement", desc = "3y: Strong raise: four-card support, 15+" }
+"balancing.rebid.strong_raise_support_17.hcp_min" = { value = 17, kind = "agreement", desc = "3y: Strong raise: three-card support, 17+" }
+"balancing.rebid.support.points_max" = { value = 18, kind = "agreement", desc = "3y: 17-18 total points, four-card support" }
+"balancing.rebid.support.points_min" = { value = 14, kind = "agreement", desc = "2y: 14-16 total points, four-card support" }
+"balancing.rebid.support_17.points_min" = { value = 17, kind = "agreement", desc = "2y: 14-16 total points, four-card support" }
+"balancing.second_call.band.hcp_min" = { value = 13, kind = "agreement", desc = "1H: 0-11 total points, four or more hearts" }
+"balancing.second_call.band.points_min" = { value = 12, kind = "agreement", desc = "1H: 0-11 total points, four or more hearts" }
+"balancing.second_call.cue_bid_asks.points_min" = { value = 15, kind = "agreement", desc = "2H: 12-14 total points, four or more hearts" }
+"balancing.second_call.stopper.hcp_max" = { value = 13, kind = "agreement", desc = "1N: 10-13 HCP, balanced, a stopper in {x}" }
+"balancing.second_call.stopper.hcp_min" = { value = 10, kind = "agreement", desc = "1N: 10-13 HCP, balanced, a stopper in {x}" }
+"balancing.second_call.stopper.points_max" = { value = 15, kind = "agreement", desc = "2N: 14-15 total points, balanced, a stopper in {x}" }
+"balancing.second_call.stopper.points_min" = { value = 14, kind = "agreement", desc = "2N: 14-15 total points, balanced, a stopper in {x}" }
+"balancing.second_call.suit_show.hcp_max" = { value = 11, kind = "agreement", desc = "1D: 0-11, no four-card suit to show: three diamonds" }
+"advances.rebid.held.hcp_max" = { value = 14, kind = "agreement", desc = "1N: 11-14 balanced, {x} held" }
+"advances.rebid.held.hcp_min" = { value = 11, kind = "agreement", desc = "1N: 11-14 balanced, {x} held" }
+"advances.rebid.short_partner_s.hcp_min" = { value = 10, kind = "agreement", desc = "cheapest(y): Seven or more {y}, short in partner's suit" }
+"advances.rebid.try.points_max" = { value = 16, kind = "agreement", desc = "3y: Game try: 15-16 total points" }
+"advances.rebid.try.points_min" = { value = 15, kind = "agreement", desc = "3y: Game try: 15-16 total points" }
+"advances.second_call.band.hcp_min" = { value = 13, kind = "agreement", desc = "jump(S): 13+, five or more spades: forcing" }
+"advances.second_call.band.points_min" = { value = 10, kind = "agreement", desc = "cheapest(S): 10+ total points, five or more spades" }
+"advances.second_call.band_12.points_min" = { value = 12, kind = "agreement", desc = "2y: Raise: 8-11 with three {y}, up to 11 with four" }
+"advances.second_call.band_18.points_min" = { value = 18, kind = "agreement", desc = "3y: Six or more {y}, 18+ total points" }
+"advances.second_call.band_9.points_min" = { value = 9, kind = "agreement", desc = "cheapest(C): 9+ total points, five or more clubs" }
+"advances.second_call.both_suits_stopped.hcp_max" = { value = 10, kind = "agreement", desc = "1N: 6-10, both their suits stopped" }
+"advances.second_call.both_suits_stopped.hcp_min" = { value = 6, kind = "agreement", desc = "1N: 6-10, both their suits stopped" }
+"advances.second_call.cue_bid_limit.points_min" = { value = 14, kind = "agreement", desc = "2y: Raise: 11-13 total points, three-card support" }
+"advances.second_call.free_bid.points_min" = { value = 7, kind = "agreement", desc = "3y: Raise: 7-10 total points, four-card support" }
+"advances.second_call.jump_answer.hcp_max" = { value = 11, kind = "agreement", desc = "jump(S): Jump answer: four or more spades, 9-11" }
+"advances.second_call.jump_answer.hcp_min" = { value = 9, kind = "agreement", desc = "cheapest(S): Answers the double: four or more spades" }
+"advances.second_call.raise_support.points_min" = { value = 6, kind = "agreement", desc = "cheapest(z): Raise: three-card support and 9+, or four" }
+"advances.second_call.second_suit.hcp_min" = { value = 15, kind = "agreement", desc = "cheapest(S): A second suit: spades, 15+" }
+"advances.second_call.stopper.points_max" = { value = 12, kind = "agreement", desc = "2N: 11-12 total points, balanced, a stopper in {x}" }
+"advances.second_call.stopper.points_min" = { value = 11, kind = "agreement", desc = "2y: Raise: 11-13 total points, three-card support" }
+"advances.second_call.stopper_15.points_max" = { value = 15, kind = "agreement", desc = "2N: 12-15 total points, balanced, a stopper in {x}" }
+"advances.second_call.stopper_16.points_max" = { value = 16, kind = "agreement", desc = "2N: 14-16 total points, balanced, a stopper in {x}" }
+"advances.second_call.stopper_8.points_min" = { value = 8, kind = "agreement", desc = "2y: Raise: 8-11 with three {y}, up to 11 with four" }
+"fit_showing_jumps.later.band.points_min" = { value = 13, kind = "agreement", desc = "4x: Game: 13+" }
+"fit_showing_jumps.rebid.band.support_points_min" = { value = 14, kind = "agreement", desc = "4z: Game in {z}: three or more, 14+ total points" }
+"fit_showing_jumps.rebid.fit.hcp_min" = { value = 12, kind = "agreement", desc = "4t: Game: 14+ total points, or 12+ with a fit in {z}" }
+"fit_showing_jumps.rebid.fit.points_min" = { value = 14, kind = "agreement", desc = "4t: Game: 14+ total points, or 12+ with a fit in {z}" }
+"fit_showing_jumps.rebid.notrump_covered.hcp_min" = { value = 16, kind = "agreement", desc = "3N: Game in notrump: 16+ with {z} covered, or 18+" }
+"fit_showing_jumps.rebid.notrump_covered_18.hcp_min" = { value = 18, kind = "agreement", desc = "3N: Game in notrump: 16+ with {z} covered, or 18+" }
+"fit_showing_jumps.second_call.fit_showing_jump.hcp_max" = { value = 11, kind = "agreement", desc = "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12" }
+"fit_showing_jumps.second_call.fit_showing_jump.points_max" = { value = 12, kind = "agreement", desc = "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12" }
+"fit_showing_jumps.second_call.fit_showing_jump.points_min" = { value = 10, kind = "agreement", desc = "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12" }
+"ghestem.direct.ghestem.hcp_max" = { value = 17, kind = "agreement", desc = "2C: Ghestem: five or more diamonds and spades" }
+"ghestem.direct.ghestem.points_min" = { value = 11, kind = "agreement", desc = "2C: Ghestem: five or more diamonds and spades" }
+"ghestem.direct.ghestem_9.points_min" = { value = 9, kind = "agreement", desc = "2C: Ghestem: five or more diamonds and spades" }
+"ghestem.second_call.band.points_min" = { value = 12, kind = "agreement", desc = "4S: Game: three or more spades, 12+" }
+"ghestem.second_call.invitational.points_min" = { value = 10, kind = "agreement", desc = "jump(S): Invitational: four or more spades, 10-11" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
