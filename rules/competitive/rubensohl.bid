@@ -43,6 +43,11 @@ module rubensohl "Rubensohl: transfers after interference over 1NT and after dou
   skill  competitive_bidding/rubensohl
   param  over_nt  = competitive_bidding/rubensohl:over_1nt_interference default false
   param  after_x  = competitive_bidding/rubensohl:after_double default false
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_rubensohl_stayman_values_13_hcp_min = tuning.competitive.rubensohl.second_call.rubensohl_stayman_values_13.hcp_min   # 13
+  param  t_rubensohl_stayman_values_hcp_min = tuning.competitive.rubensohl.second_call.rubensohl_stayman_values.hcp_min   # 10
+  param  t_rubensohl_transfer_hcp_min = tuning.competitive.rubensohl.second_call.rubensohl_transfer.hcp_min   # 9
+  param  t_rubensohl_transfer_invitational_hcp_min = tuning.competitive.rubensohl.second_call.rubensohl_transfer_invitational.hcp_min   # 8
 
 define rub_nt(y) = over_nt, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
 define rub_nt_opener(y) = over_nt, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
@@ -57,19 +62,19 @@ after 1N (2D) when rub_nt(D)
       priority 3
   3C  "Rubensohl: Stayman, game values, a four-card major"
       alert  artificial
-      shows hcp>=10, H=4 | S=4, H<=4, S<=4
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, H=4 | S=4, H<=4, S<=4
       priority 3
   3D  "Rubensohl: transfer to hearts, invitational or better"
       alert  artificial
-      shows H>=5, H>=S, hcp>=8
+      shows H>=5, H>=S, hcp>=t_rubensohl_transfer_invitational_hcp_min
       priority 3
   3H  "Rubensohl: transfer to spades, invitational or better"
       alert  artificial
-      shows S>=5, S>H, hcp>=8
+      shows S>=5, S>H, hcp>=t_rubensohl_transfer_invitational_hcp_min
       priority 3
   3S  "Rubensohl: game values, no stopper in {y}"
       alert  artificial
-      shows hcp>=10, !stop(D), H<=3, S<=3
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, !stop(D), H<=3, S<=3
       priority 3
   3N  "Game with a stopper in diamonds"
       shows hcp>=10, stop(D), H<=3, S<=3
@@ -87,15 +92,15 @@ after 1N (2H) when rub_nt(H)
       priority 3
   3D  "Rubensohl: Stayman, game values, four spades"
       alert  artificial
-      shows hcp>=10, S=4
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, S=4
       priority 3
   3H  "Rubensohl: transfer to spades, invitational or better"
       alert  artificial
-      shows S>=5, hcp>=8
+      shows S>=5, hcp>=t_rubensohl_transfer_invitational_hcp_min
       priority 3
   3S  "Rubensohl: game values, no stopper in hearts"
       alert  artificial
-      shows hcp>=10, !stop(H), S<=3
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, !stop(H), S<=3
       priority 3
   3N  "Game with a stopper in hearts"
       shows hcp>=10, stop(H), S<=3
@@ -113,15 +118,15 @@ after 1N (2S) when rub_nt(S)
       priority 3
   3D  "Rubensohl: transfer to hearts, invitational or better"
       alert  artificial
-      shows H>=5, hcp>=8
+      shows H>=5, hcp>=t_rubensohl_transfer_invitational_hcp_min
       priority 3
   3H  "Rubensohl: Stayman, game values, four hearts"
       alert  artificial
-      shows hcp>=10, H=4
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, H=4
       priority 3
   3S  "Rubensohl: game values, no stopper in spades"
       alert  artificial
-      shows hcp>=10, !stop(S), H<=3
+      shows hcp>=t_rubensohl_stayman_values_hcp_min, !stop(S), H<=3
       priority 3
   3N  "Game with a stopper in spades"
       shows hcp>=10, stop(S), H<=3
@@ -250,37 +255,37 @@ after (2x) X (P) | (2x) P (P) X (P) when after_x, x is not C
       priority 3
   3C  "Rubensohl: Stayman, game values, a four-card major"
       alert  artificial
-      shows hcp>=13, H=4 | S=4, H<=4, S<=4
+      shows hcp>=t_rubensohl_stayman_values_13_hcp_min, H=4 | S=4, H<=4, S<=4
       when  x is D
       priority 3
   3D  "Rubensohl: transfer to hearts, four or more"
       alert  artificial
-      shows H>=4, H>=S | x is S, hcp<=12
+      shows H>=4, H>=S | x is S, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is S
       priority 3
   3D  "Rubensohl: transfer to hearts, five or more, 9-12"
       alert  artificial
-      shows H>=5, H>=S, hcp>=9, hcp<=12
+      shows H>=5, H>=S, hcp>=t_rubensohl_transfer_hcp_min, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is D
       priority 3
   3D  "Rubensohl: Stayman, game values, four spades"
       alert  artificial
-      shows hcp>=13, S=4
+      shows hcp>=t_rubensohl_stayman_values_13_hcp_min, S=4
       when  x is H
       priority 3
   3H  "Rubensohl: transfer to spades, five or more, 9-12"
       alert  artificial
-      shows S>=5, hcp>=9, hcp<=12
+      shows S>=5, hcp>=t_rubensohl_transfer_hcp_min, hcp<=t_rubensohl_stayman_values_13_hcp_min-1
       when  x is D | x is H
       priority 3
   3H  "Rubensohl: Stayman, game values, four hearts"
       alert  artificial
-      shows hcp>=13, H=4
+      shows hcp>=t_rubensohl_stayman_values_13_hcp_min, H=4
       when  x is S
       priority 3
   3S  "Rubensohl: game values, no stopper in {x}, no four-card major"
       alert  artificial
-      shows hcp>=13, !stop(x), H<=3 | x is H, S<=3 | x is S
+      shows hcp>=t_rubensohl_stayman_values_13_hcp_min, !stop(x), H<=3 | x is H, S<=3 | x is S
       priority 3
   3N  "Game with {x} stopped"
       shows hcp>=13, stop(x), H<=3 | x is H, S<=3 | x is S

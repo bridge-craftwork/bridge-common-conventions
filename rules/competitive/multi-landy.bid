@@ -20,29 +20,35 @@ module multi-landy "Landy and Multi-Landy over their 1NT"
   skill  competitive_bidding/landy
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_multi_landy_both_points_min = tuning.competitive.multi_landy.direct.multi_landy_both.points_min   # 8
+  param  t_multi_landy_major_12_points_min = tuning.competitive.multi_landy.direct.multi_landy_major_12.points_min   # 12
+  param  t_multi_landy_major_hcp_max = tuning.competitive.multi_landy.direct.multi_landy_major.hcp_max   # 17
+  param  t_multi_landy_major_points_min = tuning.competitive.multi_landy.direct.multi_landy_major.points_min   # 11
+  param  t_multi_landy_minor_points_min = tuning.competitive.multi_landy.direct.multi_landy_minor.points_min   # 10
 
 after (1N) | (1N) P (P) when def is competitive_bidding/multi_landy | def is competitive_bidding/landy
   2C  "Landy: both majors, 5-4 or longer"          alert
-      shows H>=4, S>=4, H+S>=9, hcp+length_points>=10, hcp<=17
+      shows H>=4, S>=4, H+S>=9, hcp+length_points>=t_multi_landy_minor_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=nt_majors
 
 after (1N) | (1N) P (P) when def is competitive_bidding/multi_landy
   X   "Multi-Landy: a four-card major and a longer minor"   alert
-      shows H=4 | S=4, C>=5 | D>=5, hcp+length_points>=12, hcp<=17
+      shows H=4 | S=4, C>=5 | D>=5, hcp+length_points>=t_multi_landy_major_12_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=ml_x
   2D  "Multi-Landy: six or more in one major"      alert
-      shows H>=6 | S>=6, second_longest<=4, hcp+length_points>=11, hcp<=17
+      shows H>=6 | S>=6, second_longest<=4, hcp+length_points>=t_multi_landy_major_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=ml_multi
   2H  "Multi-Landy: five hearts and a four-card minor"   alert
       shows H>=5, S<=3, ((C>=4, quality(C)>=fair) | (D>=4, quality(D)>=fair))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_multi_landy_minor_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=nt_mm(H)
   2S  "Multi-Landy: five spades and a four-card minor"   alert
       shows S>=5, H<=3, ((C>=4, quality(C)>=fair) | (D>=4, quality(D)>=fair))
-      shows hcp+length_points>=10, hcp<=17
+      shows hcp+length_points>=t_multi_landy_minor_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=nt_mm(S)
   2N  "Multi-Landy: both minors, 5-5 or longer"    alert
-      shows C>=5, D>=5, hcp+length_points>=8, hcp<=17
+      shows C>=5, D>=5, hcp+length_points>=t_multi_landy_both_points_min, hcp<=t_multi_landy_major_hcp_max
       sets  ask=nt_minors
 
 # Advancer over the double bids 2♣, pass or correct to the minor.

@@ -25,31 +25,34 @@ module suction "Suction over their 1NT"
   skill  competitive_bidding/suction
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_suction_hcp_max = tuning.competitive.suction.direct.suction.hcp_max   # 17
+  param  t_suction_points_min = tuning.competitive.suction.direct.suction.points_min   # 10
 
 define suction_one(x) = x>=6, second_longest<=4 | (x=5, quality(x)>=good, second_longest<=3)
 
 after (1N) | (1N) P (P) when def is competitive_bidding/suction
   X   "Suction: clubs and hearts"                       alert
-      shows C>=4, H>=4, C+H>=9, hcp+length_points>=10, hcp<=17
+      shows C>=4, H>=4, C+H>=9, hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_pick(C, H)
   2C  "Suction: diamonds, or hearts and spades"         alert
-      shows suction_one(D) | (H>=4, S>=4, H+S>=9), hcp+length_points>=10, hcp<=17
+      shows suction_one(D) | (H>=4, S>=4, H+S>=9), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_relay(D)
       artificial
   2D  "Suction: hearts, or spades and clubs"            alert
-      shows suction_one(H) | (S>=4, C>=4, S+C>=9), hcp+length_points>=10, hcp<=17
+      shows suction_one(H) | (S>=4, C>=4, S+C>=9), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_relay(H)
       artificial
   2H  "Suction: spades, or clubs and diamonds"          alert
-      shows suction_one(S) | (C>=5, D>=5), hcp+length_points>=10, hcp<=17
+      shows suction_one(S) | (C>=5, D>=5), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_relay(S)
       artificial
   2S  "Suction: clubs, or diamonds and hearts"          alert
-      shows suction_one(C) | (D>=5, H>=5), hcp+length_points>=10, hcp<=17
+      shows suction_one(C) | (D>=5, H>=5), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_relay(C)
       artificial
   2N  "Suction: diamonds and spades"                    alert
-      shows D>=5, S>=5, hcp+length_points>=10, hcp<=17
+      shows D>=5, S>=5, hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_pick(D, S)
 
 # ── Advancer ─────────────────────────────────────────────────────────

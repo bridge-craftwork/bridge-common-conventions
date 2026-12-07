@@ -33,51 +33,62 @@ module transfers-after-double "Transfer responses after their takeout double"
   needs  vs-takeout-double
   skill  bidding_conventions/transfers_after_double
   card   bidding_conventions/transfers_after_double
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_fit_support_points_min = tuning.competitive.vs_to_double.transfers.second_call.fit.support_points_min   # 11
+  param  t_invites_hcp_max = tuning.competitive.vs_to_double.transfers.later.invites.hcp_max   # 12
+  param  t_invites_hcp_min = tuning.competitive.vs_to_double.transfers.later.invites.hcp_min   # 10
+  param  t_invites_points_max = tuning.competitive.vs_to_double.transfers.rebid.invites.points_max   # 16
+  param  t_invites_points_min = tuning.competitive.vs_to_double.transfers.rebid.invites.points_min   # 15
+  param  t_raise_support_points_min = tuning.competitive.vs_to_double.transfers.second_call.raise.support_points_min   # 4
+  param  t_redouble_fewer_points_min = tuning.competitive.vs_to_double.transfers.second_call.redouble_fewer.points_min   # 10
+  param  t_transfer_constructive_raise_support_points_min = tuning.competitive.vs_to_double.transfers.second_call.transfer_constructive_raise.support_points_min   # 8
+  param  t_transfer_weak_better_8_hcp_min = tuning.competitive.vs_to_double.transfers.second_call.transfer_weak_better_8.hcp_min   # 8
+  param  t_transfer_weak_better_hcp_min = tuning.competitive.vs_to_double.transfers.second_call.transfer_weak_better.hcp_min   # 5
 
 after 1M (X)
   XX  "Redouble: 10+, fewer than three {M}"
       alert  artificial
-      shows hcp+length_points>=10, M<=2
+      shows hcp+length_points>=t_redouble_fewer_points_min, M<=2
       priority 2
   2N  "A fit and 11+: three or more {M}"
       alert  artificial
-      shows M>=3, tp(M)>=11
+      shows M>=3, tp(M)>=t_fit_support_points_min
       sets  forcing=round, ask=limit_raise(M)
       priority 3
   1N  "Transfer to clubs: five or more, a weak two or better"
       alert  artificial
-      shows C>=5, C>=D, M<=2, hcp>=5, hcp>=8 | C>=6, S<=4 | M is S, H<=4
+      shows C>=5, C>=D, M<=2, hcp>=t_transfer_weak_better_hcp_min, hcp>=t_transfer_weak_better_8_hcp_min | C>=6, S<=4 | M is S, H<=4
       priority 2
   2C  "Transfer to diamonds: five or more, a weak two or better"
       alert  artificial
-      shows D>=5, D>C, M<=2, hcp>=5, hcp>=8 | D>=6, S<=4 | M is S, H<=4
+      shows D>=5, D>C, M<=2, hcp>=t_transfer_weak_better_hcp_min, hcp>=t_transfer_weak_better_8_hcp_min | D>=6, S<=4 | M is S, H<=4
       priority 2
   2D  "Transfer to hearts: a constructive raise, three hearts, 8-10"
       alert  artificial
-      shows H=3, tp(H)>=8, tp(H)<=10
+      shows H=3, tp(H)>=t_transfer_constructive_raise_support_points_min, tp(H)<=t_fit_support_points_min-1
       when  M is H
       priority 2
   2D  "Transfer to hearts: five or more, a weak two or better"
       alert  artificial
-      shows H>=5, S<=2, hcp>=5, hcp>=8 | H>=6
+      shows H>=5, S<=2, hcp>=t_transfer_weak_better_hcp_min, hcp>=t_transfer_weak_better_8_hcp_min | H>=6
       when  M is S
       priority 2
   2H  "Transfer to spades: a constructive raise, three spades, 8-10"
       alert  artificial
-      shows S=3, tp(S)>=8, tp(S)<=10
+      shows S=3, tp(S)>=t_transfer_constructive_raise_support_points_min, tp(S)<=t_fit_support_points_min-1
       when  M is S
       priority 2
   2{M} "Raise: three {M}, 4-7"
-      shows M=3, tp(M)>=4, tp(M)<=7
+      shows M=3, tp(M)>=t_raise_support_points_min, tp(M)<=t_transfer_constructive_raise_support_points_min-1
       priority 2
   3D  "Four hearts, 8-10"
       alert  artificial
-      shows H>=4, tp(H)>=8, tp(H)<=10
+      shows H>=4, tp(H)>=t_transfer_constructive_raise_support_points_min, tp(H)<=t_fit_support_points_min-1
       when  M is H
       priority 3
   3H  "Four spades, 8-10"
       alert  artificial
-      shows S>=4, tp(S)>=8, tp(S)<=10
+      shows S>=4, tp(S)>=t_transfer_constructive_raise_support_points_min, tp(S)<=t_fit_support_points_min-1
       when  M is S
       priority 3
 
@@ -88,13 +99,13 @@ after 1M (X)
 after 1H (X) 2D (P)
   4H  "Game: 17+"   shows hcp+length_points>=17
       priority 1
-  3H  "Invites game: 15-16"                        shows hcp+length_points>=15, hcp+length_points<=16
+  3H  "Invites game: 15-16"                        shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
       priority 1
   2H  "Minimum: completes the transfer"
 after 1S (X) 2H (P)
   4S  "Game: 17+"   shows hcp+length_points>=17
       priority 1
-  3S  "Invites game: 15-16"                        shows hcp+length_points>=15, hcp+length_points<=16
+  3S  "Invites game: 15-16"                        shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
       priority 1
   2S  "Minimum: completes the transfer"
 after 1M (X) 1N (P)
@@ -114,17 +125,17 @@ after 1S (X) 3H (P)
 # weak, three of his suit to invite, 3NT with game values.
 after 1M (X) 1N (P) 2C (P)
   P   "Weak: to play"                               shows hcp<=9
-  3C  "Invites: 10-12, six or more clubs"           shows C>=6, hcp>=10, hcp<=12
+  3C  "Invites: 10-12, six or more clubs"           shows C>=6, hcp>=t_invites_hcp_min, hcp<=t_invites_hcp_max
   3N  "Game values: 13+"                            shows hcp>=13
   P   "No further bid"                                priority -5
 after 1M (X) 2C (P) 2D (P)
   P   "Weak: to play"                               shows hcp<=9
-  3D  "Invites: 10-12, six or more diamonds"        shows D>=6, hcp>=10, hcp<=12
+  3D  "Invites: 10-12, six or more diamonds"        shows D>=6, hcp>=t_invites_hcp_min, hcp<=t_invites_hcp_max
   3N  "Game values: 13+"                            shows hcp>=13
   P   "No further bid"                                priority -5
 after 1S (X) 2D (P) 2H (P)
   P   "Weak: to play"                               shows hcp<=9
-  3H  "Invites: 10-12, six or more hearts"          shows H>=6, hcp>=10, hcp<=12
+  3H  "Invites: 10-12, six or more hearts"          shows H>=6, hcp>=t_invites_hcp_min, hcp<=t_invites_hcp_max
   4H  "Game: six or more hearts, 13+"               shows H>=6, hcp>=13
   3N  "Game values: 13+, five hearts"               shows hcp>=13
   P   "No further bid"                                priority -5

@@ -464,6 +464,78 @@
 "ghestem.direct.ghestem_9.points_min" = { value = 9, kind = "agreement", desc = "2C: Ghestem: five or more diamonds and spades" }
 "ghestem.second_call.band.points_min" = { value = 12, kind = "agreement", desc = "4S: Game: three or more spades, 12+" }
 "ghestem.second_call.invitational.points_min" = { value = 10, kind = "agreement", desc = "jump(S): Invitational: four or more spades, 10-11" }
+"dont.direct.dont.points_min" = { value = 10, kind = "agreement", desc = "X: DONT: one long suit, not spades" }
+"lebensohl.later.invitational.hcp_min" = { value = 8, kind = "agreement", desc = "3H: Invitational: five or more hearts" }
+"lebensohl.later.stayman_stopper.hcp_min" = { value = 10, kind = "agreement", desc = "3H: Invitational: five or more hearts" }
+"lebensohl.second_call.lebensohl_relays_then.hcp_min" = { value = 10, kind = "agreement", desc = "3y: Stayman, no stopper in {y}: a four-card major" }
+"lebensohl.second_call.lebensohl_relays_then_8.hcp_min" = { value = 8, kind = "agreement", desc = "2N: Lebensohl: relays to 3♣, then invites in spades" }
+"lebensohl.second_call.natural.total_points_min" = { value = 10, kind = "agreement", desc = "3S: Natural, forcing to game: five or more spades" }
+"meckwell.direct.meckwell_both_minors.points_min" = { value = 8, kind = "agreement", desc = "2N: Meckwell: both minors, 5-5 or longer" }
+"meckwell.direct.meckwell_long_minor.points_min" = { value = 12, kind = "agreement", desc = "X: Meckwell: a long minor, or both majors" }
+"meckwell.direct.meckwell_major.hcp_max" = { value = 17, kind = "agreement", desc = "X: Meckwell: a long minor, or both majors" }
+"meckwell.direct.meckwell_major.points_min" = { value = 10, kind = "agreement", desc = "X: Meckwell: a long minor, or both majors" }
+"meckwell.direct.natural_good.points_min" = { value = 11, kind = "agreement", desc = "2H: Natural: six or more hearts, or a good five" }
+"raptor.direct.raptor_major.hcp_max" = { value = 15, kind = "agreement", desc = "1N: Raptor: five or more diamonds and four of a major" }
+"raptor.direct.raptor_major_8.hcp_min" = { value = 8, kind = "agreement", desc = "1N: Raptor: five or more diamonds and four of a major" }
+"raptor.second_call.cue_bid_asks.points_min" = { value = 11, kind = "agreement", desc = "cheapest(m): Cue bid: 11+, asks for partner's major" }
+"raptor.second_call.invitational.points_min" = { value = 9, kind = "agreement", desc = "3D: Invitational in diamonds: four or more, 9-10" }
+"sandwich_nt.direct.sandwich_unbid_suits.hcp_max" = { value = 15, kind = "agreement", desc = "1N: Sandwich 1NT: the two unbid suits, hearts and spades" }
+"sandwich_nt.direct.sandwich_unbid_suits.hcp_min" = { value = 8, kind = "agreement", desc = "1N: Sandwich 1NT: the two unbid suits, hearts and spades" }
+"suction.direct.suction.hcp_max" = { value = 17, kind = "agreement", desc = "X: Suction: clubs and hearts" }
+"suction.direct.suction.points_min" = { value = 10, kind = "agreement", desc = "X: Suction: clubs and hearts" }
+"cappelletti.direct.cappelletti_both_majors.hcp_max" = { value = 17, kind = "agreement", desc = "2D: Cappelletti: both majors, 5-4 or longer" }
+"cappelletti.direct.cappelletti_both_minors.points_min" = { value = 8, kind = "agreement", desc = "2N: Cappelletti: both minors, 5-5 or longer" }
+"cappelletti.direct.cappelletti_long_suit.hcp_max" = { value = 18, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
+"cappelletti.direct.cappelletti_minor.hcp_min" = { value = 10, kind = "agreement", desc = "2D: Cappelletti: both majors, 5-5 or longer, 10+ HCP" }
+"cappelletti.direct.cappelletti_minor.points_min" = { value = 10, kind = "agreement", desc = "2D: Cappelletti: both majors, 5-4 or longer" }
+"cappelletti.direct.modified_cappelletti.points_min" = { value = 12, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
+"multi_landy.direct.multi_landy_both.points_min" = { value = 8, kind = "agreement", desc = "2N: Multi-Landy: both minors, 5-5 or longer" }
+"multi_landy.direct.multi_landy_major.hcp_max" = { value = 17, kind = "agreement", desc = "2C: Landy: both majors, 5-4 or longer" }
+"multi_landy.direct.multi_landy_major.points_min" = { value = 11, kind = "agreement", desc = "2D: Multi-Landy: six or more in one major" }
+"multi_landy.direct.multi_landy_major_12.points_min" = { value = 12, kind = "agreement", desc = "X: Multi-Landy: a four-card major and a longer minor" }
+"multi_landy.direct.multi_landy_minor.points_min" = { value = 10, kind = "agreement", desc = "2C: Landy: both majors, 5-4 or longer" }
+"rubensohl.second_call.rubensohl_stayman_values.hcp_min" = { value = 10, kind = "agreement", desc = "3C: Rubensohl: Stayman, game values, a four-card major" }
+"rubensohl.second_call.rubensohl_stayman_values_13.hcp_min" = { value = 13, kind = "agreement", desc = "3C: Rubensohl: Stayman, game values, a four-card major" }
+"rubensohl.second_call.rubensohl_transfer.hcp_min" = { value = 9, kind = "agreement", desc = "3D: Rubensohl: transfer to hearts, five or more, 9-12" }
+"rubensohl.second_call.rubensohl_transfer_invitational.hcp_min" = { value = 8, kind = "agreement", desc = "3D: Rubensohl: transfer to hearts, invitational or better" }
+"after_interference.their_1nt.rebid.pulls_minimum_singleton.hcp_max" = { value = 13, kind = "agreement", desc = "2x: Pulls: six or more {x}, a minimum with a singleton or void" }
+"after_interference.their_1nt.second_call.band.points_min" = { value = 9, kind = "agreement", desc = "2H: 9+ total points, five or more hearts" }
+"after_interference.their_1nt.second_call.preemptive.length_min" = { value = 7, kind = "agreement", desc = "3C: Preemptive: seven or more clubs, 5-9 total points" }
+"after_interference.their_1nt.second_call.preemptive.points_max" = { value = 9, kind = "agreement", desc = "3C: Preemptive: seven or more clubs, 5-9 total points" }
+"after_interference.their_1nt.second_call.preemptive.points_min" = { value = 5, kind = "agreement", desc = "3C: Preemptive: seven or more clubs, 5-9 total points" }
+"after_interference.their_1nt.second_call.raise_support_partner.support_points_max" = { value = 9, kind = "agreement", desc = "2x: Raise: 6-9 total points, support for partner's suit" }
+"after_interference.their_1nt.second_call.raise_support_partner.support_points_min" = { value = 6, kind = "agreement", desc = "2x: Raise: 6-9 total points, support for partner's suit" }
+"vs_to_double.transfers.later.invites.hcp_max" = { value = 12, kind = "agreement", desc = "3C: Invites: 10-12, six or more clubs" }
+"vs_to_double.transfers.later.invites.hcp_min" = { value = 10, kind = "agreement", desc = "3C: Invites: 10-12, six or more clubs" }
+"vs_to_double.transfers.rebid.invites.points_max" = { value = 16, kind = "agreement", desc = "3H: Invites game: 15-16" }
+"vs_to_double.transfers.rebid.invites.points_min" = { value = 15, kind = "agreement", desc = "3H: Invites game: 15-16" }
+"vs_to_double.transfers.second_call.fit.support_points_min" = { value = 11, kind = "agreement", desc = "2N: A fit and 11+: three or more {M}" }
+"vs_to_double.transfers.second_call.raise.support_points_min" = { value = 4, kind = "agreement", desc = "2M: Raise: three {M}, 4-7" }
+"vs_to_double.transfers.second_call.redouble_fewer.points_min" = { value = 10, kind = "agreement", desc = "XX: Redouble: 10+, fewer than three {M}" }
+"vs_to_double.transfers.second_call.transfer_constructive_raise.support_points_min" = { value = 8, kind = "agreement", desc = "2D: Transfer to hearts: a constructive raise, three hearts, 8-10" }
+"vs_to_double.transfers.second_call.transfer_weak_better.hcp_min" = { value = 5, kind = "agreement", desc = "1N: Transfer to clubs: five or more, a weak two or better" }
+"vs_to_double.transfers.second_call.transfer_weak_better_8.hcp_min" = { value = 8, kind = "agreement", desc = "1N: Transfer to clubs: five or more, a weak two or better" }
+"vs_1nt.direct.preemptive.hcp_min" = { value = 4, kind = "agreement", desc = "3S: Preemptive: seven spades" }
+"vs_1nt.direct.preemptive.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive: seven spades" }
+"vs_1nt.direct.preemptive.points_max" = { value = 11, kind = "agreement", desc = "3S: Preemptive: seven spades" }
+"vs_1nt.invitational.support_points_max" = { value = 12, kind = "agreement", desc = "3H: Invitational: four hearts" }
+"vs_1nt.invitational.support_points_min" = { value = 10, kind = "agreement", desc = "3H: Invitational: four hearts" }
+"vs_1nt.invitational_raise.hcp_max" = { value = 12, kind = "agreement", desc = "3x: Invitational raise" }
+"vs_1nt.invitational_raise.hcp_min" = { value = 11, kind = "agreement", desc = "3x: Invitational raise" }
+"vs_1nt.weak.hcp_max" = { value = 4, kind = "agreement", desc = "2C: Weak: five or more clubs" }
+"vs_to_double.rebid.invites.points_max" = { value = 16, kind = "agreement", desc = "3M: Invites game: 15-16" }
+"vs_to_double.rebid.invites.points_min" = { value = 15, kind = "agreement", desc = "3M: Invites game: 15-16" }
+"vs_to_double.second_call.bromad_constructive_raise.support_points_min" = { value = 7, kind = "agreement", desc = "2C: BROMAD: constructive raise, three {M}, 7-9" }
+"vs_to_double.second_call.bromad_limit_raise.support_points_min" = { value = 10, kind = "agreement", desc = "2C: BROMAD: constructive raise, three {M}, 7-9" }
+"vs_to_double.second_call.bromad_weak_better.hcp_max" = { value = 6, kind = "agreement", desc = "2N: BROMAD: weak, five-five or better in the minors" }
+"vs_to_double.second_call.preemptive_raise.support_points_max" = { value = 7, kind = "agreement", desc = "3M: Preemptive raise: four or more {M}, up to 7" }
+"vs_multi.direct.band.hcp_max" = { value = 18, kind = "agreement", desc = "2N: 16-18 balanced" }
+"vs_multi.direct.band.hcp_min" = { value = 15, kind = "agreement", desc = "2N: 15-18 balanced" }
+"vs_multi.direct.natural.hcp_min" = { value = 10, kind = "agreement", desc = "2H: Natural: five or more hearts, not forcing" }
+"vs_multi.direct.natural_11.hcp_min" = { value = 11, kind = "agreement", desc = "3H: Natural: five or more hearts" }
+"vs_multi.direct.natural_good_overcall.hcp_max" = { value = 16, kind = "agreement", desc = "3H: Natural: six or more hearts, a good overcall" }
+"vs_multi.direct.natural_good_overcall.hcp_min" = { value = 13, kind = "agreement", desc = "X: 13-15 balanced, or 16+ any shape" }
+"vs_multi.direct.shape.hcp_min" = { value = 16, kind = "agreement", desc = "X: 13-15 balanced, or 16+ any shape" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
