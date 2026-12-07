@@ -30,6 +30,8 @@ module stayman "Stayman"
   param  t_slam_values_wasted_working_hcp_max = tuning.notrump.stayman.later.slam_values_wasted.working_hcp_max   # 14
   param  t_stayman_invitational_major_hcp_min = tuning.notrump.stayman.second_call.stayman_invitational_major.hcp_min   # 7
   param  t_values_hcp_min = tuning.notrump.stayman.values.hcp_min   # 12
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_slam_try_hcp_min = tuning.notrump.stayman.slam_try.hcp_min   # 13
 
 after nt1 when !they.bid | systems_on
   2C  "Stayman: asks for a 4-card major"  alert
@@ -414,11 +416,11 @@ when answered majors
       priority 1
   # A six-card minor with 13 (12 at IMPs) jumps to 4m, BBA's slam try
   # (probes/stay-4m-bulk-*.toml).
-  4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=13
+  4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=13
+  4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
@@ -430,11 +432,11 @@ when answered majors
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=13
+  4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=13
+  4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
@@ -446,11 +448,11 @@ when answered majors
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=13
+  4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1
-  4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=13
+  4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  style is bba
       priority 1

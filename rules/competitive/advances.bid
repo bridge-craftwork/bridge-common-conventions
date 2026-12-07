@@ -59,6 +59,9 @@ module advances "Advancing partner's overcall"
   param  t_stopper_points_min = tuning.competitive.advances.second_call.stopper.points_min   # 11
   param  t_try_points_max = tuning.competitive.advances.rebid.try.points_max   # 16
   param  t_try_points_min = tuning.competitive.advances.rebid.try.points_min   # 15
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_mixed_raise_support_support_points_max = tuning.competitive.advances.second_call.mixed_raise_support.support_points_max   # 9
+  param  t_mixed_raise_support_support_points_min = tuning.competitive.advances.second_call.mixed_raise_support.support_points_min   # 7
 
 after (1x) 1y (P)
   2{y} "Raise: 8-11 with three {y}, up to 11 with four"
@@ -103,7 +106,7 @@ after (1x) 1y (P)
       when  stop(x), y<=2
   3{x} "Mixed raise: 4+ {y}, 7-9 support points"
       alert  artificial
-      shows  y>=4, tp(y)=7..9
+      shows  y>=4, tp(y)=t_mixed_raise_support_support_points_min..t_mixed_raise_support_support_points_max
       when   mixed, !vul
       sets   ask=mixed_raise(y)
       priority 2                        # ahead of the raise to two and the preemptive raise, which these hands also fit
@@ -200,7 +203,7 @@ after (1x) 1y (1z) | (1x) P (P) 1y (1z)
 after (1x) 1y (X) | (1x) 1y (1z) | (1x) 1y (1N)
   3{x} "Mixed raise: 4+ {y}, 7-9 support points"
       alert  artificial
-      shows  y>=4, tp(y)=7..9
+      shows  y>=4, tp(y)=t_mixed_raise_support_support_points_min..t_mixed_raise_support_support_points_max
       when   mixed, !vul
       sets   ask=mixed_raise(y)
       priority 2                        # ahead of the raise to two and the preemptive raise, which these hands also fit

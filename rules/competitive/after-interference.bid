@@ -69,6 +69,10 @@ module after-interference "Our side once the opponents come in"
   param  t_weak_jump_shift_5_hcp_min = tuning.competitive.after_interference.second_call.weak_jump_shift_5.hcp_min   # 5
   param  t_weak_jump_shift_hcp_max = tuning.competitive.after_interference.second_call.weak_jump_shift.hcp_max   # 8
   param  t_weak_jump_shift_hcp_min = tuning.competitive.after_interference.second_call.weak_jump_shift.hcp_min   # 2
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_preemptive_raise_hcp_max = tuning.competitive.after_interference.second_call.preemptive_raise.hcp_max   # 8
+  param  t_preemptive_raise_hcp_min = tuning.competitive.after_interference.second_call.preemptive_raise.hcp_min   # 2
+  param  t_strong_jump_shift_points_min = tuning.competitive.after_interference.second_call.strong_jump_shift.points_min   # 13
 
 # ── They overcalled at the one level ─────────────────────────────────
 after 1x (1y) when neg
@@ -138,7 +142,7 @@ after 1x (1y)
   # 8, 2H). Above the simple raise, so four trumps jump. Not the double's
   # auction: 1H (X) 3S stays a splinter (Rick, 2026-11-28).
   jump(x) "Preemptive raise: four or more {x}, 2-8 HCP"
-      shows x>=4, hcp=2..8
+      shows x>=4, hcp=t_preemptive_raise_hcp_min..t_preemptive_raise_hcp_max
       when  x is H | x is S, jr4
       priority 1
   cheapest(C) "8+ total points, five or more clubs"
@@ -321,25 +325,25 @@ after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not 
 # raise or the cue comes first.
 after 1x (1y) when y is not x, js is strong, new_suit_forcing, !passed_hand
   jump(S) "Strong jump shift: six or more spades, 13+ total points, forcing to game"
-      shows S>=6, hcp+length_points>=13, second_longest<=4
+      shows S>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not S, y is not S
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
   jump(H) "Strong jump shift: six or more hearts, 13+ total points, forcing to game"
-      shows H>=6, hcp+length_points>=13, second_longest<=4
+      shows H>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not H, y is not H
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
   jump(D) "Strong jump shift: six or more diamonds, 13+ total points, forcing to game"
-      shows D>=6, hcp+length_points>=13, second_longest<=4
+      shows D>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not D, y is not D
       when  x<=2 | x is C | x is D
       sets  forcing=game
       priority 2
   jump(C) "Strong jump shift: six or more clubs, 13+ total points, forcing to game"
-      shows C>=6, hcp+length_points>=13, second_longest<=4
+      shows C>=6, hcp+length_points>=t_strong_jump_shift_points_min, second_longest<=4
       when  x is not C, y is not C
       when  x<=2 | x is C | x is D
       sets  forcing=game

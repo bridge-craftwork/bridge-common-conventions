@@ -79,6 +79,7 @@
 "weak_two_responses.second_call.support.hcp_max" = { value = 20, kind = "agreement", desc = "5x: Game in diamonds: three-card support, 18-20" }
 "weak_two_responses.weak_suit.hcp_min" = { value = 17, kind = "agreement", desc = "4t: Doubt about 3NT: 15-16" }
 
+
 [rebids]
 "raise_on_hcp" = { value = false, kind = "switch", desc = "Opener's raise of a one-level response on HCP plus length (2y to 14, 3M 15-17, 4M 18, or 17 and 19 support points) instead of support points" }
 "jump_rebid_on_hcp" = { value = false, kind = "switch", desc = "Opener's jump rebid of his suit: 15-18 HCP instead of 16-18 suit points" }
@@ -213,6 +214,7 @@
 "responder.rebid.preference_partner_s.total_points_max" = { value = 12, kind = "agreement", desc = "cheapest(x): Preference to partner's suit with 11-12" }
 "responder.rebid.preference_partner_s.total_points_min" = { value = 11, kind = "agreement", desc = "cheapest(x): Preference to partner's suit with 11-12" }
 "responder.slam_interest.hcp_min" = { value = 7, kind = "agreement", desc = "2N: A stopper in {y}, a minimum" }
+
 
 [responses]
 "two_over_one.hcp_only" = { value = false, kind = "switch", desc = "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points" }
@@ -536,6 +538,12 @@
 "vs_multi.direct.natural_good_overcall.hcp_max" = { value = 16, kind = "agreement", desc = "3H: Natural: six or more hearts, a good overcall" }
 "vs_multi.direct.natural_good_overcall.hcp_min" = { value = 13, kind = "agreement", desc = "X: 13-15 balanced, or 16+ any shape" }
 "vs_multi.direct.shape.hcp_min" = { value = 16, kind = "agreement", desc = "X: 13-15 balanced, or 16+ any shape" }
+"after_interference.second_call.preemptive_raise.hcp_max" = { value = 8, kind = "agreement", desc = "jump(x): Preemptive raise: four or more {x}, 2-8 HCP" }
+"after_interference.second_call.preemptive_raise.hcp_min" = { value = 2, kind = "agreement", desc = "jump(x): Preemptive raise: four or more {x}, 2-8 HCP" }
+"after_interference.second_call.strong_jump_shift.points_min" = { value = 13, kind = "agreement", desc = "jump(S): Strong jump shift: six or more spades, 13+ total points, forcing to game" }
+"advances.second_call.mixed_raise_support.support_points_max" = { value = 9, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
+"advances.second_call.mixed_raise_support.support_points_min" = { value = 7, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
+"cappelletti.direct.cappelletti_long_suit.hcp_min" = { value = 10, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
@@ -633,6 +641,7 @@
 "stayman.values.hcp_min" = { value = 12, kind = "agreement", desc = "3C: Game values, five or more clubs" }
 "super_accept.rebid.minimum.hcp_max" = { value = 15, kind = "agreement", desc = "3H: Four or more hearts, a minimum" }
 "texas.second_call.texas_only_slam.hcp_min" = { value = 4, kind = "agreement", desc = "4D: Texas: 6+ ♥, game only or slam values" }
+"stayman.slam_try.hcp_min" = { value = 13, kind = "agreement", desc = "4C: Slam try, six or more clubs" }
 
 [slam]
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
@@ -737,6 +746,7 @@
 "wilkosz.second_call.bid_your_major.hcp_min" = { value = 12, kind = "agreement", desc = "4D: Game: bid your major" }
 "wilkosz.second_call.invitational_both_majors.hcp_min" = { value = 10, kind = "agreement", desc = "3D: Invitational: three or more in both majors" }
 
+
 [majors]
 "bergen.rebid.try_opposite_constructive.points_max" = { value = 16, kind = "agreement", desc = "3D: Game try opposite a constructive raise: 15-16" }
 "bergen.rebid.try_opposite_constructive.points_min" = { value = 15, kind = "agreement", desc = "3D: Game try opposite a constructive raise: 15-16" }
@@ -785,3 +795,9 @@
 "splinters.second_call.splinter_values_most_12.hcp_min" = { value = 12, kind = "agreement", desc = "3S: Splinter: 4+ hearts, 10-11, at most one spade" }
 "splinters.second_call.splinter_values_most_14.support_points_min" = { value = 14, kind = "agreement", desc = "3x: Splinter: 5+ {m}, game values, at most one {x}" }
 "splinters.second_call.splinter_values_most_15.hcp_max" = { value = 15, kind = "agreement", desc = "4x: Splinter: 4+ {M}, game values, at most one {x} (their suit)" }
+"bergen.second_call.bergen_constructive_raise.support_points_min" = { value = 7, kind = "agreement", desc = "3C: Bergen: constructive raise, 4 {M}, 7-10 support points" }
+"bergen.second_call.bergen_limit_raise.support_points_max" = { value = 12, kind = "agreement", desc = "3D: Bergen: limit raise, 4 {M}, 11-12 support points" }
+"bergen.second_call.bergen_limit_raise.support_points_min" = { value = 11, kind = "agreement", desc = "3C: Bergen: constructive raise, 4 {M}, 7-10 support points" }
+"impossible_2s.later.impossible_good_raise.total_points_min" = { value = 11, kind = "agreement", desc = "2S: Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points" }
+"jump_raises.second_call.mixed_raise_support.support_points_max" = { value = 10, kind = "agreement", desc = "3M: Mixed raise: four {M}, 7-10 support points" }
+"jump_raises.second_call.mixed_raise_support.support_points_min" = { value = 7, kind = "agreement", desc = "3M: Mixed raise: four {M}, 7-10 support points" }
