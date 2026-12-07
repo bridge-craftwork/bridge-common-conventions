@@ -390,6 +390,28 @@ Open question for Rick: should the quantitative 4NT over 3NT count from
 the top of the range (invite when `hcp + partner.hcp.max >= 33`), so a
 6-count still invites opposite 25-27?
 
+**Tuning follow-up, the card-field sites (2026-12-07).** The Phase A
+inventory mapped 25 literals to existing card fields; most of the
+mappings do not hold, so only one moves to the card:
+- Kokish's 2♣–2♦–3NT top, 27, reads `three_nt_max`: the 4NT rung right
+  after it starts at `three_nt_max+1`, so the two now meet on every
+  card. Its floor, 26, reads the relay's own top (`tuning.openings.
+  kokish.rebid.kokish.hcp_max` + 1, kokish.bid's 24-25): the rung above
+  the relay, as above, not the 3NT opening (identical: no profile moves
+  it). Bidding changes only on a card that plays Kokish with a 3NT
+  opening whose top is not 27.
+- Left literal, questions for Rick: the 2♣ cuts 19 HCP and 23 declarer
+  points (the inventory read them as the 2♣ floor, 22 on the stock
+  cards; they pair with base.bid's one-level top, `hcp<=18` and 22
+  declarer points, not with the card); 2♣ (their overcall) P then 3NT
+  24-25 (`hcp<=25`: the inventory read it as `three_nt_min-1`, which is
+  24 on the stock cards; the uncontested 3NT rebid reads
+  `three_nt_min-1 | gambling, three_nt_max`; should this one too?).
+- Not card values (inventory misreadings, left as they are): the weak
+  twos' `hcp>=6` in the `vul_one_honour` clause is that setting's own
+  "6+ HCP", not the weak two's floor (4 on the stock cards); the weak
+  jump shifts' `D>=6` is a suit length, not `general.min_hcp_respond`.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
