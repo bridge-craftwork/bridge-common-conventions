@@ -89,9 +89,12 @@ jobs:
       - name: Every .test case
         run: |
           set -o pipefail
-          git ls-files '*.test' | xargs _engine/bin/rbb bid test --rules . --cards _engine/cards/bbsa 2>&1 | tee test.log || status=$?
+          # Twenty files a process: one run over all of them peaks near the
+          # runner's 16 GB (the engine keeps each file's cards), and the
+          # tuning conversions pushed it over (the job was killed, exit 143).
+          git ls-files '*.test' | xargs -n 20 _engine/bin/rbb bid test --rules . --cards _engine/cards/bbsa 2>&1 | tee test.log || status=$?
           sed -nE 's/^FAIL (\.\/)?([^ :]+\.test):([0-9]+): (.*)$/::error file=\2,line=\3::\4/p' test.log
-          tail -1 test.log
+          grep -E '^[0-9]+ files, [0-9]+ cases' test.log | awk '{f+=$1; c+=$3; p+=$5; x+=$7} END {print f" files, "c" cases: "p" passed, "x" failed"}'
           exit ${status:-0}
 
       # Report only (bridge-common-conventions#132): each rule's alert flag
