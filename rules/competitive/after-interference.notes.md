@@ -826,8 +826,17 @@ or more trumps and 2-8 HCP on every card (tuning
 no field (the simpler of the two). A jump raise of a minor is unchanged:
 five-card support, six over a minor that may be short (total-tricks.bid),
 under 8 total points. Consequence: four trumps and 8 HCP now jump too
-(the "support first" test at line 102 moved from 2H to 3H). Measurement:
-the commit message and below.
+(the "support first" test at line 102 moved from 2H to 3H).
+
+Measured against pack d21e4ec (rbb 374ba1b; bcc-worktrees/jrk-runs):
+100k Random_Pavlicek_21GF (`--ew-set preempts.vul_one_honour=true`),
+182 boards changed, the acting side's contract errors +135.5 IMPs
+(p default; halves +51.9 / +83.6, agree), +125 at p = 1; distance from
+par +40. Most from 1H (1S) P -> 3H (+88, 37 boards) and 2H -> 3H (+12,
+91 boards). BEN check (10k Pavlicek, 21GF-GIB with meanings): -11680 ->
+-11679 IMPs, even. Scenario tripwire (`--limit 50`): 20 boards changed,
+all at 1H (1S) or its continuations (five trumps and 0-1 HCP now pass:
+Game_Overcalls 13).
 
 ## Sources
 
