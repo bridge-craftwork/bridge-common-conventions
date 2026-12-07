@@ -312,7 +312,8 @@ rank" below).
 Not covered: the compete read as opener's game or invitation
 (rebids.bid, 4M "19+", 4x "18+" after a jump raise, the 3x try) and as
 advancer's free bid over a takeout double (takeout-double.bid), about
-1,100 positions on the scenarios; and Law hands above the raise's top.
+1,100 positions on the scenarios (the games since: "Read as opener's
+game" below); and Law hands above the raise's top.
 
 Measured (rbb tuning-minlen ab445a9, one binary; base bottom-review
 fe5c7ef):
@@ -355,6 +356,59 @@ Measured (rbb ab445a9, one binary; base bottom-review d0d237e):
 bid (1♣ X 1♦ 1♥ P: advances.bid's "No further bid"), so with four
 trumps and a sound double he now passes where 2♥ is the normal call.
 
+## Read as opener's game (2026-12-06)
+
+The leftovers of "Read as the raise": the Law's competes were still read
+as opener's game or game try and as advancer's free bid over a takeout
+double, 1,116 positions on the 342 scenarios (804 on the 100,000 random
+deals): rebids.bid's 4M "6+, 19+" and "3+, 19+" after partner signs off
+(246), 4x "18+" after a jump raise over their call (184), the try and
+4M "17+" after a raise over their call (190, 13), the 3x invitation
+after a signoff (114), and takeout-double.bid's free bids (225).
+
+**Adopted: opener's game.** Those 4M/4x calls read `lott_four` as an
+alternative, "or to play on ten trumps", under `lott_live(x)`: the Law's
+rules' own conditions (they have bid and are still bidding, our side
+has not bid game, partner has three, the double's bonus known either
+way). Without that guard the reader bid what the Law does not: in
+1♠ P 2♠ 3♥ the Law is silent while the double's bonus may apply (an
+open question above, the opening side's miscount), and the reader took
+KQJ9854.9.J.K932 to 4♠.
+
+**Held out, with the evidence:**
+- **The game tries** (the cheapest 3x after a raise over their call, and
+  the 3x invitation after a signoff). Admitting the Law's three-level
+  compete into the try's reading makes the try ambiguous, and partner's
+  answers to it changed: 1♦ X 1N 2♠ P 3♠ P, accepted with 4♠ before,
+  declined after (13 boards, -46 IMPs). The call is both the try and the
+  compete in this system; separating them (a maximal double, or 2NT as
+  the try in competition) is a system question for Rick.
+- **The free bids over a takeout double** (four cards opposite the
+  double's four). Read honestly, the doubler counts one trump fewer and
+  stops competing a level lower: (1♥) X (2♥) 2♠ (P) 3♠ becomes a pass.
+  On the 100,000 deals (games and free bids, without the tries) 137
+  boards change: the acting side's contract errors +25.6 IMPs
+  p-weighted, halves -14.2 / +39.9, which disagree (p = 1: +102, halves
+  +15 / +87); the largest loss, the doubler's 3♠ for 4♠ with five
+  spades (3 boards, -22). Not adopted under the adoption rule.
+- With the tries as well, 174 boards change: -7.8 IMPs p-weighted
+  (halves -19.0 / +11.2), p = 1 +82; BEN 21 IMPs worse.
+
+Measured (rbb 374ba1b, one binary; base bottom-review ca69937):
+- calls read as a higher rule than chose them, the Law's competes:
+  342 scenarios 1,801 -> 1,358 (by rebids.bid 793 -> 350; all calls
+  57,572 -> 57,126); 100,000 random deals 1,463 -> 1,202 (rebids.bid
+  528 -> 267). With the free bids and the tries as well it would be
+  1,801 -> 874.
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 5
+  boards change, the acting side's contract errors +3.0 IMPs, halves
+  +3.0 / +0.0 (the odd half's one board is even).
+- Tripwire, 342 scenarios: 4 of 17,155 auctions change in the first
+  50 boards a scenario (31 of 171,133 in all), penalty doubles later in
+  the auction.
+- BEN, 10,000 Pavlicek boards: no board changes (-1.168 IMPs a board,
+  as the base). Adopted.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -385,3 +439,4 @@ trumps and a sound double he now passes where 2♥ is the normal call.
 - The hedge in two weighted parts (2026-11-28): Rick's ruling that day ("there are two hedges for this - unfav vul and imps vs matchpoints. each should have some weight"); measured on random deals at both scorings and by the Brill MP replay.
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1, the Law's competes read as constructive raises), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
 - The hedge rule's rank (2026-12-06): the rank encoding from `rbb bid terms`; the intent from Rick's ruling of 2026-11-28 and the rule's own comment; measured on 100,000 random deals, the 342 scenarios and the BEN match.
+- Read as opener's game (2026-12-06): the same readings check and Rick's approval (BIDDING-MODEL 3.6: the Law's competes are normal bidding, so readers admit them); measured on 100,000 random deals, the 342 scenarios and the BEN match, with the held-out variants' figures.

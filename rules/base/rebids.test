@@ -626,3 +626,13 @@ card    21GF-DEFAULT
 dealer  N
 N AKQ87.K6.T942.A5      | 1S P 3H P            | 4H | two hearts opposite the invitational jump shift's six
 N 84.AQ.AKT76.AK83      | 1D P 1H P 3C P 3H P  | 4H | two hearts opposite responder's six
+
+# ── The Brill card's Lawrence style: a new suit at the three level after
+# a 2/1 shows extras from 14 suit points (tuning brill; Brill 2026-12-06:
+# 1S-2H-3C 15+ total points, 1S-2D-3C 14+ HCP; a minimum rebids 2S).
+card    Brill bidding_conventions/two_over_one:rebid_style=lawrence
+dealer  N
+N AKJ76.Q4.83.KJ84      | 1S P 2D P            | 3C | 14 HCP, five-four: extras
+N AQJ76.K4.83.QJ84      | 1S P 2D P            | 2S | 13 HCP: the waiting 2S
+N AKJ76.Q4.83.KJ84      | 1S P 2H P            | 3C | 14 HCP over 2H: extras
+N AQJ76.K4.83.QJ84      | 1S P 2H P            | 2S | 13 HCP: the waiting 2S
