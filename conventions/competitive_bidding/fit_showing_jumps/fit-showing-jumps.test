@@ -43,3 +43,10 @@ N AK96.J972.Q6.A82          | P P 1C P 2D P   | 3C     | 14 balanced opposite a 
 N AKT8.KJ.42.AKJ76          | P P 1C P 2D P   | 3N     | 19: game in notrump without the diamond fit
 S Q.AJ543.QJ42.972          | P P 1D P 2H P 3D P | P   | the sign-off is passed, not read as a two-over-one
 S A4.94.AQ952.8542          | P P 1C P 2D P 3C P | P   | likewise over 3C
+
+# The Brill card plays no fit jumps (Brill 2026-12-06: after P-1D-1S-P,
+# 3D is the mixed raise, 2D a limit raise or better).
+card    Brill competitive_bidding/fit_showing_jumps=false
+dealer  N
+N K984.5.432.AQJ76          | P 1D 1S P | 2C  | four spades, five clubs, 10 HCP: no fit jump, the new suit
+N K984.85.Q432.J76          | P 1D 1S P | 3D  | four spades, 6 HCP: the mixed raise
