@@ -30,6 +30,7 @@ module after-interference "Our side once the opponents come in"
   param  cue_raise = competitive_bidding/support_cuebids default true
   param  new_suit_forcing = competitive.new_suit_after_overcall_forcing default true
   param  js = competitive.jump_shift_after_overcall default weak
+  param  jr4 = competitive.jump_raise_after_overcall_four_trumps default false
   param  fsj = competitive_bidding/fit_showing_jumps default false
   param  tfr = bidding_conventions/transfers_after_double default false
   param  xjs = vs_to_double.jump_shift default fit
@@ -98,6 +99,16 @@ after 1x (1y)
   jump(x) "Preemptive raise: five-card support, six in a minor, under 8"
       shows x>=5, hcp+length_points<=7
       shows minor_preempt(x)              # nine trumps: six over a minor (total-tricks.bid)
+  # With `competitive.jump_raise_after_overcall_four_trumps` (the Brill
+  # card) the jump raise of a major may hold four trumps: Brill's 1H (1S)
+  # 3H is "4+ hearts, 2-8 HCP" (local /explain and /bid, 2026-12-06: four
+  # hearts with 4 or 7 HCP bid 3H; with 9, the 2S cue; three hearts and
+  # 8, 2H). Above the simple raise, so four trumps jump. Not the double's
+  # auction: 1H (X) 3S stays a splinter (Rick, 2026-11-28).
+  jump(x) "Preemptive raise: four or more {x}, 2-8 HCP"
+      shows x>=4, hcp=2..8
+      when  x is H | x is S, jr4
+      priority 1
   cheapest(C) "8+ total points, five or more clubs"
       shows C>=5, hcp+length_points>=8
       when  x is not C, y is not C, new_suit_forcing
@@ -264,6 +275,63 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
 # Opener passes the weak jump unless something else fits better.
 after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not x, z is not y
   P   "No further bid"             priority -5
+
+# ── Strong jump shifts over their one-level overcall ─────────────────
+# `competitive.jump_shift_after_overcall` = strong with a new suit
+# forcing (the Brill card, SAYC, Natural, BEN-GIB-BBO): a jump in a new
+# suit is a one-suited game force. Brill (local /explain and /bid,
+# 2026-12-06, rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-
+# thorvald.md item 2): 1C (1D) 2S is "Strong jump shift", 6+ spades, 13+
+# total points, single-suited, game forcing; six spades and 17 HCP bid
+# it. Until then these cards had no jump shift at all here (with a new
+# suit not forcing, the 13+ five-card jumps above). A two-suiter bids the
+# forcing new suit or doubles; with a fit for partner's major, the
+# raise or the cue comes first.
+after 1x (1y) when y is not x, js is strong, new_suit_forcing, !passed_hand
+  jump(S) "Strong jump shift: six or more spades, 13+ total points, forcing to game"
+      shows S>=6, hcp+length_points>=13, second_longest<=4
+      when  x is not S, y is not S
+      when  x<=2 | x is C | x is D
+      sets  forcing=game
+      priority 2
+  jump(H) "Strong jump shift: six or more hearts, 13+ total points, forcing to game"
+      shows H>=6, hcp+length_points>=13, second_longest<=4
+      when  x is not H, y is not H
+      when  x<=2 | x is C | x is D
+      sets  forcing=game
+      priority 2
+  jump(D) "Strong jump shift: six or more diamonds, 13+ total points, forcing to game"
+      shows D>=6, hcp+length_points>=13, second_longest<=4
+      when  x is not D, y is not D
+      when  x<=2 | x is C | x is D
+      sets  forcing=game
+      priority 2
+  jump(C) "Strong jump shift: six or more clubs, 13+ total points, forcing to game"
+      shows C>=6, hcp+length_points>=13, second_longest<=4
+      when  x is not C, y is not C
+      when  x<=2 | x is C | x is D
+      sets  forcing=game
+      priority 2
+
+# Opener over the strong jump shift (game forcing): support first, then
+# his own suit with length, then notrump with their suit stopped; with
+# none of these he rebids his suit, the least lie.
+after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is strong, new_suit_forcing, z is not x, z is not y
+  cheapest(z) "Support for {z}: three or more"
+      shows z>=3
+      priority 2
+  cheapest(x) "Six or more {x}, no fit"
+      shows x>=6, z<=2
+      when  x is H | x is S
+      priority 1
+  cheapest(x) "Five or more {x}, no fit"
+      shows x>=5, z<=2
+      when  x is C | x is D
+      priority 1
+  cheapest(N) "A stopper in {y}, no fit"
+      shows stop(y), z<=2
+  cheapest(x) "No fit, no stopper in {y}"
+      priority -3
 
 # ── They overcalled at the two level or jumped ───────────────────────
 # Rick: over a two-level overcall a new suit is 10+ total points with five
