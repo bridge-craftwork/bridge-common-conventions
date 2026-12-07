@@ -83,9 +83,9 @@ define hedge_weight = unfavourable + imps
 # up): below that the same hand competes at the two level, the rule
 # below that bids it winning on descriptiveness, and the raise to three
 # must not take it.
-define lott_two(x)   = lott_trumps(x) = 8, hcp>=5, hcp+partner.hcp.min<=24
-define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15), hcp>=5, hcp+partner.hcp.min<=24
-define lott_four(x)  = lott_trumps(x) >= 10, hcp>=5, hcp+partner.hcp.min<=24
+define lott_two(x)   = lott_trumps(x) = 8, hcp>=5, hcp+partner.hcp.min<=game_points-1
+define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15), hcp>=5, hcp+partner.hcp.min<=game_points-1
+define lott_four(x)  = lott_trumps(x) >= 10, hcp>=5, hcp+partner.hcp.min<=game_points-1
 # For readers elsewhere, the rules' own conditions (below) as well: they
 # have bid and are still bidding, our side has not bid game, partner has
 # three, and the double's bonus is known either way. The Law's compete
@@ -109,7 +109,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       shows lott_trumps(x) = 8
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)   # known either way: not while the double may be the strong one; not counted once partner has bid the suit (defending)
       when  partner.x>=3
-      shows hcp>=5, hcp+partner.hcp.min<=24          # not clearly our hand (we.hcp.min)
+      shows hcp>=5, hcp+partner.hcp.min<=game_points-1          # not clearly our hand (we.hcp.min)
       when  they_compete                             # the weak raise to two only against a bid (2026-10-02)
       sets  ask=signoff
       priority -4
@@ -117,7 +117,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       shows lott_trumps(x) = 9
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
-      shows hcp>=5, hcp+partner.hcp.min<=24
+      shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
   # Nine trumps in a major at the three level: hedge only when both
@@ -130,13 +130,13 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15   # two of the suit gone: 3C is 15
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
-      shows hcp>=5, hcp+partner.hcp.min<=24
+      shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
   4x  "Competes: to play"
       shows lott_trumps(x) >= 10
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
-      shows hcp>=5, hcp+partner.hcp.min<=24
+      shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
