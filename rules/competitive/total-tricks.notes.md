@@ -440,3 +440,11 @@ Measured (rbb 374ba1b, one binary; base bottom-review ca69937):
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1, the Law's competes read as constructive raises), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above; measured on 100,000 random deals, the 342 scenarios and the BEN match.
 - The hedge rule's rank (2026-12-06): the rank encoding from `rbb bid terms`; the intent from Rick's ruling of 2026-11-28 and the rule's own comment; measured on 100,000 random deals, the 342 scenarios and the BEN match.
 - Read as opener's game (2026-12-06): the same readings check and Rick's approval (BIDDING-MODEL 3.6: the Law's competes are normal bidding, so readers admit them); measured on 100,000 random deals, the 342 scenarios and the BEN match, with the held-out variants' figures.
+
+## The cap reads game_points (2026-12-06)
+
+The "not clearly our hand" cap on the LoTT bids, `hcp+partner.hcp.min<=24`,
+now reads `game_points-1` (the g24 follow-up the coordinator listed): the
+same where game is 25 (matchpoints, IMPs not vulnerable); at IMPs
+vulnerable, where game is 24, the cap falls to 23. Measured in the PR
+(tuning-14-g24-literals).

@@ -826,6 +826,13 @@ bids 3NT vulnerable over 1NT. The notrump rebid counts
 partner.hcp.min`. Whether 24 with length points is too low a game (24
 HCP flat is what Rick named) is for the live sims; not changed here.
 
+**Ruled (Rick, 2026-12-07): keep total points** for now, as a short-term
+answer. Simulation should settle it, and a game valuation primitive
+(Phase C) should improve the count later. His examples of what a flat
+length count gets wrong: a suit like 65432 may not earn its length
+points, and 9s and 8s together with higher cards may be worth something.
+(Not ruled: the 8-point vulnerable 2NT invitation is unchanged meanwhile.)
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
@@ -884,4 +891,5 @@ HCP flat is what Rick named) is for the live sims; not changed here.
 
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- **Rick, 2026-12-07**: keep total points for the game bands, short term; simulation and a Phase C valuation primitive to settle it (relayed by the measurement session).
 - **Rick, 2026-12-06**: game at 24 vulnerable at IMPs (quoted in "Game at 24 vulnerable at IMPs"); measured in rusty-bidding-bot docs/reviews/2026-12-06-game-thresholds-ab.md (100k random deals at IMPs, the BEN check, real-play rescoring).
