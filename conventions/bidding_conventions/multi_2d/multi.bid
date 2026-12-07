@@ -104,8 +104,8 @@ after 2D (P) 2N (P) 3C (P) 3H (P) | 2D (P) 2N (P) 3D (P) 3S (P)
 
 # ── Opener answers 2NT ───────────────────────────────────────────────
 when asked multi
-  3C  "Maximum with hearts: 8-10"   shows H=6, hcp>=t_maximum_hcp_min   artificial
-  3D  "Maximum with spades: 8-10"   shows S=6, hcp>=t_maximum_hcp_min   artificial
+  3C  "Maximum with hearts: {t_maximum_hcp_min}-10"   shows H=6, hcp>=t_maximum_hcp_min   artificial
+  3D  "Maximum with spades: {t_maximum_hcp_min}-10"   shows S=6, hcp>=t_maximum_hcp_min   artificial
   3H  "Minimum with hearts"          shows H=6, hcp<=t_maximum_hcp_min-1
   3S  "Minimum with spades"          shows S=6, hcp<=t_maximum_hcp_min-1
 

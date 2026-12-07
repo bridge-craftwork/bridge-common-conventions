@@ -31,10 +31,10 @@ module polish-two-suiters "Polish two-suiters: 2♥ and 2♠"
 
 # ── The openings ─────────────────────────────────────────────────────
 when opening, seat<=3
-  2H  "Polish: five hearts and another five-card suit, 5-11"   alert
+  2H  "Polish: five hearts and another five-card suit, {t_open_2h_hcp_min}-{t_open_2h_hcp_max}"   alert
       shows H>=5, S>=5 | D>=5 | C>=5, hcp=t_open_2h_hcp_min..t_open_2h_hcp_max
       priority 1
-  2S  "Polish: five spades and a five-card minor, 5-11"   alert
+  2S  "Polish: five spades and a five-card minor, {t_open_2s_hcp_min}-{t_open_2s_hcp_max}"   alert
       shows S>=5, H<=4, D>=5 | C>=5, hcp=t_open_2s_hcp_min..t_open_2s_hcp_max
       priority 1
 

@@ -239,11 +239,13 @@
 "second_call.band.suit_points_min" = { value = 10, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
 "second_call.band.support_points_min" = { value = 11, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
 "second_call.band.total_points_min" = { value = 11, kind = "agreement", desc = "2C: 11+ points, 4+ clubs" }
+"second_call.band_11.hcp_min" = { value = 11, kind = "agreement", desc = "1M-1NT up to 10 HCP and the 1M-3M (hcp_shape) three-card limit raise from 11 (responses.bid)" }
 "second_call.band_13.support_points_min" = { value = 13, kind = "agreement", desc = "3H: Limit raise: 11-12 support points, 3+ hearts" }
 "second_call.heart_fit_weak.points_max" = { value = 13, kind = "agreement", desc = "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
 "second_call.invitational_jump_shift.total_points_min" = { value = 10, kind = "agreement", desc = "3C: Invitational jump shift: 10-12 points, 6+ clubs" }
 "second_call.limit_raise_invitational.hcp_min" = { value = 9, kind = "agreement", desc = "2M: Raise: 3+ {M}" }
 "second_call.limit_raise_invitational.support_points_max" = { value = 13, kind = "agreement", desc = "3M: Limit raise: 3+ {M}, invitational" }
+"second_call.limit_raise_spades_first.hcp_min" = { value = 10, kind = "agreement", desc = "1H-3H limit raise (hcp_shape) with four spades: up to this minus one; from it, 1S first (responses.bid)" }
 "second_call.limit_raise_major.hcp_min" = { value = 10, kind = "agreement", desc = "3m: Limit raise: 10-12 HCP, 5+ {m}, no 4-card major" }
 "second_call.limit_raise_support.support_points_min" = { value = 10, kind = "agreement", desc = "1N: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
 "second_call.major.total_points_max" = { value = 17, kind = "agreement", desc = "3N: 16-17, balanced, no 4-card major" }
@@ -737,6 +739,8 @@
 "strong.open_2c.hcp_min" = { value = 17, kind = "agreement", desc = "2C: Strong 2♣: nine tricks with a major" }
 "strong.rebid.quantitative_invites.hcp_max" = { value = 24, kind = "agreement", desc = "4N: Quantitative: 23-24 balanced, invites 6NT" }
 "strong.rebid.quantitative_invites.hcp_min" = { value = 23, kind = "agreement", desc = "4N: Quantitative: 23-24 balanced, invites 6NT" }
+"strong.rebid.band.hcp_max" = { value = 23, kind = "agreement", desc = "2C-2D-2NT: HCP up to (strong-openings.bid)" }
+"strong.second_call.stopper.hcp_min" = { value = 24, kind = "agreement", desc = "2C (their overcall) P: 3NT from, 2NT up to this minus one (strong-openings.bid)" }
 "strong.second_call.bust_fewer.hcp_max" = { value = 2, kind = "agreement", desc = "2H: Bust: fewer than 3 HCP" }
 "strong.second_call.positive.hcp_min" = { value = 8, kind = "agreement", desc = "2H: Positive: five or more hearts, 8+" }
 "wilkosz.open_2d.hcp_max" = { value = 10, kind = "agreement", desc = "2D: Wilkosz: 5-5 in two suits, one a major, 5-10" }

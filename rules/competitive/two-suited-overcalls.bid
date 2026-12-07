@@ -159,7 +159,7 @@ after (1m) when mich_minors | mich_quasi | mich_all, !ghestem
       alert  artificial
       shows H>=5, S>=5, hcp+length_points>=t_michaels_each_major_points_min, hcp<=t_michaels_minor_hcp_min-1
       when  strength is weak_or_strong, vul
-  2{m} "Michaels: five or more in each major, weak or 16+"
+  2{m} "Michaels: five or more in each major, weak or {t_michaels_minor_weak_hcp_min}+"
       alert  artificial
       shows H>=5, S>=5, hcp>=t_michaels_minor_weak_hcp_min
       when  strength is weak_or_strong
@@ -182,7 +182,7 @@ after (1H) when mich_majors | mich_all, !ghestem
       alert  artificial
       shows S>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_each_major_points_min, hcp<=t_michaels_minor_hcp_min-1
       when  strength is weak_or_strong, vul
-  2H  "Michaels: spades and a minor, five-five, weak or 16+"
+  2H  "Michaels: spades and a minor, five-five, weak or {t_michaels_minor_weak_hcp_min}+"
       alert  artificial
       shows S>=5, C>=5 | D>=5, hcp>=t_michaels_minor_weak_hcp_min
       when  strength is weak_or_strong
@@ -204,7 +204,7 @@ after (1S) when mich_majors | mich_all, !ghestem
       alert  artificial
       shows H>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_each_major_points_min, hcp<=t_michaels_minor_hcp_min-1
       when  strength is weak_or_strong, vul
-  2S  "Michaels: hearts and a minor, five-five, weak or 16+"
+  2S  "Michaels: hearts and a minor, five-five, weak or {t_michaels_minor_weak_hcp_min}+"
       alert  artificial
       shows H>=5, C>=5 | D>=5, hcp>=t_michaels_minor_weak_hcp_min
       when  strength is weak_or_strong
@@ -216,15 +216,15 @@ after (1S) when mich_majors | mich_all, !ghestem
 # From 10 total points, a little lighter than direct: partner, who
 # passed, is marked with some values. Up to 17, as directly.
 after (1m) P (P) when mich_minors | mich_quasi | mich_all, !ghestem
-  2{m} "Michaels: five or more in each major, 10-17"
+  2{m} "Michaels: five or more in each major, {t_michaels_minor_points_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows H>=5, S>=5, hcp+length_points>=t_michaels_minor_points_min, hcp<=t_michaels_minor_hcp_max
 after (1H) P (P) when mich_majors | mich_all, !ghestem
-  2H  "Michaels: five or more spades and a five-card minor, 10-17"
+  2H  "Michaels: five or more spades and a five-card minor, {t_michaels_minor_points_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows S>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_minor_points_min, hcp<=t_michaels_minor_hcp_max
 after (1S) P (P) when mich_majors | mich_all, !ghestem
-  2S  "Michaels: five or more hearts and a five-card minor, 10-17"
+  2S  "Michaels: five or more hearts and a five-card minor, {t_michaels_minor_points_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows H>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_minor_points_min, hcp<=t_michaels_minor_hcp_max
 
@@ -238,15 +238,15 @@ after (1S) P (P) when mich_majors | mich_all, !ghestem
 # range at either card strength (weak_or_strong has no strong rebid
 # here).
 after (1m) P (1N) when mich_minors | mich_quasi | mich_all, !ghestem
-  2{m} "Michaels: five or more in each major, 12-17"
+  2{m} "Michaels: five or more in each major, {t_michaels_minor_hcp_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows H>=5, S>=5, hcp>=t_michaels_minor_hcp_min, hcp<=t_michaels_minor_hcp_max
 after (1H) P (1N) when mich_majors | mich_all, !ghestem
-  2H  "Michaels: five or more spades and a five-card minor, 12-17"
+  2H  "Michaels: five or more spades and a five-card minor, {t_michaels_minor_hcp_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows S>=5, C>=5 | D>=5, hcp>=t_michaels_minor_hcp_min, hcp<=t_michaels_minor_hcp_max
 after (1S) P (1N) when mich_majors | mich_all, !ghestem
-  2S  "Michaels: five or more hearts and a five-card minor, 12-17"
+  2S  "Michaels: five or more hearts and a five-card minor, {t_michaels_minor_hcp_min}-{t_michaels_minor_hcp_max}"
       alert  artificial
       shows H>=5, C>=5 | D>=5, hcp>=t_michaels_minor_hcp_min, hcp<=t_michaels_minor_hcp_max
 
@@ -469,9 +469,9 @@ after michaels_1m 2m (P) | michaels_1m 2m (X) when partner.H>=5, partner.S>=5
   2S  "Preference: spades, at least as many as hearts"
       shows S>=H
       priority -1
-  3H  "Jump preference: invitational, 10-12 with three hearts"
+  3H  "Jump preference: invitational, {t_jump_preference_invitational_hcp_min}-{t_jump_preference_invitational_hcp_max} with three hearts"
       shows H>S, H>=3, hcp>=t_jump_preference_invitational_hcp_min, hcp<=t_jump_preference_invitational_hcp_max
-  3S  "Jump preference: invitational, 10-12 with three spades"
+  3S  "Jump preference: invitational, {t_jump_preference_invitational_hcp_min}-{t_jump_preference_invitational_hcp_max} with three spades"
       shows S>=H, S>=3, hcp>=t_jump_preference_invitational_hcp_min, hcp<=t_jump_preference_invitational_hcp_max
   4H  "Game in hearts: weak with four, or 13-15"
       shows H>S
@@ -479,7 +479,7 @@ after michaels_1m 2m (P) | michaels_1m 2m (X) when partner.H>=5, partner.S>=5
   4S  "Game in spades: weak with four, or 13-15"
       shows S>=H
       shows (S>=4, hcp<=9) | (S>=3, hcp>=13, hcp<=15)
-  3{m} "Cue bid: 16+, game or slam interest"
+  3{m} "Cue bid: {t_cue_bid_slam_hcp_min}+, game or slam interest"
       alert  artificial
       shows hcp>=t_cue_bid_slam_hcp_min
       sets  forcing=round
@@ -537,7 +537,7 @@ after michaels_1h 2H (P) | michaels_1h 2H (X) when partner.S>=5
   3C  "Natural: six or more clubs, to play"
       shows C>=6, S<=2, hcp<=12
       when  mich_adv is ask_2nt
-  2N  "Asks for your minor: 10+, at most two spades"
+  2N  "Asks for your minor: {t_jump_preference_invitational_hcp_min}+, at most two spades"
       alert  artificial
       shows S<=2, hcp>=t_jump_preference_invitational_hcp_min
       sets  forcing=round
@@ -550,11 +550,11 @@ after michaels_1h 2H (P) | michaels_1h 2H (X) when partner.S>=5
       priority -1
   3D  "Natural: six or more diamonds, to play"
       shows D>=6, S<=2, hcp<=12
-  3S  "Jump preference: invitational, 10-12 with three spades"
+  3S  "Jump preference: invitational, {t_jump_preference_invitational_hcp_min}-{t_jump_preference_invitational_hcp_max} with three spades"
       shows S>=3, hcp>=t_jump_preference_invitational_hcp_min, hcp<=t_jump_preference_invitational_hcp_max
   4S  "Game in spades: weak with four, or 13-15"
       shows (S>=4, hcp<=9) | (S>=3, hcp>=13, hcp<=15)
-  3H  "Cue bid: a strong spade raise, 16+, game or slam interest"
+  3H  "Cue bid: a strong spade raise, {t_cue_bid_slam_hcp_min}+, game or slam interest"
       alert  artificial
       shows S>=3, hcp>=t_cue_bid_slam_hcp_min
       sets  forcing=round
@@ -578,7 +578,7 @@ after michaels_1s 2S (P) | michaels_1s 2S (X) when partner.H>=5
   3C  "Natural: six or more clubs, to play"
       shows C>=6, H<=2, hcp<=12
       when  mich_adv is ask_2nt
-  2N  "Asks for your minor: 10+, at most two hearts"
+  2N  "Asks for your minor: {t_jump_preference_invitational_hcp_min}+, at most two hearts"
       alert  artificial
       shows H<=2, hcp>=t_jump_preference_invitational_hcp_min
       sets  forcing=round
@@ -593,7 +593,7 @@ after michaels_1s 2S (P) | michaels_1s 2S (X) when partner.H>=5
       shows D>=6, H<=2, hcp<=12
   4H  "Game in hearts: weak with four, or 13-15"
       shows (H>=4, hcp<=9) | (H>=3, hcp>=13, hcp<=15)
-  3S  "Cue bid: a heart raise, 12+, game interest"
+  3S  "Cue bid: a heart raise, {t_cue_bid_heart_hcp_min}+, game interest"
       alert  artificial
       shows H>=3, hcp>=t_cue_bid_heart_hcp_min
       sets  forcing=round
@@ -659,7 +659,7 @@ after michaels_1maj 2M (*) 2N (*) when they.bid
 # same calls compete; a pass is the weak hand's.
 after michaels_1maj 2M (*) 2N (*) 3m (*) | michaels_1maj 2M (*) 2N (*) 4m (*)
   P    "To play in partner's minor"                        priority -1
-  4{m} "Invites game in partner's minor: 10-12, three-card support"
+  4{m} "Invites game in partner's minor: {t_invites_partner_s_hcp_min}-12, three-card support"
       shows hcp>=t_invites_partner_s_hcp_min, hcp<=t_maximum_my_minor_hcp_min-1, m>=3
       when  m<=3 | hcp<=11
   3N   "Game: 13+, {M} held"                               shows hcp>=13, stop(M)
@@ -690,12 +690,12 @@ after (1M) 2N (P) | (1M) 2N (X) when partner.C>=5, partner.D>=5
       priority -1
   3D  "Preference: diamonds, at least as many as clubs"   shows D>=C
       priority -1
-  4C  "Preemptive: four or more clubs, up to 8"   shows C>=4, C>D, hcp<=t_preemptive_hcp_max
-  4D  "Preemptive: four or more diamonds, up to 8"   shows D>=4, D>=C, hcp<=t_preemptive_hcp_max
+  4C  "Preemptive: four or more clubs, up to {t_preemptive_hcp_max}"   shows C>=4, C>D, hcp<=t_preemptive_hcp_max
+  4D  "Preemptive: four or more diamonds, up to {t_preemptive_hcp_max}"   shows D>=4, D>=C, hcp<=t_preemptive_hcp_max
   5C  "Game in clubs: 12+ with four-card support"   shows C>=4, C>D, hcp>=12
   5D  "Game in diamonds: 12+ with four-card support"   shows D>=4, D>=C, hcp>=12
   3N  "To play: 13+, both majors held"   shows hcp>=13, stop(H), stop(S)
-  3{M} "Cue bid: 16+, game or slam interest"
+  3{M} "Cue bid: {t_cue_bid_slam_hcp_min_2}+, game or slam interest"
       alert  artificial
       shows hcp>=t_cue_bid_slam_hcp_min_2
       sets  forcing=round
@@ -704,12 +704,12 @@ after (1C) 2N (P) | (1C) 2N (X) when partner.D>=5, partner.H>=5
       priority -1
   3H  "Preference: hearts, at least as many as diamonds"   shows H>=D
       priority -1
-  4D  "Preemptive: four or more diamonds, up to 8"   shows D>=4, D>H, hcp<=t_preemptive_hcp_max
-  4H  "Game in hearts: weak with four, or 12-15"
+  4D  "Preemptive: four or more diamonds, up to {t_preemptive_hcp_max}"   shows D>=4, D>H, hcp<=t_preemptive_hcp_max
+  4H  "Game in hearts: weak with four, or {t_natural_hcp_min}-15"
       shows H>=D
       shows (H>=4, hcp<=t_preemptive_hcp_max) | (H>=3, hcp>=t_natural_hcp_min, hcp<=t_cue_bid_slam_hcp_min_2-1)
   3N  "To play: 13+, clubs and spades held"   shows hcp>=13, stop(C), stop(S)
-  3C  "Cue bid: 16+, game or slam interest"
+  3C  "Cue bid: {t_cue_bid_slam_hcp_min_2}+, game or slam interest"
       alert  artificial
       shows hcp>=t_cue_bid_slam_hcp_min_2
       sets  forcing=round
@@ -718,12 +718,12 @@ after (1D) 2N (P) | (1D) 2N (X) when partner.C>=5, partner.H>=5
       priority -1
   3H  "Preference: hearts, at least as many as clubs"   shows H>=C
       priority -1
-  4C  "Preemptive: four or more clubs, up to 8"   shows C>=4, C>H, hcp<=t_preemptive_hcp_max
-  4H  "Game in hearts: weak with four, or 12-15"
+  4C  "Preemptive: four or more clubs, up to {t_preemptive_hcp_max}"   shows C>=4, C>H, hcp<=t_preemptive_hcp_max
+  4H  "Game in hearts: weak with four, or {t_natural_hcp_min}-15"
       shows H>=C
       shows (H>=4, hcp<=t_preemptive_hcp_max) | (H>=3, hcp>=t_natural_hcp_min, hcp<=t_cue_bid_slam_hcp_min_2-1)
   3N  "To play: 13+, diamonds and spades held"   shows hcp>=13, stop(D), stop(S)
-  3D  "Cue bid: 16+, game or slam interest"
+  3D  "Cue bid: {t_cue_bid_slam_hcp_min_2}+, game or slam interest"
       alert  artificial
       shows hcp>=t_cue_bid_slam_hcp_min_2
       sets  forcing=round
@@ -831,12 +831,12 @@ after 1H (2H) when rho.S>=5
       shows H>=3, hcp+length_points>=6, hcp+length_points<=9
   4H  "Preemptive raise: four or more hearts, under 10"
       shows H>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
-  2N  "11-12, spades held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(S), H<=2
+  2N  "{t_invitational_hcp_min}-12, spades held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(S), H<=2
   3N  "13+, spades held, no fit"      shows hcp>=13, stop(S), H<=2
-  3C  "Natural: five or more clubs, 12+, forcing"
+  3C  "Natural: five or more clubs, {t_natural_hcp_min}+, forcing"
       shows C>=5, H<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
-  3D  "Natural: five or more diamonds, 12+, forcing"
+  3D  "Natural: five or more diamonds, {t_natural_hcp_min}+, forcing"
       shows D>=5, H<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
   P   "Nothing to say over their Michaels"  priority -10
@@ -850,12 +850,12 @@ after 1S (2S) when rho.H>=5
       shows S>=3, hcp+length_points>=6, hcp+length_points<=9
   4S  "Preemptive raise: four or more spades, under 10"
       shows S>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
-  2N  "11-12, hearts held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), S<=2
+  2N  "{t_invitational_hcp_min}-12, hearts held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), S<=2
   3N  "13+, hearts held, no fit"      shows hcp>=13, stop(H), S<=2
-  3C  "Natural: five or more clubs, 12+, forcing"
+  3C  "Natural: five or more clubs, {t_natural_hcp_min}+, forcing"
       shows C>=5, S<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
-  3D  "Natural: five or more diamonds, 12+, forcing"
+  3D  "Natural: five or more diamonds, {t_natural_hcp_min}+, forcing"
       shows D>=5, S<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
   P   "Nothing to say over their Michaels"  priority -10
@@ -867,10 +867,10 @@ after 1m (2m) when rho.H>=5, rho.S>=5
       priority 1
   3{m} "Competitive raise: 6-9, four or more {m}"
       shows m>=4, hcp+length_points>=6, hcp+length_points<=9
-  2D  "Natural: five or more diamonds, 8+"
+  2D  "Natural: five or more diamonds, {t_natural_8_points_min}+"
       shows D>=5, hcp+length_points>=t_natural_8_points_min
       when  m is C
-  3C  "Natural: five or more clubs, 10+"
+  3C  "Natural: five or more clubs, {t_cue_bid_limit_points_min}+"
       shows C>=5, hcp+length_points>=t_cue_bid_limit_points_min
       when  m is D
   # The cue bid in their higher major: a good hand in the other minor,
@@ -878,19 +878,19 @@ after 1m (2m) when rho.H>=5, rho.S>=5
   # suit", 5+ in the other minor, 10+ total points; Brill's 1Mi-2Mi
   # responses bid it; call grid, 2026-12-02). We keep it for 12+, so
   # the natural call stays the constructive one below that.
-  2S  "Cue bid: five or more diamonds, 12+, forcing"
+  2S  "Cue bid: five or more diamonds, {t_cue_bid_points_min}+, forcing"
       alert  artificial
       shows D>=5, hcp+length_points>=t_cue_bid_points_min
       when  m is C
       sets  forcing=round
       priority 1
-  2S  "Cue bid: five or more clubs, 12+, forcing"
+  2S  "Cue bid: five or more clubs, {t_cue_bid_points_min}+, forcing"
       alert  artificial
       shows C>=5, hcp+length_points>=t_cue_bid_points_min
       when  m is D
       sets  forcing=round
       priority 1
-  2N  "11-12, both majors held"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), stop(S)
+  2N  "{t_invitational_hcp_min}-12, both majors held"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), stop(S)
   3N  "13+, both majors held"      shows hcp>=13, stop(H), stop(S)
   P   "Nothing to say over their Michaels"  priority -10
 
@@ -923,7 +923,7 @@ after 1M (2N) when rho.C>=5, rho.D>=5, !uvu
       alert  artificial
       shows hcp>=t_cue_bid_force_hcp_min, M<=2
       sets  forcing=game
-  3S  "Natural: five or more spades, 12+, forcing"
+  3S  "Natural: five or more spades, {t_natural_hcp_min}+, forcing"
       shows S>=5, H<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
       when  M is H
@@ -937,7 +937,7 @@ after 1M (2N) when rho.C>=5, rho.D>=5, uvu
       alert  artificial
       shows hcp>=t_cue_bid_force_hcp_min, M<=2, S>=5 | M is S, H>=5 | M is H
       sets  forcing=game
-  3S  "Natural: five or more spades, 7-10"
+  3S  "Natural: five or more spades, {t_natural_points_min}-10"
       shows S>=5, H<=2, hcp+length_points>=t_natural_points_min, hcp+length_points<=t_cue_bid_limit_11_points_min-1
       when  M is H
 
@@ -950,7 +950,7 @@ after 1C (2N) when rho.D>=5, rho.H>=5
       priority 1
   3C  "Competitive raise: 6-9, five or more clubs"
       shows C>=5, hcp+length_points>=6, hcp+length_points<=9
-  3S  "Natural: five or more spades, 10+, forcing"
+  3S  "Natural: five or more spades, {t_cue_bid_limit_points_min}+, forcing"
       shows S>=5, hcp+length_points>=t_cue_bid_limit_points_min
       sets  forcing=round
   3N  "13+, diamonds and hearts held"   shows hcp>=13, stop(D), stop(H)
@@ -963,7 +963,7 @@ after 1D (2N) when rho.C>=5, rho.H>=5
       priority 1
   3D  "Competitive raise: 6-9, four or more diamonds"
       shows D>=4, hcp+length_points>=6, hcp+length_points<=9
-  3S  "Natural: five or more spades, 10+, forcing"
+  3S  "Natural: five or more spades, {t_cue_bid_limit_points_min}+, forcing"
       shows S>=5, hcp+length_points>=t_cue_bid_limit_points_min
       sets  forcing=round
   3N  "13+, clubs and hearts held"   shows hcp>=13, stop(C), stop(H)
@@ -1089,10 +1089,10 @@ after (1x) 1N (P) | (1x) 1N (X) | (1x) P (1y) 1N (P) | (1x) P (1y) 1N (X) when u
       prefer S + 0
       when  partner.S>=4
       priority 2
-  jump(C) "Invitational: four or more clubs, 11+"      shows C>=4, hcp>=t_invitational_hcp_min   when partner.C>=4   priority 2
-  jump(D) "Invitational: four or more diamonds, 11+"   shows D>=4, hcp>=t_invitational_hcp_min   when partner.D>=4   priority 2
-  jump(H) "Invitational: four or more hearts, 11+"     shows H>=4, hcp>=t_invitational_hcp_min   when partner.H>=4   priority 2
-  jump(S) "Invitational: four or more spades, 11+"     shows S>=4, hcp>=t_invitational_hcp_min   when partner.S>=4   priority 2
+  jump(C) "Invitational: four or more clubs, {t_invitational_hcp_min}+"      shows C>=4, hcp>=t_invitational_hcp_min   when partner.C>=4   priority 2
+  jump(D) "Invitational: four or more diamonds, {t_invitational_hcp_min}+"   shows D>=4, hcp>=t_invitational_hcp_min   when partner.D>=4   priority 2
+  jump(H) "Invitational: four or more hearts, {t_invitational_hcp_min}+"     shows H>=4, hcp>=t_invitational_hcp_min   when partner.H>=4   priority 2
+  jump(S) "Invitational: four or more spades, {t_invitational_hcp_min}+"     shows S>=4, hcp>=t_invitational_hcp_min   when partner.S>=4   priority 2
 
 # ── The Unusual 4NT ──────────────────────────────────────────────────
 # A jump to 4NT over their opening, or over their raise, shows the two
@@ -1533,7 +1533,7 @@ after (1m) when djc_minor is majors
       shows H>=5, S>=5, hcp<=t_jump_cue_bid_hcp_max
       priority 1
 after (1m) when djc_minor is preempt
-  3{m} "Jump cue bid: a preempt in {m}, seven or more, up to 10 HCP"
+  3{m} "Jump cue bid: a preempt in {m}, seven or more, up to {t_jump_cue_bid_hcp_max} HCP"
       alert
       shows m>=7, hcp<=t_jump_cue_bid_hcp_max, quality(m)>=good
       priority 1

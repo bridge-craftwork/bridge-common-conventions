@@ -32,14 +32,14 @@ module vs-multi "Defence to a Multi 2♦"
 
 # ── Direct seat ──────────────────────────────────────────────────────
 after (2D) when maybe rho.H>=6, maybe rho.S>=6, maybe rho.D<=3
-  X   "13-15 balanced, or 16+ any shape"
+  X   "{t_natural_good_overcall_hcp_min}-15 balanced, or {t_shape_hcp_min}+ any shape"
       shows (balanced, hcp=t_natural_good_overcall_hcp_min..t_shape_hcp_min-1) | hcp>=t_shape_hcp_min
       priority 2
   2H  "Natural: five or more hearts, not forcing"   shows H>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
   2S  "Natural: five or more spades, not forcing"   shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  2N  "16-18 balanced"                              shows balanced, hcp=t_shape_hcp_min..t_band_hcp_max
+  2N  "{t_shape_hcp_min}-{t_band_hcp_max} balanced"                              shows balanced, hcp=t_shape_hcp_min..t_band_hcp_max
       priority 3
   3C  "Natural: six or more clubs"                  shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
@@ -54,11 +54,11 @@ after (2D) when maybe rho.H>=6, maybe rho.S>=6, maybe rho.D<=3
 
 # ── Fourth seat, after their pass-or-correct response ────────────────
 after (2D) P (2H) when maybe lho.H>=6, maybe lho.S>=6, maybe lho.D<=3
-  X   "Takeout of hearts: 13+"                       shows H<=2, S>=3, hcp>=t_natural_good_overcall_hcp_min
+  X   "Takeout of hearts: {t_natural_good_overcall_hcp_min}+"                       shows H<=2, S>=3, hcp>=t_natural_good_overcall_hcp_min
       priority 2
   2S  "Natural: five or more spades"                 shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  2N  "15-18 balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
+  2N  "{t_band_hcp_min}-{t_band_hcp_max} balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
       priority 3
   3C  "Natural: six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
@@ -67,9 +67,9 @@ after (2D) P (2H) when maybe lho.H>=6, maybe lho.S>=6, maybe lho.D<=3
   P   "No overcall"
       priority 1
 after (2D) P (2S) when maybe lho.H>=6, maybe lho.S>=6, maybe lho.D<=3
-  X   "Takeout of spades: 13+"                       shows S<=2, H>=3, hcp>=t_natural_good_overcall_hcp_min
+  X   "Takeout of spades: {t_natural_good_overcall_hcp_min}+"                       shows S<=2, H>=3, hcp>=t_natural_good_overcall_hcp_min
       priority 2
-  2N  "15-18 balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
+  2N  "{t_band_hcp_min}-{t_band_hcp_max} balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
       priority 3
   3C  "Natural: six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2

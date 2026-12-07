@@ -162,9 +162,9 @@ when opening
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
 when opening, seat=3, light3, mj34<=4
-  1S  "Major opening: {mj34}+ good spades, 10-11 HCP"
+  1S  "Major opening: {mj34}+ good spades, {t_open_1s_hcp_min}-{t_open_1s_hcp_max} HCP"
       shows S>=mj34, hcp=t_open_1s_hcp_min..t_open_1s_hcp_max, quality(S)>=good
-  1H  "Major opening: {mj34}+ good hearts, 10-11 HCP"
+  1H  "Major opening: {mj34}+ good hearts, {t_open_1h_hcp_min}-{t_open_1h_hcp_max} HCP"
       shows H>=mj34, hcp=t_open_1h_hcp_min..t_open_1h_hcp_max, quality(H)>=good, S<=3
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"

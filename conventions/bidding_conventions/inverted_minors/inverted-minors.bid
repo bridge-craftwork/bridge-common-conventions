@@ -33,18 +33,18 @@ module inverted-minors "Inverted minor raises"
   param  t_weak_raise_major_hcp_min = tuning.responses.inverted_minors.second_call.weak_raise_major.hcp_min   # 5
 
 after 1m (P)
-  2m  "Inverted raise: 10+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=t_inverted_raise_major_hcp_min, H<=3, S<=3
+  2m  "Inverted raise: {t_inverted_raise_major_hcp_min}+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=t_inverted_raise_major_hcp_min, H<=3, S<=3
       sets  forcing=round, trump=m
-  3m  "Weak raise: 5-9, 5+ {m}, no 4-card major"  shows m>=5, hcp=t_weak_raise_major_hcp_min..t_inverted_raise_major_hcp_min-1, H<=3, S<=3
+  3m  "Weak raise: {t_weak_raise_major_hcp_min}-9, 5+ {m}, no 4-card major"  shows m>=5, hcp=t_weak_raise_major_hcp_min..t_inverted_raise_major_hcp_min-1, H<=3, S<=3
       sets  trump=m
 
 # Opener over the weak raise (5-9): game needs about 18 (rebids.bid's
 # 14+ is for the limit raise without inverted minors; conv-ab 2026-10-07
 # found 14-counts bidding 3NT opposite 5-9).
 after 1m (P) 3m (P)
-  3N  "Game opposite the weak raise: 18+, balanced"   shows hcp>=t_opposite_weak_raise_hcp_min, balanced | semibalanced
+  3N  "Game opposite the weak raise: {t_opposite_weak_raise_hcp_min}+, balanced"   shows hcp>=t_opposite_weak_raise_hcp_min, balanced | semibalanced
       priority 1
-  5m  "Game opposite the weak raise: 18+, unbalanced"  shows hcp>=t_opposite_weak_raise_hcp_min
+  5m  "Game opposite the weak raise: {t_opposite_weak_raise_hcp_min}+, unbalanced"  shows hcp>=t_opposite_weak_raise_hcp_min
       priority 1
   P   "No game opposite the weak raise"              shows hcp<=17
       priority 1
@@ -52,7 +52,7 @@ after 1m (P) 3m (P)
 # ── 1C-2C ─────────────────────────────────────────────────────────
 after 1C (P) 2C (P)
   2N  "12-14 balanced"                        shows balanced, hcp<=t_extras_shape_heart_hcp_min-1
-  3N  "18-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
+  3N  "{t_opposite_weak_raise_hcp_min}-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
   3C  "Minimum, unbalanced"                   shows !balanced, hcp<=t_extras_shape_heart_hcp_min-1
   2D  "Extras or shape, a diamond stopper"    shows stop(D), hcp>=t_extras_shape_heart_hcp_min | !balanced
       priority -1
@@ -110,7 +110,7 @@ after 1C (P) 2C (P) 3S (P)
 # ── 1D-2D ─────────────────────────────────────────────────────────
 after 1D (P) 2D (P)
   2N  "12-14 balanced"                        shows balanced, hcp<=t_extras_shape_heart_hcp_min-1
-  3N  "18-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
+  3N  "{t_opposite_weak_raise_hcp_min}-19 balanced"                        shows balanced, hcp>=t_opposite_weak_raise_hcp_min
   3D  "Minimum, unbalanced"                   shows !balanced, hcp<=t_extras_shape_heart_hcp_min-1
   2H  "Extras or shape, a heart stopper"      shows stop(H), hcp>=t_extras_shape_heart_hcp_min | !balanced
       priority -1

@@ -64,14 +64,14 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
       sets  forcing=round, ask=limit_raise(M)
       when  jordan3
       priority 2
-  3{M} "Preemptive raise: four or more {M}, up to 7"
+  3{M} "Preemptive raise: four or more {M}, up to {t_preemptive_raise_support_points_max}"
       shows M>=4, tp(M)<=t_preemptive_raise_support_points_max
       when  !bromad
       priority 1
 
 # ── BROMAD ───────────────────────────────────────────────────────────
 after 1M (X) when bromad, !tfr, !passed_hand | !drury_comp | !(drury | rdrury)
-  2C  "BROMAD: constructive raise, three {M}, 7-9"
+  2C  "BROMAD: constructive raise, three {M}, {t_bromad_constructive_raise_support_points_min}-9"
       alert  artificial
       shows M=3, tp(M)>=t_bromad_constructive_raise_support_points_min, tp(M)<=t_bromad_limit_raise_support_points_min-1
       priority 2
@@ -80,7 +80,7 @@ after 1M (X) when bromad, !tfr, !passed_hand | !drury_comp | !(drury | rdrury)
       shows M=3, tp(M)>=t_bromad_limit_raise_support_points_min
       sets  forcing=round, ask=limit_raise(M)
       priority 2
-  3C  "BROMAD: constructive raise, four or more {M}, 7-9"
+  3C  "BROMAD: constructive raise, four or more {M}, {t_bromad_constructive_raise_support_points_min}-9"
       alert  artificial
       shows M>=4, tp(M)>=t_bromad_constructive_raise_support_points_min, tp(M)<=t_bromad_limit_raise_support_points_min-1
       priority 2
@@ -108,7 +108,7 @@ after 1M (X) when bromad, !jordan, !tfr
 # a 5-3-3-2 hand counts the same either way).
 after 1M (X) 2C (P) | 1M (X) 2C (XX) when bromad
   4{M} "Game: 17+"     shows hcp+length_points>=17
-  3{M} "Invites game: 15-16"                           shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
+  3{M} "Invites game: {t_invites_points_min}-{t_invites_points_max}"                           shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
   2{M} "Minimum: nothing more"                         priority -1
 after 1M (X) 3C (P) | 1M (X) 3C (XX) when bromad
   4{M} "Game: 15+"   shows hcp+length_points>=15

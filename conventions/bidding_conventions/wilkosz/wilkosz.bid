@@ -35,14 +35,14 @@ define wilkosz_shape = (H>=5, S>=5) | (H>=5, C>=5) | (H>=5, D>=5) | (S>=5, C>=5)
 
 # ── The opening ──────────────────────────────────────────────────────
 when opening, seat<=3
-  2D  "Wilkosz: 5-5 in two suits, one a major, 5-10"   alert
+  2D  "Wilkosz: {t_open_2d_hcp_min}-5 in two suits, one a major, {t_open_2d_hcp_min}-{t_open_2d_hcp_max}"   alert
       shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, wilkosz_shape
       artificial
       priority 1
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
-  2N  "Asks for the suits: 14+"   alert
+  2N  "Asks for the suits: {t_asks_suits_hcp_min}+"   alert
       shows hcp>=t_asks_suits_hcp_min
       sets  forcing=game, ask=wilkosz
       artificial

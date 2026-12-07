@@ -22,25 +22,25 @@ module snapdragon "Snapdragon doubles"
   param  t_snapdragon_tolerance_hcp_min = tuning.doubles.snapdragon.second_call.snapdragon_tolerance.hcp_min   # 8
 
 after (1x) 1y (1z) | (1x) 1y (2z) | (1x) 2y (2z) | (1x) 2y (3z) when y is not x, z is not x, z is not y
-  X   "Snapdragon: five or more clubs, tolerance for {y}, 8+"
+  X   "Snapdragon: five or more clubs, tolerance for {y}, {t_snapdragon_tolerance_hcp_min}+"
       alert
       shows C>=5, y>=2, hcp>=t_snapdragon_tolerance_hcp_min
       when  x is not C, y is not C, z is not C
       sets  forcing=round
       priority 1
-  X   "Snapdragon: five or more diamonds, tolerance for {y}, 8+"
+  X   "Snapdragon: five or more diamonds, tolerance for {y}, {t_snapdragon_tolerance_hcp_min}+"
       alert
       shows D>=5, y>=2, hcp>=t_snapdragon_tolerance_hcp_min
       when  x is not D, y is not D, z is not D
       sets  forcing=round
       priority 1
-  X   "Snapdragon: five or more hearts, tolerance for {y}, 8+"
+  X   "Snapdragon: five or more hearts, tolerance for {y}, {t_snapdragon_tolerance_hcp_min}+"
       alert
       shows H>=5, y>=2, hcp>=t_snapdragon_tolerance_hcp_min
       when  x is not H, y is not H, z is not H
       sets  forcing=round
       priority 1
-  X   "Snapdragon: five or more spades, tolerance for {y}, 8+"
+  X   "Snapdragon: five or more spades, tolerance for {y}, {t_snapdragon_tolerance_hcp_min}+"
       alert
       shows S>=5, y>=2, hcp>=t_snapdragon_tolerance_hcp_min
       when  x is not S, y is not S, z is not S
@@ -51,10 +51,10 @@ after (1x) 1y (1z) | (1x) 1y (2z) | (1x) 2y (2z) | (1x) 2y (3z) when y is not x,
 # without it the overcaller passed and the redouble was left to play,
 # 1♥XX made with overtricks on 30-odd boards).
 after (1x) 1y (1z) X (P) | (1x) 1y (2z) X (P) | (1x) 2y (2z) X (P) | (1x) 2y (3z) X (P) | (1x) 1y (1z) X (XX) | (1x) 1y (2z) X (XX) | (1x) 2y (2z) X (XX) | (1x) 2y (3z) X (XX) when y is not x, z is not x, z is not y
-  jump(C) "Fit for clubs and 15+"        shows C>=3, hcp+length_points>=t_fit_points_min   when partner.C>=5   priority 3
-  jump(D) "Fit for diamonds and 15+"     shows D>=3, hcp+length_points>=t_fit_points_min   when partner.D>=5   priority 3
-  jump(H) "Fit for hearts and 15+"       shows H>=3, hcp+length_points>=t_fit_points_min   when partner.H>=5   priority 3
-  jump(S) "Fit for spades and 15+"       shows S>=3, hcp+length_points>=t_fit_points_min   when partner.S>=5   priority 3
+  jump(C) "Fit for clubs and {t_fit_points_min}+"        shows C>=3, hcp+length_points>=t_fit_points_min   when partner.C>=5   priority 3
+  jump(D) "Fit for diamonds and {t_fit_points_min}+"     shows D>=3, hcp+length_points>=t_fit_points_min   when partner.D>=5   priority 3
+  jump(H) "Fit for hearts and {t_fit_points_min}+"       shows H>=3, hcp+length_points>=t_fit_points_min   when partner.H>=5   priority 3
+  jump(S) "Fit for spades and {t_fit_points_min}+"       shows S>=3, hcp+length_points>=t_fit_points_min   when partner.S>=5   priority 3
   cheapest(C) "Three or more clubs"      shows C>=3                          when partner.C>=5   priority 2
   cheapest(D) "Three or more diamonds"   shows D>=3                          when partner.D>=5   priority 2
   cheapest(H) "Three or more hearts"     shows H>=3                          when partner.H>=5   priority 2

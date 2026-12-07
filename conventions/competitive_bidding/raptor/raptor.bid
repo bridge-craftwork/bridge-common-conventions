@@ -53,7 +53,7 @@ after (1x)
 # ── Advancer ─────────────────────────────────────────────────────────
 # Over a minor: partner's minor is known, the major is not.
 after (1m) 1N (P) | (1m) 1N (X)
-  cheapest(m) "Cue bid: 11+, asks for partner's major"
+  cheapest(m) "Cue bid: {t_cue_bid_asks_points_min}+, asks for partner's major"
       alert  artificial
       shows hcp+length_points>=t_cue_bid_asks_points_min
       sets  forcing=round, ask=raptor_major
@@ -70,18 +70,18 @@ after (1m) 1N (P) | (1m) 1N (X)
   2C  "To play: clubs"
       when  partner.C>=5
       priority 1
-  3D  "Invitational in diamonds: four or more, 9-10"
+  3D  "Invitational in diamonds: four or more, {t_invitational_points_min}-10"
       shows D>=4, hcp+length_points>=t_invitational_points_min
       when  partner.D>=5
       priority 2
-  3C  "Invitational in clubs: four or more, 9-10"
+  3C  "Invitational in clubs: four or more, {t_invitational_points_min}-10"
       shows C>=4, hcp+length_points>=t_invitational_points_min
       when  partner.C>=5
       priority 2
 
 # Over a major: partner's major is known, the minor is not.
 after (1M) 1N (P) | (1M) 1N (X)
-  cheapest(M) "Cue bid: 11+, asks for partner's minor"
+  cheapest(M) "Cue bid: {t_cue_bid_asks_points_min}+, asks for partner's minor"
       alert  artificial
       shows hcp+length_points>=t_cue_bid_asks_points_min
       sets  forcing=round, ask=raptor_minor
@@ -94,7 +94,7 @@ after (1M) 1N (P) | (1M) 1N (X)
       shows H>=3, hcp+length_points<=10
       when  partner.H>=4
       priority 3
-  3S  "Invitational: four or more spades, 9-10"
+  3S  "Invitational: four or more spades, {t_invitational_points_min}-10"
       shows S>=4, hcp+length_points>=t_invitational_points_min
       when  partner.S>=4
       priority 3

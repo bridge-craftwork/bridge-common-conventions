@@ -42,21 +42,21 @@ define gazzilli_strong(M) = hcp>=16, !(balanced, hcp=18..19), !(M>=6, hcp<=18)
 
 # ── Opener ───────────────────────────────────────────────────────────
 after 1M (P) 1N (P)
-  2C  "Gazzilli: 11-15 with four or more clubs, or any 16+"  alert
+  2C  "Gazzilli: 11-{t_gazzilli_hcp_max} with four or more clubs, or any 16+"  alert
       shows gazzilli_strong(M) | (hcp<=t_gazzilli_hcp_max, C>=4)
       sets  forcing=round, ask=gazzilli(M)
       artificial
       priority 2                       # ahead of the natural rebids (rebids.bid)
-  3x  "Five-five, 13-15: {M} and {x}"
+  3x  "Five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}: {M} and {x}"
       shows M>=5, x>=5, hcp=t_band_hcp_min..t_gazzilli_hcp_max
       when  x is not M, M is S | x is not S
       priority 3                       # the jump in a new suit (PBS Gazzilli; Todd)
 after 1H (P) 1S (P)
-  3x  "Five-five, 13-15: hearts and {x}"
+  3x  "Five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}: hearts and {x}"
       shows H>=5, x>=5, hcp=t_band_hcp_min..t_gazzilli_hcp_max, S<=3
       when  x is C | x is D
       priority 3
-  2C  "Gazzilli: 11-15 with four or more clubs, or any 16+"  alert
+  2C  "Gazzilli: 11-{t_gazzilli_hcp_max} with four or more clubs, or any 16+"  alert
       shows gazzilli_strong(H) | (hcp<=t_gazzilli_hcp_max, C>=4), S<=3
       sets  forcing=round, ask=gazzilli(H)
       artificial
@@ -64,25 +64,25 @@ after 1H (P) 1S (P)
 
 # Responder after the 5-5 jump (13-15, not forcing).
 after 1M (P) 1N (P) 3x (P) when x is not M, M is S | x is not S
-  4M  "Game in {M}: two or more and 9+"
+  4M  "Game in {M}: two or more and {t_band_total_points_min}+"
       shows M>=2, points>=t_band_total_points_min
       priority 3
   3M  "Preference for {M}"
       shows M>=2
       priority 2
-  3N  "No fit for {M}, 10+"
+  3N  "No fit for {M}, {t_fit_total_points_min}+"
       shows points>=t_fit_total_points_min
       priority 2
   P   "Weak: plays {x}"
       priority 1
 after 1H (P) 1S (P) 3x (P) when x is C | x is D
-  4H  "Game in hearts: two or more and 9+"
+  4H  "Game in hearts: two or more and {t_band_total_points_min}+"
       shows H>=2, points>=t_band_total_points_min
       priority 3
   3H  "Preference for hearts"
       shows H>=2
       priority 2
-  3N  "No fit for hearts, 10+"
+  3N  "No fit for hearts, {t_fit_total_points_min}+"
       shows points>=t_fit_total_points_min
       priority 2
   P   "Weak: plays {x}"
@@ -97,7 +97,7 @@ after 1H (P) 1S (P) 3x (P) 3H (P) | 1H (P) 1S (P) 3x (P) 3N (P) when x is C | x 
 
 # ── Responder after 2♣ ───────────────────────────────────────────────
 when asked gazzilli(M), rho.last=P, partner.last=2C
-  2D  "Gazzilli: 8+, asks"  alert
+  2D  "Gazzilli: {t_gazzilli_asks_hcp_min}+, asks"  alert
       shows hcp>=t_gazzilli_asks_hcp_min
       sets  forcing=round
       artificial
@@ -128,57 +128,57 @@ when answered gazzilli(M), rho.last=P, partner.last=2D
   2M  "Gazzilli: the natural minimum, four or more clubs"
       shows hcp<=t_gazzilli_hcp_min-1
       priority 3                       # ahead of opener's natural rebids
-  2N  "Gazzilli: 16-17, balanced"
+  2N  "Gazzilli: {t_gazzilli_hcp_min}-17, balanced"
       shows hcp=t_gazzilli_hcp_min..t_define_gazzilli_strong_hcp_min-1, balanced
       priority 3
-  3N  "Gazzilli: 20-21, balanced"
+  3N  "Gazzilli: {t_gazzilli_20_hcp_min}-21, balanced"
       shows hcp>=t_gazzilli_20_hcp_min, balanced
       priority 3
-  3M  "Gazzilli: 16+, six or more {M}"
+  3M  "Gazzilli: {t_gazzilli_hcp_min}+, six or more {M}"
       shows hcp>=t_gazzilli_hcp_min, M>=6
       sets  forcing=game
       priority 3
-  3C  "Gazzilli: 16+, four or more clubs"
+  3C  "Gazzilli: {t_gazzilli_hcp_min}+, four or more clubs"
       shows hcp>=t_gazzilli_hcp_min, C>=4, C>=D, M<=6
       sets  forcing=game
       priority 3
-  3D  "Gazzilli: 16+, four or more diamonds"
+  3D  "Gazzilli: {t_gazzilli_hcp_min}+, four or more diamonds"
       shows hcp>=t_gazzilli_hcp_min, D>=4, D>C, M<=6
       sets  forcing=game
       priority 3
-  3H  "Gazzilli: 16+, four or more hearts"
+  3H  "Gazzilli: {t_gazzilli_hcp_min}+, four or more hearts"
       shows hcp>=t_gazzilli_hcp_min, H>=4
       when  M is S
       sets  forcing=game
       priority 3
   # Anything else strong: game in the major.
-  4M  "Gazzilli: 16+, game"
+  4M  "Gazzilli: {t_gazzilli_hcp_min}+, game"
       shows hcp>=t_gazzilli_hcp_min
       priority 1
 
 after 1H (P) 1N (P) 2C (P) 2D (P)
-  2S  "Gazzilli: 16+, four or more spades"
+  2S  "Gazzilli: {t_gazzilli_hcp_min_2}+, four or more spades"
       shows hcp>=t_gazzilli_hcp_min_2, S>=4
       sets  forcing=game
       priority 3
 after 1H (P) 1S (P) 2C (P) 2D (P)
-  2S  "Gazzilli: 16+, three spades"
+  2S  "Gazzilli: {t_gazzilli_hcp_min_2}+, three spades"
       shows hcp>=t_gazzilli_hcp_min_2, S=3
       sets  forcing=game
       priority 3
 
 # ── Responder after opener's minimum (2M, not forcing) ───────────────
 after 1M (P) 1N (P) 2C (P) 2D (P) 2M (P)
-  4M  "Game opposite a minimum: 12+ with two or more {M}"
+  4M  "Game opposite a minimum: {t_opposite_minimum_total_points_min}+ with two or more {M}"
       shows points>=t_opposite_minimum_total_points_min, M>=2
       priority 3
-  3M  "Invites opposite a minimum: 10-11"
+  3M  "Invites opposite a minimum: {t_fit_total_points_min}-11"
       shows points=t_fit_total_points_min..t_opposite_minimum_total_points_min-1, M>=2
       priority 3
   2N  "No fit for {M}, 8-10"
       shows M<=1, points<=t_fit_11_total_points_min-1
       priority 3
-  3N  "No fit for {M}, 11+"
+  3N  "No fit for {M}, {t_fit_11_total_points_min}+"
       shows M<=1, points>=t_fit_11_total_points_min
       priority 3
   P   "No game opposite a minimum"
@@ -190,13 +190,13 @@ after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
   2N  "No fit for hearts, 8-10"
       shows H<=1, S<=4, points<=t_fit_11_total_points_min-1
       priority 3
-  3N  "No fit for hearts, 11+"
+  3N  "No fit for hearts, {t_fit_11_total_points_min}+"
       shows H<=1, points>=t_fit_11_total_points_min
       priority 3
-  4H  "Game opposite a minimum: 12+ with two or more hearts"
+  4H  "Game opposite a minimum: {t_opposite_minimum_total_points_min}+ with two or more hearts"
       shows points>=t_opposite_minimum_total_points_min, H>=2
       priority 3
-  3H  "Invites opposite a minimum: 10-11"
+  3H  "Invites opposite a minimum: {t_fit_total_points_min}-11"
       shows points=t_fit_total_points_min..t_opposite_minimum_total_points_min-1, H>=2
       priority 3
   P   "No game opposite a minimum"
@@ -204,7 +204,7 @@ after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
 
 # ── Responder after opener's strong rebids ───────────────────────────
 after 1M (P) 1N (P) 2C (P) 2D (P) 2N (P)
-  3N  "Game opposite 16-17: 9+"
+  3N  "Game opposite 16-17: {t_band_total_points_min}+"
       shows points>=t_band_total_points_min
       priority 3
   P   "No game opposite 16-17"
@@ -219,7 +219,7 @@ after 1M (P) 1N (P) 2C (P) 2D (P) 3x (P) | 1M (P) 1N (P) 2C (P) 2D (P) 2x (P) wh
   3N  "Game: no fit for {M}"
       priority 2
 after 1H (P) 1S (P) 2C (P) 2D (P) 2N (P)
-  3N  "Game opposite 16-17: 9+"
+  3N  "Game opposite 16-17: {t_band_total_points_min}+"
       shows points>=t_band_total_points_min
       priority 3
   P   "No game opposite 16-17"
@@ -264,15 +264,15 @@ when answered gazzilli(M), rho.last=P
       shows hcp<=18
       when  !partner.last=2D
       priority 2
-  3M  "Invites with six or more {M}: 19-20"
+  3M  "Invites with six or more {M}: {t_invites_hcp_min}-20"
       shows hcp=t_invites_hcp_min..t_band_hcp_min_2-1, M>=6
       when  !partner.last=2D
       priority 3
-  4M  "Game: 21+ with six or more {M}"
+  4M  "Game: {t_band_hcp_min_2}+ with six or more {M}"
       shows hcp>=t_band_hcp_min_2, M>=6
       when  !partner.last=2D
       priority 3
-  3N  "Game: 19+, no six-card {M}"
+  3N  "Game: {t_invites_hcp_min}+, no six-card {M}"
       shows hcp>=t_invites_hcp_min, M<=5
       when  !partner.last=2D
       priority 3

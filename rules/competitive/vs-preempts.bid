@@ -94,7 +94,7 @@ after (2C) when rho.hcp.min >= 17
 
 # ── Direct seat over their weak two ──────────────────────────────────
 after (2x) when x is not N, rho.hcp.max <= 12
-  X   "Takeout: the unbid suits and 12+, or any 17+"
+  X   "Takeout: the unbid suits and {t_overcall_points_min}+, or any {t_reopening_double_short_hcp_min}+"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   # What partner reads: the unbid suits, two or fewer of theirs, 12+
@@ -103,39 +103,39 @@ after (2x) when x is not N, rho.hcp.max <= 12
   # itself by bidding again. Never chosen (`bare(C), !bare(C)` holds for
   # no hand, and a reader cannot judge it), and above the double, so the
   # call is read by this alone (rkcb-1430.bid's idiom).
-  X   "Takeout: the unbid suits and 12+"
+  X   "Takeout: the unbid suits and {t_overcall_points_min}+"
       shows hcp+length_points>=t_overcall_points_min
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
-  cheapest(S) "Overcall: five or more spades, 12-16"
+  cheapest(S) "Overcall: five or more spades, {t_overcall_points_min}-16"
       shows S>=5, S>=H, S>=D, S>=C, hcp+length_points>=t_overcall_points_min, hcp<=t_reopening_double_short_hcp_min-1
       when  x is not S
       when  quality(S)>=good | top5(S)>=3 | S>=6 | hcp+length_points>=13
       when  cheapest_rank(S) <= 13 | hcp+length_points>=13
-  cheapest(H) "Overcall: five or more hearts, 12-16"
+  cheapest(H) "Overcall: five or more hearts, {t_overcall_points_min}-16"
       shows H>=5, H>S, H>=D, H>=C, hcp+length_points>=t_overcall_points_min, hcp<=t_reopening_double_short_hcp_min-1
       when  x is not H
       when  quality(H)>=good | top5(H)>=3 | H>=6 | hcp+length_points>=13
       when  cheapest_rank(H) <= 13 | hcp+length_points>=13
-  cheapest(D) "Overcall: five or more diamonds, 12-16"
+  cheapest(D) "Overcall: five or more diamonds, {t_overcall_points_min}-16"
       shows D>=5, D>S, D>H, D>=C, hcp+length_points>=t_overcall_points_min, hcp<=t_reopening_double_short_hcp_min-1
       when  x is not D
       when  quality(D)>=good | top5(D)>=3 | D>=6 | hcp+length_points>=13
       when  cheapest_rank(D) <= 13 | hcp+length_points>=13
-  cheapest(C) "Overcall: five or more clubs, 12-16"
+  cheapest(C) "Overcall: five or more clubs, {t_overcall_points_min}-16"
       shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_overcall_points_min, hcp<=t_reopening_double_short_hcp_min-1
       when  x is not C
       when  quality(C)>=good | top5(C)>=3 | C>=6 | hcp+length_points>=13
       when  cheapest_rank(C) <= 13 | hcp+length_points>=13
-  jump(S) "Strong jump overcall: six or more spades, 15-16"
+  jump(S) "Strong jump overcall: six or more spades, {t_strong_jump_overcall_hcp_min}-16"
       shows S>=6, hcp=t_strong_jump_overcall_hcp_min..t_reopening_double_short_hcp_min-1
       when  x is not S
-  jump(H) "Strong jump overcall: six or more hearts, 15-16"
+  jump(H) "Strong jump overcall: six or more hearts, {t_strong_jump_overcall_hcp_min}-16"
       shows H>=6, H>S, hcp=t_strong_jump_overcall_hcp_min..t_reopening_double_short_hcp_min-1
       when  x is not H, x is not S
-  cheapest(N) "15-17 balanced, {x} stopped, no five-card major"
+  cheapest(N) "{t_strong_jump_overcall_hcp_min}-{t_overcall_hcp_max} balanced, {x} stopped, no five-card major"
       shows balanced, hcp=t_strong_jump_overcall_hcp_min..t_overcall_hcp_max, S<=4, H<=4
       when  stop(x)
   4S  "Seven or more spades: game"
@@ -158,11 +158,11 @@ after (2x) when x is not N, rho.hcp.max <= 12
 # the two level, 11 at the three; 2NT 16-18; a jump to three of a major
 # with six and 15+.
 after (2x) P (P) when x is not N, lho.hcp.max <= 12
-  X   "Reopening double: 12+, short in {x}, the unbid suits"
+  X   "Reopening double: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   # Read as the unbid suits, as over the weak two (above).
-  X   "Reopening double: 12+, short in {x}, the unbid suits"
+  X   "Reopening double: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
@@ -184,13 +184,13 @@ after (2x) P (P) when x is not N, lho.hcp.max <= 12
       shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_balancing_9_points_min, hcp<=t_reopening_double_short_hcp_min-1
       when  x is not C
       when  cheapest_rank(C) <= 13 | hcp+length_points>=11
-  jump(S) "Six or more spades, 15-16"
+  jump(S) "Six or more spades, {t_strong_jump_overcall_hcp_min}-16"
       shows S>=6, hcp=t_strong_jump_overcall_hcp_min..t_reopening_double_short_hcp_min-1
       when  x is not S, cheapest_rank(S) <= 13
-  jump(H) "Six or more hearts, 15-16"
+  jump(H) "Six or more hearts, {t_strong_jump_overcall_hcp_min}-16"
       shows H>=6, H>S, hcp=t_strong_jump_overcall_hcp_min..t_reopening_double_short_hcp_min-1
       when  x is not H, cheapest_rank(H) <= 13, !rub | cheapest_rank(x) > 18
-  cheapest(N) "16-18 balanced, {x} stopped"
+  cheapest(N) "{t_stopped_hcp_min}-{t_stopped_hcp_max} balanced, {x} stopped"
       shows balanced, hcp=t_stopped_hcp_min..t_stopped_hcp_max, S<=4, H<=4
       when  stop(x)
   P   "Nothing to reopen with"
@@ -207,11 +207,11 @@ after (2x) P (P) when x is not N, lho.hcp.max <= 12
 # eight diamonds; 2♦ P 3♦, 3♠ with six spades). The raise is weak, so
 # the call is the one over a three-level preempt.
 after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
-  X   "Takeout: 12+, short in {x}, the unbid suits, or 17+"
+  X   "Takeout: {t_overcall_points_min}+, short in {x}, the unbid suits, or {t_reopening_double_short_hcp_min}+"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   # Read as the unbid suits, as over the weak two (above).
-  X   "Takeout: 12+, short in {x}, the unbid suits"
+  X   "Takeout: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
@@ -237,7 +237,7 @@ after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
       when  x is not C
       when  quality(C)>=good | top5(C)>=3 | C>=6 | hcp+length_points>=14
       when  cheapest_rank(C) <= 18 | hcp+length_points>=14
-  3N  "17-21 with {x} stopped"
+  3N  "{t_reopening_double_short_hcp_min}-{t_stopped_21_hcp_max} with {x} stopped"
       shows hcp=t_reopening_double_short_hcp_min..t_stopped_21_hcp_max, S<=4, H<=4
       when  stop(x)
   4S  "Seven or more spades: game"
@@ -258,7 +258,7 @@ after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
 # one of theirs; a new suit at the three level from 11 total points, at
 # the four from 13; 3NT 17-20 with their suit stopped.
 after (3x) P (P) when x is not N, lho.hcp.max <= 12
-  X   "Reopening double: 12+, short in {x}, the unbid suits"
+  X   "Reopening double: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=1) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   cheapest(S) "Balancing: five or more spades"
@@ -277,7 +277,7 @@ after (3x) P (P) when x is not N, lho.hcp.max <= 12
       shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_balancing_points_min, hcp<=t_overcall_hcp_max
       when  x is not C
       when  cheapest_rank(C) <= 18 | hcp+length_points>=13
-  3N  "17-20 with {x} stopped"
+  3N  "{t_reopening_double_short_hcp_min}-{t_stopped_20_hcp_max} with {x} stopped"
       shows hcp=t_reopening_double_short_hcp_min..t_stopped_20_hcp_max, S<=4, H<=4
       when  stop(x)
   P   "Nothing to reopen with"
@@ -290,28 +290,28 @@ after (3x) P (P) when x is not N, lho.hcp.max <= 12
 # his shape says otherwise); five of a minor from 16. Balancing over 4H:
 # the double from 12 with no hearts, 4S from 13, five of a minor from 15.
 after (4x) when x is H, rho.hcp.max <= 12
-  X   "Takeout: 14+, short in hearts"
+  X   "Takeout: {t_overcall_14_points_min}+, short in hearts"
       shows hcp+length_points>=t_overcall_14_points_min, x<=2, S>=3
-  4S  "Five or more spades, 14+"
+  4S  "Five or more spades, {t_overcall_14_points_min}+"
       shows S>=5, hcp+length_points>=t_overcall_14_points_min
-  cheapest(D) "Five or more diamonds, 16+"   shows D>=5, D>=C, hcp+length_points>=t_band_16_points_min
-  cheapest(C) "Five or more clubs, 16+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
+  cheapest(D) "Five or more diamonds, {t_band_16_points_min}+"   shows D>=5, D>=C, hcp+length_points>=t_band_16_points_min
+  cheapest(C) "Five or more clubs, {t_band_16_points_min}+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
   P   "No overcall"
       priority -10
 after (4x) when x is S, rho.hcp.max <= 12
   X   "Values: 17+, for penalty"
       shows hcp>=17, x>=2
-  cheapest(D) "Five or more diamonds, 16+"   shows D>=5, D>=C, hcp+length_points>=t_band_16_points_min
-  cheapest(H) "Five or more hearts, 16+"     shows H>=5, H>=D, H>=C, hcp+length_points>=t_band_16_points_min
-  cheapest(C) "Five or more clubs, 16+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
+  cheapest(D) "Five or more diamonds, {t_band_16_points_min}+"   shows D>=5, D>=C, hcp+length_points>=t_band_16_points_min
+  cheapest(H) "Five or more hearts, {t_band_16_points_min}+"     shows H>=5, H>=D, H>=C, hcp+length_points>=t_band_16_points_min
+  cheapest(C) "Five or more clubs, {t_band_16_points_min}+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
   P   "No overcall"
       priority -10
 after (4x) P (P) when x is H, lho.hcp.max <= 12
-  X   "Reopening double: 12+, no hearts"
+  X   "Reopening double: {t_overcall_points_min}+, no hearts"
       shows hcp+length_points>=t_overcall_points_min, x<=1
-  4S  "Five or more spades, 13+"             shows S>=5, hcp+length_points>=t_overcall_13_points_min
-  cheapest(D) "Five or more diamonds, 15+"   shows D>=5, D>=C, hcp+length_points>=t_band_points_min
-  cheapest(C) "Five or more clubs, 15+"      shows C>=5, C>D, hcp+length_points>=t_band_points_min
+  4S  "Five or more spades, {t_overcall_13_points_min}+"             shows S>=5, hcp+length_points>=t_overcall_13_points_min
+  cheapest(D) "Five or more diamonds, {t_band_points_min}+"   shows D>=5, D>=C, hcp+length_points>=t_band_points_min
+  cheapest(C) "Five or more clubs, {t_band_points_min}+"      shows C>=5, C>D, hcp+length_points>=t_band_points_min
   P   "Nothing to reopen with"
       priority -10
 # Advancer after our double of their four-level preempt: over 4H take
@@ -334,21 +334,21 @@ after (4x) X (P) | (4x) P (P) X (P) when x is H | x is S
 # opening no rule reads (cards without one) counts as natural; Namyats
 # is artificial and stays out.
 after (4x) when x is C | x is D, rho.hcp.max <= 12 | rho.named(x)
-  X   "Takeout: 14+, short in {x}, or 16+"
+  X   "Takeout: {t_overcall_14_points_min}+, short in {x}, or {t_stopped_hcp_min}+"
       shows ((S>=3, H>=3, (D>=3 | x is D), (C>=3 | x is C), x<=2, hcp+length_points>=t_overcall_14_points_min) | (hcp>=t_stopped_hcp_min, x<=3))
-  4S  "Five or more spades, 14+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_14_points_min
-  4H  "Five or more hearts, 14+"             shows H>=5, H>S, hcp+length_points>=t_overcall_14_points_min
-  cheapest(D) "Five or more diamonds, 16+"   shows D>=5, S<=4, H<=4, hcp+length_points>=t_band_16_points_min
+  4S  "Five or more spades, {t_overcall_14_points_min}+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_14_points_min
+  4H  "Five or more hearts, {t_overcall_14_points_min}+"             shows H>=5, H>S, hcp+length_points>=t_overcall_14_points_min
+  cheapest(D) "Five or more diamonds, {t_band_16_points_min}+"   shows D>=5, S<=4, H<=4, hcp+length_points>=t_band_16_points_min
       when  x is C
-  cheapest(C) "Five or more clubs, 16+"      shows C>=5, S<=4, H<=4, hcp+length_points>=t_band_16_points_min
+  cheapest(C) "Five or more clubs, {t_band_16_points_min}+"      shows C>=5, S<=4, H<=4, hcp+length_points>=t_band_16_points_min
       when  x is D
   P   "No overcall"
       priority -10
 after (4x) P (P) when x is C | x is D, lho.hcp.max <= 12 | lho.named(x)
-  X   "Reopening double: 12+, short in {x}, or 16+"
+  X   "Reopening double: {t_overcall_points_min}+, short in {x}, or {t_stopped_hcp_min}+"
       shows ((S>=3, H>=3, (D>=3 | x is D), (C>=3 | x is C), x<=2, hcp+length_points>=t_overcall_points_min) | (hcp>=t_stopped_hcp_min, x<=3))
-  4S  "Five or more spades, 13+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_13_points_min
-  4H  "Five or more hearts, 13+"             shows H>=5, H>S, hcp+length_points>=t_overcall_13_points_min
+  4S  "Five or more spades, {t_overcall_13_points_min}+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_13_points_min
+  4H  "Five or more hearts, {t_overcall_13_points_min}+"             shows H>=5, H>S, hcp+length_points>=t_overcall_13_points_min
   P   "Nothing to reopen with"
       priority -10
 # Advancer: a four-card major, the longer (hearts with four of each:
@@ -371,23 +371,23 @@ after (4x) X (P) | (4x) P (P) X (P) when x is C | x is D
 # (as over their four-level preempt, a level higher). The long suit
 # first: its own strain is the one partner cannot find.
 after (2x) P (4x) | (2x) P (5x) | (3x) P (4x) | (3x) P (5x) when x is not N, lho.hcp.max <= 12
-  cheapest(S) "Six or more spades, 16+"
+  cheapest(S) "Six or more spades, {t_band_16_points_min}+"
       shows S>=6, S>=H, hcp+length_points>=t_band_16_points_min
       when  x is not S
       when  cheapest_rank(S) <= 23 | hcp+length_points>=18
       priority 1
-  cheapest(H) "Six or more hearts, 16+"
+  cheapest(H) "Six or more hearts, {t_band_16_points_min}+"
       shows H>=6, H>S, hcp+length_points>=t_band_16_points_min
       when  x is not H
       when  cheapest_rank(H) <= 23 | hcp+length_points>=18
       priority 1
-  cheapest(D) "Six or more diamonds, 18+"
+  cheapest(D) "Six or more diamonds, {t_band_18_points_min}+"
       shows D>=6, D>S, D>H, hcp+length_points>=t_band_18_points_min
       when  x is not D
-  cheapest(C) "Six or more clubs, 18+"
+  cheapest(C) "Six or more clubs, {t_band_18_points_min}+"
       shows C>=6, C>S, C>H, C>D, hcp+length_points>=t_band_18_points_min
       when  x is not C
-  X   "Takeout: 16+, short in {x}"
+  X   "Takeout: {t_band_16_points_min}+, short in {x}"
       shows hcp+length_points>=t_band_16_points_min, x<=1
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
 # Advancer: the double is takeout but high; pull it only with a
@@ -413,24 +413,24 @@ after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) | (2x) P (3x
   P   "Penalty: four of their suit, a flat hand and 10+"
       shows x=4, hcp>=10, stop(x), S<=4, H<=4, D<=4, C<=4
       priority 2
-  cheapest(x) "Cue bid: 13+, forcing to game"
+  cheapest(x) "Cue bid: {t_cue_bid_points_min}+, forcing to game"
       alert  artificial
       shows  hcp+length_points>=t_cue_bid_points_min
       sets   forcing=game
       when   !(leb | rub) | cheapest_rank(x) > 18
-  4S  "Game: four or more spades, 11+"
+  4S  "Game: four or more spades, {t_band_points_min_2}+"
       shows S>=4, S>=H, hcp+length_points=t_band_points_min_2..t_cue_bid_points_min-1
       when  x is not S
-  4H  "Game: four or more hearts, 11+"
+  4H  "Game: four or more hearts, {t_band_points_min_2}+"
       shows H>=4, H>S, hcp+length_points=t_band_points_min_2..t_cue_bid_points_min-1
       when  x is not H
-  jump(S) "Invitational: five or more spades, 8-10"
+  jump(S) "Invitational: five or more spades, {t_invitational_points_min}-10"
       shows S>=5, S>=H, hcp+length_points=t_invitational_points_min..t_band_points_min_2-1
       when  x is not S, cheapest_rank(S) <= 13, !rub | cheapest_rank(x) > 18     # a jump to three, not to game; Rubensohl transfers there
-  jump(H) "Invitational: five or more hearts, 8-10"
+  jump(H) "Invitational: five or more hearts, {t_invitational_points_min}-10"
       shows H>=5, H>S, hcp+length_points=t_invitational_points_min..t_band_points_min_2-1
       when  x is not H, cheapest_rank(H) <= 13, !rub | cheapest_rank(x) > 18
-  cheapest(N) "11-12 with {x} stopped"
+  cheapest(N) "{t_band_points_min_2}-12 with {x} stopped"
       shows hcp+length_points=t_band_points_min_2..t_cue_bid_points_min-1, S<=3 | x is S, H<=3 | x is H
       when  stop(x), cheapest_rank(x) < 14, !(leb | rub) | cheapest_rank(x) > 18
       sets  ask=nt_invite
@@ -467,12 +467,12 @@ after (2x) X (P) 2y (P) | (2x) X (P) 3y (P) | (3x) X (P) 3y (P) | (3x) X (P) 4y 
       priority -5
   4{y} "Game: four-card support, 17+"      shows y>=4, hcp>=17
       when  y is H | y is S
-  cheapest(y) "Raise: four-card support, 17+"                 shows y>=4, hcp>=t_band_hcp_min
+  cheapest(y) "Raise: four-card support, {t_band_hcp_min}+"                 shows y>=4, hcp>=t_band_hcp_min
       priority -1
   3N  "18+ with {x} stopped"                         shows hcp>=18, stop(x)
-  cheapest(S) "17+ and five or more spades"          shows S>=5, hcp>=t_band_hcp_min
+  cheapest(S) "{t_band_hcp_min}+ and five or more spades"          shows S>=5, hcp>=t_band_hcp_min
       when  x is not S, y is not S
-  cheapest(H) "17+ and five or more hearts"          shows H>=5, S<=4, hcp>=t_band_hcp_min
+  cheapest(H) "{t_band_hcp_min}+ and five or more hearts"          shows H>=5, S<=4, hcp>=t_band_hcp_min
       when  x is not H, y is not H
 after (2x) X (P) 2N (P) when x is not C, !leb, !rub
   3N  "Accepts the invitation: 14+"                  shows hcp>=14
@@ -512,19 +512,19 @@ after (2x) X (P) | (2x) P (P) X (P) when x is not C, leb, !rub
       shows hcp>=13, S<=3 | x is S, H<=3 | x is H
       when  !stop(x)
       priority 1
-  cheapest(S) "Constructive: four or more spades, 9-12"
+  cheapest(S) "Constructive: four or more spades, {t_constructive_hcp_min}-12"
       shows S>=4, S>=H, hcp=t_constructive_hcp_min..t_lebensohl_relay_weak_hcp_min-1
       when  x is not S, cheapest_rank(S) >= 15
       priority 1
-  cheapest(H) "Constructive: four or more hearts, 9-12"
+  cheapest(H) "Constructive: four or more hearts, {t_constructive_hcp_min}-12"
       shows H>=4, H>S, hcp=t_constructive_hcp_min..t_lebensohl_relay_weak_hcp_min-1
       when  x is not H, cheapest_rank(H) >= 15
       priority 1
-  cheapest(D) "Constructive: four or more diamonds, 9-12"
+  cheapest(D) "Constructive: four or more diamonds, {t_constructive_hcp_min}-12"
       shows D>=4, D>=C, hcp=t_constructive_hcp_min..t_lebensohl_relay_weak_hcp_min-1, S<=3 | x is S, H<=3 | x is H
       when  x is not D, cheapest_rank(D) >= 15
       priority 1
-  cheapest(C) "Constructive: four or more clubs, 9-12"
+  cheapest(C) "Constructive: four or more clubs, {t_constructive_hcp_min}-12"
       shows C>=4, C>D | x is D, hcp=t_constructive_hcp_min..t_lebensohl_relay_weak_hcp_min-1, S<=3 | x is S, H<=3 | x is H
       when  x is not C, cheapest_rank(C) >= 15
       priority 1
@@ -593,7 +593,7 @@ after (2x) X (P) 3x (P) | (2x) P (P) X (P) 3x (P) | (2x) X (P) 2N (P) 3C (P) 3x 
 after (2x) 2y (P) | (2x) 3y (P) | (3x) 3y (P) | (3x) 4y (P) | (2x) P (P) 2y (P) | (2x) P (P) 3y (P) | (2x) P (3x) 3y (P) | (2x) P (3x) 4y (P) when y is not x, x is not C
   4{y} "Game: three-card support, 12+"               shows y>=3, hcp+length_points>=12
       when  y is H | y is S
-  cheapest(y) "Raise: three-card support, 8-11"      shows y>=3, hcp+length_points=t_invitational_points_min..t_raise_support_points_max
+  cheapest(y) "Raise: three-card support, {t_invitational_points_min}-{t_raise_support_points_max}"      shows y>=3, hcp+length_points=t_invitational_points_min..t_raise_support_points_max
   3N  "Game: 12+ with {x} stopped"                   shows hcp+length_points>=12, stop(x), y<=2
   P   "Nothing to add"                               priority -10
 
@@ -611,12 +611,12 @@ after (2x) 2y (3x) P (P) when y is not x, x is not C, x is not N
 # with AQJT93 and 21 passed, field 3♠/4♠; 2026-10-17 IMP-strong b4:
 # 2♦ X 4♦ P P with AKT532 hearts and 17 passed, field 4♥).
 after (2x) X (3x) P (P) | (2x) X (4x) P (P) | (2x) X (2y) P (3y) | (2x) X (3y) P (P) | (2x) X (2y) P (P) when x is not C, x is not N
-  cheapest(S) "Six or more spades, 18+ total points"
+  cheapest(S) "Six or more spades, {t_band_18_points_min_2}+ total points"
       converts X
       shows S>=6, hcp+length_points>=t_band_18_points_min_2, x<=1 | cheapest_rank(S)<=18   # at the four level, short in theirs
       when  x is not S
       when  cheapest_rank(S)<=23
-  cheapest(H) "Six or more hearts, 18+ total points"
+  cheapest(H) "Six or more hearts, {t_band_18_points_min_2}+ total points"
       converts X
       shows H>=6, S<=3, hcp+length_points>=t_band_18_points_min_2, x<=1 | cheapest_rank(H)<=17   # at the four level, short in theirs
       when  x is not H

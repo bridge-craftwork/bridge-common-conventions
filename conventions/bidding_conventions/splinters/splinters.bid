@@ -67,7 +67,7 @@ after 1H (P) when by_resp
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of Jacoby 2NT
-  3S  "Splinter: 4+ hearts, 10-11, at most one spade"  alert
+  3S  "Splinter: 4+ hearts, {t_splinter_values_most_hcp_min}-11, at most one spade"  alert
       shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(H)>=t_splinter_values_most_support_points_min
       when  passed_hand
       sets  trump=H, forcing=game
@@ -82,7 +82,7 @@ after 1M (P) when by_resp
       sets  trump=M, forcing=game
       artificial
       priority 2
-  4x  "Splinter: 4+ {M}, 10-11, at most one {x}"  alert
+  4x  "Splinter: 4+ {M}, {t_splinter_values_most_hcp_min}-11, at most one {x}"  alert
       shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(M)>=13
       when  x is not M, M is S | x is not S, passed_hand
       sets  trump=M, forcing=game
@@ -122,14 +122,14 @@ after 1H (1S) when by_resp, !passed_hand
 # probes/splinter-by-opener-1D-1S.toml. Without a singleton or void the
 # same hands raise to game (rebids.bid).
 after 1m (P) 1H (P) when by_open, !(twalsh, m is C)
-  3S  "Splinter: 4 hearts, 17-21, at most one spade"  alert
+  3S  "Splinter: 4 hearts, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one spade"  alert
       shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=t_splinter_most_spade_support_points_min
       shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, S=0)
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of the raise to game
 after 1x (P) 1M (P) when by_open, !(twalsh, x is C)
-  4y  "Splinter: 4 {M}, 17-21, at most one {y}"  alert
+  4y  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {y}"  alert
       shows M>=4, y<=1, !has(A,y), !has(K,y), !has(Q,y), !has(J,y), tp(M)>=19
       shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, y=0)
       when  y is not M, y is not x, M is S | y is not S

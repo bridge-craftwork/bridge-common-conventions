@@ -38,14 +38,14 @@ define prec_2d_shape = (S=4, H=4, D=1, C=4) | (S=4, H=4, D=0, C=5) | (S=4, H=3, 
 # ── The opening ──────────────────────────────────────────────────────
 # Priority 1: it takes these hands from the one-level openings.
 when opening
-  2D  "Precision 2♦: 11-15, short diamonds"   alert
+  2D  "Precision 2♦: {t_open_2d_hcp_min}-{t_open_2d_hcp_max}, short diamonds"   alert
       shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, prec_2d_shape
       artificial
       priority 1
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
-  2N  "Asks for shape and strength: 11+, game forcing"   alert
+  2N  "Asks for shape and strength: {t_asks_shape_strength_hcp_min}+, game forcing"   alert
       shows hcp>=t_asks_shape_strength_hcp_min
       sets  forcing=game, ask=precision_2d
       artificial
@@ -76,11 +76,11 @@ when asked precision_2d
   3C  "3-4-1-5"                       shows S=3, H=4, C=5
   3D  "4-3-1-5"                       shows S=4, H=3, C=5
   3H  "4-4-1-4, 11-13"                shows S=4, H=4, D=1, hcp<=t_band_hcp_min-1
-  3S  "4-4-1-4, 14-15"                shows S=4, H=4, D=1, hcp>=t_band_hcp_min
-  3N  "4-4-1-4, 14-15, the ♦A or ♦K"  shows S=4, H=4, D=1, hcp>=t_band_hcp_min, has(A,D) | has(K,D)
+  3S  "4-4-1-4, {t_band_hcp_min}-15"                shows S=4, H=4, D=1, hcp>=t_band_hcp_min
+  3N  "4-4-1-4, {t_band_hcp_min}-15, the ♦A or ♦K"  shows S=4, H=4, D=1, hcp>=t_band_hcp_min, has(A,D) | has(K,D)
       priority 1
   4C  "4-4-0-5, 11-13"                shows S=4, H=4, D=0, hcp<=t_band_hcp_min-1
-  4D  "4-4-0-5, 14-15"                shows S=4, H=4, D=0, hcp>=t_band_hcp_min
+  4D  "4-4-0-5, {t_band_hcp_min}-15"                shows S=4, H=4, D=0, hcp>=t_band_hcp_min
 
 # ── Responder places the contract ────────────────────────────────────
 # Opener's shape is known: game in a major with a 4-4 fit (or five

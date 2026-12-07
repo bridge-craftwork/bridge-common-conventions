@@ -62,10 +62,10 @@ after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is com
 # and hcp >= 10`; "Cappelletti - S and a minor": `S >= 5 and (C >= 4 or D
 # >= 4) and loserlevel >= 2 and totalpoints >= 12 and hcp >= 10`.
 after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is competitive_bidding/modified_cappelletti, capp10
-  2D  "Cappelletti: both majors, 5-5 or longer, 10+ HCP"   alert
+  2D  "Cappelletti: both majors, 5-5 or longer, {t_cappelletti_minor_hcp_min}+ HCP"   alert
       shows H>=5, S>=5, hcp>=t_cappelletti_minor_hcp_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_majors
-  2N  "Cappelletti: both minors, 5-5 or longer, 10+ HCP"   alert
+  2N  "Cappelletti: both minors, 5-5 or longer, {t_cappelletti_minor_hcp_min}+ HCP"   alert
       shows C>=5, D>=5, hcp>=t_cappelletti_minor_hcp_min, hcp<=t_cappelletti_both_majors_hcp_max
       sets  ask=nt_minors
 
