@@ -114,3 +114,9 @@ card    21GF-GIB
 dealer  S
 N Q763.Q54.KT.AKT3      | 1D P 1S P 4S P                 | 4NT    | 15 support points on partner's 19: 34
 N Q763.Q54.KT.QJT3      | 1D P 1S P 4S P                 | P      | two bare side suits: no ask
+
+# The Brill card answers specific kings (Brill's /bid, 2026-12-06).
+card    Brill bidding_conventions/roman_keycard:king_ask_specific=true
+dealer  S
+S AQJ52.K73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P               | 6C     | the club king
+S AQJ52.K73.8.AJ43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P               | 6H     | no minor king: the heart king
