@@ -488,17 +488,19 @@ after (1x) X (P) 2x (*) when !rho.last=P
 # his own suit freely. Over a one-level bid a four-card major is enough;
 # higher up he needs five cards and more values.
 after (1x) X (1y) | (1x) P (P) X (1y)
-  1S  "Free bid: {t_free_bid_points_min}+ total points, four or more spades"
-      shows S>=4, hcp+length_points>=t_free_bid_points_min
+  # Or the Law's compete in the suit (total-tricks.bid), read as the
+  # free bid: over their bid a four-card suit opposite the double's four.
+  1S  "Free bid: {t_free_bid_points_min}+ total points, four or more spades, or the Law's compete"
+      shows (S>=4, hcp+length_points>=t_free_bid_points_min) | lott_cheapest(S)
       when  x is not S, y is not S
-  cheapest(H) "Free bid: {t_free_bid_points_min}+ total points, five or more hearts"
-      shows H>=5, hcp+length_points>=t_free_bid_points_min
+  cheapest(H) "Free bid: {t_free_bid_points_min}+ total points, five or more hearts, or the Law's compete"
+      shows (H>=5, hcp+length_points>=t_free_bid_points_min) | lott_cheapest(H)
       when  x is not H, y is not H
-  cheapest(D) "Free bid: {t_free_bid_points_min}+ total points, five or more diamonds"
-      shows D>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min
+  cheapest(D) "Free bid: {t_free_bid_points_min}+ total points, five or more diamonds, or the Law's compete"
+      shows (D>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min) | (lott_cheapest(D), S<=3, H<=4)
       when  x is not D, y is not D
-  cheapest(C) "Free bid: {t_free_bid_points_min}+ total points, five or more clubs"
-      shows C>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min
+  cheapest(C) "Free bid: {t_free_bid_points_min}+ total points, five or more clubs, or the Law's compete"
+      shows (C>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min) | (lott_cheapest(C), S<=3, H<=4)
       when  x is not C, y is not C
   1N  "{t_free_bid_8_points_min}-11 total points, balanced, a stopper in both their suits"
       shows balanced, hcp+length_points>=t_free_bid_8_points_min, hcp+length_points<=t_cue_bid_asks_points_min-1
@@ -511,17 +513,18 @@ after (1x) X (1y) | (1x) P (P) X (1y)
   P   "No free bid"  priority -10
 
 after (1x) X (2y) | (1x) P (P) X (2y)
-  cheapest(S) "Free bid: {t_free_bid_8_points_min}+ total points, five or more spades"
-      shows S>=5, hcp+length_points>=t_free_bid_8_points_min
+  # Or the Law's compete in the suit (total-tricks.bid), as above.
+  cheapest(S) "Free bid: {t_free_bid_8_points_min}+ total points, five or more spades, or the Law's compete"
+      shows (S>=5, hcp+length_points>=t_free_bid_8_points_min) | lott_cheapest(S)
       when  x is not S, y is not S
-  cheapest(H) "Free bid: {t_free_bid_8_points_min}+ total points, five or more hearts"
-      shows H>=5, S<=4, hcp+length_points>=t_free_bid_8_points_min
+  cheapest(H) "Free bid: {t_free_bid_8_points_min}+ total points, five or more hearts, or the Law's compete"
+      shows (H>=5, S<=4, hcp+length_points>=t_free_bid_8_points_min) | (lott_cheapest(H), S<=4)
       when  x is not H, y is not H
-  cheapest(D) "Free bid: {t_free_bid_8_points_min}+ total points, five or more diamonds"
-      shows D>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min
+  cheapest(D) "Free bid: {t_free_bid_8_points_min}+ total points, five or more diamonds, or the Law's compete"
+      shows (D>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min) | (lott_cheapest(D), S<=4, H<=4)
       when  x is not D, y is not D
-  cheapest(C) "Free bid: {t_free_bid_8_points_min}+ total points, five or more clubs"
-      shows C>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min
+  cheapest(C) "Free bid: {t_free_bid_8_points_min}+ total points, five or more clubs, or the Law's compete"
+      shows (C>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min) | (lott_cheapest(C), S<=4, H<=4)
       when  x is not C, y is not C
   2N  "{t_stopper_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_stopper_points_max

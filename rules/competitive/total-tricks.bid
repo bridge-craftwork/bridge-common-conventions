@@ -88,10 +88,13 @@ define lott_three(x) = lott_trumps(x) = 9 | (lott_trumps(x) = 8, unfavourable, h
 define lott_four(x)  = lott_trumps(x) >= 10, hcp>=5, hcp+partner.hcp.min<=24
 # For readers elsewhere, the rules' own conditions (below) as well: they
 # have bid and are still bidding, our side has not bid game, partner has
-# three, and the double's bonus is known either way. The Law's compete
-# to four reads as opener's game, 2026-12-06 (total-tricks.notes.md,
-# "Read as opener's game").
+# three, and the double's bonus is known either way. And the compete at
+# x's cheapest level, for a call that is the cheapest bid in x. The
+# Law's competes read as opener's game, invitation or game try and as
+# advancer's free bid, 2026-12-06 (total-tricks.notes.md, "Read as
+# opener's call and the free bid").
 define lott_live(x) = they.bid, they.still_bidding, !game_reached, partner.x>=3, defending_named(x) | doubler_four(x) | !doubler_four(x)
+define lott_cheapest(x) = lott_live(x), (cheapest_rank(x) <= 14, lott_two(x)) | (cheapest_rank(x) >= 15, cheapest_rank(x) <= 19, lott_three(x)) | (cheapest_rank(x) >= 20, lott_four(x))
 
 # They are competing: the last bid or double at the table is theirs, made
 # over our side's last bid (RHO's call, or LHO's when partner and RHO have
