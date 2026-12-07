@@ -69,7 +69,14 @@ define weak_jump_raise(y) = y >= 5 | favourable
 # maximal-doubles.test expects with maximal doubles off; an open
 # question (second-calls-defence notes).
 define defending_named(x) = partner.named(x), lho.opened | rho.opened
-define lott_trumps(x) = we.fit(x).min + (!defending_named(x), doubler_four(x)) - unfavourable
+# The takeout doubler over advancer's free bid, which may be the Law's
+# four-card compete (takeout-double.bid): with five or more of his own he
+# counts the free bid at its natural five, one more than its floor
+# (Rick, 2026-12-07: the doubler with five spades bid 3S for 4S on
+# (1H) X (2H) 2S). Not 1S over a one-level response, whose natural floor
+# is four.
+define doubler_own_five(x) = me.last=X, lho.opened | rho.opened, partner.named(x), partner.x.min = 4, x>=5, x is H | they.level>=2
+define lott_trumps(x) = we.fit(x).min + (!defending_named(x), doubler_four(x)) + doubler_own_five(x) - unfavourable
 
 # The hedge's two parts, each weighing 1: vulnerability and scoring.
 define hedge_weight = unfavourable + imps
