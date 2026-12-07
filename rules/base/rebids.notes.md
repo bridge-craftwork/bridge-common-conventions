@@ -2013,6 +2013,38 @@ the 3x invitation do not read the three-level compete: that made the
 try ambiguous and lost the acceptances. Measurement and the held-out
 variants: total-tricks.notes.md, "Read as opener's game".
 
+## A rebid that does not raise denies four of responder's suit (2026-12-07)
+
+1H-1S-2H read 0-5 spades. With four spades opener raises at some level
+(2S to 15 support points, 3S 16-18, 4S 19+), so 2H denies four, but the
+automatic denial of each raise is a disjunction on support points
+("fewer than four spades or more than 15") that the range summary cannot
+collapse. The same gap was in 1m-1M-2m, the two-level new suits
+(1D-1S-2C, 1H-1S-2D), the reverses and jump shifts (1C-1S-2D, 1D-1S-2H,
+1C-1H-3D), and the contested blocks (1D (1H) 1S (P) 2D, 1D (X) 1H (P)
+2D, a new suit there). Each of those rules now says `denies y>=4`
+(`z>=4` in the contested blocks): reading only, no call of opener's
+changes (the rules' `shows` and descriptiveness are untouched; a first
+try put `y<=3` in `shows`, which raised the one-level new suit's
+descriptiveness above 1NT's and moved a call, rebids.test:99). Where a
+reverse outranks the raise, opener with four of responder's suit is
+0-4-4-5 with a void and 19+ support points, which bids 4M (priority 1),
+so the denial stays sound. Now 1H-1S-2H reads 0-3 spades, 1C-1H-2C 0-3
+hearts, 1D-1S-2C 0-3 spades. (GIB's tree agrees: "3- !S" on 2C, 2D
+after 1D-1S.)
+
+**Measured (rbb 374ba1b, against bottom-review 4efb510):** bid test
+3,936 pass (one new case: random deal 3694). 100,000 random deals
+(Random_Pavlicek_21GF, EW `preempts.vul_one_honour=true`): 20 boards
+changed, all the same position, opener's reverse or new suit then 3NT,
+which responder with four hearts now takes to 4H (the heart fit is
+known once opener has denied four spades); the acting side's
+p-weighted contract errors +127.9 IMPs (+6.40 a board; halves +76.0 /
++51.9, agree), distance from par +125. Scenario tripwire
+(`compare --limit 50`, all scenarios): 3 boards changed, the same
+position, +9.0 (halves agree). The 10k BEN match (21GF-GIB, meanings):
+identical to the base, -1.168 a board both. Adopted.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2128,3 +2160,4 @@ variants: total-tricks.notes.md, "Read as opener's game".
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` and `/bid` of 1S-2D-3C and 1S-2H-3C; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md item 7.
 - The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.
+- Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
