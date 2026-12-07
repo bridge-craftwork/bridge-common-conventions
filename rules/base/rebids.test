@@ -636,3 +636,28 @@ N AKJ76.Q4.83.KJ84      | 1S P 2D P            | 3C | 14 HCP, five-four: extras
 N AQJ76.K4.83.QJ84      | 1S P 2D P            | 2S | 13 HCP: the waiting 2S
 N AKJ76.Q4.83.KJ84      | 1S P 2H P            | 3C | 14 HCP over 2H: extras
 N AQJ76.K4.83.QJ84      | 1S P 2H P            | 2S | 13 HCP: the waiting 2S
+
+# ── A rebid that does not raise denies four of responder's suit
+# (2026-12-07; random deal 3694 of Random_Pavlicek_21GF). The reverse
+# denies four spades, so responder's four hearts are the fit: 4H, not
+# a pass of 3NT.
+card    21GF-DEFAULT
+dealer  E
+W Q8765.A964.864.8      | 1D P 1S P 2H P 2NT P 3NT P | 4H | the reverse denies four spades: the heart fit is known
+# ── Walsh style: 1m-1H-1NT may hold four spades (2026-12-07), a card
+# setting, bidding_conventions/walsh:one_nt_hides_spades, off by default.
+card    Basic-Bridge
+dealer  S
+S KJ84.Q5.AQ8.J432      | 1C P 1H P    | 1S     | four spades, balanced 12-14: 1S with the setting off (the default)
+S KJ84.Q5.A832.KJ4      | 1D P 1H P    | 1S     | the same over 1D
+card    Basic-Bridge bidding_conventions/walsh:one_nt_hides_spades=true
+dealer  S
+S KJ84.Q5.AQ8.J432      | 1C P 1H P    | 1NT    | Walsh style: balanced 12-14 rebids 1NT with four spades
+S KJ84.Q5.A832.KJ4      | 1D P 1H P    | 1NT    | the same over 1D
+S KJ84.5.AQ82.KJ43      | 1D P 1H P    | 1S     | unbalanced: 1S still
+card    21GF-DEFAULT bidding_conventions/walsh=true bidding_conventions/walsh:one_nt_hides_spades=true
+dealer  S
+N Q953.AJ76.K2.Q54      | 1C P 1H P 1N P | 2D   | four of each major, invitational: New Minor Forcing looks for the spade fit
+S KJ84.Q5.AQ8.J432      | 1C P 1H P 1N P 2D P | 2S | the NMF answer: four spades, not three hearts
+N Q953.AJ76.K2.Q54      | 1C P 1H P 1N P 2D P 2S P | 3S | the 4-4 spade fit, invitational
+N AQ53.KJ76.K2.Q54      | 1C P 1H P 1N P 2D P 2S P | 4S | the 4-4 spade fit, game
