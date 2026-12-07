@@ -2074,7 +2074,7 @@ random deals):** 973 boards changed (487 even, 486 odd), nearly all
 with four of each major. The acting side's p-weighted contract errors
 +120.0 IMPs (+0.12 a board; halves +70.8 / +49.2, agree), +129 taken as
 doubled, distance from par +123. BEN match with it on (21GF-GIB):
-BEN_I3ON. So it pays on random deals, but no robot plays it and the
+-1.168 a board, total -11,678 against -11,680 with it off: even (205 new BEN positions, a handful of boards). So it pays on random deals, but no robot plays it and the
 default card is Rick's to change: off everywhere for now.
 Question for Rick: turn it on for the default card (or a robot card),
 given the gain? (Walsh itself is off on 21GF-DEFAULT's .bbsa; the
