@@ -831,7 +831,7 @@ answer. Simulation should settle it, and a game valuation primitive
 (Phase C) should improve the count later. His examples of what a flat
 length count gets wrong: a suit like 65432 may not earn its length
 points, and 9s and 8s together with higher cards may be worth something.
-The 8-point vulnerable 2NT invitation stays as it is until then.
+(Not ruled: the 8-point vulnerable 2NT invitation is unchanged meanwhile.)
 
 ## Sources
 
