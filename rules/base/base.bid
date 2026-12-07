@@ -30,6 +30,15 @@ module base "Natural opening bids"
   param  mj34 = major_openings.min_length_3rd_4th default 5
   param  d_len = minor_openings.one_diamond.min_length default 3
   param  c_len = minor_openings.one_club.min_length default 3
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_open_1c_hcp_min = tuning.openings.one_level.open_1c.hcp_min   # 11
+  param  t_open_1d_hcp_min = tuning.openings.one_level.open_1d.hcp_min   # 11
+  param  t_open_1h_11_hcp_min = tuning.openings.one_level.open_1h_11.hcp_min   # 11
+  param  t_open_1h_hcp_max = tuning.openings.one_level.open_1h.hcp_max   # 11
+  param  t_open_1h_hcp_min = tuning.openings.one_level.open_1h.hcp_min   # 10
+  param  t_open_1s_11_hcp_min = tuning.openings.one_level.open_1s_11.hcp_min   # 11
+  param  t_open_1s_hcp_max = tuning.openings.one_level.open_1s.hcp_max   # 11
+  param  t_open_1s_hcp_min = tuning.openings.one_level.open_1s.hcp_min   # 10
 
 # Light third- and fourth-seat openings (`general.third_fourth_light`):
 # below the normal floor, 10-11 HCP, in a five-card major. Third seat:
@@ -112,25 +121,25 @@ when opening
       shows open_1c
       when  !tenc, d_len>=4
   1S  "Major opening: {mj12}+ spades"
-      shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
+      shows open_1s, hcp>=t_open_1s_11_hcp_min | S<=5 | H<=3 | controls_kept
       when  tenc, seat<=2 | mj34>=mj12
   1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
-      shows open_1s, hcp>=11 | S<=5 | H<=3 | controls_kept
+      shows open_1s, hcp>=t_open_1s_11_hcp_min | S<=5 | H<=3 | controls_kept
       when  tenc, seat>=3, mj34<=mj12-1
   1H  "Major opening: {mj12}+ hearts"
-      shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
+      shows open_1h, hcp>=t_open_1h_11_hcp_min | H<=5 | S<=3 | controls_kept
       when  tenc, seat<=2 | mj34>=mj12
   1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
-      shows open_1h, hcp>=11 | H<=5 | S<=3 | controls_kept
+      shows open_1h, hcp>=t_open_1h_11_hcp_min | H<=5 | S<=3 | controls_kept
       when  tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
-      shows open_1d, hcp>=11 | D<=5 | (H<=3, S<=3) | controls_kept
+      shows open_1d, hcp>=t_open_1d_hcp_min | D<=5 | (H<=3, S<=3) | controls_kept
       when  tenc
   1C  "{c_len}+ clubs"
-      shows open_1c, hcp>=11 | C<=5
+      shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
       when  tenc, d_len<=3
   1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
-      shows open_1c, hcp>=11 | C<=5
+      shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
       when  tenc, d_len>=4
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
@@ -154,9 +163,9 @@ when opening
 # the light four-card major is off (settings/styles.md).
 when opening, seat=3, light3, mj34<=4
   1S  "Major opening: {mj34}+ good spades, 10-11 HCP"
-      shows S>=mj34, hcp=10..11, quality(S)>=good
+      shows S>=mj34, hcp=t_open_1s_hcp_min..t_open_1s_hcp_max, quality(S)>=good
   1H  "Major opening: {mj34}+ good hearts, 10-11 HCP"
-      shows H>=mj34, hcp=10..11, quality(H)>=good, S<=3
+      shows H>=mj34, hcp=t_open_1h_hcp_min..t_open_1h_hcp_max, quality(H)>=good, S<=3
 when opening, seat=4
   P   "No opening bid: HCP and spades under 15"
       shows hcp<=14

@@ -51,6 +51,14 @@ module strong-openings "2♣ and 2NT openings"
   param  french     = bidding_conventions/french_2d default false
   param  nf5        = tuning.openings.three_nt.no_five_major      # false; brill true: no five-card major (2C instead)
   param  nat2n      = tuning.openings.strong_2c.natural_after_2nt  # false; bba true: 2C-2M-2NT, systems off
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_band_hcp_min = tuning.openings.strong.later.band.hcp_min   # 3
+  param  t_bust_fewer_hcp_max = tuning.openings.strong.second_call.bust_fewer.hcp_max   # 2
+  param  t_open_2c_hcp_max = tuning.openings.strong.open_2c.hcp_max   # 23
+  param  t_open_2c_hcp_min = tuning.openings.strong.open_2c.hcp_min   # 17
+  param  t_positive_hcp_min = tuning.openings.strong.second_call.positive.hcp_min   # 8
+  param  t_quantitative_invites_hcp_max = tuning.openings.strong.rebid.quantitative_invites.hcp_max   # 24
+  param  t_quantitative_invites_hcp_min = tuning.openings.strong.rebid.quantitative_invites.hcp_min   # 23
 
 when opening
   2N  "{two_nt_min}-{two_nt_max} HCP, balanced"
@@ -68,12 +76,12 @@ when opening
   2C  "Strong 2♣: {c_min}+ HCP"    alert
       shows hcp>=c_min, !balanced | (!nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1) | (nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1 | S>=5 | H>=5) | hcp>=three_nt_max+1 | gambling   # the 3NT opening's range opens 3NT, unless 3NT is Gambling (brill: without a five-card major)
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
-      shows !french | hcp<=23
+      shows !french | hcp<=t_open_2c_hcp_max
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1                       # ahead of a one-level opening
   2C  "Strong 2♣: nine tricks with a major"  alert
-      shows hcp>=17, losers<=4, hcp+length_points>=23
+      shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=23
       shows (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | (H>=5, S>=5)
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=23
@@ -81,7 +89,7 @@ when opening
       artificial
       priority 1
   2C  "Strong 2♣: ten tricks with a long suit"  alert
-      shows hcp>=17, losers<=3, hcp+length_points>=23
+      shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=23
       shows (C>=6, quality(C)>=good) | (D>=6, quality(D)>=good) | (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | shape 5-5-x-x
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=23
@@ -108,21 +116,21 @@ after 2C (P) | 2C (X)
       when  two_d_resp is waiting | two_d_resp is negative
       priority -1
   2H  "Positive: five or more hearts, 8+"
-      shows H>=5, hcp>=8
+      shows H>=5, hcp>=t_positive_hcp_min
       when  !bust_2h, (H>=6, top5(H)>=3) | quality(H)>=good
   2S  "Positive: five or more spades, 8+"
-      shows S>=5, hcp>=8
+      shows S>=5, hcp>=t_positive_hcp_min
       when  (S>=6, top5(S)>=3) | quality(S)>=good
   3C  "Positive: five or more clubs, 8+"
-      shows C>=5, hcp>=8
+      shows C>=5, hcp>=t_positive_hcp_min
       when  (C>=6, top5(C)>=3) | quality(C)>=good
       priority -1                      # balanced hands bid 2NT
   3D  "Positive: five or more diamonds, 8+"
-      shows D>=5, hcp>=8
+      shows D>=5, hcp>=t_positive_hcp_min
       when  (D>=6, top5(D)>=3) | quality(D)>=good
       priority -1
-  2N  "Positive: balanced, 8+"         shows balanced, hcp>=8
-  2H  "Bust: fewer than 3 HCP"         shows hcp<=2
+  2N  "Positive: balanced, 8+"         shows balanced, hcp>=t_positive_hcp_min
+  2H  "Bust: fewer than 3 HCP"         shows hcp<=t_bust_fewer_hcp_max
       when  bust_2h
       sets  forcing=none                # opener may stop below game
       artificial
@@ -163,27 +171,27 @@ after 2C (2x) | 2C (3x) when x is not N
       shows x>=4, top5(x)>=2, hcp>=7
       priority 1
   cheapest(S) "Positive: five or more spades, 8+"
-      shows S>=5, hcp>=8, quality(S)>=good | S>=6
+      shows S>=5, hcp>=t_positive_hcp_min, quality(S)>=good | S>=6
       when  x is not S, cheapest_rank(S)<=18
   cheapest(H) "Positive: five or more hearts, 8+"
-      shows H>=5, hcp>=8, quality(H)>=good | H>=6
+      shows H>=5, hcp>=t_positive_hcp_min, quality(H)>=good | H>=6
       when  x is not H, cheapest_rank(H)<=17
   cheapest(D) "Positive: five or more diamonds, 8+"
-      shows D>=5, hcp>=8, quality(D)>=good | D>=6
+      shows D>=5, hcp>=t_positive_hcp_min, quality(D)>=good | D>=6
       when  x is not D, cheapest_rank(D)<=16
       priority -1
   cheapest(C) "Positive: five or more clubs, 8+"
-      shows C>=5, hcp>=8, quality(C)>=good | C>=6
+      shows C>=5, hcp>=t_positive_hcp_min, quality(C)>=good | C>=6
       when  x is not C, cheapest_rank(C)<=15
       priority -1
   2N  "Positive: balanced, 8+, a stopper in {x}"
-      shows balanced, hcp>=8, stop(x)
+      shows balanced, hcp>=t_positive_hcp_min, stop(x)
   # The cue bid of their two-level major: a positive with shortness
   # there and no five-card suit to bid (GIB's tree at 2C-2H-3H:
   # "Shortness in ♥, 1- ♥, 8+ total points"; call grid, 2026-12-02).
   cheapest(x) "Cue bid: positive, 8+, at most one {x}"
       alert  artificial
-      shows x<=1, hcp>=8, (S<=4 | x is S), (H<=4 | x is H)
+      shows x<=1, hcp>=t_positive_hcp_min, (S<=4 | x is S), (H<=4 | x is H)
       when  x is H | x is S, cheapest_rank(x)<=18
       priority -2
   # A pass in the game force, read as waiting: allowed in the force.
@@ -312,7 +320,7 @@ after 2C (P) 2N (P)
   3C  "Five or more clubs"                    shows C>=5
   3N  "Balanced 22, no suit to show"         shows balanced, hcp>=two_nt_max+1   # 23+ bids 4NT or 6NT
       priority -1
-  4N  "Quantitative: 23-24 balanced, invites 6NT"  shows balanced, hcp=23..24
+  4N  "Quantitative: 23-24 balanced, invites 6NT"  shows balanced, hcp=t_quantitative_invites_hcp_min..t_quantitative_invites_hcp_max
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
   6N  "Slam in notrump"            shows hcp>=25, balanced
@@ -323,11 +331,11 @@ after 2C (P) 2N (P)
 # With the 2♥ bust (`parrish_bust`) the bust was shown at once: 2♦ has
 # 3+ HCP and there is no second negative.
 after 2C (P) 2D (P) 2H (P)
-  3C  "Second negative: fewer than 3 HCP"  shows hcp<=2  when !bust_2h  artificial  priority 1
+  3C  "Second negative: fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
 after 2C (P) 2D (P) 2S (P)
-  3C  "Second negative: fewer than 3 HCP"  shows hcp<=2  when !bust_2h  artificial  priority 1
+  3C  "Second negative: fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
 after 2C (P) 2D (P) 3C (P)
-  3D  "Second negative: fewer than 3 HCP"  shows hcp<=2  when !bust_2h  artificial  priority 1
+  3D  "Second negative: fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
 
 # ── Responder's second call over opener's major (2026-11-07) ─────────
 # Rick, bridge-classroom-bug-artifacts #92: 2♣–2♦–2♥ (natural, Kokish
@@ -341,11 +349,11 @@ after 2C (P) 2D (P) 3C (P)
 # opener's second suit or six-card major. With Kokish on, 2♥ is the
 # relay (kokish.bid) and these are off.
 after 2C (P) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
-  2S  "Five or more spades"               shows S>=5, hcp>=3, quality(S)>=fair, H<=2
+  2S  "Five or more spades"               shows S>=5, hcp>=t_band_hcp_min, quality(S)>=fair, H<=2
       when  y is H
       priority 1
-  3D  "Five or more diamonds"             shows D>=5, hcp>=3, quality(D)>=fair, y<=2
-  2N  "No fit, nothing to show: waiting"  shows y<=2, hcp>=3
+  3D  "Five or more diamonds"             shows D>=5, hcp>=t_band_hcp_min, quality(D)>=fair, y<=2
+  2N  "No fit, nothing to show: waiting"  shows y<=2, hcp>=t_band_hcp_min
       priority -1
 
 # ── Responder's second call over opener's minor (2026-12-03) ─────────
@@ -358,9 +366,9 @@ after 2C (P) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
 # boards of 100k: it gave up 3NT on a weak hand); with values the slam-entry
 # agreement (4m, slam count) still raises.
 after 2C (P) 2D (P) 3y (P) when y is C | y is D, !bust_2h
-  3H  "Five or more hearts"               shows H>=5, hcp>=3, quality(H)>=fair | H>=6
+  3H  "Five or more hearts"               shows H>=5, hcp>=t_band_hcp_min, quality(H)>=fair | H>=6
       priority 1
-  3S  "Five or more spades"               shows S>=5, hcp>=3, quality(S)>=fair | S>=6
+  3S  "Five or more spades"               shows S>=5, hcp>=t_band_hcp_min, quality(S)>=fair | S>=6
       priority 1
   3N  "No major to show"                  shows hcp>=3
       priority -1

@@ -25,6 +25,13 @@ module precision-2d "Precision 2♦"
   convention  bidding_conventions/precision_2d
   needs  preempts
   skill  bidding_conventions/precision_2d
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_asks_shape_strength_hcp_min = tuning.openings.precision_2d.second_call.asks_shape_strength.hcp_min   # 11
+  param  t_band_hcp_min = tuning.openings.precision_2d.band.hcp_min   # 14
+  param  t_invites_hcp_min = tuning.openings.precision_2d.second_call.invites.hcp_min   # 9
+  param  t_open_2d_hcp_max = tuning.openings.precision_2d.open_2d.hcp_max   # 15
+  param  t_open_2d_hcp_min = tuning.openings.precision_2d.open_2d.hcp_min   # 11
+  param  t_preemptive_length_min = tuning.openings.precision_2d.second_call.preemptive.length_min   # 6
 
 define prec_2d_shape = (S=4, H=4, D=1, C=4) | (S=4, H=4, D=0, C=5) | (S=4, H=3, D=1, C=5, quality(C)<=fair) | (S=3, H=4, D=1, C=5, quality(C)<=fair)
 
@@ -32,22 +39,22 @@ define prec_2d_shape = (S=4, H=4, D=1, C=4) | (S=4, H=4, D=0, C=5) | (S=4, H=3, 
 # Priority 1: it takes these hands from the one-level openings.
 when opening
   2D  "Precision 2♦: 11-15, short diamonds"   alert
-      shows hcp=11..15, prec_2d_shape
+      shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, prec_2d_shape
       artificial
       priority 1
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
   2N  "Asks for shape and strength: 11+, game forcing"   alert
-      shows hcp>=11
+      shows hcp>=t_asks_shape_strength_hcp_min
       sets  forcing=game, ask=precision_2d
       artificial
   P   "Six or more diamonds: to play"     shows D>=6, hcp<=10
       priority 1
-  3D  "Six or more diamonds: invites 3NT"   shows D>=6, hcp=9..10, quality(D)>=good
+  3D  "Six or more diamonds: invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
       priority 1
-  3H  "Preemptive: six or more hearts"    shows H>=6, hcp<=8
-  3S  "Preemptive: six or more spades"    shows S>=6, hcp<=8
+  3H  "Preemptive: six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+  3S  "Preemptive: six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
   2S  "Sign-off"                          shows S>=3, S>H, hcp<=10
   2H  "Sign-off"                          shows H>=3, hcp<=10
   3C  "Sign-off"                          shows C>=4, hcp<=10, S<=2, H<=2
@@ -68,12 +75,12 @@ after 2D (P) 3D (P)
 when asked precision_2d
   3C  "3-4-1-5"                       shows S=3, H=4, C=5
   3D  "4-3-1-5"                       shows S=4, H=3, C=5
-  3H  "4-4-1-4, 11-13"                shows S=4, H=4, D=1, hcp<=13
-  3S  "4-4-1-4, 14-15"                shows S=4, H=4, D=1, hcp>=14
-  3N  "4-4-1-4, 14-15, the ♦A or ♦K"  shows S=4, H=4, D=1, hcp>=14, has(A,D) | has(K,D)
+  3H  "4-4-1-4, 11-13"                shows S=4, H=4, D=1, hcp<=t_band_hcp_min-1
+  3S  "4-4-1-4, 14-15"                shows S=4, H=4, D=1, hcp>=t_band_hcp_min
+  3N  "4-4-1-4, 14-15, the ♦A or ♦K"  shows S=4, H=4, D=1, hcp>=t_band_hcp_min, has(A,D) | has(K,D)
       priority 1
-  4C  "4-4-0-5, 11-13"                shows S=4, H=4, D=0, hcp<=13
-  4D  "4-4-0-5, 14-15"                shows S=4, H=4, D=0, hcp>=14
+  4C  "4-4-0-5, 11-13"                shows S=4, H=4, D=0, hcp<=t_band_hcp_min-1
+  4D  "4-4-0-5, 14-15"                shows S=4, H=4, D=0, hcp>=t_band_hcp_min
 
 # ── Responder places the contract ────────────────────────────────────
 # Opener's shape is known: game in a major with a 4-4 fit (or five

@@ -23,23 +23,35 @@ module benjamin "Benjamin 2♣ and 2♦"
   convention  bidding_conventions/benjamin_2d
   needs  strong-openings
   skill  bidding_conventions/benjamin_2d
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_invites_hcp_min = tuning.openings.benjamin_2d.rebid.invites.hcp_min   # 28
+  param  t_open_2c_22_hcp_min = tuning.openings.benjamin_2d.open_2c_22.hcp_min   # 22
+  param  t_open_2c_hcp_max = tuning.openings.benjamin_2d.open_2c.hcp_max   # 23
+  param  t_open_2c_hcp_min = tuning.openings.benjamin_2d.open_2c.hcp_min   # 20
+  param  t_open_2d_23_hcp_min = tuning.openings.benjamin_2d.open_2d_23.hcp_min   # 23
+  param  t_open_2d_24_hcp_min = tuning.openings.benjamin_2d.open_2d_24.hcp_min   # 24
+  param  t_open_2d_hcp_min = tuning.openings.benjamin_2d.open_2d.hcp_min   # 22
+  param  t_positive_major_minor_hcp_min = tuning.openings.benjamin_2d.positive_major_minor.hcp_min   # 7
+  param  t_raise_some_values_hcp_min = tuning.openings.benjamin_2d.later.raise_some_values.hcp_min   # 4
+  param  t_slam_maximum_hcp_min = tuning.openings.benjamin_2d.rebid.slam_maximum.hcp_min   # 23
+  param  t_weak_hcp_max = tuning.openings.benjamin_2d.later.weak.hcp_max   # 5
 
 when opening
 # The strong two: about nine tricks.
   2C  "Benjamin 2♣: 22-23, or a strong two"   alert
-      shows hcp=22..23 | (!balanced, hcp=20..23, losers<=4, (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | shape 5-5-x-x | shape 6-5-x-x)
+      shows hcp=t_open_2c_22_hcp_min..t_open_2c_hcp_max | (!balanced, hcp=t_open_2c_hcp_min..t_open_2c_hcp_max, losers<=4, (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | shape 5-5-x-x | shape 6-5-x-x)
       sets  forcing=game, ask=strong_2c
       artificial
       priority 1
   2D  "Benjamin 2♦: game forcing, 24+"   alert
-      shows hcp>=24 | (hcp=23, longest<=4)
+      shows hcp>=t_open_2d_24_hcp_min | (hcp=t_open_2d_23_hcp_min, longest<=4)
       sets  forcing=game, ask=benjamin
       artificial
       priority 1
   # Game in hand (Wikipedia: 2♦ is the game force on playing tricks):
   # BBA opens 2♦ with 22-23 and at most one loser (Benjamin_2D: 4 of 4).
   2D  "Benjamin 2♦: game in hand, 22+ and at most one loser"   alert
-      shows hcp>=22, losers<=1
+      shows hcp>=t_open_2d_hcp_min, losers<=1
       sets  forcing=game, ask=benjamin
       artificial
       priority 2
@@ -51,7 +63,7 @@ when opening
 # continuations had no rule (benjamin.notes.md). A raise of opener's
 # major after the waiting 2♦ agrees it.
 after 2C (P) 2D (P) 2M (P)
-  3M  "Three or more {M}: a raise with some values"   shows M>=3, hcp>=4
+  3M  "Three or more {M}: a raise with some values"   shows M>=3, hcp>=t_raise_some_values_hcp_min
       sets  trump=M
       priority 1
 
@@ -68,7 +80,7 @@ when asked benjamin
   2H  "Five or more hearts, any strength"         shows H>=5, H>S
   3C  "Six or more clubs, no five-card major"      shows C>=6, C>=D, H<=4, S<=4
   3D  "Six or more diamonds, no five-card major"   shows D>=6, D>C, H<=4, S<=4
-  3N  "Positive: 7+ HCP, no five-card major or six-card minor"   shows hcp>=7, H<=4, S<=4, D<=5, C<=5
+  3N  "Positive: 7+ HCP, no five-card major or six-card minor"   shows hcp>=t_positive_major_minor_hcp_min, H<=4, S<=4, D<=5, C<=5
   2N  "Negative: 0-6, no five-card major or six-card minor"      artificial
       priority -1
 
@@ -92,7 +104,7 @@ after 2D (P) 2y (P) | 2D (P) 3y (P) when y is not N
 # to game (BBA: 4 of 4 with 0-6 there, two of them 3NT); more cue-bids
 # (control-bids.bid) or asks.
 after 2D (P) 2M (P) 3M (P)
-  4M  "Weak: 0-5, game"    shows hcp<=5
+  4M  "Weak: 0-5, game"    shows hcp<=t_weak_hcp_max
       priority 2
 
 # Opener over responder's game in the agreed major (0-5 after the raise,
@@ -125,7 +137,7 @@ after 2D (P) 3N (P)
   # 37 or more between us.
   7N  "Grand slam"   shows hcp + partner.hcp.min >= 37
       priority 3
-  5N  "Slam: 6NT, or 7NT with a maximum"    shows hcp>=23
+  5N  "Slam: 6NT, or 7NT with a maximum"    shows hcp>=t_slam_maximum_hcp_min
       sets  forcing=game
       priority 2
 after 2D (P) 3N (P) 5N (P)
@@ -141,7 +153,7 @@ after 2D (P) 2N (P)
   3S  "Five or more spades"      shows S>=5
   3N  "Balanced"                 shows balanced
       priority 1
-  4N  "Balanced 28+: invites 6NT"   shows balanced, hcp>=28
+  4N  "Balanced 28+: invites 6NT"   shows balanced, hcp>=t_invites_hcp_min
       sets  ask=quant
       priority 2
 

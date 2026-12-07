@@ -16,6 +16,12 @@ module namyats "Namyats: 4♣/4♦ strong major preempts"
   convention  bidding_conventions/namyats
   needs  preempts
   skill  bidding_conventions/namyats
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_open_4c_hcp_max = tuning.openings.namyats.open_4c.hcp_max   # 13
+  param  t_open_4c_hcp_min = tuning.openings.namyats.open_4c.hcp_min   # 9
+  param  t_open_4d_hcp_max = tuning.openings.namyats.open_4d.hcp_max   # 13
+  param  t_open_4d_hcp_min = tuning.openings.namyats.open_4d.hcp_min   # 9
+  param  t_relay_slam_interest_hcp_min = tuning.openings.namyats.second_call.relay_slam_interest.hcp_min   # 15
 
 # ── The opening ──────────────────────────────────────────────────────
 # Exactly seven cards headed by the ace-king-queen, 9-13 HCP, no side
@@ -26,12 +32,12 @@ module namyats "Namyats: 4♣/4♦ strong major preempts"
 # where BBA opened 1M; namyats.notes.md). Ahead of the one-level opening.
 when opening, seat<=3
   4C  "Namyats: a strong preempt in hearts, 8-9 tricks"   alert
-      shows H=7, has(A,H), has(K,H), has(Q,H), hcp=9..13, S<=3
+      shows H=7, has(A,H), has(K,H), has(Q,H), hcp=t_open_4c_hcp_min..t_open_4c_hcp_max, S<=3
       shows !has(A,S), !has(K,S), !has(A,D), !has(K,D), !has(A,C), !has(K,C)
       artificial
       priority 1
   4D  "Namyats: a strong preempt in spades, 8-9 tricks"   alert
-      shows S=7, has(A,S), has(K,S), has(Q,S), hcp=9..13, H<=3
+      shows S=7, has(A,S), has(K,S), has(Q,S), hcp=t_open_4d_hcp_min..t_open_4d_hcp_max, H<=3
       shows !has(A,H), !has(K,H), !has(A,D), !has(K,D), !has(A,C), !has(K,C)
       artificial
       priority 1
@@ -41,14 +47,14 @@ after 4C (P) | 4C (X)
   4H  "Sign-off: no slam interest"
       priority -1
   4D  "Relay: slam interest in hearts"   alert
-      shows controls>=5 | hcp>=15, quick_tricks>=3
+      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=3
       sets  trump=H, ask=namyats(H)
       artificial
 after 4D (P) | 4D (X)
   4S  "Sign-off: no slam interest"
       priority -1
   4H  "Relay: slam interest in spades"   alert
-      shows controls>=5 | hcp>=15, quick_tricks>=3
+      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=3
       sets  trump=S, ask=namyats(S)
       artificial
 

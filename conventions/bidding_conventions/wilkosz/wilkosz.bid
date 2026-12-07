@@ -23,35 +23,42 @@ module wilkosz "Wilkosz 2♦"
   convention  bidding_conventions/wilkosz
   needs  preempts
   skill  bidding_conventions/wilkosz
+  # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_asks_suits_hcp_min = tuning.openings.wilkosz.second_call.asks_suits.hcp_min   # 14
+  param  t_bid_your_major_hcp_min = tuning.openings.wilkosz.second_call.bid_your_major.hcp_min   # 12
+  param  t_invitational_both_majors_hcp_min = tuning.openings.wilkosz.second_call.invitational_both_majors.hcp_min   # 10
+  param  t_maximum_hcp_min = tuning.openings.wilkosz.rebid.maximum.hcp_min   # 9
+  param  t_open_2d_hcp_max = tuning.openings.wilkosz.open_2d.hcp_max   # 10
+  param  t_open_2d_hcp_min = tuning.openings.wilkosz.open_2d.hcp_min   # 5
 
 define wilkosz_shape = (H>=5, S>=5) | (H>=5, C>=5) | (H>=5, D>=5) | (S>=5, C>=5) | (S>=5, D>=5)
 
 # ── The opening ──────────────────────────────────────────────────────
 when opening, seat<=3
   2D  "Wilkosz: 5-5 in two suits, one a major, 5-10"   alert
-      shows hcp=5..10, wilkosz_shape
+      shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, wilkosz_shape
       artificial
       priority 1
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
   2N  "Asks for the suits: 14+"   alert
-      shows hcp>=14
+      shows hcp>=t_asks_suits_hcp_min
       sets  forcing=game, ask=wilkosz
       artificial
   4D  "Game: bid your major"   alert
-      shows H>=3, S>=3, hcp=12..13
+      shows H>=3, S>=3, hcp=t_bid_your_major_hcp_min..t_asks_suits_hcp_min-1
       artificial
   3D  "Invitational: three or more in both majors"   alert
-      shows H>=3, S>=3, hcp=10..11
+      shows H>=3, S>=3, hcp=t_invitational_both_majors_hcp_min..t_bid_your_major_hcp_min-1
       artificial
   3C  "Six or more clubs: to play"
       shows C>=6, hcp<=13
       priority 1
   2S  "Pass or correct: spades if you have them"   alert
-      shows S>=3, S>H, hcp<=13
+      shows S>=3, S>H, hcp<=t_asks_suits_hcp_min-1
   2H  "Pass or correct: hearts if you have them"   alert
-      shows hcp<=13
+      shows hcp<=t_asks_suits_hcp_min-1
       artificial
       priority -1
 
@@ -66,8 +73,8 @@ after 2D (P) 2S (P) | 2D (X) 2S (P)
 after 2D (P) 3C (P) | 2D (X) 3C (P)
   P   "Partner's suit: to play"
 after 2D (P) 3D (P) | 2D (X) 3D (P)
-  4S  "Maximum, spades"     shows S>=5, hcp>=9, S>=H
-  4H  "Maximum, hearts"     shows H>=5, hcp>=9
+  4S  "Maximum, spades"     shows S>=5, hcp>=t_maximum_hcp_min, S>=H
+  4H  "Maximum, hearts"     shows H>=5, hcp>=t_maximum_hcp_min
   3S  "Minimum, spades"     shows S>=5, S>=H
   3H  "Minimum, hearts"     shows H>=5
 after 2D (P) 4D (P) | 2D (X) 4D (P)
