@@ -714,6 +714,16 @@ opener has no answer rule at all, a gap outside this convention.
    shortness raise, 4♣ 6-4 choice of games, 4♦ keycard) is a different
    scheme, not implemented; it would be a fourth option.
 
+**Self A/B** (2026-12-08; BBA does not play it): Slam_after_Stayman,
+Slam_after_Stayman_or_Jacoby_w30plus, _w31plus, GIB_1N-P-2C and
+NT_Splinter, 500 boards each, both pairs `slam_tries` standard against
+reverse_baze, `compare --par` with rbb 0.21.0, `self_ab.py` verdict: 236
+boards change (124 even, 112 odd); the acting side's contract errors
++198.8 IMPs (+0.84 a changed board; halves +34.8 / +164.0, agree; z
++2.8): gains. The gain is the 4♦ keycard ask where we bid 6M blind (2♠:
+71 boards +105; 2♥: 78 boards +85); the 3oM raise against our standard
+one is about even (3♠ -> 4♣ 38 boards -6, 3♥ -> 4♣ 37 boards +14).
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
