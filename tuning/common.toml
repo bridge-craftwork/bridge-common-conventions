@@ -660,6 +660,7 @@
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
 "over_3nt_opening.gerber" = { value = false, kind = "switch", desc = "3NT opening - 4C is Gerber (31 between the hands), not the club slam try" }
 "gerber.after_stayman_2d" = { value = true, kind = "switch", desc = "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)" }
+"gerber.ask_values" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Who asks with Gerber over 1NT and 2NT: total_points (the hands that would bid 6NT, 32 between the hands; over 2NT a long club suit with slam-invite values), hcp (31 HCP between the hands; over 2NT six clubs from 29)" }
 "exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
 "gerber.king.controls_keycards_n_keycards_n_min" = { value = 1, kind = "agreement", desc = "5H: 1 king" }
 "gerber.kings.controls_keycards_n_keycards_n_min" = { value = 0, kind = "agreement", desc = "5D: 0 or 4 kings" }
