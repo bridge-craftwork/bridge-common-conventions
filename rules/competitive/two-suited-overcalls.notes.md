@@ -676,6 +676,44 @@ stopped at a floor because no maximum branch existed. Brill daily
   explanation. Brill replay (dailies 12-05..12-07, local Brill): board 5
   of the MP strongest hand 12-07, 3H -> 4H, 32.8% -> 70.7%.
 
+## A strong two-suiter over their 1H-4H (Rick, 2026-12-08)
+
+Brill daily 2026-12-07 (MP), board 4: South AK652.A.KQ7532.5 over
+1H P 4H passed (the defenders' fallback, `advances.bid`); the field
+bid 4S. Now, in the direct seat over (1H) P (4H), 4S natural with five
+or more spades in a six-five (either way round) with 17+ HCP, three
+losers or fewer, or 15+ HCP with four losers.
+
+- Tuning: `competitive.overcalls.two_suited.direct.over_game.hcp_min`
+  (17), `.over_game.losers_max` (3), `.over_game_mid.hcp_min` (15),
+  `.over_game_mid.losers_max` (4).
+- **Simulator review** (2026-12-08, rusty-bidding-bot
+  `docs/reviews/2026-12-08-sim-165-166.md`, 500 deals a position,
+  plain and biased double dummy, static and bid out): 4S is clearly
+  right on every 15-16 HCP hand with three or four losers, at IMPs and
+  MP; the 14 HCP four-loser hand is a coin flip once their double
+  counts (+8.1 plain, -0.9 biased), so the entry was tightened from
+  "17+ or four losers" to the above.
+- **Sim-rejected for now (biased DD):** 4NT for the minors over 4H and
+  over 4S, and 5H with six hearts and a five-card minor over 4S: +6 to
+  +8 IMPs a position on plain double dummy but -1.7 to -4.0 on biased,
+  on every position. The `.test` file keeps those hands as passes. The
+  existing six-six / seven-five Unusual 4NT is unchanged.
+- Not written: the balancing seat (1M) P (4M) P (P), five-five hands,
+  one-suiters (the takeout double and natural overcalls over a 4M
+  opening live in `vs-preempts.bid`), and anything over 1S-4S.
+- Adoption (2026-12-08, pack 0876938 vs b0c2796, rbb 0.21.0): a rare
+  position. The 100k Random_Pavlicek_21GF (`--ew-set
+  preempts.vul_one_honour=true`) changed **no board**, so its halves
+  say nothing; the tripwire (342 scenarios, `--limit 50`, profiles
+  none and bba) is identical; BEN (bench-diff, 102,559 positions,
+  fresh base answers) changed no call, only the reading of their 4S at
+  this position (1H P 4H 4S, two positions). Merged on the simulator
+  review as the evidence, with BEN and the tripwire showing no other
+  change. Brill replay (dailies 12-05..12-07, the wider first version):
+  board 4 of the MP strongest hand 12-07, pass -> 4S, 12.1% -> 63.8%;
+  that hand bids 4S under the narrowed entry too.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
@@ -776,4 +814,12 @@ stopped at a floor because no maximum branch existed. Brill daily
   The six-five requirement and the minor's one loser fewer are ours.
 - **Ron Klinger**, *The Modern Losing Trick Count* (2001): the losing
   trick count the `losers` term counts.
+- **Bridge World Standard**, complete system, section VI.A "Against a
+  natural preempt"
+  (<https://www.bridgeworld.com/pages/readingroom/bws/bwscompletesystem.html>,
+  read 2026-12-08): a jump in a new suit is natural; a 4NT overcall "of
+  four hearts shows minors", "of four spades shows a non-spade
+  two-suiter" (not played: sim-rejected for now). The 4S overcall's
+  strength is ours, set by the simulator review of 2026-12-08
+  (rusty-bidding-bot `docs/reviews/2026-12-08-sim-165-166.md`).
 

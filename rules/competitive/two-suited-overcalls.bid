@@ -118,6 +118,10 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  t_strong_game_hcp_min = tuning.competitive.overcalls.two_suited.later.strong_game.hcp_min   # 17
   param  t_strong_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_game.losers_max   # 4
   param  t_strong_minor_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_minor_game.losers_max   # 3
+  param  t_over_game_hcp_min = tuning.competitive.overcalls.two_suited.direct.over_game.hcp_min   # 17
+  param  t_over_game_losers_max = tuning.competitive.overcalls.two_suited.direct.over_game.losers_max   # 3
+  param  t_over_game_mid_hcp_min = tuning.competitive.overcalls.two_suited.direct.over_game_mid.hcp_min   # 15
+  param  t_over_game_mid_losers_max = tuning.competitive.overcalls.two_suited.direct.over_game_mid.losers_max   # 4
 
 # Their opening, or their opening and 1NT response: the cue of opener's
 # suit over (1x) P (1N) is the same Michaels two-suiter as the direct
@@ -1192,6 +1196,19 @@ after (3m) P (4M) when u4n_play, lho.m>=5
       shows C>=5 | m is C, D>=5 | m is D, H>=5 | M is H, S>=5 | M is S
       shows losers<=5
       priority 1
+
+# A strong two-suiter over their 1H-4H (Rick, 2026-12-08: Brill daily
+# 12-07, board 4, AK652.A.KQ7532.5 passed 1H P 4H; the field bid 4S):
+# 4S natural with five or more spades in a six-five, 17+ HCP, three
+# losers or fewer, or 15+ with four (the simulator review of
+# 2026-12-08, rusty-bidding-bot docs/reviews/2026-12-08-sim-165-166.md:
+# 14 HCP with four losers is a coin flip once their double counts).
+# 4NT for the minors and 5H over 4S were rejected by the same review
+# for now (notes).
+define strong_over_game = longest>=6, second_longest>=5, hcp>=t_over_game_hcp_min | losers<=t_over_game_losers_max | (hcp>=t_over_game_mid_hcp_min, losers<=t_over_game_mid_losers_max)
+after (1H) P (4H)
+  4S  "Natural: five or more spades, a strong two-suiter, six-five"
+      shows S>=5, strong_over_game
 
 # Advancer: the longer of partner's suits (the lower with equal length)
 # at the five level.

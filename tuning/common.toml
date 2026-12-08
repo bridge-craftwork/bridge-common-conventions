@@ -343,6 +343,10 @@
 "overcalls.two_suited.direct.unusual.points_min" = { value = 9, kind = "agreement", desc = "2m: Michaels: five or more in each major" }
 "overcalls.two_suited.direct.unusual_suits_they.points_min" = { value = 12, kind = "agreement", desc = "2N: Unusual 2NT: five-five in the two suits they have not bid" }
 "overcalls.two_suited.direct.unusual_unbid_suits.hcp_min" = { value = 6, kind = "agreement", desc = "1N: Unusual 1NT: diamonds and hearts, five-four or better" }
+"overcalls.two_suited.direct.over_game.hcp_min" = { value = 17, min = 14, max = 22, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP" }
+"overcalls.two_suited.direct.over_game.losers_max" = { value = 3, min = 2, max = 6, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S with this many losers or fewer, whatever the HCP" }
+"overcalls.two_suited.direct.over_game_mid.hcp_min" = { value = 15, min = 12, max = 20, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP with over_game_mid.losers_max losers" }
+"overcalls.two_suited.direct.over_game_mid.losers_max" = { value = 4, min = 2, max = 6, kind = "judgment", desc = "Over their 1H-4H: the losers the over_game_mid.hcp_min arm allows" }
 "overcalls.two_suited.later.invites_partner_s.hcp_min" = { value = 10, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
 "overcalls.two_suited.later.maximum_my_minor.hcp_min" = { value = 13, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
 "overcalls.two_suited.later.strong_suiter_invites.hcp_max" = { value = 16, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
