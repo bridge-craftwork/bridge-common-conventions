@@ -746,6 +746,8 @@
 "reverse_flannery.second_call.reverse_flannery.hcp_max" = { value = 10, kind = "agreement", desc = "2S: Reverse Flannery: five spades, four hearts, 9-10 HCP" }
 "reverse_flannery.second_call.reverse_flannery.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
 "reverse_flannery.second_call.reverse_flannery_9.hcp_min" = { value = 9, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
+"strong.unbalanced_cut.hcp_min" = { value = 19, min = 15, max = 22, kind = "agreement", desc = "The unbalanced strong cut: from this HCP with the declarer points below, 2♣ (strong-openings.bid); a one-level opening stops one below either (base.bid)" }
+"strong.unbalanced_cut.declarer_points_min" = { value = 23, min = 19, max = 26, kind = "agreement", desc = "The unbalanced strong cut: from these declarer points (HCP + length points), 2♣ with the HCP above or on playing strength (strong-openings.bid); a one-level opening stops one below (base.bid)" }
 "strong.later.band.hcp_min" = { value = 3, kind = "agreement", desc = "3C: Second negative: fewer than 3 HCP" }
 "strong.open_2c.hcp_max" = { value = 23, kind = "agreement", desc = "2C: Strong 2♣: {c_min}+ HCP" }
 "strong.open_2c.hcp_min" = { value = 17, kind = "agreement", desc = "2C: Strong 2♣: nine tricks with a major" }

@@ -190,6 +190,16 @@ The one-level openings stop at `c_min-1` (`two_level.two_clubs.min_hcp`,
 22). The minimum lengths were enum fields and stayed literal; see the
 next section.
 
+**The unbalanced strong cut (Rick, 2026-12-07).** The other top, 18 HCP
+or 22 declarer points (`hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1`),
+is not the card's 2♣ floor: it pairs with strong-openings.bid's 2♣ on
+19 HCP and 23 declarer points (and the 23 of the two playing-strength
+2♣s). Both modules read one tuning pair,
+`tuning.openings.strong.unbalanced_cut.hcp_min` (19) and
+`.declarer_points_min` (23), so a profile that moves the cut moves both
+sides of it. A refactor: values as before, no call changed (see
+strong-openings.notes.md for the check).
+
 ## The minimum lengths read from the card (Rick, 2026-12-05)
 
 `major_openings.min_length_1st_2nd` / `min_length_3rd_4th` (4..5) and
@@ -292,6 +302,7 @@ third seat lose until the raises read the opener's length.
   (bridge-classroom-bug-artifacts #94); 6NT as the reading of the answer
   is standard practice (a five-level suit accepts and offers a strain),
   not yet cited.
+- The unbalanced strong cut as one tuning pair shared with strong-openings.bid: Rick, 2026-12-07.
 - Minimum lengths from the card: Rick, 2026-12-05 (numeric fields; third seat follows `min_length_3rd_4th`; 4-4 majors open a minor in four-card-major styles; 1♦ 4+ makes 1♣ could-be-short, announced; no alert for a third-seat four-card major); runs in `bcc-worktrees/minlen-runs/`.
 - ACBL Alert Procedures (the 1♣ announcement "could be short" and its pre-alert): our reading, as in alerts.toml.
 - GIB's bidding tree (BBO's `gibrest`, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), agreed-path comparison on 21GF-GIB, Rick 2026-11-25: "The openings against GIB's tree".
