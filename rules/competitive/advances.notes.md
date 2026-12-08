@@ -547,6 +547,14 @@ Advancer bids game over four of the overcaller's minor with two or
 more. Slam tries are left to the slam modules (5NT pick-a-slam
 already applies).
 
+Adoption, together with the reverse and doubler fixes (responder-rebids,
+balancing): 100k random deals 66 boards changed, the acting side's
+contract errors +168.4 IMPs p-weighted (halves +139 / +29), distance
+from par +171; tripwire (all scenarios, 50 boards) 5 boards changed,
+all at these positions; BEN bench 8 calls changed, all passes of these
+forces. The one losing pattern: 1S 2C 2S 3H P 4C (six clubs over their
+raise, 4 boards, -20).
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
