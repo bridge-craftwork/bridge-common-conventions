@@ -375,7 +375,7 @@ after (1x) 2y (P) 3z (P) | (1x) 2y (X) 3z (P) | (1x) 2y (2x) 3z (P) when y is no
       priority -2
   3N  "Forced: no fit, no stopper"           priority -3
 # Advancer over the overcaller's four of his minor: game in it.
-after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P) 4y (P) when y is C | y is D, z is H | z is S
+after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P) 4y (P) when y is not x, z is not x, z is not y, y is C | y is D, z is H | z is S
   5{y} "Game: two or more {y}"               shows y>=2
 # ── The overcaller after advancer's raise (competitive round, 2026-11-28)
 # Nothing was written: the overcaller passed every raise, game or not
