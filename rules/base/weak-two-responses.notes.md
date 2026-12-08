@@ -546,6 +546,46 @@ docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
 versions tried and the measurements: total-tricks.notes.md, "Read as
 the raise".
 
+
+## Game in the fit over their double (Rick, 2026-12-08)
+
+P 2♠ X with AJ2.KQT862.KQ9.3 (15 HCP, three spades) competed to 3♠ by
+the Law (total-tricks.bid), and the field bid 4♠ (Brill daily
+2026-12-07 MP-strong b8; South is responder). Over the double the
+uncontested "Game in the fit" was not written, and the 2NT ask is
+barred with a five-card side major, so only the Law's compete was
+left. Rick: the Law's cap is for the weak hands; with game values and a
+fit, game or a forcing ask. Now over 2M (X): three or more trumps and
+15-16 HCP bids game; from 17 the 2NT ask, as the call grid wrote it
+(the redouble needs two or fewer trumps), except that with a five-card
+side major (no ask) game is bid up to 19. Majors only. Tuning:
+`preempts.weak_two_responses.second_call.game_over_double.hcp_min` (15)
+and `.ask_hcp_min` (17). Uncontested, game at none vulnerable with
+three trumps starts at 16 (BBA's probe); over the double we take 15,
+Rick's "about 15+".
+
+Simulator verdict (the measurement session, 2026-12-08, 500 deals a
+position, plain and biased double dummy): at 16 HCP the game over the
+double wins on plain DD but loses on biased DD, so it is not actionable
+on the simulator alone. Provisional: the 15 floor stands only if the
+100k gains with both halves; otherwise try 16 or 17 (the ask moving up
+with it) or wait for the game-valuation primitive.
+
+Measured 2026-12-08 (rbb v0.21.0; base: the opener five-five item,
+c5216e6; this item 2911327, game from 15):
+- 100,000 random deals: 13 boards change. The acting side's contract
+  errors (p-weighted) +38.7 IMPs, halves +24.7 / +14.0, which agree
+  (p = 1: +32, +18 / +14); distance from par +32 (+20 / +12). The
+  2N -> 4M and 3M -> 4M changes over 2M X all gain.
+- Tripwire: 29 of 17,205 auctions change (W2_X_XX 12,
+  McCabe_After_Weak_2 14, ...). BEN bench-diff: 3 calls change (P 2H X:
+  2N -> 4H with Q432.KQ4.K65.AJ2, and two later doubles).
+- Adopted at 15: the 100k gains clearly with both halves, the condition
+  set for it given the simulator verdict above. A variant from 16 (pack
+  branch top-doubler-max-i5-16, 891bf1f) was built and not measured;
+  it stays unmerged.
+Provisional: majors only (no 5D or 3NT raise over 2D X).
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
@@ -585,3 +625,4 @@ the raise".
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
+- Game in the fit over their double (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 MP-strong b8). Over a takeout double the normal responses to a weak two stay on (Bridge wiki, "Weak two bid", bridge.fandom.com, fetched 2026-12-08), so the game raise with a fit is the uncontested one; the 15 floor is Rick's, a point under our uncontested 16 at equal vulnerability.
