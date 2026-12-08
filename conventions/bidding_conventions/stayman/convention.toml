@@ -36,9 +36,9 @@ level = 4
 [treatments.slam_tries]
 kind = "enum"
 label = "Stayman: slam tries after a major answer"
-desc = "Responder's 3-of-the-other-major and 4♣/4♦ after 1NT–2♣–2♥/2♠ (and 4♣/4♦ after 2♦). standard: three of the other major is a forcing raise of opener's major with slam interest, 4♣/4♦ splinters. bba: 4♣/4♦ are natural slam tries with six of the minor (after 2♦ too), as BBA plays them."
-options = ["standard", "bba"]
-option_labels = { standard = "3 of the other major: slam raise; 4♣/4♦ splinters", bba = "4♣/4♦: natural six-card-minor slam tries (BBA)" }
+desc = "Responder's 3-of-the-other-major and 4♣/4♦ after 1NT–2♣–2♥/2♠ (and 4♣/4♦ after 2♦). standard: three of the other major is a forcing raise of opener's major with slam interest, 4♣/4♦ splinters. bba: 4♣/4♦ are natural slam tries with six of the minor (after 2♦ too), as BBA plays them. reverse_baze (over 1NT): three of the other major a forcing raise with a short side suit (the next step asks), 4♣ a slam try with the fit and no shortness, 4♦ keycard in opener's major."
+options = ["standard", "bba", "reverse_baze"]
+option_labels = { standard = "3 of the other major: slam raise; 4♣/4♦ splinters", bba = "4♣/4♦: natural six-card-minor slam tries (BBA)", reverse_baze = "Reverse Baze: 3oM short-suit raise, 4♣ slam try, 4♦ keycard" }
 default = "standard"
 level = 4
 

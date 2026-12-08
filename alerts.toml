@@ -108,6 +108,46 @@ wbf = "alert"
 when = "slam_tries = standard: splinters"
 note = "A splinter raise of opener's major above 3NT. The ACBL delays the alert; the EBU does not alert it after the first round; the WBF alerts it. With slam_tries = bba the call is natural (six of the minor) and not alerted."
 
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "3♥/3♠"
+after = "1NT–2♣–2♠/2♥"
+by = "responder"
+rule = "alert"
+when = "slam_tries = reverse_baze: a forcing raise with a short side suit"
+note = "Reverse Baze: three of the other major raises opener's major and shows an unnamed short side suit. Artificial, below 3NT: alerted."
+
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "3♠"
+after = "1NT–2♣–2♠–3♥"
+by = "opener"
+rule = "alert"
+when = "slam_tries = reverse_baze: the relay asks for the short suit"
+note = "Reverse Baze: the next step asks for responder's short suit. Artificial, below 3NT: alerted."
+
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "3NT and the step answers"
+after = "1NT–2♣–2M–3oM"
+by = "either"
+rule = "delayed"
+ebu = "none"
+wbf = "alert"
+when = "slam_tries = reverse_baze: 3NT asks (after 2♥–3♠); the steps name the short suit"
+note = "Reverse Baze's ask at 3NT and the step answers at the four level: conventional calls at 3NT or higher after the opening round. The ACBL delays the alert; the EBU does not alert them; the WBF alerts them."
+
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "4♣/4♦"
+after = "1NT–2♣–2♥/2♠"
+by = "responder"
+rule = "delayed"
+ebu = "none"
+wbf = "alert"
+when = "slam_tries = reverse_baze: 4♣ a slam try with the fit and no shortness, 4♦ keycard"
+note = "Reverse Baze: 4♣ a slam try in opener's major with no short suit, 4♦ keycard ask in it; opener's cooperative answers to 4♣ are artificial too. Above 3NT after the opening round: the ACBL delays the alert, the EBU does not alert, the WBF alerts."
+
 # Jacoby transfers
 [[alert]]
 fields = ["bidding_conventions/jacoby_transfers"]

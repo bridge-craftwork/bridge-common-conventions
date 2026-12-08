@@ -631,13 +631,9 @@ opener's major with slam interest, 4♣/4♦ splinters (GIB's tree; Rick
 2026-12-08: standard bidding treats 3oM as agreeing opener's major with
 a slam try). `bba`: 4♣/4♦ are natural slam tries with six of the minor,
 after 2♦ too (probes/stay-4m-bulk-*.toml); our `bba` profile plays it.
-**Baze is pending a source.** Rick asked for it as a third option. The
-published descriptions found (below) define *Reverse* Baze (3oM an
-unspecified splinter, opener's next step asks; 4♣ a balanced slam try
-with the fit; 4♦ keycard) and Carmichael-Baze; one search summary says
-original Baze swaps 4♣ and 4♦, but no source we could read states the
-original's calls, so none is implemented. Candidate: a `reverse_baze`
-option from Todd and Loeb.
+Original Baze is still without a source (one search summary says it
+swaps 4♣ and 4♦; nothing readable states its calls). Reverse Baze is the
+third option, below.
 
 **`invite_five_major`** (`standard` | `two_nt` | `none`), the hand with
 8-9 and a five-card major when the card plays no Jacoby transfers.
@@ -663,6 +659,61 @@ BBA's `.bbsa` has no key for either (`Extended Stayman`, `Garbage
 Stayman`, `SMOLEN`, the 1N splinters and Puppet are its Stayman-area
 keys), so there is nothing to map.
 
+## Reverse Baze (`slam_tries = reverse_baze`, Rick 2026-12-08)
+
+After 1NT–2♣–2♥/2♠ with a fit for opener's major:
+
+| Responder | Meaning |
+|---|---|
+| 3 of the other major | forcing raise, an unnamed short side suit (singleton or void) |
+| 4♣ | slam try with the fit, no short side suit |
+| 4♦ | keycard ask in opener's major (answered as over 4NT: the card's 1430/0314, `rkcb-1430.bid`; needs Roman keycard on the card) |
+| 4NT | quantitative, no fit (unchanged) |
+
+Over the raise opener bids game with a minimum (15-16), else the next
+step asks (3NT after 2♥–3♠, 3♠ after 2♠–3♥); responder names the short
+suit in steps, low-middle-high: after 3NT 4♣ clubs, 4♦ diamonds, 4♥
+spades; after 3♠ 3NT clubs, 4♣ diamonds, 4♦ hearts. Opener then bids
+game with values wasted opposite it (`working_hcp`, as over a splinter),
+else a control bid (control-bids.bid); responder, the captain, asks.
+Over 4♣ a minimum bids four of the major; otherwise opener cooperates
+(Loeb): with spades 4♦ a diamond control, 4♥ a heart control and no
+diamond control; with hearts 4♠ a spade control and no diamond control,
+4♦ any other acceptance. Strength: the standard slam-try band (31-32
+counting support points opposite opener's minimum) for 3oM and 4♣; 33
+or more asks with 4♦ at once. Over 1NT only: over 2NT the standard
+forcing raise stays (neither source writes Reverse Baze for 2NT, though
+Todd gives the standard 3oM raise there). Interference: the rules apply
+when they double the answer (one test); after their double of 2♣
+opener has no answer rule at all, a gap outside this convention.
+
+**Where the sources differ, and what we chose** (for Rick):
+
+1. **The void step after 2♠–3♥–3♠.** Todd: 3NT shows some void (4♣
+   then asks which: 4♦ clubs, 4♥ diamonds, 4♠ hearts) and 4♣/4♦/4♥
+   singletons in clubs, diamonds, hearts. Loeb: 3NT clubs, 4♣
+   diamonds, 4♦ hearts, singleton or void. **Chosen: Loeb**, one
+   structure in both majors (after 2♥–3♠ Todd too has no void step),
+   every answer below 4♠, and no second relay.
+2. **4♣.** Todd: "quantitative with a fit", no follow-ups. Loeb: a slam
+   try with the fit and no singleton or void, with opener's control-
+   showing answers. **Chosen: Loeb's reading and answers** (the only
+   follow-ups given).
+3. **4♦.** Both: keycard in opener's major. No source gives the
+   answers; we answer as over 4NT (the card's order), a level higher
+   than steps above 4♦ would. A step scheme is a later refinement.
+4. **Opener over 3oM.** Todd: game (examples 5 and 6: 3oM, 4M, then
+   responder's 4NT) or the relay. Loeb: only the relay. Chosen: Todd's
+   both; game with 15-16, the relay with 17.
+5. **After the answer.** Neither source says. Chosen: as over our
+   splinters (wasted values sign off, else a control bid; responder
+   asks for keycards).
+6. **After 2♦.** Neither covers it; nothing changes there.
+7. **Carmichael-Baze** (Todd, examples 11 and 12: 3♣ GF with the other
+   major and a five-card minor, 3♦ balanced GF with the fit, 3oM the
+   shortness raise, 4♣ 6-4 choice of games, 4♦ keycard) is a different
+   scheme, not implemented; it would be a fourth option.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
@@ -674,7 +725,9 @@ keys), so there is nothing to map.
   (read 2026-12-08); Pattaya Bridge Club, "Splinters after Stayman",
   https://www.pattayabridge.com/conventions/SplintersafterStayman_main.htm
   (3oM an ambiguous splinter, 4♣ RKCB, 4♦ a slam try without shortness;
-  unnamed; read 2026-12-08). None defines original Baze.
+  unnamed; read 2026-12-08). None defines original Baze. Reverse Baze
+  (`reverse_baze`) follows Todd and Loeb; where they differ, "Reverse
+  Baze" above.
 - **Invitational five-card major without transfers**
   (`invite_five_major`, 2026-12-08): ACBL Bridge Series, sister repo
   ABS-Lessons, `Originals/ABS1 Bidding in the 21st Century/ABS1-9 The

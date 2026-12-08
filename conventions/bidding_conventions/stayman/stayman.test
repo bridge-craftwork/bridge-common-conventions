@@ -177,3 +177,23 @@ card    Basic-Bridge bidding_conventions/jacoby_transfers=false notrump.one_nt.f
 S KQJ53.73.J95.T96      | 1NT P            | 2NT    | none: no Stayman route; the fallback 2NT invites (responder-rebids.bid)
 card    Basic-Bridge bidding_conventions/jacoby_transfers=false notrump.one_nt.five_card_major=never general.style=bba
 S KQJ53.73.J95.T96      | 1NT P            | 2S     | the bba style plays invite_five_major = none: no Stayman (standard bids 2C); its count signs off
+
+# ── Reverse Baze (slam_tries = reverse_baze; Todd #549, Loeb; Rick 2026-12-08)
+card    21GF-DEFAULT bidding_conventions/stayman:slam_tries=reverse_baze
+dealer  S
+scoring IMP
+N A32.KQ85.AJ842.7      | 1NT P 2C P 2H P  | 3S     | four hearts, a singleton club, slam interest: the forcing raise
+N KQ85.A32.7.AJ842      | 1NT P 2C P 2S P  | 3H     | four spades, a singleton diamond
+N KQ85.A32.KJ4.KJ2      | 1NT P 2C P 2S P  | 4C     | the fit and no shortness: the 4♣ slam try
+N AQ85.A32.AK4.Q32      | 1NT P 2C P 2S P  | 4D     | keycard in spades at once
+S KJ4.AJ73.KQ5.K93      | 1NT P 2C P 2H P 3S P | 3NT | 17: asks for the short suit
+S KJ4.AJ73.Q95.K93      | 1NT P 2C P 2H P 3S P | 4H  | 15, a minimum: game
+N A32.KQ85.AJ842.7      | 1NT P 2C P 2H P 3S P 3NT P | 4C | the first step: short in clubs
+N KQ85.A32.7.AJ842      | 1NT P 2C P 2S P 3H P 3S P | 4C | the second step over 3♠: short in diamonds (Loeb)
+S AJ73.K94.KQ5.Q93      | 1NT P 2C P 2S P 3H P 3S P 4C P | 4S | values wasted opposite the diamond shortness
+S AJ73.KJ4.Q95.K93      | 1NT P 2C P 2S P 4C P | 4S | 15, a minimum: declines
+S AJ73.KQ4.A95.K93      | 1NT P 2C P 2S P 4C P | 4D | 17: cooperates with a diamond control
+# Interference: their double of the answer.
+N A32.KQ85.AJ842.7      | 1NT P 2C P 2H X  | 3S     | over their double of 2♥: still the forcing raise
+# Over 2NT the standard raise stays.
+N A32.KQ85.762.K84      | 2NT P 3C P 3H P  | 3S     | over 2NT: the standard forcing raise
