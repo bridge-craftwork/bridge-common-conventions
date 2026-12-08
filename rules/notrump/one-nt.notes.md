@@ -833,6 +833,15 @@ length count gets wrong: a suit like 65432 may not earn its length
 points, and 9s and 8s together with higher cards may be worth something.
 (Not ruled: the 8-point vulnerable 2NT invitation is unchanged meanwhile.)
 
+## The BBA treatment in tuning (2026-12-08)
+
+`style is bba` is gone from one-nt.bid. Responder's notrump calls read
+`tuning.notrump.one_nt.responder_values` (`total_points`, the default;
+`fitted_counts`, the counts described above), and opener's answer to the
+quantitative 4NT `tuning.notrump.one_nt.quant_answer` (`total_points`;
+`hcp`: 17 accepts). The `bba` profile sets both; `general.style = bba`
+picks it, so BBA's calls are unchanged (compare identical, both styles).
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT

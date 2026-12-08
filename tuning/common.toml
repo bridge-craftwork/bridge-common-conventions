@@ -608,6 +608,9 @@
 "texas.over_3nt_opening" = { value = false, kind = "switch", desc = "Texas transfers over the 3NT opening" }
 "stayman.declined_invite_shows_spades" = { value = false, kind = "switch", desc = "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation" }
 "stayman.minor_try_continuations" = { value = false, kind = "switch", desc = "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)" }
+"one_nt.responder_values" = { value = "total_points", options = ["total_points", "fitted_counts"], kind = "switch", desc = "Responder's notrump calls over 1NT (pass, 2NT, 3NT, 4NT, 6NT): total_points (the strength bands against opener's range), fitted_counts (opposite 15-17 the fitted counts nt_points/nt_game_points, game a point earlier at IMPs; 4NT from 16 HCP; opposite another range HCP by shape and tens)" }
+"one_nt.quant_answer" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Opener of 1NT over the quantitative 4NT: total_points (slam with 32 combined), hcp (17 HCP accepts, 16 declines whatever the tens; a higher notrump answers by total points)" }
+"after_2nt.responder_values" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Responder over 2NT (Stayman, Puppet, 3NT, 4NT, 6NT, pass): total_points (the strength bands; no Stayman with 4-3-3-3), hcp (in HCP, tens aside: pass with 4 or less, from 5 Stayman with any shape or 3NT, 4NT from 11; 5-5 majors transfer to spades first)" }
 "interference.later.invitational_fit.total_points_max" = { value = 9, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
 "interference.later.invitational_fit.total_points_min" = { value = 8, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
 "interference.rebid.club_stopper.hcp_min" = { value = 8, kind = "agreement", desc = "2N: 8-9 HCP, a club stopper" }
