@@ -54,9 +54,9 @@ more). The rules no longer test `style is bba`: `general.style = bba`
 picks the `bba` tuning profile (tuning/bba.toml), whose values switch the
 treatments below (2026-12-08), and its `[card]` table plays
 `bidding_conventions/stayman:slam_tries = bba` and `:invite_five_major
-= none` where a card is silent. Left: minor-transfers.bid's `bba` option
-of the card field `minor_suit_transfers:style` (its name is Rick's to
-choose). What changes:
+= none` where a card is silent. The last `bba` name, the option of the
+card field `minor_suit_transfers:style`, became `two_s_three_c` (Rick,
+2026-12-08; `bba` still reads as it). What changes:
 
 | item | where | notes |
 |---|---|---|

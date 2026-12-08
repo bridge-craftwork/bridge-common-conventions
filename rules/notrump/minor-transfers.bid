@@ -56,8 +56,8 @@ after nt1 2N (P) when mtp, style is four_way_reversed
   3D  "Good diamond support: Kxx or better"   shows D>=3, has(A,D) | has(K,D)
   3C  "No good diamond support"                alert  artificial
 
-# ── bba: 2S transfers to clubs, 3C to diamonds; opener always completes.
-after nt1 when (!they.bid | systems_on), mtp, style is bba
+# ── two_s_three_c (was `bba`): 2S transfers to clubs, 3C to diamonds; opener always completes.
+after nt1 when (!they.bid | systems_on), mtp, style is two_s_three_c
   # Also the slam hands (rebalance step 4, 2026-12-03): with the cap at
   # invitational, the splinters and the slam try below were out of reach
   # and 1NT-3NT held 6-7 of a minor and 14-20 (BBA transfers and bids
@@ -65,9 +65,9 @@ after nt1 when (!they.bid | systems_on), mtp, style is bba
   # shortness still bid 3NT at once.
   2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, strength<=invite | (hcp>=t_transfer_hcp_min, H<=1 | S<=1) | hcp>=t_transfer_14_hcp_min  sets forcing=round, ask=transfer(C)  artificial
   3C  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, strength<=invite | (hcp>=t_transfer_hcp_min, H<=1 | S<=1) | hcp>=t_transfer_14_hcp_min  sets forcing=round, ask=transfer(D)  artificial
-after nt1 2S (P) when mtp, style is bba
+after nt1 2S (P) when mtp, style is two_s_three_c
   3C  "Completes the transfer"
-after nt1 3C (P) when mtp, style is bba
+after nt1 3C (P) when mtp, style is two_s_three_c
   3D  "Completes the transfer"
 
 # ── two_nt_three_c: 2NT transfers to clubs, 3C to diamonds; opener always
@@ -179,26 +179,26 @@ after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
       sets  trump=C
   5C  "To play"   sets trump=C
       priority -1
-# The bba style's answers (rebalance step 4, 2026-12-03), as above with
+# The two_s_three_c style's answers (rebalance step 4, 2026-12-03), as above with
 # 2S for clubs: over a splinter, 3NT with the suit held, four of the
 # minor with a fit, the top of the range and nothing wasted, else five.
 # Over the slam try (4m: 6+, 14+, no shortness) the 1NT opener does not
 # ask (Rick, 2026-11-28): a control bid accepts (a fit and 16-17, or
 # 15 with an honour in the minor), five of the minor declines.
-after nt1_undoubled 3C (P) 3D (P) 3H (P) | nt1_undoubled 2S (P) 3C (P) 3H (P) when mtp, style is bba
+after nt1_undoubled 3C (P) 3D (P) 3H (P) | nt1_undoubled 2S (P) 3C (P) 3H (P) when mtp, style is two_s_three_c
   3N  "Values in hearts: to play"   shows stop(H)
   4{trump}  "Fit, slam interest, nothing wasted in hearts"   shows trump>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(H)
   5{trump}  "To play"
       priority -1
-after nt1_undoubled 3C (P) 3D (P) 3S (P) | nt1_undoubled 2S (P) 3C (P) 3S (P) when mtp, style is bba
+after nt1_undoubled 3C (P) 3D (P) 3S (P) | nt1_undoubled 2S (P) 3C (P) 3S (P) when mtp, style is two_s_three_c
   3N  "Values in spades: to play"   shows stop(S)
   4{trump}  "Fit, slam interest, nothing wasted in spades"   shows trump>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(S)
   5{trump}  "To play"
       priority -1
-after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M (P) 3N (P) when mtp, style is bba
+after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M (P) 3N (P) when mtp, style is two_s_three_c
   P   "Partner's choice"
       priority -5
-after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is bba
+after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is two_s_three_c
   cheapest(H)  "Accepts the slam try: control in ♥"
       shows trump>=3, hcp>=16 | (hcp>=15, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(H)
       sets  ask=control(H), ladder=control
@@ -246,10 +246,10 @@ after 1N (2C) when vs_2c, mtp, style is two_nt_three_c
 after 1N (2C) 3C (P) when vs_2c, mtp, style is two_nt_three_c
   3D  "Completes the transfer"
 
-after 1N (2C) when vs_2c, mtp, style is bba
+after 1N (2C) when vs_2c, mtp, style is two_s_three_c
   2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, hcp>=t_transfer_5_hcp_min, strength<=invite  sets forcing=round, ask=transfer(C)  artificial
   3C  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, hcp>=t_transfer_5_hcp_min, strength<=invite  sets forcing=round, ask=transfer(D)  artificial
-after 1N (2C) 2S (P) when vs_2c, mtp, style is bba
+after 1N (2C) 2S (P) when vs_2c, mtp, style is two_s_three_c
   3C  "Completes the transfer"
-after 1N (2C) 3C (P) when vs_2c, mtp, style is bba
+after 1N (2C) 3C (P) when vs_2c, mtp, style is two_s_three_c
   3D  "Completes the transfer"

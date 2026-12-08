@@ -40,13 +40,21 @@ S AK5.KJ7.Q94.K832      | 1NT P 2S P       | 3C     | good club support
 S AK5.KJ72.Q94.QJ3      | 1NT P 2S P       | 2NT    | not good support
 S AK5.KJ72.A94.QJ3      | 1NT P 2NT P      | 3D     | good diamond support
 
-# ── bba (21GF-DEFAULT as imported): 2S clubs, 3C diamonds, always completed.
+# ── two_s_three_c (21GF-DEFAULT as imported): 2S clubs, 3C diamonds, always completed.
 card    21GF-DEFAULT
 N 5.K73.QJ9542.J83      | 1NT P            | 3C     | six diamonds
 S AK5.KJ72.Q94.QJ3      | 1NT P 3C P       | 3D     | completes
 N 5.K73.QJ9542.J83      | 1NT P 3C P 3D P  | P      | weak: play here
 N 5.K73.J83.QJ9542      | 1NT P            | 2S     | six clubs
 N Q82.K73.J83.K954      | 1NT P            | 2NT    | 2NT stays natural
+
+# A card that still says `bba` (the option's name until 2026-12-08) reads
+# it as two_s_three_c.
+card    21GF-DEFAULT bidding_conventions/minor_suit_transfers:style=bba
+N 5.K73.QJ9542.J83      | 1NT P            | 3C     | the old name: six diamonds, transfer
+N 5.K73.J83.QJ9542      | 1NT P            | 2S     | the old name: six clubs, transfer
+card    21GF-DEFAULT bidding_conventions/minor_suit_transfers:style=two_s_three_c
+N 5.K73.QJ9542.J83      | 1NT P            | 3C     | the new name, set explicitly
 
 # Call-grid holes on the Brill card (2026-12-02).
 card    Brill
@@ -72,7 +80,7 @@ S A5.K2.KQ86.QJ853      | 1NT 2C                | 2S     | Minor Suit Stayman ov
 S KQ52.AJ84.5.K973      | 1NT 2C                | 3D     | the splinter over their 2C
 W 7.QJ9753.82.Q962      | 1D 1NT 2C             | 2H     | our 1NT overcall: their 2C leaves the natural calls (the system over their 2C is for our opening)
 
-# The bba style's slam hands (rebalance step 4, 2026-12-03): the
+# The two_s_three_c style's slam hands (rebalance step 4, 2026-12-03): the
 # transfer also takes a shortness with game values and any 14+, then
 # splinters or tries for slam; opener accepts with a control bid.
 card    21GF-GIB
