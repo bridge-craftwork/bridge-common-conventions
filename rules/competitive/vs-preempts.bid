@@ -32,6 +32,7 @@ module vs-preempts "Defence against preempts"
   param  leb = competitive_bidding/lebensohl:after_weak_two_double default false
   param  rub = competitive_bidding/rubensohl:after_double default false
   # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  t_re_entry_points_min = tuning.doubles.takeout.second_call.raised_re_entry.points_min   # 18
   param  t_balancing_9_points_min = tuning.competitive.vs_preempts.direct.balancing_9.points_min   # 9
   param  t_balancing_points_min = tuning.competitive.vs_preempts.direct.balancing.points_min   # 11
   param  t_band_16_points_min = tuning.competitive.vs_preempts.direct.band_16.points_min   # 16
@@ -621,6 +622,50 @@ after (2x) X (3x) P (P) | (2x) X (4x) P (P) | (2x) X (2y) P (3y) | (2x) X (3y) P
       shows H>=6, S<=3, hcp+length_points>=t_band_18_points_min_2, x<=1 | cheapest_rank(H)<=17   # at the four level, short in theirs
       when  x is not H
       when  cheapest_rank(H)<=22
+
+# Their raise to three over our double, (2x) X (3x) P (P) (Rick,
+# 2026-12-08, Brill daily 2026-12-07 IMP-strong b4: 2♠ X 3♠ P P with
+# 72.AK5.AQ9.AKJ82 passed; "with 18+ double again or bid"). Below the
+# six-card major above: a five-card major at the three level, a
+# six-card minor, else the double again, extra values and still for
+# takeout (as takeout-double.bid's (1x) X (3x) P (P)).
+after (2x) X (3x) P (P) when x is not C, x is not N
+  cheapest(S) "{t_re_entry_points_min}+ total points and five spades"
+      converts X
+      shows S>=5, hcp+length_points>=t_re_entry_points_min
+      when  x is not S, cheapest_rank(S)<=18
+  cheapest(H) "{t_re_entry_points_min}+ total points and five hearts"
+      converts X
+      shows H>=5, S<=4, hcp+length_points>=t_re_entry_points_min
+      when  x is not H, cheapest_rank(H)<=17
+  cheapest(D) "{t_re_entry_points_min}+ total points and six or more diamonds"
+      converts X
+      shows D>=6, S<=3 | x is S, H<=3 | x is H, hcp+length_points>=t_re_entry_points_min
+      when  x is not D
+  cheapest(C) "{t_re_entry_points_min}+ total points and six or more clubs"
+      converts X
+      shows C>=6, D<C, S<=3 | x is S, H<=3 | x is H, hcp+length_points>=t_re_entry_points_min
+      when  x is not C
+  X   "Takeout again: {t_re_entry_points_min}+ total points, extra values"
+      shows x<=3, hcp+length_points>=t_re_entry_points_min
+      priority -1
+after (2x) X (3x) P (P) X (P) when x is not C, x is not N
+  P   "Penalty: length in their suit"               shows x>=4 | (x>=3, hcp>=5)
+      priority 2
+  3N  "To play: a stopper in {x}, 6+"               shows stop(x), hcp>=6, x<=3
+      when  cheapest_rank(N)<=19
+      priority 1
+  cheapest(S) "Takeout: four or more spades"        shows S>=4, S>=H
+      when  x is not S
+      priority 1
+  cheapest(H) "Takeout: four or more hearts"        shows H>=4
+      when  x is not H
+      priority 1
+  cheapest(D) "Takeout: my longest, diamonds"       shows D>=C
+      when  x is not D
+  cheapest(C) "Takeout: my longest, clubs"
+      when  x is not C
+      priority -1
 
 # ── Advancer after our 2NT (15-17) ───────────────────────────────────
 after (2x) 2N (P) when x is not C

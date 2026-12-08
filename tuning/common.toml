@@ -576,10 +576,11 @@
 "takeout.rebid.band.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(C): 16+ and five clubs" }
 "takeout.rebid.spade_suit.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and a five-card spade suit" }
 "takeout.rebid.strong_raise_support.hcp_min" = { value = 20, kind = "agreement", desc = "3y: Strong raise: three-card support, 20+" }
-"takeout.rebid.support.points_max" = { value = 21, kind = "agreement", desc = "3y: 20-21 total points, four-card support" }
+"takeout.rebid.support.points_max" = { value = 21, kind = "agreement", desc = "3y: 19-21 total points, four-card support; 4y (major) above it" }
 "takeout.rebid.support.points_min" = { value = 16, kind = "agreement", desc = "3y: 16+, four-card support" }
-"takeout.rebid.support_17.points_min" = { value = 17, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
-"takeout.rebid.support_20.points_min" = { value = 20, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
+"takeout.rebid.forced_raise.points_min" = { value = 16, min = 15, max = 18, kind = "agreement", desc = "2y over the forced advance: four-card support, 16-18 total points (Rick 2026-12-08; Cohen)" }
+"takeout.rebid.forced_jump_raise.points_min" = { value = 19, min = 18, max = 21, kind = "agreement", desc = "3y over the forced advance: four-card support, 19-21 total points (Rick 2026-12-08; Cohen)" }
+"takeout.second_call.raised_re_entry.points_min" = { value = 18, min = 16, max = 20, kind = "agreement", desc = "(1x)/(2x) X (3x) P (P): the doubler doubles again or bids his suit with 18+ (Rick 2026-12-08)" }
 "takeout.rebid.takeout.points_min" = { value = 8, kind = "agreement", desc = "jump(S): Takeout: four or more spades, 8+ total points" }
 "takeout.second_call.band.hcp_min" = { value = 10, kind = "agreement", desc = "1H: 0-8 total points, four or more hearts" }
 "takeout.second_call.band.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and five spades" }

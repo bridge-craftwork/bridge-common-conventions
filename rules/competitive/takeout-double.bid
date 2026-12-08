@@ -50,8 +50,9 @@ module takeout-double "Takeout doubles"
   param  t_stopper_points_min = tuning.doubles.takeout.second_call.stopper.points_min   # 11
   param  t_strong_raise_support_hcp_min = tuning.doubles.takeout.rebid.strong_raise_support.hcp_min   # 20
   param  t_suit_show_hcp_max = tuning.doubles.takeout.second_call.suit_show.hcp_max   # 8
-  param  t_support_17_points_min = tuning.doubles.takeout.rebid.support_17.points_min   # 17
-  param  t_support_20_points_min = tuning.doubles.takeout.rebid.support_20.points_min   # 20
+  param  t_forced_raise_points_min = tuning.doubles.takeout.rebid.forced_raise.points_min   # 16
+  param  t_re_entry_points_min = tuning.doubles.takeout.second_call.raised_re_entry.points_min   # 18
+  param  t_forced_jump_raise_points_min = tuning.doubles.takeout.rebid.forced_jump_raise.points_min   # 19
   param  t_support_points_max = tuning.doubles.takeout.rebid.support.points_max   # 21
   param  t_support_points_min = tuning.doubles.takeout.rebid.support.points_min   # 16
   param  t_takeout_again_both_17_points_min = tuning.doubles.takeout.second_call.takeout_again_both_17.points_min   # 17
@@ -173,18 +174,23 @@ after (1x) X (P)
 # ── The doubler's rebid ──────────────────────────────────────────────
 # Advancer's cheapest suit said 0-8, so a minimum double passes. The
 # hands too strong to overcall show themselves now: 18+ total points
-# bids its own suit, raises with support, or bids notrump with a
-# stopper. This is the second half of "double first, then bid the suit".
+# bids its own suit, or bids notrump with a stopper. This is the second
+# half of "double first, then bid the suit".
+# With four trumps the doubler raises the forced advance on total
+# points, HCP and length (Rick, 2026-12-08; Larry Cohen's ladder, takeout-double.notes.md
+# Sources): 16-18 one level up, 19-21 a jump, 22+ game in a major.
+# (Before, 16 passed: Brill daily 2026-12-07 IMP-strong b1, 1♣ X P 1♥ P
+# with AJ76.AK72.KJ4.82.)
 after (1x) X (P) 1y (P)
   P   "Minimum takeout double"
       shows hcp<=oc_max
       priority -5
-  2{y} "18-19 total points, four-card support"
-      shows y>=4, hcp+length_points=t_support_17_points_min..t_support_20_points_min-1
-  3{y} "{t_support_20_points_min}-{t_support_points_max} total points, four-card support"
-      shows y>=4, hcp+length_points=t_support_20_points_min..t_support_points_max
-  4{y} "22+ total points, four-card support for partner's major"
-      shows y>=4, hcp+length_points>=22
+  2{y} "Raise: four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
+      shows y>=4, hcp+length_points=t_forced_raise_points_min..t_forced_jump_raise_points_min-1
+  3{y} "Jump raise: four-card support, {t_forced_jump_raise_points_min}-{t_support_points_max} total points"
+      shows y>=4, hcp+length_points=t_forced_jump_raise_points_min..t_support_points_max
+  4{y} "Game: four-card support for partner's major, above {t_support_points_max} total points"
+      shows y>=4, hcp+length_points>=t_support_points_max+1
       when  y is H | y is S
   1N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
       converts X
@@ -226,8 +232,21 @@ after (1x) X (P) 2y (P)
       priority 1
   3{y} "Strong raise: four-card support, {t_spade_suit_points_min}+"
       shows y>=4, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      when  partner.jumped
   3{y} "Strong raise: three-card support, {t_strong_raise_support_hcp_min}+"
       shows y=3, hcp>=t_strong_raise_support_hcp_min
+  # The forced two-level advance (0-8) is raised as the one-level one
+  # (Rick, 2026-12-08): 16-18 one level up, 19+ a jump to game in a
+  # major.
+  3{y} "Raise: four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
+      shows y>=4, hcp+length_points=t_forced_raise_points_min..t_forced_jump_raise_points_min-1
+      when  !partner.jumped
+  3{y} "Raise: four-card support for partner's minor, {t_forced_jump_raise_points_min}+ total points"
+      shows y>=4, hcp+length_points>=t_forced_jump_raise_points_min
+      when  !partner.jumped, y is C | y is D
+  4{y} "Jump raise to game: four-card support, {t_forced_jump_raise_points_min}+ total points"
+      shows y>=4, hcp+length_points>=t_forced_jump_raise_points_min
+      when  !partner.jumped, y is H | y is S
   cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit"
       converts X
       shows S>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
@@ -295,6 +314,57 @@ after (1x) X (2x) P (P) X (P)
       priority -1
   P   "Penalty: five of their suit"                 shows x>=5, hcp>=5
       priority 2
+
+# The doubler when they jump-raise over the double and partner passes,
+# (1x) X (3x) P (P) (Rick, 2026-12-08: with 18+ double again or bid;
+# before, every hand passed by advances.bid's "No further bid"). The
+# second double shows extra values and is still for takeout: advancer
+# bids, or passes with length in their suit (below). A five-card major
+# is bid at the three level, a six-card suit at the four level; else
+# the double. Standard practice: the doubler's second double after
+# they raise shows a strong hand, not trumps (Cohen; Lawrence; notes).
+after (1x) X (3x) P (P)
+  cheapest(S) "{t_re_entry_points_min}+ total points and five or more spades"
+      converts X
+      shows S>=5, hcp+length_points>=t_re_entry_points_min, S>=6 | cheapest_rank(S)<=18
+      when  x is not S
+  cheapest(H) "{t_re_entry_points_min}+ total points and five or more hearts"
+      converts X
+      shows H>=5, S<=4, hcp+length_points>=t_re_entry_points_min, H>=6 | cheapest_rank(H)<=17
+      when  x is not H
+  cheapest(D) "{t_re_entry_points_min}+ total points and six or more diamonds"
+      converts X
+      shows D>=6, S<=3 | x is S, H<=3 | x is H, hcp+length_points>=t_re_entry_points_min
+      when  x is not D
+  cheapest(C) "{t_re_entry_points_min}+ total points and six or more clubs"
+      converts X
+      shows C>=6, D<C, S<=3 | x is S, H<=3 | x is H, hcp+length_points>=t_re_entry_points_min
+      when  x is not C
+  X   "Takeout again: {t_re_entry_points_min}+ total points, extra values"
+      shows x<=3, hcp+length_points>=t_re_entry_points_min
+      priority -1
+  P   "No further bid"                                priority -5
+
+# Advancer after that double: still for takeout. A pass with length in
+# their suit; 3NT with it stopped and some values; else the longest
+# unbid suit, a major first.
+after (1x) X (3x) P (P) X (P)
+  P   "Penalty: length in their suit"               shows x>=4 | (x>=3, hcp>=5)
+      priority 2
+  3N  "To play: a stopper in {x}, 6+"               shows stop(x), hcp>=6, x<=3
+      when  cheapest_rank(N)<=19
+      priority 1
+  cheapest(S) "Takeout: four or more spades"        shows S>=4, S>=H
+      when  x is not S
+      priority 1
+  cheapest(H) "Takeout: four or more hearts"        shows H>=4
+      when  x is not H
+      priority 1
+  cheapest(D) "Takeout: my longest, diamonds"       shows D>=C | x is C
+      when  x is not D
+  cheapest(C) "Takeout: my longest, clubs"
+      when  x is not C
+      priority -1
 
 after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
   3{y} "{t_support_points_min}+, four-card support"                     shows y>=4, hcp+length_points>=t_support_points_min

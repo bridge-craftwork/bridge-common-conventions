@@ -286,6 +286,19 @@ X "6+ HCP; rebiddable !C; !CKQ"; Brill "Overcalling 2C Opener". 2NT and
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): over their 2♣: -21 IMPs over 290 boards. The first run lost 168 over 20 boards on 3♣: advancer read it as Michaels over a weak two (two-suited-overcalls.bid, now `x is not C` unless 2♣ is natural) and bid 4♥.
 
+
+## The doubler of a weak two over their raise to three (Rick, 2026-12-08)
+
+2♠ X 3♠ P P with 72.AK5.AQ9.AKJ82 passed (Brill daily 2026-12-07
+IMP-strong b4; the field doubled or bid). Below the six-card major
+(18+), 18+ total points now bids a five-card major at the three level
+or a six-card minor, else doubles again: extra values, still takeout,
+three of their suit at most. Advancer answers as takeout (pass with
+four trumps, or three and 5+; 3NT with a stopper; a major; the longer
+minor). The same as takeout-double.bid's (1x) X (3x) P (P); its notes
+("The doubler at the top", 2026-12-08) carry the measurement. Tuning:
+`doubles.takeout.second_call.raised_re_entry.points_min` (18).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -324,3 +337,4 @@ Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contra
 - Over their raised weak two (2026-11-28): the three-level block reused (BBA probes `vs-p3-*.toml` above); motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`); judged on 100,000 random deals.
 
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
+- The doubler over their raise to three (2026-12-08): Rick's ruling that day; sources and measurement in takeout-double.notes.md (same date).

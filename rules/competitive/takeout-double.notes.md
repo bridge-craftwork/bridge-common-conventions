@@ -516,6 +516,71 @@ Measured (rbb 374ba1b, one binary; base bottom-review d21e4ec):
 Open for Rick: the minor free bids (no raise written); whether the
 invitation's small loss (13 boards, -12) means 15 is a point light.
 
+
+## The doubler at the top: the raise of the forced advance, and 18+ over their raise (Rick, 2026-12-08)
+
+Rick's ruling, from the Brill strongest-hand dailies of 2026-12-07,
+where a strong doubler stopped at a floor or fallback rule:
+
+- **The raise of the forced advance.** 1♣ X P 1♥ P with
+  AJ76.AK72.KJ4.82 (16 HCP, four hearts) passed (IMP-strong b1): the
+  pass then read as 0-16 and the 2♥ raise took 17-19. Now, with four
+  trumps, 16-18 total points (HCP and length, as the rest of the ladder)
+  raises one level, 19-21 jumps, 22+ bids game in a major. Over a
+  two-level forced advance (1♠ X P 2♥ P, not a jump) the same ladder:
+  16-18 raises to three, 19+ bids game in a major (a minor raises to
+  three, below 3NT). Opposite the jump advance (9-11) the strong raise
+  is unchanged.
+- **18+ when they raise over the double.** 2♠ X 3♠ P P with
+  72.AK5.AQ9.AKJ82 (21 HCP) passed (IMP-strong b4) by advances.bid's
+  "No further bid": nothing was written for (1x) X (3x) P (P) or
+  (2x) X (3x) P (P). Now 18+ total points doubles again (still for
+  takeout, extra values; three of their suit at most), or bids a
+  five-card major at the three level or a six-card suit at the four
+  level. Advancer answers the second double as takeout: a pass with
+  four of their suit, or three and 5+ HCP; 3NT with a stopper and 6+;
+  else a four-card major, else the longest minor.
+- Tuning: `doubles.takeout.rebid.forced_raise.points_min` (16),
+  `doubles.takeout.rebid.forced_jump_raise.points_min` (19),
+  `doubles.takeout.rebid.support.points_max` (21, game above it),
+  `doubles.takeout.second_call.raised_re_entry.points_min` (18, read by
+  takeout-double.bid and vs-preempts.bid). The old
+  `rebid.support_17` / `support_20` keys are gone.
+- Consistent with the raise of the free bid (2026-12-07): the free bid
+  (6-11) holds about three points more than the forced one (0-8), and
+  its invitation starts at 15 against the forced raise's 16; game in
+  both lands near 25 combined. The free raise counts support points
+  (`tp`); the forced raise counts total points, as the ladder did and
+  as the minimum-pass test (AJ82.4.KQ63.K872, 13 HCP and a singleton
+  heart, 1♥ X P 1♠ P passes) asserts. Which measure to use is open.
+
+Measured 2026-12-08 (rbb v0.21.0, one binary; base bottom-review
+8645127, pack commit 63f400d):
+- 100,000 random deals (`--ew-set preempts.vul_one_honour=true`): 211
+  boards change. The acting side's contract errors (p-weighted) +42.4
+  IMPs, halves +28.7 / +13.7, which agree; at p = 1 -237 (halves -100 /
+  -137): the second double is a doubling change, and its doubling errors
+  are +511 (halves +270 / +241, agree). Distance from par +64 (+32 /
+  +32). By position: 3S P P: P -> X +51 on 57 boards; 3S P P: P -> 4H
+  +22 on 6; 3H P P: P -> 3S +17 on 11; 3H P P: P -> X -17 on 24 (all
+  errors +9); P 2H P: 3H -> 4H +26 on 7; the forced raises P 1S P: 1N ->
+  3S -22 on 5, P 2H P: P -> 3H -10 on 4.
+- Tripwire, 342 scenarios (50 boards each): 61 of 17,205 auctions
+  change, all in takeout-double and competitive-double scenarios
+  (Jump_Cuebid_Strong 8, Power_Double_* 10, Responsive_Double 6,
+  Too_Strong_for_Overcall 6, McCabe_After_Weak_2 6, ...).
+- BEN, 10,000 Pavlicek boards (21GF-GIB, meanings), bench-diff: 8
+  calls change, all at these positions (1C X 3C P P: P -> 3S and -> 3H
+  with 18+ and five; P P 2D X 3D P P: P -> X with 19). Not rescored.
+- Brill replay of the 12-06/12-07 dailies (with items 4 and 5): the
+  IMP-strong boards change; IMP -0.69 -> -0.62 a board (noise).
+Adopted.
+
+Provisional (questions for Rick, 2026-12-08): the forced raise counts
+total points, not support points as the free raise does; the second
+double allows three of their suit; their raise to game ((1x)/(2x) X
+(4x), (3x) X (4x)) is not written.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -552,3 +617,4 @@ invitation's small loss (13 boards, -12) means 15 is a point light.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The doubler's raise of the free bid (2026-12-07): Rick's ruling that day; sized to our free-bid ranges; measured on 100,000 random deals, the 342 scenarios and the BEN match. The invitational ranges are standard practice, not yet cited.
+- The doubler at the top (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 IMP-strong b1 and b4). The ladder: BridgeBum, "Takeout Double" (bridgebum.com/takeout_double.php, fetched 2026-12-08: single raise 16-18, jump raise 19-21, 4+ support, not forcing); Mike Lawrence's bidding quiz, ACBL, 2020-04-02 (acbl.org/?p=19145: about 17 raises once, the jump raise needs 18-19 support points). The second double after their raise, extra values and still takeout: Wikipedia, "Takeout double" (repeated takeout doubles), and Larry Cohen, "Double and Bid" (larryco.com: doubling and then bidding shows 18+). Where we differ: total points rather than support points for the raise (the old ladder's measure); the second double allows three of their suit.
