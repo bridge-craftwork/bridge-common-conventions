@@ -613,17 +613,76 @@ Both variants were reverted on branch `rebal-declarer`.
 treatments are tuning values the `bba` profile sets:
 `tuning.notrump.stayman.ask` (`shape`; `any_shape_hcp`: a four-card
 major and 7 HCP, 4-3-3-3 too), `...stayman.invite_five_major_without_transfers`
-(true; false), `...stayman.responder_values` (`total_points`;
+(true; false; graduated 2026-12-08 to the card field below), `...stayman.responder_values` (`total_points`;
 `fitted_counts`, the counts above) and `...stayman.three_minor`
 (`game_forcing`; `game_values`). Compare identical, both styles.
 
-Left under `style is bba` for Rick: responder's 4♣/4♦ after Stayman
-(BBA: a natural slam try with six of the minor) against our 3♥/3♠
-forcing raise and 4m splinters. What 1NT–2♣–2M–4m means is an
-agreement, so it is a card field candidate, not a tuning value.
+## Two card fields (Rick, 2026-12-08)
+
+The last `style is bba` sites in stayman.bid became Stayman treatments
+(`convention.toml`); `general.style = bba` picks the `bba` tuning
+profile, whose `[card]` table plays the bba values where a card is
+silent, so the bba style bids as before (compare identical, both styles,
+2026-12-08).
+
+**`slam_tries`** (`standard` | `bba`): what 1NT–2♣–2M–3oM and –4♣/4♦
+mean. `standard`: three of the other major is a forcing raise of
+opener's major with slam interest, 4♣/4♦ splinters (GIB's tree; Rick
+2026-12-08: standard bidding treats 3oM as agreeing opener's major with
+a slam try). `bba`: 4♣/4♦ are natural slam tries with six of the minor,
+after 2♦ too (probes/stay-4m-bulk-*.toml); our `bba` profile plays it.
+**Baze is pending a source.** Rick asked for it as a third option. The
+published descriptions found (below) define *Reverse* Baze (3oM an
+unspecified splinter, opener's next step asks; 4♣ a balanced slam try
+with the fit; 4♦ keycard) and Carmichael-Baze; one search summary says
+original Baze swaps 4♣ and 4♦, but no source we could read states the
+original's calls, so none is implemented. Candidate: a `reverse_baze`
+option from Todd and Loeb.
+
+**`invite_five_major`** (`standard` | `two_nt` | `none`), the hand with
+8-9 and a five-card major when the card plays no Jacoby transfers.
+`standard`: Stayman, then two of the major over 2♦ (or over the other
+major) as an invitation. That is what the ACBL Bridge Series teaches
+once Stayman is on the card: ABS 1, lesson 9 ("By using Stayman,
+responder has the ability to show an invitational hand with a five-card
+major suit. This is a bid responder was unable to make without knowing
+Stayman", p. 162; exercise seven, pp. 172-173: 2♣ then 2♥ "would show an
+invitational hand with a five-card heart suit"), and ABS 4, lesson 1
+("Stayman with an Invitational Hand"). `two_nt`: 2NT, the major not
+shown: ABS 1, lesson 3, exercise three (p. 62: "With 8 or 9 total
+points, bid 2NT", with the note "We are ducking the issue of invitational
+hands with a major suit, since this involves Stayman"), the teaching
+before Stayman. `none`: no agreement, the other rules decide (the bba
+style's rules: they left the route out, though the comment above the 2♣
+rule cites BBA's bare SAYC doing it, probes/nt-van-5m-resp.toml; kept for
+identity, worth a probe). Stock cards all play transfers, so the field
+changes no stock card's calls. Was the tuning value
+`notrump.stayman.invite_five_major_without_transfers` (now graduated).
+
+BBA's `.bbsa` has no key for either (`Extended Stayman`, `Garbage
+Stayman`, `SMOLEN`, the 1N splinters and Puppet are its Stayman-area
+keys), so there is nothing to map.
 
 ## Sources
 
+- **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
+  Todd, "Slam Tries after Stayman", Adventures in Bridge #549,
+  2024-10-28, https://www.advinbridge.com/this-week-in-bridge/549
+  (Reverse Baze, Carmichael-Baze; read 2026-12-08); David Loeb, "Slam Try
+  after Stayman: Reverse Baze",
+  https://loebbridge.com/index.php/bridge-articles/slam-try-after-stayman-reverse-baze
+  (read 2026-12-08); Pattaya Bridge Club, "Splinters after Stayman",
+  https://www.pattayabridge.com/conventions/SplintersafterStayman_main.htm
+  (3oM an ambiguous splinter, 4♣ RKCB, 4♦ a slam try without shortness;
+  unnamed; read 2026-12-08). None defines original Baze.
+- **Invitational five-card major without transfers**
+  (`invite_five_major`, 2026-12-08): ACBL Bridge Series, sister repo
+  ABS-Lessons, `Originals/ABS1 Bidding in the 21st Century/ABS1-9 The
+  Stayman Convention/ABS1-9 The Stayman Convention lesson plan.pdf`
+  (pp. 162-163, 172-173), `ABS1-3 Responses to 1NT Opening Bids/... lesson
+  plan.pdf` (p. 62), and `ABS4 Commonly Used Conventions/ABS4-1
+  Stayman/ABS4-1 Stayman lesson plan.pdf` ("Stayman with an Invitational
+  Hand"). Cited, not copied.
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **The convention:** 2♣ Stayman over 1NT, non-forcing, with the usual
   answers. Standard practice, not yet cited to a book or article.

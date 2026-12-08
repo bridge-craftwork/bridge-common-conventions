@@ -38,7 +38,10 @@ description = "BBA (EPBot) as probed; for A/B tests against BBA"
 "notrump.after_2nt.responder_values" = "hcp"            # two-nt-responses.bid, was `style is bba`
 "notrump.smolen.game_values" = "hcp"                    # smolen.bid, was `style is bba` (probes/smolen-resp-1N.toml)
 "notrump.stayman.ask" = "any_shape_hcp"                 # stayman.bid, was `style is bba`
-"notrump.stayman.invite_five_major_without_transfers" = false   # stayman.bid, was `style is not bba`
 "notrump.stayman.responder_values" = "fitted_counts"    # stayman.bid, was `style is bba` (stayman.notes.md, "BBA's counts after Stayman")
 "notrump.stayman.three_minor" = "game_values"           # stayman.bid, was `style is bba`
 "slam.gerber.ask_values" = "hcp"                        # gerber.bid, was `style is bba`
+
+[card]
+"bidding_conventions/stayman:slam_tries" = "bba"              # stayman.bid, was `style is bba` (Rick, 2026-12-08)
+"bidding_conventions/stayman:invite_five_major" = "none"       # stayman.bid, was `style is not bba`; was tuning notrump.stayman.invite_five_major_without_transfers = false
