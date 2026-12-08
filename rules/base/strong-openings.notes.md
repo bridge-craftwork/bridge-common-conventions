@@ -400,13 +400,40 @@ mappings do not hold, so only one moves to the card:
   the relay, as above, not the 3NT opening (identical: no profile moves
   it). Bidding changes only on a card that plays Kokish with a 3NT
   opening whose top is not 27.
-- Left literal, questions for Rick: the 2♣ cuts 19 HCP and 23 declarer
-  points (the inventory read them as the 2♣ floor, 22 on the stock
-  cards; they pair with base.bid's one-level top, `hcp<=18` and 22
+- Left literal then, questions for Rick: the 2♣ cuts 19 HCP and 23
+  declarer points (the inventory read them as the 2♣ floor, 22 on the
+  stock cards; they pair with base.bid's one-level top, `hcp<=18` and 22
   declarer points, not with the card); 2♣ (their overcall) P then 3NT
   24-25 (`hcp<=25`: the inventory read it as `three_nt_min-1`, which is
   24 on the stock cards; the uncontested 3NT rebid reads
   `three_nt_min-1 | gambling, three_nt_max`; should this one too?).
+  Both ruled 2026-12-07, below.
+
+**Rick's rulings on those two (2026-12-07).**
+- The cuts and the one-level top are one tuning pair,
+  `tuning.openings.strong.unbalanced_cut.hcp_min` (19) and
+  `.declarer_points_min` (23): the 23+ declarer-point 2♣ (19 HCP, 23),
+  the two playing-strength 2♣s (23), and base.bid's one-level top
+  (`cut_hcp-1`, `cut_dp-1`). Not the card's 2♣ floor. A refactor:
+  `bid test` identical (3,965 cases); `compare` over all 342 scenarios
+  (171,633 boards), before and after with `--rules-at`, every board
+  identical, on the stock cards and under `--set general.style=bba`
+  (on bottom-review 1419d53, and again after the rebase onto 43e5133).
+- 2♣ (their overcall) P (P) 3NT reads `t_stopper_hcp_min` up to
+  `three_nt_min-1`, or `three_nt_max` with a Gambling 3NT, as the
+  uncontested 3NT rebid: 24 on the stock cards without Gambling (it said
+  24-25, but 25 opens 3NT), 24-27 with Gambling, where the 3NT-opening
+  range opens 2♣ and with a stopper now rebids 3NT instead of the
+  cooperative double. Measured against the refactor commit
+  (bcc-worktrees/tfu2-runs): 100,000 random deals
+  (`Random_Pavlicek_21GF --ew-set preempts.vul_one_honour=true`), 2
+  boards changed (2♣ 2♥ P P: 3♣ -> 3NT, 2♣ 2♠ P P: X -> 3NT), the
+  acting side's contract errors +3.0 IMPs (p default; halves +0 / +3,
+  none against); BEN check, the 10k Pavlicek match's 102,559 positions
+  replayed (21GF-GIB with meanings): no call changed, one explanation
+  (this 3NT's), so the match is unchanged. Scenario tripwire (`--limit
+  50`): one call changed, Kokish_Relay 12 (2♣ 3♣ P P: X -> 3NT); the
+  rest only rule lines. `bid test` 3,967 cases pass (two new).
 - Not card values (inventory misreadings, left as they are): the weak
   twos' `hcp>=6` in the `vul_one_honour` clause is that setting's own
   "6+ HCP", not the weak two's floor (4 on the stock cards); the weak
@@ -414,6 +441,7 @@ mappings do not hold, so only one moves to the card:
 
 ## Sources
 
+- **Rick's rulings (2026-12-07):** the unbalanced strong cut as one tuning pair shared with base.bid's one-level top (not the card's 2♣ floor); 2♣ (their overcall) P then 3NT reads below the 3NT opening, as the uncontested 3NT rebid. Runs in `bcc-worktrees/tfu2-runs/`.
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
 - **Rick's rulings (2026-09-23):** the balanced ladder (2NT 20-21, 2♣
   then 2NT 22-23, 2♣ then 3NT 24-25, 3NT 26-27, 2♣ then 4NT 28+;

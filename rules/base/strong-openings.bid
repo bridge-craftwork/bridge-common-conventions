@@ -239,7 +239,10 @@ after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
 # Only the balanced rebids are written here so far.
 after 2C (2x) P (P) | 2C (3x) P (P)
   2N  "22-23 HCP, balanced, a stopper in {x}"    shows hcp=two_nt_max+1..t_stopper_hcp_min-1, balanced, stop(x)
-  3N  "{t_stopper_hcp_min}-25 HCP, balanced, a stopper in {x}"    shows hcp=t_stopper_hcp_min..25, balanced, stop(x)
+  # 3NT stops below the 3NT opening, as the uncontested 3NT rebid does
+  # (with a Gambling 3NT the opening's range opens 2♣ and lands here too;
+  # Rick, 2026-12-07).
+  3N  "{t_stopper_hcp_min}+ HCP, balanced, a stopper in {x}, below the {three_nt_min}-{three_nt_max} 3NT opening"    shows balanced, hcp>=t_stopper_hcp_min, hcp<=three_nt_min-1 | (gambling, hcp<=three_nt_max), stop(x)
 
 # ── Opener after a positive response ─────────────────────────────────
 # Partner has a real suit and 8+, so the only questions left are the fit
