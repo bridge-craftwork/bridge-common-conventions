@@ -10,9 +10,9 @@ module stayman "Stayman"
   param  systems_on = nt_overcalls.direct.systems_on default true
   param  vs_double = bidding_conventions/jacoby_transfers:vs_double default false
   param  vs_2c = bidding_conventions/jacoby_transfers:vs_2c default false
-  param  style = general.style
   param  stay_ask = tuning.notrump.stayman.ask               # shape; bba any_shape_hcp
-  param  inv5 = tuning.notrump.stayman.invite_five_major_without_transfers   # true; bba false
+  param  slam_tries = bidding_conventions/stayman:slam_tries default standard   # bba: natural 4m slam tries
+  param  inv_five = bidding_conventions/stayman:invite_five_major default standard
   param  stay_values = tuning.notrump.stayman.responder_values   # total_points; bba fitted_counts
   param  stay_3m = tuning.notrump.stayman.three_minor         # game_forcing; bba game_values
   param  sp3 = tuning.notrump.stayman.declined_invite_shows_spades   # false; bba true
@@ -69,9 +69,16 @@ after nt1 when !they.bid | systems_on
   # rule, which partner reads 2♣ by: the answer is the same.
   2C  "Stayman: invitational with a five-card major"  alert
       shows H>=5 | S>=5, strength=invite, hcp>=t_stayman_invitational_major_hcp_min
-      when  !jacoby, inv5
+      when  !jacoby, inv_five is standard
       sets  forcing=round, ask=majors
       artificial
+  # The beginner's way (ABS 1, lesson 3): 2NT with 8-9, the five-card
+  # major not shown (`invite_five_major = two_nt`). Read as a notrump
+  # invitation (one-nt.bid's 2NT); opener's answers are the same.
+  2N  "Invitational: {invite} total points, a five-card major not shown"
+      shows H=5 | S=5, H<=5, S<=5, C<=5, D<=5, strength=invite
+      when  !jacoby, inv_five is two_nt
+      sets  ask=nt_invite
 
 # Opener. With both majors the first rule that fits (2H) wins.
 after nt1 2C (P)
@@ -115,10 +122,10 @@ when answered majors
   # after 2C with that hand (above). Over 2♥ the spades are new; over a
   # 4-card answer in the five-card major responder raises instead.
   2H  "Five or more hearts, invitational"   shows H>=5, H>S, strength=invite
-      when  partner.last=2D, !jacoby, inv5
+      when  partner.last=2D, !jacoby, inv_five is standard
       sets  ask=invite(H)
   2S  "Five or more spades, invitational"   shows S>=5, strength=invite
-      when  partner.last=2D | partner.last=2H, !jacoby, inv5
+      when  partner.last=2D | partner.last=2H, !jacoby, inv_five is standard
       when  H<=3                    # with four hearts: Smolen's 2S over 2D, a raise over 2H
       sets  ask=invite(S)
   # Without transfers or Smolen, 5-4 in the majors with game values bids
@@ -422,51 +429,51 @@ when answered majors
   # (probes/stay-4m-bulk-*.toml).
   4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4C  "Slam try, six or more clubs"  shows C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds"  shows D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4C  "Slam try, six or more clubs, no heart fit"  shows H<=3, C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds, no heart fit"  shows H<=3, D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=t_slam_try_hcp_min
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=t_slam_try_hcp_min
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4C  "Slam try, six or more clubs, no spade fit"  shows S<=3, C>=6, C>=D, hcp>=t_values_hcp_min
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
   4D  "Slam try, six or more diamonds, no spade fit"  shows S<=3, D>=6, D>C, hcp>=t_values_hcp_min
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  slam_tries is bba
       priority 1
 
   # ── Holes from the call grid (2026-11-28), not the BBA style ──────
@@ -489,37 +496,37 @@ when answered majors
   # answers below.
   3S  "Forcing heart raise: slam interest"  alert
       shows H>=4, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32
-      when  partner.H>=4, style is not bba
+      when  partner.H>=4, slam_tries is standard
       sets  trump=H, forcing=game
       artificial
       priority 1
   3H  "Forcing spade raise: slam interest"  alert
       shows S>=4, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32
-      when  partner.S>=4, partner.H<=3, style is not bba
+      when  partner.S>=4, partner.H<=3, slam_tries is standard
       sets  trump=S, forcing=game
       artificial
       priority 1
   4C  "Splinter: four hearts, at most one club, slam interest"  alert
       shows H>=4, C<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
-      when  partner.H>=4, partner.hcp.max<=17, style is not bba
+      when  partner.H>=4, partner.hcp.max<=17, slam_tries is standard
       sets  trump=H, forcing=game
       artificial
       priority 2
   4D  "Splinter: four hearts, at most one diamond, slam interest"  alert
       shows H>=4, D<=1, tp(H) + partner.hcp.min >= 31, tp(H) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
-      when  partner.H>=4, partner.hcp.max<=17, style is not bba
+      when  partner.H>=4, partner.hcp.max<=17, slam_tries is standard
       sets  trump=H, forcing=game
       artificial
       priority 2
   4C  "Splinter: four spades, at most one club, slam interest"  alert
       shows S>=4, C<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
-      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
+      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, slam_tries is standard
       sets  trump=S, forcing=game
       artificial
       priority 2
   4D  "Splinter: four spades, at most one diamond, slam interest"  alert
       shows S>=4, D<=1, tp(S) + partner.hcp.min >= 31, tp(S) + partner.hcp.min <= 32, hcp>=t_heart_fit_hcp_min
-      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, style is not bba
+      when  partner.S>=4, partner.H<=3, partner.hcp.max<=17, slam_tries is standard
       sets  trump=S, forcing=game
       artificial
       priority 2

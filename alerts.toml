@@ -88,6 +88,26 @@ rule = "none"
 ebu = "alert"
 note = "Natural notrump rebid. The EBU alerts it when the 2♣ did not promise a major; the ACBL and WBF do not mention it and it reads as natural."
 
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "3♥/3♠"
+after = "1NT–2♣–2♠/2♥"
+by = "responder"
+rule = "alert"
+when = "slam_tries = standard: three of the other major raises opener's major"
+note = "Three of the other major after a major answer: a forcing raise of opener's major with slam interest. Artificial, below 3NT: alerted."
+
+[[alert]]
+fields = ["bidding_conventions/stayman:slam_tries"]
+call = "4♣/4♦"
+after = "1NT–2♣–2♥/2♠"
+by = "responder"
+rule = "delayed"
+ebu = "none"
+wbf = "alert"
+when = "slam_tries = standard: splinters"
+note = "A splinter raise of opener's major above 3NT. The ACBL delays the alert; the EBU does not alert it after the first round; the WBF alerts it. With slam_tries = bba the call is natural (six of the minor) and not alerted."
+
 # Jacoby transfers
 [[alert]]
 fields = ["bidding_conventions/jacoby_transfers"]
