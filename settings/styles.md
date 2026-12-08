@@ -50,7 +50,12 @@ only: the positions are our default engine's auctions.
 ## bba
 
 What BBA does, from probes and the corpus (each module's notes say
-more). Modules with `style is bba` rules, and what they change:
+more). The rules no longer test `style is bba`: `general.style = bba`
+picks the `bba` tuning profile (tuning/bba.toml), whose values switch the
+treatments below (2026-12-08). Left: stayman.bid's 4♣/4♦ after Stayman
+(BBA's natural slam try against our splinters and 3-of-the-other-major
+raise), an agreement for a card field, and minor-transfers.bid's `bba`
+option of the card field `minor_suit_transfers:style`. What changes:
 
 | item | where | notes |
 |---|---|---|
