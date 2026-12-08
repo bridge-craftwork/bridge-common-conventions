@@ -345,6 +345,9 @@
 "overcalls.two_suited.later.maximum_my_minor.hcp_min" = { value = 13, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
 "overcalls.two_suited.later.strong_suiter_invites.hcp_max" = { value = 16, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
 "overcalls.two_suited.later.strong_suiter_invites.hcp_min" = { value = 15, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
+"overcalls.two_suited.later.strong_game.hcp_min" = { value = 17, min = 14, max = 20, kind = "judgment", desc = "Michaels / Unusual 2NT bidder over a simple preference: bids the game (4M, or 3NT with their suit held) from this HCP" }
+"overcalls.two_suited.later.strong_game.losers_max" = { value = 4, min = 2, max = 6, kind = "judgment", desc = "Michaels / Unusual 2NT bidder over a simple preference: with six-five, bids game in the major with this many losers or fewer, whatever the HCP" }
+"overcalls.two_suited.later.strong_minor_game.losers_max" = { value = 3, min = 1, max = 5, kind = "judgment", desc = "Unusual 2NT bidder over a minor preference: with six-five, bids five of the minor with this many losers or fewer" }
 "overcalls.two_suited.rebid.cue_bid_heart.hcp_min" = { value = 12, kind = "agreement", desc = "3S: Cue bid: a heart raise, 12+, game interest" }
 "overcalls.two_suited.rebid.cue_bid_slam.hcp_min" = { value = 16, kind = "agreement", desc = "3m: Cue bid: 16+, game or slam interest" }
 "overcalls.two_suited.rebid.jump_preference_invitational.hcp_max" = { value = 12, kind = "agreement", desc = "3H: Jump preference: invitational, 10-12 with three hearts" }

@@ -115,6 +115,9 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  t_unusual_points_min = tuning.competitive.overcalls.two_suited.direct.unusual.points_min   # 9
   param  t_unusual_suits_they_points_min = tuning.competitive.overcalls.two_suited.direct.unusual_suits_they.points_min   # 12
   param  t_unusual_unbid_suits_hcp_min = tuning.competitive.overcalls.two_suited.direct.unusual_unbid_suits.hcp_min   # 6
+  param  t_strong_game_hcp_min = tuning.competitive.overcalls.two_suited.later.strong_game.hcp_min   # 17
+  param  t_strong_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_game.losers_max   # 4
+  param  t_strong_minor_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_minor_game.losers_max   # 3
 
 # Their opening, or their opening and 1NT response: the cue of opener's
 # suit over (1x) P (1N) is the same Michaels two-suiter as the direct
@@ -734,12 +737,15 @@ after (1x) 2N (*) when partner.longest>=5, partner.second_longest>=5
 # ── The two-suiter's rebid ───────────────────────────────────────────
 # Advancer's preference said nothing about strength beyond "no jump",
 # so a minimum passes. The top of the range bids again: 15-16 invites,
-# 17+ bids the game (with weak_or_strong the strong variety is 16+, and
-# it bids again the same way).
+# 17+ or a six-five with four losers or fewer bids the game (Rick,
+# 2026-12-08; with weak_or_strong the strong variety is 16+, and it
+# bids again the same way).
 after michaels_1x 2x (P) 2y (P) | michaels_1x 2x (P) 3y (P) when y is not x, y is H | y is S, !partner.jumped
   P    "Minimum: no further bid"       priority -5
   3{y} "Strong two-suiter: invites game"   shows hcp>=t_strong_suiter_invites_hcp_min, hcp<=t_strong_suiter_invites_hcp_max
-  4{y} "Strong two-suiter: game"           shows hcp>=17
+  4{y} "Strong two-suiter: game, {t_strong_game_hcp_min}+ or six-five with {t_strong_game_losers_max} losers or fewer"
+      shows hcp>=t_strong_game_hcp_min | (longest>=6, losers<=t_strong_game_losers_max)
+      priority 1   # over the invitation: a 15-16 six-five with four losers bids the game
 # After the jump preference (10-12): accept with 11+.
 after michaels_1x 2x (P) 3y (P) when y is not x, y is H | y is S, partner.jumped
   4{y} "Accepts the invitation"            shows hcp>=11
@@ -791,13 +797,21 @@ after michaels_1x 2x (*) 3x (*) 3y (*) when y is H | y is S, y is not x
   4{y} "Game in the best fit"
       priority -2
 
-# The Unusual 2NT after a preference: a minimum passes; 17+ bids the
-# game in hearts or 3NT with their suit held.
+# The Unusual 2NT after a preference: a minimum passes; 17+ or a
+# playing hand (six-five, four losers or fewer) bids the game in
+# hearts, 17+ 3NT with their suit held; five of the minor takes one
+# loser fewer (Rick, 2026-12-08: Brill daily 12-07, board 5,
+# 9.AKQJT8.AJ854.5 passed 3H; notes).
 after (1x) 2N (P) 3y (P) when y is not x
   P    "Minimum: no further bid"       priority -5
-  4{y} "Strong: game in hearts"            shows hcp>=17
+  4{y} "Strong: game in hearts, {t_strong_game_hcp_min}+ or six-five with {t_strong_game_losers_max} losers or fewer"
+      shows hcp>=t_strong_game_hcp_min | (longest>=6, losers<=t_strong_game_losers_max)
       when  y is H
-  3N   "Strong: 17+, {x} held"             shows hcp>=17, stop(x)
+  3N   "Strong: {t_strong_game_hcp_min}+, {x} held"   shows hcp>=t_strong_game_hcp_min, stop(x)
+  5{y} "Strong: game in {y}, six-five with {t_strong_minor_game_losers_max} losers or fewer"
+      shows longest>=6, losers<=t_strong_minor_game_losers_max
+      when  y is C | y is D
+      priority -1
 # After the cue bid: the cheaper of the two suits with a minimum.
 after (1x) 2N (P) 3x (P)
   cheapest(C) "Minimum: clubs"      shows C>=5, C>=D, hcp<=t_jump_preference_invitational_hcp_max
