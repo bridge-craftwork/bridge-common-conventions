@@ -168,3 +168,29 @@ E A72.J62.K874.KJ5       | 1S               | P  | 12 HCP with three spades: pas
 E AQT8.A76.K93.875       | 1S               | P  | 13 HCP with four spades: pass
 E J87.QJ4.A853.AQ5       | 1S               | P  | 14 HCP with three spades: pass (floors 14 and 13 lost, 2026-12-03)
 E 763.AK7.KJ93.AJ5       | 1S               | X  | 16 HCP, no spade stopper: the double
+
+# The doubler raises the forced advance on total points (Rick,
+# 2026-12-08; Cohen's ladder): 16-18 one level up, 19-21 a jump, 22+
+# game in a major. Brill daily 2026-12-07 IMP-strong b1 (AJ76.AK72.KJ4.82
+# passed 1♣ X P 1♥ P).
+card    21GF-GIB
+dealer  E
+vul     None
+S AJ76.AK72.KJ4.82      | 1C X P 1H P           | 2H     | 16 HCP and four hearts: raise one level
+S AJ76.AK72.Q54.82      | 1C X P 1H P           | P      | 14 HCP: a minimum double passes
+S AJ76.AK72.KJ4.Q2      | 1C X P 1H P           | 2H     | 18 HCP: the top of the single raise
+S AJ76.AK72.AKJ4.2      | 1C X P 1H P           | 3H     | 20 HCP: the jump raise
+S AKJ6.AK72.AKJ4.2      | 1C X P 1H P           | 4H     | 23 HCP: game
+S AJ76.AK72.QJ4.82      | 1C X P 1H P           | P      | 15 HCP: still a minimum
+S AJ7.AKJ6.KJ4.832      | 1S X P 2H P           | 3H     | 16 HCP: the forced two-level advance is raised one level
+S AJ72.AKJ6.AQJ4.8      | 1S X P 2H P           | 4H     | 20 HCP, short clubs: the jump to game
+
+# They jump-raise over the double: with 18+ the doubler doubles again or
+# bids his suit (Rick, 2026-12-08). The double is still for takeout.
+S AK5.72.AQ9.AKJ82      | 1H X 3H P P           | X      | 21 HCP, short hearts: double again
+S AK5.72.AQ9.QJ982      | 1H X 3H P P           | P      | 16 HCP: the double said it
+S AKJ95.72.AQ9.KJ8      | 1D X 3D P P           | 3S     | five spades and 18+ at the three level
+S AQ.KJ72.AQJ9.K82      | 1D X 3D P P           | P      | four of their diamonds: pass
+N J9.Q8743.KT8.T52      | 1S X 3S P P X P       | 4H     | advancer bids his major
+N KJ9.8743.Q82.752      | 1S X 3S P P X P       | P      | three spades and values: leave it in
+N Q9.743.KJ82.T852      | 1S X 3S P P X P       | 4D     | no major: the longest suit
