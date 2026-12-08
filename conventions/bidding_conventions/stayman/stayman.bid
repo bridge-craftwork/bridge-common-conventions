@@ -11,6 +11,10 @@ module stayman "Stayman"
   param  vs_double = bidding_conventions/jacoby_transfers:vs_double default false
   param  vs_2c = bidding_conventions/jacoby_transfers:vs_2c default false
   param  style = general.style
+  param  stay_ask = tuning.notrump.stayman.ask               # shape; bba any_shape_hcp
+  param  inv5 = tuning.notrump.stayman.invite_five_major_without_transfers   # true; bba false
+  param  stay_values = tuning.notrump.stayman.responder_values   # total_points; bba fitted_counts
+  param  stay_3m = tuning.notrump.stayman.three_minor         # game_forcing; bba game_values
   param  sp3 = tuning.notrump.stayman.declined_invite_shows_spades   # false; bba true
   param  mtc = tuning.notrump.stayman.minor_try_continuations       # false; bba true: the continuations of the 3m and 4m slam tries
   param  jacoby = bidding_conventions/jacoby_transfers default true
@@ -37,7 +41,7 @@ after nt1 when !they.bid | systems_on
   2C  "Stayman: asks for a 4-card major"  alert
       shows strength>=invite, H=4 | S=4 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite, C<=5, D<=5), H<=4 | S<=3 | strength>=game
       when  !shape 4333 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite)
-      when  style is not bba
+      when  stay_ask is shape
       # 5 hearts and 4 spades below game transfers, then bids 2S
       # (jacoby-transfers.bid; BBA's treatment, Rick 2026-09-24).
       # Other 5-4 in the majors included (Smolen). 4-3-3-3 just bids notrump, except
@@ -50,7 +54,7 @@ after nt1 when !they.bid | systems_on
       priority 1                           # ahead of transfers with 5-4 majors
   2C  "Stayman: asks for a 4-card major"  alert
       shows hcp>=24-partner.hcp.max, (H=4 | S=4, H<=5, S<=5, H<=4 | hcp>=25-partner.hcp.min) | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite, C<=5, D<=5)
-      when  style is bba
+      when  stay_ask is any_shape_hcp
       # BBA (probed 2026-09-24): a four-card major and 7 HCP, whatever the
       # shape (4-3-3-3 too) or the tens; 2NT next shows 7-9. A six-card
       # major transfers, and so does 5 hearts and 4 spades below game
@@ -65,7 +69,7 @@ after nt1 when !they.bid | systems_on
   # rule, which partner reads 2♣ by: the answer is the same.
   2C  "Stayman: invitational with a five-card major"  alert
       shows H>=5 | S>=5, strength=invite, hcp>=t_stayman_invitational_major_hcp_min
-      when  !jacoby, style is not bba
+      when  !jacoby, inv5
       sets  forcing=round, ask=majors
       artificial
 
@@ -102,19 +106,19 @@ when answered majors
   # invitation transfers instead (jacoby-transfers.bid). Game-forcing
   # 5-4 hands use Smolen (smolen.bid).
   2S  "Five spades, four hearts, invitational"   shows S=5, H=4, strength=invite
-      when  partner.last=2D, style is not bba
+      when  partner.last=2D, stay_values is total_points
       sets  ask=spades_invite
   2S  "Five spades, four hearts, invitational"   shows S=5, H=4, hcp>=23-partner.hcp.min, hcp<=24-partner.hcp.min
-      when  partner.last=2D, style is bba
+      when  partner.last=2D, stay_values is fitted_counts
       sets  ask=spades_invite
   # Without transfers: an invitation with five (or more) in a major,
   # after 2C with that hand (above). Over 2♥ the spades are new; over a
   # 4-card answer in the five-card major responder raises instead.
   2H  "Five or more hearts, invitational"   shows H>=5, H>S, strength=invite
-      when  partner.last=2D, !jacoby, style is not bba
+      when  partner.last=2D, !jacoby, inv5
       sets  ask=invite(H)
   2S  "Five or more spades, invitational"   shows S>=5, strength=invite
-      when  partner.last=2D | partner.last=2H, !jacoby, style is not bba
+      when  partner.last=2D | partner.last=2H, !jacoby, inv5
       when  H<=3                    # with four hearts: Smolen's 2S over 2D, a raise over 2H
       sets  ask=invite(S)
   # Without transfers or Smolen, 5-4 in the majors with game values bids
@@ -130,13 +134,13 @@ when answered majors
       sets  trump=H
   6S  "Slam in the spade fit"                     shows S>=4, strength=slam   when partner.S>=4
       sets  trump=S
-  4H  "Game in the heart fit"                     shows H>=4, strength>=game  when partner.H>=4, style is not bba
+  4H  "Game in the heart fit"                     shows H>=4, strength>=game  when partner.H>=4, stay_values is total_points
       sets  trump=H
-  3H  "Invitational raise in hearts"              shows H>=4, strength=invite when partner.H>=4, style is not bba
+  3H  "Invitational raise in hearts"              shows H>=4, strength=invite when partner.H>=4, stay_values is total_points
       sets ask=invite(H), trump=H
-  4S  "Game in the spade fit"                     shows S>=4, strength>=game  when partner.S>=4, style is not bba
+  4S  "Game in the spade fit"                     shows S>=4, strength>=game  when partner.S>=4, stay_values is total_points
       sets  trump=S
-  3S  "Invitational raise in spades"              shows S>=4, strength=invite when partner.S>=4, style is not bba
+  3S  "Invitational raise in spades"              shows S>=4, strength=invite when partner.S>=4, stay_values is total_points
       sets ask=invite(S), trump=S
   6H  "Slam in the heart fit"  shows H>=4, tp(H)>=33-partner.points.min
       when  partner.H>=4
@@ -146,12 +150,12 @@ when answered majors
       sets  trump=S
   4H  "Game in the heart fit"  shows H>=4, tp(H)>=25-partner.points.min
       when  partner.H>=4, strength<=invite
-      when  style is not bba
+      when  stay_values is total_points
       sets  trump=H
       priority 1                                  # support points raise an invitation to game
   4S  "Game in the spade fit"  shows S>=4, tp(S)>=25-partner.points.min
       when  partner.S>=4, strength<=invite
-      when  style is not bba
+      when  stay_values is total_points
       sets  trump=S
       priority 1
   # Rick, 2026-09-24: balanced 16-17 with no fit, as over 1NT: 4NT with
@@ -160,56 +164,56 @@ when answered majors
   # 15-17, do not apply: the earlier rules, measured against partner's range.
   4H  "Game in the heart fit"  shows H>=4, (hcp>=25-partner.hcp.min, !shape 4333) | hcp>=26-partner.hcp.min | (hcp>=24-partner.hcp.min, shortest<=0)
       when  partner.H>=4, matchpoints, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=H
   4H  "Game in the heart fit"  shows H>=4, (hcp>=24-partner.hcp.min, !shape 4333) | hcp>=25-partner.hcp.min | (hcp>=23-partner.hcp.min, shortest<=1) | (hcp>=22-partner.hcp.min, shortest<=0)
       when  partner.H>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba                          # at IMPs a point bolder
+      when  stay_values is fitted_counts                          # at IMPs a point bolder
       sets  trump=H
   3H  "Invitational raise in hearts"  shows H>=4, (hcp>=25-partner.hcp.max, !shape 4333) | hcp>=26-partner.hcp.max | (hcp>=24-partner.hcp.max, shortest<=1) | (hcp>=23-partner.hcp.max, shortest<=0), (hcp<=24-partner.hcp.min, shortest>=1) | (hcp<=25-partner.hcp.min, shape 4333) | hcp<=23-partner.hcp.min
       when  partner.H>=4, matchpoints, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
   3H  "Invitational raise in hearts"  shows H>=4, (hcp>=25-partner.hcp.max, !shape 4333) | hcp>=26-partner.hcp.max | (hcp>=24-partner.hcp.max, shortest<=1) | (hcp>=23-partner.hcp.max, shortest<=0), (hcp<=23-partner.hcp.min, shortest>=2) | (hcp<=24-partner.hcp.min, shape 4333) | (hcp<=22-partner.hcp.min, shortest=1) | hcp<=21-partner.hcp.min
       when  partner.H>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
   P   "Weak with the heart fit: play here"  shows H>=4, (hcp<=24-partner.hcp.max, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | hcp<=22-partner.hcp.max
       when  partner.H>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, (hcp>=25-partner.hcp.min, !shape 4333) | hcp>=26-partner.hcp.min | (hcp>=24-partner.hcp.min, shortest<=0)
       when  partner.S>=4, matchpoints, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=S
   4S  "Game in the spade fit"  shows S>=4, (hcp>=24-partner.hcp.min, !shape 4333) | hcp>=25-partner.hcp.min | (hcp>=23-partner.hcp.min, shortest<=1) | (hcp>=22-partner.hcp.min, shortest<=0)
       when  partner.S>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba                          # at IMPs a point bolder
+      when  stay_values is fitted_counts                          # at IMPs a point bolder
       sets  trump=S
   3S  "Invitational raise in spades"  shows S>=4, (hcp>=25-partner.hcp.max, !shape 4333) | hcp>=26-partner.hcp.max | (hcp>=24-partner.hcp.max, shortest<=1) | (hcp>=23-partner.hcp.max, shortest<=0), (hcp<=24-partner.hcp.min, shortest>=1) | (hcp<=25-partner.hcp.min, shape 4333) | hcp<=23-partner.hcp.min
       when  partner.S>=4, matchpoints, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
   3S  "Invitational raise in spades"  shows S>=4, (hcp>=25-partner.hcp.max, !shape 4333) | hcp>=26-partner.hcp.max | (hcp>=24-partner.hcp.max, shortest<=1) | (hcp>=23-partner.hcp.max, shortest<=0), (hcp<=23-partner.hcp.min, shortest>=2) | (hcp<=24-partner.hcp.min, shape 4333) | (hcp<=22-partner.hcp.min, shortest=1) | hcp<=21-partner.hcp.min
       when  partner.S>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
   P   "Weak with the spade fit: play here"  shows S>=4, (hcp<=24-partner.hcp.max, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | hcp<=22-partner.hcp.max
       when  partner.S>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
   6N  "Slam: 17 or more, no fit found"           shows points>=32-partner.hcp.min
-      when  style is not bba
+      when  stay_values is total_points
       priority -1
   4N  "Quantitative, no fit found"               shows balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-      when  style is not bba
+      when  stay_values is total_points
       sets  ask=quant
       priority -1
   3N  "Game: {game} total points, no fit found"   shows strength=game         sets ask=choice
-      when  style is not bba
+      when  stay_values is total_points
       priority -1                                 # a known major fit first
   2N  "Invitational: {invite} total points, no fit found"
       shows strength=invite
-      when  style is not bba
+      when  stay_values is total_points
       sets  ask=nt_invite
       priority -1                                 # a known major fit first
 
@@ -222,63 +226,63 @@ when answered majors
 # K charged two points. The counts are engine measures (bba_stay_*).
   4H  "Game in the heart fit"  shows H>=4, bba_stay_game_points>=10
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=H
   3H  "Invitational raise in hearts"  shows H>=4, bba_stay_raise_points>=8, bba_stay_game_points<=9
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
   P   "Weak with the heart fit: play here"  shows H>=4, bba_stay_raise_points<=7
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
   4H  "Game in the heart fit"  shows H>=4, bba_stay_game_imp_points>=10
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=H
   3H  "Invitational raise in hearts"  shows H>=4, bba_stay_raise_imp_points>=8, bba_stay_game_imp_points<=9
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
   P   "Weak with the heart fit: play here"  shows H>=4, bba_stay_raise_imp_points<=7
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, bba_stay_sgame_points>=10
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=S
   3S  "Invitational raise in spades"  shows S>=4, bba_stay_sraise_points>=8, bba_stay_sgame_points<=9
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
   P   "Weak with the spade fit: play here"  shows S>=4, bba_stay_sraise_points<=7
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, bba_stay_sgame_imp_points>=10
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  trump=S
   3S  "Invitational raise in spades"  shows S>=4, bba_stay_sraise_imp_points>=8, bba_stay_sgame_imp_points<=9
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
   P   "Weak with the spade fit: play here"  shows S>=4, bba_stay_sraise_imp_points<=7
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
   6N  "Slam: 17 or more, no fit found"  shows points>=32-partner.hcp.min
-      when  style is bba                          # as over 1NT: 17 bids the slam
+      when  stay_values is fitted_counts                          # as over 1NT: 17 bids the slam
       priority -1
   4N  "Quantitative, no fit found"      shows balanced, strength=slam_invite, hcp>=33-partner.hcp.max, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=quant
       priority -1
   3N  "Game: {game} total points, no major fit"  shows strength=game         sets ask=choice
       when  partner.H<=3, partner.S<=3, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, strength<=invite
       when  partner.H<=3, partner.S<=3, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   # Opposite 15-17 (fitted 2026-09-25, probes/stay-nofit-2H.toml, 2S):
@@ -288,91 +292,91 @@ when answered majors
   # at most one ten passes. Held-out: 91-97%.
   3N  "Game, no heart fit"  shows H<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=2), strength<=game   sets ask=choice
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no heart fit"  shows H<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | tens<=1, H<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=1
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   P   "Weak, three hearts: play here"  shows H=3, hcp<=7, tens=0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   3N  "Game, no heart fit"  shows H<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=1 | shortest<=1), strength<=game   sets ask=choice
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no heart fit"  shows H<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | (tens=0, shortest>=2), H<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=2
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   P   "Weak, three hearts: play here"  shows H=3, hcp<=7, tens<=1
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   3N  "Game, no spade fit"  shows S<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=2), strength<=game   sets ask=choice
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no spade fit"  shows S<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | tens<=1, S<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=1
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   P   "Weak, three spades: play here"  shows S=3, hcp<=7, tens=0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   3N  "Game, no spade fit"  shows S<=3, hcp>=t_heart_fit_hcp_min | (hcp=t_heart_fit_9_hcp_min, tens>=1 | shortest<=1), strength<=game   sets ask=choice
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no spade fit"  shows S<=3, hcp>=t_invitational_heart_fit_hcp_min, hcp<=t_heart_fit_hcp_min-1, hcp<=t_heart_fit_9_hcp_min-1 | (tens=0, shortest>=2), S<=2 | hcp>=t_invitational_heart_fit_8_hcp_min | tens>=2
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   P   "Weak, three spades: play here"  shows S=3, hcp<=7, tens<=1
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   # No fit after 2H or 2S opposite any other range: the earlier rules.
   3N  "Game: {game} total points, no heart fit"  shows strength=game, H<=3   sets ask=choice
       when  partner.H>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   3N  "Game: {game} total points, no spade fit"  shows strength=game, S<=3   sets ask=choice
       when  partner.S>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no heart fit"  shows points>=24-partner.hcp.max, strength<=invite, H<=3
       when  partner.H>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba                          # 7-9: opener needs 18 to accept
+      when  stay_values is fitted_counts                          # 7-9: opener needs 18 to accept
       sets  ask=nt_invite
       priority -1
   2N  "Invitational, no spade fit"  shows points>=24-partner.hcp.max, strength<=invite, S<=3
       when  partner.S>=4, partner.hcp.min<=14 | partner.hcp.max>=18
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   3N  "Game: {game} total points, no major fit"  shows bba_stay_nt_points>=10, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, bba_stay_nt_points<=9
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
   3N  "Game: {game} total points, no major fit"  shows bba_stay_nt_imp_points>=10, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority -1
   2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, bba_stay_nt_imp_points<=9
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
 
@@ -383,36 +387,36 @@ when answered majors
   # After a major that does not fit: 3m from 10, whatever the stoppers.
   3C  "Game values, five or more clubs"  shows C>=5, C>=D, (hcp>=t_heart_fit_9_hcp_min, !stop(D) | C>=6) | hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
   3D  "Game values, five or more diamonds"  shows D>=5, D>C, (hcp>=t_heart_fit_9_hcp_min, !stop(D) | D>=6) | hcp>=t_values_hcp_min
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
   3C  "Game values, five or more clubs, no heart fit"  shows C>=5, C>=D, H<=3, hcp>=t_heart_fit_hcp_min | (C>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
   3D  "Game values, five or more diamonds, no heart fit"  shows D>=5, D>C, H<=3, hcp>=t_heart_fit_hcp_min | (D>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
   3C  "Game values, five or more clubs, no spade fit"  shows C>=5, C>=D, S<=3, hcp>=t_heart_fit_hcp_min | (C>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
   3D  "Game values, five or more diamonds, no spade fit"  shows D>=5, D>C, S<=3, hcp>=t_heart_fit_hcp_min | (D>=6, hcp>=t_heart_fit_9_hcp_min)
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_3m is game_values
 
   # Weak (7-8) with a six-card minor, BBA plays the answer: 2D with six
   # diamonds, the major with three of it (probes/stay-4m-bulk-*.toml).
   P   "Six diamonds, weak: play 2D"  shows D>=6, hcp<=8
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority 1
   P   "Three hearts and a six-card minor, weak: play 2H"  shows H=3, C>=6 | D>=6, hcp<=8
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority 1
   P   "Three spades and a six-card minor, weak: play 2S"  shows S=3, C>=6 | D>=6, hcp<=8
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
-      when  style is bba
+      when  stay_values is fitted_counts
       priority 1
   # A six-card minor with 13 (12 at IMPs) jumps to 4m, BBA's slam try
   # (probes/stay-4m-bulk-*.toml).
@@ -473,10 +477,10 @@ when answered majors
   # value as a follow-up problem for the higher levels (Rick,
   # 2026-11-28; notes). Opener's answers are BBA's (below), every style.
   3C  "Natural: five or more clubs, game forcing"  shows C>=5, C>=D, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
-      when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
+      when  partner.hcp.min>=15, partner.hcp.max<=17, stay_3m is game_forcing
       sets  forcing=game
   3D  "Natural: five or more diamonds, game forcing"  shows D>=5, D>C, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
-      when  partner.hcp.min>=15, partner.hcp.max<=17, style is not bba
+      when  partner.hcp.min>=15, partner.hcp.max<=17, stay_3m is game_forcing
       sets  forcing=game
   # Opposite four of a major, three of the other major is a forcing raise
   # with slam interest (GIB: 1NT-2C-2H-3S "forcing H raise, 4+ H, 15+";

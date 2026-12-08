@@ -87,6 +87,12 @@ Scenario totals: Smolen +542 (500 boards changed), Smolen_Invitational
   (Texas-style Smolen). Not built; 6-4 hands take their existing route.
 - Responder's slam tries after 3NT other than 6NT (a quantitative 4NT).
 
+## The BBA treatment in tuning (2026-12-08)
+
+`style is bba` is gone from smolen.bid: BBA's game values in HCP (10
+opposite 15-17) are `tuning.notrump.smolen.game_values = "hcp"`
+(default `total_points`), set by the `bba` profile. Compare identical.
+
 ## Sources
 
 - **The convention:** Bridge Bum, "Smolen"

@@ -607,6 +607,21 @@ weigh more. In B most of the loss comes from invitational flat hands
 that passed 1NT and now bid 2C (59 boards, -89). Rick's rule (2026-09-21) stays: 4-3-3-3 bids notrump.
 Both variants were reverted on branch `rebal-declarer`.
 
+## The BBA treatment in tuning (2026-12-08)
+
+`style is bba` is gone from stayman.bid except the block below. The
+treatments are tuning values the `bba` profile sets:
+`tuning.notrump.stayman.ask` (`shape`; `any_shape_hcp`: a four-card
+major and 7 HCP, 4-3-3-3 too), `...stayman.invite_five_major_without_transfers`
+(true; false), `...stayman.responder_values` (`total_points`;
+`fitted_counts`, the counts above) and `...stayman.three_minor`
+(`game_forcing`; `game_values`). Compare identical, both styles.
+
+Left under `style is bba` for Rick: responder's 4♣/4♦ after Stayman
+(BBA: a natural slam try with six of the minor) against our 3♥/3♠
+forcing raise and 4m splinters. What 1NT–2♣–2M–4m means is an
+agreement, so it is a card field candidate, not a tuning value.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
