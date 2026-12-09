@@ -130,3 +130,66 @@ S AQJ52.K73.8.AK43      | 1S P 2NT P 3D P 4NT P 5S P 5NT P 6C P 6D P     | 6H   
 N A8.AQ952.A4.AK43      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P          | 6S     | hearts trumps: the spade king asked above six
 S KQ74.KJ3.KJ7.Q52      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P 6S P     | 7H     | holds the spade king: the grand
 S Q974.KJ3.KJ7.Q52      | 1NT P 4D P 4H P 4NT P 5S P 5NT P 6D P 6S P     | 6N     | no spade king: 6NT
+
+# The queen ask (Rick, 2026-12-09): after 5♣ or 5♦ the next step,
+# skipping trumps, asks for the trump queen. No queen: trumps at the
+# cheapest level. The queen: the cheapest side king below trumps (5 or 6
+# level), 5NT with none.
+card    21GF-DEFAULT
+dealer  N
+
+# seat hand             | auction                                       | expect | why
+# Rick's deal (2026-12-09): all five keycards, no queen, then the king ask finds the grand
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 5D     | four keycards and partner's one, no ♠Q: ask for it
+N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 5H     | the queen and the ♥K, the cheapest call
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P          | 5NT    | the queen shown, the ♦K unknown: king ask
+N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 5NT P    | 6H     | two side kings (♥K, ♦K)
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 5NT P 6H P | 7S   | every keycard, the queen, three side kings: the grand
+# Spades, 5♣-5♦: the answers
+N A9765.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 5S     | no ♠Q: sign off
+N AQ975.QJ2.QJ84.K      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 6C     | the queen and the ♣K, no ♥K
+N AQ975.QJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 6D     | the queen and the ♦K, no ♣K or ♥K
+N AQ975.QJ2.QJ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 5NT    | the queen, no side king
+# Spades, the asker after the answer
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5S P          | 6S     | every keycard, no queen: six
+S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 5D     | four keycards between us: ask
+S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5S P          | P      | a keycard and the queen missing: five
+S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P          | 6S     | four keycards and the queen: six
+S K832.AK3.A5.AJ98      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 6S     | the ♦K missing, no margin: six
+S K832.AK3.AK5.AJ9      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 7S     | every side king accounted for: the grand
+
+# Spades, 5♦-5♥ (Texas): the asker has two keycards and 30 HCP between us settle "0 or 3"
+dealer  S
+N AJT975.K2.A4.KQ2      | 1NT P 4H P 4S P 4NT P 5D P                    | 5H     | all five, no ♠Q: ask with 5♥
+S K83.AQ3.QJ85.A93      | 1NT P 4H P 4S P 4NT P 5D P 5H P               | 5S     | no ♠Q
+S KQ3.AJ3.QJ85.A93      | 1NT P 4H P 4S P 4NT P 5D P 5H P               | 5NT    | the queen, no side king
+S KQ3.AJ3.KJ85.A93      | 1NT P 4H P 4S P 4NT P 5D P 5H P               | 6D     | the queen and the ♦K
+S KQ3.AK3.QJ85.A93      | 1NT P 4H P 4S P 4NT P 5D P 5H P               | 6H     | the queen and the ♥K, no minor king
+N AJT975.K2.A4.KQ2      | 1NT P 4H P 4S P 4NT P 5D P 5H P 6D P          | 7S     | every side king accounted for: the grand
+N AJT975.K2.A4.KQ2      | 1NT P 4H P 4S P 4NT P 5D P 5H P 5S P          | 6S     | every keycard, no queen: six
+
+# Hearts, 5♣-5♦ (Texas)
+N A8.AJ9732.K94.AK      | 1NT P 4D P 4H P 4NT P 5C P                    | 5D     | four keycards, no ♥Q: ask
+N A8.AJ9732.K94.AK      | 1NT P 4D P 4H P 4NT P 5C P 5D P 5H P          | P      | a keycard and the queen missing
+S KQ5.K74.KJ82.Q93      | 1NT P 4D P 4H P 4NT P 5C P 5D P               | 5H     | no ♥Q
+S KQ5.KQ4.QJ82.QJ3      | 1NT P 4D P 4H P 4NT P 5C P 5D P               | 5NT    | the queen, no minor king (the ♠K is above hearts)
+S KQ5.KQ4.QJ82.K93      | 1NT P 4D P 4H P 4NT P 5C P 5D P               | 6C     | the queen and the ♣K
+S KQ5.KQ4.KJ82.Q93      | 1NT P 4D P 4H P 4NT P 5C P 5D P               | 6D     | the queen and the ♦K, no ♣K
+# Hearts, 5♦-5♠: the ask passes 5♥, so only with all five
+N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P                    | 5S     | two keycards, 32 HCP settle "0 or 3": all five, ask
+S K95.K74.AQ82.A93      | 1NT P 4D P 4H P 4NT P 5D P 5S P               | 6H     | no ♥Q: six, 5♥ has gone
+S K95.KQ4.A982.A93      | 1NT P 4D P 4H P 4NT P 5D P 5S P               | 5NT    | the queen, no minor king
+N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 5NT P         | 6H     | the ♠K unknown, 32 HCP: six
+N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 6H P          | P      | no queen: six is the contract
+
+# Specific kings on the card: after the queen answer a king still open is asked for
+card    21GF-DEFAULT bidding_conventions/roman_keycard:king_ask_specific=true
+dealer  N
+S K832.AK3.A5.AJ98      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 6D     | the ♦K the only one open: ask for it
+dealer  S
+N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 5NT P         | 6S     | hearts trumps: the ♠K the only one open, asked above six
+
+# A card that turns the queen ask off: six, as before
+card    21GF-DEFAULT bidding_conventions/roman_keycard:queen_ask=false
+dealer  N
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 6S     | no queen ask on the card
