@@ -249,9 +249,11 @@ when rkcb, asked keycards(t)
   5H  "2 or 5 keycards, no {t} queen"     shows keycards(t) in 2|5, !has(Q,t)  artificial
   5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5, has(Q,t)  artificial
   # Ten trumps between us count as the queen (Rick, 2026-12-09, as in
-  # the queen ask below): the answerer shows it.
+  # the queen ask below): the answerer shows it. Not when 5♠ passes five
+  # of trumps (hearts, diamonds): the asker could no longer stop in five
+  # with two keycards missing (100k, 2026-12-09: -15, the hearts boards).
   5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5  artificial
-      when  q10(t), !has(Q,t)
+      when  q10(t), !has(Q,t), t is S | t is C
       priority 1
 
 # The asker places the contract. we.keycards(t) combines my exact count
