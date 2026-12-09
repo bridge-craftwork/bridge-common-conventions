@@ -30,7 +30,8 @@ it and the `.bbsa` format has no key for it.
   the convention's price; the source accepts it.
 - Not in competition below a game force (the source: "not in
   non-forcing competitive auctions").
-- No queen ask, and no 5m+1 king ask (the source's follow-ups).
+- ~~No queen ask~~ (built 2026-12-09, below); no 5m+1 king ask (the
+  source's follow-up; 4NT's 5NT ask is used).
 
 ## Corpus
 
@@ -65,6 +66,19 @@ The correction to six now shows `keycards in 3|4|5`, which the engine
 can combine with the first answer. `.test` cases: the five-keycard
 answers.
 
+## The queen ask (Rick 2026-12-09)
+
+Rick: "Give Kickback and Minorwood the queen ask too (same structure,
+their own step logic)." After the first or second step ("1 or 4", "0 or
+3") the next step, skipping trumps, asks for the trump queen (clubs 4♦-4♥ and 4♥-4♠, diamonds 4♥-4♠ and 4♠-4NT).
+Without the queen, five of trumps; with it, the cheapest side king below
+trumps, 5NT with none (in clubs always 5NT). The asker asks with four
+keycards or more between us and no queen; ten trumps between us count
+as the queen, for both hands (Rick 2026-12-09, Kantar's ten-card-fit
+treatment). The answers and what follows are rkcb-1430.bid's
+(`asked queen`, `answered queen`; rkcb-1430.notes.md, "The queen ask").
+The card's `slam.rkcb.queen_ask` turns it off. Cases: `minorwood.test`.
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: Minorwood",
@@ -75,3 +89,6 @@ answers.
   and king asks. Convention-card
   `spec/conventions/bidding_conventions/minorwood.toml`.
 - **Where we differ:** no queen or king ask.
+- **The queen ask, Rick 2026-12-09:** Rick's ruling (above); the
+  structure is RKCB's queen ask (rkcb-1430.notes.md: Kantar, *Roman
+  Keycard Blackwood: The Final Word*, not checked against page numbers).
