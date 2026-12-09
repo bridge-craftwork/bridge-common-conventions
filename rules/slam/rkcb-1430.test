@@ -142,9 +142,11 @@ dealer  N
 # Rick's deal (2026-12-09): all five keycards, no queen, then the king ask finds the grand
 S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 5D     | four keycards and partner's one, no ♠Q: ask for it
 N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 5H     | the queen and the ♥K, the cheapest call
-S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P          | 5NT    | the queen shown, the ♦K unknown: king ask
-N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 5NT P    | 6H     | two side kings (♥K, ♦K)
-S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 5NT P 6H P | 7S   | every keycard, the queen, three side kings: the grand
+S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P          | 6D     | the queen and ♥K shown, the ♦K the next king up (no 5NT after a king answer, Rick 2026-12-09)
+N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 6D P     | 7S     | holds the ♦K: seven
+N AQ975.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 6C P     | 6D     | asked for the ♣K: no, but volunteers the ♦K
+N AQ975.KJ2.QJ84.K      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 6C P     | 7S     | asked for the ♣K and holds it
+N AQ975.KJ2.QJ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P 6C P     | 6S     | neither the ♣K nor a higher one to show (the ♥K is shown)
 # Spades, 5♣-5♦: the answers
 N A9765.KJ2.KQ84.6      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 5S     | no ♠Q: sign off
 N AQ975.QJ2.QJ84.K      | 1S P 2NT P 3C P 4NT P 5C P 5D P               | 6C     | the queen and the ♣K, no ♥K
@@ -155,7 +157,7 @@ S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5S P          | 6S    
 S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 5D     | four keycards between us: ask
 S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5S P          | P      | a keycard and the queen missing: five
 S K832.AQ3.K5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P 5D P 5H P          | 6S     | four keycards and the queen: six
-S K832.AK3.A5.AJ98      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 6S     | the ♦K missing, no margin: six
+S K832.AK3.A5.AJ98      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 6D     | the ♦K the only king open: ask for it (any card, Rick 2026-12-09)
 S K832.AK3.AK5.AJ9      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 7S     | every side king accounted for: the grand
 
 # Spades, 5♦-5♥ (Texas): the asker has two keycards and 30 HCP between us settle "0 or 3"
@@ -179,7 +181,7 @@ S KQ5.KQ4.KJ82.Q93      | 1NT P 4D P 4H P 4NT P 5C P 5D P               | 6D    
 N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P                    | 5S     | two keycards, 32 HCP settle "0 or 3": all five, ask
 S K95.K74.AQ82.A93      | 1NT P 4D P 4H P 4NT P 5D P 5S P               | 6H     | no ♥Q: six, 5♥ has gone
 S K95.KQ4.A982.A93      | 1NT P 4D P 4H P 4NT P 5D P 5S P               | 5NT    | the queen, no minor king
-N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 5NT P         | 6H     | the ♠K unknown, 32 HCP: six
+N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 5NT P         | 6S     | the ♠K the only king open: ask for it above six
 N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 6H P          | P      | no queen: six is the contract
 
 # Specific kings on the card: after the queen answer a king still open is asked for
@@ -188,6 +190,15 @@ dealer  N
 S K832.AK3.A5.AJ98      | 1S P 2NT P 3C P 4NT P 5C P 5D P 6C P          | 6D     | the ♦K the only one open: ask for it
 dealer  S
 N A8.AJ9732.K94.KQ      | 1NT P 4D P 4H P 4NT P 5D P 5S P 5NT P         | 6S     | hearts trumps: the ♠K the only one open, asked above six
+
+# Ten trumps between us count as the queen (Kantar; Rick 2026-12-09),
+# for the asker and for the answerer.
+card    21GF-DEFAULT
+dealer  N
+S K32.KQ4.AKQ5.A32      | 3S P 4NT P 5C P                               | 6S     | four keycards, ten spades: as if the queen, six
+S K2.KQ43.AKQ5.A32      | 3S P 4NT P 5C P                               | 5D     | nine spades: ask
+N AJ9765.KJ2.KQ8.6      | 1S P 2NT P 4S P 4NT P 5C P 5D P               | 5H     | six spades facing four: shows the queen (and the ♥K)
+N AJ976.KJ2.KQ84.6      | 1S P 2NT P 4S P 4NT P 5C P 5D P               | 5S     | five facing four: no queen
 
 # A card that turns the queen ask off: six, as before
 card    21GF-DEFAULT bidding_conventions/roman_keycard:queen_ask=false
