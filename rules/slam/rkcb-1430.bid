@@ -15,6 +15,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  style = bidding_conventions/control_bids:style default first_or_second_round
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
+  param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -417,14 +418,15 @@ when rkcb, asked keycard_correct(t)
 # or 5NT with no such king. The asker asks without the queen and with at
 # least four keycards between us; when the ask passes five of trumps (so
 # a "no" lands in six) only with all five. Kantar's standard queen ask
-# (rkcb-1430.notes.md, "The queen ask").
+# (rkcb-1430.notes.md, "The queen ask"). The card's
+# `slam.rkcb.queen_ask` turns it off; a card that is silent plays it.
 #
 # Keycards between us: all five, or at least four, known exactly or by
 # `kc_high` (30 HCP on our floor settle an open count, slam-entry.bid).
 define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5)
 define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t)
 
-when rkcb, answered keycards(t), rho.last = P
+when rkcb, qask, answered keycards(t), rho.last = P
   5D  "Asks for the {t} queen"
       when  !has(Q,t), partner.last = 5C, t is H | t is S, kc_q4(t)
       sets  ask=queen(t)
