@@ -2080,6 +2080,76 @@ Question for Rick: turn it on for the default card (or a robot card),
 given the gain? (Walsh itself is off on 21GF-DEFAULT's .bbsa; the
 setting needs Walsh on.)
 
+
+## Five-five after (X), partner's suit, their bid (Rick, 2026-12-08)
+
+1♦ (X) 1♥ (1♠) with JT.A.AKT75.K9852 passed (Brill daily 2026-12-07
+MP-strong b6): `after 1x (*) 1z (*)` had raises and rebids only, so the
+5-5 hand fell to the "No further bid" fallback. Rick: bid the second
+suit at the two level. Now, when RHO has bid over partner's one-level
+response, five-five shows the second suit at the two level when it is
+below opener's first (no reverse), not their suit and not partner's:
+natural, not forcing, up to 18 suit points (`tuning.rebids.new_suit.suit_points_max`,
+the existing new-suit ceiling; no new tuning value). Five-four still
+passes, as before; the three level is not written.
+
+Measured 2026-12-08 (rbb v0.21.0; base: the takeout-doubler item,
+pack commit 63f400d; this item c5216e6):
+- 100,000 random deals: 79 boards change. The acting side's contract
+  errors (p-weighted) +22.1 IMPs, halves -19.4 / +41.6, which differ
+  (p = 1: -16, halves -37 / +21); distance from par +42 (-8 / +50). By
+  position: X 1H 1S: P -> 2C +17 on 13; P 1H 1N: P -> 2C +24 on 7; P 1S
+  1N: P -> 2C -21 on 8; P 1S X: P -> 2C -12 on 3; P 1S 2C: P -> 2D -9
+  on 5. The rule fires over any RHO action (a 1NT overcall, a double,
+  a two-level bid), not only their new suit.
+- Tripwire: 7 of 17,205 auctions change. BEN bench-diff: 4 calls
+  change (1D P 1H X: P -> 2C with 9.A7.J6542.AJ964, ...).
+- The simulator (500 deals a position, plain and biased DD) found the
+  pass wrong at the 12-07 board.
+That first version fired over any RHO action and lost at P 1S 1N,
+P 1S X and P 1S 2C; the halves disagreed.
+
+Narrowed the same day to Rick's position only, `1x (X) 1z (1y)` or
+`(2y)`: LHO doubled, partner bid his suit, RHO bid a suit. P 1H 1N
+(+24 on 7 boards in the first version) was left out: Rick ruled the
+(X) position, and keeping a 7-board gain chosen from the results
+would be fitting the sample. Measured 2026-12-08 (rbb v0.21.0, one
+binary; base bottom-review 0876938, variant c6e2621):
+- 100,000 random deals: 19 boards change. The acting side's contract
+  errors (p-weighted) +29.4 IMPs, halves -0.9 / +30.3, which differ
+  (p = 1: +19, halves -5 / +24); distance from par +36 (+9 / +27). By
+  position: X 1H 1S: P -> 2C +17 on 13 boards; X 1S 2C: P -> 2D +3 on 3;
+  X 1H 1S: 2D -> 2C 0 on 1; a later 1S P P: P -> X +9 on 2.
+- Tripwire: 1 of 17,205 auctions changes. BEN bench-diff: no call
+  changes (4 readings change).
+Not adopted (pack PR #166, left open): the halves differ, nearly all
+the gain is in one half, and the sample is small (19 boards).
+Provisional: five-four and the three-level second suit still pass.
+
+Narrowed a second time (2026-12-08, the coordinator's reading of the
+simulator, rusty-bidding-bot docs/reviews/2026-12-08-sim-165-166.md;
+500 deals a position, bid out to the end, plain and biased DD):
+- over 1D (X) 1H (1S), 2C with exactly five-five is a small plus plain
+  (+0.9 to +1.9 IMPs, MP 61-70%) and about even biased (-0.6 to +0.4):
+  kept, five-five only;
+- six-five (3.2.AKJ875.KQ852): 2C against the old 2D was a coin flip
+  leaning wrong, so six-five rebids the six-card suit;
+- over their two-level bid, 1H (X) 1S (2C) 2D was clearly wrong at 12
+  and 15 HCP (-0.85 / -2.84 and -1.09 / -3.02) and a coin flip on the
+  test hand: dropped. The rule now reads `1x (X) 1z (1y)` only.
+
+Measured 2026-12-08 (rbb v0.21.0, one binary; base bottom-review
+0876938, variant 1c266d5):
+- 100,000 random deals: 15 boards change. The acting side's contract
+  errors (p-weighted) +26.4 IMPs, halves -0.9 / +27.3, which differ
+  (p = 1: +18, halves -5 / +23); distance from par +30 (+6 / +24). By
+  position: X 1H 1S: P -> 2C +17 on 13 boards; a later 1S P P: P -> X
+  +9 on 2.
+- Tripwire: 1 of 17,205 auctions changes. BEN bench-diff (fresh base
+  answers): no call changes, 2 readings change.
+Not adopted (pack PR #166, left open): the halves differ, and the
+simulator calls it a weak adopt at most.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2197,3 +2267,4 @@ setting needs Walsh on.)
 - The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.
 - Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
 - Walsh style 1NT (2026-12-07): Larry Cohen, "Walsh Style" (larryco.com) and Robert S. Todd, "Thinking and Responding: Walsh and Extended Walsh" (advinbridge.com), cited in conventions/bidding_conventions/walsh; whether the 1NT rebid bypasses a four-card spade suit is a partnership agreement, so a card setting. Evidence that the robots do not play it: BBA grid `walsh1n-1C-1H-Basic-Bridge` (bcc-worktrees/q3-runs/grid, 2026-12-07), GIB tree `gib_tree.py show 1C-P-1H-P`, Brill `/explain` cache.
+- Five-five in competition (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 MP-strong b6). Robert S. Todd, "Opener's Rebids After Responder's Freebid", Adventures in Bridge 342 (advinbridge, 2020-11-02): opener's new suit in competition is not forcing and may be minimum. Where we differ: we require five-five (Rick's ruling), where Todd's new suit is four cards.
