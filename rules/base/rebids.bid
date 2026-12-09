@@ -1091,6 +1091,41 @@ after 1x (*) 1z (*) when they.bid, z is not x
   # with nothing to say still passes, by the fallback, which is not read.
   P   "No further bid"  shows hcp+length_points<=15  priority -10
   P   "No further bid"  priority -20
+# They doubled and then bid over partner's one-level response: with five-five opener
+# shows the second suit at the two level, below his first (Rick,
+# 2026-12-08; Brill daily 2026-12-07 MP-strong b6: 1D (X) 1H (1S) with
+# JT.A.AKT75.K9852 passed by the fallback above; field 2C). A new suit
+# in competition is natural and not forcing; it shows the shape, not
+# extra values (Robert S. Todd, "Opener's Rebids After Responder's
+# Freebid", Adventures in Bridge 342, 2020; rebids.notes.md). Five-four
+# still passes or rebids as above (not ruled).
+# Only Rick's position: LHO doubled, partner bid his suit, RHO bid a
+# suit of theirs (2026-12-08). Over a 1NT overcall, a double of
+# partner's suit or a two-level overcall the five-five hand still
+# passes: written for any RHO action, the rule lost there on 100,000
+# random deals (rebids.notes.md).
+# Narrowed again by the simulator (rusty-bidding-bot
+# docs/reviews/2026-12-08-sim-165-166.md): exactly five-five, and only
+# over their one-level bid. Six-five rebids the long suit as before;
+# over their two-level bid (1H (X) 1S (2C) 2D) the second suit was
+# clearly wrong at 12 and 15 HCP.
+after 1x (X) 1z (1y) when z is not x, y is not x, y is not z, z is not N, y is not N
+  cheapest(H) "Five-five: five hearts, up to {ns_max}"
+      shows H=5, S=5, suit_points<=ns_max
+      denies z>=4
+      when  x is S, z is not H, cheapest_rank(H)<=12
+      when  maybe lho.H<=4, maybe rho.H<=4
+  cheapest(D) "Five-five: five diamonds, up to {ns_max}"
+      shows D=5, x=5, suit_points<=ns_max
+      denies z>=4
+      when  x is H | x is S, z is not D, cheapest_rank(D)<=11
+      when  maybe lho.D<=4, maybe rho.D<=4
+  cheapest(C) "Five-five: five clubs, up to {ns_max}"
+      shows C=5, x=5, suit_points<=ns_max
+      denies z>=4
+      when  x is not C, z is not C, cheapest_rank(C)<=10
+      when  maybe lho.C<=4, maybe rho.C<=4
+
 # Their pass leaves partner's free bid unanswered, and it is not a call
 # opener may leave: with nothing else, he repeats his own suit.
 after 1x (*) 1z (P) when they.bid, z is not x
