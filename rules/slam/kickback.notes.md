@@ -33,8 +33,8 @@ Kickback (2026-10-05). Gated on `slam.kickback.play`, `.rkcb_1430` or
 
 ## Gaps and open questions
 
-- No queen ask (the next step over a "1 or 4"/"0 or 3" answer) and no
-  king ask; DOPI/ROPI over interference with the Kickback ask is not
+- ~~No queen ask~~ (built 2026-12-09, below). No king ask of our own
+  (4NT's 5NT ask is used); DOPI/ROPI over interference with the Kickback ask is not
   written (the ask is simply lost).
 - A fit known but not agreed (rkcb-1430.bid's `kc_open`, `shown_fit`)
   still asks with 4NT, also in a minor. **Question for Rick:** should
@@ -81,6 +81,19 @@ The correction to six now shows `keycards in 3|4|5`, which the engine
 can combine with the first answer. `.test` cases: the five-keycard
 answers.
 
+## The queen ask (Rick 2026-12-09)
+
+Rick: "Give Kickback and Minorwood the queen ask too (same structure,
+their own step logic)." After the first or second step ("1 or 4", "0 or
+3") the next step, skipping trumps, asks for the trump queen (clubs 4♥-4♠ and 4♠-4NT, diamonds 4♠-4NT and 4NT-5♣, hearts 4NT-5♣ and 5♣-5♦).
+Without the queen, five of trumps; with it, the cheapest side king below
+trumps, 5NT with none (in clubs always 5NT). The asker asks with four
+keycards or more between us and no queen; ten trumps between us count
+as the queen, for both hands (Rick 2026-12-09, Kantar's ten-card-fit
+treatment). The answers and what follows are rkcb-1430.bid's
+(`asked queen`, `answered queen`; rkcb-1430.notes.md, "The queen ask").
+The card's `slam.rkcb.queen_ask` turns it off. Cases: `kickback.test`.
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Kickback Keycard Ask",
@@ -89,3 +102,6 @@ answers.
   clubs, 4♥ in diamonds, 4♠ in hearts; 1430 step answers. Convention-card
   `spec/conventions/bidding_conventions/kickback.toml`.
 - **Where we differ:** no queen or king ask yet.
+- **The queen ask, Rick 2026-12-09:** Rick's ruling (above); the
+  structure is RKCB's queen ask (rkcb-1430.notes.md: Kantar, *Roman
+  Keycard Blackwood: The Final Word*, not checked against page numbers).

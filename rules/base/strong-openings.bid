@@ -63,6 +63,10 @@ module strong-openings "2♣ and 2NT openings"
   param  t_quantitative_invites_hcp_min = tuning.openings.strong.rebid.quantitative_invites.hcp_min   # 23
   param  t_rebid_band_hcp_max = tuning.openings.strong.rebid.band.hcp_max   # 23
   param  t_stopper_hcp_min = tuning.openings.strong.second_call.stopper.hcp_min   # 24
+  # The unbalanced strong cut, shared with base.bid's one-level top
+  # (Rick, 2026-12-07): 2♣ from 19 HCP and 23 declarer points.
+  param  cut_hcp = tuning.openings.strong.unbalanced_cut.hcp_min   # 19
+  param  cut_dp = tuning.openings.strong.unbalanced_cut.declarer_points_min   # 23
 
 when opening
   2N  "{two_nt_min}-{two_nt_max} HCP, balanced"
@@ -85,7 +89,7 @@ when opening
       artificial
       priority 1                       # ahead of a one-level opening
   2C  "Strong 2♣: nine tricks with a major"  alert
-      shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=23
+      shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=cut_dp
       shows (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | (H>=5, S>=5)
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
@@ -93,7 +97,7 @@ when opening
       artificial
       priority 1
   2C  "Strong 2♣: ten tricks with a long suit"  alert
-      shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=23
+      shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=cut_dp
       shows (C>=6, quality(C)>=good) | (D>=6, quality(D)>=good) | (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | shape 5-5-x-x
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
@@ -103,8 +107,8 @@ when opening
   # The one-level openings top out at 22 declarer points (base.bid):
   # an unbalanced 19-21 with 23 or more opens 2♣ even without the
   # tricks above (Rick 2026-11-25).
-  2C  "Strong 2♣: 23+ declarer points"  alert
-      shows hcp>=19, hcp+length_points>=23, !balanced
+  2C  "Strong 2♣: {cut_dp}+ declarer points"  alert
+      shows hcp>=cut_hcp, hcp+length_points>=cut_dp, !balanced
       when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
@@ -235,7 +239,10 @@ after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
 # Only the balanced rebids are written here so far.
 after 2C (2x) P (P) | 2C (3x) P (P)
   2N  "22-23 HCP, balanced, a stopper in {x}"    shows hcp=two_nt_max+1..t_stopper_hcp_min-1, balanced, stop(x)
-  3N  "{t_stopper_hcp_min}-25 HCP, balanced, a stopper in {x}"    shows hcp=t_stopper_hcp_min..25, balanced, stop(x)
+  # 3NT stops below the 3NT opening, as the uncontested 3NT rebid does
+  # (with a Gambling 3NT the opening's range opens 2♣ and lands here too;
+  # Rick, 2026-12-07).
+  3N  "{t_stopper_hcp_min}+ HCP, balanced, a stopper in {x}, below the {three_nt_min}-{three_nt_max} 3NT opening"    shows balanced, hcp>=t_stopper_hcp_min, hcp<=three_nt_min-1 | (gambling, hcp<=three_nt_max), stop(x)
 
 # ── Opener after a positive response ─────────────────────────────────
 # Partner has a real suit and 8+, so the only questions left are the fit

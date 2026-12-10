@@ -359,6 +359,24 @@ after (1x) 1y (P) 2z (P) when z is not y, z is not x   # a raise or the cue bid 
       when  y is not C
       priority -1
   P   "No further bid"                  priority -5
+# Over the forcing jump in a major (13+, five or more: above) the
+# overcaller had no rule and passed it (passed-force scan of the 100k
+# random deals, 2026-12-08: 23 boards). The overcall is an opening hand,
+# so the partnership has game: raise with three, 3NT with their suit
+# held, rebid a six-card suit, else game in the major on a doubleton.
+# Standard practice, not yet cited.
+after (1x) 2y (P) 3z (P) | (1x) 2y (X) 3z (P) | (1x) 2y (2x) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S, x is S | (x is H, y is not S) | (x is D, y is C)
+  4{z} "Game: three or more {z}"             shows z>=3
+      sets  trump=z
+      priority 1
+  3N  "Game: {x} stopped, no fit"            shows stop(x), z<=2
+  4{y} "Six or more {y}, no fit"             shows y>=6, z<=2
+  4{z} "Game: a doubleton {z}"               shows z=2
+      priority -2
+  3N  "Forced: no fit, no stopper"           priority -3
+# Advancer over the overcaller's four of his minor: game in it.
+after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P) 4y (P) when y is not x, z is not x, z is not y, y is C | y is D, z is H | z is S
+  5{y} "Game: two or more {y}"               shows y>=2
 # ── The overcaller after advancer's raise (competitive round, 2026-11-28)
 # Nothing was written: the overcaller passed every raise, game or not
 # (the Brill dailies' regret queue: P (1S) 2H (P) 3H (P) with

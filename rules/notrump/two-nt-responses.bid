@@ -37,7 +37,7 @@ module two-nt-responses "Responses to a 2NT opening"
   param  puppet  = bidding_conventions/puppet_stayman:over_2nt default false
   param  gerber  = bidding_conventions/gerber default false
   param  tu      = bidding_conventions/texas:two_under default false
-  param  style   = general.style
+  param  resp_values = tuning.notrump.after_2nt.responder_values   # total_points; bba hcp
   param  mtries  = tuning.notrump.after_2nt.minor_slam_tries   # true; bba false
 
 # The 2NT system's way in: our 2NT where the system came on (`systems on`
@@ -48,7 +48,7 @@ after nt2
   3C  "Stayman: asks for a four-card major"  alert
       shows H=4 | S=4, strength>=game
       when  stayman, !puppet, !shape 4333
-      when  style is not bba
+      when  resp_values is total_points
       sets  forcing=round, ask=majors
       artificial
       priority 1                           # ahead of a transfer with 5-4
@@ -63,7 +63,7 @@ after nt2
       sets  forcing=round, ask=transfer(S)
       artificial
   3N  "To play: {game} total points"       shows strength>=game, H<=4, S<=4
-      when  style is not bba
+      when  resp_values is total_points
   # With a five-card major and transfers, transfer first and bid 4NT or
   # 6NT next (jacoby-transfers.bid), as over 1NT: opposite Kokish's 24-25
   # a 7-count with five hearts is a slam invitation, and 4NT here hid the
@@ -71,14 +71,14 @@ after nt2
   4N  "Quantitative: {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, (H<=4, S<=4) | !jacoby   # with five, transfer first
-      when  style is not bba
+      when  resp_values is total_points
       sets  ask=quant
   6N  "Slam: {slam} total points"          shows balanced, strength=slam, (H<=4, S<=4) | !jacoby
-      when  style is not bba
+      when  resp_values is total_points
   # A 4-count is the invitational band opposite 20-21, and there is no
   # invitation over 2NT short of 4NT: pass (BBA passes with 4 too).
   P   "No game: {signoff}-{invite} total points"    shows strength<=invite
-      when  style is not bba
+      when  resp_values is total_points
       priority -10
 
   # The BBA treatment (probed 2026-09-24, two-nt-responses.notes.md): in
@@ -88,27 +88,27 @@ after nt2
   3C  "Stayman: asks for a four-card major"  alert
       shows hcp>=25-partner.hcp.min, H=4 | S=4
       when  stayman, !puppet
-      when  style is bba
+      when  resp_values is hcp
       sets  forcing=round, ask=majors
       artificial
       priority 1
   3H  "Transfer to spades, 5-5 in the majors"  announce "Transfer"
       shows S>=5, H>=5
       when  jacoby
-      when  style is bba
+      when  resp_values is hcp
       sets  forcing=round, ask=transfer(S)
       artificial
   3N  "To play: game values"               shows hcp>=25-partner.hcp.min, H<=4, S<=4
-      when  style is bba
+      when  resp_values is hcp
   4N  "Quantitative: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, hcp>=32-partner.hcp.max, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
-      when  style is bba
+      when  resp_values is hcp
       sets  ask=quant
   6N  "Slam"                               shows balanced, points>=32-partner.hcp.min, H<=4, S<=4
-      when  style is bba
+      when  resp_values is hcp
   P   "No game: 4 HCP or less"             shows hcp<=24-partner.hcp.min
-      when  style is bba
+      when  resp_values is hcp
       priority -10
 
 # A slam try in a minor (2026-09-27; 483 boards stopped at 2NT-3NT where
@@ -180,13 +180,13 @@ after nt2 3H (P) 3S (P)
 after nt2 when puppet
   3C  "Puppet Stayman: asks for a four- or five-card major"  alert
       shows strength>=game, H<=4, S<=4, H>=3 | S>=3
-      when  style is not bba
+      when  resp_values is total_points
       sets  forcing=game, ask=puppet
       artificial
       priority 2                           # ahead of 3NT, 4NT, 6NT and Gerber
   3C  "Puppet Stayman: asks for a four- or five-card major"  alert
       shows hcp>=25-partner.hcp.min, H<=4, S<=4, H>=3 | S>=3
-      when  style is bba
+      when  resp_values is hcp
       sets  forcing=game, ask=puppet
       artificial
       priority 2

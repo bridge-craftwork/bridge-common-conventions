@@ -39,3 +39,15 @@ S A5.K4.KQ2.AKJ843      | 1H P 2C P 3C P                       | !4C    | no Min
 # The king ask after the answer (self A/B, 2026-10-05).
 card    21GF-DEFAULT bidding_conventions/minorwood=true
 S A.K7.KQT73.AKQ87         | 1D P 2D P 3D P 4D P 4N P | 5N | every keycard and the queen: the 5NT king ask
+
+# The queen ask (Rick, 2026-12-09): after the first two steps the next
+# step asks for the trump queen; answered as after 4NT (rkcb-1430.bid).
+card    21GF-DEFAULT bidding_conventions/minorwood=true
+dealer  N
+S A5.K4.KQ32.AKJ84      | 1H P 2C P 3C P 4C P 4D P             | 4H     | four keycards, no ♣Q, nine clubs: ask with the next step
+N K4.AQJ86.65.Q952      | 1H P 2C P 3C P 4C P 4D P 4H P        | 5NT    | the ♣Q, no king below clubs
+N K4.AQJ86.Q5.J952      | 1H P 2C P 3C P 4C P 4D P 4H P        | 5C     | no ♣Q: five of trumps
+S A5.K4.AKJ84.KQ32      | 1H P 2D P 3D P 4D P 4H P             | 4S     | diamonds: ask with 4♠
+N K4.AQJ86.Q52.K52      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5C     | the ♦Q and the ♣K
+N K4.AQJ86.Q52.952      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5NT    | the ♦Q, no club king
+N K4.AQJ86.J52.K52      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5D     | no ♦Q

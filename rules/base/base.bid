@@ -22,6 +22,11 @@ module base "Natural opening bids"
   param  forcing_1c = general.forcing_opening_1c default false
   # The strong 2♣'s HCP floor: the one-level openings stop below it (Phase A, 2026-12-05)
   param  c_min = two_level.two_clubs.min_hcp default 22
+  # The unbalanced strong cut (strong-openings.bid): from 19 HCP and 23
+  # declarer points the hand opens 2♣, so a one-level opening stops one
+  # below either (Rick, 2026-12-07: one tuning pair, not the card's 2♣ floor).
+  param  cut_hcp = tuning.openings.strong.unbalanced_cut.hcp_min   # 19
+  param  cut_dp = tuning.openings.strong.unbalanced_cut.declarer_points_min   # 23
   # light openings in third and fourth seat (off: the normal floor in every seat)
   param  light34 = general.third_fourth_light default false
   # The opening suits' minimum lengths (numbers since card schema 3.2;
@@ -69,7 +74,7 @@ define majors44 = H=4, S=4, longest<=4
 define short_d = D<=d_len-1
 #
 # The one-level suit openings, shared by the styles and seats below.
-define open_floor = hcp>=10, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=22 | hcp<=18 | (!forcing_2c, !forcing_1c)
+define open_floor = hcp>=10, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1 | (!forcing_2c, !forcing_1c)
 define open_1s = open_floor, hcp+length_points>=min_open | light_open(S), maj_len(S), S>=H, (S>=D, S>=C) | !may5, S>=5 | H<=3 | longest>=5
 define open_1h = open_floor, hcp+length_points>=min_open | light_open(H), maj_len(H), H>S, (H>=D, H>=C) | !may5
 define open_1d = open_floor, hcp+length_points>=min_open, D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5) | majors44, short_maj(S) | (S<D, may5) | majors44
@@ -92,7 +97,7 @@ define controls_kept = controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D
 # A one-level opening tops out at 21 HCP and 22 declarer points: with
 # more the hand opens 2♣ (strong-openings.bid; Rick 2026-11-25: five
 # spades and 25 declarer points would almost always open 2♣; GIB's 1♠ is
-# 12-22 total points). `hcp<=18` keeps the freak hands that reach 23 on
+# 12-22 total points). `hcp<=cut_hcp-1` (18) keeps the freak hands that reach 23 on
 # length alone at the one level.
 # A third- or fourth-seat major that may hold fewer cards than in first
 # or second (`min_length_3rd_4th` below `min_length_1st_2nd`) says so in

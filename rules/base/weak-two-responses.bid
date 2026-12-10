@@ -29,6 +29,8 @@ module weak-two-responses "Responses to a weak two"
   param  t_maximum_ak_suit_hcp_min = tuning.preempts.weak_two_responses.maximum_ak_suit.hcp_min   # 8
   param  t_minimum_nothing_outside_hcp_max = tuning.preempts.weak_two_responses.minimum_nothing_outside.hcp_max   # 10
   param  t_natural_14_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_14.hcp_min   # 14
+  param  t_game_over_double_hcp_min = tuning.preempts.weak_two_responses.second_call.game_over_double.hcp_min   # 15
+  param  t_game_over_double_ask_hcp_min = tuning.preempts.weak_two_responses.second_call.game_over_double.ask_hcp_min   # 17
   param  t_natural_16_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_16.hcp_min   # 16
   param  t_natural_20_hcp_min = tuning.preempts.weak_two_responses.second_call.natural_20.hcp_min   # 20
   param  t_natural_hcp_min = tuning.preempts.weak_two_responses.second_call.natural.hcp_min   # 13
@@ -236,6 +238,17 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
   2S  "Natural, forcing: 5+ spades, {t_natural_14_hcp_min}+"   shows S>=5, hcp>=t_natural_14_hcp_min, x<=2
       when  x is D | x is H
       sets  forcing=round
+  # Game in the fit over the double (Rick, 2026-12-08; Brill daily
+  # 2026-12-07 MP-strong b8: P 2S X with AJ2.KQT862.KQ9.3 competed to
+  # 3S by the Law, field 4S). The Law's cap (total-tricks.bid) is for
+  # the weak hands; with 15+ and three trumps, game. From 17 the 2NT
+  # ask (the forcing start, as the call grid wrote it), unless a
+  # five-card side major rules the ask out; then game up to 19.
+  4x  "Game in the fit: three or more {x}, {t_game_over_double_hcp_min}+"
+      shows x>=3, hcp=t_game_over_double_hcp_min..t_natural_20_hcp_min-1
+      shows hcp<=t_game_over_double_ask_hcp_min-1 | (x is H, S>=5) | (x is S, H>=5)
+      when  x is H | x is S
+      priority 1
   # 3NT to play over the double, as over a pass (call grid, 2026-12-02:
   # GIB's tree at 2D-X-3N, 18-21 with the side suits stopped).
   3N  "To play: 16+, help in diamonds, the side suits stopped"

@@ -258,6 +258,14 @@ Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contra
 
 In the pass-out seat, 3NT is 22+ balanced with their suit stopped: the hands above 2NT's 19-21. GIB's tree has 25-32, the strength left after 2NT. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## Advancer over the doubler's forcing major (passed-force scan, 2026-12-08)
+
+(1x) P (P) X (P) 3y (P) 3M (P): the doubler's 3M is forcing (16+,
+five), and advancer (12-14 with a borrowed king) passed it with three
+of the major (1 board of the 100k). Game: 4M with three, 3NT with
+their suit held, 4M on a doubleton, else 3NT. Standard practice, not
+yet cited.
+
 ## Sources
 
 - **Rick's rulings:** follow BBA's meanings, which are the usual lighter

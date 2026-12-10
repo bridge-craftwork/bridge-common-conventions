@@ -35,6 +35,14 @@ S AQJ85.7.KQT84.93          | 1H 2H P 2N P | 3D | the Michaels bidder names his 
 S AQ852.KJ975.9.T3          | 1C 2C P 2S P | P  | 10 HCP: partner chose
 S AQ852.KQ975.9.AT          | 1C 2C P 2S P | 3S | 15 HCP: the top of the range invites
 S AK852.AQJ75.K.93          | 1C 2C P 2S P | 4S | 17 HCP: game
+S AKQJ85.KQJ85.5.5          | 1C 2C P 2S P | 4S | 16 HCP six-five, three losers: game, not the invitation (Rick, 2026-12-08)
+S AKQJ85.5.5.KQJ85          | 1H 2H P 2S P | 4S | Michaels over a major: six-five, three losers, game
+S AKJ852.QJ975.9.T          | 1C 2C P 2S P | P  | 11 HCP six-five, five losers: a minimum
+S 9.AKQJT8.AJ854.5          | 1C 2N P 3H P | 4H | Brill daily 12-07 board 5: 14 HCP six-five, four losers: game
+S 9.KQJT83.AJ854.5          | 1C 2N P 3H P | P  | six-five, five losers: a minimum
+S 9.AKQJT.AJ854.53          | 1C 2N P 3H P | P  | five-five, four losers, 15 HCP: the losers branch needs six-five
+S 9.5.AKQJ85.KQJ85          | 1S 2N P 3D P | 5D | six-five in the minors, three losers: five of the minor
+S 9.5.AKJ852.KQ975          | 1S 2N P 3D P | P  | six-five, four losers: not enough for the five level
 
 # ── The opening side ─────────────────────────────────────────────────
 W K82.QJ74.A83.952          | 1H 2H    | 2S     | 10 HCP, four hearts: cue bid, limit raise
@@ -256,3 +264,20 @@ dealer  N
 vul     None
 S 54.32.AKJ86.KQ75          | 1C 2C   | 2S | the cue in their higher major: five diamonds, 12+
 S 54.32.K86.AKJ752          | 1D 2D   | 2S | the same with clubs over 1D
+
+# ── A strong two-suiter over their 1H-4H (Rick, 2026-12-08; sim review 2026-12-08) ──
+card    21GF-DEFAULT
+dealer  W
+vul     None
+S AK652.A.KQ7532.5          | 1H P 4H | 4S | Brill daily 12-07 board 4: 16 HCP five-six, three losers: natural 4S
+S AK6532.A.KQ753.5          | 1H P 4H | 4S | six-five the other way round
+S AK652.A.KQ753.52          | 1H P 4H | P  | five-five: not this rule
+S Q86532.A.KJ753.5          | 1H P 4H | P  | six-five, 10 HCP, five losers: too weak
+S AKQ52.5.KQ7532.5          | 1H P 4H | 4S | 14 HCP, three losers: 4S
+S AK652.5.KQJ532.Q          | 1H P 4H | 4S | 15 HCP, four losers: 4S
+S AK652.5.KQ7532.Q          | 1H P 4H | P  | 14 HCP, four losers: a coin flip in the sim once their double counts
+S A.5.KQ7532.AQJ52          | 1H P 4H | P  | six-five in the minors: 4NT rejected by the sim for now (biased DD)
+S A.5.KQ7532.AQJ52          | 1S P 4S | P  | the same over 4S
+S 5.AKQ752.A.KQ753          | 1S P 4S | P  | six hearts and five clubs: 5H rejected by the sim for now
+S 5.KJ8752.K.QJ753          | 1S P 4S | P  | six-five, 10 HCP, five losers: pass
+N 9.85.KJ863.QT842          | 1H P 4H 4N P | 5C | advancer: five-five, the lower minor

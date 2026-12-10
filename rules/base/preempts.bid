@@ -59,9 +59,9 @@ module preempts "Weak two-bids and preempts"
   param  h_len = two_level.two_hearts.min_length default 6
   param  s_len = two_level.two_spades.min_length default 6
   param  d_max_std   = two_level.two_diamonds.max_hcp default 9   # standard: a minor 4-9
-  param  d_min_brill = two_level.two_diamonds.min_hcp default 5   # brill: 5+
-  param  h_min_brill = two_level.two_hearts.min_hcp default 5
-  param  s_min_brill = two_level.two_spades.min_hcp default 5
+  param  d_min_side_major = two_level.two_diamonds.min_hcp default 5   # the side_major_four weak two: the card's floor, 5 when silent
+  param  h_min_side_major = two_level.two_hearts.min_hcp default 5
+  param  s_min_side_major = two_level.two_spades.min_hcp default 5
   param  d_max3 = two_level.two_diamonds.max_hcp default 9        # third seat: 4-9
   param  h_max3 = two_level.two_hearts.max_hcp default 9
   param  s_max3 = two_level.two_spades.max_hcp default 9
@@ -239,11 +239,11 @@ when opening, seat<=2, w2 is no_side_four
 # vulnerability condition. The top stays at 10 and the ace clause stays,
 # so the choice against a one-level opening is the default's.
 when opening, seat<=2
-  2D  "Weak two: six diamonds, {d_min_brill}-{d_max}, no five-card major"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min_brill..d_max, H<=4, S<=4, hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
+  2D  "Weak two: six diamonds, {d_min_side_major}-{d_max}, no five-card major"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min_side_major..d_max, H<=4, S<=4, hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is side_major_four
-  2H  "Weak two: six hearts, {h_min_brill}-{h_max}, no five spades"         shows H=h_len..t_open_2h_length_max_2, hcp=h_min_brill..h_max, S<=4, hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
+  2H  "Weak two: six hearts, {h_min_side_major}-{h_max}, no five spades"         shows H=h_len..t_open_2h_length_max_2, hcp=h_min_side_major..h_max, S<=4, hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is side_major_four
-  2S  "Weak two: six spades, {s_min_brill}-{s_max}, no five hearts"         shows S=s_len..t_open_2s_length_max_2, hcp=s_min_brill..s_max, H<=4, hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
+  2S  "Weak two: six spades, {s_min_side_major}-{s_max}, no five hearts"         shows S=s_len..t_open_2s_length_max_2, hcp=s_min_side_major..s_max, H<=4, hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is side_major_four
 
 # ── Third seat: five cards will do, and no quality requirement ───────

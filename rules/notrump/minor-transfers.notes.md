@@ -13,7 +13,8 @@ Responses to 1NT with a long minor. One card field,
   2NT); bidding the suit denies it. This is how Rick plays it.
 - **four_way_reversed**: the same, with the two answers swapped (the suit
   shows good support).
-- **bba**: BBA's own treatment (below).
+- **two_s_three_c** (named `bba` until 2026-12-08): BBA's own
+  treatment (below).
 - **two_nt_three_c** (2026-10-13): 2NT transfers to clubs, 3♣ to
   diamonds, any strength, opener always completes; 2♠ stays free for
   Minor Suit Stayman. BBA's 21GF-MSTandMSS, derived on import from its
@@ -44,7 +45,8 @@ What we build on top:
 
 BBA's cards set the treatment through several switches: 21GF-DEFAULT
 and 13 other PBS cards have `1N-2S transfer to clubs` and
-`1N-3C transfer to diamonds`, which import as `bba`. In the corpus BBA's
+`1N-3C transfer to diamonds`, which import as `two_s_three_c` (as `bba`
+until convention-card's map follows the rename; the pack reads both). In the corpus BBA's
 opener always completes (3C or 3D, no super-accept). Responder passes when
 weak (43 and 56 deals) and bids 3NT when invitational or better (22, 23).
 With a five-card major and a six-card minor BBA transfers to the major
@@ -136,9 +138,9 @@ Style two_nt_three_c (the Brill card): beside grid-unc's 3♥/3♠ splinters, 3�
 
 After 1NT–3♣–3♦ (and 1NT–2NT–3♣ on the same card) three of a major is a splinter: six of the minor, at most one card in the major, game values (10+ HCP). Opener bids 3NT with that suit held, 4m with a fit, nothing wasted and 16+, else 5m.
 
-## Slam hands through the bba-style transfers (rebalance step 4, 2026-12-03)
+## Slam hands through the two_s_three_c transfers (rebalance step 4, 2026-12-03)
 
-The bba style capped 2S / 3C at invitational, so the splinters after
+The style (then `bba`) capped 2S / 3C at invitational, so the splinters after
 the completion (game values) were out of reach and 1NT-3NT held six or
 seven of a minor and 14-20 (BBA: 1NT-2S-3C-4H, 1NT-3C-3D-4NT; 32 boards
 -377 against BBA). The transfer now also takes a shortness with game
@@ -149,19 +151,59 @@ with a fit and 16-17, or 15 with an honour in the minor; 5m declines;
 the 1NT opener does not ask, Rick 2026-11-28). **+75 IMPs** (halves +6
 / +69, agree), par +73, 121 boards.
 
+## The options (Rick, 2026-12-08)
+
+The same table is in the definition
+(`conventions/bidding_conventions/minor_suit_transfers/convention.toml`,
+above `[treatments.style]`). Each row was checked against this module
+with `rbb bid rules` (2026-12-08, the 21GF-DEFAULT card with the style
+set, `jacoby_transfers:vs_2c` on for the 2♣ rows). Every style is for a
+six-card minor and no five-card major: with one, transfer to the major
+first.
+
+| option | clubs | diamonds | opener's answer | notes |
+|---|---|---|---|---|
+| relay (default) | 2♠, then pass 3♣ | 2♠, then 3♦ over 3♣ | 3♣, always | Weak hands only (sign-off); invitational hands with a long minor bid a natural 2NT. Over their 2♣ (`jacoby_transfers:vs_2c`): the same, 5+ HCP. |
+| two_nt_three_c | 2NT | 3♣ | Completes, always | Six or more, any strength, at most three in each other suit; 2♠ stays free for Minor Suit Stayman. After the completion: 3♦ (clubs) or 4♣ (diamonds) is a minor splinter, 3♥/3♠ a major splinter (game values, 10+ HCP), 4m a slam try (14+). Over their 2♣: 3♣ still transfers (5+ HCP), 2NT is natural. BBA's 21GF-MSTandMSS; the Brill card. |
+| four_way | 2♠ | 2NT | The step below the suit (2NT over 2♠, 3♣ over 2NT) shows good support, Kxx or better; the suit itself denies it | Weak or invitational; 2NT is not natural, so invitational hands without a major go through Stayman. Over their 2♣: the same, 5+ HCP. |
+| four_way_reversed | 2♠ | 2NT | The suit itself shows good support, Kxx or better; the step below denies it | As four_way. |
+| two_s_three_c (was `bba`) | 2♠ | 3♣ | Completes, always; no super-accept | Six or more. Weak hands pass the completion; game values without a shortness bid 3NT at once. With game values and a shortness, transfer and splinter after the completion; with 14+, transfer and bid 4m, a slam try. Over their 2♣ the transfers still apply, 5+ HCP. BBA's 21GF-DEFAULT and 13 more PBS cards. |
+
+**two_s_three_c, part by part, and where each part comes from** (git
+log and blame of this module, and the sections below):
+
+| part | the rule | source |
+|---|---|---|
+| 2♠ = clubs, 3♣ = diamonds, six or more | `2S`/`3C` after `nt1`, `C>=6` / `D>=6` | BBA's corpus: the `1N-2S transfer to clubs` and `1N-3C transfer to diamonds` keys of 21GF-DEFAULT and 13 more PBS cards (module added 2026-09-21, 4586843; "Evidence from BBA") |
+| Opener always completes, no super-accept | `3C` over 2♠, `3D` over 3♣, the only answers | BBA's corpus (2026-09-21): opener completes on every deal |
+| Weak hands pass | `P` "Play here" after `answered transfer(m)` | BBA's corpus (2026-09-21): responder passes when weak (43 and 56 deals) |
+| With a five-card major, transfer to the major first | `H<=4, S<=4` on the transfer | BBA's corpus (2026-09-21): with five of a major and six of a minor BBA transfers to the major (616 calls) |
+| Game values and a shortness: transfer, then splinter after the completion | the transfer's `hcp>=10, H<=1 \| S<=1` (12-03); the 3♥/3♠ splinters after `answered transfer(m)` (written 2026-12-02 in the grid round, c687c78, from GIB's tree and Brill, for every style) | **Our extension, 2026-12-03** (rebalance step 4, 45539c8): before it the transfer was capped at invitational, so this style never reached the splinters. BBA's slam auctions on the 100k (1NT-2♠-3♣-4♥, 1NT-3♣-3♦-4NT) showed the hole; the structure is ours |
+| After the completion, 4m is a slam try, 14+ | the transfer's `hcp>=14` and `4{m}` "Slam try" (no shortness: `H>=2, S>=2`); opener's control-bid accept (a fit and 16+, or 15 with an honour in the minor), 5m declines, no ask (Rick, 2026-11-28) | **Our extension, 2026-12-03** (45539c8) |
+| Over a 2♣ overcall the transfers still apply, 5 HCP floor | `after 1N (2C) when vs_2c ... style is two_s_three_c`, `hcp>=t_transfer_5_hcp_min` | BBA's corpus, 2026-09-23 (691a943, "Under interference" and nt-interference.notes.md): on the `vs_2c` cards BBA keeps the transfers and does not enter at the two level with nothing. The 12-03 extension did not reach it: over 2♣ the transfer is still capped at invitational |
+
+Open: over a 3♥/3♠ splinter on this style, opener's `4{trump}` and
+`5{trump}` answers name no call (the splinter sets no trump, as the
+two_nt_three_c answers' explicit 4♣/4♦/5♣/5♦ do not need), so only 3NT
+with the suit held is there (`rbb bid rules -a "1NT P 3C P 3D P 3H P"
+--all`: "call `4{trump}` names no call here"). Since 2026-12-03; not
+fixed in the rename, which is call-identical.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick
   described them (2026-09-21; `four_way` is how Rick plays it). Beyond
   that description, standard practice, not yet cited to a book or
   article.
-- **`bba`:** BBA's `1N-2S transfer to clubs` and `1N-3C transfer to
+- **`two_s_three_c`** (was `bba`): BBA's `1N-2S transfer to clubs` and `1N-3C transfer to
   diamonds` keys, as BBA plays them in the corpus ("Evidence from BBA").
   How BBA plays its other switch combinations (Minor Suit Stayman over
   1NT, 3♣ Puppet Stayman, 2♠ clubs alone) is unknown, so they import as
   `none`.
 - **Rick's rulings:** the treatments and the default (2026-09-21); the 2♠
-  range ask he mentioned is not built.
+  range ask he mentioned is not built; `bba` renamed `two_s_three_c`, with
+  `bba` kept as a value alias, and the options documented as a table
+  (2026-12-08).
 - **BBA evidence:** the corpus figures above, and the interference
   evidence in `nt-interference.notes.md`. No `probes/*.toml` spec yet.
 - **Corpus measurements:** when the module was added; length points

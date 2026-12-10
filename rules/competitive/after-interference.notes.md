@@ -838,11 +838,23 @@ par +40. Most from 1H (1S) P -> 3H (+88, 37 boards) and 2H -> 3H (+12,
 all at 1H (1S) or its continuations (five trumps and 0-1 HCP now pass:
 Game_Overcalls 13).
 
+**2-8 is provisional (Rick, 2026-12-07).** The range stays 2-8 for
+1H (1S) 3H, and the grand slam left on the margin of that run stays as
+it is until trick counting exists. Rick wants a range like this settled
+by probes and/or simulation rather than by eye, and sees questions of
+this kind (how weak a preemptive raise may be, when partner moves over
+it) as candidates for new judgment primitives. Until then 2-8 is the
+working value, not a settled one.
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
   2026-12-07: the normal treatment, we were the outlier); Brill's 1H (1S)
   3H "4+ hearts, 2-8 HCP" (local /explain, 2026-12-06) for the range.
+- **2-8 provisional** (Rick, 2026-12-07): keep 2-8 for 1H (1S) 3H and
+  leave the grand slam on the margin until trick counting exists; the
+  range to be settled by probes and/or simulation, a candidate for new
+  judgment primitives.
 - **Jump shifts in competition** (2026-10-05): the ACBL convention card's
   "Jump shift in competition: weak / strong"; BBA's alerts
   ("1X-(1Y)-2Z weak") for the range and the two-level limit. Weak jump

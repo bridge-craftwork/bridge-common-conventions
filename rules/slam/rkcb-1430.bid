@@ -15,6 +15,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  style = bidding_conventions/control_bids:style default first_or_second_round
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
+  param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -252,11 +253,11 @@ when rkcb, asked keycards(t)
 # with partner's answer; the deck limit of 5 keycards resolves "1 or 4".
 when rkcb, answered keycards(t)
   7{t}  "Grand slam"
-        when we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S, grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
+        when we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   # The king ask (`slam.king_ask.style = five_nt`, 2026-10-05): every keycard
   # and the queen are ours, and the grand turns on the side kings.
   5N    "King ask: all keycards and the {t} queen held"
-        when kstyle is five_nt, we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S
+        when kstyle is five_nt, we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
   6{t}  "Small slam"
@@ -265,9 +266,9 @@ when rkcb, answered keycards(t)
   # count of an open answer is impossible (`kc_high`, slam-entry.bid),
   # so no sign-off: on with all five and the queen, else six.
   7{t}  "Grand slam"
-        when kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S, grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
+        when kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   5N    "King ask: all keycards and the {t} queen held"
-        when kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S
+        when kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
   6{t}  "Small slam"
@@ -383,12 +384,25 @@ when kstyle is five_nt, kspec, answered kings(t), t is H | t is S
   6{t}  "Small slam"
   6N    "Small slam"
 
-when kspec, asked king_in(z)
+# The specific-king ask's answers. Also after the queen ask's answers on
+# any card (Rick, 2026-12-09: "the asker asks about the next king up;
+# partner can bid 7 holding that king, or volunteer the next king they
+# can show"): seven of trumps with it, else the cheapest higher king
+# below trumps, else six of trumps.
+when asked king_in(z)
   7{trump}  "The {z} king"
             shows has(K,z)
+  6D        "No club king; the diamond king"
+            shows !has(K,C), has(K,D)
+            when  z is C, we.trump is H | we.trump is S, !me.last = 5D   # a king already shown is not shown again
+            artificial
+  6H        "No club or diamond king; the heart king"
+            shows !has(K,C), !has(K,D), has(K,H)
+            when  z is C, we.trump is S, !me.last = 5H
+            artificial
   6H        "No diamond king; the heart king"
             shows !has(K,D), has(K,H)
-            when  z is D, we.trump is S
+            when  z is D, we.trump is S, !me.last = 5H
             artificial
   6{trump}  "Neither king"
             shows !has(K,z)
@@ -397,7 +411,7 @@ when kspec, asked king_in(z)
             when  z is S, we.trump is H
             artificial
 
-when kspec, answered king_in(z)
+when answered king_in(z)
   P         "To play"
             when partner.last = 7{trump} | partner.last = 6{trump} | partner.last = 6N
   6{trump}  "Small slam"
@@ -408,5 +422,200 @@ when rkcb, asked keycard_correct(t)
   6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5
   P     "Accepts the sign-off"
 
-# TODO: queen ask (next step after 5C/5D). (The specific-king ask at 5NT
-# and its follow-up ask are above, `slam.king_ask.specific`.)
+# ── The queen ask (Rick, 2026-12-09) ─────────────────────────────────
+# After the 5♣ or 5♦ answer the asker's next step, skipping the trump
+# suit, asks for the trump queen: 5♣-5♦ (5♥ with diamonds trumps),
+# 5♦-5♥ (5♠ with hearts trumps). Without the queen the answerer signs off
+# in trumps at the cheapest level; with it he bids the cheapest side king
+# below the trump suit, at the five or six level as the bidding allows,
+# or 5NT with no such king. Kickback and Minorwood ask the same way after
+# their first two steps (kickback.bid, minorwood.bid); the answers and
+# the asker's continuation below serve all three.
+#
+# The asker asks without the queen and with at least four keycards
+# between us; when the ask passes five of trumps (so a "no" lands in
+# six) only with all five. Rick, 2026-12-09: a small slam normally wants
+# five keycards, or four and the trump queen; a grand all five and the
+# queen. **Ten trumps between us count as the queen** (Kantar's
+# ten-card-fit treatment, Rick 2026-12-09), for the asker (`q_mine`:
+# no ask, and the queen counted) and for the answerer (he shows it).
+# The card's `slam.rkcb.queen_ask` turns the ask off; a card that is
+# silent plays it. rkcb-1430.notes.md, "The queen ask".
+#
+# Keycards between us: all five, or at least four, known exactly or by
+# `kc_high` (30 HCP on our floor settle an open count, slam-entry.bid).
+define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5)
+define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t)
+define q10(t) = we.fit(t).min >= 10
+define q_mine(t) = has(Q,t) | q10(t)
+
+when rkcb, qask, answered keycards(t), rho.last = P
+  5D  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5C, t is H | t is S, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+  5D  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5C, t is C, kc_q5(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+  5H  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5C, t is D, kc_q5(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+  5H  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5D, t is S, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+  5H  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5D, t is C | t is D, kc_q5(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+  5S  "Asks for the {t} queen"
+      when  !q_mine(t), partner.last = 5D, t is H, kc_q5(t)
+      sets  ask=queen(t)
+      artificial
+      priority 1
+
+# The answer, for every ask (4NT, Kickback, Minorwood). "Cheapest" is the
+# cheapest call (Rick, 2026-12-09): with spades trumps over 5♦, 5♥ shows
+# the heart king whatever the minor kings, and 6♣ / 6♦ then deny it.
+# 5NT denies every king below the trump suit. The queen, or ten trumps
+# between us (`q10`, from what partner has shown): the queen answers
+# come first (priority 1), so with ten trumps the answerer shows it.
+when asked queen(t)
+  5{t}  "No {t} queen"        shows !has(Q,t)    # illegal when the ask passed five of trumps
+  6{t}  "No {t} queen"        shows !has(Q,t)
+        when  partner.last > 5{t}
+  5C    "The {t} queen and the club king"
+        shows has(K,C)
+        when  q_mine(t)
+        when  t is not C, partner.last < 5C
+        artificial
+        priority 1
+  5D    "The {t} queen and the diamond king"
+        shows has(K,D)
+        when  q_mine(t)
+        when  t is H | t is S, partner.last = 5C
+        artificial
+        priority 1
+  5H    "The {t} queen and the heart king"
+        shows has(K,H)
+        when  q_mine(t)
+        when  t is S, partner.last = 5D
+        artificial
+        priority 1
+  5N    "The {t} queen, no side king below {t}"
+        shows t is C | !has(K,C), t is C | t is D | !has(K,D), t is not S | !has(K,H)
+        when  q_mine(t)
+        artificial
+        priority 1
+  6C    "The {t} queen and the club king, not the diamond king"
+        shows has(K,C), !has(K,D)
+        when  q_mine(t)
+        when  t is H, partner.last = 5C
+        artificial
+        priority 1
+  6C    "The {t} queen and the club king, not the heart king"
+        shows has(K,C), !has(K,H)
+        when  q_mine(t)
+        when  t is S, partner.last = 5D
+        artificial
+        priority 1
+  6C    "The {t} queen and the club king"
+        shows has(K,C)
+        when  q_mine(t)
+        when  t is D | partner.last >= 5H | (t is H, partner.last = 5D)
+        when  t is not C, partner.last >= 5C
+        artificial
+        priority 1
+  6D    "The {t} queen and the diamond king, not the club or heart king"
+        shows has(K,D), !has(K,C), !has(K,H)
+        when  q_mine(t)
+        when  t is S, partner.last = 5D
+        artificial
+        priority 1
+  6D    "The {t} queen and the diamond king, not the club king"
+        shows has(K,D), !has(K,C)
+        when  q_mine(t)
+        when  t is H | partner.last = 5H
+        when  t is H | t is S, partner.last >= 5D
+        artificial
+        priority 1
+  6H    "The {t} queen and the heart king, no minor king"
+        shows has(K,H), !has(K,C), !has(K,D)
+        when  q_mine(t)
+        when  t is S, partner.last = 5H
+        artificial
+        priority 1
+
+# The asker places the contract. A king is accounted for when it is mine
+# or partner's answer named it; a king the answer denied counts as
+# missing. The grand: every side king accounted for, or one missing with
+# the margin of the count style (`king_margin`: 33 HCP on partner's
+# floor, shortness or six trumps).
+#
+# After a king answer, no 5NT (Rick, 2026-12-09): the asker asks about
+# the next king up, the cheapest king above the answer still open, with
+# a bid in its suit (`king_in`, answered above: seven of trumps with it,
+# else the next king partner can show, else six). Majors only: in a minor
+# every such ask passes six of trumps. As after the 5NT answer, he asks
+# when that king is the only one open, or one of two with the margin.
+define q_shown(t) = !partner.last = 5{t}, !partner.last = 6{t}
+define qking(s) = has(K,s) | partner.last = 5{s} | partner.last = 6{s}
+define q_unheld(t) = (!(t is C | qking(C))) + (!(t is D | qking(D))) + (!(t is H | qking(H))) + (!(t is S | qking(S)))
+# The king asked for may still be partner's: not one his answer denied.
+# 5NT denies them all; 6♣ over 5♦ with spades trumps denied the heart
+# king (5♥ was cheaper); 6♣ over 5♣ (Kickback, hearts) the diamond king.
+define q_open(z) = !partner.last = 5N, z is not H | !me.last = 5D, z is not D | !me.last = 5C
+define q_ask(t) = q_shown(t), kc_q5(t), t is H | t is S
+define q_room(t) = q_unheld(t) = 1 | (q_unheld(t) = 2, king_margin(t))
+
+when answered queen(t)
+  P     "To play: a keycard and the {t} queen missing"
+        when  partner.last = 5{t}, !kc_q5(t)
+  6{t}  "Small slam: every keycard, no {t} queen"
+        when  partner.last = 5{t}, kc_q5(t)
+  P     "To play"
+        when  partner.last = 6{t}
+  7{t}  "Grand slam: every keycard, the {t} queen and the side kings"
+        when  q_shown(t), kc_q5(t), q_unheld(t) = 0
+        priority 3
+  6C    "Asks for the club king"  alert
+        when  q_ask(t), !qking(C), q_open(C), partner.last < 6C
+        when  q_room(t)
+        sets  ask=king_in(C)
+        artificial
+        priority 2
+  6D    "Asks for the diamond king"  alert
+        when  q_ask(t), !qking(D), q_open(D), partner.last < 6D
+        when  q_room(t)
+        sets  ask=king_in(D)
+        artificial
+        priority 2
+  6H    "Asks for the heart king"  alert
+        when  q_ask(t), t is S, !qking(H), q_open(H), partner.last < 6H
+        when  q_room(t)
+        sets  ask=king_in(H)
+        artificial
+        priority 2
+  # Hearts trumps: the spade king is never shown in the answer; asked
+  # above six of trumps (7♥ with it, 6NT without), as after 5NT.
+  6S    "Asks for the spade king"  alert
+        when  q_ask(t), t is H, !qking(S)
+        when  q_room(t)
+        sets  ask=king_in(S)
+        artificial
+        priority 2
+  7{t}  "Grand slam"
+        when  q_shown(t), kc_q5(t), q_unheld(t) = 1, king_margin(t)
+        priority 1
+  6{t}  "Small slam"
+        when  q_shown(t)
+  6N    "Small slam"
+        when  q_shown(t)
+        priority -1

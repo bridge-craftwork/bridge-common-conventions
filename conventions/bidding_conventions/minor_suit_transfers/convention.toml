@@ -24,13 +24,29 @@ desc = "Minor-suit transfers over 1NT; style says which structure"
 default = true
 level = 5
 
+# The options of `style` (Rick, 2026-12-08; each row checked against
+# rules/notrump/minor-transfers.bid with `rbb bid rules`; the same table,
+# with its sources, is in rules/notrump/minor-transfers.notes.md). Every
+# style is for a six-card minor and no five-card major (with one, transfer
+# to the major first).
+#
+# | option | clubs | diamonds | opener's answer | notes |
+# |---|---|---|---|---|
+# | relay (default) | 2♠, then pass 3♣ | 2♠, then 3♦ over 3♣ | 3♣, always | Weak hands only (sign-off); invitational hands with a long minor bid a natural 2NT. Over their 2♣ (`jacoby_transfers:vs_2c`): the same, 5+ HCP. |
+# | two_nt_three_c | 2NT | 3♣ | Completes, always | Six or more, any strength, at most three in each other suit; 2♠ stays free for Minor Suit Stayman. After the completion: 3♦ (clubs) or 4♣ (diamonds) is a minor splinter, 3♥/3♠ a major splinter (game values, 10+ HCP), 4m a slam try (14+). Over their 2♣: 3♣ still transfers (5+ HCP), 2NT is natural. BBA's 21GF-MSTandMSS; the Brill card. |
+# | four_way | 2♠ | 2NT | The step below the suit (2NT over 2♠, 3♣ over 2NT) shows good support, Kxx or better; the suit itself denies it | Weak or invitational; 2NT is not natural, so invitational hands without a major go through Stayman. Over their 2♣: the same, 5+ HCP. |
+# | four_way_reversed | 2♠ | 2NT | The suit itself shows good support, Kxx or better; the step below denies it | As four_way. |
+# | two_s_three_c (was `bba`) | 2♠ | 3♣ | Completes, always; no super-accept | Six or more. Weak hands pass the completion; game values without a shortness bid 3NT at once. With game values and a shortness, transfer and splinter (3♥/3♠) after the completion; with 14+ and no shortness, transfer and bid 4m, a slam try. Over their 2♣ the transfers still apply, 5+ HCP. BBA's 21GF-DEFAULT and 13 more PBS cards. |
 [treatments.style]
 kind = "enum"
 label = "Minor-suit transfers: style"
-desc = "relay: 2♠ relays to 3♣, pass or correct to 3♦. four_way: 2♠ clubs, 2NT diamonds; the step below the suit shows good support. four_way_reversed: the suit itself shows good support. bba: 2♠ clubs, 3♣ diamonds, always completed (BBA). two_nt_three_c: 2NT clubs, 3♣ diamonds, leaving 2♠ free (for minor-suit Stayman); BBA's 21GF-MSTandMSS."
-options = ["relay", "four_way", "four_way_reversed", "bba", "two_nt_three_c"]
-option_labels = { relay = "2♠ relay to 3♣", four_way = "Four-way: 2♠ → ♣, 2NT → ♦", four_way_reversed = "Four-way, reversed", bba = "2♠ → ♣, 3♣ → ♦", two_nt_three_c = "2NT → ♣, 3♣ → ♦" }
+desc = "relay: 2♠ relays to 3♣, pass or correct to 3♦. four_way: 2♠ clubs, 2NT diamonds; the step below the suit shows good support. four_way_reversed: the suit itself shows good support. two_s_three_c: 2♠ clubs, 3♣ diamonds, always completed (BBA's 21GF-DEFAULT; was `bba`). two_nt_three_c: 2NT clubs, 3♣ diamonds, leaving 2♠ free (for minor-suit Stayman); BBA's 21GF-MSTandMSS."
+options = ["relay", "four_way", "four_way_reversed", "two_s_three_c", "two_nt_three_c"]
+option_labels = { relay = "2♠ relay to 3♣", four_way = "Four-way: 2♠ → ♣, 2NT → ♦", four_way_reversed = "Four-way, reversed", two_s_three_c = "2♠ → ♣, 3♣ → ♦", two_nt_three_c = "2NT → ♣, 3♣ → ♦" }
 default = "relay"
+# The option was `bba` until 2026-12-08 (Rick): a card that still says so
+# reads as two_s_three_c.
+value_aliases = { bba = "two_s_three_c" }
 level = 5
 
 [treatments.two_s]

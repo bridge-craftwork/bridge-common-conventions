@@ -11,6 +11,7 @@ module minorwood "Minorwood: four of the agreed minor asks for keycards"
   needs  base
   skill  bidding_conventions/minorwood
   param  mwplay = bidding_conventions/minorwood default false
+  param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: the queen ask, as after 4NT
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
 
 # Four of the minor is still available (`cheapest_rank`: 4♣ 20, 4♦ 21).
@@ -80,10 +81,10 @@ when mwplay, asked minorwood(t), rho.last = P
 
 when mwplay, answered minorwood(t)
   7{t}  "Grand slam"
-        when  we.keycards(t)=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
+        when  we.keycards(t)=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C) | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   # The king ask, as after 4NT (rkcb-1430.bid answers it; 2026-10-05).
   5N    "King ask: all keycards and the {t} queen held"
-        when  kstyle is five_nt, we.keycards(t)=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C)
+        when  kstyle is five_nt, we.keycards(t)=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C) | q10(t)
         sets  ask=kings(t)
         artificial
   6{t}  "Small slam"
@@ -91,9 +92,9 @@ when mwplay, answered minorwood(t)
   # The count that fits (rkcb-1430.bid, `kc_high`): with 30 HCP between
   # us the low count of an open answer is impossible.
   7{t}  "Grand slam"
-        when  kc_high(t), we.keycards(t).max=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
+        when  kc_high(t), we.keycards(t).max=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C) | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   5N    "King ask: all keycards and the {t} queen held"
-        when  kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C)
+        when  kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | (t is C, partner.last = 4N) | (t is D, partner.last = 5C) | q10(t)
         sets  ask=kings(t)
         artificial
   6{t}  "Small slam"
@@ -104,6 +105,33 @@ when mwplay, answered minorwood(t)
   5{t}  "Signoff"
         when  maybe we.keycards(t)>=4
         sets  ask=mw_correct(t)
+
+# ── The queen ask (Rick, 2026-12-09) ──────────────────────────────────
+# After the first two steps, the next step asks for the trump queen, as
+# after 4NT's 5♣/5♦ (rkcb-1430.bid answers it and places the contract).
+# Every "no" is five of the minor, so four keycards will do. Ten trumps
+# between us count as the queen (`q_mine`).
+when mwplay, qask, answered minorwood(t), rho.last = P
+  4H  "Minorwood: asks for the {t} queen"  alert
+      when  !q_mine(t), partner.last = 4D, t is C, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 11
+  4S  "Minorwood: asks for the {t} queen"  alert
+      when  !q_mine(t), partner.last = 4H, t is C, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 11
+  4S  "Minorwood: asks for the {t} queen"  alert
+      when  !q_mine(t), partner.last = 4H, t is D, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 11
+  4N  "Minorwood: asks for the {t} queen"  alert
+      when  !q_mine(t), partner.last = 4S, t is D, kc_q4(t)
+      sets  ask=queen(t)
+      artificial
+      priority 11
 
 when mwplay, asked mw_correct(t)
   6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5

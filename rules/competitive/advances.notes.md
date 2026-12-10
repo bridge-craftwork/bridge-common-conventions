@@ -534,6 +534,27 @@ docs/reviews/2026-12-06-readings-competitive.md, family 1). Why, the
 versions tried and the measurements: total-tricks.notes.md, "Read as
 the raise".
 
+## The overcaller over the forcing jump in a major (passed-force scan, 2026-12-08)
+
+The jump to 3M over a simple two-level overcall (13+, five or more,
+forcing; call grid 2026-12-02) had no answer: the overcaller passed it
+(23 boards of the 100k random deals, found by scanning every pass made
+over a rule that `sets forcing`, the follow-up to the fallback-stop
+detector of 2026-12-08). Written as standard practice: 4M with three
+or more, 3NT with their suit held, four of a six-card suit, else 4M on
+a doubleton, else 3NT. Over RHO's double or raise of the opening too.
+Advancer bids game over four of the overcaller's minor with two or
+more. Slam tries are left to the slam modules (5NT pick-a-slam
+already applies).
+
+Adoption, together with the reverse and doubler fixes (responder-rebids,
+balancing): 100k random deals 66 boards changed, the acting side's
+contract errors +168.4 IMPs p-weighted (halves +139 / +29), distance
+from par +171; tripwire (all scenarios, 50 boards) 5 boards changed,
+all at these positions; BEN bench 8 calls changed, all passes of these
+forces. The one losing pattern: 1S 2C 2S 3H P 4C (six clubs over their
+raise, 4 boards, -20).
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,

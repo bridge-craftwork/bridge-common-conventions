@@ -315,6 +315,13 @@ Stayman fixed that.
 - The 3♠-with-a-maximum and opener's own keycard ask over 4♣ are BBA's
   refinements; worth a try if the grand slams matter.
 
+### The BBA treatment in tuning (2026-12-08)
+
+`style is bba` is gone from two-nt-responses.bid: the treatment
+described above is `tuning.notrump.after_2nt.responder_values = "hcp"`
+(default `total_points`), set by the `bba` profile. Compare identical,
+both styles.
+
 ### Sources
 
 - Bridgebum, "Puppet Stayman": https://www.bridgebum.com/puppet_stayman.php

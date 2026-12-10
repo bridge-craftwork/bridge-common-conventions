@@ -1256,6 +1256,16 @@ from the call grid (GIB/Brill floors, 2026-11-28). Double dummy prefers 4M
 there (17 of 20 boards better, none worse). Kept 4M; say if the grid's 3NT
 should stand.
 
+## The reverse is forcing: two holes (passed-force scan, 2026-12-08)
+
+Responder passed opener's reverse on 10 boards of the 100k random
+deals: after a one-level response with six of a major and exactly
+11-12 points (the 3y invitation is off over a reverse and 4y wanted
+13+; 11-12 opposite 17+ is game, as the 3NT 11+ rule already says),
+and after 1M-1NT-2S (or 1m-1NT-2H) with no fit and nothing to show
+(three of opener's second suit, a short major, no six-card minor).
+Added 4y 11+ over the reverse and the forced 2NT minimum after 1NT.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.

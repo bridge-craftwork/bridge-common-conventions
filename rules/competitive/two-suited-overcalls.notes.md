@@ -632,6 +632,88 @@ Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contra
 
 Over their Michaels of our minor, 2S, the cue in their higher major, shows five of the other minor, 12+, forcing. The natural call stays below that. Opener then supports, shows both majors with 2NT, or rebids the minor. GIB's tree at 1C-2C-2S and 1D-2D-2S: "Constructive, 4th suit", 5+, 10+. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## The strong two-suiter over a simple preference (Rick, 2026-12-08)
+
+Rick's ruling from the Brill strongest-hand dailies: a strong two-suiter
+stopped at a floor because no maximum branch existed. Brill daily
+2026-12-07 (MP), board 5: South 9.AKQJT8.AJ854.5, P 1C 2NT P 3H, passed
+(the old rebid wanted 17+ HCP; the field bid 4H).
+
+- After the Unusual 2NT and a simple preference, the 2NT bidder bids
+  game in hearts with 17+ HCP (as before) **or** six-five with four
+  losers or fewer; five of a minor preference with six-five and three
+  losers or fewer (one trick more to make); 3NT stays 17+ with their
+  suit held.
+- After Michaels and a simple preference in a major (2y or 3y, no
+  jump), the same: 17+ or six-five with four losers bids the game; the
+  game outranks the 15-16 invitation, so a 15-16 six-five with four
+  losers bids game rather than invite.
+- Six-five is required for the losers branch (Rick: "6-5 playing
+  strength"): a five-five with four losers and 15 HCP still invites
+  after Michaels (the existing `.test` hand AQ852.KQ975.9.AT) and
+  passes after 2NT.
+- Tuning (tuning/common.toml): `competitive.overcalls.two_suited.later.strong_game.hcp_min`
+  (17), `.strong_game.losers_max` (4), `.strong_minor_game.losers_max`
+  (3). The sibling rules after their raise and in the sandwich seat
+  ("16+ or four losers") are unchanged.
+- Not written: the rebid when RHO bids over the preference, and a
+  heart rebid after a diamond preference (1C 2NT P 3D P with long
+  hearts).
+- Simulation (measurement session, 2026-12-08, 500 deals a position):
+  the game is right on plain double dummy and on "tight" readings
+  (partner capped at 60% of his range), only about even on biased
+  double dummy: **likely, not proven by the simulator**. The thresholds
+  stay conservative (17+ HCP or a real six-five with four losers), not
+  lower.
+- Adoption (2026-12-08, pack 8645127 vs d6a29cb, rbb 0.21.0): 100k
+  Random_Pavlicek_21GF (`--ew-set preempts.vul_one_honour=true`), 22
+  boards changed; the actor's p-weighted contract errors +76.7 IMPs
+  (+3.49/bd), halves +26.7 / +50.0, agree; distance from par +69. The
+  one loser: Michaels P 2S P, 3S -> 4S on five boards (-3). Tripwire
+  (342 scenarios, `--limit 50`, profiles none and bba): 14 boards, every
+  changed call at these positions. BEN check (10k Pavlicek, 21GF-GIB,
+  meanings, bench-diff over 102,559 positions): no call changed, one
+  explanation. Brill replay (dailies 12-05..12-07, local Brill): board 5
+  of the MP strongest hand 12-07, 3H -> 4H, 32.8% -> 70.7%.
+
+## A strong two-suiter over their 1H-4H (Rick, 2026-12-08)
+
+Brill daily 2026-12-07 (MP), board 4: South AK652.A.KQ7532.5 over
+1H P 4H passed (the defenders' fallback, `advances.bid`); the field
+bid 4S. Now, in the direct seat over (1H) P (4H), 4S natural with five
+or more spades in a six-five (either way round) with 17+ HCP, three
+losers or fewer, or 15+ HCP with four losers.
+
+- Tuning: `competitive.overcalls.two_suited.direct.over_game.hcp_min`
+  (17), `.over_game.losers_max` (3), `.over_game_mid.hcp_min` (15),
+  `.over_game_mid.losers_max` (4).
+- **Simulator review** (2026-12-08, rusty-bidding-bot
+  `docs/reviews/2026-12-08-sim-165-166.md`, 500 deals a position,
+  plain and biased double dummy, static and bid out): 4S is clearly
+  right on every 15-16 HCP hand with three or four losers, at IMPs and
+  MP; the 14 HCP four-loser hand is a coin flip once their double
+  counts (+8.1 plain, -0.9 biased), so the entry was tightened from
+  "17+ or four losers" to the above.
+- **Sim-rejected for now (biased DD):** 4NT for the minors over 4H and
+  over 4S, and 5H with six hearts and a five-card minor over 4S: +6 to
+  +8 IMPs a position on plain double dummy but -1.7 to -4.0 on biased,
+  on every position. The `.test` file keeps those hands as passes. The
+  existing six-six / seven-five Unusual 4NT is unchanged.
+- Not written: the balancing seat (1M) P (4M) P (P), five-five hands,
+  one-suiters (the takeout double and natural overcalls over a 4M
+  opening live in `vs-preempts.bid`), and anything over 1S-4S.
+- Adoption (2026-12-08, pack 0876938 vs b0c2796, rbb 0.21.0): a rare
+  position. The 100k Random_Pavlicek_21GF (`--ew-set
+  preempts.vul_one_honour=true`) changed **no board**, so its halves
+  say nothing; the tripwire (342 scenarios, `--limit 50`, profiles
+  none and bba) is identical; BEN (bench-diff, 102,559 positions,
+  fresh base answers) changed no call, only the reading of their 4S at
+  this position (1H P 4H 4S, two positions). Merged on the simulator
+  review as the evidence, with BEN and the tripwire showing no other
+  change. Brill replay (dailies 12-05..12-07, the wider first version):
+  board 4 of the MP strongest hand 12-07, pass -> 4S, 12.1% -> 63.8%;
+  that hand bids 4S under the narrowed entry too.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
@@ -720,3 +802,24 @@ Over their Michaels of our minor, 2S, the cue in their higher major, shows five 
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - The Michaels cue bid after (1x) P (1N) (2026-11-26): standard practice, not yet cited; GIB's tree (`gib_tree.py show 1S-P-1N`, 1C-P-1N) shows it as Michaels.
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
+- **Rick, 2026-12-08** (top work from the Brill strongest-hand dailies):
+  the strong two-suiter raises partner's preference to game with 17+ or
+  six-five playing strength; over their 1M-4M a strong two-suiter (6-5,
+  17+) bids the other major or a two-suited 4NT.
+- **Wikipedia**, "Unusual notrump"
+  (<https://en.wikipedia.org/wiki/Unusual_notrump>, read 2026-12-08): "If
+  the 2 notrump bidder bids again freely, then it shows a strong two
+  suiter", and two-suiters measured by the losing trick count, "about
+  4.5-7 losers": four losers is the top of that range, the game rebid.
+  The six-five requirement and the minor's one loser fewer are ours.
+- **Ron Klinger**, *The Modern Losing Trick Count* (2001): the losing
+  trick count the `losers` term counts.
+- **Bridge World Standard**, complete system, section VI.A "Against a
+  natural preempt"
+  (<https://www.bridgeworld.com/pages/readingroom/bws/bwscompletesystem.html>,
+  read 2026-12-08): a jump in a new suit is natural; a 4NT overcall "of
+  four hearts shows minors", "of four spades shows a non-spade
+  two-suiter" (not played: sim-rejected for now). The 4S overcall's
+  strength is ours, set by the simulator review of 2026-12-08
+  (rusty-bidding-bot `docs/reviews/2026-12-08-sim-165-166.md`).
+

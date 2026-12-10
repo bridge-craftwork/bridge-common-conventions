@@ -72,6 +72,8 @@
 "weak_two_responses.second_call.natural.hcp_min" = { value = 13, kind = "agreement", desc = "2N: Asks: how good is the weak two?" }
 "weak_two_responses.second_call.natural_14.hcp_min" = { value = 14, kind = "agreement", desc = "2N: Asks: how good is the weak two?" }
 "weak_two_responses.second_call.natural_16.hcp_min" = { value = 16, kind = "agreement", desc = "3C: Natural, forcing: 5+ clubs, 16+" }
+"weak_two_responses.second_call.game_over_double.hcp_min" = { value = 15, min = 14, max = 17, kind = "agreement", desc = "4M over 2M (X): game with three or more trumps, 15+ HCP (Rick 2026-12-08)" }
+"weak_two_responses.second_call.game_over_double.ask_hcp_min" = { value = 17, min = 16, max = 20, kind = "agreement", desc = "4M over 2M (X): from here the 2NT ask instead, unless a five-card side major rules it out" }
 "weak_two_responses.second_call.natural_20.hcp_min" = { value = 20, kind = "agreement", desc = "4x: Game in the fit" }
 "weak_two_responses.second_call.preemptive_raise_support.hcp_max" = { value = 11, kind = "agreement", desc = "3x: Preemptive raise: four-card support" }
 "weak_two_responses.second_call.preemptive_raise_support.hcp_min" = { value = 5, kind = "agreement", desc = "3x: Preemptive raise: four-card support" }
@@ -341,10 +343,17 @@
 "overcalls.two_suited.direct.unusual.points_min" = { value = 9, kind = "agreement", desc = "2m: Michaels: five or more in each major" }
 "overcalls.two_suited.direct.unusual_suits_they.points_min" = { value = 12, kind = "agreement", desc = "2N: Unusual 2NT: five-five in the two suits they have not bid" }
 "overcalls.two_suited.direct.unusual_unbid_suits.hcp_min" = { value = 6, kind = "agreement", desc = "1N: Unusual 1NT: diamonds and hearts, five-four or better" }
+"overcalls.two_suited.direct.over_game.hcp_min" = { value = 17, min = 14, max = 22, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP" }
+"overcalls.two_suited.direct.over_game.losers_max" = { value = 3, min = 2, max = 6, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S with this many losers or fewer, whatever the HCP" }
+"overcalls.two_suited.direct.over_game_mid.hcp_min" = { value = 15, min = 12, max = 20, kind = "judgment", desc = "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP with over_game_mid.losers_max losers" }
+"overcalls.two_suited.direct.over_game_mid.losers_max" = { value = 4, min = 2, max = 6, kind = "judgment", desc = "Over their 1H-4H: the losers the over_game_mid.hcp_min arm allows" }
 "overcalls.two_suited.later.invites_partner_s.hcp_min" = { value = 10, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
 "overcalls.two_suited.later.maximum_my_minor.hcp_min" = { value = 13, kind = "agreement", desc = "4m: Invites game in partner's minor: 10-12, three-card support" }
 "overcalls.two_suited.later.strong_suiter_invites.hcp_max" = { value = 16, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
 "overcalls.two_suited.later.strong_suiter_invites.hcp_min" = { value = 15, kind = "agreement", desc = "3y: Strong two-suiter: invites game" }
+"overcalls.two_suited.later.strong_game.hcp_min" = { value = 17, min = 14, max = 20, kind = "judgment", desc = "Michaels / Unusual 2NT bidder over a simple preference: bids the game (4M, or 3NT with their suit held) from this HCP" }
+"overcalls.two_suited.later.strong_game.losers_max" = { value = 4, min = 2, max = 6, kind = "judgment", desc = "Michaels / Unusual 2NT bidder over a simple preference: with six-five, bids game in the major with this many losers or fewer, whatever the HCP" }
+"overcalls.two_suited.later.strong_minor_game.losers_max" = { value = 3, min = 1, max = 5, kind = "judgment", desc = "Unusual 2NT bidder over a minor preference: with six-five, bids five of the minor with this many losers or fewer" }
 "overcalls.two_suited.rebid.cue_bid_heart.hcp_min" = { value = 12, kind = "agreement", desc = "3S: Cue bid: a heart raise, 12+, game interest" }
 "overcalls.two_suited.rebid.cue_bid_slam.hcp_min" = { value = 16, kind = "agreement", desc = "3m: Cue bid: 16+, game or slam interest" }
 "overcalls.two_suited.rebid.jump_preference_invitational.hcp_max" = { value = 12, kind = "agreement", desc = "3H: Jump preference: invitational, 10-12 with three hearts" }
@@ -573,10 +582,11 @@
 "takeout.rebid.band.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(C): 16+ and five clubs" }
 "takeout.rebid.spade_suit.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and a five-card spade suit" }
 "takeout.rebid.strong_raise_support.hcp_min" = { value = 20, kind = "agreement", desc = "3y: Strong raise: three-card support, 20+" }
-"takeout.rebid.support.points_max" = { value = 21, kind = "agreement", desc = "3y: 20-21 total points, four-card support" }
+"takeout.rebid.support.points_max" = { value = 21, kind = "agreement", desc = "3y: 19-21 total points, four-card support; 4y (major) above it" }
 "takeout.rebid.support.points_min" = { value = 16, kind = "agreement", desc = "3y: 16+, four-card support" }
-"takeout.rebid.support_17.points_min" = { value = 17, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
-"takeout.rebid.support_20.points_min" = { value = 20, kind = "agreement", desc = "2y: 18-19 total points, four-card support" }
+"takeout.rebid.forced_raise.points_min" = { value = 16, min = 15, max = 18, kind = "agreement", desc = "2y over the forced advance: four-card support, 16-18 total points (Rick 2026-12-08; Cohen)" }
+"takeout.rebid.forced_jump_raise.points_min" = { value = 19, min = 18, max = 21, kind = "agreement", desc = "3y over the forced advance: four-card support, 19-21 total points (Rick 2026-12-08; Cohen)" }
+"takeout.second_call.raised_re_entry.points_min" = { value = 18, min = 16, max = 20, kind = "agreement", desc = "(1x)/(2x) X (3x) P (P): the doubler doubles again or bids his suit with 18+ (Rick 2026-12-08)" }
 "takeout.rebid.takeout.points_min" = { value = 8, kind = "agreement", desc = "jump(S): Takeout: four or more spades, 8+ total points" }
 "takeout.second_call.band.hcp_min" = { value = 10, kind = "agreement", desc = "1H: 0-8 total points, four or more hearts" }
 "takeout.second_call.band.points_min" = { value = 18, kind = "agreement", desc = "cheapest(S): 18+ total points and five spades" }
@@ -608,6 +618,14 @@
 "texas.over_3nt_opening" = { value = false, kind = "switch", desc = "Texas transfers over the 3NT opening" }
 "stayman.declined_invite_shows_spades" = { value = false, kind = "switch", desc = "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation" }
 "stayman.minor_try_continuations" = { value = false, kind = "switch", desc = "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)" }
+"one_nt.responder_values" = { value = "total_points", options = ["total_points", "fitted_counts"], kind = "switch", desc = "Responder's notrump calls over 1NT (pass, 2NT, 3NT, 4NT, 6NT): total_points (the strength bands against opener's range), fitted_counts (opposite 15-17 the fitted counts nt_points/nt_game_points, game a point earlier at IMPs; 4NT from 16 HCP; opposite another range HCP by shape and tens)" }
+"one_nt.quant_answer" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Opener of 1NT over the quantitative 4NT: total_points (slam with 32 combined), hcp (17 HCP accepts, 16 declines whatever the tens; a higher notrump answers by total points)" }
+"after_2nt.responder_values" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Responder over 2NT (Stayman, Puppet, 3NT, 4NT, 6NT, pass): total_points (the strength bands; no Stayman with 4-3-3-3), hcp (in HCP, tens aside: pass with 4 or less, from 5 Stayman with any shape or 3NT, 4NT from 11; 5-5 majors transfer to spades first)" }
+"smolen.game_values" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Smolen's game values: total_points (strength=game), hcp (10 HCP opposite 15-17; 8-9 bids two of the five-card major)" }
+"stayman.ask" = { value = "shape", options = ["shape", "any_shape_hcp"], kind = "switch", desc = "Who bids Stayman over 1NT: shape (invitational total points with a four-card major, not 4-3-3-3), any_shape_hcp (a four-card major and 7 HCP opposite 15-17, 4-3-3-3 too)" }
+"stayman.invite_five_major_without_transfers" = { graduated = "bidding_conventions/stayman:invite_five_major", kind = "switch", desc = "Became the Stayman card field invite_five_major (Rick, 2026-12-08): standard (Stayman, then two of the major), two_nt, none (false here)" }
+"stayman.responder_values" = { value = "total_points", options = ["total_points", "fitted_counts"], kind = "switch", desc = "Responder's second call after Stayman (raises, notrump, the 5-4 invitation): total_points (strength bands, support points), fitted_counts (opposite 15-17 the fitted stay_* counts and HCP with tens; weak six-card minors pass the answer; opposite another range HCP by shape)" }
+"stayman.three_minor" = { value = "game_forcing", options = ["game_forcing", "game_values"], kind = "switch", desc = "Responder's three of a minor after Stayman: game_forcing (natural, five or more, 13+ total points), game_values (opposite 15-17 five or more with game values in HCP: after 2D from 9 without a diamond stopper, from 12 with one; after a major from 10)" }
 "interference.later.invitational_fit.total_points_max" = { value = 9, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
 "interference.later.invitational_fit.total_points_min" = { value = 8, kind = "agreement", desc = "3M: Invitational in the fit: 8-9" }
 "interference.rebid.club_stopper.hcp_min" = { value = 8, kind = "agreement", desc = "2N: 8-9 HCP, a club stopper" }
@@ -652,6 +670,7 @@
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
 "over_3nt_opening.gerber" = { value = false, kind = "switch", desc = "3NT opening - 4C is Gerber (31 between the hands), not the club slam try" }
 "gerber.after_stayman_2d" = { value = true, kind = "switch", desc = "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)" }
+"gerber.ask_values" = { value = "total_points", options = ["total_points", "hcp"], kind = "switch", desc = "Who asks with Gerber over 1NT and 2NT: total_points (the hands that would bid 6NT, 32 between the hands; over 2NT a long club suit with slam-invite values), hcp (31 HCP between the hands; over 2NT six clubs from 29)" }
 "exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
 "gerber.king.controls_keycards_n_keycards_n_min" = { value = 1, kind = "agreement", desc = "5H: 1 king" }
 "gerber.kings.controls_keycards_n_keycards_n_min" = { value = 0, kind = "agreement", desc = "5D: 0 or 4 kings" }
@@ -737,6 +756,8 @@
 "reverse_flannery.second_call.reverse_flannery.hcp_max" = { value = 10, kind = "agreement", desc = "2S: Reverse Flannery: five spades, four hearts, 9-10 HCP" }
 "reverse_flannery.second_call.reverse_flannery.hcp_min" = { value = 5, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
 "reverse_flannery.second_call.reverse_flannery_9.hcp_min" = { value = 9, kind = "agreement", desc = "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP" }
+"strong.unbalanced_cut.hcp_min" = { value = 19, min = 15, max = 22, kind = "agreement", desc = "The unbalanced strong cut: from this HCP with the declarer points below, 2♣ (strong-openings.bid); a one-level opening stops one below either (base.bid)" }
+"strong.unbalanced_cut.declarer_points_min" = { value = 23, min = 19, max = 26, kind = "agreement", desc = "The unbalanced strong cut: from these declarer points (HCP + length points), 2♣ with the HCP above or on playing strength (strong-openings.bid); a one-level opening stops one below (base.bid)" }
 "strong.later.band.hcp_min" = { value = 3, kind = "agreement", desc = "3C: Second negative: fewer than 3 HCP" }
 "strong.open_2c.hcp_max" = { value = 23, kind = "agreement", desc = "2C: Strong 2♣: {c_min}+ HCP" }
 "strong.open_2c.hcp_min" = { value = 17, kind = "agreement", desc = "2C: Strong 2♣: nine tricks with a major" }

@@ -221,6 +221,13 @@ agrees.
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): 4C's meaning now matches; the answers 0% -> 100% of 284 boards.
 
+## The BBA treatment in tuning (2026-12-08)
+
+`style is bba` is gone from gerber.bid: BBA's ask from 31 HCP between
+the hands (six clubs from 29 over 2NT) is `tuning.slam.gerber.ask_values
+= "hcp"` (default `total_points`), set by the `bba` profile. Compare
+identical.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
