@@ -211,3 +211,13 @@ S K2.KQ43.AKQ5.A32      | 3S P 4NT P 5H P                               | 6S    
 card    21GF-DEFAULT bidding_conventions/roman_keycard:queen_ask=false
 dealer  N
 S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 6S     | no queen ask on the card
+
+# Before 4NT every answer must leave a contract we can stand (Rick
+# 2026-12-09). Hearts: only 5♠ (two and the queen) passes 5♥.
+card    21GF-DEFAULT
+dealer  N
+S KQ5.KJ54.KQ54.KQ      | 1H P 2NT P 4H P                               | !4NT   | one keycard, no ♥Q: 5♠ (two and the queen) would leave six missing two
+S KQ5.KQ54.KQ54.KQ      | 1H P 2NT P 4H P                               | 4NT    | one keycard but the ♥Q: a two-keycard answer stops in 5♥
+S AQ5.KJ54.KQ54.K2      | 1H P 2NT P 4H P                               | 4NT    | two keycards: six is fine opposite two and the queen
+# Spades: every answer stays at or below 5♠.
+S KJ54.KQ5.KQ54.KQ      | 1S P 2NT P 4S P                               | 4NT    | spades: one keycard, no queen, still asks

@@ -1186,12 +1186,14 @@ when asked rev(w, m, y, z)
   # Slam (Rick 2026-11-07: "5: yes"): the keycard ask with a fit and 32
   # between us on opener's floor; BBA asks with 15+ (4NT "0314").
   4N  "Keycard ask in {w}"
+      when  kc_safe(w)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, w is H | w is S
       shows w>=4, hcp + partner.points.min >= 32
       sets  trump=w, ask=keycards(w)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows m>=3, hcp + partner.points.min >= 32
       sets  trump=m, ask=keycards(m)
@@ -1232,12 +1234,14 @@ when asked rev(w, m, y, z)
 # rule.
 when asked js(w, m, z)
   4N  "Keycard ask in {w}"
+      when  kc_safe(w)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, w is H | w is S
       shows w>=4, hcp + partner.points.min >= 32
       sets  trump=w, ask=keycards(w)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
       sets  trump=m, ask=keycards(m)

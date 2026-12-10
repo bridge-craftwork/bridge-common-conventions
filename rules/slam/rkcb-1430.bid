@@ -17,6 +17,30 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
   param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
+# ── Every answer must leave a contract we can stand (Rick, 2026-12-09) ──
+#
+# Before 4NT the asker checks each answer: one at or below five of
+# trumps can be signed off in five; one past it commits us to six, so it
+# must show enough for six (four keycards between us, the queen being
+# the asker's or shown). From what the asker knows: his own keycards,
+# his trump queen, and 30 HCP on our floor (my HCP plus partner's
+# minimum: then at most two keycards are missing, so of an open answer
+# only the count that fits is possible, as `kc_high`).
+#
+#   ♠: every answer is at or below 5♠: no condition.
+#   ♥: only 5♠ (two and the queen) passes 5♥. Holding the queen myself it
+#      cannot come (with hearts the ten-trump 5♠ is never bid), so a
+#      two-keycard answer stops in 5♥; without it, two of mine at least.
+#   ♦: 5♥ and 5♠ (two) pass 5♦: two of mine at least.
+#   ♣: 5♥ and 5♠ (two) pass 5♣, and so does the second step (1430: 5♦,
+#      "0 or 3"; 0314: 5♦, "1 or 4"): that one too must leave four.
+#      With Minorwood or Kickback on the card the minors ask with those
+#      (their answers stay below five), and these 4NT rules stand aside.
+define kc_floor30 = hcp + partner.hcp.min >= 30
+define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
+define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
+define kc_safe(t) = t is S | (t is H, has(Q,H) | keycards(H) >= 2) | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
+
 # ── The ask ───────────────────────────────────────────────────────────
 #
 # Rick's ruling:
@@ -68,6 +92,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
   4N  "Keycard ask in {trump}"
+      when  kc_safe(trump)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       sets  ask=keycards(trump)
@@ -78,6 +103,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   # losers test (rebalance step 4, 2026-12-03): 1D-1S-4S and 1S-3S-4S
   # passed with 33 between us where BBA asked and made slam (vsbba).
   4N  "Keycard ask in {trump}"
+      when  kc_safe(trump)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       sets  ask=keycards(trump)
@@ -86,6 +112,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
+      when  kc_safe(trump)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  slam_values  # 33 on partner's floor, or 18 of my own
       sets  ask=keycards(trump)
       artificial
@@ -97,11 +124,13 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
 # minor.
 when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontested for now: in competition it cost
   4N  "Keycard ask in ♠"
+      when  kc_safe(S)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
       artificial
       priority 1
   4N  "Keycard ask in ♥"
+      when  kc_safe(H)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
@@ -115,22 +144,26 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontest
 # The ask needs the fit and the values, as above.
 when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
   4N  "Keycard ask in ♠"
+      when  kc_safe(S)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  kc_open(S), !shown_fit(S), !shown_fit(H), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
       artificial
       priority -1
   4N  "Keycard ask in ♥"
+      when  kc_safe(H)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  kc_open(H), !shown_fit(S), !shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
       priority -1
   4N  "Keycard ask in ♦"
+      when  kc_safe(D)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  kc_open(D), !shown_fit(S), !shown_fit(H), we.fit(D).min >= 8, fit_slam_values(D), !two_bare_beside(D)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=D, ask=keycards(D)
       artificial
       priority -1
   4N  "Keycard ask in ♣"
+      when  kc_safe(C)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  kc_open(C), !shown_fit(S), !shown_fit(H), we.fit(C).min >= 8, fit_slam_values(C), !two_bare_beside(C)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=C, ask=keycards(C)
@@ -187,11 +220,13 @@ when rkcb, we.trump is suit, they.bid, asked signoff
 # ask is in the major, and makes it trump.
 when rkcb, minor_given_way, !asked
   4N  "Keycard ask in ♠"
+      when  kc_safe(S)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  major_over_minor(S), fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
       artificial
       priority 1
   4N  "Keycard ask in ♥"
+      when  kc_safe(H)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  major_over_minor(H), !major_over_minor(S), fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
@@ -210,6 +245,7 @@ when rkcb, minor_given_way, !asked
 # comes first (priority 12), the ask before one past game (10).
 when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trump)
   4N  "Keycard ask in {trump}"
+      when  kc_safe(trump)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  all_covered
       sets  ask=keycards(trump)
       artificial
@@ -224,6 +260,7 @@ when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trum
 
 when rkcb, we.trump is suit, answered control(t), partner.last = 4{trump}, !nt_opener_limited, !kb_asks(trump)
   4N  "Keycard ask in {trump}"
+      when  kc_safe(trump)   # every answer leaves a contract we can stand (Rick 2026-12-09)
       when  all_covered_by_us
       sets  ask=keycards(trump)
       artificial

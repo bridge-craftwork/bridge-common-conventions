@@ -37,6 +37,7 @@ after 1M (P) 2N (P) when jacoby, !modified, seat<=2   # a passed hand's 2NT is n
 # open: an explicit 4M sign-off here lost opener's extras (notes).
 after 1M (P) 2N (P) 3x (P) when jacoby, !modified, x is not M
   4N  "Keycard ask in {M}: opener's shortness fits"
+      when  kc_safe(M)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows working_slam(M)
       sets  ask=keycards(M)
@@ -66,6 +67,7 @@ after 1M (P) 2N (P) 3x (P) 4M (P) when jacoby, !modified, x is not M
       shows !jac_on_short
       priority 16
   4N  "Keycard ask in {M}: extras opposite the sign-off"
+      when  kc_safe(M)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows jac_on_short
       sets  ask=keycards(M)
@@ -76,6 +78,7 @@ after 1M (P) 2N (P) 3M (P) 4M (P) when jacoby, !modified
       shows !jac_on_3m
       priority 16
   4N  "Keycard ask in {M}: extras opposite the sign-off"
+      when  kc_safe(M)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows jac_on_3m
       sets  ask=keycards(M)

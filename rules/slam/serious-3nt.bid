@@ -65,6 +65,7 @@ when nsplay, cue, asked ns3nt(t)
       prefer 0 - cheapest_rank(H)
       priority 12
   4N  "Keycard ask in {t}"
+      when  kc_safe(t)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       when  slam_values, !side_suit_uncontrolled
       sets  ask=keycards(t)

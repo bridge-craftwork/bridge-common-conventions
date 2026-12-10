@@ -1812,12 +1812,14 @@ when answered rev(w, m, y, z), partner.last!=3N, partner.last!=4H, partner.last!
   # and the minor try). Without it, game. Responder's 4m is forcing
   # (Rick: "for our default, let's make it forcing").
   4N  "Keycard ask in {w}"
+      when  kc_safe(w)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, w is H | w is S, we.trump is w, partner.last=3{w}
       shows tp(w) + partner.hcp.min >= 29     # support points: shortness counts in the fit
       sets  ask=keycards(w)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, we.trump is m, partner.last=4{m}
       shows points + partner.hcp.min >= 30
       sets  ask=keycards(m)
@@ -1844,12 +1846,14 @@ when answered rev(w, m, y, z), partner.last!=3N, partner.last!=4H, partner.last!
 # theirs to stop.
 when answered js(w, m, z), partner.last!=3N, partner.last!=4H, partner.last!=4S, partner.last!=5C, partner.last!=5D
   4N  "Keycard ask in {w}"
+      when  kc_safe(w)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, w is H | w is S, we.trump is w, partner.last=3{w}
       shows tp(w) + partner.hcp.min >= 29     # support points: shortness counts in the fit
       sets  ask=keycards(w)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb, we.trump is m, partner.last=4{m}
       shows points + partner.hcp.min >= 30
       sets  ask=keycards(m)
