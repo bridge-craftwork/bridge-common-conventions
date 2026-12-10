@@ -19,6 +19,7 @@ module responder-rebids "Responder's second call"
   needs  rebids
   skill  partnership_bidding/responders_rebid
   skill  bidding_conventions/fourth_suit_forcing
+  param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts below read (strength(..., min_open))
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
   param  nt1718 = tuning.rebids.after_1m_1nt.two_nt_17_18     # false; brill true (as rebids.bid)
@@ -161,7 +162,7 @@ after 1x (P) 1y (P) 2y (P) when !tw(x)
 after 1x (P) 1M (P) 2M (P) when !tw(x)
   4M  "Game: 13+"                          shows tp(M)>=game_points-12
 after 1C (P) 1D (P) 2D (P) when !tw(C)
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 
 # ── Opener bid a new suit at the one level (not forcing) ─────────────
 # The fourth suit at the one level stays natural whatever the card says
@@ -183,15 +184,15 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !xyz                           # XYZ: 2NT relays to 3C
       when  y<=5 | y is C | y is D                          # six of a major: 3y below (BIDDING-MODEL 3.12)
-  3N  "Game: 13+"                          shows points>=13, z<=3
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game, z<=3
       when  y<=5 | y is C | y is D
   # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
   # game values and no fourth suit forcing, game in it.
-  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, hcp, min_open)>=game
       when  y is H | y is S
       priority -1
 after 1x (P) 1y (P) 1M (P) when !tw(x)
-  4M  "Game raise: 4+ {M}, 13+"            shows M>=4, points>=13
+  4M  "Game raise: 4+ {M}, 13+"            shows M>=4, strength(points, hcp, min_open)>=game
 # Responder's 1♠ over 1♣-1♦-1♥ (above) is unlimited, and opener's
 # minimum answers (rebids.bid, "Responder bid a fourth suit at the one
 # level") set `ask=signoff`, which left a game-going responder only the
@@ -199,12 +200,12 @@ after 1x (P) 1y (P) 1M (P) when !tw(x)
 # is common). Game and invitations as after any minimum rebid.
 after 1x (P) 1y (P) 1z (P) 1M (P) 1N (P) when !tw(x)
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=nt_invite
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 after 1x (P) 1y (P) 1z (P) 1M (P) 2M (P) when !tw(x)
   3M  "Invitational: {t_invitational_support_points_min}-{t_invitational_support_points_max}"                shows tp(M)=t_invitational_support_points_min..t_invitational_support_points_max   sets ask=invite(M)
-  4M  "Game: 13+"                          shows tp(M)>=13
+  4M  "Game: 13+"                          shows strength(tp(M), hcp, min_open)>=game
 after 1x (P) 1y (P) 1z (P) 1M (P) 2x (P) when !tw(x)
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 
 # The fourth suit at the two level: natural unless the card plays fourth
 # suit forcing (`other_conventions.fourth_suit_forcing.play`, set by
@@ -253,7 +254,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
 # (Rick, ticket b400, 2026-10-02: 1H-1S-2C, AKQ5.Q832.T84.Q7 bid 3NT with
 # a nine-card heart fit; BBA plays 4H).
 after 1M (P) 1y (P) 2z (P) when z is not M, z is not y
-  4M  "Game in opener's major: 3+ {M}, 13+ support points"  shows M>=3, tp(M)>=13
+  4M  "Game in opener's major: 3+ {M}, 13+ support points"  shows M>=3, strength(tp(M), hcp, min_open)>=game
       sets  trump=M
       priority 1
 
