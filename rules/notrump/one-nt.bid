@@ -206,7 +206,7 @@ after nt1 when !they.bid | systems_on
   # The slam invitation needs 16 HCP: 15 and tens bids 3NT.
   4N  "Quantitative: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-      shows balanced, strength=slam_invite, hcp>=33-partner.hcp.max, points<=31-partner.hcp.min, H<=4, S<=4
+      shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min, H<=4, S<=4
       when  resp_values is fitted_counts
       sets  ask=quant
   3N  "To play: {game} total points"
@@ -221,25 +221,25 @@ after nt1 when !they.bid | systems_on
   # earlier rules, measured against partner's range: the counts below were
   # fitted opposite 15-17.
   3N  "To play: {game} total points"
-      shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp)>=game, hcp<=32-partner.hcp.max)
+      shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp)>=game, strength(hcp, hcp, top)<=slam_invite)
       when  matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
   3N  "To play: game values"
-      shows H<=4, S<=4, (points>=24-partner.hcp.min, points<=32-partner.hcp.max, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=24-partner.hcp.min, hcp<=32-partner.hcp.max)
+      shows H<=4, S<=4, (points>=24-partner.hcp.min, strength(points, hcp, top)<=slam_invite, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=24-partner.hcp.min, strength(hcp, hcp, top)<=slam_invite)
       when  imps
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
   2N  "Invitational: {invite} total points"
-      shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, strength(hcp, hcp)<=invite)
+      shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | strength(hcp, hcp, top)<=invite | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, strength(hcp, hcp, top)>=game, strength(hcp, hcp)<=invite)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
       sets  ask=nt_invite
   2N  "Invitational"
-      shows H<=4, S<=4, C<=5, D<=5, (points>=25-partner.hcp.max, points<=23-partner.hcp.min, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, hcp<=23-partner.hcp.min)
+      shows H<=4, S<=4, C<=5, D<=5, (strength(points, hcp, top)>=game, points<=23-partner.hcp.min, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | strength(hcp, hcp, top)<=invite | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, strength(hcp, hcp, top)>=game, hcp<=23-partner.hcp.min)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), imps
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
       sets  ask=nt_invite
   P   "No game interest"
-      shows (strength=signoff, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp<=24-partner.hcp.max) | (shape 4333, hcp>=25-partner.hcp.max, hcp<=25-partner.hcp.max, !has(T,S), !has(T,H), !has(T,D), !has(T,C))
+      shows (strength=signoff, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp, top)<=invite) | (shape 4333, strength(hcp, hcp, top)>=game, hcp<=25-partner.hcp.max, !has(T,S), !has(T,H), !has(T,D), !has(T,C))
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
       priority -10
   # At matchpoints BBA's lines between pass, 2NT and 3NT are its own
@@ -247,7 +247,7 @@ after nt1 when !they.bid | systems_on
   # count"): shape-dependent weights, a ten worth 0-0.9, a doubleton major
   # without A or K charged. Calibrated opposite 15-17.
   2N  "Invitational: {invite} total points"
-      shows H<=4, S<=4, C<=5, D<=5, bba_nt_points>=8, bba_nt_game_points<=9, points>=25-partner.hcp.max
+      shows H<=4, S<=4, C<=5, D<=5, bba_nt_points>=8, bba_nt_game_points<=9, strength(points, hcp, top)>=game
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
       sets  ask=nt_invite
@@ -304,7 +304,7 @@ after nt1 when !they.bid | systems_on
 # this is the hand that wants to declare, or a card without Texas.
 after nt1 when !they.bid | systems_on
   4S  "To play: six or more spades"
-      shows S>=6, S>H, strength>=game, suit_points<=30-partner.points.max
+      shows S>=6, S>H, strength>=game, strength(suit_points, points, top)<=game
       when  jacoby
       priority -5
 after nt1 4S (P) when jacoby

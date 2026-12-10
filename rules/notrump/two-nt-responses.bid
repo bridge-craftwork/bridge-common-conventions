@@ -151,20 +151,20 @@ after nt2 3H (P)
 # from 4 (25 combined), 3NT with five of the major, balanced or not, and
 # game in the major with six. Fallbacks under the generic rules.
 after nt2 3D (P) 3H (P)
-  P   "Weak: play here"                        shows hcp<=24-partner.hcp.max
+  P   "Weak: play here"                        shows strength(hcp, hcp, top)<=invite
       priority -1
-  3N  "Choice of games: five hearts, game values"  shows H=5, hcp>=25-partner.hcp.max
+  3N  "Choice of games: five hearts, game values"  shows H=5, strength(hcp, hcp, top)>=game
       sets  ask=choice
       priority -1
-  4H  "Game, six or more hearts"                  shows H>=6, hcp>=25-partner.hcp.max
+  4H  "Game, six or more hearts"                  shows H>=6, strength(hcp, hcp, top)>=game
       priority -1
 after nt2 3H (P) 3S (P)
-  P   "Weak: play here"                        shows hcp<=24-partner.hcp.max
+  P   "Weak: play here"                        shows strength(hcp, hcp, top)<=invite
       priority -1
-  3N  "Choice of games: five spades, game values"  shows S=5, hcp>=25-partner.hcp.max
+  3N  "Choice of games: five spades, game values"  shows S=5, strength(hcp, hcp, top)>=game
       sets  ask=choice
       priority -1
-  4S  "Game, six or more spades"                  shows S>=6, hcp>=25-partner.hcp.max
+  4S  "Game, six or more spades"                  shows S>=6, strength(hcp, hcp, top)>=game
       priority -1
 
 # ── Puppet Stayman (`notrump.stayman.puppet_2nt`, 2026-09-28) ──────────────
