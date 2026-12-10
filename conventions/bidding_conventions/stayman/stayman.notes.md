@@ -724,6 +724,14 @@ boards change (124 even, 112 odd); the acting side's contract errors
 71 boards +105; 2♥: 78 boards +85); the 3oM raise against our standard
 one is about even (3♠ -> 4♣ 38 boards -6, 3♥ -> 4♣ 37 boards +14).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 20 BBA counts (`bba_*`): BBA's own fitted valuation, which the band does not express.
+- 27 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+- 6 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.

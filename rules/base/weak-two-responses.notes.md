@@ -586,6 +586,13 @@ c5216e6; this item 2911327, game from 15):
   it stays unmerged.
 Provisional: majors only (no 5D or 3NT raise over 2D X).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 11 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+- 22 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
