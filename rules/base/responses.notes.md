@@ -522,6 +522,13 @@ field and stay.
 See responder-rebids.notes.md, the section of the same name: the 3NT here now leaves a known 8-card major fit to 4M (1M-3NT denies three-card support).
 
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+- 22 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

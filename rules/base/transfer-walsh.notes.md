@@ -79,6 +79,12 @@ support points.
 
 The responses' 6 HCP floor reads `general.min_hcp_respond`.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 24 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - **Wikipedia, "Transfer Walsh"** (https://en.wikipedia.org/wiki/Transfer_Walsh):

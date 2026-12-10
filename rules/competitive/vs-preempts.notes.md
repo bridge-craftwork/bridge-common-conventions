@@ -299,6 +299,12 @@ minor). The same as takeout-double.bid's (1x) X (3x) P (P); its notes
 ("The doubler at the top", 2026-12-08) carry the measurement. Tuning:
 `doubles.takeout.second_call.raised_re_entry.points_min` (18).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).

@@ -439,6 +439,13 @@ mappings do not hold, so only one moves to the card:
   "6+ HCP", not the weak two's floor (4 on the stock cards); the weak
   jump shifts' `D>=6` is a suit length, not `general.min_hcp_respond`.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+- 2 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Rick's rulings (2026-12-07):** the unbalanced strong cut as one tuning pair shared with base.bid's one-level top (not the card's 2♣ floor); 2♣ (their overcall) P then 3NT reads below the 3NT opening, as the uncontested 3NT rebid. Runs in `bcc-worktrees/tfu2-runs/`.

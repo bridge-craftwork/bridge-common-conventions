@@ -59,6 +59,12 @@ the pass of 2♦ with five diamonds up to 10 (-44 on 40), and no slam try
 after the 2NT ask (responder signs off in 4M with 16 and a fit: 6♠
 missed three times). Questions for Rick above.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 4 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - ACBL Unit 390 (Simon), "Mini-Roman",

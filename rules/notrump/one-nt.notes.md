@@ -842,6 +842,13 @@ quantitative 4NT `tuning.notrump.one_nt.quant_answer` (`total_points`;
 `hcp`: 17 accepts). The `bba` profile sets both; `general.style = bba`
 picks it, so BBA's calls are unchanged (compare identical, both styles).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 8 BBA counts (`bba_*`): BBA's own fitted valuation, which the band does not express.
+- 2 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT

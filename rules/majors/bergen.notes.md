@@ -92,6 +92,12 @@ declined try) count HCP plus length. The numbers stayed (17-20, 16-20,
 the same either way, and a shapelier hand no longer adds its shortness.
 Responder's accept of the try is the raiser's and keeps support points.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 9 Bergen/Drury support counts (support points or declarer points opposite a raise): a support valuation the band does not express.
+
 ## Sources
 
 - Bridge Bum, "Bergen Raises", https://www.bridgebum.com/bergen_raises.php
