@@ -51,3 +51,9 @@ S A5.K4.AKJ84.KQ32      | 1H P 2D P 3D P 4D P 4H P             | 4S     | diamon
 N K4.AQJ86.Q52.K52      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5C     | the ♦Q and the ♣K
 N K4.AQJ86.Q52.952      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5NT    | the ♦Q, no club king
 N K4.AQJ86.J52.K52      | 1H P 2D P 3D P 4D P 4H P 4S P        | 5D     | no ♦Q
+
+# Ten trumps count as the queen in the 2-or-5 answers too (Rick 2026-12-09).
+card    21GF-DEFAULT bidding_conventions/minorwood=true
+dealer  N
+N -.AQJ86.A5.J96532     | 1H P 2C P 3C P 4C P                  | 4NT    | two keycards, six clubs facing four: as two and the queen
+N K4.AQJ86.A5.J952      | 1H P 2C P 3C P 4C P                  | 4S    | four clubs: as two, no queen

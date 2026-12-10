@@ -65,14 +65,16 @@ when mwplay, asked minorwood(t), rho.last = P
   4H  "Minorwood: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is C, kc_first_14(t)
   4H  "Minorwood: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is C, !kc_first_14(t)
   4S  "Minorwood: 2 or 5 keycards, no {t} queen"    shows keycards(t) in 2|5, !has(Q,t)   artificial   when t is C
-  4N  "Minorwood: 2 or 5 keycards and the {t} queen"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is C
+  4N  "Minorwood: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is C
+  4N  "Minorwood: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5   artificial   when t is C, q10(t), !has(Q,t)   priority 1   # ten trumps count as the queen (Rick 2026-12-09)
 
   4H  "Minorwood: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is D, kc_first_14(t)
   4H  "Minorwood: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is D, !kc_first_14(t)
   4S  "Minorwood: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is D, kc_first_14(t)
   4S  "Minorwood: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is D, !kc_first_14(t)
   4N  "Minorwood: 2 or 5 keycards, no {t} queen"    shows keycards(t) in 2|5, !has(Q,t)   artificial   when t is D
-  5C  "Minorwood: 2 or 5 keycards and the {t} queen"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is D
+  5C  "Minorwood: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is D
+  5C  "Minorwood: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5   artificial   when t is D, q10(t), !has(Q,t)   priority 1   # ten trumps count as the queen (Rick 2026-12-09)
 
 # ── The asker places the contract ─────────────────────────────────────
 #

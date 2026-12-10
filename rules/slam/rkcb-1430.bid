@@ -247,7 +247,14 @@ when rkcb, asked keycards(t)
   # asker, holding none, knows which (Benjamin_2D 222, 2026-10-07: we
   # passed the ask with five).
   5H  "2 or 5 keycards, no {t} queen"     shows keycards(t) in 2|5, !has(Q,t)  artificial
-  5S  "2 or 5 keycards and the {t} queen" shows keycards(t) in 2|5, has(Q,t)  artificial
+  5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5, has(Q,t)  artificial
+  # Ten trumps between us count as the queen (Rick, 2026-12-09, as in
+  # the queen ask below): the answerer shows it. Not when 5♠ passes five
+  # of trumps (hearts, diamonds): the asker could no longer stop in five
+  # with two keycards missing (100k, 2026-12-09: -15, the hearts boards).
+  5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5  artificial
+      when  q10(t), !has(Q,t), t is S | t is C
+      priority 1
 
 # The asker places the contract. we.keycards(t) combines my exact count
 # with partner's answer; the deck limit of 5 keycards resolves "1 or 4".
@@ -491,62 +498,62 @@ when asked queen(t)
   5{t}  "No {t} queen"        shows !has(Q,t)    # illegal when the ask passed five of trumps
   6{t}  "No {t} queen"        shows !has(Q,t)
         when  partner.last > 5{t}
-  5C    "The {t} queen and the club king"
+  5C    "The {t} queen (or ten trumps between us) and the club king"
         shows has(K,C)
         when  q_mine(t)
         when  t is not C, partner.last < 5C
         artificial
         priority 1
-  5D    "The {t} queen and the diamond king"
+  5D    "The {t} queen (or ten trumps between us) and the diamond king"
         shows has(K,D)
         when  q_mine(t)
         when  t is H | t is S, partner.last = 5C
         artificial
         priority 1
-  5H    "The {t} queen and the heart king"
+  5H    "The {t} queen (or ten trumps between us) and the heart king"
         shows has(K,H)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
-  5N    "The {t} queen, no side king below {t}"
+  5N    "The {t} queen (or ten trumps between us), no side king below {t}"
         shows t is C | !has(K,C), t is C | t is D | !has(K,D), t is not S | !has(K,H)
         when  q_mine(t)
         artificial
         priority 1
-  6C    "The {t} queen and the club king, not the diamond king"
+  6C    "The {t} queen (or ten trumps between us) and the club king, not the diamond king"
         shows has(K,C), !has(K,D)
         when  q_mine(t)
         when  t is H, partner.last = 5C
         artificial
         priority 1
-  6C    "The {t} queen and the club king, not the heart king"
+  6C    "The {t} queen (or ten trumps between us) and the club king, not the heart king"
         shows has(K,C), !has(K,H)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
-  6C    "The {t} queen and the club king"
+  6C    "The {t} queen (or ten trumps between us) and the club king"
         shows has(K,C)
         when  q_mine(t)
         when  t is D | partner.last >= 5H | (t is H, partner.last = 5D)
         when  t is not C, partner.last >= 5C
         artificial
         priority 1
-  6D    "The {t} queen and the diamond king, not the club or heart king"
+  6D    "The {t} queen (or ten trumps between us) and the diamond king, not the club or heart king"
         shows has(K,D), !has(K,C), !has(K,H)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
-  6D    "The {t} queen and the diamond king, not the club king"
+  6D    "The {t} queen (or ten trumps between us) and the diamond king, not the club king"
         shows has(K,D), !has(K,C)
         when  q_mine(t)
         when  t is H | partner.last = 5H
         when  t is H | t is S, partner.last >= 5D
         artificial
         priority 1
-  6H    "The {t} queen and the heart king, no minor king"
+  6H    "The {t} queen (or ten trumps between us) and the heart king, no minor king"
         shows has(K,H), !has(K,C), !has(K,D)
         when  q_mine(t)
         when  t is S, partner.last = 5H
