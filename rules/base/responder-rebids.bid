@@ -1199,6 +1199,12 @@ when asked rev(w, m, y, z)
       sets  trump=m, ask=keycards(m)
       artificial
       priority 2
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb
+      shows m>=3, hcp + partner.points.min >= 32
+      sets  trump=m
+      priority 2
   cheapest(z) "Six or more {z}"              shows z>=6
       when  z is H | z is S
   cheapest(z) "Five or more {z}"             shows z>=5, w<=3
@@ -1246,6 +1252,12 @@ when asked js(w, m, z)
       shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
       sets  trump=m, ask=keycards(m)
       artificial
+      priority 3
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb
+      shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
+      sets  trump=m
       priority 3
   jump(w) "Four {w}, a minimum"              shows w>=4, hcp<=t_invitational_stopper_hcp_min-1
       when  w is H | w is S

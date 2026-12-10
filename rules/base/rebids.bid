@@ -1825,6 +1825,11 @@ when answered rev(w, m, y, z), partner.last!=3N, partner.last!=4H, partner.last!
       sets  ask=keycards(m)
       artificial
       priority 3
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb, we.trump is m, partner.last=4{m}
+      shows points + partner.hcp.min >= 30
+      priority 3
   4{w} "Game in {w}"                        shows w>=4
       when  w is H | w is S, we.trump is w
       priority 2
@@ -1858,6 +1863,11 @@ when answered js(w, m, z), partner.last!=3N, partner.last!=4H, partner.last!=4S,
       shows points + partner.hcp.min >= 30
       sets  ask=keycards(m)
       artificial
+      priority 3
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb, we.trump is m, partner.last=4{m}
+      shows points + partner.hcp.min >= 30
       priority 3
   4{w} "Game in {w}"
       when  w is H | w is S, we.trump is w
