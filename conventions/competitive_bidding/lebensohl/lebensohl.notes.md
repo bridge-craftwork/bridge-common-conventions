@@ -90,6 +90,29 @@ then 3♠ with an invitational five-card spade suit where we relay. The
 rest of the divergences are in the Cappelletti 2♦ branch (both majors),
 which is not Lebensohl.
 
+## The to-play floor on the balance of power: measured, not adopted (2026-12-10)
+
+After 1NT (2x), the weak hand's to-play calls through the 2NT relay
+start at 4 HCP (`hcp>=4`). With the balance of power in the engine
+(rbb #127: `power is ours | theirs | even`, our likely combined HCP
+against 21, `valuation.power_majority`), the floor was tried as `power
+is ours | power is even` (competes unless the balance is theirs; on a
+15-17 notrump that is about 3 HCP, and on a 12-14 notrump it would rise
+on its own). Four sites (the three 2NT relays over 1NT (2y) and the one
+over their two-suiter). Measured on the 100,000 random deals, the
+acting side's contract errors, p-weighted (halves even / odd):
+
+- offset 1: -3.8 IMPs on 26 boards (-2.7 / -1.1, agree); taken as
+  doubled -31 (-24 / -7). The new relays were 1N 2S: P -> 2N (13
+  boards, -6; -72 at p = 1), 1N 2D (5, -4), 1N 2H (8, +6).
+- offset 2: +22.7 IMPs on 10 boards (+7.8 / +14.9, agree); taken as
+  doubled +13 (+0 / +13).
+
+The two sets disagree, so it is not adopted (the adoption rule needs
+both); BEN was not run. The floor stays `hcp>=4`. The 3-HCP relay over
+their 2S is the loss: a three-level contract on 3 HCP opposite 15-17
+is often doubled.
+
 ## Open questions
 
 - Should the negative double take game-forcing hands with a four-card
