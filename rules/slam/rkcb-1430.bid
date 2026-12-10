@@ -387,7 +387,7 @@ when kstyle is five_nt, answered kings(t), !kspec | t is C | t is D
   7{t}  "Grand slam"
         when our_side_kings(t) >= 3
   7{t}  "Grand slam"
-        when our_side_kings(t) >= 2, strength(hcp, hcp)>=slam, C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | partner.t.min>=6
+        when our_side_kings(t) >= 2, strength(hcp, points)>=slam, C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | partner.t.min>=6
   P     "To play"
         when partner.last = 6{t}
   6{t}  "Small slam"
@@ -424,7 +424,7 @@ define king_held(s) = has(K,s) | partner.last = 6{s}   # partner's answer names 
 # Side kings not accounted for. One of them is still worth the grand
 # with the count style's margin (33 HCP, shortness or six trumps).
 define kings_unheld(t) = (!(t is C | king_held(C))) + (!(t is D | king_held(D))) + (!(t is H | king_held(H))) + (!(t is S | king_held(S)))
-define king_margin(t) = strength(hcp, hcp)>=slam, C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | partner.t.min>=6
+define king_margin(t) = strength(hcp, points)>=slam, C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | partner.t.min>=6
 
 when kstyle is five_nt, kspec, answered kings(t), t is H | t is S
   # Ask when the king asked for is the only one missing, or one of two

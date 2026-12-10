@@ -1273,6 +1273,12 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 23 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 89 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Partner's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the card's nominal opening floor (`strength(X, hcp, min_open)`, band groups 3 and 4) were tried on partner's likely floor (the two-argument form) and on his honest floor (`strength(X, hcp, 0)`), measured on bottom-review 53732c0 with rbb 26ce817, the actor's contract errors p-weighted. A one-level opening's likely floor sits at 10-11, not 12, so both make the cuts stricter and miss games. Not adopted; the nominal floor stays.
+
+- Here (9 sites): likely floor, the 100k offset 1 -270.8 IMPs on 317 boards (halves -87.8 / -183.0, agree), and its knock-on (opener driving the stronger 4M to slam) +16.8 on 13; c50 -61.9 on 36. bid test: responder-rebids.test:39 becomes "Pass (No rule applies)" (a 13-count game hand now fits no call) and :275 4H -> 3NT. Honest floor worse: c50 -124.1 on 66, a third test fails (:38).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1362,3 +1368,4 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).

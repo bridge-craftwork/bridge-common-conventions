@@ -79,6 +79,12 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 2 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
 
+## Partner's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the card's nominal opening floor (`strength(X, hcp, min_open)`, band groups 3 and 4) were tried on partner's likely floor (the two-argument form) and on his honest floor (`strength(X, hcp, 0)`), measured on bottom-review 53732c0 with rbb 26ce817, the actor's contract errors p-weighted. A one-level opening's likely floor sits at 10-11, not 12, so both make the cuts stricter and miss games. Not adopted; the nominal floor stays.
+
+- Here (4M over the Jordan 2NT's 3M, 1 site): likely floor, the 100k offset 1 -100.7 IMPs on 18 boards (halves -48.7 / -52.0, agree), c50 -22.0 on 4: 4M -> 3M on game hands.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -94,3 +100,4 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - **BBA corpus** (2026-10-05): responder's calls after 1M (X) by trump
   length and HCP, all scenarios; "Jordan Truscott 2NT" notes.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).

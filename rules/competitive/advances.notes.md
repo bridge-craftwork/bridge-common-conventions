@@ -567,6 +567,12 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 4 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## Advancer's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the card's advance minimum (`strength(X, hcp, adv_min)`, #176) were tried on advancer's likely floor, measured on bottom-review 3dd6463, the actor's contract errors p-weighted. Not adopted; adv_min stays. (The honest floor was not tried: advancer's is 0, a 25-point overcall for game.)
+
+- Here (4y, 18+ total points): offset 1 +13.0 on 6 boards (halves +1.0 / +12.0), offset 2 +0.0 on 6 (halves -2.0 / +2.0, differ): no evidence either way, so it stays with the family.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -606,3 +612,4 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).
