@@ -586,8 +586,11 @@ suit to play after 1D 1N 2S (3H), 1S 1N 2S (3C), 1C 1N 2C (2H), 1H 1N
 **BEN** (10,000 boards, 21GF-GIB, paired against the same rules without
 the change): two boards change from this cut, both gains: 1C 1N 2S
 3NT -> Pass (3NT down five, -500, became 2S making one under, +50:
-+11 IMPs) and 1H 1N 2H 3NT -> Pass (-200 became their 4H down one,
-+50: +6 IMPs). +17 IMPs on 2 boards. Adopted.
++10 IMPs on the board, -12 to -2 against the other table's +100) and
+1H 1N 2H 3NT -> Pass (-200 became their 4H down one, +50: +6 IMPs).
++16 IMPs on 2 boards (A's IMPs a board from boards.jsonl, with minus
+without; first quoted as +17, the first board miscounted as +11).
+Adopted.
 
 ## Sources
 
