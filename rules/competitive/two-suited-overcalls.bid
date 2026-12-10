@@ -1007,7 +1007,7 @@ after 1x (2x) 2N (P) when they.bid
 # 1S (2S) 4S (5H)).
 after 1x (2x) 3x (*) | 1x (2x) 4x (*) | 1x (2N) 3x (*) | 1x (2N) 4x (*) | 1x (2x) 2N (*) | 1x (2x) 3N (*) | 1x (2N) 3N (*) when they.bid
   X   "Penalty: 15+ HCP"
-      shows hcp>=15
+      shows hcp>=values_double_min
       priority -19
   P   "No further bid"  priority -20
 # Responder after opener's penalty double: leave it in.
@@ -1139,7 +1139,7 @@ after (1x) | (1x) P (2x) | (1x) P (3x) | (1x) P (4x) when u4n_play
       shows (C>=6, H>=6) | (C>=7, H>=5) | (C>=5, H>=7)
       when  x is D
       priority 1
-after (2x) | (3x) when u4n_play, x is not N, rho.hcp.max <= 12, rho.x>=5
+after (2x) | (3x) when u4n_play, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
   4N  "Unusual 4NT: both minors, five-five, strong"
       alert  artificial
       shows C>=5, D>=5, losers<=4
@@ -1155,7 +1155,7 @@ after (2x) | (3x) when u4n_play, x is not N, rho.hcp.max <= 12, rho.x>=5
       shows D>=5, H>=5, losers<=4
       when  x is C
       priority 1
-after (4M) when u4n_play, rho.hcp.max <= 12, rho.M>=5
+after (4M) when u4n_play, rho.hcp.max <= their_preempt_max, rho.M>=5
   4N  "Unusual 4NT: both minors, five-five"
       alert  artificial
       shows C>=5, D>=5, losers<=5
@@ -1171,7 +1171,7 @@ after (4M) when u4n_play, rho.hcp.max <= 12, rho.M>=5
 # direct jump (five-five, four losers); over four of a major, balancing
 # or after a raise to game, the minors, five-five with five losers.
 # Over a minor preempt raised to four of a major, the two unbid suits.
-after (3x) P (P) | (2x) P (3x) when u4n_play, x is not N, lho.hcp.max <= 12, lho.x>=5
+after (3x) P (P) | (2x) P (3x) when u4n_play, x is not N, lho.hcp.max <= their_preempt_max, lho.x>=5
   4N  "Unusual 4NT: both minors, five-five, strong"
       alert  artificial
       shows C>=5, D>=5, losers<=4
@@ -1241,7 +1241,7 @@ after (1x) 4N (P) | (2x) 4N (P) | (3x) 4N (P) | (4x) 4N (P) | (1x) P (2x) 4N (P)
 # points direct over a weak two, 11 balancing, 14 over the raise, 16 at
 # the four level. With Leaping Michaels the direct cue of a weak two is
 # not Michaels (Rosen: it asks for a stopper; not written).
-after (2x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, rho.hcp.max <= 12, rho.x>=5, !leaping
+after (2x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5, !leaping
   3{x} "Michaels: five or more in each major"
       alert  artificial
       shows H>=5, S>=5, hcp+length_points>=t_michaels_minor_13_points_min
@@ -1257,7 +1257,7 @@ after (2x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is n
       shows H>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_minor_13_points_min
       when  x is S
       priority 1
-after (2x) P (P) | (2x) P (3x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, lho.hcp.max <= 12, lho.x>=5
+after (2x) P (P) | (2x) P (3x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, lho.hcp.max <= their_preempt_max, lho.x>=5
   cheapest(x) "Michaels: five or more in each major"
       alert  artificial
       shows H>=5, S>=5, hcp+length_points>=t_michaels_each_major_points_min
@@ -1273,7 +1273,7 @@ after (2x) P (P) | (2x) P (3x) when mich_play | mich_minors | mich_quasi | mich_
       shows H>=5, C>=5 | D>=5, hcp+length_points>=t_michaels_each_major_points_min
       when  x is S
       priority 1
-after (3x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, rho.hcp.max <= 12, rho.x>=5
+after (3x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
   4{x} "Michaels: both majors, game values"
       alert  artificial
       shows H>=5, S>=5, hcp+length_points>=t_michaels_minor_values_points_min
@@ -1294,7 +1294,7 @@ after (3x) when mich_play | mich_minors | mich_quasi | mich_majors | nlm, x is n
 # Neil Rosen (English Bridge, August 2013) and Bridge Bum: over 2♦, 4♣
 # clubs and a major, 4♦ both majors; over 2♥ or 2♠, 4♣ / 4♦ that minor
 # and the other major. Five-five, a good hand: four or five losers.
-after (2x) when leaping, x is not N, rho.hcp.max <= 12, rho.x>=5
+after (2x) when leaping, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
   4C  "Leaping Michaels: five or more clubs and a five-card major"
       alert
       shows C>=5, H>=5 | S>=5, losers<=5
@@ -1331,7 +1331,7 @@ after (2x) when leaping, x is not N, rho.hcp.max <= 12, rho.x>=5
 # major, the cue of a minor both majors (the Michaels rules above). Not
 # forcing (Rosen: "not remotely close to being forcing"), so a little
 # lighter than the leap: five-five, five losers.
-after (3x) when nlm, x is not N, rho.hcp.max <= 12, rho.x>=5
+after (3x) when nlm, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
   4D  "Non-Leaping Michaels: diamonds and a major, five-five"
       alert
       shows D>=5, H>=5 | S>=5, losers<=5

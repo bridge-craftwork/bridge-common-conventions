@@ -1515,7 +1515,8 @@ after 1x (X) XX (*)
 # obliges opener to bid. The free rebid is 13-18 suit points; tried
 # (full corpus, par / side): up to 18 -35 / +746, 13-18 +191 / +119,
 # 14-18 +529 / -1,504.
-after 1x (*) P (*) when they.bid, maybe lho.hcp<=14, maybe rho.hcp<=14
+define not_strong_max = 14              # a seat that has not shown a strong hand; primitive: balance of power (`power is theirs` not shown)
+after 1x (*) P (*) when they.bid, maybe lho.hcp<=not_strong_max, maybe rho.hcp<=not_strong_max
   # No top (Rick, 2026-11-27; Brill 2026-11-16 MP-strong board 8,
   # AKJ9653.A2.Q9.A9 passed 1S (X) P (3C): suit points 21 were above
   # the old 18 and no rule bid; field 3S 8, 4S 7 of 18; GIB's tree 3S

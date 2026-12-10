@@ -174,9 +174,10 @@ after 2C (P) 2D (P) | 2C (X) 2D (P)
 # stopped, and the double is for penalty (four or more of theirs with
 # two of the top five, 7+; GIB "5+ !H; 8+ total points", Brill
 # "Penalty"). Pass is the waiting call: under 8, or nothing to say.
+define double_over_2c_min = 7           # responder's penalty double of their overcall of our 2C; primitive: DD doubling study
 after 2C (2x) | 2C (3x) when x is not N
   X   "Penalty: four or more {x}, 7+"
-      shows x>=4, top5(x)>=2, hcp>=7
+      shows x>=4, top5(x)>=2, hcp>=double_over_2c_min
       priority 1
   cheapest(S) "Positive: five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min, quality(S)>=good | S>=6

@@ -71,12 +71,13 @@ after 1N (X) 2y (P) when !vs_double, y is not N
 after 1N (X) XX (P)
   P   "Playing 1NT redoubled"
 
+define after_redouble_double_min = 9    # responder's penalty double after our redouble of 1NT; primitive: DD doubling study
 # Our redouble, and they run: opener passes, leaving it to responder,
 # who doubles for penalties with four of their suit or 9+ HCP.
 after 1N (X) XX (*) when !rho.last=P
   P   "Partner redoubled: his decision"
 after 1N (X) XX (2y) P (P)
-  X   "Penalty"                                  shows y>=4 | hcp>=9
+  X   "Penalty"                                  shows y>=4 | hcp>=after_redouble_double_min
   P   "No further bid"                             priority -5
 
 # Over a 2♣ overcall with `vs_2c` on nothing new is needed: the double
