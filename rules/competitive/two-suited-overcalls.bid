@@ -131,6 +131,7 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
 # (1S-P-1N and the others): "Michaels -- 5+ !H; 9+ total points".
 # The values are not the direct cue bid's: 12-17 HCP at any strength
 # setting (below).
+define pref_2suit_min = 9   # the floor of partner's preference after my two-suited call over their raise that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 define auction michaels_1m = (1m) | (1m) P (1N) | (1m) P (P)
 define auction michaels_1h = (1H) | (1H) P (1N) | (1H) P (P)
 define auction michaels_1s = (1S) | (1S) P (1N) | (1S) P (P)
@@ -333,7 +334,7 @@ after (1m) P (2m) 3m (*) when partner.H>=5, partner.S>=5, !rho.last=P, !rho.last
 # hand (four losers or fewer: six-six, six-five) bids the game.
 after (1m) P (2m) 3m (*) 3y (*) when y is H | y is S
   P    "Minimum: no further bid"                  priority -5
-  4{y} "Game: 16+ or four losers or fewer"            shows hcp>=16 | losers<=4
+  4{y} "Game: 16+ or four losers or fewer"            shows strength(hcp, hcp, pref_2suit_min)>=game | losers<=4
 
 # After the Unusual 2NT over their raise: the preference at the three
 # level (the higher with equal length, as after the direct 2NT), game in
@@ -366,7 +367,7 @@ after (1x) P (2x) 2N (*) when partner.longest>=5, partner.second_longest>=5, !rh
 # hearts.
 after (1x) P (2x) 2N (*) 3y (*) when y is not x
   P    "Minimum: no further bid"                  priority -5
-  4{y} "Game in hearts: 16+ or four losers or fewer"  shows hcp>=16 | losers<=4
+  4{y} "Game in hearts: 16+ or four losers or fewer"  shows strength(hcp, hcp, pref_2suit_min)>=game | losers<=4
       when  y is H
 
 # ── After opener and responder have both bid: (1x) P (1y) 2NT ────────

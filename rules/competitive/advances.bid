@@ -57,13 +57,14 @@ module advances "Advancing partner's overcall"
   param  t_stopper_8_points_min = tuning.competitive.advances.second_call.stopper_8.points_min   # 8
   param  t_stopper_points_max = tuning.competitive.advances.second_call.stopper.points_max   # 12
   param  t_stopper_points_min = tuning.competitive.advances.second_call.stopper.points_min   # 11
-  param  t_try_points_max = tuning.competitive.advances.rebid.try.points_max   # 16
-  param  t_try_points_min = tuning.competitive.advances.rebid.try.points_min   # 15
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_mixed_raise_support_support_points_max = tuning.competitive.advances.second_call.mixed_raise_support.support_points_max   # 9
   param  t_mixed_raise_support_support_points_min = tuning.competitive.advances.second_call.mixed_raise_support.support_points_min   # 7
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
   param  two_min = overcalls.two_level_min default 12   # partner's nominal floor for the game cuts (strength(..., two_min))
+
+define one_raise_min = 8   # the floor of a single raise of my one-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
+define two_raise_min = 10   # the floor of a single raise of my natural two-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 
 after (1x) 1y (P)
   2{y} "Raise: {t_stopper_8_points_min}-11 with three {y}, up to 11 with four"
@@ -394,12 +395,12 @@ after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P
 # (redouble and 1NT are the opener's side's strength): there the try
 # and the game lost on random deals (notes).
 after (1x) 1y (P) 2y (P) | (1x) 1y (1z) 2y (P)
-  4{y} "Game: 17+ total points"                  shows hcp+length_points>=17
+  4{y} "Game: 17+ total points"                  shows strength(hcp+length_points, hcp, one_raise_min)>=game
       when  y is H | y is S
-  3{y} "Game try: {t_try_points_min}-{t_try_points_max} total points"            shows hcp+length_points=t_try_points_min..t_try_points_max
+  3{y} "Game try: 15-16 total points"            shows strength(hcp+length_points, hcp, one_raise_min)=invite
       when  y is H | y is S
       sets  ask=invite(y)
-  P   "Minimum overcall"                         shows hcp+length_points<=14
+  P   "Minimum overcall"                         shows strength(hcp+length_points, hcp, one_raise_min)<=signoff
       priority -5
   P   "No further bid"                           priority -6
 after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
@@ -408,7 +409,7 @@ after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
       priority 1                                 # above the generic answer to a try, which reads the try's support points low
   P   "Declines"                                 priority -5
 after (1x) 2y (P) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y is not S) | (x is D, y is C)
-  4{y} "Game: 15+ total points"                  shows hcp+length_points>=15
+  4{y} "Game: 15+ total points"                  shows strength(hcp+length_points, hcp, two_raise_min)>=game
   P   "No further bid"                           priority -5
 after (1x) 1y (P) 3y (P) when jump_raise is weak
   4{y} "Game: 18+ total points"                  shows strength(hcp+length_points, hcp, adv_min)>=game

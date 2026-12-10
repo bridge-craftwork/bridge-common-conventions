@@ -66,6 +66,8 @@ module balancing "The balancing seat"
   param  t_support_points_min = tuning.competitive.balancing.rebid.support.points_min   # 14
 
 # ── Reopening ────────────────────────────────────────────────────────
+define bal_jump_min = 12   # the floor of partner's jump advance of my balancing double that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
+define bal_min = 6   # the floor of partner's minimum advance of my balancing double that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 after (1x) P (P)
   X   "Reopening double: {t_balancing_8_points_min}+ total points and the unbid suits"
       shows hcp+length_points>=t_balancing_8_points_min
@@ -240,7 +242,7 @@ after (1x) P (P) X (P) 1y (P)
   3{y} "{t_support_17_points_min}-{t_support_points_max} total points, four-card support"
       shows y>=4, hcp+length_points=t_support_17_points_min..t_support_points_max
   4{y} "19+ total points, four-card support for partner's major"
-      shows y>=4, hcp+length_points>=19
+      shows y>=4, strength(hcp+length_points, hcp, bal_min)>=game
       when  y is H | y is S
   1N  "Reopening double, then 1NT: balanced, above the balancing notrump, a stopper in {x}"
       converts X
@@ -309,7 +311,7 @@ after (1x) P (P) X (P) 3y (P) when y is not x
       when  x is not H, y is not H
       sets  forcing=round
   3N  "To play: {x} stopped, 13+"
-      shows hcp>=13, stop(x), y<=3
+      shows strength(hcp, hcp, bal_jump_min)>=game, stop(x), y<=3
   P   "Minimum reopening double"                      priority -5
 # Advancer over the doubler's forcing major (passed-force scan of the
 # 100k random deals, 2026-12-08: 1S P P X P 3D P 3H P passed with three
