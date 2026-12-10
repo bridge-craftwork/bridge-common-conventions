@@ -314,7 +314,7 @@ after 2D (2y) 3y (P) when weak_two_suit(D), y is H | y is S
 # GIB's tree has no meaning; Brill's 2Ma-3N responses double).
 after 2x (3N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
   X   "Penalty: 12+ against their 3NT"
-      shows hcp>=12, x>=2
+      shows hcp>=opening_values, x>=2
       sets  ask=penalty
 
 after 2x (2N) when weak_two_suit(x), x is not N, x is not C | two_c is natural
@@ -442,6 +442,7 @@ define w2_solid = partner.last=3N, ask2nt is ogust | feat is ace_king
 # slam one trick short where my major or notrump made twelve).
 define w2_fit_slam(t) = (t>=2, w2_slam(t)) | (w2_solid, t>=1, hcp>=21, S<=4 | t is S, H<=4 | t is H)
 
+define w2_game_known = 21               # game between us opposite the weak two's floor; primitive: stays a constant for now (a game cut: the strength band once the weak two's floor is settled)
 when answered weak_two(t)
   # Slam values opposite the answer (2026-09-27, ticket b201: 26 HCP
   # opposite a maximum with a feature stopped in 4H): agree the suit and
@@ -497,10 +498,10 @@ when answered weak_two(t)
   # a feature or an Ogust maximum (both 8-10); facing a minimum (4)
   # the 17 above still rules. 21 beat 22 and 23 on both
   # yardsticks (notes).
-  4{t}  "Game: to play"   shows hcp + partner.hcp.min >= 21
+  4{t}  "Game: to play"   shows hcp + partner.hcp.min >= w2_game_known
         when  t is H | t is S
         priority 1
-  3N    "Game: to play"   shows hcp + partner.hcp.min >= 21
+  3N    "Game: to play"   shows hcp + partner.hcp.min >= w2_game_known
         when  t is C | t is D
         priority 1
   P     "To play"

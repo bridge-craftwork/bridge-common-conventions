@@ -30,6 +30,7 @@ when opening, seat<=3
 
 # ── Responder ────────────────────────────────────────────────────────
 # Opener brings seven tricks: pass with the other three suits covered.
+define gambling_slam_qt = 4             # quick tricks for slam opposite the Gambling 3NT; primitive: quick tricks/defence (here slam controls)
 after 3N (P)
   P   "To play: the other suits stopped"
       shows stop(S), stop(H), stop(C) | stop(D)
@@ -40,7 +41,7 @@ after 3N (P)
       shows S<=1 | H<=1, C>=3, D>=3
       priority -4
   6C  "Pass or correct: slam in your minor"   alert
-      shows hcp>=16, quick_tricks>=4
+      shows hcp>=16, quick_tricks>=gambling_slam_qt
   4H  "To play: a long heart suit"            shows H>=7 | (H>=6, hcp>=10)
   4S  "To play: a long spade suit"            shows S>=7 | (S>=6, hcp>=10)
 

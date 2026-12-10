@@ -108,9 +108,11 @@ after 1M (P) 2N (2x) P (P) | 1M (P) 2N (3x) P (P) when x is not M, !passed_hand
 
 define mj_business(a) = a>=4, has(A,a) | has(K,a)
 
+define mj_business_min = 15             # opener's business redouble of their double of 2NT; primitive: stays a constant (the agreement)
+
 after 1M (P) 2N (X) when seat<=2
   XX  "Business: 15+, balanced, to play 2NT redoubled"
-      shows hcp>=15, balanced
+      shows hcp>=mj_business_min, balanced
       priority 16
   P   "Step 1: a minimum, 14 or less"  alert
       shows hcp<=14

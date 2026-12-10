@@ -74,7 +74,9 @@ module vs-preempts "Defence against preempts"
 # Partner has the strength to judge; we only describe.
 define leb_adv_min = 6   # the floor of partner's Lebensohl 2NT advance of my double of a weak two that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 define vs_preempt_adv_min = 8   # the floor of partner's advance of my takeout double of a preempt that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
-after (2C) when rho.hcp.min >= 17
+define their_preempt_max = 12           # their opening or overcall is a preempt (not a strong hand); primitive: stays a constant (what a preempt shows; the reading of their call)
+define their_strong_2c_min = 17         # their 2C is strong; primitive: stays a constant (what their strong 2C shows)
+after (2C) when rho.hcp.min >= their_strong_2c_min
   X   "Lead-directing: good clubs"
       shows C>=5, top5(C)>=3 | (has(A,C), has(K,C)), hcp>=t_lead_directing_good_hcp_min
   2D  "Natural: five or more diamonds, a good suit"
@@ -97,7 +99,7 @@ after (2C) when rho.hcp.min >= 17
       priority 1
 
 # ── Direct seat over their weak two ──────────────────────────────────
-after (2x) when x is not N, rho.hcp.max <= 12
+after (2x) when x is not N, rho.hcp.max <= their_preempt_max
   X   "Takeout: the unbid suits and {t_overcall_points_min}+, or any {t_reopening_double_short_hcp_min}+"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
@@ -161,7 +163,7 @@ after (2x) when x is not N, rho.hcp.max <= 12
 # with two or fewer of theirs and 12+; a new suit from 9 total points at
 # the two level, 11 at the three; 2NT 16-18; a jump to three of a major
 # with six and 15+.
-after (2x) P (P) when x is not N, lho.hcp.max <= 12
+after (2x) P (P) when x is not N, lho.hcp.max <= their_preempt_max
   X   "Reopening double: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
@@ -210,7 +212,7 @@ after (2x) P (P) when x is not N, lho.hcp.max <= 12
 # with A632.K97.8.AQJT2, 19 of 24) or bid its suit (2♥ P 3♥, 4♦ with
 # eight diamonds; 2♦ P 3♦, 3♠ with six spades). The raise is weak, so
 # the call is the one over a three-level preempt.
-after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
+after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= their_preempt_max
   X   "Takeout: {t_overcall_points_min}+, short in {x}, the unbid suits, or {t_reopening_double_short_hcp_min}+"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
@@ -261,7 +263,7 @@ after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= 12
 # BBA (probes/vs-p3-3H-bal.toml): a reopening double with 12+ and at most
 # one of theirs; a new suit at the three level from 11 total points, at
 # the four from 13; 3NT 17-20 with their suit stopped.
-after (3x) P (P) when x is not N, lho.hcp.max <= 12
+after (3x) P (P) when x is not N, lho.hcp.max <= their_preempt_max
   X   "Reopening double: {t_overcall_points_min}+, short in {x}, the unbid suits"
       shows hcp+length_points>=t_overcall_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=1) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
@@ -293,7 +295,7 @@ after (3x) P (P) when x is not N, lho.hcp.max <= 12
 # the double is for penalty, 17+ (values: partner leaves it in unless
 # his shape says otherwise); five of a minor from 16. Balancing over 4H:
 # the double from 12 with no hearts, 4S from 13, five of a minor from 15.
-after (4x) when x is H, rho.hcp.max <= 12
+after (4x) when x is H, rho.hcp.max <= their_preempt_max
   X   "Takeout: {t_overcall_14_points_min}+, short in hearts"
       shows hcp+length_points>=t_overcall_14_points_min, x<=2, S>=3
   4S  "Five or more spades, {t_overcall_14_points_min}+"
@@ -302,15 +304,15 @@ after (4x) when x is H, rho.hcp.max <= 12
   cheapest(C) "Five or more clubs, {t_band_16_points_min}+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
   P   "No overcall"
       priority -10
-after (4x) when x is S, rho.hcp.max <= 12
+after (4x) when x is S, rho.hcp.max <= their_preempt_max
   X   "Values: 17+, for penalty"
-      shows hcp>=17, x>=2
+      shows hcp>=big_hand_min, x>=2
   cheapest(D) "Five or more diamonds, {t_band_16_points_min}+"   shows D>=5, D>=C, hcp+length_points>=t_band_16_points_min
   cheapest(H) "Five or more hearts, {t_band_16_points_min}+"     shows H>=5, H>=D, H>=C, hcp+length_points>=t_band_16_points_min
   cheapest(C) "Five or more clubs, {t_band_16_points_min}+"      shows C>=5, C>D, hcp+length_points>=t_band_16_points_min
   P   "No overcall"
       priority -10
-after (4x) P (P) when x is H, lho.hcp.max <= 12
+after (4x) P (P) when x is H, lho.hcp.max <= their_preempt_max
   X   "Reopening double: {t_overcall_points_min}+, no hearts"
       shows hcp+length_points>=t_overcall_points_min, x<=1
   4S  "Five or more spades, {t_overcall_13_points_min}+"             shows S>=5, hcp+length_points>=t_overcall_13_points_min
@@ -337,7 +339,7 @@ after (4x) X (P) | (4x) P (P) X (P) when x is H | x is S
 # a little more than over a three-level preempt: 14 total points. A 4m
 # opening no rule reads (cards without one) counts as natural; Namyats
 # is artificial and stays out.
-after (4x) when x is C | x is D, rho.hcp.max <= 12 | rho.named(x)
+after (4x) when x is C | x is D, rho.hcp.max <= their_preempt_max | rho.named(x)
   X   "Takeout: {t_overcall_14_points_min}+, short in {x}, or {t_stopped_hcp_min}+"
       shows ((S>=3, H>=3, (D>=3 | x is D), (C>=3 | x is C), x<=2, hcp+length_points>=t_overcall_14_points_min) | (hcp>=t_stopped_hcp_min, x<=3))
   4S  "Five or more spades, {t_overcall_14_points_min}+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_14_points_min
@@ -348,7 +350,7 @@ after (4x) when x is C | x is D, rho.hcp.max <= 12 | rho.named(x)
       when  x is D
   P   "No overcall"
       priority -10
-after (4x) P (P) when x is C | x is D, lho.hcp.max <= 12 | lho.named(x)
+after (4x) P (P) when x is C | x is D, lho.hcp.max <= their_preempt_max | lho.named(x)
   X   "Reopening double: {t_overcall_points_min}+, short in {x}, or {t_stopped_hcp_min}+"
       shows ((S>=3, H>=3, (D>=3 | x is D), (C>=3 | x is C), x<=2, hcp+length_points>=t_overcall_points_min) | (hcp>=t_stopped_hcp_min, x<=3))
   4S  "Five or more spades, {t_overcall_13_points_min}+"             shows S>=5, S>=H, hcp+length_points>=t_overcall_13_points_min
@@ -374,7 +376,7 @@ after (4x) X (P) | (4x) P (P) X (P) when x is C | x is D
 # a long suit the hand is for declaring: bid it; the double is takeout
 # (as over their four-level preempt, a level higher). The long suit
 # first: its own strain is the one partner cannot find.
-after (2x) P (4x) | (2x) P (5x) | (3x) P (4x) | (3x) P (5x) when x is not N, lho.hcp.max <= 12
+after (2x) P (4x) | (2x) P (5x) | (3x) P (4x) | (3x) P (5x) when x is not N, lho.hcp.max <= their_preempt_max
   cheapest(S) "Six or more spades, {t_band_16_points_min}+"
       shows S>=6, S>=H, hcp+length_points>=t_band_16_points_min
       when  x is not S

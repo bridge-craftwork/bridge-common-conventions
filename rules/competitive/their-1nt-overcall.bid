@@ -32,9 +32,11 @@ module their-1nt-overcall "Responder over their 1NT overcall"
   param  t_raise_support_partner_support_points_min = tuning.competitive.after_interference.their_1nt.second_call.raise_support_partner.support_points_min   # 6
   param  resp_min = general.min_hcp_respond default 6   # partner's nominal floor for the game cuts (strength(..., resp_min))
 
+define their_1nt_overcall_double_points = 10# responder's penalty double of their 1NT overcall; primitive: DD doubling study
+
 after 1x (1N)
   X   "Penalty: 10+ total points, no long suit of our own"
-      shows hcp+length_points>=10
+      shows hcp+length_points>=their_1nt_overcall_double_points
       when  (S<=4 | x is S), (H<=4 | x is H)
       when  C<=5, D<=5
       priority 1

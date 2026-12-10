@@ -546,9 +546,11 @@ after 1x (2y) | 1x (3y) when y is not x
 # section 6: 73 Brill-field positions, 64 down). The negative double
 # above stops at the three level; the natural 4M and 5m (call grid,
 # 2026-11-28) come first.
+define dsi_hcp_min = 13                 # opener's DSI double of their four-level overcall; primitive: DD doubling study
+define dsi_points_min = 14              # primitive: DD doubling study
 after 1x (4y) when y is not x
   X   "Cooperative double (DSI): 13+ HCP, penalty-ish"
-      shows hcp>=13, hcp+length_points>=14
+      shows hcp>=dsi_hcp_min, hcp+length_points>=dsi_points_min
       sets  ask=dsi
       priority -5
 
@@ -559,7 +561,7 @@ after 1x (4y) when y is not x
 # Neither shortness alone nor four cards in an unbid major pulls; the
 # extra length with shortness in theirs outweighs aces (the coordinator's
 # default, 2026-11-30, not yet ruled by Rick).
-define dsi_defence(y) = quick_tricks>=3 | (y>=2, quality(y)>=good) | (y>=3, quality(y)>=fair)
+define dsi_defence(y) = quick_tricks>=sound_defence_qt | (y>=2, quality(y)>=good) | (y>=3, quality(y)>=fair)
 after 1x (4y) X (P) when y is not x
   cheapest(x) "Bids on: six or more {x}, little defence"
       shows x>=6, !dsi_defence(y) | y<=1

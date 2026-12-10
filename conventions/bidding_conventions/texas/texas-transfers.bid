@@ -206,13 +206,13 @@ when asked texas(S)
 # hearts, or three with two spades or fewer and under three quick
 # tricks. Responder weighs defence against offence: he pulls with a
 # seventh heart and no defence (Rick, 2026-11-30), else sits.
-define tx_defence = quick_tricks>=2 | (S>=2, quality(S)>=good) | (S>=3, quality(S)>=fair)
+define tx_defence = quick_tricks>=qt_for_double | (S>=2, quality(S)>=good) | (S>=3, quality(S)>=fair)
 when asked texas(H), rho.last=4S
   5H  "Four or more hearts"
       shows H>=4, !(S>=4, quality(S)>=good)
       priority 1
   5H  "Three hearts, short in spades, little defence"
-      shows H>=3, S<=2, quick_tricks<=2
+      shows H>=3, S<=2, quick_tricks<=little_defence_qt
       priority 1
   X   "Cooperative double (DSI): penalty-ish"
       sets  ask=dsi
