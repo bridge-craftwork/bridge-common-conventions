@@ -62,6 +62,7 @@ module advances "Advancing partner's overcall"
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_mixed_raise_support_support_points_max = tuning.competitive.advances.second_call.mixed_raise_support.support_points_max   # 9
   param  t_mixed_raise_support_support_points_min = tuning.competitive.advances.second_call.mixed_raise_support.support_points_min   # 7
+  param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
 after (1x) 1y (P)
   2{y} "Raise: {t_stopper_8_points_min}-11 with three {y}, up to 11 with four"
@@ -409,7 +410,7 @@ after (1x) 2y (P) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y i
   4{y} "Game: 15+ total points"                  shows hcp+length_points>=15
   P   "No further bid"                           priority -5
 after (1x) 1y (P) 3y (P) when jump_raise is weak
-  4{y} "Game: 18+ total points"                  shows hcp+length_points>=18
+  4{y} "Game: 18+ total points"                  shows strength(hcp+length_points, hcp, adv_min)>=game
       when  y is H | y is S
   P   "No further bid"                           priority -5
 

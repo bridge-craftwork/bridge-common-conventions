@@ -64,6 +64,7 @@ module takeout-double "Takeout doubles"
   param  t_takeout_raise_short_hcp_min = tuning.doubles.takeout.direct.takeout_raise_short.hcp_min   # 13
   param  t_takeout_unbid_suits_13_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits_13.points_min   # 13
   param  t_takeout_unbid_suits_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits.points_min   # 12
+  param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
 # ── The double ───────────────────────────────────────────────────────
 # Over a minor, four-four or better in the majors doubles even with a
@@ -222,12 +223,12 @@ after (1x) X (P) 2y (P)
   # with nine hearts and 17 bid 2♥; field 4♥).
   4H  "Game: six or more hearts opposite the jump advance"
       converts X
-      shows H>=6, hcp+length_points>=18
+      shows H>=6, strength(hcp+length_points, hcp, adv_min)>=game
       when  partner.jumped, x is not H, y is not H
       priority 1
   4S  "Game: six or more spades opposite the jump advance"
       converts X
-      shows S>=6, hcp+length_points>=18
+      shows S>=6, strength(hcp+length_points, hcp, adv_min)>=game
       when  partner.jumped, x is not S, y is not S
       priority 1
   3{y} "Strong raise: four-card support, {t_spade_suit_points_min}+"

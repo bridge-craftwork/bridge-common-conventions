@@ -5,6 +5,7 @@
 "one_level_max"            = { kind = "int", label = "1-level overcall: maximum", min = 0, max = 25 }
 "two_level_min"            = { kind = "int", label = "2-level overcall: minimum", min = 0, max = 20 }
 "two_level_max"            = { kind = "int", label = "2-level overcall: maximum", min = 0, max = 25 }
+"advance_min"              = { kind = "int", label = "Advance (partner of the overcaller or doubler): minimum", min = 0, max = 20, default = 7 }
 "often_4_cards"            = { kind = "bool", label = "Often 4-card suits at 1-level" }
 "jump"                     = { kind = "enum", label = "Jump overcalls", options = ["weak", "intermediate", "strong"], level = 3 }
 "conv_text"                = { kind = "text", label = "Conventional overcalls" }

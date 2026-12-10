@@ -63,6 +63,7 @@ module vs-preempts "Defence against preempts"
   param  t_stopped_hcp_max = tuning.competitive.vs_preempts.direct.stopped.hcp_max   # 18
   param  t_stopped_hcp_min = tuning.competitive.vs_preempts.direct.stopped.hcp_min   # 16
   param  t_strong_jump_overcall_hcp_min = tuning.competitive.vs_preempts.direct.strong_jump_overcall.hcp_min   # 15
+  param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
 # ── Over their strong 2♣ (call grid, 2026-11-28) ─────────────────────
 # Before, no call at all: every hand passed. Natural, as GIB's tree and
@@ -470,7 +471,7 @@ after (2x) X (P) 2y (P) | (2x) X (P) 3y (P) | (3x) X (P) 3y (P) | (3x) X (P) 4y 
       when  y is H | y is S
   cheapest(y) "Raise: four-card support, {t_band_hcp_min}+"                 shows y>=4, hcp>=t_band_hcp_min
       priority -1
-  3N  "18+ with {x} stopped"                         shows hcp>=18, stop(x)
+  3N  "18+ with {x} stopped"                         shows strength(hcp, hcp, adv_min)>=game, stop(x)
   cheapest(S) "{t_band_hcp_min}+ and five or more spades"          shows S>=5, hcp>=t_band_hcp_min
       when  x is not S, y is not S
   cheapest(H) "{t_band_hcp_min}+ and five or more hearts"          shows H>=5, S<=4, hcp>=t_band_hcp_min
