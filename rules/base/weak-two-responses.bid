@@ -457,9 +457,15 @@ when answered weak_two(t)
   # feature treatment) a singleton is fit enough, and 21 of mine with the
   # 9 of AKQ make the 30 a minor slam needs.
   4N    "Keycard ask in {t}"          shows w2_fit_slam(t)
+        when  kc_safe(t)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
         when  rkcb
         sets  trump=t, ask=keycards(t)
         artificial
+        priority 2
+  6{t}    "Small slam: no room to ask for keycards in the minor"          shows w2_fit_slam(t)
+        when  !kc_safe(t), t is C | t is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+        when  rkcb
+        sets  trump=t
         priority 2
   4N    "Blackwood: aces, {t} agreed"  shows w2_fit_slam(t)
         when  aces, !rkcb
