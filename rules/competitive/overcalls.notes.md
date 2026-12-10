@@ -534,6 +534,61 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 2 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## Advancing the 1NT overcall over their bid: game from 25 (Rick's study, 2026-12-10)
+
+After our 15-18 1NT overcall and their two-level bid, the advancer
+played at 8 HCP or less and bid 3NT with 9+ (game from 24 opposite the
+15 floor). Rick asked for the cut to be studied: the band version (game
+at 25: to play at 9 or less, 3NT from 10), today's 24, and a lower cut
+(23: to play at 7 or less, 3NT from 8).
+
+**100,000 random deals, both sets** (the acting side's contract errors,
+p-weighted; halves even / odd):
+
+| cut | offset 1 | offset 2 |
+|---|---|---|
+| 25 against 24 | +21.6 IMPs on 17 boards (+4.1 / +17.4, agree) | +18.7 IMPs on 17 boards (+13.9 / +4.8, agree) |
+| 23 against 24 | -12.7 IMPs on 12 boards (+0.8 / -13.5, differ) | -24.8 IMPs on 17 boards (-14.6 / -10.2, agree) |
+
+Taken as doubled (p = 1): 25 is +20 and +25 (the offset-2 halves +26 /
+-1); 23 is -13 and -30.
+
+**Expert play** (bridge_deals_db FullBoards, internal measurement only:
+aggregates, no deals kept). Of 17,631 direct 1NT overcalls of a
+one-level suit opening with the overcaller's 15-18 HCP, the overcalling
+side declared 3NT on 3,353. 3NT made, by combined HCP, at the table and
+double dummy on the same boards:
+
+| combined HCP | boards | made (table) | made (DD) |
+|---|---|---|---|
+| 22 | 115 | 43% | 30% |
+| 23 | 494 | 39% | 26% |
+| 24 | 794 | 58% | 52% |
+| 25 | 833 | 74% | 69% |
+| 26 | 635 | 87% | 88% |
+| 27 | 335 | 87% | 90% |
+
+Experts bid it often at 24 and make it a little over half the time
+(above the IMP break-even for a non-vulnerable game, about 45%), but
+these are the boards where they chose 3NT, a selected sample; the
+random deals, scored for the advancer's own calls, favour 25 on both
+sets with agreeing halves, and 23 loses. Picked on the halves: game
+from 25 (to play at 9 or less, 3NT from 10). No simulation was run.
+
+Changed first calls (base -> new), offset 1: 3NT -> Pass after 1C 1N
+2S (2), 1H 1N 2S (3), 1D 1N 2S, 1S 1N 2S, 1H 1N 2H (2); 3NT -> a
+suit to play after 1D 1N 2S (3H), 1S 1N 2S (3C), 1C 1N 2C (2H), 1H 1N
+2H (2S, 2); Pass -> 3C after 1H 1N 2H. Offset 2: 3NT -> Pass after
+1H 1N 2H (2), 1C 1N 2S, 1D 1N 2S, 1S 1N 2S (2); 3NT -> a suit after
+1H 1N 2S (3C), 1D 1N 2S (3H), 1D 1N 2H (2S); Pass -> a suit after
+1S 1N 2S (3C), 1C 1N 2H (2S), 1H 1N 2H (2S, 4).
+
+**BEN** (10,000 boards, 21GF-GIB, paired against the same rules without
+the change): two boards change from this cut, both gains: 1C 1N 2S
+3NT -> Pass (3NT down five, -500, became 2S making one under, +50:
++11 IMPs) and 1H 1N 2H 3NT -> Pass (-200 became their 4H down one,
++50: +6 IMPs). +17 IMPs on 2 boards. Adopted.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

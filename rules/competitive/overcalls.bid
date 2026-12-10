@@ -136,27 +136,29 @@ after (1x) when semi_nt
 # written (~160 corpus boards). BBA, 2026-09-25: a five-card suit at the
 # two level to play; a six-card minor at the three level; 3NT with 9+
 # and their suit held. BBA also doubles for takeout short in their suit;
-# the double cost 449 IMPs against par here, so it is left out.
+# the double cost 449 IMPs against par here, so it is left out. Game
+# from 25 between us since 2026-12-10: to play at 9 or less, 3NT from
+# 10 (Rick's study, notes: both random sets, halves agree).
 after (1x) 1N (2x)
-  2S  "To play: five or more spades"          shows S>=5, hcp<=8
+  2S  "To play: five or more spades"          shows S>=5, hcp<=9
       when  x is H
-  3C  "To play: six or more clubs"            shows C>=6, hcp<=8, H<=3 | x is H, S<=3 | x is S
-  3D  "To play: six or more diamonds"         shows D>=6, D>C, hcp<=8, H<=3 | x is H, S<=3 | x is S
-  3N  "Game: 9+, {x} held"                    shows hcp>=9, stop(x)
+  3C  "To play: six or more clubs"            shows C>=6, hcp<=9, H<=3 | x is H, S<=3 | x is S
+  3D  "To play: six or more diamonds"         shows D>=6, D>C, hcp<=9, H<=3 | x is H, S<=3 | x is S
+  3N  "Game: 10+, {x} held"                    shows hcp>=10, stop(x)
   P   "Not enough to advance"                        shows hcp>=0
       priority -5
 
 # Advancer when responder bids a new suit over our 1NT overcall (Brill
 # gaps F3, 2026-10-30 IMP b5: 1♣ 1NT 2♥ 2♠ from Brill, which we had no
 # rule for, so the overcaller could not compete in spades). As over
-# their raise: a five-card suit at the two level to play, 3NT with 9+
+# their raise: a five-card suit at the two level to play, 3NT with 10+
 # and their suits held.
 after (1x) 1N (2y) when y is not x, y is not N
-  cheapest(S) "To play: five or more spades"    shows S>=5, hcp<=8
+  cheapest(S) "To play: five or more spades"    shows S>=5, hcp<=9
       when  x is not S, y is not S, cheapest_rank(S)<=13
-  cheapest(H) "To play: five or more hearts"    shows H>=5, S<=4 | x is S | y is S, hcp<=8
+  cheapest(H) "To play: five or more hearts"    shows H>=5, S<=4 | x is S | y is S, hcp<=9
       when  x is not H, y is not H, cheapest_rank(H)<=13
-  3N  "Game: 9+, {y} held"                      shows hcp>=9, stop(y)
+  3N  "Game: 10+, {y} held"                      shows hcp>=10, stop(y)
   P   "Not enough to advance"                   shows hcp>=0
       priority -5
 
