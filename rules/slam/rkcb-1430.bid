@@ -31,15 +31,10 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 #   ♥: only 5♠ (two and the queen) passes 5♥. Holding the queen myself it
 #      cannot come (with hearts the ten-trump 5♠ is never bid), so a
 #      two-keycard answer stops in 5♥; without it, two of mine at least.
-#   ♦: 5♥ and 5♠ (two) pass 5♦: two of mine at least.
-#   ♣: 5♥ and 5♠ (two) pass 5♣, and so does the second step (1430: 5♦,
-#      "0 or 3"; 0314: 5♦, "1 or 4"): that one too must leave four.
-#      With Minorwood or Kickback on the card the minors ask with those
-#      (their answers stay below five), and these 4NT rules stand aside.
-define kc_floor30 = hcp + partner.hcp.min >= 30
-define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
-define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
-define kc_safe(t) = t is S | (t is H, has(Q,H) | keycards(H) >= 2) | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
+#   ♦, ♣: no test (Rick, 2026-12-09: in the minors use Minorwood or
+#      Kickback when the card plays them; a stand-six test there lost
+#      488 IMPs on the 100k, rkcb-1430.notes.md).
+define kc_safe(t) = t is not H | has(Q,H) | keycards(H) >= 2
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
