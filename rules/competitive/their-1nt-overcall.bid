@@ -30,6 +30,7 @@ module their-1nt-overcall "Responder over their 1NT overcall"
   param  t_pulls_minimum_singleton_hcp_max = tuning.competitive.after_interference.their_1nt.rebid.pulls_minimum_singleton.hcp_max   # 13
   param  t_raise_support_partner_support_points_max = tuning.competitive.after_interference.their_1nt.second_call.raise_support_partner.support_points_max   # 9
   param  t_raise_support_partner_support_points_min = tuning.competitive.after_interference.their_1nt.second_call.raise_support_partner.support_points_min   # 6
+  param  resp_min = general.min_hcp_respond default 6   # partner's nominal floor for the game cuts (strength(..., resp_min))
 
 after 1x (1N)
   X   "Penalty: 10+ total points, no long suit of our own"
@@ -108,7 +109,7 @@ after 1x (1N) X (*) when !rho.last=P
 # only with 19+ and support. (BBA plays 3D here as 13-14 and forcing,
 # so it never passes: probes/pull-preempt-1H-1N-3D.toml.)
 after 1x (1N) 3z (P) when z is C | z is D, z is not x
-  5{z} "Game in partner's suit: 19+ and support"   shows z>=2, hcp>=19
+  5{z} "Game in partner's suit: 19+ and support"   shows z>=2, strength(hcp, hcp, resp_min)>=game
        priority 3
   P    "No game"
        priority 2

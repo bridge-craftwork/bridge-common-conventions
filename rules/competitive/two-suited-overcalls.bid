@@ -118,6 +118,7 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  t_strong_game_hcp_min = tuning.competitive.overcalls.two_suited.later.strong_game.hcp_min   # 17
   param  t_strong_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_game.losers_max   # 4
   param  t_strong_minor_game_losers_max = tuning.competitive.overcalls.two_suited.later.strong_minor_game.losers_max   # 3
+  param  min_open = general.min_hcp_open default 12   # partner's nominal floor for the game cuts (strength(..., min_open))
   param  t_over_game_hcp_min = tuning.competitive.overcalls.two_suited.direct.over_game.hcp_min   # 17
   param  t_over_game_losers_max = tuning.competitive.overcalls.two_suited.direct.over_game.losers_max   # 3
   param  t_over_game_mid_hcp_min = tuning.competitive.overcalls.two_suited.direct.over_game_mid.hcp_min   # 15
@@ -850,7 +851,7 @@ after 1H (2H) when rho.S>=5
   4H  "Preemptive raise: four or more hearts, under 10"
       shows H>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
   2N  "{t_invitational_hcp_min}-12, spades held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(S), H<=2
-  3N  "13+, spades held, no fit"      shows hcp>=13, stop(S), H<=2
+  3N  "13+, spades held, no fit"      shows strength(hcp, hcp, min_open)>=game, stop(S), H<=2
   3C  "Natural: five or more clubs, {t_natural_hcp_min}+, forcing"
       shows C>=5, H<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
@@ -869,7 +870,7 @@ after 1S (2S) when rho.H>=5
   4S  "Preemptive raise: four or more spades, under 10"
       shows S>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
   2N  "{t_invitational_hcp_min}-12, hearts held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), S<=2
-  3N  "13+, hearts held, no fit"      shows hcp>=13, stop(H), S<=2
+  3N  "13+, hearts held, no fit"      shows strength(hcp, hcp, min_open)>=game, stop(H), S<=2
   3C  "Natural: five or more clubs, {t_natural_hcp_min}+, forcing"
       shows C>=5, S<=2, hcp>=t_natural_hcp_min
       sets  forcing=round
@@ -909,7 +910,7 @@ after 1m (2m) when rho.H>=5, rho.S>=5
       sets  forcing=round
       priority 1
   2N  "{t_invitational_hcp_min}-12, both majors held"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), stop(S)
-  3N  "13+, both majors held"      shows hcp>=13, stop(H), stop(S)
+  3N  "13+, both majors held"      shows strength(hcp, hcp, min_open)>=game, stop(H), stop(S)
   P   "Nothing to say over their Michaels"  priority -10
 
 # Opener after the cue bid: support, then the majors held, then the
@@ -929,7 +930,7 @@ after 1M (2N) when rho.C>=5, rho.D>=5
       shows M>=3, hcp+length_points>=7, hcp+length_points<=10
   4{M} "Preemptive raise: four or more {M}, under 10"
       shows M>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
-  3N  "13+, both minors held, no fit"   shows hcp>=13, stop(C), stop(D), M<=2
+  3N  "13+, both minors held, no fit"   shows strength(hcp, hcp, min_open)>=game, stop(C), stop(D), M<=2
   P   "Nothing to say over their 2NT"  priority -10
 after 1M (2N) when rho.C>=5, rho.D>=5, !uvu
   3C  "Cue bid: limit raise or better in {M}"
@@ -971,7 +972,7 @@ after 1C (2N) when rho.D>=5, rho.H>=5
   3S  "Natural: five or more spades, {t_cue_bid_limit_points_min}+, forcing"
       shows S>=5, hcp+length_points>=t_cue_bid_limit_points_min
       sets  forcing=round
-  3N  "13+, diamonds and hearts held"   shows hcp>=13, stop(D), stop(H)
+  3N  "13+, diamonds and hearts held"   shows strength(hcp, hcp, min_open)>=game, stop(D), stop(H)
   P   "Nothing to say over their 2NT"  priority -10
 after 1D (2N) when rho.C>=5, rho.H>=5
   3C  "Cue bid: limit raise or better in diamonds"
@@ -984,7 +985,7 @@ after 1D (2N) when rho.C>=5, rho.H>=5
   3S  "Natural: five or more spades, {t_cue_bid_limit_points_min}+, forcing"
       shows S>=5, hcp+length_points>=t_cue_bid_limit_points_min
       sets  forcing=round
-  3N  "13+, clubs and hearts held"   shows hcp>=13, stop(C), stop(H)
+  3N  "13+, clubs and hearts held"   shows strength(hcp, hcp, min_open)>=game, stop(C), stop(H)
   P   "Nothing to say over their 2NT"  priority -10
 
 # Opener after responder's competitive raise: game in a major with 17+,

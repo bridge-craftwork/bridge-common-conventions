@@ -63,6 +63,7 @@ module advances "Advancing partner's overcall"
   param  t_mixed_raise_support_support_points_max = tuning.competitive.advances.second_call.mixed_raise_support.support_points_max   # 9
   param  t_mixed_raise_support_support_points_min = tuning.competitive.advances.second_call.mixed_raise_support.support_points_min   # 7
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
+  param  two_min = overcalls.two_level_min default 12   # partner's nominal floor for the game cuts (strength(..., two_min))
 
 after (1x) 1y (P)
   2{y} "Raise: {t_stopper_8_points_min}-11 with three {y}, up to 11 with four"
@@ -276,7 +277,7 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is S | (x is H
       shows balanced, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(x), y<=2
   3N  "13+ total points, balanced, a stopper in {x}"
-      shows balanced, hcp+length_points>=13
+      shows balanced, strength(hcp+length_points, hcp, two_min)>=game
       when  stop(x), y<=2
   # The jump in a major: a game force (call grid, 2026-12-02: GIB's tree
   # at 1H-2C-P-3S, 13+ HCP, forcing).
