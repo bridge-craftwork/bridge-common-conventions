@@ -43,6 +43,7 @@ module vs-takeout-double "Raises over their takeout double: Jordan 2NT and BROMA
   param  t_invites_points_max = tuning.competitive.vs_to_double.rebid.invites.points_max   # 16
   param  t_invites_points_min = tuning.competitive.vs_to_double.rebid.invites.points_min   # 15
   param  t_preemptive_raise_support_points_max = tuning.competitive.vs_to_double.second_call.preemptive_raise.support_points_max   # 7
+  param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts read (strength(..., min_open))
 
 # ── Jordan 2NT ───────────────────────────────────────────────────────
 # Above the redouble (priority 1): with a four-card fit the raise comes
@@ -120,5 +121,5 @@ after 1M (X) 2C (P) 3M (P) when bromad
 # Responder after opener's sign-off over the limit raise: the game with
 # an opening hand.
 after 1M (X) 2N (P) 3M (P) | 1M (X) 2D (P) 2M (P) | 1M (X) 3D (P) 3M (P) when jordan | bromad
-  4{M} "Game: 13+ opposite opener's minimum"           shows tp(M)>=13
+  4{M} "Game: 13+ opposite opener's minimum"           shows strength(tp(M), hcp, min_open)>=game
   P    "Limit raise only"                priority -1

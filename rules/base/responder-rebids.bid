@@ -1005,7 +1005,7 @@ after 1x (*) X (*) P (P) when they.bid
 # opener that passed: 97 corpus boards with 25+ HCP and game on). Only
 # where 3NT is still available.
 after 1x (1y) X (1y) P (P) | 1x (1y) X (2y) P (P) | 1x (1y) X (3y) P (P) | 1x (2y) X (3y) P (P) when y is not x
-  3N  "Game: 13+ with a stopper in {y}"     shows points>=13, stop(y)
+  3N  "Game: 13+ with a stopper in {y}"     shows strength(points, hcp, min_open)>=game, stop(y)
   4{x} "Game in partner's major: 13+ with three"   shows x>=3, points>=13
       when  x is H | x is S
   5{x} "Game in partner's minor: 13+ with three"   shows x>=3, points>=13
