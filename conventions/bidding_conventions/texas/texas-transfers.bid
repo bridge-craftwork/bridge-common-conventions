@@ -77,7 +77,7 @@ after texas_entry
       artificial
       priority -1
   4D  "Texas: 6+ ♥, game only or slam values"  announce "Transfer"
-      shows H>=6, points>=25-partner.points.min, suit_points<=30-partner.points.max
+      shows H>=6, points>=25-partner.points.min, strength(suit_points, points, top)<=game
       when  texas_room_d
       sets  ask=texas(H)
       artificial
@@ -92,7 +92,7 @@ after texas_entry
       sets  ask=texas(H)
       artificial
   4H  "Texas: 6+ ♠, game only or slam values"  announce "Transfer"
-      shows S>=6, points>=25-partner.points.min, suit_points<=30-partner.points.max
+      shows S>=6, points>=25-partner.points.min, strength(suit_points, points, top)<=game
       when  texas_room_h
       sets  ask=texas(S)
       artificial
@@ -122,7 +122,7 @@ after texas_entry
 
   # 2-under Texas: the same hands, one step lower.
   4C  "2-under Texas: 6+ ♥, game only or slam values"  announce "Transfer"
-      shows H>=6, points>=25-partner.points.min, suit_points<=30-partner.points.max
+      shows H>=6, points>=25-partner.points.min, strength(suit_points, points, top)<=game
       when  texas2_room_c
       sets  ask=texas2(H)
       artificial
@@ -137,7 +137,7 @@ after texas_entry
       sets  ask=texas2(H)
       artificial
   4D  "2-under Texas: 6+ ♠, game only or slam values"  announce "Transfer"
-      shows S>=6, points>=25-partner.points.min, suit_points<=30-partner.points.max
+      shows S>=6, points>=25-partner.points.min, strength(suit_points, points, top)<=game
       when  texas2_room_d
       sets  ask=texas2(S)
       artificial

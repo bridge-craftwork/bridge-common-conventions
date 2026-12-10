@@ -27,7 +27,7 @@ module two-nt-minors "Minor-suit transfers and Minor Suit Stayman over 2NT"
 # ── Minor-suit transfer: 3♠ relays to 4♣ ────────────────────────────
 after nt2 when mst, !mss
   3S  "Relay to 4♣: six or more of a minor, weak"  alert
-      shows C>=6 | D>=6, H<=3, S<=3, hcp<=24-partner.hcp.max
+      shows C>=6 | D>=6, H<=3, S<=3, strength(hcp, hcp, top)<=invite
       when  !(we.forcing = game)
       sets  forcing=round, ask=minor_relay
       artificial
@@ -36,11 +36,11 @@ after nt2 3S (P) when mst, !mss
   4C  "Completes the relay"  alert
       artificial
 after nt2 3S (P) 4C (P) when mst, !mss
-  P   "To play: clubs"                     shows C>=6, hcp<=24-partner.hcp.max
-  4D  "To play: diamonds"                  shows D>=6, D>C, hcp<=24-partner.hcp.max
-  5C  "Game: clubs"                        shows C>=6, C>=D, hcp>=25-partner.hcp.max
+  P   "To play: clubs"                     shows C>=6, strength(hcp, hcp, top)<=invite
+  4D  "To play: diamonds"                  shows D>=6, D>C, strength(hcp, hcp, top)<=invite
+  5C  "Game: clubs"                        shows C>=6, C>=D, strength(hcp, hcp, top)>=game
       priority -1
-  5D  "Game: diamonds"                     shows D>=6, D>C, hcp>=25-partner.hcp.max
+  5D  "Game: diamonds"                     shows D>=6, D>C, strength(hcp, hcp, top)>=game
       priority -1
 after nt2 3S (P) 4C (P) 4D (P) when mst, !mss
   P   "Partner's diamonds, to play"
