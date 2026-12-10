@@ -23,73 +23,69 @@ module lebensohl "Lebensohl after they overcall our 1NT"
   needs  nt-interference
   skill  competitive_bidding/lebensohl
   param  rub = competitive_bidding/rubensohl:over_1nt_interference default false
+  param  nt_min = notrump.one_nt.range_min default 15   # partner's 1NT floor from the card: the to-play and game cuts read it (Rick 2026-12-10)
   # Agreement values (tuning/common.toml; Phase A inventory names).
-  param  t_invitational_hcp_min = tuning.competitive.lebensohl.later.invitational.hcp_min   # 8
-  param  t_lebensohl_relays_then_8_hcp_min = tuning.competitive.lebensohl.second_call.lebensohl_relays_then_8.hcp_min   # 8
-  param  t_lebensohl_relays_then_hcp_min = tuning.competitive.lebensohl.second_call.lebensohl_relays_then.hcp_min   # 10
-  param  t_natural_total_points_min = tuning.competitive.lebensohl.second_call.natural.total_points_min   # 10
-  param  t_stayman_stopper_hcp_min = tuning.competitive.lebensohl.later.stayman_stopper.hcp_min   # 10
 
 # Responder. The context is the natural-overcall one of nt-interference.bid.
 after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
   # Game values with four of an unbid major: Stayman, fast without a
   # stopper, slow (through 2NT) with one. Ahead of the negative double.
   3y  "Stayman, no stopper in {y}: a four-card major"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y), H=4 | S=4, H<=4, S<=4
+      shows strength(hcp, hcp, nt_min)>=game, !stop(y), H=4 | S=4, H<=4, S<=4
       when  y is D
       sets  forcing=game
       artificial
       priority 2
   3y  "Stayman, no stopper in {y}: four spades"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y), S=4
+      shows strength(hcp, hcp, nt_min)>=game, !stop(y), S=4
       when  y is H
       sets  forcing=game
       artificial
       priority 2
   3y  "Stayman, no stopper in {y}: four hearts"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y), H=4
+      shows strength(hcp, hcp, nt_min)>=game, !stop(y), H=4
       when  y is S
       sets  forcing=game
       artificial
       priority 2
   2N  "Lebensohl: relays to 3♣, then Stayman with a stopper in {y}"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(y), H=4 | S=4, H<=4, S<=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4 | S=4, H<=4, S<=4
       when  y is D
       sets  ask=leb_relay
       artificial
       priority 2
   2N  "Lebensohl: relays to 3♣, then Stayman with a stopper in {y}"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(y), S=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), S=4
       when  y is H
       sets  ask=leb_relay
       artificial
       priority 2
   2N  "Lebensohl: relays to 3♣, then Stayman with a stopper in {y}"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(y), H=4, S<=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4, S<=4
       when  y is S
       sets  ask=leb_relay
       artificial
       priority 2
   # Game in notrump: fast denies a stopper, slow shows one.
-  3N  "Game: {t_lebensohl_relays_then_hcp_min}+ HCP, no stopper in {y}"        shows hcp>=t_lebensohl_relays_then_hcp_min, !stop(y)
+  3N  "Game: 10+ HCP, no stopper in {y}"        shows strength(hcp, hcp, nt_min)>=game, !stop(y)
   2N  "Lebensohl: relays to 3♣, then 3NT with a stopper in {y}"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(y)
+      shows strength(hcp, hcp, nt_min)>=game, stop(y)
       sets  ask=leb_relay
       artificial
   # Weak with a long suit that cannot be bid at the two level: through
   # 2NT, to sign off at three.
   2N  "Lebensohl: relays to 3♣, to play three of a long minor"  alert
-      shows hcp>=4, points<=9, C>=6 | D>=6, H<=4, S<=4
+      shows hcp>=4, strength(points, hcp, nt_min)<=invite, C>=6 | D>=6, H<=4, S<=4
       when  y is not D
       sets  ask=leb_relay
       artificial
   2N  "Lebensohl: relays to 3♣, to play three clubs"  alert
-      shows hcp>=4, points<=9, C>=6, H<=4, S<=4
+      shows hcp>=4, strength(points, hcp, nt_min)<=invite, C>=6, H<=4, S<=4
       when  y is D
       sets  ask=leb_relay
       artificial
   2N  "Lebensohl: relays to 3♣, to play three hearts"  alert
-      shows hcp>=4, points<=9, H>=5, H>=S
+      shows hcp>=4, strength(points, hcp, nt_min)<=invite, H>=5, H>=S
       when  y is S
       sets  ask=leb_relay
       artificial
@@ -97,23 +93,23 @@ after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !r
   # Invitational with a five-card major above their suit: through 2NT,
   # then three of the major.
   2N  "Lebensohl: relays to 3♣, then invites in spades"  alert
-      shows S>=5, S>=H, hcp=t_lebensohl_relays_then_8_hcp_min..t_lebensohl_relays_then_hcp_min-1
+      shows S>=5, S>=H, strength(hcp, hcp, nt_min)=invite
       when  y is D | y is H
       sets  ask=leb_relay
       artificial
       priority 1                         # ahead of the natural two of the suit
   2N  "Lebensohl: relays to 3♣, then invites in hearts"  alert
-      shows H>=5, H>S, hcp=t_lebensohl_relays_then_8_hcp_min..t_lebensohl_relays_then_hcp_min-1
+      shows H>=5, H>S, strength(hcp, hcp, nt_min)=invite
       when  y is D
       sets  ask=leb_relay
       artificial
       priority 1
   # A jump to three of a major is natural and forcing to game (the
   # non-jump new suits are in nt-interference.bid).
-  3S  "Natural, forcing to game: five or more spades"   shows S>=5, S>=H, points>=t_natural_total_points_min
+  3S  "Natural, forcing to game: five or more spades"   shows S>=5, S>=H, strength(points, hcp, nt_min)>=game
       when  y is D | y is H
       sets  forcing=game
-  3H  "Natural, forcing to game: five or more hearts"   shows H>=5, H>S, points>=t_natural_total_points_min
+  3H  "Natural, forcing to game: five or more hearts"   shows H>=5, H>S, strength(points, hcp, nt_min)>=game
       when  y is D
       sets  forcing=game
 
@@ -124,36 +120,36 @@ after 1N (2y) 2N (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<
 
 # Responder after the relay.
 after 1N (2y) 2N (P) 3C (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
-  P   "To play: clubs"                           shows C>=6, points<=9
-  3D  "To play: diamonds"                        shows D>=6, points<=9
+  P   "To play: clubs"                           shows C>=6, strength(points, hcp, nt_min)<=invite
+  3D  "To play: diamonds"                        shows D>=6, strength(points, hcp, nt_min)<=invite
       when  y is not D
-  3H  "To play: hearts"                          shows H>=5, points<=9
+  3H  "To play: hearts"                          shows H>=5, strength(points, hcp, nt_min)<=invite
       when  y is S
-  3H  "Invitational: five or more hearts"        shows H>=5, hcp=t_invitational_hcp_min..t_stayman_stopper_hcp_min-1
+  3H  "Invitational: five or more hearts"        shows H>=5, strength(hcp, hcp, nt_min)=invite
       when  y is D
       sets  ask=leb_invite(H)
-  3S  "Invitational: five or more spades"        shows S>=5, hcp=t_invitational_hcp_min..t_stayman_stopper_hcp_min-1
+  3S  "Invitational: five or more spades"        shows S>=5, strength(hcp, hcp, nt_min)=invite
       when  y is D | y is H
       sets  ask=leb_invite(S)
   3y  "Stayman, a stopper in {y}: a four-card major"  alert
-      shows hcp>=t_stayman_stopper_hcp_min, stop(y), H=4 | S=4, H<=4, S<=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4 | S=4, H<=4, S<=4
       when  y is D
       sets  forcing=game
       artificial
       priority 1                                 # ahead of 3NT with the major
   3y  "Stayman, a stopper in {y}: four spades"  alert
-      shows hcp>=t_stayman_stopper_hcp_min, stop(y), S=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), S=4
       when  y is H
       sets  forcing=game
       artificial
       priority 1
   3y  "Stayman, a stopper in {y}: four hearts"  alert
-      shows hcp>=t_stayman_stopper_hcp_min, stop(y), H=4
+      shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4
       when  y is S
       sets  forcing=game
       artificial
       priority 1
-  3N  "Game with a stopper in {y}"               shows hcp>=t_stayman_stopper_hcp_min, stop(y)
+  3N  "Game with a stopper in {y}"               shows strength(hcp, hcp, nt_min)>=game, stop(y)
 
 # Opener after the invitation: game with a maximum.
 when asked leb_invite(M)
@@ -198,17 +194,17 @@ after 1N (2y) 3y (P) 4m (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe
 #   major stopped, else four of his longer minor.
 after 1N (2y) when y is not C, rho.H>=4, rho.S>=4, !rub
   2N  "Lebensohl: relays to 3♣, to play three of a long minor"  alert
-      shows hcp>=4, points<=9, C>=6 | D>=6
+      shows hcp>=4, strength(points, hcp, nt_min)<=invite, C>=6 | D>=6
       sets  ask=leb_relay
       artificial
       priority 1                         # ahead of the values double
   3H  "Game values, a stopper in hearts but not in spades"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(H), !stop(S), S<=2, H<=4, C<=5, D<=5
+      shows strength(hcp, hcp, nt_min)>=game, stop(H), !stop(S), S<=2, H<=4, C<=5, D<=5
       sets  forcing=game
       artificial
       priority 1                         # ahead of a five-card minor: it finds 3NT
   3S  "Game values, a stopper in spades but not in hearts"  alert
-      shows hcp>=t_lebensohl_relays_then_hcp_min, stop(S), !stop(H), H<=2, S<=4, C<=5, D<=5
+      shows strength(hcp, hcp, nt_min)>=game, stop(S), !stop(H), H<=2, S<=4, C<=5, D<=5
       sets  forcing=game
       artificial
       priority 1
