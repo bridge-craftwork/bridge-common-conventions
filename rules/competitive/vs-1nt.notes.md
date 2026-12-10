@@ -148,6 +148,12 @@ and `natural` also says no DONT, whatever `dont.play` says.
 
 After partner's major-and-minor overcall of their 1NT, 3NT is to play: 15+, at most two cards in partner's major, balanced. GIB at 1N-2H-P-3N: 16-23 HCP. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 7 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Bridge Bum: "Cappelletti (Hamilton)", https://www.bridgebum.com/cappelletti.php

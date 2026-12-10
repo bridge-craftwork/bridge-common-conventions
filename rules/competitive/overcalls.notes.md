@@ -528,6 +528,12 @@ robot-card setting only if a BEN check confirmed it. The paired check
 (b4ed321 against f7bc07a) gave -0.003 IMPs a board (95% -0.006 .. +0.001;
 9 boards, -29), so nothing was merged. The branch stays for the record.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 2 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

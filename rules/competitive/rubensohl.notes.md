@@ -78,6 +78,12 @@ transfer, as Lebensohl's relay has. After: 741 boards changed; actor
 contract +181, doubling -43; other side contract +120, doubling -153;
 double-dummy +63; halves +31/+107 (z +1.0): leans gain.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 21 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Wikipedia, "Rubinsohl" (https://en.wikipedia.org/wiki/Rubinsohl):

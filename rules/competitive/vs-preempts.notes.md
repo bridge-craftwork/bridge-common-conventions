@@ -305,6 +305,12 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 1 cut that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 14 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).

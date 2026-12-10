@@ -319,6 +319,13 @@ measured 0.445 against this 3NT's 0.435 and 16 HCP declined (the test
 at 1NT (2C) 2NT). These pairs are now priority 1: the specific answer
 to the invitation over their interference comes first.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 3 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+- 14 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
+
 ## Sources
 
 - **The structure over interference:** standard practice, not yet cited
