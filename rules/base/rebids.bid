@@ -188,11 +188,11 @@ after 1x (P) 1y (P) when !tw(x)
       shows balanced | shape 5-4-2-2, above_weak_nt, y<=3
       when  weak_nt
 after 1x (P) 1M (P) when !tw(x)
-  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, tp(M)>=19   sets trump=M
+  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, strength(tp(M), hcp)>=game   sets trump=M
       when  !raise_hcp
       priority 1                           # support first, ahead of a jump shift (BBA)
   4M  "Game raise: 4+ {M}"
-      shows M>=4, hcp>=18 | (hcp>=17, tp(M)>=19)   sets trump=M
+      shows M>=4, hcp>=18 | (hcp>=17, strength(tp(M), hcp)>=game)   sets trump=M
       when  raise_hcp
 
 # A new suit: at the one level 4+ and up to 18; at the two level below the
@@ -486,10 +486,10 @@ after 1M (P) 1N (P) when we.forcing = round | semi_1nt(M)
       priority -1
 after 1M (P) 1N (P)
   4M  "19+ with six or more {M}: game"
-      shows M>=6, hcp+length_points>=19
+      shows M>=6, strength(hcp+length_points, hcp)>=game
       when  !seven13
   4M  "Game: seven {M} and 13+, or six and 19+"
-      shows M>=6, (M>=7, hcp>=13) | hcp>=19
+      shows M>=6, (M>=7, hcp>=13) | strength(hcp, hcp)>=game
       when  seven13
 
 # ── After 1M-1NT-2NT and responder's game-forcing three-level bid ────
@@ -843,7 +843,7 @@ after 1x (P) 1N (P) 2z (P) 3x (P) when z is not x
       when  x is H | x is S
   5x  "Game in {x}: 19+ with six"          shows x>=6, suit_points>=20
       when  x is C | x is D
-  3N  "Game in notrump: 19+"               shows hcp>=19
+  3N  "Game in notrump: 19+"               shows strength(hcp, hcp)>=game
       when  x is C | x is D
   P   "Minimum: to play" shows suit_points<=19
       priority -5
@@ -895,7 +895,7 @@ after 1x (P) 3y (P) when y is not x, we.trump is none, !weak_js3   # not a splin
 after 1x (P) 1y (P) 1z (P) 1M (P) when !tw(x)
   2M  "Raise: 4+ {M}, minimum"             shows M>=4, tp(M)<=t_jump_raise_support_points_min_2-1   sets trump=M, ask=signoff
   3M  "Jump raise: 4+ {M}, {t_jump_raise_support_points_min_2}-{t_jump_raise_support_points_max_2}"          shows M>=4, tp(M)=t_jump_raise_support_points_min_2..t_jump_raise_support_points_max_2   sets trump=M, ask=invite(M)
-  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, tp(M)>=19   sets trump=M
+  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, strength(tp(M), hcp)>=game   sets trump=M
   1N  "Minimum, no fit for {M}"            shows M<=3, hcp<=t_fit_hcp_min-1   sets ask=signoff
   2N  "{t_fit_hcp_min}-{t_fit_hcp_max}, no fit for {M}"              shows M<=3, hcp=t_fit_hcp_min..t_fit_hcp_max   sets ask=nt_invite
   2x  "Six or more {x}"                    shows x>=6, suit_points<=t_band_suit_points_max   sets ask=signoff
@@ -1204,7 +1204,7 @@ after 1x (P) 1z (1y) when y is not x, z is not x, z is not y
       shows hcp=t_band_18_hcp_min..t_band_hcp_max, z<=3, longest<=6
       when  stop(y), weak_nt
   3N  "Game: 19+ with a stopper in {y}"
-      shows hcp>=19, stop(y), z<=3
+      shows strength(hcp, hcp)>=game, stop(y), z<=3
   cheapest(y) "Cue bid: {t_cue_bid_19_suit_points_min}+, forcing to game"
       alert  artificial
       shows suit_points>=t_cue_bid_19_suit_points_min

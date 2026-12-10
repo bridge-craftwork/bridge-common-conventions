@@ -995,7 +995,7 @@ after 1m (2m) 3m (P) | 1M (2M) 3M (P) | 1M (2N) 3M (P) when they.bid
   P     "No game"          priority -5
 # Opener after responder's natural notrump (11-12): 3NT with 14+.
 after 1x (2x) 2N (P) when they.bid
-  3N  "Accepts: 14+"                     shows hcp>=14
+  3N  "Accepts: 14+"                     shows strength(hcp, hcp)>=game
   P   "Minimum: no game"           priority -5
 
 # Opener once responder has raised or bid notrump and they have bid on:
