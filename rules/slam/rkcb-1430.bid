@@ -252,7 +252,8 @@ when rkcb, asked keycards(t)
   # the queen ask below): the answerer shows it. Not when 5♠ passes five
   # of trumps (hearts, diamonds): the asker could no longer stop in five
   # with two keycards missing (100k, 2026-12-09: -15, the hearts boards).
-  5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5  artificial
+  # Read as the queen or ten trumps (the higher priority is how it is read).
+  5S  "2 or 5 keycards and the {t} queen (or ten trumps between us)" shows keycards(t) in 2|5, q_mine(t)  artificial
       when  q10(t), !has(Q,t), t is S | t is C
       priority 1
 
@@ -495,66 +496,66 @@ when rkcb, qask, answered keycards(t), rho.last = P
 # between us (`q10`, from what partner has shown): the queen answers
 # come first (priority 1), so with ten trumps the answerer shows it.
 when asked queen(t)
-  5{t}  "No {t} queen"        shows !has(Q,t)    # illegal when the ask passed five of trumps
-  6{t}  "No {t} queen"        shows !has(Q,t)
+  5{t}  "No {t} queen"        shows !q_mine(t)    # illegal when the ask passed five of trumps
+  6{t}  "No {t} queen"        shows !q_mine(t)
         when  partner.last > 5{t}
   5C    "The {t} queen (or ten trumps between us) and the club king"
-        shows has(K,C)
+        shows has(K,C), q_mine(t)
         when  q_mine(t)
         when  t is not C, partner.last < 5C
         artificial
         priority 1
   5D    "The {t} queen (or ten trumps between us) and the diamond king"
-        shows has(K,D)
+        shows has(K,D), q_mine(t)
         when  q_mine(t)
         when  t is H | t is S, partner.last = 5C
         artificial
         priority 1
   5H    "The {t} queen (or ten trumps between us) and the heart king"
-        shows has(K,H)
+        shows has(K,H), q_mine(t)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
   5N    "The {t} queen (or ten trumps between us), no side king below {t}"
-        shows t is C | !has(K,C), t is C | t is D | !has(K,D), t is not S | !has(K,H)
+        shows t is C | !has(K,C), t is C | t is D | !has(K,D), t is not S | !has(K,H), q_mine(t)
         when  q_mine(t)
         artificial
         priority 1
   6C    "The {t} queen (or ten trumps between us) and the club king, not the diamond king"
-        shows has(K,C), !has(K,D)
+        shows has(K,C), !has(K,D), q_mine(t)
         when  q_mine(t)
         when  t is H, partner.last = 5C
         artificial
         priority 1
   6C    "The {t} queen (or ten trumps between us) and the club king, not the heart king"
-        shows has(K,C), !has(K,H)
+        shows has(K,C), !has(K,H), q_mine(t)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
   6C    "The {t} queen (or ten trumps between us) and the club king"
-        shows has(K,C)
+        shows has(K,C), q_mine(t)
         when  q_mine(t)
         when  t is D | partner.last >= 5H | (t is H, partner.last = 5D)
         when  t is not C, partner.last >= 5C
         artificial
         priority 1
   6D    "The {t} queen (or ten trumps between us) and the diamond king, not the club or heart king"
-        shows has(K,D), !has(K,C), !has(K,H)
+        shows has(K,D), !has(K,C), !has(K,H), q_mine(t)
         when  q_mine(t)
         when  t is S, partner.last = 5D
         artificial
         priority 1
   6D    "The {t} queen (or ten trumps between us) and the diamond king, not the club king"
-        shows has(K,D), !has(K,C)
+        shows has(K,D), !has(K,C), q_mine(t)
         when  q_mine(t)
         when  t is H | partner.last = 5H
         when  t is H | t is S, partner.last >= 5D
         artificial
         priority 1
   6H    "The {t} queen (or ten trumps between us) and the heart king, no minor king"
-        shows has(K,H), !has(K,C), !has(K,D)
+        shows has(K,H), !has(K,C), !has(K,D), q_mine(t)
         when  q_mine(t)
         when  t is S, partner.last = 5H
         artificial
