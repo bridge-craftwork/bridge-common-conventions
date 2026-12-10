@@ -593,6 +593,16 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 11 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 22 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## The 4NT band sits on the old floor (Rick, 2026-12-10)
+
+The 4NT keycard band after the 2NT ask (`w2_slam`, `strength(hcp,
+hcp)>=slam`, and the 21-of-mine minor ask) reads opener's floor as the
+answers set it now. If knowledge raises the floor (the rejected backlink
+from honours to HCP), the band is met on weaker hands and needs
+re-setting. The backlink took `2D P 2NT P 3NT P` with KQJT3.AK8.6.AKQJ
+from Pass to 4NT (weak-two-responses.test:124), against Ogust's 271;
+rejected, slam-entry.notes.md, "Backlink from honours to HCP: rejected".
+
 ## Sources
 
 - **The conventions:** the 2NT feature ask, standard practice, not yet
