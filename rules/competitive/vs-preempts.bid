@@ -72,6 +72,8 @@ module vs-preempts "Defence against preempts"
 # obstruction, 5-14 HCP; a three-level suit is a preempt, seven cards
 # (or a good six); the double shows good clubs (GIB: KQ, 6+ HCP).
 # Partner has the strength to judge; we only describe.
+define leb_adv_min = 6   # the floor of partner's Lebensohl 2NT advance of my double of a weak two that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
+define vs_preempt_adv_min = 8   # the floor of partner's advance of my takeout double of a preempt that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 after (2C) when rho.hcp.min >= 17
   X   "Lead-directing: good clubs"
       shows C>=5, top5(C)>=3 | (has(A,C), has(K,C)), hcp>=t_lead_directing_good_hcp_min
@@ -467,7 +469,7 @@ after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) | (2x) P (3x
 after (2x) X (P) 2y (P) | (2x) X (P) 3y (P) | (3x) X (P) 3y (P) | (3x) X (P) 4y (P) | (2x) P (P) X (P) 2y (P) | (2x) P (P) X (P) 3y (P) | (2x) P (3x) X (P) 3y (P) | (2x) P (3x) X (P) 4y (P) when y is not x, x is not C
   P   "Minimum double"          shows hcp<=16
       priority -5
-  4{y} "Game: four-card support, 17+"      shows y>=4, hcp>=17
+  4{y} "Game: four-card support, 17+"      shows y>=4, strength(hcp, hcp, vs_preempt_adv_min)>=game
       when  y is H | y is S
   cheapest(y) "Raise: four-card support, {t_band_hcp_min}+"                 shows y>=4, hcp>=t_band_hcp_min
       priority -1
@@ -551,7 +553,7 @@ after (2x) X (P) | (2x) P (P) X (P) when x is not C, leb, !rub
 
 # The doubler: 3C as asked; with 19+ and their suit stopped, 3NT.
 after (2x) X (P) 2N (P) | (2x) P (P) X (P) 2N (P) when x is not C, leb, !rub
-  3N  "Game: 19+ with {x} stopped"    shows hcp>=19, stop(x)
+  3N  "Game: 19+ with {x} stopped"    shows strength(hcp, hcp, leb_adv_min)>=game, stop(x)
       priority 2
   3C  "Lebensohl: as asked"
       alert  artificial
