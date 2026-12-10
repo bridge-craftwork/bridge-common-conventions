@@ -1,0 +1,36 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The standard meaning of each opening (Rick, 2026-12-09; rusty-bidding-bot
+# docs/BIDDING-MODEL.md 3.19). An `after` pattern binds an opening only in
+# its standard meaning; a convention or system that changes what an
+# opening means declares an override in its own module, on when the card
+# plays it (`opening 1C = strong_club`), and its rules name it
+# (`after 1C:strong_club`). `after any 1x` binds an opening whatever it
+# means. Overrides are for a change of meaning, not of length: a short
+# 1♦ (Precision, 2+) stays `natural` with its own range.
+#
+# The common 2/1 / SAYC base. Gambling 3NT is an override its convention
+# declares; 3NT here is natural.
+
+module standard-openings "Standard opening meanings"
+  kind   system
+
+standard opening 1C = natural
+standard opening 1D = natural
+standard opening 1H = natural
+standard opening 1S = natural
+standard opening 1N = natural
+standard opening 2C = strong
+standard opening 2D = weak
+standard opening 2H = weak
+standard opening 2S = weak
+standard opening 2N = natural
+standard opening 3C = preempt
+standard opening 3D = preempt
+standard opening 3H = preempt
+standard opening 3S = preempt
+standard opening 3N = natural
+standard opening 4C = preempt
+standard opening 4D = preempt
+standard opening 4H = preempt
+standard opening 4S = preempt
