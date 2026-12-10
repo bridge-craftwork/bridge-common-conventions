@@ -63,11 +63,11 @@ after nt2 3S (P) when mss
 after nt2 3S (P) 4m (P) when mss
   4N  "Keycard ask in {m}"                 alert
       when  rkcb
-      shows tp(m)>=33-partner.hcp.min
+      shows strength(tp(m), hcp)>=slam
       sets  trump=m, ask=keycards(m)
       artificial
       priority 1
-  6m  "Slam in the minor fit"              shows tp(m)>=33-partner.hcp.min
+  6m  "Slam in the minor fit"              shows strength(tp(m), hcp)>=slam
       sets  trump=m
   5m  "Game in the minor fit"
       priority -1

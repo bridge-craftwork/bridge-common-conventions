@@ -51,12 +51,12 @@ when partner.last=3N, !they.bid, we.trump is none
       sets  ask=quant
       priority -10
   4C  "Slam try: six or more clubs"
-      shows C>=6, hcp + partner.hcp.min >= 31
+      shows C>=6, strength(hcp, hcp)>=slam_invite
       when  !(texas_3n, tu)
       sets  ask=slam_try(C)
       priority -10
   4D  "Slam try: six or more diamonds"
-      shows D>=6, hcp + partner.hcp.min >= 31
+      shows D>=6, strength(hcp, hcp)>=slam_invite
       when  !(texas_3n, texas_2nt | tu)
       sets  ask=slam_try(D)
       priority -10
@@ -94,11 +94,11 @@ after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when they.bid, !gerber3n
       shows hcp + partner.hcp.min >= 34
       priority -10
   4C  "Slam try: six or more clubs"
-      shows C>=6, hcp + partner.hcp.min >= 31
+      shows C>=6, strength(hcp, hcp)>=slam_invite
       sets  ask=slam_try(C)
       priority -10
   4D  "Slam try: six or more diamonds"
-      shows D>=6, hcp + partner.hcp.min >= 31
+      shows D>=6, strength(hcp, hcp)>=slam_invite
       sets  ask=slam_try(D)
       priority -10
 
@@ -156,11 +156,11 @@ after 1x (P) 2y (P) 2z (P) when z is not x, z is not y
 # partner at mid-range lost (notes).
 after 1y (P) 2x (P) 2z (P) 3N (P) when x is not y, we.gf
   6N  "Small slam"
-      shows hcp + partner.hcp.min >= 33
+      shows strength(hcp, hcp)>=slam
       priority 1
   4N  "Quantitative: invites 6NT"
       when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
-      shows hcp + partner.hcp.min >= 31, hcp + partner.hcp.min <= 32
+      shows strength(hcp, hcp)>=slam_invite, strength(hcp, hcp)<=slam_invite
       sets  ask=quant
       priority 1
 # Responder answers it in HCP too: 16-17 accepts, 15 declines (31-32

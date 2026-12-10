@@ -71,11 +71,11 @@ when asked reverse_flannery
 # Opener places the contract: game with 23 between us counting partner
 # at the floor of his answer, else the cheapest call in the better major.
 when answered reverse_flannery
-  4S  "Game in spades"   shows S>=3, S>=H | partner.H.max<=4, hcp + partner.hcp.min >= 23
+  4S  "Game in spades"   shows S>=3, S>=H | partner.H.max<=4, strength(hcp, hcp)>=invite
       priority 1
-  4H  "Game in hearts"   shows H>=4, H>S, hcp + partner.hcp.min >= 23
+  4H  "Game in hearts"   shows H>=4, H>S, strength(hcp, hcp)>=invite
       priority 1
-  3N  "Game in notrump: no major fit"   shows S<=2, H<=3, hcp + partner.hcp.min >= 23
+  3N  "Game in notrump: no major fit"   shows S<=2, H<=3, strength(hcp, hcp)>=invite
   P   "Partner's 3♠: play there"
       when  partner.last=3S
   3S  "Sign off in spades"

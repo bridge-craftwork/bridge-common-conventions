@@ -431,7 +431,7 @@ when answered weak_two(t), feat is any_honour, !partner.last=3{t}
 
 # Slam values with opener's suit as trump: 33 HCP on partner's floor
 # (2026-09-27), or slam-entry's count with no two bare side suits.
-define w2_slam(t) = hcp + partner.hcp.min >= 33 | (fit_slam_values(t), !two_bare_beside(t))
+define w2_slam(t) = strength(hcp, hcp)>=slam | (fit_slam_values(t), !two_bare_beside(t))
 
 # Partner's 3NT answer showed AKQ of the suit (Ogust, or the standard
 # feature answers; bba's 3NT is a maximum with no side honour).
@@ -533,7 +533,7 @@ after 2x (P) 2N (P) 3y (P) 3z (P) when weak_two_suit(x), x is not C | two_c is n
 # Responder after opener's 3NT, no support for my major: slam in
 # notrump on 33 between us, game in my suit with six, else pass.
 after 2x (P) 2N (P) 3y (P) 3z (P) 3N (P) when weak_two_suit(x), x is not C | two_c is natural, z is H | z is S, z is not x, y is not z
-  6N  "Slam in notrump"   shows hcp + partner.hcp.min >= 33
+  6N  "Slam in notrump"   shows strength(hcp, hcp)>=slam
   4z  "Six-card suit: game in it"        shows z>=6
   P   "To play"
 

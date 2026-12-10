@@ -37,13 +37,13 @@ when answered majors, partner.H<=3, partner.S<=3
   # BBA (probes/smolen-resp-1N.toml): from 10 HCP opposite 15-17, in
   # HCP; with 8-9 it bids two of the five-card major.
   3H  "Smolen: four hearts, five spades, game forcing"  alert
-      shows H=4, S=5, hcp>=25-partner.hcp.min
+      shows H=4, S=5, strength(hcp, hcp)>=game
       when  smolen_values is hcp
       sets  forcing=game, ask=smolen(S)
       artificial
       priority 1
   3S  "Smolen: four spades, five hearts, game forcing"  alert
-      shows S=4, H=5, hcp>=25-partner.hcp.min
+      shows S=4, H=5, strength(hcp, hcp)>=game
       when  smolen_values is hcp
       sets  forcing=game, ask=smolen(H)
       artificial

@@ -394,6 +394,6 @@ when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - s
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
   6N  "Small slam in notrump: 33 between us"
-      shows hcp + partner.hcp.min >= 33, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
+      shows strength(hcp, hcp)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1

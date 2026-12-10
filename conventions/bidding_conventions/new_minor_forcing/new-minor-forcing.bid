@@ -62,14 +62,14 @@ when asked nmf
 # without one, 2NT invites and 3NT is game.
 when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
-  4H  "Game in the heart fit"              shows points+partner.hcp.min>=25, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
-  3H  "Invitational, heart fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows points+partner.hcp.min>=25, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8
-  3S  "Invitational, spade fit"            shows points+partner.hcp.min>=23, points+partner.hcp.min<=24, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
-  3N  "Game, no fit"                       shows points+partner.hcp.min>=25, H+partner.H.min<=7, S+partner.S.min<=7
-  2N  "Invitational, no fit"               shows points+partner.hcp.min>=23, points+partner.hcp.min<=24   sets ask=nt_invite
+  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
+  3H  "Invitational, heart fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
+  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8
+  3S  "Invitational, spade fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
+  3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
+  2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N
-  P   "No game: opener is minimum"         shows points+partner.hcp.min<=24   when partner.last=2N
+  P   "No game: opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
 
 # ── After a minor rebid: 1m-1M-2m (`after_minor_rebid`) ──────────────
 #
