@@ -221,7 +221,7 @@ after nt1 when !they.bid | systems_on
   # earlier rules, measured against partner's range: the counts below were
   # fitted opposite 15-17.
   3N  "To play: {game} total points"
-      shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=25-partner.hcp.min, hcp<=32-partner.hcp.max)
+      shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp)>=game, hcp<=32-partner.hcp.max)
       when  matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
   3N  "To play: game values"
@@ -229,7 +229,7 @@ after nt1 when !they.bid | systems_on
       when  imps
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
   2N  "Invitational: {invite} total points"
-      shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, hcp<=24-partner.hcp.min)
+      shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | hcp<=24-partner.hcp.max | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, hcp>=25-partner.hcp.max, strength(hcp, hcp)<=invite)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
       sets  ask=nt_invite
@@ -389,9 +389,9 @@ when asked quant
       when  quant_answer is total_points | above_1nt
   # BBA, over its 1NT: 17 HCP accepts, 16 declines whatever its tens
   # (1N_Balanced_Raise, Basic_NT).
-  6N  "Accepts the slam invitation"     shows hcp>=33-partner.hcp.min
+  6N  "Accepts the slam invitation"     shows strength(hcp, hcp)>=slam
       when  quant_answer is hcp, !above_1nt
-  P   "Declines: not enough for slam"   shows hcp<=32-partner.hcp.min
+  P   "Declines: not enough for slam"   shows strength(hcp, hcp)<=slam_invite
       when  quant_answer is hcp, !above_1nt
 
 # Responder over a 2♣ overcall of our 1NT, when the card keeps the

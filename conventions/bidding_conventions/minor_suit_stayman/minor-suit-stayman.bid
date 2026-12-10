@@ -66,11 +66,11 @@ after mss 2S (P)
 after mss 2S (P) 3m (P) | mss 2S (P) 4m (P)
   4N  "Keycard ask in {m}"                   alert
       when  rkcb
-      shows tp(m)>=33-partner.hcp.min
+      shows strength(tp(m), hcp)>=slam
       sets  trump=m, ask=keycards(m)
       artificial
       priority 1
-  6m  "Slam in the minor fit"                shows tp(m)>=33-partner.hcp.min
+  6m  "Slam in the minor fit"                shows strength(tp(m), hcp)>=slam
       sets  trump=m
   3H  "Short hearts: asks for a heart stopper"  alert
       shows H<=1
@@ -92,11 +92,11 @@ after mss 2S (P) 3m (P) 3M (P)
 after mss 2S (P) 3m (P) 3M (P) 4m (P)
   4N  "Keycard ask in {m}"                   alert
       when  rkcb
-      shows tp(m)>=33-partner.hcp.min
+      shows strength(tp(m), hcp)>=slam
       sets  trump=m, ask=keycards(m)
       artificial
       priority 1
-  6m  "Slam in the minor fit"                shows tp(m)>=33-partner.hcp.min
+  6m  "Slam in the minor fit"                shows strength(tp(m), hcp)>=slam
       sets  trump=m
   5m  "Game in the minor fit"
       sets  trump=m
@@ -108,8 +108,8 @@ after mss 2S (P) 4m (P)
       sets  trump=m
       priority -1
 after mss 2S (P) 2N (P) | mss 2S (P) 3N (P)
-  6N  "No fit: slam values"                  shows hcp>=33-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"    shows hcp>=31-partner.hcp.min, hcp<=32-partner.hcp.min
+  6N  "No fit: slam values"                  shows strength(hcp, hcp)>=slam
+  4N  "No fit: quantitative, invites 6NT"    shows strength(hcp, hcp)>=slam_invite, strength(hcp, hcp)<=slam_invite
       sets  ask=quant
   3N  "No fit: game"
       priority -1

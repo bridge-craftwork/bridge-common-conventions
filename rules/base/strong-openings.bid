@@ -304,9 +304,9 @@ after 2C (P) 2y (P) 2N (P) when y is H | y is S, y is not H | !bust_2h, nat2n
   3D  "Four or more diamonds"                  shows D>=4
   4N  "Quantitative: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-      shows balanced, hcp + partner.hcp.min >= 30, hcp + partner.hcp.min <= 32
+      shows balanced, hcp + partner.hcp.min >= 30, strength(hcp, hcp)<=slam_invite
       sets  ask=quant
-  6N  "Slam in notrump"            shows balanced, hcp + partner.hcp.min >= 33
+  6N  "Slam in notrump"            shows balanced, strength(hcp, hcp)>=slam
   3N  "To play"
       priority -1
 

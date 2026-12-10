@@ -86,7 +86,7 @@ after nt2
   # from 5 Stayman (4-3-3-3 too) or 3NT; 4NT with 11, 6NT with 12 (or 11
   # and two tens). With 5-5 in the majors, transfer to spades first.
   3C  "Stayman: asks for a four-card major"  alert
-      shows hcp>=25-partner.hcp.min, H=4 | S=4
+      shows strength(hcp, hcp)>=game, H=4 | S=4
       when  stayman, !puppet
       when  resp_values is hcp
       sets  forcing=round, ask=majors
@@ -98,7 +98,7 @@ after nt2
       when  resp_values is hcp
       sets  forcing=round, ask=transfer(S)
       artificial
-  3N  "To play: game values"               shows hcp>=25-partner.hcp.min, H<=4, S<=4
+  3N  "To play: game values"               shows strength(hcp, hcp)>=game, H<=4, S<=4
       when  resp_values is hcp
   4N  "Quantitative: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
@@ -107,7 +107,7 @@ after nt2
       sets  ask=quant
   6N  "Slam"                               shows balanced, points>=32-partner.hcp.min, H<=4, S<=4
       when  resp_values is hcp
-  P   "No game: 4 HCP or less"             shows hcp<=24-partner.hcp.min
+  P   "No game: 4 HCP or less"             shows strength(hcp, hcp)<=invite
       when  resp_values is hcp
       priority -10
 
@@ -185,7 +185,7 @@ after nt2 when puppet
       artificial
       priority 2                           # ahead of 3NT, 4NT, 6NT and Gerber
   3C  "Puppet Stayman: asks for a four- or five-card major"  alert
-      shows hcp>=25-partner.hcp.min, H<=4, S<=4, H>=3 | S>=3
+      shows strength(hcp, hcp)>=game, H<=4, S<=4, H>=3 | S>=3
       when  resp_values is hcp
       sets  forcing=game, ask=puppet
       artificial
@@ -238,7 +238,7 @@ after nt2 3C (P) 3D (P) 3N (P) when puppet
 
 # Responder once opener has placed the contract in the 4-4 fit.
 when answered puppet_fit(x), partner.last=4{x}
-  6{x}  "Slam in the fit"                     shows tp(x)>=33-partner.hcp.min
+  6{x}  "Slam in the fit"                     shows strength(tp(x), hcp)>=slam
         priority -1                           # behind the keycard ask (slam/rkcb-1430.bid)
   P     "Game in the fit"
         priority -5
@@ -250,7 +250,7 @@ when answered puppet_both, we.trump is suit
 
 # Opener has a five-card major.
 when answered puppet, partner.last=3H
-  6H  "Slam in the five-three fit"            shows H>=3, tp(H)>=33-partner.hcp.min
+  6H  "Slam in the five-three fit"            shows H>=3, strength(tp(H), hcp)>=slam
       sets  trump=H
   4H  "Game in the five-three fit"            shows H>=3
       sets  trump=H
@@ -262,7 +262,7 @@ when answered puppet, partner.last=3H
   3N  "No fit: game"                          shows H<=2
       priority -1
 when answered puppet, partner.last=3S
-  6S  "Slam in the five-three fit"            shows S>=3, tp(S)>=33-partner.hcp.min
+  6S  "Slam in the five-three fit"            shows S>=3, strength(tp(S), hcp)>=slam
       sets  trump=S
   4S  "Game in the five-three fit"            shows S>=3
       sets  trump=S
