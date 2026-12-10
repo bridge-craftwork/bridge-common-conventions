@@ -827,6 +827,28 @@ bid slam 58-65% of the time when we ended in notrump (BBA 87-97%), and
   narrow version is kept as a catch, the size of the leak is in the
   routes above.
 
+## Backlink from honours to HCP: rejected (Rick, 2026-12-10)
+
+An engine change (local commit `backlink-honours`, not merged) tied the
+honour knowledge back into the HCP range and the lengths: the honours
+left bound the HCP (at least the poorest holding, at most the richest
+plus four for the jacks), so three keycards with no queen read as 12+
+HCP. Measured against today's engine:
+
+- 100,000 random deals, offset 1: -7.9 IMPs on 4 changed boards; the
+  halves disagree (0 / -7.9).
+- Offset 2: 0 IMPs on 1 changed board.
+- BEN paired match: 0 of 10,000 boards changed.
+- bid test: two cases change, both for the worse. gerber.test:21
+  (KQ3.KQ2.KQ84.KJ3, `1NT P 4C P 4D P`: 5C to 7NT) and
+  weak-two-responses.test:124 (KQJT3.AK8.6.AKQJ, `2D P 2NT P 3NT P`:
+  Pass to 4NT).
+
+Rick rejected it. The higher floor feeds cuts set on the old floor (the
+Gerber grand cut, the weak-two 4NT band; notes there), which would need
+re-setting first, and nothing gained. Data: bcc-worktrees/bl-runs/ on
+Rick's machine.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
