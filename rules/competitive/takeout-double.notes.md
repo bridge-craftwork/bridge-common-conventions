@@ -587,6 +587,12 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 5 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## Advancer's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the card's advance minimum (`strength(X, hcp, adv_min)`, #176) were tried on advancer's likely floor, measured on bottom-review 3dd6463, the actor's contract errors p-weighted. Not adopted; adv_min stays. (The honest floor was not tried: advancer's is 0, a 25-point overcall for game.)
+
+- Here (the six-card major after doubling): no board changed on either set.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -624,3 +630,4 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The doubler's raise of the free bid (2026-12-07): Rick's ruling that day; sized to our free-bid ranges; measured on 100,000 random deals, the 342 scenarios and the BEN match. The invitational ranges are standard practice, not yet cited.
 - The doubler at the top (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 IMP-strong b1 and b4). The ladder: BridgeBum, "Takeout Double" (bridgebum.com/takeout_double.php, fetched 2026-12-08: single raise 16-18, jump raise 19-21, 4+ support, not forcing); Mike Lawrence's bidding quiz, ACBL, 2020-04-02 (acbl.org/?p=19145: about 17 raises once, the jump raise needs 18-19 support points). The second double after their raise, extra values and still takeout: Wikipedia, "Takeout double" (repeated takeout doubles), and Larry Cohen, "Double and Bid" (larryco.com: doubling and then bidding shows 18+). Where we differ: total points rather than support points for the raise (the old ladder's measure); the second double allows three of their suit.
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).

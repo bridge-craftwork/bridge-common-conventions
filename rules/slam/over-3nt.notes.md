@@ -196,6 +196,14 @@ deals +19; BEN match identical. Double-dummy 6NT made on 61-100% of the
 invitation reaches the same contracts as bidding 6NT directly on 6+,
 which is what Rick adopted.
 
+## The slam bands on partner's total points (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 2): group 1 moved this module's combined-value literals onto the HCP form of the band, `strength(X, hcp)`, partner's likely HCP floor. Here they read his likely total points, `strength(X, points)`: a long suit or shortness of his counts toward slam. Measured family by family with one batch of all 17 group 1 files (bottom-review 53732c0, rbb 26ce817), the changed boards attributed by the rule at the first differing call, the actor's contract errors p-weighted (errors_diff, p default):
+
+- The 100k, offset 1: +44.0 IMPs on 39 boards (halves +15.0 / +29.0); offset 2: +68.0 on 38 (+52.0 / +16.0); the same at IMPs (the sets rescored). Mostly the six-card minor slam try (4NT/4m over 3NT) and the quantitative 4NT made where partner's shape brings the total to a slam try.
+
+The three slam families landed together on bottom-review d62e558 (pack #184), confirmed against that base: the 100k offset 1 +297.0 IMPs on 114 boards (halves +132.0 / +165.0, agree), offset 2 +262.8 on 109 (+170.8 / +92.0, agree), c50 +228.0 on 40 (+90.0 / +138.0); bid test 4113/4113. The other group 1 families stay on HCP: new-minor-forcing loses on total points (-25.6 / -20.5, as the NMF pilot did) and more with the vulnerable game (IMPs, -35.6 / -27.8, halves agree); responder-rebids -5 / -6 on one board; the rest change no random board.
+
 ## Sources
 
 - **The thresholds:** the textbook combined counts for 6NT and a
@@ -228,3 +236,4 @@ which is what Rick adopted.
   from branch `quant-4nt-3nt` (5842296; section above). The 31 combined
   HCP for 6NT here is below the textbook 33 by Rick's ruling and the
   double-dummy make rates.
+- Rick 2026-12-10: the foundation pass item, total points at group 1's HCP-form sites; measured on the two 100k random sets (offsets 1 and 2) and their IMP rescoring, adopted by the adoption rule.

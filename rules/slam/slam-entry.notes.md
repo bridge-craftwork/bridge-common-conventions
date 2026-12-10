@@ -827,6 +827,7 @@ bid slam 58-65% of the time when we ended in notrump (BBA 87-97%), and
   narrow version is kept as a catch, the size of the leak is in the
   routes above.
 
+<<<<<<< HEAD
 ## Backlink from honours to HCP: rejected (Rick, 2026-12-10)
 
 An engine change (local commit `backlink-honours`, not merged) tied the
@@ -848,6 +849,15 @@ Rick rejected it. The higher floor feeds cuts set on the old floor (the
 Gerber grand cut, the weak-two 4NT band; notes there), which would need
 re-setting first, and nothing gained. Data: bcc-worktrees/bl-runs/ on
 Rick's machine.
+=======
+## The slam bands on partner's total points (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 2): group 1 moved this module's combined-value literals onto the HCP form of the band, `strength(X, hcp)`, partner's likely HCP floor. Here they read his likely total points, `strength(X, points)`: a long suit or shortness of his counts toward slam. Measured family by family with one batch of all 17 group 1 files (bottom-review 53732c0, rbb 26ce817), the changed boards attributed by the rule at the first differing call, the actor's contract errors p-weighted (errors_diff, p default):
+
+- The 100k, offset 1: +79.0 IMPs on 57 boards (halves +50.0 / +29.0); offset 2: +75.8 on 53 (+50.8 / +25.0); c50 +36 on 15. The 6NT entry on 33 between us (slam-entry.bid, "Small slam in notrump").
+
+The three slam families landed together on bottom-review d62e558 (pack #184), confirmed against that base: the 100k offset 1 +297.0 IMPs on 114 boards (halves +132.0 / +165.0, agree), offset 2 +262.8 on 109 (+170.8 / +92.0, agree), c50 +228.0 on 40 (+90.0 / +138.0); bid test 4113/4113. The other group 1 families stay on HCP: new-minor-forcing loses on total points (-25.6 / -20.5, as the NMF pilot did) and more with the vulnerable game (IMPs, -35.6 / -27.8, halves agree); responder-rebids -5 / -6 on one board; the rest change no random board.
+>>>>>>> 799db71 (Notes: the foundation-pass floor and total-points measurements (Rick 2026-12-10))
 
 ## Sources
 
@@ -897,3 +907,4 @@ Rick's machine.
 - **Rick's ruling (2026-11-28):** the notrump opener does not ask for
   keycards.
 - Rebalance step 4 measurements: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
+- Rick 2026-12-10: the foundation pass item, total points at group 1's HCP-form sites; measured on the two 100k random sets (offsets 1 and 2) and their IMP rescoring, adopted by the adoption rule.

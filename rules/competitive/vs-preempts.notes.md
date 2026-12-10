@@ -311,6 +311,12 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 14 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## Advancer's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the card's advance minimum (`strength(X, hcp, adv_min)`, #176) were tried on advancer's likely floor, measured on bottom-review 3dd6463, the actor's contract errors p-weighted. Not adopted; adv_min stays. (The honest floor was not tried: advancer's is 0, a 25-point overcall for game.)
+
+- Here (3NT over their preempt, 18+ with a stopper): the 100k offset 1 -96.4 IMPs on 69 boards (halves -68.3 / -28.0, agree), offset 2 -97.3 on 64 (-74.8 / -22.5, agree).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -350,3 +356,4 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
 - The doubler over their raise to three (2026-12-08): Rick's ruling that day; sources and measurement in takeout-double.notes.md (same date).
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).
