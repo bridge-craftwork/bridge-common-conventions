@@ -702,17 +702,21 @@ when asked rb_try(M), rho.last = P
 # one less with a fifth trump. Partner's range is no guide: the raise is
 # in HCP by shape.
 when asked fit_invite(M)
-  4M  "Accepts: a maximum"             shows nt_accepts   when fit_ans is maximum
-  P   "Declines: not a maximum"        shows !nt_accepts  when fit_ans is maximum
-  4M  "Accepts: a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)   when fit_ans is points
-  P   "Declines: not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2   when fit_ans is points
+  4M  "Accepts: a maximum"             shows nt_accepts   when fit_ans is maximum, !nt_ans_band
+  P   "Declines: not a maximum"        shows !nt_accepts  when fit_ans is maximum, !nt_ans_band
+  4M  "Accepts: a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)   when fit_ans is points | nt_ans_band
+  P   "Declines: not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2   when fit_ans is points | nt_ans_band
 
 # Opener over the invitational 2♠ (five spades, four hearts): game with
 # the top of the range, in spades with three, else 3NT; a minimum passes.
 when asked spades_invite
-  4S  "Accepts, three spades"          shows S>=3, nt_accepts
-  3N  "Accepts, two spades"            shows S<=2, nt_accepts
-  P   "Declines: a minimum"            shows !nt_accepts
+  4S  "Accepts, three spades"          shows S>=3, nt_accepts             when !nt_ans_band
+  3N  "Accepts, two spades"            shows S<=2, nt_accepts             when !nt_ans_band
+  P   "Declines: a minimum"            shows !nt_accepts                  when !nt_ans_band
+  # band: the top two points, as before ruling d.
+  4S  "Accepts, three spades"          shows S>=3, hcp>=shown.hcp.max-1   when nt_ans_band
+  3N  "Accepts, two spades"            shows S<=2, hcp>=shown.hcp.max-1   when nt_ans_band
+  P   "Declines: a minimum"            shows hcp<=shown.hcp.max-2         when nt_ans_band
 
 # BBA: after 2NT opener shows his four spades with 3S when he declines;
 # responder, who has them too, bids game with 9 (probed 2026-09-24).

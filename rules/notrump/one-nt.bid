@@ -30,8 +30,14 @@ module notrump-base "1NT opening and natural responses"
   param  allow_5422 = notrump.one_nt.allow_5422 default false
   param  allow_4441 = notrump.one_nt.allow_4441 default false
   # Agreement values (tuning/common.toml; Phase A inventory names).
-  param  inv_ans = tuning.notrump.one_nt.invite_answer   # maximum; bba band
-  param  inv_floor = tuning.notrump.one_nt.invite_floor   # band
+  # Ruling d (Rick 2026-12-10): the invitation floor and the answer, by
+  # scoring and our vulnerability (one-nt.notes.md, "Hand quality").
+  param  ans_mp = tuning.notrump.one_nt.invite_answer.mp            # maximum; bba band
+  param  ans_nv = tuning.notrump.one_nt.invite_answer.imps_nonvul   # maximum; bba band
+  param  ans_v  = tuning.notrump.one_nt.invite_answer.imps_vul      # top; bba band
+  param  floor_mp = tuning.notrump.one_nt.invite_floor.mp           # band
+  param  floor_nv = tuning.notrump.one_nt.invite_floor.imps_nonvul  # good_eight
+  param  floor_v  = tuning.notrump.one_nt.invite_floor.imps_vul     # good_eight
   param  t_club_fit_maximum_hcp_max = tuning.notrump.responses.rebid.club_fit_maximum.hcp_max   # 16
   param  t_fit_total_points_max = tuning.notrump.responses.later.fit.total_points_max   # 16
 
@@ -149,8 +155,13 @@ when opening, nt_alt
 # eight: every hand in the band; good_eight: 9, or a good 8;
 # nine: 9; judged: a good 8 or 9 (a poor 9 passes, as an 8).
 # Read by the 2NT invitation, its pass, and Stayman's invitational ask.
-define nt_invites = (inv_floor is band, hcp>=26-partner.hcp.max | C>=5 | D>=5 | points>=hcp+1) | inv_floor is eight | (inv_floor is good_eight, hcp>=26-partner.hcp.max | (hcp>=25-partner.hcp.max, good_hand)) | (inv_floor is nine, hcp>=26-partner.hcp.max) | (inv_floor is judged, hcp>=25-partner.hcp.max, good_hand)
-define stay_invites = inv_floor is band | strength>=game | nt_invites
+define nt_floor_band = (matchpoints, floor_mp is band) | (imps, !vul, floor_nv is band) | (imps, vul, floor_v is band)
+define nt_floor_eight = (matchpoints, floor_mp is eight) | (imps, !vul, floor_nv is eight) | (imps, vul, floor_v is eight)
+define nt_floor_good_eight = (matchpoints, floor_mp is good_eight) | (imps, !vul, floor_nv is good_eight) | (imps, vul, floor_v is good_eight)
+define nt_floor_nine = (matchpoints, floor_mp is nine) | (imps, !vul, floor_nv is nine) | (imps, vul, floor_v is nine)
+define nt_floor_judged = (matchpoints, floor_mp is judged) | (imps, !vul, floor_nv is judged) | (imps, vul, floor_v is judged)
+define nt_invites = (nt_floor_band, hcp>=26-partner.hcp.max | C>=5 | D>=5 | points>=hcp+1) | nt_floor_eight | (nt_floor_good_eight, hcp>=26-partner.hcp.max | (hcp>=25-partner.hcp.max, good_hand)) | (nt_floor_nine, hcp>=26-partner.hcp.max) | (nt_floor_judged, hcp>=25-partner.hcp.max, good_hand)
+define stay_invites = nt_floor_band | strength>=game | nt_invites
 
 # Responder. Strength bands are total points measured against opener's
 # range, so they follow the card: with 15-17, invite is 8-9 and game 10-15.
@@ -208,10 +219,10 @@ after nt1 when !they.bid | systems_on
       priority -5                      # a strong hand never passes 1NT
   P   "No game interest: {signoff} total points"
       shows strength=signoff | (strength=invite, hcp<=invite_points-partner.hcp.max, C<=4, D<=4, points<=hcp)
-      when  resp_values is total_points, inv_floor is band
+      when  resp_values is total_points, nt_floor_band
   P   "No game interest: {signoff} total points, or an invitation below the floor"
       shows strength=signoff | (strength=invite, !nt_invites)
-      when  resp_values is total_points, inv_floor is not band
+      when  resp_values is total_points, !nt_floor_band
       priority -10                     # only if nothing else fits
 
   # The BBA treatment (probed 2026-09-24, one-nt.notes.md). Total points
@@ -390,23 +401,26 @@ after 1N (P) 3C (P) 3N (P) | 1N (P) 3D (P) 3N (P)
 # (measured 2026-12-10: -1,370 IMPs on the 100k when it read `maximum`).
 define narrow_shown = shown.hcp.max - shown.hcp.min <= 3
 # What accepts (the accept cut of the grid, one-nt.notes.md "Hand
-# quality"): maximum (17, or a good 16) or top (17 only).
-define nt_accepts = maximum, inv_ans is maximum | hcp>=shown.hcp.max
+# quality"): maximum (17, or a good 16) or top (17 only); band is the
+# answer by the strength band (game when sure opposite the floor), BBA's.
+define nt_ans_band = (matchpoints, ans_mp is band) | (imps, !vul, ans_nv is band) | (imps, vul, ans_v is band)
+define nt_ans_top = (matchpoints, ans_mp is top) | (imps, !vul, ans_nv is top) | (imps, vul, ans_v is top)
+define nt_accepts = maximum, !nt_ans_top | hcp>=shown.hcp.max
 when asked nt_invite
   # Three opposite a known five is the fit too (2026-12-06).
-  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, nt_accepts    when partner.H>=4, inv_ans is not band, narrow_shown
-  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, nt_accepts    when partner.S>=4, inv_ans is not band, narrow_shown
-  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, !nt_accepts  when partner.H>=4, inv_ans is not band, narrow_shown
-  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, !nt_accepts  when partner.S>=4, inv_ans is not band, narrow_shown
-  3N  "Accepts the invitation"          shows nt_accepts      when inv_ans is not band, narrow_shown
-  P   "Declines: not a maximum"         shows !nt_accepts     when inv_ans is not band, narrow_shown
+  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, nt_accepts    when partner.H>=4, !nt_ans_band, narrow_shown
+  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, nt_accepts    when partner.S>=4, !nt_ans_band, narrow_shown
+  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, !nt_accepts  when partner.H>=4, !nt_ans_band, narrow_shown
+  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, !nt_accepts  when partner.S>=4, !nt_ans_band, narrow_shown
+  3N  "Accepts the invitation"          shows nt_accepts      when !nt_ans_band, narrow_shown
+  P   "Declines: not a maximum"         shows !nt_accepts     when !nt_ans_band, narrow_shown
   # band (the bba profile): BBA's own answer, game when it is sure opposite the floor.
-  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, strength>=game    when partner.H>=4, inv_ans is band | !narrow_shown
-  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, strength>=game    when partner.S>=4, inv_ans is band | !narrow_shown
-  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, strength<=invite  when partner.H>=4, inv_ans is band | !narrow_shown
-  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, strength<=invite  when partner.S>=4, inv_ans is band | !narrow_shown
-  3N  "Accepts the invitation"          shows strength>=game     when inv_ans is band | !narrow_shown
-  P   "Declines: not a maximum"         shows strength<=invite   when inv_ans is band | !narrow_shown
+  4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, strength>=game    when partner.H>=4, nt_ans_band | !narrow_shown
+  4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, strength>=game    when partner.S>=4, nt_ans_band | !narrow_shown
+  3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, strength<=invite  when partner.H>=4, nt_ans_band | !narrow_shown
+  3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, strength<=invite  when partner.S>=4, nt_ans_band | !narrow_shown
+  3N  "Accepts the invitation"          shows strength>=game     when nt_ans_band | !narrow_shown
+  P   "Declines: not a maximum"         shows strength<=invite   when nt_ans_band | !narrow_shown
 
 # Responder after a decline in the fit: the invitation was answered.
 # (bba: over 3S responder bids game with the top of the invitation;

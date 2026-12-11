@@ -22,8 +22,15 @@ N KQJ85.AJ84.72.83      | 1NT P 2C P 2D P 3H P 3NT P | P     | no fit: 3NT
 N KQJ85.AJ84.72.83      | 1NT P 2C P 2D P 3H P 4S P  | P     | game in the fit, no slam
 
 # Opener over the invitational 2S.
-S A72.K62.AQ84.K93      | 1NT P 2C P 2D P 2S P      | P     | 16, no ten, flat: a minimum (ruling d, Rick 2026-12-10: 16 by hand quality)
+S A72.K62.AQ84.K93      | 1NT P 2C P 2D P 2S P      | P      | 16, no ten, flat: a minimum (ruling d, Rick 2026-12-10: 16 by hand quality)
 S A72.K62.AQ84.Q93      | 1NT P 2C P 2D P 2S P      | P      | 15, a minimum: pass
 
 # Over 2NT: 2NT-3C-3D, then the same jumps.
 N KJ985.Q984.72.83      | 2NT P 3C P 3D P           | 3H     | four hearts, five spades, game values opposite 20-21
+
+S A72.K62.AQ84.KT9      | 1NT P 2C P 2D P 2S P      | 4S     | 16 with T9 in clubs: a good 16 accepts
+# IMPs, vulnerable: 17 only (ruling d grid, one-nt.notes.md "Hand quality").
+scoring IMP
+vul     All
+S A72.K62.AQ84.KT9      | 1NT P 2C P 2D P 2S P      | P      | a good 16 declines vulnerable at IMPs
+S A72.K62.AQ84.AT9      | 1NT P 2C P 2D P 2S P      | 4S     | 17 accepts
