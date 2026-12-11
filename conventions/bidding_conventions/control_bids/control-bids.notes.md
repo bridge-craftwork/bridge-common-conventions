@@ -307,8 +307,18 @@ The same player's repeat (Rick, 2026-12-10: yes, the same player may
 cue a suit a second time to show second-round control, in addition to
 partner's repeat). A suit I control-bid (an ace, under this style) and
 partner has not, bid again past game under the same ceiling and gate,
-shows the king as well. Only once: the rule needs `maybe
-!shown.has(K,x)`, which my repeat ends. Two .test cases.
+shows second-round control as well. Only once: the rule needs `maybe
+!(shown.has(K,x) | shown.x<=1)`, which my repeat ends. Two .test cases.
+
+Second-round control is the king or a singleton (the coordinator's
+check, 2026-12-10). Partner's repeat (#192) already admitted a singleton
+(`second_round(x) = has(K,x) | x=1`, now `x<=1`); my own repeat (#194)
+was king-only (`shows has(K,x)`, guard `maybe !shown.has(K,x)`), and
+now shows `second_round(x)` too: after an ace, the singleton ace. The
+engine's reading needed nothing: `partner.control(x)` is true for any
+control bid in x. Under the current ceiling a third cue in a suit is
+out of reach anyway (a repeat is a level above the first cue, and the
+first cue is at the four level). A .test case each for the singleton.
 
 The default style stays `first_or_second_round` (Rick plays it): the
 field's default in convention.toml, the modules' param defaults, and
