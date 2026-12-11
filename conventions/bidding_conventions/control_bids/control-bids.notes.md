@@ -303,8 +303,20 @@ control and a second cue in it shows second-round". So:
   default call changed: bid test, compare --limit 50 and the 100,000
   random deals.
 
-Open: whether the same player may cue a suit a second time for
-second-round control (some partnerships do). Not written.
+The same player's repeat (Rick, 2026-12-10: yes, the same player may
+cue a suit a second time to show second-round control, in addition to
+partner's repeat). A suit I control-bid (an ace, under this style) and
+partner has not, bid again past game under the same ceiling and gate,
+shows the king as well. Only once: the rule needs `maybe
+!shown.has(K,x)`, which my repeat ends. Two .test cases.
+
+The default style stays `first_or_second_round` (Rick plays it): the
+field's default in convention.toml, the modules' param defaults, and
+the 21GF cards, which turn control bids on without naming a style.
+
+**No .bbsa key** (Rick, 2026-12-10: he knows of none). BBA's .bbsa has
+only the `Cue bid` switch (`slam.cue_bids.play`), so the style is left
+unmapped in convention-card's bbsa map; a card sets it in its JSON.
 
 ## Sources
 
