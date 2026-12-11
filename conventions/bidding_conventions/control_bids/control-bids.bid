@@ -212,7 +212,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
 # The engine reads what it shows (`partner.control(x)`, rbb #130); the
 # first one, `partner.first_control(x)`, is partner's ace or void.
 
-define second_round(x) = has(K,x) | x=1
+define second_round(x) = has(K,x) | x<=1
 
 when we.trump is suit, asked control(t), (trump is H | trump is S), style is traditional
   cheapest(C)  "Control bid in ♣ again: second-round control"  alert
@@ -252,32 +252,32 @@ when we.trump is suit, asked control(t), (trump is H | trump is S), style is tra
 # under this style) and partner has not, bid again for the king. Once:
 # after it my king is shown (`maybe !shown.has(K,x)` no longer holds).
   cheapest(C)  "Control bid in ♣ again: second-round control as well"  alert
-      when  trump is not C, me.cued(C), !partner.cued(C), maybe !shown.has(K,C), (trump is H, cheapest_rank(C) < 27) | (trump is S, cheapest_rank(C) < 28)
-      shows has(K,C), we.uncontrolled = 0
+      when  trump is not C, me.cued(C), !partner.cued(C), maybe !(shown.has(K,C) | shown.C<=1), (trump is H, cheapest_rank(C) < 27) | (trump is S, cheapest_rank(C) < 28)
+      shows second_round(C), we.uncontrolled = 0
       when  denials_promised
       sets  ask=control(C), ladder=control
       artificial
       prefer 0 - cheapest_rank(C)
       priority 10
   cheapest(D)  "Control bid in ♦ again: second-round control as well"  alert
-      when  trump is not D, me.cued(D), !partner.cued(D), maybe !shown.has(K,D), (trump is H, cheapest_rank(D) < 27) | (trump is S, cheapest_rank(D) < 28)
-      shows has(K,D), we.uncontrolled = 0
+      when  trump is not D, me.cued(D), !partner.cued(D), maybe !(shown.has(K,D) | shown.D<=1), (trump is H, cheapest_rank(D) < 27) | (trump is S, cheapest_rank(D) < 28)
+      shows second_round(D), we.uncontrolled = 0
       when  denials_promised
       sets  ask=control(D), ladder=control
       artificial
       prefer 0 - cheapest_rank(D)
       priority 10
   cheapest(H)  "Control bid in ♥ again: second-round control as well"  alert
-      when  trump is not H, me.cued(H), !partner.cued(H), maybe !shown.has(K,H), (trump is H, cheapest_rank(H) < 27) | (trump is S, cheapest_rank(H) < 28)
-      shows has(K,H), we.uncontrolled = 0
+      when  trump is not H, me.cued(H), !partner.cued(H), maybe !(shown.has(K,H) | shown.H<=1), (trump is H, cheapest_rank(H) < 27) | (trump is S, cheapest_rank(H) < 28)
+      shows second_round(H), we.uncontrolled = 0
       when  denials_promised
       sets  ask=control(H), ladder=control
       artificial
       prefer 0 - cheapest_rank(H)
       priority 10
   cheapest(S)  "Control bid in ♠ again: second-round control as well"  alert
-      when  trump is not S, me.cued(S), !partner.cued(S), maybe !shown.has(K,S), (trump is H, cheapest_rank(S) < 27) | (trump is S, cheapest_rank(S) < 28)
-      shows has(K,S), we.uncontrolled = 0
+      when  trump is not S, me.cued(S), !partner.cued(S), maybe !(shown.has(K,S) | shown.S<=1), (trump is H, cheapest_rank(S) < 27) | (trump is S, cheapest_rank(S) < 28)
+      shows second_round(S), we.uncontrolled = 0
       when  denials_promised
       sets  ask=control(S), ladder=control
       artificial
