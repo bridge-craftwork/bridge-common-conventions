@@ -573,6 +573,13 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 
 - Here (4y, 18+ total points): offset 1 +13.0 on 6 boards (halves +1.0 / +12.0), offset 2 +0.0 on 6 (halves -2.0 / +2.0, differ): no evidence either way, so it stays with the family.
 
+## `overcalls.advance_min` has no .bbsa key (Rick, 2026-12-10)
+
+The advancer's minimum (`overcalls.advance_min`, settings/overcalls.toml,
+default 7) is left unmapped in convention-card's bbsa map: Rick knows of
+no BBA key for it, so a .bbsa import leaves the default and a card sets
+it in its JSON.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
