@@ -599,8 +599,15 @@ after (2x) X (P) 3x (P) | (2x) P (P) X (P) 3x (P) | (2x) X (P) 2N (P) 3C (P) 3x 
 after (2x) 2y (P) | (2x) 3y (P) | (3x) 3y (P) | (3x) 4y (P) | (2x) P (P) 2y (P) | (2x) P (P) 3y (P) | (2x) P (3x) 3y (P) | (2x) P (3x) 4y (P) when y is not x, x is not C
   4{y} "Game: three-card support, 12+"               shows y>=3, hcp+length_points>=12
       when  y is H | y is S
+  # No invitational raise to four of a minor (bba-gap study, 2026-12-11:
+  # the 100k random deals, 130 boards where we raised 3m to 4m and BBA
+  # passed, -107 IMPs on our contract errors; 4m is past 3NT and short
+  # of game). A major's raise to 4M is the game.
   cheapest(y) "Raise: three-card support, {t_invitational_points_min}-{t_raise_support_points_max}"      shows y>=3, hcp+length_points=t_invitational_points_min..t_raise_support_points_max
-  3N  "Game: 12+ with {x} stopped"                   shows hcp+length_points>=12, stop(x), y<=2
+      when  cheapest_rank(y) < 20 | y is H | y is S
+  # 3NT with a fit for partner's minor too (bba-gap study: BBA bid 3NT
+  # over our pass with three-card minor support, 22 boards, -86).
+  3N  "Game: 12+ with {x} stopped"                   shows hcp+length_points>=12, stop(x), y<=2 | y is C | y is D
   P   "Nothing to add"                               priority -10
 
 # The overcaller after their raise and partner's pass: (2x) 2y (3x) P
