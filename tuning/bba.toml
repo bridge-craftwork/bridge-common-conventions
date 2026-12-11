@@ -51,3 +51,119 @@ description = "BBA (EPBot) as probed; for A/B tests against BBA"
 [card]
 "bidding_conventions/stayman:slam_tries" = "bba"              # stayman.bid, was `style is bba` (Rick, 2026-12-08)
 "bidding_conventions/stayman:invite_five_major" = "none"       # stayman.bid, was `style is not bba`; was tuning notrump.stayman.invite_five_major_without_transfers = false
+
+# Fitted counts (hand_quality(<table>), read by one-nt.bid and stayman.bid
+# where notrump.one_nt.responder_values / notrump.stayman.responder_values
+# is fitted_counts). Our fits to BBA's bidding (one-nt.notes.md, "BBA's
+# count"; stayman.notes.md, "BBA's counts after Stayman"), moved here from
+# the engine's Rust (bba_nt_* and bba_stay_*, 2026-12-10). Each row, by
+# shape spades-hearts-diamonds-clubs (`any`: every other shape): the
+# threshold, then weights in hundredths for aces, kings, queens, jacks,
+# tens, a spade and a heart holding of two or fewer cards without A or K,
+# 4-3-3-3, 4-4-3-2, 5-3-3-2, 5-4-2-2, a five-card minor, each doubleton,
+# each singleton, each void. The hand reaches the fit when its weighted
+# count is at least the threshold (hand_quality(t) >= 0).
+
+# BBA's count opposite a 15-17 1NT: invite (2NT) rather than pass, matchpoints; was bba_nt_points >= 8.
+[tuning."valuation.hand_quality.fitted.nt_invite_mp"]
+"2-2-4-5" = [738, 425, 300, 205, 95, 3, -18, -74]
+"2-2-5-4" = [767, 421, 300, 207, 94, -1, -13, -53]
+"2-3-3-5" = [694, 387, 300, 177, 70, 27, -1, 0]
+"2-3-4-4" = [703, 393, 300, 189, 88, 8, -95, 0]
+"2-3-5-3" = [767, 433, 300, 194, 95, 0, -52, 0]
+"3-2-3-5" = [739, 441, 300, 186, 89, 17, 0, -54]
+"3-2-4-4" = [747, 415, 300, 184, 88, 33, 0, -8]
+"3-2-5-3" = [740, 401, 300, 190, 87, 7, 0, -11]
+"3-3-2-5" = [726, 398, 300, 190, 83, 38, 0, 0]
+"3-3-3-4" = [825, 402, 300, 203, 91, 76, 0, 0]
+"3-3-4-3" = [822, 400, 300, 200, 88, 74, 0, 0]
+"3-3-5-2" = [746, 399, 300, 200, 92, 1, 0, 0]
+any = [800, 400, 300, 200, 100, 50]
+
+# BBA's count opposite a 15-17 1NT: game (3NT) rather than invite, matchpoints; was bba_nt_game_points >= 10.
+[tuning."valuation.hand_quality.fitted.nt_game_mp"]
+"2-2-4-5" = [912, 370, 300, 197, 102, 20, -16, -74]
+"2-2-5-4" = [921, 378, 300, 194, 104, 26, -20, -43]
+"2-3-3-5" = [934, 410, 300, 182, 84, 34, -1, 0]
+"2-3-4-4" = [926, 375, 300, 199, 108, 23, -75, 0]
+"2-3-5-3" = [928, 389, 300, 201, 102, 25, -50, 0]
+"3-2-3-5" = [928, 373, 300, 203, 108, 27, 0, -82]
+"3-2-4-4" = [931, 389, 300, 183, 91, 38, 0, -40]
+"3-2-5-3" = [942, 410, 300, 195, 86, 35, 0, -2]
+"3-3-2-5" = [980, 407, 300, 204, 100, 51, 0, 0]
+"3-3-3-4" = [985, 396, 300, 206, 103, 47, 0, 0]
+"3-3-4-3" = [989, 397, 300, 209, 104, 46, 0, 0]
+"3-3-5-2" = [976, 409, 300, 207, 102, 44, 0, 0]
+any = [1000, 400, 300, 200, 100, 50]
+
+# BBA's count opposite a 15-17 1NT: invite rather than pass, IMPs; was bba_nt_imp_points >= 8.
+[tuning."valuation.hand_quality.fitted.nt_invite_imps"]
+"2-2-4-5" = [735, 431, 300, 204, 94, 3, -7, -80]
+"2-2-5-4" = [770, 423, 300, 206, 95, 1, -19, -52]
+"2-3-3-5" = [711, 404, 300, 185, 75, 28, -7, 0]
+"2-3-4-4" = [699, 394, 300, 189, 88, 6, -99, 0]
+"2-3-5-3" = [762, 434, 300, 195, 96, -3, -54, 0]
+"3-2-3-5" = [739, 444, 300, 185, 90, 18, 0, -60]
+"3-2-4-4" = [755, 418, 300, 184, 91, 31, 0, -5]
+"3-2-5-3" = [733, 399, 300, 191, 89, -2, 0, -7]
+"3-3-2-5" = [747, 408, 300, 194, 89, 37, 0, 0]
+"3-3-3-4" = [822, 405, 300, 201, 92, 78, 0, 0]
+"3-3-4-3" = [816, 401, 300, 195, 92, 80, 0, 0]
+"3-3-5-2" = [739, 395, 300, 196, 98, -7, 0, 0]
+any = [800, 400, 300, 200, 100, 50]
+
+# BBA's count opposite a 15-17 1NT: game rather than invite, IMPs; was bba_nt_imp_game_points >= 10.
+[tuning."valuation.hand_quality.fitted.nt_game_imps"]
+"2-2-4-5" = [745, 354, 300, 187, 76, 2, -22, -151]
+"2-2-5-4" = [747, 354, 300, 180, 83, 2, -33, -117]
+"2-3-3-5" = [814, 423, 300, 176, 88, 27, -63, 0]
+"2-3-4-4" = [778, 349, 300, 192, 98, 10, -149, 0]
+"2-3-5-3" = [819, 391, 300, 200, 100, 10, -125, 0]
+"3-2-3-5" = [767, 365, 300, 194, 89, 11, 0, -165]
+"3-2-4-4" = [789, 378, 300, 174, 86, 27, 0, -91]
+"3-2-5-3" = [810, 414, 300, 179, 90, 28, 0, -64]
+"3-3-2-5" = [862, 408, 300, 200, 93, 28, 0, 0]
+"3-3-3-4" = [980, 399, 300, 206, 108, 66, 0, 0]
+"3-3-4-3" = [983, 397, 300, 208, 110, 63, 0, 0]
+"3-3-5-2" = [869, 411, 300, 202, 96, 29, 0, 0]
+any = [1000, 400, 300, 200, 100, 50]
+
+# BBA's count after Stayman, no major fit: 3NT rather than 2NT, matchpoints; was bba_stay_nt_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_nt_mp"]
+any = [942, 394, 300, 195, 87, 31, -170, -18, -1, 4, 0, -3, 87, -3, -13, 11]
+
+# BBA's count after Stayman, no major fit: 3NT rather than 2NT, IMPs; was bba_stay_nt_imp_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_nt_imps"]
+any = [699, 393, 300, 195, 87, 35, -220, -31, -213, -82, 0, 0, 71, -82, -169, -213]
+
+# BBA's count after Stayman, heart fit: invite rather than pass, matchpoints; was bba_stay_raise_points >= 8.
+[tuning."valuation.hand_quality.fitted.stay_raise_h_mp"]
+any = [723, 395, 300, 194, 81, -1, -2, 0, -149, -19, 0, 14, -1, 9, 76, 75]
+
+# BBA's count after Stayman, heart fit: invite rather than pass, IMPs; was bba_stay_raise_imp_points >= 8.
+[tuning."valuation.hand_quality.fitted.stay_raise_h_imps"]
+any = [734, 413, 300, 201, 93, 1, -6, 0, -126, -15, 0, 12, 2, 9, 68, 55]
+
+# BBA's count after Stayman, heart fit: game rather than invite, matchpoints; was bba_stay_game_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_game_h_mp"]
+any = [862, 396, 300, 192, 67, 3, 13, 0, -167, -57, 0, 20, -4, -17, 25, 179]
+
+# BBA's count after Stayman, heart fit: game rather than invite, IMPs; was bba_stay_game_imp_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_game_h_imps"]
+any = [639, 420, 300, 193, 71, 9, 28, 0, -339, -137, 0, 14, 4, -110, -144, -5]
+
+# BBA's count after Stayman, spade fit: invite rather than pass, matchpoints; was bba_stay_sraise_points >= 8.
+[tuning."valuation.hand_quality.fitted.stay_raise_s_mp"]
+any = [738, 404, 300, 196, 87, 1, 0, -34, -134, 3, 0, 1, 19, 4, 45, 83]
+
+# BBA's count after Stayman, spade fit: invite rather than pass, IMPs; was bba_stay_sraise_imp_points >= 8.
+[tuning."valuation.hand_quality.fitted.stay_raise_s_imps"]
+any = [715, 407, 300, 199, 101, 4, 0, -44, -86, -11, 0, 5, 17, -1, 9, 83]
+
+# BBA's count after Stayman, spade fit: game rather than invite, matchpoints; was bba_stay_sgame_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_game_s_mp"]
+any = [874, 412, 300, 194, 67, 2, 0, -21, -116, -36, 0, 9, 14, -17, -3, 129]
+
+# BBA's count after Stayman, spade fit: game rather than invite, IMPs; was bba_stay_sgame_imp_points >= 10.
+[tuning."valuation.hand_quality.fitted.stay_game_s_imps"]
+any = [660, 432, 300, 200, 75, 4, 0, -14, -273, -112, 0, 4, 27, -104, -177, -42]

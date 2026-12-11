@@ -237,11 +237,11 @@ after nt1 when !they.bid | systems_on
       when  resp_values is fitted_counts
       sets  ask=quant
   3N  "To play: {game} total points"
-      shows H<=4, S<=4, bba_nt_game_points>=10, strength<=game
+      shows H<=4, S<=4, hand_quality(nt_game_mp)>=0, strength<=game
       when  matchpoints
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
   3N  "To play: game values"
-      shows H<=4, S<=4, bba_nt_imp_game_points>=10, strength<=game
+      shows H<=4, S<=4, hand_quality(nt_game_imps)>=0, strength<=game
       when  imps
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
   # Opposite a 1NT that is not 15-17 (Precision, our 1NT overcall), the
@@ -269,26 +269,27 @@ after nt1 when !they.bid | systems_on
       shows (strength=signoff, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp, top)<=invite) | (shape 4333, strength(hcp, hcp, top)>=game, hcp<=25-partner.hcp.max, !has(T,S), !has(T,H), !has(T,D), !has(T,C))
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
       priority -10
-  # At matchpoints BBA's lines between pass, 2NT and 3NT are its own
-  # counts (bba_nt_points, bba_nt_game_points: one-nt.notes.md, "BBA's
-  # count"): shape-dependent weights, a ten worth 0-0.9, a doubleton major
-  # without A or K charged. Calibrated opposite 15-17.
+  # BBA's lines between pass, 2NT and 3NT are its own counts, fitted
+  # tables the bba profile supplies (hand_quality(nt_invite_mp) and the
+  # rest, tuning/bba.toml; one-nt.notes.md, "BBA's count"): shape-dependent
+  # weights, a ten worth 0-0.9, a doubleton major without A or K charged.
+  # Calibrated opposite 15-17.
   2N  "Invitational: {invite} total points"
-      shows H<=4, S<=4, C<=5, D<=5, bba_nt_points>=8, bba_nt_game_points<=9, strength(points, hcp, top)>=game
+      shows H<=4, S<=4, C<=5, D<=5, hand_quality(nt_invite_mp)>=0, hand_quality(nt_game_mp)<0, strength(points, hcp, top)>=game
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
       sets  ask=nt_invite
   2N  "Invitational"
-      shows H<=4, S<=4, C<=5, D<=5, bba_nt_imp_points>=8, bba_nt_imp_game_points<=9, points>=24-partner.hcp.max
+      shows H<=4, S<=4, C<=5, D<=5, hand_quality(nt_invite_imps)>=0, hand_quality(nt_game_imps)<0, points>=24-partner.hcp.max
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), imps
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
       sets  ask=nt_invite
   P   "No game interest"
-      shows bba_nt_points<=7
+      shows hand_quality(nt_invite_mp)<0
       when  matchpoints, resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
       priority -10
   P   "No game interest"
-      shows bba_nt_imp_points<=7
+      shows hand_quality(nt_invite_imps)<0
       when  imps, resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
       priority -10
 
