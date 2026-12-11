@@ -992,6 +992,19 @@ So responder's floor is good_eight at IMPs and band at MP; opener's
 answer is maximum (17 or a good 16) except vulnerable at IMPs, where
 it is 17. `good_hand` cuts: MP 33, IMPs 33 / -8.
 
+**Adoption** (2026-12-11, rd-pack 1948539 against bottom-review, one
+binary, `--rules-at`; the actor's p-weighted contract errors):
+- bid test: 4127 of 4127 pass.
+- `compare --limit 50`: -3.6 (halves -43.7 / +40.1).
+- MP 100k o1: +19.3 (-33.3 / +52.6). o2: +105.3 (+8.9 / +96.4).
+- IMP 100k i1: +70.8 (+57.2 / +13.6). i2: +529.0 (+234.1 / +294.9).
+- Ruling-d sites, by the actor's scoring: MP +36.2 / -30.8; IMP not
+  vulnerable +59.2 / +170.1; IMP vulnerable +139.5 / +223.9.
+- BEN, 10k Pavlicek from 5000000, paired against bottom-review: +16
+  IMPs, +0.002 a board [-0.012, +0.015], 131 boards change (halves +16 /
+  0). match.py --paired and the boards.jsonl means agree.
+- Not worse anywhere, and clearly better at IMPs: adopted.
+
 Open questions for Rick:
 - one-nt.test 125 reversed his 2026-12-06 line ("invitations
   unchanged") for a 7-count with two tens, vulnerable at IMPs: the grid
