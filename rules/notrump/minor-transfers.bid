@@ -200,12 +200,12 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M
       priority -5
 after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is two_s_three_c
   cheapest(H)  "Accepts the slam try: control in ♥"
-      shows trump>=3, hcp>=16 | (hcp>=15, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(H)
+      shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(H)
       sets  ask=control(H), ladder=control
       artificial
       priority 2
   cheapest(S)  "Accepts the slam try: control in ♠"
-      shows trump>=3, hcp>=16 | (hcp>=15, has(A,trump) | has(K,trump) | has(Q,trump)), controlled(S)
+      shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(S)
       sets  ask=control(S), ladder=control
       artificial
       priority 2

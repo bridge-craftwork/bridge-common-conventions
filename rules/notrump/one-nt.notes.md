@@ -849,12 +849,95 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 8 BBA counts (`bba_*`): BBA's own fitted valuation, which the band does not express.
 - 2 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+## Hand quality: the 16 of 15-17 (Rick, 2026-12-10, ruling d)
+
+Rick: facing an invitation after 1NT 15-17, decline with 15, accept
+with 17, and use judgment with 16: length points, the quality of the
+intermediates (tens and nines), aces and kings against queens and
+jacks. That judgment lives in one engine primitive, not in literals at
+each site:
+
+- `hand_quality`: what a hand is worth beyond its HCP, in hundredths of
+  a point. `good_hand`: the quality at or above a cut for the scoring and
+  the bidder's vulnerability (rbb #128).
+- `maximum` / `minimum` in a three-point range: the top point, or the
+  middle point when `good_hand`; the bottom point, or the middle point
+  when not. Partner reads them as 16-17 and 15-16.
+- The weights and cuts are tuning values (`valuation.hand_quality.*`,
+  `valuation.good_hand.*` in tuning/common.toml).
+
+**The double-dummy fit** (bcc-worktrees/hq-study). 60,000 dealer3
+deals, seed 1210: a balanced 15-17 opener facing a balanced 8-9 with no
+four-card major. Linear probability of 3NT by the opener making at DD.
+- P(3NT) by HCP: 15 0.292, 16 0.466, 17 0.645, the halves within 0.006
+  of each other; so one HCP is worth about 0.177.
+- Honours in HCP units, 95% jackknife intervals: A 4.08 [4.06, 4.10],
+  K 2.91 [2.89, 2.93], Q 1.93 [1.91, 1.95], J 1.08 [1.06, 1.11].
+- The other terms: a ten in a suit with an honour or four cards +0.37
+  [0.34, 0.40]; a nine +0.18 [0.15, 0.21]; a card beyond four +0.25
+  [0.19, 0.31]; an unguarded honour (a singleton K/Q/J, Qx, QJ, Jx)
+  -0.36 [-0.43, -0.29].
+- The cuts are where a 16's P(3NT) crosses the game break-even: 60 at
+  matchpoints (50%), 32 at IMPs not vulnerable (45%), -11 vulnerable
+  (37.5%). Within 16 HCP, P(3NT) by quality runs from 0.30 (q -0.5) to
+  0.69 (q +1.5): a good 16 is a poor 17.
+
+**The P2 sites** read `maximum` / `minimum` / `!maximum` instead of
+`hcp>=16`, `hcp<=15`, `shown.hcp.max-1` and the like. The changed sites:
+- here: the answer to the invitation (`nt_invite`, which read the band
+  `strength>=game`) and the natural 3m slam try (6m with a maximum);
+- nt-interference (the five accept/decline pairs), over-3nt (the 4NT
+  answer), super-accept and superaccept-doubleton (our maximums; the
+  Brill card's doubleton bids keep Brill's 16+);
+- minor-transfers (accepting the slam try), lebensohl (the invitation);
+- stayman (minimum / cooperating, the spades invitation, the raise in
+  the fit), jacoby-transfers (5M, the quantitative 4NT), texas (the
+  2-under super-accept).
+
+The bba profile keeps BBA's own answers: `notrump.one_nt.invite_answer
+= band` and `notrump.stayman.fit_invite_answer = points` in
+tuning/bba.toml.
+
+.test expectations changed where the ruling intends it: jacoby-transfers
+109, smolen 25 and nt-interference 115 (a poor 16 now declines), one-nt
+52 (a good 16 is a maximum). Two cases added here (a good and a poor 16
+after Stayman).
+
+Measured 2026-12-10 (base 53732c0, one binary, the p-weighted contract
+errors of the side that made the first differing call):
+- The first cut read `maximum` in the nt_invite answer after any 2NT
+  invitation, a suit opener's included (range 11-21: the top two
+  points). It lost -1,370 / -1,196 on the two 100k sets. It is now
+  guarded (`narrow_shown`: three points or narrower), the band otherwise.
+- Guarded: MP offset 1 -123.7 (halves -132.2 / +8.5), offset 2 +113.8
+  (+78.3 / +35.5); IMP rescorings i1 -90.2 (-61.4 / -28.8), i2 +156.8
+  (+78.2 / +78.5); BEN +0.001 a board [-0.008, +0.010], 38 boards. Mixed
+  by deal set, not adopted as it stands.
+- The ruling-d sites alone, by scoring: MP -42.5 / -18.9; IMP non-vul
+  -41.6 / +33.1; IMP vul +34.2 / +66.1. Accepting more 16s pays
+  vulnerable; the non-vul and MP cuts take too many.
+- Next (Rick 2026-12-10): tune responder's invite cut and opener's
+  accept cut together, as a grid, by scoring.
+
+**The refit** (Rick 2026-12-10, adopted for a values-only follow-up). On
+expert play (bridge_deals_db, a 15-17 balanced 1NT opener declaring
+3NT, partner 8-10: 18,874 boards), honours come out at 4-3-2-1. The
+other terms there: tens +0.31, nines +0.13, and length counting only in
+a suit with two of A, K, Q (+0.54). Rick asked for the A/B of the
+unguarded penalty at 0 against -0.36, because the expert boards are
+selected by expert judgment.
+
 ## Sources
 
 - **The system:** a 15-17 1NT opening and natural responses (2NT
   invites, 3NT, quantitative 4NT, 6NT), as BBA plays them on 21GF-DEFAULT
   and Basic-Bridge. The point bands are standard practice, not yet cited
   to a book or article.
+- **Ruling d** (Rick 2026-12-10): 15 declines, 17 accepts, 16 by hand
+  quality (length, tens and nines, aces and kings against queens and
+  jacks); weights from the DD study above (bcc-worktrees/hq-study,
+  nt-invite.dlr, fit3.py) and the expert-play refit (bridge_deals_db,
+  internal only).
 - **Rick's rulings:** "we do not model BBA's finer valuation: the aim is
   defensible bids" (2026-09-21); responder counts length points and the
   NT opener usually does not (2026-09-23); the 6NT jump with 17 (32
