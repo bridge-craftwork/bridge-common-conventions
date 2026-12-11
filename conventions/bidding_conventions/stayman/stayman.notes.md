@@ -732,6 +732,21 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 27 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 6 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Ruling d: the invitation and its answers (Rick 2026-12-10)
+
+Stayman shares the 1NT invitation's floor and answer (one-nt.notes.md,
+"Hand quality", for the grid):
+- Stayman's invitational ask reads `stay_invites`, which applies the
+  floor (`notrump.one_nt.invite_floor.<scoring>`; band leaves it as it
+  was). At IMPs the floor is good_eight: an 8 that is not good passes
+  1NT rather than start Stayman.
+- Opener's answers to the raise in the fit (`fit_invite`) and to the
+  5-4 invitation (`spades_invite`) read `nt_accepts`: 17, or a good 16
+  (17 only, vulnerable at IMPs). Under the band answer they keep the old
+  rules (the BBA count, and the top two points).
+- The minimum / cooperating answers to the slam tries read `minimum`,
+  the hand-quality middle point.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
@@ -789,3 +804,5 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - **Rick's ruling (2026-11-28):** the notrump opener does not ask for
   keycards; he may control-bid.
 - Rebalance step 1 measurement (2026-12-02): 100k random deals, pack branch `rebal-declarer` variants cf6a1a5 and c5a7895; runs in bcc-worktrees/rebal-declarer-runs/.
+- Ruling d (Rick 2026-12-10): the invitation's floor and its answer by
+  hand quality, tuned as a pair by scoring (one-nt.notes.md, "Hand quality").

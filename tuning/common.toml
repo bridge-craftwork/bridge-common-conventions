@@ -23,9 +23,9 @@
 # Hand quality (Rick 2026-12-10, ruling d), in hundredths of a point: what a
 # hand is worth beyond its HCP (`hand_quality`), and `good_hand`, which
 # decides the middle point of a three-point range for `maximum` / `minimum`
-# (a good 16 of 15-17 accepts an invitation). The values are the
-# double-dummy fit: a balanced 15-17 making 3NT opposite a balanced 8-9,
-# 60,000 dealer3 deals, both halves agreeing (one-nt.notes.md, "Hand quality").
+# (a good 16 of 15-17 accepts an invitation). The weights are the
+# expert-play refit (Rick 2026-12-10), the cuts the invite x accept grid
+# by scoring (one-nt.notes.md, "Hand quality").
 "hand_quality.ace" = { value = 0, min = -100, max = 100, kind = "judgment", desc = "Engine: an ace's worth beyond 4 HCP, hundredths of a point" }
 "hand_quality.king" = { value = 0, min = -100, max = 100, kind = "judgment", desc = "Engine: a king's worth beyond 3 HCP, hundredths" }
 "hand_quality.queen" = { value = 0, min = -100, max = 100, kind = "judgment", desc = "Engine: a queen's worth beyond 2 HCP, hundredths" }
@@ -35,7 +35,7 @@
 "hand_quality.length" = { value = 0, min = 0, max = 100, kind = "judgment", desc = "Engine: a card beyond four in a suit, hundredths" }
 "hand_quality.length_honours" = { value = 40, min = 0, max = 100, kind = "judgment", desc = "Engine: more for a card beyond four in a suit with two of A, K, Q, hundredths" }
 "hand_quality.unguarded" = { value = 0, min = -100, max = 0, kind = "judgment", desc = "Engine: an unguarded honour (a singleton K, Q or J; Qx, QJ, Jx), hundredths" }
-"good_hand.mp" = { value = 33, min = -200, max = 200, kind = "judgment", desc = "Engine: good_hand from this hand quality, matchpoints (a 16 opposite 8-9 makes 3NT half the time)" }
+"good_hand.mp" = { value = 33, min = -200, max = 200, kind = "judgment", desc = "Engine: good_hand from this hand quality, matchpoints (the invite x accept grid, ruling d: 60, the DD break-even, lost at MP)" }
 "good_hand.imps_nonvul" = { value = 33, min = -200, max = 200, kind = "judgment", desc = "Engine: good_hand from this hand quality, IMPs not vulnerable (break-even 45%)" }
 "good_hand.imps_vul" = { value = -8, min = -200, max = 200, kind = "judgment", desc = "Engine: good_hand from this hand quality, IMPs vulnerable (break-even 37.5%)" }
 
