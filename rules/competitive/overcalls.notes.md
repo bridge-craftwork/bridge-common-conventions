@@ -592,6 +592,14 @@ the change): two boards change from this cut, both gains: 1C 1N 2S
 without; first quoted as +17, the first board miscounted as +11).
 Adopted.
 
+**At IMPs** (Rick 2026-12-10: is the cut scoring-dependent, as the
+vulnerable game at 24 is?). On the same deals scored as IMPs
+(floor-runs/imp, i1/i2), the same 17 boards change on each set, and
+25 against 24 scores exactly as before: +21.6 (+4.1 / +17.4) and +18.7
+(+13.9 / +4.8). The rule does not read the scoring and the yardstick is
+IMPs either way, so 24 does not win at IMPs. The cut stays 25 at both
+scorings; it is not scoring-dependent.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
