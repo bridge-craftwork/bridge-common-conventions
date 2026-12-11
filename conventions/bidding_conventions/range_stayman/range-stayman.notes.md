@@ -46,12 +46,38 @@ because 2NT is a transfer, and the hand passes ("No rule applies"). A
 self A/B of Range Stayman on that card therefore measures the ask
 against a hole, not against an invitation.
 
-## Self A/B
+## Self A/B (2026-12-11)
 
-To come: with the invite × accept pair the grid picks for each scoring
-(one-nt.notes.md, "Hand quality"), on 21GF-DEFAULT with
-`minor_suit_transfers:style=two_nt_three_c`, the ask on against off
-(`compare --ns-set`).
+The A/B was run with ruling d's pair for each scoring (MP: band floor,
+17 or a good 16 at good_hand 33; IMPs not vulnerable: good_eight, 17 or
+a good 16; vulnerable: good_eight, 17). The deals are the four 1NT
+slices of the 100k sets (about 13.5k boards each, MP o1/o2, IMP i1/i2).
+NS plays 21GF-DEFAULT with the card changes below and EW the GIB card.
+The figure is NS's p-weighted contract errors (errors_diff). Rules
+5adeaa5, one binary.
+
+| NS card | MP | IMP not vul | IMP vul |
+|---|---|---|---|
+| no minor transfers: the ask against the natural 2NT | 0.0 (551 boards change) | 0.0 (164) | 0.0 (70) |
+| two_nt_three_c: the ask against no invitation (the hole) | -194.9 (o1 -82.9 / o2 -112.0) | -2.0 (+29.6 / -31.5) | -3.2 |
+| two_nt_three_c with the ask against the card as it is (two_s_three_c, natural 2NT) | -116.4 (-61.1 / -55.2) | -112.5 (-70.2 / -42.3) | -22.5 |
+
+- **The ask itself is neutral.** Against the natural 2NT it changes the
+  auction on 551 MP boards and no contract: 1NT-2♠-2NT passed plays
+  where 1NT-2NT-pass does, and 3♣-3NT where 2NT-3NT does. Double dummy
+  cannot see what it gains, which is that the defenders do not learn
+  responder's hand and opener can show a maximum below 3NT.
+- **Against the hole** it loses at MP. On two_nt_three_c without the
+  ask, the balanced invitation has no call and passes 1NT. At
+  matchpoints passing beats inviting, as the ruling-d grid found for the
+  invitation floor; at IMPs the two are even.
+- **Against today's 21GF-DEFAULT** the loss comes from the minor-suit
+  transfer style (two_nt_three_c against two_s_three_c, both on), not
+  from the ask.
+- Verdict: no gain and no loss of its own, as double dummy can measure
+  it. The module is for cards that play it, and it stays off by
+  default. No PBS `.bbsa` key turns it on, so the stock cards and the
+  corpus are unchanged.
 
 ## Sources
 
