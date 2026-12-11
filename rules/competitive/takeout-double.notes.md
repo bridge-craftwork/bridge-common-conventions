@@ -593,6 +593,68 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 
 - Here (the six-card major after doubling): no board changed on either set.
 
+## The advances surveyed (Rick, 2026-12-11)
+
+Rick 2026-12-11: use partner's explanations when an event provides them (partnerMeanings=true); the dailies likely don't (rusty-seat-service docs/seat-api.txt §3), so our own card still needs standard meanings.
+
+Brill daily 2026-12-10, IMP strongest-hand, board 4 (all vul): `P P 1♣
+X P 3♠ P P P`, South A63.AKJ9852.Q5.K, North QJT54.Q63.JT3.AT. Brill's
+3♠ meant "5+ spades, 12-14 spade points"; we read it by
+total-tricks.bid's three-level compete as 5-6 HCP with six (the Law
+firing on an uncontested advance), and South passed a cold game (NS make
+eleven tricks; par 5NT=; 28 of 30 tables bid game; about 11 IMPs). Rick
+widened the fix to every advance of a one-level takeout double: after
+1♣/1♦/1♥/1♠ X P, a simple suit, a jump, a double jump, the cue bid and
+1NT/2NT/3NT, by an unpassed and a passed hand.
+
+What each source shows (HCP unless "tp", total points; lengths are
+minimums; BBA from `rbb grid` on 21GF-DEFAULT, 21GF-GIB and Brill, 500
+random hands a position, the call BBA chose and its `bba_alert`; Brill
+from `/explain` on the local container; experts from the expert-deal
+database, 1x X P call, quartiles of HCP):
+
+| Call | Ours (now) | BBA | Brill | Experts |
+|---|---|---|---|---|
+| simple suit | 0-8 tp, 4+ | 0-9 tp, 4+ | 0-8/9, 4+ (minor over a major 3+) | - |
+| jump | 9-11 tp, 4+ | 8-11 (unpassed 8-12) tp, 4 | 9-11 (read 7-11), 4+ | 8-10, 4-5 cards, n = 3,231 |
+| 2♦ over 1♣ | 9-11 tp, 4+ (new; no rule before) | rare | 9-12, 4+ | 170 hands, 8-10, five or more |
+| double jump, major | invitational, 9-11 tp, 5+ (new, chosen) | 9-11 tp, 5 | 5+, 10-12 (12-14 suit points) | 1m X P 3M: 261 hands, 238 five+, 163 at 9-11; passed 102 of 144 at 9-11. 1♥ X P 3♠: 75, 55 five+, 7-10 |
+| 3♦ over 1♣ | invitational, 6+, 7-10 (Brill card 11-14), described | not made | 6+, 11-14 | 37 hands, six, 7-12 |
+| 4M, no cue | to play, 5+, 7+ (Brill card 12+), described | passed 9-11 tp with five; unpassed 9-17 tp, six, 7-9 | 12+ (six over a minor) | 5-6 cards, median 10-11 (passed 8-10), n = 560 |
+| cue, unpassed | 12+ tp, game force | 10+ tp, 11-15 | 11+ / 12+ over a major | 11-13, n = 890 |
+| cue, passed | 12+ tp, forcing one round (new) | never | 11 | 9-11, n = 630 |
+| 1NT | 7-10, balanced, a stopper | 6-10 | 7-10 (5-10 over a major) | 7-10 |
+| 2NT | 11-12 tp, a stopper | 11-12 | 11-12 | 10-12 |
+| 3NT | 12+, a stopper | 13-19 tp (passed 11) | 13/14+ | 12-15 |
+
+Chosen from the table for the default card:
+- The double jump in a major is invitational, five or more, the jump's
+  9-11 total points, and our advancer makes it with five (BBA does, and
+  the single jump then keeps four, as BBA's). The experts jump once with
+  five about three times as often as twice; BBA and Brill agree on the
+  double jump, so it is chosen. The doubler answers it as any
+  invitation in a major (`ask=invite(M)`): b4's South now bids 4♠.
+- 2♦ over 1♣ was missing: the jump's ladder with diamonds.
+- 3♦ over 1♣ and game in a major are read (described only): the
+  meanings above, not the Law's 5-6 HCP. Our advancer does not make
+  them yet; the boundaries are for simulation later.
+- The Law's compete no longer reads the advance of a takeout double
+  at the three level, nor game in a major there (total-tricks.bid);
+  four of a minor keeps it (BBA bids five, Brill only infers it, the
+  experts have too few).
+- A passed hand's cue bid forces one round, not to game.
+- The NT advances and the simple suits already matched.
+
+The Brill card follows Brill (Rick 2026-11-28): the same rules, with
+Brill's ranges where they differ by more than a point (tuning/brill.toml:
+3♦ over 1♣ 11-14, game in a major 12+). The jumps and double jumps are
+within a point of Brill's and stay (one-point ranges, Rick 2026-11-28).
+
+Open: whether the default advancer should make 3♦ over 1♣ and 4M; the
+passed hand's 3NT (12+ cannot happen; experts 10-11, rare); four of a
+minor; b4's North chose 2NT over 2♠ before (five spades and a club
+stopper), now 3♠.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -631,3 +693,4 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 - The doubler's raise of the free bid (2026-12-07): Rick's ruling that day; sized to our free-bid ranges; measured on 100,000 random deals, the 342 scenarios and the BEN match. The invitational ranges are standard practice, not yet cited.
 - The doubler at the top (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 IMP-strong b1 and b4). The ladder: BridgeBum, "Takeout Double" (bridgebum.com/takeout_double.php, fetched 2026-12-08: single raise 16-18, jump raise 19-21, 4+ support, not forcing); Mike Lawrence's bidding quiz, ACBL, 2020-04-02 (acbl.org/?p=19145: about 17 raises once, the jump raise needs 18-19 support points). The second double after their raise, extra values and still takeout: Wikipedia, "Takeout double" (repeated takeout doubles), and Larry Cohen, "Double and Bid" (larryco.com: doubling and then bidding shows 18+). Where we differ: total points rather than support points for the raise (the old ladder's measure); the second double allows three of their suit.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- The advances surveyed (2026-12-11): Rick's ruling that day (standard meanings on our own card for every advance); Rick 2026-12-11: use partner's explanations when an event provides them (partnerMeanings=true); the dailies likely don't (rusty-seat-service docs/seat-api.txt §3), so our own card still needs standard meanings. Brill daily 2026-12-10, IMP strongest-hand, board 4. BBA: rusty-bidding-bot `probes/adv-x/` (24 grid specs, `gen.sh`, `tally.py`, and the tallies). Brill: `/explain` on the local container (localhost:5200), `probes/adv-x/brill_explain.py`. Experts: the expert-deal database (bridge_deals_db, internal measurement; counts only, no deals). Rick 2026-11-28: the Brill card follows Brill; one-point range differences stay.

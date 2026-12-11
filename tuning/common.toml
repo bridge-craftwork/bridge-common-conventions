@@ -586,8 +586,8 @@
 "support_doubles.stopper_invitational.total_points_min" = { value = 11, kind = "agreement", desc = "1N: Four {M}, 6-10 balanced with a stopper in {z}" }
 "takeout.direct.takeout_limit_raise.hcp_min" = { value = 16, kind = "agreement", desc = "X: Takeout of their limit raise: the other major, the minors, 13+ HCP" }
 "takeout.direct.takeout_raise_short.hcp_min" = { value = 13, kind = "agreement", desc = "X: Takeout of their raise: short in {x}, the unbid suits, 13+ HCP" }
-"takeout.direct.takeout_unbid_suits.points_min" = { value = 12, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 18+" }
-"takeout.direct.takeout_unbid_suits_13.points_min" = { value = 13, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any 18+" }
+"takeout.direct.takeout_unbid_suits.points_min" = { value = 12, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any shape above 16 HCP" }
+"takeout.direct.takeout_unbid_suits_13.points_min" = { value = 13, kind = "agreement", desc = "X: Takeout: the unbid suits and 12+, or any shape above 16 HCP" }
 "takeout.free_bid_raise.points_min" = { value = 15, kind = "agreement", desc = "cheapest(z): the doubler raises advancer's free major, four trumps, 15-17 total points, invitational" }
 "takeout.free_bid_raise.points_max" = { value = 17, kind = "agreement", desc = "cheapest(z): the doubler's invitational raise of the free bid up to; 4z from one more" }
 "takeout.free_bid_raise.accept_points_min" = { value = 9, kind = "agreement", desc = "4z: advancer accepts the raise of his one-level-response free bid (6-11) from" }
@@ -605,6 +605,9 @@
 "takeout.second_call.band_16.hcp_min" = { value = 16, kind = "agreement", desc = "cheapest(S): 16+ and five spades" }
 "takeout.second_call.band_17.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(D): 16+ and six diamonds, or 17+ and five" }
 "takeout.second_call.band_20.points_min" = { value = 20, kind = "agreement", desc = "cheapest(S): 20+ total points and five, or 18+ and six spades" }
+"takeout.second_call.double_jump_minor.hcp_min" = { value = 7, kind = "agreement", desc = "3D over 1C X P: invitational, six or more diamonds, 7-10 HCP (experts; Rick 2026-12-11)" }
+"takeout.second_call.double_jump_minor.hcp_max" = { value = 10, kind = "agreement", desc = "3D over 1C X P: invitational, six or more diamonds, 7-10 HCP" }
+"takeout.second_call.game_jump.hcp_min" = { value = 7, kind = "agreement", desc = "4M over (1x) X P: to play, five or more, 7+ HCP (BBA, experts; Rick 2026-12-11)" }
 "takeout.second_call.band_9.points_min" = { value = 9, kind = "agreement", desc = "1H: 0-8 total points, four or more hearts" }
 "takeout.second_call.cue_bid_asks.points_min" = { value = 12, kind = "agreement", desc = "2H: 9-11 total points, four or more hearts" }
 "takeout.second_call.free_bid.points_min" = { value = 6, kind = "agreement", desc = "1S: Free bid: 6+ total points, four or more spades" }

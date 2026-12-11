@@ -411,6 +411,17 @@ Measured (rbb 374ba1b, one binary; base bottom-review ca69937):
 - BEN, 10,000 Pavlicek boards: no board changes (-1.168 IMPs a board,
   as the base). Adopted.
 
+## Not on the advance of a takeout double (2026-12-11)
+
+The three-level competes, and the four-level one in a major, no longer
+apply when partner's last call is a double and RHO passed: (1x) X (P)
+3M is not competition, and the Law read Brill's invitational double jump
+as 5-6 HCP with six (Brill daily 2026-12-10, IMP strongest-hand, board 4:
+P P 1♣ X P 3♠, the doubler passed a cold game). Those calls are
+takeout-double.bid's now (its notes, "The advances surveyed"; Rick
+2026-12-11: standard meanings for every advance). Four of a minor keeps
+the Law's reading. The two level already needed `they_compete`.
+
 ## Sources
 
 - **The principle:** the Law of Total Tricks (LoTT), compete to the level
@@ -450,3 +461,4 @@ now reads `game_points-1` (the g24 follow-up the coordinator listed): the
 same where game is 25 (matchpoints, IMPs not vulnerable); at IMPs
 vulnerable, where game is 24, the cap falls to 23. Measured in the PR
 (tuning-14-g24-literals).
+- Brill daily 2026-12-10, IMP strongest-hand, board 4, and Rick's ruling of 2026-12-11 (standard advances on our own card): the advance of a takeout double is takeout-double.bid's (section above).

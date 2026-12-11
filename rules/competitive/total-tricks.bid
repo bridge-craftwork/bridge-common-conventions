@@ -117,6 +117,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       shows lott_trumps(x) = 9
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
+      when  !(partner.last=X, rho.last=P)          # not the advance of a takeout double (Brill daily 2026-12-10 b4)
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
@@ -130,6 +131,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15   # two of the suit gone: 3C is 15
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
+      when  !(partner.last=X, rho.last=P)
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
@@ -137,6 +139,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       shows lott_trumps(x) >= 10
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
+      when  !(partner.last=X, rho.last=P, x is H | x is S)   # game in a major over the double is takeout-double.bid's
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4

@@ -64,6 +64,9 @@ module takeout-double "Takeout doubles"
   param  t_takeout_raise_short_hcp_min = tuning.doubles.takeout.direct.takeout_raise_short.hcp_min   # 13
   param  t_takeout_unbid_suits_13_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits_13.points_min   # 13
   param  t_takeout_unbid_suits_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits.points_min   # 12
+  param  t_dj_minor_hcp_min = tuning.doubles.takeout.second_call.double_jump_minor.hcp_min   # 7 (Brill 11)
+  param  t_dj_minor_hcp_max = tuning.doubles.takeout.second_call.double_jump_minor.hcp_max   # 10 (Brill 14)
+  param  t_game_jump_hcp_min = tuning.doubles.takeout.second_call.game_jump.hcp_min   # 7 (Brill 12)
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
 # ── The double ───────────────────────────────────────────────────────
@@ -78,7 +81,7 @@ module takeout-double "Takeout doubles"
 define both_majors_over_minor(x) = x is C | x is D, S>=4, H>=4, x<=3
 
 after (1x)
-  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any 18+"
+  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any shape above {oc_max} HCP"
       shows hcp+length_points>=t_takeout_unbid_suits_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1 | both_majors_over_minor(x)
       # A queen or jack, alone, in a doubleton of their suit is marked
@@ -97,8 +100,11 @@ after (1x)
 # bidding again. Never chosen (`bare(C), !bare(C)` holds for no hand and
 # a reader cannot judge it), it outranks the double above, so the call is
 # read by it alone (docs/LANGUAGE.md section 8; rkcb-1430.bid's idiom).
+# Its text names the power double, which the shape does not (Brill daily
+# 2026-12-10 IMP-strong b4: 1C X with A63.AKJ9852.Q5.K was explained to
+# Brill as "3-4 spades, 3-4 hearts" alone).
 after (1x)
-  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+"
+  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or a power double above {oc_max} HCP that bids again"
       shows hcp+length_points>=t_takeout_unbid_suits_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | both_majors_over_minor(x)
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
@@ -135,6 +141,8 @@ after (1x) X (P)
       when  x is not H, x is not S
   2S  "{t_band_9_points_min}-11 total points, four or more spades"   shows S>=4, S>H | x is H, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1, S>=5 | hcp>=t_band_hcp_min
       when  x is not S
+  2D  "{t_band_9_points_min}-11 total points, four or more diamonds" shows D>=4, D>C, S<=3, H<=3, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1, D>=5 | hcp>=t_band_hcp_min
+      when  x is C
   3C  "{t_band_9_points_min}-11 total points, four or more clubs"    shows C>=4, C>=D, S<=3 | x is S, H<=3 | x is H, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1, C>=5 | hcp>=t_band_hcp_min
       when  x is not C
   3D  "{t_band_9_points_min}-11 total points, four or more diamonds" shows D>=4, D>C, S<=3 | x is S, H<=3 | x is H, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1, D>=5 | hcp>=t_band_hcp_min
@@ -144,6 +152,42 @@ after (1x) X (P)
   2N  "{t_stopper_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points=t_stopper_points_min..t_stopper_points_max
       when  stop(x)
+
+# Double jumps and game jumps (Rick 2026-12-11: standard meanings on our
+# own card for every advance; takeout-double.notes.md, "The advances
+# surveyed"). Before, no rule made these calls and the Law's compete
+# (total-tricks.bid) read them as 5-6 HCP to play (Brill daily 2026-12-10
+# IMP-strong b4: P P 1C X P 3S, Brill's "5+ spades, 12-14 spade
+# points", and the doubler passed a cold game).
+# - A double jump in a major invites with five or more and the jump's
+#   9-11 total points, passed hand or not: BBA (5, 9-11 total points,
+#   every position and card), Brill (5+, 10-12 HCP), the expert deals
+#   (238 of 261 over 1m X P held five or more, 163 held 9-11 HCP). With
+#   five it is chosen over the single jump, which keeps four, as BBA.
+# - A double jump to 3D over 1C shows six or more and invites
+#   (experts: 37 hands, six cards, median 9-10 HCP; Brill 6+, 11-14).
+#   Described only: our advancer jumps once.
+# - Game in a major, not a cue bid: to play, five or more (BBA: 5-6
+#   cards, 7-11 HCP; experts 5+, median 10-11; Brill 12+ HCP, six over
+#   a minor). Described only.
+after (1x) X (P)
+  3H  "Invitational: {t_band_9_points_min}-11 total points, five or more hearts"   shows H>=5, H>=S, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1
+      when  x is C | x is D
+      sets  ask=invite(H)
+  3S  "Invitational: {t_band_9_points_min}-11 total points, five or more spades"   shows S>=5, S>H | x is H, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1
+      when  x is not S
+      sets  ask=invite(S)
+  3D  "Invitational: six or more diamonds, {t_dj_minor_hcp_min}-{t_dj_minor_hcp_max} HCP"   shows D>=6, H<=3, S<=3, hcp=t_dj_minor_hcp_min..t_dj_minor_hcp_max
+      when  x is C
+      when  bare(C), !bare(C)            # never chosen: described only
+  4H  "To play: five or more hearts, {t_game_jump_hcp_min}+ HCP"   shows H>=5, H>=S | x is S, hcp>=t_game_jump_hcp_min
+      when  x is not H
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2                         # read above the calls that would take its hands
+  4S  "To play: five or more spades, {t_game_jump_hcp_min}+ HCP"   shows S>=5, S>H | x is H, hcp>=t_game_jump_hcp_min
+      when  x is not S
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2                         # read above the calls that would take its hands
 
 # BBA (probes/advance-1S-X.toml, 2026-09-25): 12+ with their suit held
 # and no four-card unbid major bids 3NT; with no four-card suit to name,
@@ -169,7 +213,18 @@ after (1x) X (P)
   2{x} "Cue bid: {t_cue_bid_asks_points_min}+ total points, asks for a description"
       alert  artificial
       shows  hcp+length_points>=t_cue_bid_asks_points_min
+      when   !passed_hand
       sets   forcing=game
+      priority 1
+  # A passed hand's cue bid cannot be a game force: the top of the pass,
+  # forcing one round (experts: 200 passed-hand cues over 1C X P, median
+  # 10 HCP, the doubler names a major and may pass; Brill: 11 HCP; BBA
+  # does not cue as a passed hand). Rick 2026-12-11, standard meanings.
+  2{x} "Cue bid by a passed hand: {t_cue_bid_asks_points_min}+ total points, asks for a description, forcing one round"
+      alert  artificial
+      shows  hcp+length_points>=t_cue_bid_asks_points_min
+      when   passed_hand
+      sets   forcing=round
       priority 1
 
 # ── The doubler's rebid ──────────────────────────────────────────────
