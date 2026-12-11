@@ -25,7 +25,7 @@ see = [
 [treatments.style]
 kind = "enum"
 label = "Control bids show"
-desc = "first_round: the ace or a void only, the historical style. first_or_second_round: king and singleton too, as Italian champion teams showed to be more effective; the most prevalent treatment today"
-options = ["first_round", "first_or_second_round"]
+desc = "first_round: the ace or a void only, the historical style. first_or_second_round: king and singleton too, as Italian champion teams showed to be more effective; the most prevalent treatment today. traditional: the first control bid in a suit shows first-round control (ace or void), a second control bid in the same suit second-round control (king or singleton)"
+options = ["first_round", "first_or_second_round", "traditional"]
 default = "first_or_second_round"
 skill = false

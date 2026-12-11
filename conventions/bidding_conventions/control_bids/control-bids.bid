@@ -37,9 +37,14 @@ module control-bids "Control bids before the keycard ask"
 #   singleton or void. Control bidding past game shows first-round
 #   control. A singleton or void in partner's own suit is not shown.
 #
-# `style` is the card's choice: `first_round` (aces and voids) or
-# `first_or_second_round` (the default). "Partner's own suit" is one
-# partner has shown four or more of.
+# `style` is the card's choice: `first_round` (aces and voids),
+# `first_or_second_round` (the default) or `traditional` (Rick,
+# 2026-11-24: "a suit's first cue shows first-round control and a second
+# cue in it shows second-round"). Under `traditional` the first control
+# bid in a suit is a first-round control, as under `first_round` (every
+# reader of the style treats anything but `first_or_second_round` so);
+# the second, below. "Partner's own suit" is one partner has shown four
+# or more of.
 #
 # The engine keeps the dialogue: each ladder call (`sets ladder=control`)
 # records the suits it skipped as denied by its bidder
@@ -192,6 +197,56 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
       priority -5
   5{trump}  "Signoff: no further control"
       priority -6
+
+# ── The traditional style: the second control bid in a suit ──────────
+#
+# Under `traditional`, a control bid in a suit partner has already
+# control-bid (his first-round control) shows second-round control
+# there: the king or a singleton (Goren's "cue-bidding the suit partner
+# cue-bid shows second-round control"). The repeat is a level higher, so
+# it is nearly always past game: it goes up the line with the
+# first-round control bids past game (priority 10, the same ceiling),
+# once a suit (after it both hands have cued it), and only when every
+# side suit is controlled between us (`we.uncontrolled = 0`, rbb #130):
+# with a suit neither hand controls the dialogue stops in game.
+# The engine reads what it shows (`partner.control(x)`, rbb #130); the
+# first one, `partner.first_control(x)`, is partner's ace or void.
+
+define second_round(x) = has(K,x) | x=1
+
+when we.trump is suit, asked control(t), (trump is H | trump is S), style is traditional
+  cheapest(C)  "Control bid in ♣ again: second-round control"  alert
+      when  trump is not C, partner.cued(C), !me.cued(C), (trump is H, cheapest_rank(C) < 27) | (trump is S, cheapest_rank(C) < 28)
+      shows second_round(C), we.uncontrolled = 0
+      when  denials_promised
+      sets  ask=control(C), ladder=control
+      artificial
+      prefer 0 - cheapest_rank(C)
+      priority 10
+  cheapest(D)  "Control bid in ♦ again: second-round control"  alert
+      when  trump is not D, partner.cued(D), !me.cued(D), (trump is H, cheapest_rank(D) < 27) | (trump is S, cheapest_rank(D) < 28)
+      shows second_round(D), we.uncontrolled = 0
+      when  denials_promised
+      sets  ask=control(D), ladder=control
+      artificial
+      prefer 0 - cheapest_rank(D)
+      priority 10
+  cheapest(H)  "Control bid in ♥ again: second-round control"  alert
+      when  trump is not H, partner.cued(H), !me.cued(H), (trump is H, cheapest_rank(H) < 27) | (trump is S, cheapest_rank(H) < 28)
+      shows second_round(H), we.uncontrolled = 0
+      when  denials_promised
+      sets  ask=control(H), ladder=control
+      artificial
+      prefer 0 - cheapest_rank(H)
+      priority 10
+  cheapest(S)  "Control bid in ♠ again: second-round control"  alert
+      when  trump is not S, partner.cued(S), !me.cued(S), (trump is H, cheapest_rank(S) < 27) | (trump is S, cheapest_rank(S) < 28)
+      shows second_round(S), we.uncontrolled = 0
+      when  denials_promised
+      sets  ask=control(S), ladder=control
+      artificial
+      prefer 0 - cheapest_rank(S)
+      priority 10
 
 # ── Partner signed off in game ────────────────────────────────────────
 #
