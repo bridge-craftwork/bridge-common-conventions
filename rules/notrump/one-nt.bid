@@ -220,6 +220,7 @@ after nt1 when !they.bid | systems_on
   P   "No game interest: {signoff} total points"
       shows strength=signoff | (strength=invite, hcp<=invite_points-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  resp_values is total_points, nt_floor_band
+      priority -10                     # only if nothing else fits
   P   "No game interest: {signoff} total points, or an invitation below the floor"
       shows strength=signoff | (strength=invite, !nt_invites)
       when  resp_values is total_points, !nt_floor_band
