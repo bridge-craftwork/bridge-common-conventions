@@ -277,6 +277,35 @@ same card field and default (`slam.cue_bids.style`,
 inference is unchanged; `bare_suits <= 1` would say the same but would
 add that denial, a change to measure on its own.
 
+## The traditional style (Rick, 2026-11-24; added 2026-12-10)
+
+`bidding_conventions/control_bids:style` takes a third option,
+`traditional`. In Rick's words: "a suit's first cue shows first-round
+control and a second cue in it shows second-round". So:
+
+- The first control bid in a suit shows an ace or void, as under
+  `first_round`. Every module that reads the style (slam-entry's
+  `controlled`, splinters, blackwood) treats any style except
+  `first_or_second_round` that way, so no other change was needed.
+- A control bid in a suit partner has already control-bid shows the king
+  or a singleton there (`second_round(x)`). This is Goren's rule that
+  cue-bidding the suit partner cue-bid shows second-round control. We
+  read Rick's "second cue in it" as the partner's repeat, not the same
+  player cueing the suit again. (The 2026-12-10 request described the
+  first cue as first- or second-round control; this follows Rick's
+  11-24 words, first-round.) It is a level higher than partner's cue, so it is nearly
+  always past game. It shares the past-game ceiling and priority of the
+  first-round control bids there, goes up the line with them, and is
+  made only when every side suit is controlled between us
+  (`we.uncontrolled = 0`, the engine's P6 term from rbb #130). The
+  engine reads partner's repeat through `partner.control(x)`.
+- The default card (`first_or_second_round`) is unchanged, and no
+  default call changed: bid test, compare --limit 50 and the 100,000
+  random deals.
+
+Open: whether the same player may cue a suit a second time for
+second-round control (some partnerships do). Not written.
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game
