@@ -332,6 +332,13 @@ The `bba` style's continuations after 1NT-2C now use counts fitted to BBA's
 answers on random hands, as with pass/2NT/3NT directly over 1NT
 (one-nt.notes.md):
 
+Since 2026-12-10 these counts are tuning tables the `bba` profile supplies
+(`tuning/bba.toml`, read by `hand_quality(<table>) >= 0`): `bba_stay_nt_*`
+is `stay_nt_mp` / `stay_nt_imps`, `bba_stay_raise_*` and `bba_stay_game_*`
+are `stay_raise_h_*` and `stay_game_h_*`, `bba_stay_sraise_*` and
+`bba_stay_sgame_*` are `stay_raise_s_*` and `stay_game_s_*`. The numbers
+moved from the engine's Rust unchanged; the calls are identical.
+
 - **After 2D (no major fit):** pass vs 2NT, then 2NT vs 3NT. The measures are
   `bba_stay_nt_points` and `bba_stay_nt_imp_points`.
 - **After 2H, responder with four hearts:** pass vs 3H, then 3H vs 4H. The
