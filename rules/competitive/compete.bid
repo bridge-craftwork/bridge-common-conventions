@@ -1,0 +1,38 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Where `we.compete` is in scope (rbb docs/phase-b/we-compete.md §3.1;
+# Rick 2026-12-10). The engine evaluates the competitive answer (act,
+# stop, double) only where one of these scopes holds for the seat to call,
+# the first that holds naming the family in traces and counts. Shadow
+# mode: nothing here is enforced (`tuning.compete.enforce` false, no scope
+# says `enforce`), so the engine reports the answer and bids, reads and
+# explains exactly as without this module. Each family's PR switches
+# enforcement on for its own scope, after version 1 of the trick model
+# (§12, decisions 1 and 7).
+#
+# No first-round actions: openings, direct overcalls of an opening and
+# responses are agreements with floors the card prints. A seat that has
+# not called yet is in scope only in the pass-out seat.
+
+module compete "Competitive judgment: where we.compete is asked"
+  kind   judgement
+  needs  base
+
+# I have called before (any call).
+define called = last=P | last=X | last=XX | last>=1C
+
+# Family 8: their bid over our game (the forcing pass, §5).
+compete over_our_game when they.bid, they.over_our_game, !asked
+
+# Family 1: the pass-out seat at a part score (balancing).
+compete balancing when they.bid, !game_reached, partner.last=P, rho.last=P, !lho.last=P, !asked
+
+# Families 2 and 5: the opening side's competitive decisions (raises by
+# the side with the fit, opener's re-raise).
+compete opening_side when they.bid, they.still_bidding, !asked, !game_reached, called
+  me.opened | partner.opened
+
+# Families 3, 4 and 6: the defending side's (advances and free bids over
+# their raise, competitive two-level overcalls, second actions).
+compete defending_side when they.bid, they.still_bidding, !asked, !game_reached, called
+  lho.opened | rho.opened
