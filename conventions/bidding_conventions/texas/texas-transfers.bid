@@ -230,12 +230,12 @@ when answered texas(M)
 # 2-under Texas: opener super-accepts with the suit in between, else
 # completes; responder signs off over the super-accept or asks for keycards.
 when asked texas2(H)
-  4D  "Super-accept: four hearts, a maximum"   shows H>=4, hcp>=shown.hcp.max-1
+  4D  "Super-accept: four hearts, a maximum"   shows H>=4, maximum
       artificial
       priority 1
   4H  "Completes the transfer"
 when asked texas2(S)
-  4H  "Super-accept: four spades, a maximum"   shows S>=4, hcp>=shown.hcp.max-1
+  4H  "Super-accept: four spades, a maximum"   shows S>=4, maximum
       artificial
       priority 1
   4S  "Completes the transfer"

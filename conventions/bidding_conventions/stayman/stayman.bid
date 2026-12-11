@@ -17,6 +17,7 @@ module stayman "Stayman"
   param  stay_values = tuning.notrump.stayman.responder_values   # total_points; bba fitted_counts
   param  stay_3m = tuning.notrump.stayman.three_minor         # game_forcing; bba game_values
   param  sp3 = tuning.notrump.stayman.declined_invite_shows_spades   # false; bba true
+  param  fit_ans = tuning.notrump.stayman.fit_invite_answer   # maximum; bba points
   param  mtc = tuning.notrump.stayman.minor_try_continuations       # false; bba true: the continuations of the 3m and 4m slam tries
   param  jacoby = bidding_conventions/jacoby_transfers default true
   param  smolen = bidding_conventions/smolen default false
@@ -41,6 +42,7 @@ module stayman "Stayman"
 after nt1 when !they.bid | systems_on
   2C  "Stayman: asks for a 4-card major"  alert
       shows strength>=invite, H=4 | S=4 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite, C<=5, D<=5), H<=4 | S<=3 | strength>=game
+      shows stay_invites                  # the invitation floor (one-nt.bid; ruling d)
       when  !shape 4333 | ((mtp, minors is four_way | minors is four_way_reversed), strength=invite)
       when  stay_ask is shape
       # 5 hearts and 4 spades below game transfers, then bids 2S
@@ -580,22 +582,22 @@ when answered majors
 # ask for keycards, responder does (Rick, 2026-11-28; slam-entry.bid
 # `nt_opener_limited`). Game also when no control bid applies.
 after 1N (P) 2C (P) 2H (P) 3S (P) when slam_tries is not reverse_baze
-  4H  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+  4H  "Minimum: no slam interest"     shows minimum
       priority 1
   4H  "Game: no control bid to make"
       priority -5
 after 2N (P) 3C (P) 3H (P) 3S (P)
-  4H  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+  4H  "Minimum: no slam interest"     shows minimum
       priority 1
   4H  "Game: no control bid to make"
       priority -5
 after 1N (P) 2C (P) 2S (P) 3H (P) when slam_tries is not reverse_baze
-  4S  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+  4S  "Minimum: no slam interest"     shows minimum
       priority 1
   4S  "Game: no control bid to make"
       priority -5
 after 2N (P) 3C (P) 3S (P) 3H (P)
-  4S  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1
+  4S  "Minimum: no slam interest"     shows minimum
       priority 1
   4S  "Game: no control bid to make"
       priority -5
@@ -618,15 +620,15 @@ after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D, slam_tries is not revers
 # asks for the short suit. The steps are Loeb's in both majors (singleton
 # or void, low-middle-high), not Todd's void step after 3♥ (notes).
 when asked rb_short(M), rho.last = P
-  4H  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1   when M is H
+  4H  "Minimum: no slam interest"     shows minimum   when M is H
       priority 1
-  3N  "Asks for the short suit"       shows hcp>=shown.hcp.min+2   when M is H
+  3N  "Asks for the short suit"       shows !minimum   when M is H
       sets  ask=rb_steps(H)
       artificial
       alert
-  4S  "Minimum: no slam interest"     shows hcp<=shown.hcp.min+1   when M is S
+  4S  "Minimum: no slam interest"     shows minimum   when M is S
       priority 1
-  3S  "Asks for the short suit"       shows hcp>=shown.hcp.min+2   when M is S
+  3S  "Asks for the short suit"       shows !minimum   when M is S
       sets  ask=rb_steps(S)
       artificial
       alert
@@ -673,40 +675,48 @@ when answered rb_steps(M), rho.last = P
 # a diamond control, 4♥ a heart control and no diamond control; hearts:
 # 4♠ a spade control and no diamond control, 4♦ any other acceptance).
 when asked rb_try(M), rho.last = P
-  4{M}  "Not cooperating: a minimum"      shows hcp<=shown.hcp.min+1
+  4{M}  "Not cooperating: a minimum"      shows minimum
       priority 1
-  4S  "Cooperating: a spade control, no diamond control"   shows hcp>=shown.hcp.min+2, has(A,S) | has(K,S) | S<=1, !has(A,D), !has(K,D), D>=2
+  4S  "Cooperating: a spade control, no diamond control"   shows !minimum, has(A,S) | has(K,S) | S<=1, !has(A,D), !has(K,D), D>=2
       when  M is H
       artificial
       alert
-  4D  "Cooperating"                       shows hcp>=shown.hcp.min+2
+  4D  "Cooperating"                       shows !minimum
       when  M is H
       artificial
       alert
-  4D  "Cooperating: a diamond control"    shows hcp>=shown.hcp.min+2, has(A,D) | has(K,D) | D<=1
+  4D  "Cooperating: a diamond control"    shows !minimum, has(A,D) | has(K,D) | D<=1
       when  M is S
       artificial
       alert
-  4H  "Cooperating: a heart control, no diamond control"   shows hcp>=shown.hcp.min+2, has(A,H) | has(K,H) | H<=1, !has(A,D), !has(K,D), D>=2
+  4H  "Cooperating: a heart control, no diamond control"   shows !minimum, has(A,H) | has(K,H) | H<=1, !has(A,D), !has(K,D), D>=2
       when  M is S
       artificial
       alert
   4{M}  "Game"
       priority -5
 
-# BBA: opener answers the raise in the fit with a maximum (17 counting
-# tens opposite 15-17), or one less with a fifth trump. Partner's range
-# is no guide: the raise is in HCP by shape.
+# Opener answers the raise in the fit with a maximum: 17, or a good 16
+# (Rick 2026-12-10, ruling d; hand quality counts the tens and the
+# fifth trump). bba: BBA's count, 17 counting tens opposite 15-17, or
+# one less with a fifth trump. Partner's range is no guide: the raise is
+# in HCP by shape.
 when asked fit_invite(M)
-  4M  "Accepts: a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)
-  P   "Declines: not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2
+  4M  "Accepts: a maximum"             shows nt_accepts   when fit_ans is maximum, !nt_ans_band
+  P   "Declines: not a maximum"        shows !nt_accepts  when fit_ans is maximum, !nt_ans_band
+  4M  "Accepts: a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)   when fit_ans is points | nt_ans_band
+  P   "Declines: not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2   when fit_ans is points | nt_ans_band
 
 # Opener over the invitational 2♠ (five spades, four hearts): game with
 # the top of the range, in spades with three, else 3NT; a minimum passes.
 when asked spades_invite
-  4S  "Accepts, three spades"          shows S>=3, hcp>=shown.hcp.max-1
-  3N  "Accepts, two spades"            shows S<=2, hcp>=shown.hcp.max-1
-  P   "Declines: a minimum"            shows hcp<=shown.hcp.max-2
+  4S  "Accepts, three spades"          shows S>=3, nt_accepts             when !nt_ans_band
+  3N  "Accepts, two spades"            shows S<=2, nt_accepts             when !nt_ans_band
+  P   "Declines: a minimum"            shows !nt_accepts                  when !nt_ans_band
+  # band: the top two points, as before ruling d.
+  4S  "Accepts, three spades"          shows S>=3, hcp>=shown.hcp.max-1   when nt_ans_band
+  3N  "Accepts, two spades"            shows S<=2, hcp>=shown.hcp.max-1   when nt_ans_band
+  P   "Declines: a minimum"            shows hcp<=shown.hcp.max-2         when nt_ans_band
 
 # BBA: after 2NT opener shows his four spades with 3S when he declines;
 # responder, who has them too, bids game with 9 (probed 2026-09-24).

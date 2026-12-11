@@ -153,9 +153,9 @@ after 1N (2y) 2N (P) 3C (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe
 
 # Opener after the invitation: game with a maximum.
 when asked leb_invite(M)
-  4M  "Accepts: a maximum and three or more {M}"   shows M>=3, hcp>=16
-  3N  "Accepts: a maximum, two {M}"                shows M<=2, hcp>=16
-  P   "Declines: a minimum"                        shows hcp<=15
+  4M  "Accepts: a maximum and three or more {M}"   shows M>=3, maximum
+  3N  "Accepts: a maximum, two {M}"                shows M<=2, maximum
+  P   "Declines: a minimum"                        shows minimum
 
 # Opener answers Stayman: a four-card unbid major, else 3NT with their
 # suit stopped (partner's slow cue-bid has one already), else four of

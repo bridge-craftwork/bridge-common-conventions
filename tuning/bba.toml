@@ -34,11 +34,17 @@ description = "BBA (EPBot) as probed; for A/B tests against BBA"
 "notrump.stayman.declined_invite_shows_spades" = true  # stayman.bid, was `style is bba` (probed 2026-09-24)
 "notrump.stayman.minor_try_continuations" = true       # stayman.bid (probes/stay-3m-*, stay-4m-*)
 "notrump.one_nt.responder_values" = "fitted_counts"     # one-nt.bid, was `style is bba` (probed 2026-09-24, one-nt.notes.md)
+"notrump.one_nt.invite_answer.mp" = "band"   # one-nt.bid: BBA's answer to the invitation (ruling d is ours)
+"notrump.one_nt.invite_answer.imps_nonvul" = "band"   # one-nt.bid: BBA's answer to the invitation (ruling d is ours)
+"notrump.one_nt.invite_answer.imps_vul" = "band"   # one-nt.bid: BBA's answer to the invitation (ruling d is ours)
+"notrump.one_nt.invite_floor.imps_nonvul" = "band"   # one-nt.bid: BBA's invitation
+"notrump.one_nt.invite_floor.imps_vul" = "band"   # one-nt.bid: BBA's invitation
 "notrump.one_nt.quant_answer" = "hcp"                   # one-nt.bid, was `style is bba`
 "notrump.after_2nt.responder_values" = "hcp"            # two-nt-responses.bid, was `style is bba`
 "notrump.smolen.game_values" = "hcp"                    # smolen.bid, was `style is bba` (probes/smolen-resp-1N.toml)
 "notrump.stayman.ask" = "any_shape_hcp"                 # stayman.bid, was `style is bba`
 "notrump.stayman.responder_values" = "fitted_counts"    # stayman.bid, was `style is bba` (stayman.notes.md, "BBA's counts after Stayman")
+"notrump.stayman.fit_invite_answer" = "points"         # stayman.bid: BBA's count over the raise in the fit
 "notrump.stayman.three_minor" = "game_values"           # stayman.bid, was `style is bba`
 "slam.gerber.ask_values" = "hcp"                        # gerber.bid, was `style is bba`
 

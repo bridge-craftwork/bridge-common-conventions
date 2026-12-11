@@ -171,7 +171,7 @@ when asked quant_major(M)
       shows M>=4, shortest=2, points>=32-partner.points.min
       when  imps
   6M  "Accepts in {M}: three trumps, a doubleton, not a maximum"
-      shows M=3, shortest=2, points>=32-partner.points.min, hcp<=shown.hcp.max-1
+      shows M=3, shortest=2, points>=32-partner.points.min, !maximum
       when  imps
   6M  "Accepts in {M}: a fit and a doubleton"
       shows M>=3, shortest=2, points<=31-partner.points.min, tp(M)>=32-partner.points.min
@@ -269,8 +269,8 @@ when answered slam_try(M), partner.last=5H
 
 # Opener answers five of the major: six unless minimum.
 when asked major_slam_invite(M)
-  6M  "Accepts the slam invitation: not a minimum"   shows hcp>=shown.hcp.max-1
-  P   "Declines: a minimum"           shows hcp<=shown.hcp.max-2
+  6M  "Accepts the slam invitation: not a minimum"   shows maximum
+  P   "Declines: a minimum"           shows !maximum
 
 # BBA's treatment (probed 2026-09-24, jacoby-transfers.notes.md), our
 # default since Rick's ruling the same day: with five hearts, four spades
