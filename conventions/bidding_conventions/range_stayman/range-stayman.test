@@ -1,0 +1,25 @@
+# Range Stayman: the 2♠ size ask over 1NT (range-stayman.bid).
+card    21GF-DEFAULT bidding_conventions/range_stayman=true bidding_conventions/minor_suit_transfers:style=two_nt_three_c
+dealer  S
+
+# seat hand             | auction               | expect | why
+N K32.Q54.J876.K32      | 1NT P                 | 2S     | 9 HCP balanced, no major: asks the range
+N KT2.Q54.J876.K32      | 1NT P                 | 2S     | 9 with a ten: asks
+N K32.Q54.J876.Q32      | 1NT P                 | P      | a flat 8: below the invitation floor
+N K32.Q54.K876.K32      | 1NT P                 | 3NT    | 11: game, no ask
+N K32.QJ54.987.K32      | 1NT P                 | 2S     | four hearts, 4-3-3-3: no Stayman, so the ask
+S AQ2.KJ5.Q876.K32      | 1NT P 2S P            | 2NT    | 15: minimum
+S AQ2.KJ5.K876.KJ2      | 1NT P 2S P            | 3C     | 17: maximum
+S AQ2.KJ5.Q876.KJ2      | 1NT P 2S P            | 2NT    | a plain 16: minimum
+N K32.Q54.J876.K32      | 1NT P 2S P 2NT P      | P      | opener is minimum
+N K32.Q54.J876.K32      | 1NT P 2S P 3C P       | 3NT    | opener is maximum
+
+# A little interference: a double of the ask leaves the answers on; over
+# their overcall the ask is off (uncontested only).
+S AQ2.KJ5.K876.KJ2      | 1NT P 2S X            | 3C     | 17 answers through the double
+S AQ2.KJ5.Q876.K32      | 1NT P 2S X            | 2NT    | 15 answers through the double
+N K32.Q54.J876.K32      | 1NT 2H                | P      | no ask over their 2♥
+
+# The card without the ask: two_s_three_c keeps 2♠ for clubs.
+card    21GF-DEFAULT bidding_conventions/range_stayman=true
+N K32.Q54.J876.K32      | 1NT P                 | 2NT    | 2♠ is the club transfer: the natural invitation
