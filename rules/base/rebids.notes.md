@@ -2087,6 +2087,30 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 28 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 48 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Game after partner's signoff: a strength band (2026-12-11)
+
+Brill daily 2026-12-10, IMP strongest-hand, board 4 (all vul, dealer W):
+P P 1♣ X P 3♠ P, South A63.AKJ9852.Q5.K. North's 3♠ (Brill: "5+
+spades, 12-14 spade points") was read by total-tricks.bid as the Law's
+compete, 5-6 HCP and six spades, `ask=signoff`. South's game cuts in
+`when asked signoff, !partner.opened` were `suit_points>=19`, the read
+pass `suit_points<=15`; no try was left below 3♠, so South's 18 suit
+points fell into the gap and passed by the unread fallback. NS make
+eleven tricks in ♠, ♥ or NT, par 5NT=, 28 of 30 tables bid game; about
+11 IMPs lost.
+
+The two 4M cuts are now strength bands against partner's likely floor
+(Rick: primitives, not named values): the own six-card suit by
+`strength(hcp+length_points, hcp) >= game`, a fit by
+`strength(tp(M), hcp) >= game`. Against the usual signoff floor of 6
+HCP the own-suit cut is 19 HCP plus length, a point lower than the old
+19 suit points for a six-card suit and a point and a half lower for a
+seven-card suit; the fit counts shortness. The read pass stays
+`suit_points<=15`: a 16-18 hand that the tries do not fit and that is
+not game still passes by the fallback (an open question: whether that
+pass should be read as "not game" instead). The reading of 3♠ after a
+takeout double is fixed separately (takeout-double.notes.md).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -2104,6 +2128,8 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
   standard SAYC practice, not yet cited to a book; the Walsh 1NT that may hide a major
   is Rick's modern default (2026-09-24).
 - **Corpus measurements:** the par figures given with each change.
+- **Brill daily 2026-12-10, IMP strongest-hand, board 4:** the signoff
+  gap (section above); the adoption figures are in the PR.
 - **Book practice:** opener's rebids (Standard American: 1NT 12-14, the
   jump rebid and jump raise 16-18, reverses 17+, accepting a limit raise
   with 14 or more) are standard practice, not yet cited to a book.

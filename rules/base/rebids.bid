@@ -933,8 +933,14 @@ when asked signoff, !partner.opened
       priority -2
   # Or the Law's compete to four (total-tricks.bid): over their bid 4M is
   # to play, weak or strong.
-  4M  "Game: 6+ {M}, 19+, or to play on ten trumps"   shows (M>=6, suit_points>=19) | (lott_live(M), lott_four(M))
-  4M  "Game: 3+ {M}, 19+, or to play on ten trumps"   shows (M>=3, suit_points>=19) | (lott_live(M), lott_four(M))
+  # Game is a strength band against partner's signoff, not a number
+  # (Brill daily 2026-12-10 IMP-strong b4: P P 1C X P 3S P, read as the
+  # Law's 5-6 HCP with six spades, and A63.AKJ9852.Q5.K passed with 18
+  # suit points: 19 for game, 15 for the pass, and no try left below 3S;
+  # NS make eleven tricks, 28 of 30 tables bid game). Own suit by HCP and
+  # length, a fit by support points, each against partner's likely floor.
+  4M  "Game: 6+ {M}, game values, or to play on ten trumps"   shows (M>=6, strength(hcp+length_points, hcp)>=game) | (lott_live(M), lott_four(M))
+  4M  "Game: 3+ {M}, game values, or to play on ten trumps"   shows (M>=3, strength(tp(M), hcp)>=game) | (lott_live(M), lott_four(M))
       when  partner.M>=4
 
 # The same question put to responder, by opener's minimum rebid in a
