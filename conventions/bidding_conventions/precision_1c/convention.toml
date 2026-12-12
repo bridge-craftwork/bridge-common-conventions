@@ -130,6 +130,19 @@ label = "Beta (control steps)"
 desc = "After a positive response, the steps above the opener's rebid show controls in order, before any trump ask"
 level = 9
 
+# Where balanced 20-21 goes. smp: 2NT 20-21, may hold a five-card suit
+# (Neill pp. 12, 90). smp_19_20: 2NT 19-20 with a 14-16 1NT (Neill p. 124).
+# bba: no 2NT opening; every balanced hand above the 1NT range opens 1C and
+# shows its strength at the rebid, 1NT 16-19, 2NT 20-22, 3NT 23+ (BBA's
+# Precision cards, probes 2026-12-12, black box).
+[treatments.two_nt_opening]
+kind = "enum"
+label = "2NT opening"
+desc = "smp: balanced 20-21; smp_19_20: balanced 19-20 (1NT 14-16); bba: no 2NT opening, balanced 20-22 bids 1C then 2NT"
+options = ["smp", "smp_19_20", "bba"]
+default = "smp"
+level = 8
+
 [[deals]]
 name = "Strong 1C, unbalanced"
 file = "deals-opening-1c-unbalanced.dlr"

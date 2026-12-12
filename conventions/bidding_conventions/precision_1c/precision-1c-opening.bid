@@ -28,6 +28,7 @@ module precision-1c-opening "Precision 1♣: the opening and its meaning"
   param  c_min      = bidding_conventions/precision_1c:min_hcp default 16
   param  c_min_bal  = bidding_conventions/precision_1c:min_hcp_balanced default 17
   param  min_open   = general.min_hcp_open default 12
+  param  tno        = bidding_conventions/precision_1c:two_nt_opening default smp
 
 opening 1C = strong_club
 
@@ -37,11 +38,16 @@ opening 1C = strong_club
 # (Neill p. 13: "wants to be in game opposite a random 8 HCP"); our
 # test: six or more losers fewer than a minimum, five losers or fewer
 # and 17 points counting length.
-define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
+define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is smp, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1, tno is smp) | (balanced, hcp>=nt_max+1, tno is smp_19_20, hcp<=18) | (balanced, hcp>=21, tno is smp_19_20) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is bba) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
 
 define four441 = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
 
 when opening
+  # smp_19_20 (Neill p. 124): 2NT shows 19-20 when the 1NT is 14-16; the
+  # card's 2NT range is not read, and 1NT 15-17 seats are the card's.
+  2N  "19-20 HCP, balanced"
+      shows hcp=19..20, balanced
+      when  tno is smp_19_20
   1C  "Strong, artificial: {c_min}+ HCP (balanced above the 1NT range)"  alert
       shows strong_club
       artificial
