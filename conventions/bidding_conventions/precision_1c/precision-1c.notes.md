@@ -65,6 +65,14 @@ switch: a card that does not play it bids exactly as before).
   (Rowberg samples 1-40; Lambie-Hanson and Slusky section 2): 8+ game forcing,
   the transfer suits as in the register above. Opener's completions and the
   waiting relays are the relay option's (P5).
+- **Balanced bands** (Neill p. 12 and p. 90; p. 124 for the option): 1NT 14-16,
+  1♣ 17-19, 2NT 20-21, 1♣ 22+ (rebids 1NT 17-19, 2NT 22-24, 3NT 25-27, p. 15).
+  BBA's Precision cards open 1♣ on 20-21 balanced, where SMP says 2NT: BBA's
+  card is only a reference, we follow Neill. Neill p. 124 offers 2NT 19-20 with
+  a 14-16 1NT and 1NT 15-17 in third seat vulnerable and fourth seat as
+  partnership choices: `notrump.two_nt.range_*` and `notrump.one_nt.seat_vul`
+  carry them and the 1♣ bands follow the card's ranges (test cases with the
+  19-20 option).
 - **Impossible negative**: the SMP cheat sheet (App. D) has no such response:
   8-11 hands with 4441 bid 1♥ and 12+ bid 2♠. The field stays off by default;
   the rule (BBA's SCS_Impossible_Negative, a 1♦ with an 8-10 4441) is not

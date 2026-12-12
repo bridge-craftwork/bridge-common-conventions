@@ -21,3 +21,10 @@ S 54.KQ9.A8.KQ9875      |         | 2C     | six clubs, 13 HCP
 S AQ54.KJ32.4.KJ54      |         | 2D     | 4-4-1-4, 14: short diamonds
 S 98.98.AQ8764.A98      |         | 1D     | six diamonds, 10 HCP
 S 4.KJ8732.Q94.QJ4      |         | 2H     | six hearts, 8 HCP: a normal weak two
+
+# The optional 19-20 2NT with a 14-16 1NT (Neill p. 124): the card's 2NT range
+# decides, and the strong club's balanced bands move with it (17-18, 21+).
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16 notrump.two_nt.range_min=19 notrump.two_nt.range_max=20
+S AK52.KQ3.KQ4.Q54      |         | 2NT    | 19 balanced with the 19-20 option
+S AK52.KQ3.KQ4.AJ4      |         | 1C     | 22 balanced: still 1C
+S AQ52.KJ3.AJ4.Q54      |         | 1C     | 17 balanced: 1C
