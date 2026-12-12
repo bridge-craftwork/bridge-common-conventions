@@ -14,7 +14,7 @@ written in our own words with our own hands, and cites chapter and page.
 
 | Source | Covers | Licence | Use |
 |---|---|---|---|
-| Daniel Neill, *Standard Modern Precision*, 2nd ed., Master Point Press (2017) | The default system: openings, 1♣ responses and continuations, competition, Kickback, Serious 3NT, Part 3 options | All rights reserved | The spec. Cite "Neill, ch. N, p. P". Rules below the openings come from the book; where a rule came from another source first, a later pass re-checks it against the book |
+| Daniel Neill, *Standard Modern Precision*, 2nd ed., Master Point Press (2017) | The default system: openings, 1♣ responses and continuations, competition, Kickback, Serious 3NT, Part 3 options | All rights reserved. Rick's private copy (bought 2026-12-09): cited by printed page, never quoted or copied | The spec. Cite "Neill, p. P" (printed page numbers). Rules below the openings come from the book; where a rule came from another source first, a later pass re-checks it against the book |
 | Master Point Press free sample of the same book | Contents, opening table (pp. 12-15) | Same | Cite "SMP sample" |
 | Chris Lambie-Hanson and Marla Slusky, *Precision Notes* (2014) | Transfer positives, NT ladder, TAB, TAB4, SAB, SCAB, CAB, interference over 1♣ | No licence stated: all rights reserved | Reference for the `transfer` responses and the asking bids; cite section numbers |
 | Paul F. Dubois, *Imprecise Precision*, release 10.3 (2022) | Strength-first responses, 2♠ three-suited, heart relay, Beta control steps, TAB, CAB | No licence stated: all rights reserved | Second source; the `pass_double` interference scheme, Beta; cite section numbers |
@@ -38,6 +38,45 @@ All off or at the SMP default; nothing bids differently on a 2/1 card.
   `denial_cuebids`), `grammy`, `two_to_go`.
 - The `.bbsa` map (convention-card): a Precision card (`System type` 3) turns
   `precision_1c` on with the defaults. BBA has no key for any other field here.
+
+## P1: openings and the first response (rules, `.test`)
+
+`precision-1c-opening.bid`, `precision-1c-responses.bid`, and the gates in
+`base.bid` / `strong-openings.bid` (all on the `bidding_conventions/precision_1c`
+switch: a card that does not play it bids exactly as before).
+
+- **Openings** (Neill p. 12, App. D p. 201): 1♣ 16+ unbalanced, balanced
+  from 17 above the card's 1NT range (14-16) and below 2NT, and 22+; 1♦ the
+  catch-all with 2+ diamonds ("could be short"), 1M five-card, 2♣ six clubs
+  10-15 (p. 74), 2♦ short diamonds. Weak twos, preempts, Gambling 3NT, 1NT and
+  2NT are the existing modules. The one-level suit openings stop at 15 HCP
+  while the strong club is played. The natural 1♣/1♦ rules and the strong 2♣ are
+  off. **Our own definition, not the book's:** the 15-point upgrade
+  (p. 13: "wants to be in game opposite a random 8 HCP") is 15 HCP, an unbalanced
+  hand, at most five losers and 17 points counting length. "Good 10" (Rick's Q6)
+  is not defined: a ten-count opens when base.bid's 12 total points say so.
+- **1♣ responses, `strength`** (Neill pp. 15, 36, 45; App. D p. 202): 1♦ 0-7;
+  1♥ 8-11 any shape; 12+ natural (1♠, 2♣, 2♦, 2♥ five or more, 1NT balanced
+  without a five-card suit, 2♠ any 4441). Passed hand: 8-10, game forcing, the
+  suits natural. The 7-point upgrade (ace-king, two aces, void, five-five or six
+  cards) follows p. 36; the 11-point upgrade to 12+ is not written. The book's
+  1♣-1♥ continuations (pp. 36-44) belong to P2.
+- **`natural`** (our reading, SMP does not play it) and **`transfer`**
+  (Rowberg samples 1-40; Lambie-Hanson and Slusky section 2): 8+ game forcing,
+  the transfer suits as in the register above. Opener's completions and the
+  waiting relays are the relay option's (P5).
+- **Impossible negative**: the SMP cheat sheet (App. D) has no such response:
+  8-11 hands with 4441 bid 1♥ and 12+ bid 2♠. The field stays off by default;
+  the rule (BBA's SCS_Impossible_Negative, a 1♦ with an 8-10 4441) is not
+  written yet.
+- **Precision 2♦** shapes (`precision_2d:shapes = with_4315`: Neill p. 12 lists
+  4414, 4405, 4315 and 3415 in 2♦): the field is set on the stock card; the
+  module still reads the Bridge Bum shapes with its weak-clubs clause until the
+  next batch.
+- **Answered from the book** (were "needs the book"): positive structure
+  (1♥ 8-11, 12+ extras, 2♠ 4441), passed-hand positives, the upgrade
+  principle, the impossible negative (not played), 1♣ rebids over 1♦ (1NT 17-19,
+  2NT 22-24, 3NT 25-27; p. 15).
 
 ## Open questions
 

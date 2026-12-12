@@ -36,6 +36,7 @@ module strong-openings "2♣ and 2NT openings"
   # strong hands open one of a suit and are passed out.
   param  forcing_2c = general.forcing_opening_2c default true
   param  forcing_1c = general.forcing_opening_1c default false
+  param  prec = bidding_conventions/precision_1c default false   # no strong 2C: the strong hands open 1C (precision-1c-opening.bid)
   param  two_nt_min = notrump.two_nt.range_min default 20
   param  two_nt_max = notrump.two_nt.range_max default 21
   param  three_nt_min = notrump.three_nt.range_min default 25   # Rick, 2026-12-05: 25-27, as the stock cards
@@ -83,7 +84,7 @@ when opening
   # cannot be read. Any of them is a 2♣ opening.
   2C  "Strong 2♣: {c_min}+ HCP"    alert
       shows hcp>=c_min, !balanced | (!nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1) | (nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1 | S>=5 | H>=5) | hcp>=three_nt_max+1 | gambling   # the 3NT opening's range opens 3NT, unless 3NT is Gambling (brill: without a five-card major)
-      when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
+      when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max
       sets  forcing=game, ask=strong_2c
       artificial
@@ -91,7 +92,7 @@ when opening
   2C  "Strong 2♣: nine tricks with a major"  alert
       shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=cut_dp
       shows (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | (H>=5, S>=5)
-      when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
+      when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial
@@ -99,7 +100,7 @@ when opening
   2C  "Strong 2♣: ten tricks with a long suit"  alert
       shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=cut_dp
       shows (C>=6, quality(C)>=good) | (D>=6, quality(D)>=good) | (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | shape 5-5-x-x
-      when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
+      when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial
@@ -109,7 +110,7 @@ when opening
   # tricks above (Rick 2026-11-25).
   2C  "Strong 2♣: {cut_dp}+ declarer points"  alert
       shows hcp>=cut_hcp, hcp+length_points>=cut_dp, !balanced
-      when  two_c is strong | two_c is very_strong, forcing_2c | forcing_1c, !benjamin   # Benjamin: openings/benjamin.bid
+      when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
       sets  forcing=game, ask=strong_2c
       artificial

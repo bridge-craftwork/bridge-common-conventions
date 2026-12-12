@@ -1,0 +1,23 @@
+# Precision openings on the Standard Modern Precision card (Neill, p. 12-14
+# and App. D, p. 201). Hands are our own. The card: 21GF-DEFAULT with the
+# strong club and Precision 2D played and the 1NT range 14-16.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  S
+vul     None
+
+# seat hand             | auction | expect | why
+S AKQ842.2.AK74.Q3      |         | 1C     | 17 HCP unbalanced
+S AQ52.KJ3.AQ4.J54      |         | 1C     | 17 balanced: above the 1NT range
+S AK52.Q73.KQ4.Q54      |         | 1NT    | 16 balanced: 1NT, not 1C
+S AK52.AQ3.KQ4.AJ4      |         | 1C     | 23 balanced: 1C, then 2NT or 3NT
+S AKQ4.AQ3.KQ4.AJ4      |         | 1C     | 25 balanced: 1C then 3NT
+S AK52.KQ3.KQ4.QJ4      |         | 2NT    | 20 balanced
+S AKQ842.2.A974.Q3      |         | 1C     | 15 HCP, six-card suit and a singleton: upgraded
+S AQ854.K3.K9.Q974      |         | 1S     | 5-card major, 13 HCP
+S 4.KQ854.A97.K984      |         | 1H     | 5-card major, 12 HCP
+S Q54.KJ3.KQ54.Q54      |         | 1D     | balanced 12 without a five-card major: the catch-all 1D
+S KJ4.Q53.Q542.K54      |         | 1D     | balanced 11, 1D could be short
+S 54.KQ9.A8.KQ9875      |         | 2C     | six clubs, 13 HCP
+S AQ54.KJ32.4.KJ54      |         | 2D     | 4-4-1-4, 14: short diamonds
+S 98.98.AQ8764.A98      |         | 1D     | six diamonds, 10 HCP
+S 4.KJ8732.Q94.QJ4      |         | 2H     | six hearts, 8 HCP: a normal weak two
