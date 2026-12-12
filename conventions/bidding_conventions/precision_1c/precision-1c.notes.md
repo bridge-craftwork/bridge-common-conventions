@@ -90,6 +90,10 @@ switch: a card that does not play it bids exactly as before).
   `precision-1c-rebids.bid` (the notrump rebids after 1♦; the other rebids are
   P2), the `!prec | tno is smp` gate on the 2NT rule in `strong-openings.bid`.
   The `.bbsa` map sets `bba` on a Precision card (convention-card branch).
+- **2NT may hold a five-card major** (and any five-card suit): Rick, 2026-12-12,
+  Neill p. 12 and p. 90. The opening rule takes every balanced 20-21 (5332
+  included); test cases cover a five-card suit in each of the four suits, and
+  `deals-opening-2nt-20-21.dlr` deals any balanced shape.
 - **Impossible negative**: the SMP cheat sheet (App. D) has no such response:
   8-11 hands with 4441 bid 1♥ and 12+ bid 2♠. The field stays off by default;
   the rule (BBA's SCS_Impossible_Negative, a 1♦ with an 8-10 4441) is not

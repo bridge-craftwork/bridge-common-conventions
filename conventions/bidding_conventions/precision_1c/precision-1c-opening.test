@@ -65,3 +65,10 @@ S AKQ2.AQ3.AJ4.KQ4      | 1C P 1D P | 3NT  | 25 balanced: 3NT
 # Responder uses the notrump system over the rebid (Neill p. 15): a transfer.
 card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
 N 852.J9862.743.Q9     | 1C P 1D P 1NT P | 2D     | Jacoby transfer over the 1NT rebid
+# 2NT may hold a five-card major, and any five-card suit (Neill p. 12 and p. 90;
+# Rick, 2026-12-12): 20-21 balanced 5332 opens 2NT, not 1C.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+S AKQ85.KQ3.KJ4.Q4      |         | 2NT    | 5332 with five spades, 20
+S KQ3.AKJ85.KQ4.Q4      |         | 2NT    | 5332 with five hearts, 20
+S KQ3.KQ4.AKJ85.Q4      |         | 2NT    | 5332 with five diamonds, 20
+S KQ3.KQ4.Q4.AKJ85      |         | 2NT    | 5332 with five clubs, 20
