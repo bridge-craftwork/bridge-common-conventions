@@ -325,6 +325,12 @@ when rkcb, asked keycards(t)
 
 # The asker places the contract. we.keycards(t) combines my exact count
 # with partner's answer; the deck limit of 5 keycards resolves "1 or 4".
+# The shape gate (Rick 2026-12-12, provisional): below 29 combined HCP
+# (my HCP and partner's floor) the average 6M does not pay even opposite
+# the higher count unless the asker's shape helps (rkcb-1430.notes.md,
+# calibration): a singleton or void, six trumps, or a ten-card fit.
+define kc_shape(t) = hcp + partner.hcp.min >= 29 | C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | we.fit(t).min >= 10
+
 when rkcb, answered keycards(t)
   7{t}  "Grand slam"
         when we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
@@ -361,11 +367,6 @@ when rkcb, answered keycards(t)
   # - otherwise he signs off in five, and the answerer corrects to six
   #   with the higher count (`keycard_correct`), where the card plays it
   #   (`slam.rkcb.responder_self_corrects`, the default).
-  # The shape gate (Rick 2026-12-12, provisional): below 29 combined HCP
-  # (my HCP and partner's floor) the average 6M does not pay even opposite
-  # the higher count unless the asker's shape helps (rkcb-1430.notes.md,
-  # calibration): a singleton or void, six trumps, or a ten-card fit.
-  define kc_shape(t) = hcp + partner.hcp.min >= 29 | C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | we.fit(t).min >= 10
   6{t}  "Small slam: the higher count, near sure"
         when kselfc, !partner.hcp.min >= 15, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_correct
   6{t}  "Small slam: the higher count, a strong teller"
