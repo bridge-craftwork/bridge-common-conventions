@@ -23,7 +23,7 @@ def deals(pbs, per, out):
     seen, chunks = set(), []
     for f in sorted((pbs / "bba").glob("*.pbn")):
         text = f.read_text(errors="replace")
-        boards = re.split(r"\n\s*\n(?=\[Event)", text.strip() + "\n")
+        boards = re.split(r"(?m)^(?=\[Event )", text)
         n = 0
         for b in boards:
             m = re.search(r'\[Deal "([^"]+)"\]', b)
@@ -63,7 +63,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rbb", required=True)
     ap.add_argument("--base", default="origin/bottom-review")
-    ap.add_argument("--pbs", default="../Practice-Bidding-Scenarios")
+    ap.add_argument("--pbs", default="../../Practice-Bidding-Scenarios")
     ap.add_argument("--per-scenario", type=int, default=20)
     ap.add_argument("--cards", nargs="+", default=["21GF-DEFAULT", "21GF-GIB", "Brill"])
     ap.add_argument("--gate", default="")
