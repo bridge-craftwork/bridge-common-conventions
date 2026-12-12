@@ -35,6 +35,36 @@ card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/p
 S KQ985.4.8.AQ9752      |         | 2C     | five spades and six clubs: 2C, the longer suit
 S 4.KQ985.AQ9752.8      |         | 1D     | five hearts and six diamonds: 1D
 S 4.KQ83.AQ95.9874      |         | 1D     | 1-4-4-4 (singleton spade): 1D, not a 2D shape
+
+# two_nt_opening = smp_19_20 (Neill p. 124): 2NT 19-20, 1C then 1NT 17-18, 2NT 21-23.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:two_nt_opening=smp_19_20 bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+S AKJ2.KQ3.KJ4.K54      |         | 2NT    | 20 balanced: 2NT under 19-20
+S AKJ2.KQ3.QJ4.K54      |         | 2NT    | 19 balanced: 2NT
+S AKQ2.KQ3.KJ4.K54      |         | 1C     | 21 balanced: 1C, then 2NT over 1D
+S AKJ2.KJ3.QJ4.Q54      |         | 1C     | 17 balanced: 1C, then 1NT
+S AKJ2.KJ3.QJ4.Q54      | 1C P 1D P | 1NT  | 17-18 balanced
+S AKQ2.KQ3.KJ4.K54      | 1C P 1D P | 2NT  | 21 balanced: 2NT over 1D
+
+# two_nt_opening = bba (BBA's way): no 2NT opening; 1C then the ladder.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:two_nt_opening=bba bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=13 notrump.one_nt.range_max=15
+S AKJ2.KQ3.KJ4.K54      |         | 1C     | 20 balanced: 1C, never 2NT
+S AKQ2.KQ3.KJ4.K54      |         | 1C     | 21 balanced: 1C
+S AQ42.KJ3.QJ4.K54      |         | 1C     | 16 balanced above a 13-15 1NT: 1C
+S AQ42.KJ3.QJ4.K54      | 1C P 1D P | 1NT  | 16 balanced: 1NT
+S AKJ2.KQ3.QJ4.K54      | 1C P 1D P | 1NT  | 19 balanced: 1NT
+S AKJ2.KQ3.KJ4.K54      | 1C P 1D P | 2NT  | 20 balanced: 2NT
+S AKQ2.AQ3.KJ4.K54      | 1C P 1D P | 2NT  | 22 balanced: 2NT
+S AKQ2.AQ3.AJ4.K54      | 1C P 1D P | 3NT  | 23 balanced: 3NT
+
+# smp (default): 1C then 1NT 17-19, 2NT 22-24, 3NT 25-27 (Neill p. 15).
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+S AKJ2.KQ3.QJ4.K54      | 1C P 1D P | 1NT  | 19 balanced: 1NT
+S AKQ2.AQ3.KJ4.K54      | 1C P 1D P | 2NT  | 22 balanced: 2NT
+S AKQ2.AQ3.AJ4.KQ4      | 1C P 1D P | 3NT  | 25 balanced: 3NT
+
+# Responder uses the notrump system over the rebid (Neill p. 15): a transfer.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+N 852.J9862.743.Q9     | 1C P 1D P 1NT P | 2D     | Jacoby transfer over the 1NT rebid
 # 2NT may hold a five-card major, and any five-card suit (Neill p. 12 and p. 90;
 # Rick, 2026-12-12): 20-21 balanced 5332 opens 2NT, not 1C.
 card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16

@@ -73,6 +73,23 @@ switch: a card that does not play it bids exactly as before).
   partnership choices: `notrump.two_nt.range_*` and `notrump.one_nt.seat_vul`
   carry them and the 1♣ bands follow the card's ranges (test cases with the
   19-20 option).
+- **`two_nt_opening`** (Rick, 2026-12-12; one field, several values).
+  `smp` (default): 2NT 20-21 balanced, five-card suit allowed (Neill pp. 12,
+  90); rebids 1NT 17-19, 2NT 22-24, 3NT 25-27 (p. 15). `smp_19_20`: 2NT
+  19-20 with a 14-16 1NT, rebids 1NT 17-18 and 2NT 21-23 (p. 124; the 3NT
+  edge and 24 balanced are ours). `bba`: no 2NT opening; balanced hands above
+  the card's 1NT range open 1C and rebid 1NT 16-19, 2NT 20-22, 3NT 23+.
+  The `bba` value is BBA's Precision and Precision-14-16 cards read as a black
+  box: grid specs `probes/bba-2nt-{Precision,Precision-14-16}-{open,rebid}.toml`
+  (rusty-bidding-bot, `rbb grid`, 2026-12-12): 1NT with 16 on the 14-16 card, 1C
+  with every balanced 17-26 (and 16 on the 13-15 card); after 1C P 1D P: 1NT
+  16-19 ("16 to 19 total points"), 2NT 20-22, 3NT 23-26. `minors` (5-5 minors
+  2NT, Dubois 3.5 p. 9, with the heart relay) waits for the heart-relay ladder.
+  Interaction with 2♦ and 1♦: none (2♦ and the 1♦ range do not read it).
+  Rules: `precision-1c-opening.bid` (bands, the 19-20 opening),
+  `precision-1c-rebids.bid` (the notrump rebids after 1♦; the other rebids are
+  P2), the `!prec | tno is smp` gate on the 2NT rule in `strong-openings.bid`.
+  The `.bbsa` map sets `bba` on a Precision card (convention-card branch).
 - **2NT may hold a five-card major** (and any five-card suit): Rick, 2026-12-12,
   Neill p. 12 and p. 90. The opening rule takes every balanced 20-21 (5332
   included); test cases cover a five-card suit in each of the four suits, and
