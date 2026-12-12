@@ -14,3 +14,13 @@ module precision-1c-opening "Precision 1♣: the opening's meaning"
   needs  standard-openings
 
 opening 1C = strong_club
+
+# The opening call itself, so that the defences can be measured and a card
+# that plays the convention opens it: 16+ HCP, any shape. Only the call:
+# the 1♦-1♠ responses, the rebids and the limited one-level openings are
+# the Precision track's, and below 16 HCP a hand opens as before.
+when opening
+  1C  "Precision 1♣: 16+ HCP, artificial and forcing"   alert
+      shows hcp>=16
+      artificial
+      priority 5
