@@ -2231,12 +2231,18 @@ takeout double is fixed separately (takeout-double.notes.md).
 - Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
 - Walsh style 1NT (2026-12-07): Larry Cohen, "Walsh Style" (larryco.com) and Robert S. Todd, "Thinking and Responding: Walsh and Extended Walsh" (advinbridge.com), cited in conventions/bidding_conventions/walsh; whether the 1NT rebid bypasses a four-card spade suit is a partnership agreement, so a card setting. Evidence that the robots do not play it: BBA grid `walsh1n-1C-1H-Basic-Bridge` (bcc-worktrees/q3-runs/grid, 2026-12-07), GIB tree `gib_tree.py show 1C-P-1H-P`, Brill `/explain` cache.
 
-## 1x P 1M P 4M shows 18+ HCP (Rick 2026-12-11)
+## 1x P 1M P 4M shows 18+ support points (Rick 2026-12-11, revised 2026-12-12)
 
-Opener's jump to game over a one-level major response is 18+ HCP in standard
-bidding, because responder may hold only 6. Brill's data: all 161 such calls
-held 18+ (minimum 18). We read the floor as 14 (hcp 14-21); on Brill board 6
-that made 6H fail `hcp+partner.hcp.min>=30`. Now `hcp>=18` on the 4M rule
-(the BBA-style card keeps its probed 17 with 19 support points). Hands with
-14-17 HCP and shape (tp above the jump-raise cap of 18) jump raise to 3M
-instead of bidding game. The Gazzilli test (17 HCP, 4S) now expects 3S.
+Opener's jump to game over a one-level major response is 18+ support
+points with at least 15 HCP in standard bidding: responder may hold only 6.
+Brill's data: all 161 such calls held 18+ HCP (minimum 18), but Rick rules
+on support points (2026-12-12): about 15 HCP and a singleton is enough. We
+read the floor as 14 HCP and 19 support points; on Brill board 6 the wrong
+reading made 6H fail `hcp+partner.hcp.min>=30`. Now `hcp>=15, tp(M)>=18` on
+both 4M rules (1x P 1M P and 1x P 1y P 1z P 1M P); the reading is 15-21 HCP,
+18-26 support points. The 3M jump raise takes tp 16-17, and 14 HCP with
+tp 18+ (below the 15 HCP floor). The BBA-style card keeps its probed 17 HCP
+with 19 support points. Brill board 6 (A5.AK52.KT532.A6, 1D P 1H P) still
+bids 4H. Gazzilli's 17-HCP hand stays 4S. Consequence for RKC (not edited
+here): rkcb-1430.test:115 expected 4NT on "partner's 19" (34); on 18 it is
+33 and the ask no longer fires.
