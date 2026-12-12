@@ -1,0 +1,77 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Mathe over their strong 1♣ (Bridge Bum, "Mathe"; Todd, Adventures in
+# Bridge, "Bidding over strong 2C (and 1C) openings"):
+#
+#   X     both majors, at least 4-4
+#   1NT   both minors, at least 4-4
+#   1♦ 1♥ 1♠   natural, five or more
+#
+# The values are those of a hand that may act over a strong club without
+# being strong itself (the Mathe scenario's own: 6-13 HCP); a 4-4 two-suiter
+# is shown only at favourable vulnerability, otherwise 5-4 or better
+# (the scenario's text). Advancer pulls the double or 1NT to the better
+# of the two suits, a jump inviting, and treats a suit as natural.
+# The minors 1NT needs 9+ HCP (self A/B 2026-12-12: at 8 or fewer it
+# lost, 54 boards and -79 IMPs on NS's contract errors).
+# Nothing is written for the two level and above (the pages do not give
+# it). See mathe.notes.md.
+
+module mathe "Mathe over a strong 1♣"
+  kind   convention
+  convention  competitive_bidding/mathe
+  needs  precision-1c-opening
+  skill  competitive_bidding/mathe
+
+define mathe_hcp  = hcp=6..14
+define mathe_majors = S>=4, H>=4, (S+H>=9 | favourable)
+define mathe_minors = C>=4, D>=4, (C+D>=9 | favourable)
+
+# ── Direct seat ──────────────────────────────────────────────────────
+after (1C:strong_club)
+  X   "Both majors: at least 4-4"   alert
+      shows mathe_majors, mathe_hcp
+      artificial
+      priority 2
+  1N  "Both minors: at least 4-4"   alert
+      shows mathe_minors, mathe_hcp, hcp>=9
+      artificial
+      priority 2
+  1D  "Natural: five or more diamonds"   shows D>=5, mathe_hcp
+      priority 1
+  1H  "Natural: five or more hearts"     shows H>=5, mathe_hcp
+      priority 1
+  1S  "Natural: five or more spades"     shows S>=5, mathe_hcp
+      priority 1
+  P   "No overcall"
+      priority 0
+
+# ── Advancer: the majors ─────────────────────────────────────────────
+after (1C:strong_club) X (P)
+  4S  "To play: four or more spades, game values"   shows S>=4, S>=H, hcp>=13
+      priority 3
+  4H  "To play: four or more hearts, game values"   shows H>=4, H>S, hcp>=13
+      priority 3
+  3S  "Invitational: four or more spades"   shows S>=4, S>=H, hcp=10..12
+      priority 2
+  3H  "Invitational: four or more hearts"   shows H>=4, H>S, hcp=10..12
+      priority 2
+  1S  "Prefers spades"   shows S>=H, hcp<=9
+      priority 1
+  1H  "Prefers hearts"   shows H>S, hcp<=9
+      priority 1
+
+# ── Advancer: the minors ─────────────────────────────────────────────
+after (1C:strong_club) 1N (P)
+  5D  "To play: four or more diamonds, game values"   shows D>=4, D>=C, hcp>=13
+      priority 3
+  5C  "To play: four or more clubs, game values"      shows C>=4, C>D, hcp>=13
+      priority 3
+  3D  "Invitational: four or more diamonds"   shows D>=4, D>=C, hcp=10..12
+      priority 2
+  3C  "Invitational: four or more clubs"      shows C>=4, C>D, hcp=10..12
+      priority 2
+  2D  "Prefers diamonds"   shows D>=C, hcp<=9
+      priority 1
+  2C  "Prefers clubs"      shows C>D, hcp<=9
+      priority 1

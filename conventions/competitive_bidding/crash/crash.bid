@@ -1,0 +1,80 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# CRASH over their strong 1♣ (Bridge Bum, "CRASH", the original version;
+# Colour, RAnk, SHape): the overcalls name a pair of suits by what they
+# have in common.
+#
+#   X     strength-showing (no two-suiter): 15+ HCP and no five-card suit
+#         (the CRASH scenario's own definition)
+#   1♦    two suits of one colour: clubs and spades, or diamonds and hearts
+#   1♥    two suits of one rank: the minors, or the majors
+#   1♠    natural, five or more
+#   1NT   two suits of one shape: clubs and hearts (rounded), or diamonds
+#         and spades (pointed)
+#
+# Each two-suiter shows at least 5-4 (4-4 at favourable vulnerability) and
+# the values of a hand that may act over a strong club (6-14 HCP).
+# Advancer bids his longest of the four suits the call can mean, at the
+# cheapest level, and the overcaller corrects when it is the other pair.
+# The pages give no ranges; these are the choices of this module
+# (crash.notes.md). BBA does not play CRASH.
+
+module crash "CRASH over a strong 1♣"
+  kind   convention
+  convention  competitive_bidding/crash
+  needs  precision-1c-opening
+  skill  competitive_bidding/crash
+
+define crash_hcp = hcp=6..14
+define crash_two(a,b) = a>=4, b>=4, (a+b>=9 | favourable)
+
+after (1C:strong_club)
+  X   "Strength: 15+ HCP, no five-card suit"   alert
+      shows hcp>=15, longest<=4
+      artificial
+      priority 1
+  1D  "Same colour: clubs and spades, or diamonds and hearts"   alert
+      shows crash_hcp, crash_two(C,S) | crash_two(D,H)
+      artificial
+      priority 2
+  1H  "Same rank: both minors, or both majors"   alert
+      shows crash_hcp, crash_two(C,D) | crash_two(H,S)
+      artificial
+      priority 2
+  1S  "Natural: five or more spades"   shows S>=5, crash_hcp
+      priority 1
+  1N  "Same shape: clubs and hearts, or diamonds and spades"   alert
+      shows crash_hcp, crash_two(C,H) | crash_two(D,S)
+      artificial
+      priority 2
+  P   "No overcall"
+      priority 0
+
+# Advancer: the longest of the possible suits.
+after (1C:strong_club) 1D (P)
+  1H  "Hearts: diamonds and hearts"   shows H>=D, H>=3, H>=S, H>=C
+      priority 1
+  1S  "Spades: clubs and spades"      shows S>H, S>=3
+      priority 1
+  2C  "Clubs: clubs and spades"       shows C>=4, C>H, C>S
+      priority 1
+  2D  "Diamonds: diamonds and hearts" shows D>=4, D>H, D>S
+      priority 1
+after (1C:strong_club) 1H (P)
+  1S  "Spades: the majors"   shows S>=H, S>=3
+      priority 1
+  2H  "Hearts: the majors"   shows H>S, H>=3
+      priority 1
+  2C  "Clubs: the minors"    shows C>=D, C>=4
+      priority 1
+  2D  "Diamonds: the minors" shows D>C, D>=4
+      priority 1
+after (1C:strong_club) 1N (P)
+  2C  "Clubs: clubs and hearts"       shows C>=4, C>=H, C>=S, C>=D
+      priority 1
+  2H  "Hearts: clubs and hearts"      shows H>=4, H>C
+      priority 1
+  2S  "Spades: diamonds and spades"   shows S>=4, S>D, S>=C
+      priority 1
+  2D  "Diamonds: diamonds and spades" shows D>=4, D>S
+      priority 1
