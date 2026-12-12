@@ -120,9 +120,18 @@ when opening
 # responses, and opener describes after 2♦ as without it (call grid,
 # 2026-11-28; GIB and Brill both answer as over a pass).
 after 2C (P) | 2C (X)
-  2D  "Waiting"                        artificial
+  # The waiting 2D is read as what the card's positive responses would
+  # not have shown: under their HCP floor (read-too-wide scan, Rick
+  # 2026-12-12: ours read 0-21 where BBA's 2D is 0-7 and Brill's 0-12,
+  # misread study). The hands at or above the floor with no positive suit
+  # to bid still wait with 2D, by the rule below, read as the one above.
+  2D  "Waiting: under {t_positive_hcp_min} HCP, no positive"      artificial
+      shows hcp<=t_positive_hcp_min-1
       when  two_d_resp is waiting | two_d_resp is negative
       priority -1
+  2D  "Waiting: no positive suit to show"                         artificial
+      when  two_d_resp is waiting | two_d_resp is negative
+      priority -2
   2H  "Positive: five or more hearts, {t_positive_hcp_min}+"
       shows H>=5, hcp>=t_positive_hcp_min
       when  !bust_2h, (H>=6, top5(H)>=3) | quality(H)>=good

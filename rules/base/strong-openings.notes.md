@@ -446,6 +446,20 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 2 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## The waiting 2D is read under the positive floor (Rick, 2026-12-12)
+
+2C-2D read 0-21 HCP: the 2D waiting call had no `shows`. The read-too-wide
+scan (bcc-worktrees/misread, `wide-out-rekeyed.txt`): ours 0-21 against
+BBA's 0-7 (gap 14, 571 boards) and Brill's 0-12 (gap 9, 558 boards).
+Now `2D shows hcp<=positive_min-1` (the card's own positive floor,
+`tuning.openings.strong.second_call.positive.hcp_min`, 8), priority -1;
+a second 2D at priority -2 with no `shows` keeps the hands at or above the
+floor with no positive suit to bid (a balanced hand bids 2NT; a poor five-card
+suit has no positive), read by partner as the rule above. Applies to the
+cards that play 2D waiting or negative (`two_d_resp`). Cards with the 2H
+bust response keep their own 2H meanings; the cap is the card's floor, not
+one number. Open: whether BBA's 0-7 is a cap or the usual hand.
+
 ## Sources
 
 - **Rick's rulings (2026-12-07):** the unbalanced strong cut as one tuning pair shared with base.bid's one-level top (not the card's 2♣ floor); 2♣ (their overcall) P then 3NT reads below the 3NT opening, as the uncontested 3NT rebid. Runs in `bcc-worktrees/tfu2-runs/`.
