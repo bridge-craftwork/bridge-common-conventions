@@ -867,3 +867,16 @@
 "impossible_2s.later.impossible_good_raise.total_points_min" = { value = 11, kind = "agreement", desc = "2S: Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points" }
 "jump_raises.second_call.mixed_raise_support.support_points_max" = { value = 10, kind = "agreement", desc = "3M: Mixed raise: four {M}, 7-10 support points" }
 "jump_raises.second_call.mixed_raise_support.support_points_min" = { value = 7, kind = "agreement", desc = "3M: Mixed raise: four {M}, 7-10 support points" }
+# `we.compete` (rbb docs/phase-b/we-compete.md; Rick 2026-12-10): the
+# engine's competitive answer, act / stop / double, from the trick model
+# version 0 (the Law's total split by power). Shadow mode while families
+# are measured: `enforce` false, nothing changes. No family adopts the
+# answer before version 1 is fitted (§12, decision 1).
+[compete]
+"enforce" = { value = false, kind = "switch", desc = "Engine: act on we.compete in every `compete when` scope (off: shadow mode, the answer is only reported)" }
+"hcp_per_trick" = { value = 300, min = 100, max = 600, kind = "judgment", desc = "Engine: we.compete's trick model, HCP of power a trick, hundredths (version 0: 3)" }
+"spread" = { value = 125, min = 25, max = 300, kind = "judgment", desc = "Engine: we.compete's trick model, the spread of the trick split, hundredths of a trick (version 0: 1.25)" }
+"margin" = { value = 0, min = -500, max = 500, kind = "judgment", desc = "Engine: we.compete, act must beat stop by this much (points at IMPs, percent at matchpoints)" }
+"leave_to_partner" = { value = 0, min = 0, max = 500, kind = "judgment", desc = "Engine: we.compete, added to stop in the direct seat when partner still has a call (0 until fitted with the band, decision 5)" }
+"p_partscore" = { value = 30, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours below the five level, percent" }
+"p_high" = { value = 50, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours at the five level or higher, percent" }
