@@ -15,6 +15,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  style = bidding_conventions/control_bids:style default first_or_second_round
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
+  param  kselfc = bidding_conventions/roman_keycard:responder_self_corrects default true   # Rick 2026-12-11; off on the GIB and Brill cards
   param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
 # ── A keycard ask in a minor out of room (Rick, 2026-12-09) ──────────
@@ -343,15 +344,27 @@ when rkcb, answered keycards(t)
         artificial
   6{t}  "Small slam"
         when kc_high(t)
+  # The answerer corrects an ambiguous answer on a card where he does
+  # (`slam.rkcb.responder_self_corrects`, the default): the asker signs off
+  # in five and partner bids six with the higher count.
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
   5{t}  "Signoff"
-        when we.keycards(t).max<=3     # filtered out as illegal when the answer
-                                       # is already 5{t}; P above covers that
+        when kselfc, we.keycards(t).max<=3     # filtered out as illegal when the answer
+                                               # is already 5{t}; P above covers that
         sets ask=keycard_correct(t)    # partner corrects only with 3-4
   5{t}  "Signoff"
-        when maybe we.keycards(t)>=4   # 0 or 3 / 1 or 4 still open
+        when kselfc, maybe we.keycards(t)>=4   # 0 or 3 / 1 or 4 still open
         sets ask=keycard_correct(t)
+  # A card whose answerer never corrects (GIB, Brill: RKC0314
+  # ResponderSelfCorrects = 0, Rick 2026-12-11): the asker settles it, by
+  # the deck first (`we.keycards`), then by the odds among the hands
+  # partner's calls allow that he holds the higher count (`we.keycards_high`,
+  # the same hands that give his likely ranges), else the lower count.
+  6{t}  "Small slam: the higher count is the likelier"
+        when !kselfc, maybe we.keycards(t)>=4, we.keycards_high(t) >= 50
+  5{t}  "Signoff"
+        when !kselfc
   # With clubs as trumps every answer but 5♣ passes the sign-off
   # (2026-10-05: we passed partner's artificial 5♦ on ~30 boards). Six
   # then: the answer is never a place to play, and an open count ("0 or

@@ -41,3 +41,10 @@ kind = "bool"
 label = "King ask: specific kings"
 desc = "The king ask is answered by the cheapest side king below six of trumps (six of trumps with none) instead of the number of kings. A new suit below trumps then asks for that king: seven of trumps with it, six of a higher suit below trumps with that king instead, six of trumps with neither. The asker places the grand"
 level = 7
+
+[treatments.responder_self_corrects]
+kind = "bool"
+label = "RKCB: the answerer corrects an ambiguous answer after a sign-off"
+desc = "After an answer that is one of two counts (1 or 4, 0 or 3) the asker signs off in five, and the answerer bids six holding the higher count. Off: the answerer always passes, so the asker settles it himself, by the deck's five keycards, then by which count is likelier from the answerer's shown strength, else the lower"
+default = true
+level = 6
