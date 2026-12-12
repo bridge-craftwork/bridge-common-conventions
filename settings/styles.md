@@ -71,6 +71,10 @@ card field `minor_suit_transfers:style`, became `two_s_three_c` (Rick,
 | 1NT and 2NT responses, minor transfers | one-nt.bid, two-nt-responses.bid, minor-transfers.bid | one-nt.notes.md, two-nt-responses.notes.md |
 | Stayman, Smolen, Jacoby transfers | conventions/bidding_conventions/ | stayman.notes.md, jacoby-transfers.notes.md |
 | Gerber, Exclusion Blackwood | conventions/bidding_conventions/ | |
+| Invitational jump shift in HCP (10-12, six or seven cards) | responses.bid (`responses.second_call.invitational_jump_shift.hcp_only`) | responses.notes.md |
+| 1NT (X): the minor transfers stay on | minor-transfers.bid (`notrump.minor_transfers.vs_double`) | minor-transfers.notes.md |
+| (1N) P (2D/2H): a cue of the transfer's suit is a two-suiter | vs-1nt.bid (`competitive.vs_1nt.cue_transfer_two_suiter`) | vs-1nt.notes.md |
+| (2M) X P 2NT P: the doubler's strong cue of their suit | vs-preempts.bid (`competitive.vs_preempts.doubler_cue`) | vs-preempts.notes.md |
 
 Setting names for these are not proposed yet: each module's notes hold
 the details.

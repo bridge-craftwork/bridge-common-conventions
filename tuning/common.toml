@@ -328,6 +328,7 @@
 "weak_jump_shift.rebid.new_suit.hcp_min" = { value = 17, kind = "agreement", desc = "cheapest(z): New suit: 4+ {z}, 17+, forcing" }
 "weak_jump_shift.rebid.raise_invitational.hcp_min" = { value = 16, kind = "agreement", desc = "3y: Raise: 3+ {y}, 16-17, invitational" }
 "weak_jump_shift.rebid.rebids.hcp_min" = { value = 18, kind = "agreement", desc = "3y: Raise: 3+ {y}, 16-17, invitational" }
+"second_call.invitational_jump_shift.hcp_only" = { value = false, kind = "switch", desc = "3m/3H invitational jump shift on 10-12 HCP with a six- or seven-card suit, not total points (BBA)" }
 
 [competitive]
 "after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
@@ -582,6 +583,8 @@
 "advances.second_call.mixed_raise_support.support_points_max" = { value = 9, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
 "advances.second_call.mixed_raise_support.support_points_min" = { value = 7, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
 "cappelletti.direct.cappelletti_long_suit.hcp_min" = { value = 10, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
+"vs_1nt.cue_transfer_two_suiter" = { value = false, kind = "switch", desc = "(1N) P (2D/2H): a cue of the transfer's suit shows the other major and a minor, 5-5 (BBA: Michaels cuebid)" }
+"vs_preempts.doubler_cue" = { value = false, kind = "switch", desc = "(2M) X P 2N P: the doubler with 18+ and four of the other major cues their suit, game forcing, instead of completing the relay (BBA)" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
@@ -699,6 +702,7 @@
 "super_accept.rebid.minimum.hcp_max" = { value = 15, kind = "agreement", desc = "3H: Four or more hearts, a minimum" }
 "texas.second_call.texas_only_slam.hcp_min" = { value = 4, kind = "agreement", desc = "4D: Texas: 6+ ♥, game only or slam values" }
 "stayman.slam_try.hcp_min" = { value = 13, kind = "agreement", desc = "4C: Slam try, six or more clubs" }
+"minor_transfers.vs_double" = { value = false, kind = "switch", desc = "1N (X): the minor transfers (2S/3C or the card's style) stay on over their double (BBA)" }
 
 [slam]
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }

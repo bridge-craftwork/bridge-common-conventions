@@ -91,3 +91,14 @@ E AQ9.A64.KQJ762.4      | 1N P 3C P 3D P                 | 4D     | 16 and six d
 W KJ5.KQ5.A83.QJ72      | 1N P 3C P 3D P 4D P            | 4H     | a fit, 16: accepts with a control bid
 W KJ5.KQJ5.83.AQJ7      | 1N P 3C P 3D P 4D P            | 5D     | a doubleton: declines
 W KJ5.KQ5.A83.QJ72      | 1N P 2S P 3C P 3H P            | 3N     | the splinter suit held
+
+# Over their double of our 1NT (tuning notrump.minor_transfers.vs_double,
+# BBA's style only): the transfers of the card's style stay on.
+card    21GF-DEFAULT bidding_conventions/minor_suit_transfers:style=two_s_three_c general.style=bba
+dealer  S
+N 5.J73.AQ9542.832      | 1NT X           | 3C     | six diamonds: transfer to diamonds over the double
+N 5.J73.832.QJ9542      | 1NT X           | 2S     | six clubs: transfer to clubs over the double
+S AK5.KJ72.Q94.QJ3      | 1NT X 2S P      | 3C     | the transfer is completed
+card    21GF-DEFAULT bidding_conventions/minor_suit_transfers:style=two_s_three_c
+dealer  S
+N 5.J73.AQ9542.832      | 1NT X           | P      | by default the double ends the transfers
