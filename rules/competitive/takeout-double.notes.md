@@ -655,6 +655,19 @@ passed hand's 3NT (12+ cannot happen; experts 10-11, rare); four of a
 minor; b4's North chose 2NT over 2♠ before (five spades and a club
 stopper), now 3♠.
 
+## The double jump reads 10+ HCP (Rick, 2026-12-12)
+
+`1m X P 3M` and the other double jumps to the three level (3D over 1C)
+read as 10+ HCP with the length kept (five or more in the major, six or
+more diamonds). Evidence (bcc-worktrees/misread, `takeout-x-boards.csv`):
+our reading was 2.5-3.5 HCP too low about 90% of the time; BBA `1m X P
+3M`, 78 of 81 boards off badly; Brill, 79 of 79. The earlier "9-11 total
+points" was BBA's own meaning, which misreads the calls' HCP. New tuning
+`takeout.second_call.double_jump_major.hcp_min` (10; Brill card 10) and
+`double_jump_minor` 10-14 (the earlier 7-10, Brill 11-14). The 3M call is
+chosen from 10 HCP with five, the single jump keeping four. Tests:
+takeout-double.test (9 HCP five spades jumps once, 10 HCP twice).
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in

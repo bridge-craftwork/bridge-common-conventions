@@ -64,6 +64,7 @@ module takeout-double "Takeout doubles"
   param  t_takeout_raise_short_hcp_min = tuning.doubles.takeout.direct.takeout_raise_short.hcp_min   # 13
   param  t_takeout_unbid_suits_13_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits_13.points_min   # 13
   param  t_takeout_unbid_suits_points_min = tuning.doubles.takeout.direct.takeout_unbid_suits.points_min   # 12
+  param  t_dj_major_hcp_min = tuning.doubles.takeout.second_call.double_jump_major.hcp_min   # 10 (Rick 2026-12-12)
   param  t_dj_minor_hcp_min = tuning.doubles.takeout.second_call.double_jump_minor.hcp_min   # 7 (Brill 11)
   param  t_dj_minor_hcp_max = tuning.doubles.takeout.second_call.double_jump_minor.hcp_max   # 10 (Brill 14)
   param  t_game_jump_hcp_min = tuning.doubles.takeout.second_call.game_jump.hcp_min   # 7 (Brill 12)
@@ -159,8 +160,10 @@ after (1x) X (P)
 # (total-tricks.bid) read them as 5-6 HCP to play (Brill daily 2026-12-10
 # IMP-strong b4: P P 1C X P 3S, Brill's "5+ spades, 12-14 spade
 # points", and the doubler passed a cold game).
-# - A double jump in a major invites with five or more and the jump's
-#   9-11 total points, passed hand or not: BBA (5, 9-11 total points,
+# - A double jump in a major invites with five or more and 10+ HCP
+#   Rick 2026-12-12: our reading was 2.5-3.5 HCP too low about 90% of the
+#   time, BBA 1m X P 3M 78 of 81, Brill 79 of 79; the earlier 9-11 total
+#   points were BBA's meaning (passed hand or not; BBA 5, 9-11 total points,
 #   every position and card), Brill (5+, 10-12 HCP), the expert deals
 #   (238 of 261 over 1m X P held five or more, 163 held 9-11 HCP). With
 #   five it is chosen over the single jump, which keeps four, as BBA.
@@ -171,10 +174,10 @@ after (1x) X (P)
 #   cards, 7-11 HCP; experts 5+, median 10-11; Brill 12+ HCP, six over
 #   a minor). Described only.
 after (1x) X (P)
-  3H  "Invitational: {t_band_9_points_min}-11 total points, five or more hearts"   shows H>=5, H>=S, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1
+  3H  "Invitational: {t_dj_major_hcp_min}+ HCP, five or more hearts"   shows H>=5, H>=S, hcp>=t_dj_major_hcp_min
       when  x is C | x is D
       sets  ask=invite(H)
-  3S  "Invitational: {t_band_9_points_min}-11 total points, five or more spades"   shows S>=5, S>H | x is H, hcp+length_points=t_band_9_points_min..t_cue_bid_asks_points_min-1
+  3S  "Invitational: {t_dj_major_hcp_min}+ HCP, five or more spades"   shows S>=5, S>H | x is H, hcp>=t_dj_major_hcp_min
       when  x is not S
       sets  ask=invite(S)
   3D  "Invitational: six or more diamonds, {t_dj_minor_hcp_min}-{t_dj_minor_hcp_max} HCP"   shows D>=6, H<=3, S<=3, hcp=t_dj_minor_hcp_min..t_dj_minor_hcp_max
