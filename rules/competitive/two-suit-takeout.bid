@@ -1,0 +1,28 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The two-suit takeout double (`competitive_bidding/takeout_doubles:two_suit`;
+# BBA's "Two suit takeout double", on by the 21GF cards): when they have
+# bid exactly two suits, one each, and partner has passed, a double asks
+# for the other two: four or more cards in each, at most three in each of
+# theirs, 10-16 HCP. BBA's probed hands (bba-gap, 2026-12-11, 176 boards):
+# 10-16 HCP, 58 and 61 of them 10 and 11, one to three cards in the
+# doubled suit.
+#
+# Written for the sequences with two suits: (1x) P (1y) X, over 1C P 1D,
+# 1C P 1H, 1C P 1S, 1D P 1H, 1D P 1S, 1H P 1S. BBA's longer ones
+# ((1D) P (1H) P (1S) X: the unbid suit and the opener's first suit) are
+# not modelled.
+
+module two-suit-takeout "Two-suit takeout double"
+  kind   convention
+  needs  base
+  skill  competitive_bidding/takeout_doubles
+  param  two_suit = competitive_bidding/takeout_doubles:two_suit default false
+
+after (1x) P (1y) when two_suit, x is not y
+  X   "Two-suit takeout: four or more in each of the other two suits"
+      alert
+      shows hcp=10..16, x<=3, y<=3
+      shows C>=4 | x is C | y is C, D>=4 | x is D | y is D
+      shows H>=4 | x is H | y is H, S>=4 | x is S | y is S
+      priority 2

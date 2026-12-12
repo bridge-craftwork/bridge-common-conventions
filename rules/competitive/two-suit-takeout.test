@@ -1,0 +1,13 @@
+# The two-suit takeout double (card field
+# competitive_bidding/takeout_doubles:two_suit). Hands: bba-gap boards
+# (BBA's alert "Two suit takeout double").
+card    21GF-DEFAULT competitive_bidding/takeout_doubles:two_suit=true
+dealer  N
+
+# seat hand                | auction   | expect | why
+W QT53.A73.T432.A5         | 1C P 1H   | X      | spades and diamonds, 10 HCP, short in their clubs and hearts
+W KQ82.K762.K98.T5         | 1C P 1D   | X      | both majors over 1C P 1D, 10 HCP
+W KT7.KT76.63.A953         | 1D P 1S   | X      | clubs and hearts over 1D P 1S, 10 HCP
+W KQ7.J953.J943.A6         | 1C P 1H   | P      | three spades: not the two-suiter
+card    21GF-DEFAULT competitive_bidding/takeout_doubles:two_suit=false
+W QT53.A73.T432.A5         | 1C P 1H   | P      | the card without it passes

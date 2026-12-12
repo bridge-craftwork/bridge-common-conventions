@@ -1,0 +1,48 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Lebensohl after our 1m is overcalled at the two level
+# (`competitive_bidding/lebensohl:after_1m`; BBA's "Lebensohl after 1m",
+# on by the 21GF cards). 1C (2H), 1C (2S), 1D (2H), 1D (2S):
+#
+# - 2NT is the relay to 3C: a weak hand (6-10 HCP) with a six-card suit
+#   that would bid it at the three level without the values for a free
+#   bid. Opener bids 3C as asked; responder passes with clubs or bids
+#   his suit, to play (the slow route is the weak one).
+# - A direct three-level suit is the constructive one: 11+ HCP
+#   (after-interference.bid, `leb1m`); the cue of their suit stays the
+#   limit raise or better in partner's minor (support cuebids).
+#
+# BBA's 2NT hands (bba-gap, 2026-12-11): 87 boards, 8-10 HCP in 61 of 87,
+# a six or seven-card suit in 74; its direct three-level suits run from
+# 9 to 20 HCP, median 11-12. Sources: Bridge Bum, "Lebensohl" (the same
+# structure over a 1NT overcall) and BBA's alert; see the notes.
+
+module lebensohl-after-1m "Lebensohl after our 1m is overcalled"
+  kind   convention
+  needs  base
+  skill  competitive_bidding/lebensohl
+  param  leb1m = competitive_bidding/lebensohl:after_1m default false
+  param  t_relay_hcp_max = tuning.competitive.after_interference.leb1m.relay_hcp_max   # 10
+
+after 1x (2y) when leb1m, x is C | x is D, y is H | y is S
+  2N  "Lebensohl: relay to 3C, a weak hand with a long suit"
+      alert  artificial
+      shows  hcp=6..t_relay_hcp_max, C>=6 | D>=6 | H>=6 | S>=6
+      sets   forcing=round, ask=leb_relay_1m
+      priority 2
+
+after 1x (2y) 2N (P) when leb1m, x is C | x is D, y is H | y is S
+  3C  "Lebensohl: as asked"
+      alert  artificial
+      priority 1
+
+after 1x (2y) 2N (P) 3C (P) when leb1m, x is C | x is D, y is H | y is S
+  P   "Clubs: to play"                     shows C>=6, x is D
+      priority 2
+  3D  "Diamonds: to play"                  shows D>=6, x is C
+      priority 2
+  3H  "Hearts: to play"                    shows H>=6, y is S
+      priority 2
+  3S  "Spades: to play"                    shows S>=6, y is H
+      priority 2
+  P   "Weak: to play in clubs"             priority -10

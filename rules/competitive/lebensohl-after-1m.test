@@ -1,0 +1,18 @@
+# Lebensohl after our 1m is overcalled (card field
+# competitive_bidding/lebensohl:after_1m): 2NT relays to 3C for the weak
+# hand with a long suit, a direct three-level suit is constructive.
+# Hands: bba-gap boards (BBA's "Lebensohl after 1m").
+card    21GF-DEFAULT competitive_bidding/lebensohl:after_1m=true
+dealer  N
+
+# seat hand                | auction          | expect | why
+S T3.KQT743.763.A4         | 1D 2S            | 2NT    | 9 HCP, six hearts: the weak relay
+S 94.AQ.42.QJT7543         | 1D 2S            | 2NT    | 9 HCP, seven clubs
+S J84.Q3.AQ7532.92         | 1C 2H            | 2NT    | 9 HCP, six diamonds
+S 542.AQJT87.JT.42         | 1D 2S            | 2NT    | 8 HCP, six hearts
+S 54.AKQJ98.K64.43         | 1D 2S            | 3H     | 12 HCP, six hearts: constructive, direct
+N A82.K5.KJ752.Q93         | 1D 2S 2NT P      | 3C     | opener completes the relay as asked
+S T3.KQT743.763.A4         | 1D 2S 2NT P 3C P | 3H     | the relay then the suit: to play
+S 94.AQ.42.QJT7543         | 1D 2S 2NT P 3C P | P      | clubs: pass the completion
+card    21GF-DEFAULT competitive_bidding/lebensohl:after_1m=false
+S T3.KQT743.763.A4         | 1D 2S            | 3H     | the card without the relay: the direct three-level suit
