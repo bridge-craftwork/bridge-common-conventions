@@ -131,6 +131,13 @@ define schuler21 = gf21, we.gf, style21 is schuler
 
 # ── After a one-level new-suit response ───────────────────────────────
 after 1x (P) 1y (P) when !tw(x)
+  # A passed hand's one-level new suit is not forcing (Rick 2026-12-11,
+  # responses.notes.md): a minimum opener with three or more in the suit
+  # (a fit or tolerance) and no suit of its own to rebid may pass. Partner's
+  # HCP cap (passed hand: at most 11) tells it from an unpassed response.
+  P   "Minimum with a fit or tolerance for a passed hand's {y}"
+      shows y>=3, x<=5, suit_points<=t_jump_rebid_suit_points_min-1
+      when  partner.hcp<=11
   2y  "Raise: 4+ {y}, minimum"             shows y>=4, tp(y)<=t_jump_raise_support_points_min-1   sets trump=y
       when  !raise_hcp
   3y  "Jump raise: 4+ {y}, {t_jump_raise_support_points_min}-{t_jump_raise_support_points_max}"          shows y>=4, tp(y)=t_jump_raise_support_points_min..t_jump_raise_support_points_max   sets trump=y
