@@ -897,7 +897,11 @@ order = [
 
 [[place]]
 convention = "competitive_bidding/lebensohl"
-switches = { "notrump.lebensohl.play" = "over_1nt_interference", "competitive.lebensohl_weak_twos.play" = "after_weak_two_double" }
+switches = { "notrump.lebensohl.play" = "over_1nt_interference", "competitive.lebensohl_weak_twos.play" = "after_weak_two_double", "competitive.lebensohl_after_1m.play" = "after_1m" }
+
+[[place]]
+convention = "competitive_bidding/takeout_doubles"
+switches = { "doubles.two_suit_takeout.play" = "two_suit" }
 
 [[place]]
 convention = "competitive_bidding/rubensohl"

@@ -585,6 +585,9 @@
 "cappelletti.direct.cappelletti_long_suit.hcp_min" = { value = 10, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
 "vs_1nt.cue_transfer_two_suiter" = { value = false, kind = "switch", desc = "(1N) P (2D/2H): a cue of the transfer's suit shows the other major and a minor, 5-5 (BBA: Michaels cuebid)" }
 "vs_preempts.doubler_cue" = { value = false, kind = "switch", desc = "(2M) X P 2N P: the doubler with 18+ and four of the other major cues their suit, game forcing, instead of completing the relay (BBA)" }
+"after_interference.leb1m.direct_hcp_min" = { value = 11, kind = "agreement", desc = "1m (2M): with Lebensohl, a direct three-level suit from this many HCP; a weaker hand with a six-card suit relays through 2NT" }
+"after_interference.leb1m.relay_hcp_min" = { value = 8, kind = "agreement", desc = "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, from this many HCP" }
+"after_interference.leb1m.relay_hcp_max" = { value = 10, kind = "agreement", desc = "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, up to this many HCP" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }
