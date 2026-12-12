@@ -59,16 +59,6 @@ contract 14.9% → 20.8%.
 - Invitation boundaries over a simple raise (`KQ654.KQ85.A2.J8`: BBA passes,
   we invite with 17 support points).
 - 1D-1S with four clubs, balanced: BBA mixes 1NT and 2C.
-- **BBA passes partner's forcing one-level new-suit response** (1m-1M, 1C-1D,
-  1H-1S) with a minimum: a BBA bug (Rick 2026-12-11). A new suit by a
-  responder is forcing, so we never pass it. Accepted difference, dropped
-  from the gap counts (`bba-gap/accepted-bba-differences.toml`, the filter the
-  gap scripts read: the auction with leading passes stripped matches
-  `^(1[CD] Pass 1[HS]|1C Pass 1D|1H Pass 1S) Pass$` and BBA's call is Pass).
-  BBA's pass does gain on random deals (bba-gap 2026-12-11: 202 boards,
-  -221 IMPs on the acting side's p-weighted contract errors; corpus 222
-  boards, -199): a hint to check our weak responders later. (All 202 boards have the opener in third or fourth seat,
-  the responder a passed hand.)
 
 
 ## Hands with no rebid at all (2026-09-22)
