@@ -258,34 +258,30 @@ after 1N (2C) 3C (P) when vs_2c, mtp, style is two_s_three_c
 # ── Over their double of our 1NT (`notrump.minor_transfers.vs_double`,
 # BBA's treatment, general.style=bba: bba-gap 2026-12-11, 1NT (X): 2S
 # and 3C transfers kept, 128 boards, -316 IMPs on our contract errors).
-# Every treatment keeps its own calls, as over 2C, without the floor:
-# running is the point (the major transfers' rule over the double too).
+# The relay, 2S/3C and 2NT/3C treatments keep their own calls, as over 2C,
+# without the floor: running is the point (the major transfers' rule over
+# the double too). Four-way has no answers written here and stays off.
 after 1N (X) when mt_x, mtp, style is relay
   2S  "Relay to 3♣: a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
       sets forcing=round, ask=relay
       artificial
       priority 1
-after 1N (X) 2S (P) when mt_x, mtp, style is relay
-  3C  "Completes the relay"  artificial
-
-after 1N (X) when mt_x, mtp, style is four_way | style is four_way_reversed
-  2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(C)  artificial  priority 1
-  2N  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(D)  artificial  priority 1
-
 after 1N (X) when mt_x, mtp, style is two_nt_three_c
   3C  "Transfer to diamonds: six or more diamonds"  alert
       shows D>=6, C<=3, H<=3, S<=3
       sets  forcing=round, ask=transfer(D)
       artificial
-      priority 1
-after 1N (X) 3C (P) when mt_x, mtp, style is two_nt_three_c
-  3D  "Completes the transfer"
-
+      priority 2
 after 1N (X) when mt_x, mtp, style is two_s_three_c
   2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(C)  artificial  priority 1
   3C  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(D)  artificial  priority 1
-after 1N (X) 2S (P) when mt_x, mtp, style is two_s_three_c
+
+# Opener completes only a transfer our own rules made (the card may play
+# a natural 2S over the double, which opener passes).
+when asked relay, partner.last=2S, they.bid, mt_x, mtp, style is relay
+  3C  "Completes the relay"  artificial
+when asked transfer(C), partner.last=2S, they.bid, mt_x, mtp, style is two_s_three_c
   3C  "Completes the transfer"
-after 1N (X) 3C (P) when mt_x, mtp, style is two_s_three_c
+when asked transfer(D), partner.last=3C, they.bid, mt_x, mtp, style is two_s_three_c | style is two_nt_three_c
   3D  "Completes the transfer"
