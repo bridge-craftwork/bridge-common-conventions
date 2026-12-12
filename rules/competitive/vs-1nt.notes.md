@@ -154,6 +154,15 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 
 - 7 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
 
+## Their transfer: the cue of its suit, `bba` only (bba-gap, 2026-12-11)
+
+`tuning competitive.vs_1nt.cue_transfer_two_suiter` (default false;
+`general.style=bba` true): after (1N) P (2D) a 2H cue shows spades and a
+minor, after (1N) P (2H) a 2S cue shows hearts and a minor, five cards each
+at least and any strength from 5 HCP (BBA alerts "Michaels Cuebid"; probed
+hands 5-17 HCP, 5-5 and 6-5 shapes). 10 random / 59 corpus boards, -4 / -49
+IMPs with us passing. Not changed by default.
+
 ## Sources
 
 - Bridge Bum: "Cappelletti (Hamilton)", https://www.bridgebum.com/cappelletti.php

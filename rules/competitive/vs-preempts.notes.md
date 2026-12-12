@@ -326,6 +326,17 @@ past 3NT and short of game. A major's raise to 4M is the game and stays.
 over our pass, 22 boards, -86). Standard practice: no four-level minor
 invitations over a preempt.
 
+## The doubler's strong cue after the relay, `bba` only (bba-gap, 2026-12-11)
+
+`tuning competitive.vs_preempts.doubler_cue` (default false;
+`general.style=bba` true): (2M) X P 2NT P, the doubler with 18+ HCP and four
+cards in the other major cues their suit (3S over 2S, 3H over 2H) instead of
+completing 3C; artificial, game forcing, advancer answers 3NT with their
+suit stopped, else a major of four, else 3NT anyway. BBA does it with
+18-21 HCP (106 of 129 probed boards also have the four-card major). 15
+random / 115 corpus boards, -30 / -20 IMPs with 3C. Not changed by default;
+the advancer's answers are ours (BBA's were not probed).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
