@@ -1,0 +1,16 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The opening meaning of a Precision 1♣, and nothing else: a strong,
+# artificial, forcing opening (16+ HCP, any shape) on the card that plays
+# `bidding_conventions/precision_1c`. It exists so that a defence can name
+# it (`after (1C:strong_club)`); the opener's own responses and rebids are
+# the Precision track's (rusty-bidding-bot docs/precision-plan.md, P1), and
+# this module is the place they will extend. Written as the override the
+# language provides (LANGUAGE.md section 3, "Opening meanings").
+
+module precision-1c-opening "Precision 1♣: the opening's meaning"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  standard-openings
+
+opening 1C = strong_club

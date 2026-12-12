@@ -1,0 +1,22 @@
+# Mathe over a strong 1♣ (the default card with Precision 1♣ and Mathe on).
+card    21GF-DEFAULT bidding_conventions/precision_1c=true competitive_bidding/mathe=true
+dealer  E
+vul     None
+
+# seat hand                  | auction     | expect | why
+S KQ52.AJ973.43.62           | 1C          | X      | five-four in the majors
+S KQ52.AJ97.432.62           | 1C          | P      | 4-4 majors not vulnerable-favourable: pass
+S 62.43.KJ752.AQ95           | 1C          | 1N     | minors, 5-4
+S AQ752.43.J84.J62           | 1C          | 1S     | natural spades
+S 52.K43.QJ976.AJ5           | 1C          | 1D     | natural diamonds
+S 52.K43.QJ6.AKJ98           | 1C          | P      | 15 HCP: too strong, and not the shape
+# Advancer.
+N Q852.J73.K42.J63           | 1C X P      | 1S     | four spades, weak: prefers spades
+N 852.QJ73.K42.J63           | 1C X P      | 1H     | four hearts, weak
+N KQ52.J73.K42.J63           | 1C X P      | 3S     | ten HCP and four spades: invitational jump
+N KQ52.J73.AK2.J63           | 1C X P      | 4S     | thirteen HCP and four spades: game
+N 852.43.KQJ72.J63           | 1C 1N P     | 2D     | diamonds preferred
+N 852.43.Q72.KQJ63           | 1C 1N P     | 2C     | clubs preferred
+dealer  E
+vul     EW
+S KQ52.AJ97.432.62           | 1C          | X      | 4-4 in the majors at favourable vulnerability
