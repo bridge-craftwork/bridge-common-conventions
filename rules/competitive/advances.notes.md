@@ -580,6 +580,16 @@ default 7) is left unmapped in convention-card's bbsa map: Rick knows of
 no BBA key for it, so a .bbsa import leaves the default and a card sets
 it in its JSON.
 
+## bba-gap study (2026-12-11): a defender with extra values
+
+Once they bid on, a defender whose overcall or takeout double did not
+show 16+ HCP had nothing above the silence pass. Against BEN this was
+the largest single leak of the four-level family (125 tables, -214 on
+the contract errors; e.g. AKQ874.KJ92..KJ3 passing 1D P P X 1H P 2D).
+New fallbacks at priority -6: six cards of an unbid suit, or four of
+partner's natural suit, with 16+ HCP bid again, up to the four level;
+not when partner doubled or made an artificial call.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -620,3 +630,4 @@ it in its JSON.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.

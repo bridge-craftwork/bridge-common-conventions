@@ -685,6 +685,50 @@ when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.str
       when  own_suit(C), long_rebid(C), defenders_contest, cheapest_rank(C)<=15
       priority -4
 
+# ── A defender with extra values does not fall silent ────────────────
+# We are defending and they bid on; my earlier call (an overcall or a
+# takeout double) did not show 16+ HCP. Before these rules such a hand
+# found nothing above the silence pass below (bba-gap study, 2026-12-11:
+# BEN triangle, 125 tables where we passed here and BBA bid on, -214
+# IMPs on our contract errors; e.g. Pass 2S X Pass 2NT Pass 3C Pass 3D
+# Pass with A.AKQJ.64.QJ9532, or 1D P P X 1H P 2D with AKQ874.KJ92..KJ3).
+# With six cards of a suit nobody else has bid I bid it; with four of
+# partner's suit I raise; up to the four level. Standard practice: a
+# strong hand bids again when partner may hold nothing.
+when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(partner.last=X), !(partner.last=XX), !(me.last=P), !partner.last_artificial
+  cheapest(S) "Extra values: six or more spades, 16+"
+      shows S>=6, hcp>=16
+      when  !lho.named(S), !rho.named(S), cheapest_rank(S)<=23
+      priority -6
+  cheapest(H) "Extra values: six or more hearts, 16+"
+      shows H>=6, hcp>=16
+      when  !lho.named(H), !rho.named(H), cheapest_rank(H)<=22
+      priority -6
+  cheapest(D) "Extra values: six or more diamonds, 16+"
+      shows D>=6, hcp>=16
+      when  !lho.named(D), !rho.named(D), cheapest_rank(D)<=21
+      priority -6
+  cheapest(C) "Extra values: six or more clubs, 16+"
+      shows C>=6, hcp>=16
+      when  !lho.named(C), !rho.named(C), cheapest_rank(C)<=20
+      priority -6
+  cheapest(S) "Extra values: four-card support, 16+"
+      shows S>=4, hcp>=16
+      when  partner.named(S), !lho.named(S), !rho.named(S), cheapest_rank(S)<=23
+      priority -6
+  cheapest(H) "Extra values: four-card support, 16+"
+      shows H>=4, hcp>=16
+      when  partner.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=22
+      priority -6
+  cheapest(D) "Extra values: four-card support, 16+"
+      shows D>=4, hcp>=16
+      when  partner.named(D), !lho.named(D), !rho.named(D), cheapest_rank(D)<=21
+      priority -6
+  cheapest(C) "Extra values: four-card support, 16+"
+      shows C>=4, hcp>=16
+      when  partner.named(C), !lho.named(C), !rho.named(C), cheapest_rank(C)<=20
+      priority -6
+
 # ── The defending side once the opening side bids on ─────────────────
 # They opened; we have overcalled, advanced or raised, and they have bid
 # again. Each of us has described his hand once, so with nothing new to
