@@ -1,0 +1,8 @@
+# 1C by partner, responder a passed hand with 8-9 HCP.
+# Auction: P P 1C P. Source: SMP p. 45.
+# Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
+# the opener (dealer north); both opponents are kept quiet.
+dealer north
+produce 100
+condition ((not shape(south, any 4333+any 4432+any 5332) and hcp(south)>=16) or (shape(south, any 4333+any 4432+any 5332) and ((hcp(south)>=17 and hcp(south)<=19) or hcp(south)>=22))) and hcp(north)>=8 and hcp(north)<=9 and hcp(east)<10 and hcp(west)<10
+action printpbn

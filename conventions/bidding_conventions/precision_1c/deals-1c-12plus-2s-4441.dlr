@@ -1,0 +1,8 @@
+# 1C-2S: 12+ HCP, any 4441 (2NT asks for the singleton).
+# Auction: 1C P 2S. Source: SMP p. 45.
+# Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
+# the opener (dealer south); both opponents are kept quiet.
+dealer south
+produce 100
+condition ((not shape(south, any 4333+any 4432+any 5332) and hcp(south)>=16) or (shape(south, any 4333+any 4432+any 5332) and ((hcp(south)>=17 and hcp(south)<=19) or hcp(south)>=22))) and hcp(north)>=12 and shape(north, any 4441) and hcp(east)<10 and hcp(west)<10
+action printpbn
