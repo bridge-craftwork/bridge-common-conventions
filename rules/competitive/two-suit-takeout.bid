@@ -4,9 +4,13 @@
 # BBA's "Two suit takeout double", on by the 21GF cards): when they have
 # bid exactly two suits, one each, and partner has passed, a double asks
 # for the other two: four or more cards in each, at most three in each of
-# theirs, 10-16 HCP. BBA's probed hands (bba-gap, 2026-12-11, 176 boards):
-# 10-16 HCP, 58 and 61 of them 10 and 11, one to three cards in the
-# doubled suit.
+# theirs, 11 HCP. BBA's alerted hands (bba-gap, 2026-12-11, 176 boards, 86
+# of them in the two-suit sequences below): all 10 or 11 HCP, 4-4 in the
+# unbid suits, two or three cards in each of theirs. On those shapes BBA
+# doubles 11 HCP 46 times of 48 and 10 HCP 40 times of 87 (no feature of
+# the hand separates the 10s that I found), so a double from 11; with 12+
+# the hand is another double's. First version at 10-16: 49 of our doubles
+# met BBA's pass, 47 of them with 10 HCP.
 #
 # Written for the sequences with two suits: (1x) P (1y) X, over 1C P 1D,
 # 1C P 1H, 1C P 1S, 1D P 1H, 1D P 1S, 1H P 1S. BBA's longer ones
@@ -22,7 +26,7 @@ module two-suit-takeout "Two-suit takeout double"
 after (1x) P (1y) when two_suit, x is not y
   X   "Two-suit takeout: four or more in each of the other two suits"
       alert
-      shows hcp=10..16, x<=3, y<=3
+      shows hcp=11..11, x<=3, y<=3
       shows C>=4 | x is C | y is C, D>=4 | x is D | y is D
       shows H>=4 | x is H | y is H, S>=4 | x is S | y is S
       priority 2

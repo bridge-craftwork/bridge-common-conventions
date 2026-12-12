@@ -5,9 +5,10 @@ card    21GF-DEFAULT competitive_bidding/takeout_doubles:two_suit=true
 dealer  N
 
 # seat hand                | auction   | expect | why
-W QT53.A73.T432.A5         | 1C P 1H   | X      | spades and diamonds, 10 HCP, short in their clubs and hearts
-W KQ82.K762.K98.T5         | 1C P 1D   | X      | both majors over 1C P 1D, 10 HCP
-W KT7.KT76.63.A953         | 1D P 1S   | X      | clubs and hearts over 1D P 1S, 10 HCP
+W Q753.AQJ2.Q9.865         | 1C P 1D   | X      | both majors, 11 HCP (BBA's)
+W QT53.A73.T432.A5         | 1C P 1H   | P      | 10 HCP: BBA doubles about half of these; we pass
+W AJ82.K762.K98.T5         | 1C P 1D   | X      | both majors over 1C P 1D, 11 HCP
+W KT7.KT76.63.AJ53        | 1D P 1S   | X      | clubs and hearts over 1D P 1S, 11 HCP
 W KQ7.J953.J943.A6         | 1C P 1H   | P      | three spades: not the two-suiter
 card    21GF-DEFAULT competitive_bidding/takeout_doubles:two_suit=false
 W QT53.A73.T432.A5         | 1C P 1H   | P      | the card without it passes
