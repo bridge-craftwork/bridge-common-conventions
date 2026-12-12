@@ -317,6 +317,26 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 
 - Here (3NT over their preempt, 18+ with a stopper): the 100k offset 1 -96.4 IMPs on 69 boards (halves -68.3 / -28.0, agree), offset 2 -97.3 on 64 (-74.8 / -22.5, agree).
 
+## bba-gap study (2026-12-11): advancing a three-level overcall
+
+After (2x) 3m (P) the invitational raise to 4m went (BBA passed on 130
+100k boards where we raised, -107 IMPs on our contract errors): 4m is
+past 3NT and short of game. A major's raise to 4M is the game and stays.
+3NT is allowed with three-card support for partner's minor (BBA bid 3NT
+over our pass, 22 boards, -86). Standard practice: no four-level minor
+invitations over a preempt.
+
+## The doubler's strong cue after the relay, `bba` only (bba-gap, 2026-12-11)
+
+`tuning competitive.vs_preempts.doubler_cue` (default false;
+`general.style=bba` true): (2M) X P 2NT P, the doubler with 18+ HCP and four
+cards in the other major cues their suit (3S over 2S, 3H over 2H) instead of
+completing 3C; artificial, game forcing, advancer answers 3NT with their
+suit stopped, else a major of four, else 3NT anyway. BBA does it with
+18-21 HCP (106 of 129 probed boards also have the four-card major). 15
+random / 115 corpus boards, -30 / -20 IMPs with 3C. Not changed by default;
+the advancer's answers are ours (BBA's were not probed).
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -357,3 +377,4 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
 - The doubler over their raise to three (2026-12-08): Rick's ruling that day; sources and measurement in takeout-double.notes.md (same date).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.

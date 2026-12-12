@@ -293,6 +293,16 @@ so 8-10 HCP with six cards) and bids 2m with 11-12: 26% agreement.
 
 Par decides: ours stays. Tests 24, 41, 48 and 52 are Rick's cases for it.
 
+### The `bba` alternative (bba-gap, 2026-12-11)
+
+`tuning responses.second_call.invitational_jump_shift.hcp_only` (default
+false; `general.style=bba` true) counts the invitational jump shift in HCP:
+10-12 HCP and a six- or seven-card suit, however many points the length is
+worth (base/responses.bid, six lines). The gap study: 478 random / 784
+corpus boards where BBA jumps and we do not (368 of the 478 fail our
+points bound), -3 / -124 IMPs; neutral on random deals, so low priority.
+The default is unchanged (par decides, above).
+
 ## Drury, tried (2026-09-25)
 
 21GF-DEFAULT plays Reverse Drury and 21GF-GIB plays Drury; we play
@@ -534,6 +544,13 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the card's nominal opening floor (`strength(X, hcp, min_open)`, band groups 3 and 4) were tried on partner's likely floor (the two-argument form) and on his honest floor (`strength(X, hcp, 0)`), measured on bottom-review 53732c0 with rbb 26ce817, the actor's contract errors p-weighted. A one-level opening's likely floor sits at 10-11, not 12, so both make the cuts stricter and miss games. Not adopted; the nominal floor stays.
 
 - Here (6 sites): no board of the 100k offset 1 changed; c50 -2.0 on 1. Nothing to gain, so the family stays with the others.
+
+## Tried and shelved: the light 1M response (Rick 2026-12-11)
+
+Light 1M response (5 HCP with a five-card major, one under resp_min): o1 +29,
+o2 -71, i1 +64, i2 -47 (halves split), on the acting side's p-weighted
+contract errors, rbb 97b59ed vs bd4ec8c. Shelved by Rick 2026-12-11 (branch
+gap-game, not merged).
 
 ## Sources
 

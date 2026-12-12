@@ -118,3 +118,22 @@ S 72.AK5.KJ9.Q9832      | 2S X 3S P P           | P      | 13 HCP: the double sa
 S AJ952.72.AQ9.AK8      | 2H X 3H P P           | 3S     | five spades and 18+ at the three level
 N J9.Q8743.KT8.T52      | 2S X 3S P P X P       | 4H     | advancer bids his major
 N KJ9.8743.Q82.752      | 2S X 3S P P X P       | P      | three spades and values: leave it in
+# bba-gap study (2026-12-11): no invitational raise to four of a minor;
+# 3NT with a fit for partner's minor and their suit held.
+card    Basic-Bridge
+dealer  E
+vul     None
+N AK63.Q96.T9.8543      | 2H 3C P     | P   | 10, four clubs: 4C is past 3NT and short of game (BBA passes)
+N K42.763.KQT6.A32      | 2S 3D P     | 3NT | 13, spades held: 3NT with the diamond fit
+
+# The doubler's cue after the relay, BBA's style only (tuning
+# competitive.vs_preempts.doubler_cue): 18+ and four of the other major
+# cue their suit, game forcing; by default the doubler completes 3C.
+card    21GF-DEFAULT general.style=bba
+dealer  N
+E AQJ7.QJ.J85.AQJ6      | 2H X P 2N P      | 3H  | 18 HCP, four spades: the strong cue, not 3C (bba-gap 2026-12-11)
+E 74.AQ43.K85.AKQ6      | 2S X P 2N P      | 3S  | 18 HCP, four hearts: the strong cue
+E 7.AQ43.KQ85.K863      | 2S X P 2N P      | 3C  | 13 HCP: completes the relay
+card    21GF-DEFAULT
+dealer  N
+E AQJ7.QJ.J85.AQJ6      | 2H X P 2N P      | 3C  | by default the doubler completes the relay as asked

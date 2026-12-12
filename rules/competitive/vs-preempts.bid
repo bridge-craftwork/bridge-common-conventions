@@ -31,6 +31,7 @@ module vs-preempts "Defence against preempts"
   skill  competitive_bidding/lebensohl
   param  leb = competitive_bidding/lebensohl:after_weak_two_double default false
   param  rub = competitive_bidding/rubensohl:after_double default false
+  param  strong_cue = tuning.competitive.vs_preempts.doubler_cue   # false; bba true: the doubler cues their suit after the relay with 18+ (general.style=bba)
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_re_entry_points_min = tuning.doubles.takeout.second_call.raised_re_entry.points_min   # 18
   param  t_balancing_9_points_min = tuning.competitive.vs_preempts.direct.balancing_9.points_min   # 9
@@ -561,6 +562,29 @@ after (2x) X (P) 2N (P) | (2x) P (P) X (P) 2N (P) when x is not C, leb, !rub
       alert  artificial
       priority 1
 
+# The doubler's cue of their suit after the relay (`competitive.vs_preempts.
+# doubler_cue`, BBA's treatment, general.style=bba): with 18+ HCP and four
+# cards in the other major the doubler does not complete the relay but cues
+# their suit, artificial and game forcing (bba-gap 2026-12-11: 2S X P 2NT P
+# 3S and 2H X P 2NT P 3H, 129 boards, -50 IMPs on our contract errors).
+# Advancer answers: 3NT with their suit stopped, else a major of his own.
+after (2x) X (P) 2N (P) | (2x) P (P) X (P) 2N (P) when x is not C, leb, !rub, strong_cue, x is H | x is S
+  cheapest(x) "Strong double: game forcing, cue of {x}"
+      alert  artificial
+      shows hcp>=18, (S>=4, x is not S) | (H>=4, x is not H)
+      sets   forcing=game
+      priority 3
+after (2x) X (P) 2N (P) 3x (P) | (2x) P (P) X (P) 2N (P) 3x (P) when x is not C, leb, !rub, strong_cue, x is H | x is S
+  3N  "Their suit stopped"                shows stop(x)
+      priority 2
+  4H  "Four or more hearts"               shows H>=4
+      when  x is not H
+      priority 1
+  4S  "Four or more spades"               shows S>=4
+      when  x is not S
+      priority 1
+  3N  "No stopper: 3NT anyway"            priority -2
+
 # Advancer after the relay.
 after (2x) X (P) 2N (P) 3C (P) | (2x) P (P) X (P) 2N (P) 3C (P) when x is not C, leb, !rub
   P   "Weak, clubs"                                  shows C>=4, hcp<=8
@@ -599,8 +623,15 @@ after (2x) X (P) 3x (P) | (2x) P (P) X (P) 3x (P) | (2x) X (P) 2N (P) 3C (P) 3x 
 after (2x) 2y (P) | (2x) 3y (P) | (3x) 3y (P) | (3x) 4y (P) | (2x) P (P) 2y (P) | (2x) P (P) 3y (P) | (2x) P (3x) 3y (P) | (2x) P (3x) 4y (P) when y is not x, x is not C
   4{y} "Game: three-card support, 12+"               shows y>=3, hcp+length_points>=12
       when  y is H | y is S
+  # No invitational raise to four of a minor (bba-gap study, 2026-12-11:
+  # the 100k random deals, 130 boards where we raised 3m to 4m and BBA
+  # passed, -107 IMPs on our contract errors; 4m is past 3NT and short
+  # of game). A major's raise to 4M is the game.
   cheapest(y) "Raise: three-card support, {t_invitational_points_min}-{t_raise_support_points_max}"      shows y>=3, hcp+length_points=t_invitational_points_min..t_raise_support_points_max
-  3N  "Game: 12+ with {x} stopped"                   shows hcp+length_points>=12, stop(x), y<=2
+      when  cheapest_rank(y) < 20 | y is H | y is S
+  # 3NT with a fit for partner's minor too (bba-gap study: BBA bid 3NT
+  # over our pass with three-card minor support, 22 boards, -86).
+  3N  "Game: 12+ with {x} stopped"                   shows hcp+length_points>=12, stop(x), y<=2 | y is C | y is D
   P   "Nothing to add"                               priority -10
 
 # The overcaller after their raise and partner's pass: (2x) 2y (3x) P

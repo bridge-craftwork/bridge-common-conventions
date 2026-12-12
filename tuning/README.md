@@ -13,6 +13,12 @@ are in its `docs/CONTRACT.md`, "Tuning".
   desc = "..." }`. `value` is today's literal (the value a card that picks
   no profile plays); `kind` is Phase A's class (`agreement`, `judgment`,
   `switch`). A rule reads it as `tuning.<section>.<key>`, with no `default`.
+- A value may be a **table keyed by shape** (`value = { "2-2-4-5" = [...],
+  any = [...] }`; in a profile `[tuning."<key>"]` with a row a line). The
+  engine reads tables itself: `valuation.hand_quality.fitted.<name>` is
+  the fitted count `hand_quality(<name>)` (rows: the threshold, then
+  weights in hundredths; rusty-bidding-bot docs/CONTRACT.md). No `param`
+  reads one.
 - `<profile>.toml` holds `[profile]` (`description`), `[tuning]` (only keys
   of `common.toml`, only where the profile differs) and `[card]` (card
   field values the profile plays where a card is silent). Profiles are

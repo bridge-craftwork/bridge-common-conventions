@@ -1279,6 +1279,13 @@ Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the 
 
 - Here (9 sites): likely floor, the 100k offset 1 -270.8 IMPs on 317 boards (halves -87.8 / -183.0, agree), and its knock-on (opener driving the stronger 4M to slam) +16.8 on 13; c50 -61.9 on 36. bid test: responder-rebids.test:39 becomes "Pass (No rule applies)" (a 13-count game hand now fits no call) and :275 4H -> 3NT. Honest floor worse: c50 -124.1 on 66, a third test fails (:38).
 
+## bba-gap study (2026-12-11): 1S 1NT 2H with four hearts and 11+
+
+No rule bid game here, and the hand passed 2H (the 3H raise is 9-10
+points; the 11+ raise was minors only). On the 100k random deals 28
+boards where we passed and BBA bid 4H or 3H cost -114 on our contract
+errors. A 4H rule now takes four hearts and 11+ points.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -1369,3 +1376,4 @@ Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the 
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.

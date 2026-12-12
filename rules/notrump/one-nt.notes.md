@@ -414,6 +414,13 @@ a statistical optimum. Not modelled in the bba treatment for now.
 
 ### BBA's count for pass vs 2NT (2026-09-24): implemented
 
+Since 2026-12-10 the fitted counts below are tuning tables the `bba`
+profile supplies (`tuning/bba.toml`, `valuation.hand_quality.fitted.*`),
+read by `hand_quality(<table>) >= 0`: `bba_nt_points` is `nt_invite_mp`,
+`bba_nt_game_points` `nt_game_mp`, and the `_imp` ones `nt_invite_imps`
+and `nt_game_imps`. The numbers moved from the engine's Rust unchanged;
+the calls are identical (rusty-bidding-bot PR, "bba fold").
+
 `bba_nt_points` (engine, Facts): per shape, A/K/Q/J/ten weights, a charge
 for a doubleton major without the ace or king, and a threshold, fitted
 by logistic regression to 37,000 random 7-9 HCP responder hands BBA bid

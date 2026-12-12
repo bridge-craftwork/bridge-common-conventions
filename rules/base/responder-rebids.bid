@@ -393,6 +393,12 @@ after 1x (P) 1N (P) 2z (P) when z is not x
   # card plays it (impossible-2s.bid); otherwise it raises too (it passed).
   3z  "Raise: 4+ {z}, {t_invitational_total_points_min}+ points"          shows z>=4, points>=t_invitational_total_points_min   sets ask=invite(z)
       when  z is C | z is D, x is not H | !imp2s
+  # 1S 1NT 2H with four hearts and 11+ points: game. No rule bid it
+  # before, and the hand passed 2H (bba-gap study, 2026-12-11: 100k
+  # random deals, 28 boards where we passed and BBA bid 4H or 3H, -114
+  # IMPs on our contract errors).
+  4z  "Game: 4+ {z}, {t_invitational_total_points_min}+ points"          shows z>=4, points>=t_invitational_total_points_min
+      when  z is H, x is S
   # Over the reverse (forcing) a hand with none of the above passed it
   # (passed-force scan of the 100k random deals, 2026-12-08: 4 boards,
   # 1H-1N-2S with three spades and a void or singleton heart): 2NT is

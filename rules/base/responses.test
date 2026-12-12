@@ -183,3 +183,10 @@ S Q874.J63.Q42.973      | 1C P    | 1S     | 5 HCP: the card's floor
 card    21GF-DEFAULT
 dealer  N
 S K97.Q763.A32.AJ4      | 1S P    | 2C     | 13 balanced with three spades: game values with a fit, not 3NT
+
+# BBA's invitational jump shift is counted in HCP (tuning responses.
+# second_call.invitational_jump_shift.hcp_only, general.style=bba only): 10-12 HCP
+# and a six- or seven-card suit, however many points the length is worth.
+card    21GF-DEFAULT general.style=bba bidding_conventions/strong_jump_shifts:invitational=true
+dealer  S
+N K5.J4.84.AQJ9632      | 1S P            | 3C     | 11 HCP and seven clubs: invitational jump shift (bba-gap 2026-12-11)

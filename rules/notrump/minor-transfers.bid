@@ -8,6 +8,8 @@ module minor-transfers "Minor-suit responses to 1NT"
   param  style = bidding_conventions/minor_suit_transfers:style default relay
   param  systems_on = nt_overcalls.direct.systems_on default true
   param  vs_2c = bidding_conventions/jacoby_transfers:vs_2c default false
+  param  vs_double = bidding_conventions/jacoby_transfers:vs_double default false
+  param  mt_x = tuning.notrump.minor_transfers.vs_double   # false; bba true: the minor transfers stay on over their double of 1NT
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_fit_slam_interest_hcp_min = tuning.notrump.minor_transfers.later.fit_slam_interest.hcp_min   # 16
   param  t_slam_try_hcp_min = tuning.notrump.minor_transfers.slam_try.hcp_min   # 14
@@ -252,4 +254,37 @@ after 1N (2C) when vs_2c, mtp, style is two_s_three_c
 after 1N (2C) 2S (P) when vs_2c, mtp, style is two_s_three_c
   3C  "Completes the transfer"
 after 1N (2C) 3C (P) when vs_2c, mtp, style is two_s_three_c
+  3D  "Completes the transfer"
+
+# ── Over their double of our 1NT (`notrump.minor_transfers.vs_double`,
+# BBA's treatment, general.style=bba: bba-gap 2026-12-11, 1NT (X): 2S
+# and 3C transfers kept, 128 boards, -316 IMPs on our contract errors).
+# Only on a card that plays its transfers over the double (`jacoby_transfers:
+# vs_double`; where it does not, 2S is the natural weak escape and BBA
+# bids it so too). The relay, 2S/3C and 2NT/3C treatments keep their own calls, as over 2C,
+# without the floor: running is the point (the major transfers' rule over
+# the double too). Four-way has no answers written here and stays off.
+after 1N (X) when mt_x, vs_double, mtp, style is relay
+  2S  "Relay to 3♣: a weak hand with a long minor"  alert
+      shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
+      sets forcing=round, ask=relay
+      artificial
+      priority 1
+after 1N (X) when mt_x, vs_double, mtp, style is two_nt_three_c
+  3C  "Transfer to diamonds: six or more diamonds"  alert
+      shows D>=6, C<=3, H<=3, S<=3
+      sets  forcing=round, ask=transfer(D)
+      artificial
+      priority 2
+after 1N (X) when mt_x, vs_double, mtp, style is two_s_three_c
+  2S  "Transfer to clubs"      alert  shows C>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(C)  artificial  priority 1
+  3C  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(D)  artificial  priority 1
+
+# Opener completes only a transfer our own rules made (the card may play
+# a natural 2S over the double, which opener passes).
+when asked relay, partner.last=2S, they.bid, mt_x, vs_double, mtp, style is relay
+  3C  "Completes the relay"  artificial
+when asked transfer(C), partner.last=2S, they.bid, mt_x, vs_double, mtp, style is two_s_three_c
+  3C  "Completes the transfer"
+when asked transfer(D), partner.last=3C, they.bid, mt_x, vs_double, mtp, style is two_s_three_c | style is two_nt_three_c
   3D  "Completes the transfer"

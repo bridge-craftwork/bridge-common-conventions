@@ -233,49 +233,50 @@ when answered majors
 # a half less for 4-3-3-3: invite from 8 opposite 15-17, game from 10 at
 # matchpoints, ~9.3 at IMPs. Without a fit 3NT against 2NT is the same
 # kind of count with tens worth a third and a doubleton spade without A or
-# K charged two points. The counts are engine measures (bba_stay_*).
-  4H  "Game in the heart fit"  shows H>=4, bba_stay_game_points>=10
+# K charged two points. The counts are fitted tables the bba profile
+# supplies (hand_quality(stay_*), tuning/bba.toml).
+  4H  "Game in the heart fit"  shows H>=4, hand_quality(stay_game_h_mp)>=0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  trump=H
-  3H  "Invitational raise in hearts"  shows H>=4, bba_stay_raise_points>=8, bba_stay_game_points<=9
+  3H  "Invitational raise in hearts"  shows H>=4, hand_quality(stay_raise_h_mp)>=0, hand_quality(stay_game_h_mp)<0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
-  P   "Weak with the heart fit: play here"  shows H>=4, bba_stay_raise_points<=7
+  P   "Weak with the heart fit: play here"  shows H>=4, hand_quality(stay_raise_h_mp)<0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
-  4H  "Game in the heart fit"  shows H>=4, bba_stay_game_imp_points>=10
+  4H  "Game in the heart fit"  shows H>=4, hand_quality(stay_game_h_imps)>=0
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  trump=H
-  3H  "Invitational raise in hearts"  shows H>=4, bba_stay_raise_imp_points>=8, bba_stay_game_imp_points<=9
+  3H  "Invitational raise in hearts"  shows H>=4, hand_quality(stay_raise_h_imps)>=0, hand_quality(stay_game_h_imps)<0
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
-  P   "Weak with the heart fit: play here"  shows H>=4, bba_stay_raise_imp_points<=7
+  P   "Weak with the heart fit: play here"  shows H>=4, hand_quality(stay_raise_h_imps)<0
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
-  4S  "Game in the spade fit"  shows S>=4, bba_stay_sgame_points>=10
+  4S  "Game in the spade fit"  shows S>=4, hand_quality(stay_game_s_mp)>=0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  trump=S
-  3S  "Invitational raise in spades"  shows S>=4, bba_stay_sraise_points>=8, bba_stay_sgame_points<=9
+  3S  "Invitational raise in spades"  shows S>=4, hand_quality(stay_raise_s_mp)>=0, hand_quality(stay_game_s_mp)<0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
-  P   "Weak with the spade fit: play here"  shows S>=4, bba_stay_sraise_points<=7
+  P   "Weak with the spade fit: play here"  shows S>=4, hand_quality(stay_raise_s_mp)<0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
-  4S  "Game in the spade fit"  shows S>=4, bba_stay_sgame_imp_points>=10
+  4S  "Game in the spade fit"  shows S>=4, hand_quality(stay_game_s_imps)>=0
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  trump=S
-  3S  "Invitational raise in spades"  shows S>=4, bba_stay_sraise_imp_points>=8, bba_stay_sgame_imp_points<=9
+  3S  "Invitational raise in spades"  shows S>=4, hand_quality(stay_raise_s_imps)>=0, hand_quality(stay_game_s_imps)<0
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
-  P   "Weak with the spade fit: play here"  shows S>=4, bba_stay_sraise_imp_points<=7
+  P   "Weak with the spade fit: play here"  shows S>=4, hand_quality(stay_raise_s_imps)<0
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
   6N  "Slam: 17 or more, no fit found"  shows points>=32-partner.hcp.min
@@ -371,20 +372,20 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  3N  "Game: {game} total points, no major fit"  shows bba_stay_nt_points>=10, strength<=game   sets ask=choice
+  3N  "Game: {game} total points, no major fit"  shows hand_quality(stay_nt_mp)>=0, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
-  2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, bba_stay_nt_points<=9
+  2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, hand_quality(stay_nt_mp)<0
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  3N  "Game: {game} total points, no major fit"  shows bba_stay_nt_imp_points>=10, strength<=game   sets ask=choice
+  3N  "Game: {game} total points, no major fit"  shows hand_quality(stay_nt_imps)>=0, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
-  2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, bba_stay_nt_imp_points<=9
+  2N  "Invitational, no major fit"  shows points>=24-partner.hcp.max, hand_quality(stay_nt_imps)<0
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=nt_invite
