@@ -26,6 +26,10 @@ module base "Natural opening bids"
   # declarer points the hand opens 2♣, so a one-level opening stops one
   # below either (Rick, 2026-12-07: one tuning pair, not the card's 2♣ floor).
   param  cut_hcp = tuning.openings.strong.unbalanced_cut.hcp_min   # 19
+  # A balanced one-level opening tops out below the 2NT opening (20-21) and
+  # the strong 2C (22+): 19 (Rick 2026-12-12; read-too-wide scan, balanced
+  # hands of 20+ open one of a suit 0 of 25,000 times at Brill, 0.4% at BBA).
+  param  bal_max = tuning.openings.one_level.balanced.hcp_max   # 19
   param  cut_dp = tuning.openings.strong.unbalanced_cut.declarer_points_min   # 23
   # light openings in third and fourth seat (off: the normal floor in every seat)
   param  light34 = general.third_fourth_light default false
@@ -74,7 +78,7 @@ define majors44 = H=4, S=4, longest<=4
 define short_d = D<=d_len-1
 #
 # The one-level suit openings, shared by the styles and seats below.
-define open_floor = hcp>=10, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1 | (!forcing_2c, !forcing_1c)
+define open_floor = hcp>=10, (!balanced | hcp<=bal_max | (!forcing_2c, !forcing_1c)), hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1 | (!forcing_2c, !forcing_1c)
 define open_1s = open_floor, hcp+length_points>=min_open | light_open(S), maj_len(S), S>=H, (S>=D, S>=C) | !may5, S>=5 | H<=3 | longest>=5
 define open_1h = open_floor, hcp+length_points>=min_open | light_open(H), maj_len(H), H>S, (H>=D, H>=C) | !may5
 define open_1d = open_floor, hcp+length_points>=min_open, D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5) | majors44, short_maj(S) | (S<D, may5) | majors44

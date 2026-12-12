@@ -295,6 +295,24 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+## A balanced one-level opening tops out at 19 (Rick, 2026-12-12)
+
+20-21 balanced opens 2NT and 22+ the strong 2C, so a balanced hand opens
+one of a suit only up to 19: `open_floor` now says `!balanced | hcp<=19`
+(`tuning.openings.one_level.balanced.hcp_max`), except on a card with no
+forcing 2C or 1C, where a balanced 22+ still opens at the one level.
+Unbalanced openings keep their ceiling of 21 (and the declarer-point cut).
+Evidence (bcc-worktrees/misread, `wbba*.jsonl`, `wbrill*.jsonl`): of the
+one-level suit openings with 20+ HCP, balanced hands are 97 of 871 at
+BBA (0.4% of its balanced openings) and 0 of 624 at Brill; the rest are
+unbalanced (774 and 624). The scan's `10-21` reading of 1C/1D/1M against
+the bots' p99 of 19 is that tail. What our readers did before: the
+opening's HCP reading is 10-21 whatever the shape, and the rebids carry
+the balanced hands' own bands (1NT 12-14, 2NT 18-19), so the reading
+changes only where the balanced shape is known and the rebid leaves the
+top open. Open: the unbalanced 20-21 tail (1.6% of unbalanced openings)
+stays, not capped without Rick.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
