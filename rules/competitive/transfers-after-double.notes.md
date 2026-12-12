@@ -59,6 +59,12 @@ Opener after the transfer raises counts HCP plus length (17 / 15-16, 15
 opposite four trumps); the numbers stayed. Responder's raises keep
 support points.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 8 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - PBS `btn/Transfers_after_1M_X.btn` (citing the ACBL Bulletin, June

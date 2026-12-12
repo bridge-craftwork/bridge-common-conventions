@@ -31,6 +31,7 @@ module inverted-minors "Inverted minor raises"
   param  t_values_13_hcp_min = tuning.responses.inverted_minors.later.values_13.hcp_min   # 13
   param  t_values_hcp_min = tuning.responses.inverted_minors.later.values.hcp_min   # 11
   param  t_weak_raise_major_hcp_min = tuning.responses.inverted_minors.second_call.weak_raise_major.hcp_min   # 5
+  param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts read (strength(..., min_open))
 
 after 1m (P)
   2m  "Inverted raise: {t_inverted_raise_major_hcp_min}+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=t_inverted_raise_major_hcp_min, H<=3, S<=3
@@ -78,7 +79,7 @@ after 1C (P) 2C (P) 3C (P)
   3N  "Game values, the majors held"          shows hcp>=t_band_hcp_min, stop(S), stop(H)
   5C  "Game values"                           shows hcp>=t_values_13_hcp_min
       priority -1
-  P   "Minimum"                               shows hcp<=12
+  P   "Minimum"                               shows strength(hcp, hcp, min_open)<=invite
       priority -2
 # Opener's slam try: responder declines in game; with more, the slam
 # rules (keycards) come first.
@@ -134,7 +135,7 @@ after 1D (P) 2D (P) 3D (P)
   3N  "Game values, the majors held"          shows hcp>=t_band_hcp_min, stop(S), stop(H)
   5D  "Game values"                           shows hcp>=t_values_13_hcp_min
       priority -1
-  P   "Minimum"                               shows hcp<=12
+  P   "Minimum"                               shows strength(hcp, hcp, min_open)<=invite
       priority -2
 # Opener's slam try: responder declines in game; with more, the slam
 # rules (keycards) come first.

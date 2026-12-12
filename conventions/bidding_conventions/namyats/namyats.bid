@@ -42,19 +42,20 @@ when opening, seat<=3
       artificial
       priority 1
 
+define namyats_slam_qt = 3              # quick tricks for the slam-interest relay; primitive: quick tricks/defence (here slam controls)
 # ── Responder ────────────────────────────────────────────────────────
 after 4C (P) | 4C (X)
   4H  "Sign-off: no slam interest"
       priority -1
   4D  "Relay: slam interest in hearts"   alert
-      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=3
+      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=namyats_slam_qt
       sets  trump=H, ask=namyats(H)
       artificial
 after 4D (P) | 4D (X)
   4S  "Sign-off: no slam interest"
       priority -1
   4H  "Relay: slam interest in spades"   alert
-      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=3
+      shows controls>=5 | hcp>=t_relay_slam_interest_hcp_min, quick_tricks>=namyats_slam_qt
       sets  trump=S, ask=namyats(S)
       artificial
 

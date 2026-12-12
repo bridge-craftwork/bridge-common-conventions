@@ -38,3 +38,14 @@ card    Brill
 dealer  N
 vul     None
 W AQ4.82.KJ95.AQ73          | 1NT 2H Pass | 3NT | to play: no fit for hearts
+
+# A cue of their transfer's suit, BBA's style only (tuning
+# competitive.vs_1nt.cue_transfer_two_suiter): the other major and a minor.
+card    21GF-DEFAULT general.style=bba
+dealer  N
+W AQJ64.97.A.K9765      | 1NT P 2D        | 2H  | spades and clubs: Michaels-style over the transfer (bba-gap 2026-12-11)
+W JT832.8.AJT642.T      | 1NT P 2D        | 2H  | five spades and six diamonds, weak
+W .KQ953.A43.AJ972      | 1NT P 2H        | 2S  | hearts and clubs over the transfer to spades
+card    21GF-DEFAULT
+dealer  N
+W AQJ64.97.A.K9765      | 1NT P 2D        | P   | by default we do not cue their transfer

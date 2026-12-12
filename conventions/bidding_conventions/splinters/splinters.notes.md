@@ -252,6 +252,12 @@ rebalance. In the earlier run: 1D
 
 1H (1S) 3S, the jump cue, is a splinter: four hearts, at most one spade, game values. GIB: "Splinter, 4+ H, 1- S, 13+ total points"; Brill's 1H-1S rule set: Splinter. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 16 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in

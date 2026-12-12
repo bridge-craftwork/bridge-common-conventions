@@ -23,6 +23,35 @@ define passed_round = rho.last=P, partner.last=P, !lho.last=P, !lho.last=X, !lho
 # cue bid; Stayman, a strong 2C or a transfer shows no length in the suit).
 define natural_theirs(x) = they.strain is x, they.fit(x).min>=4, partner.x.min<=2, shown.x.min<=2
 
+# ── Doubling constants (named, not removed: Rick 2026-12-05) ──────────
+# The values the doubles below (and other modules) test, each named for
+# what it is and shared wherever the same value means the same thing.
+# Their history and evidence are in the comments at each use and in
+# penalty-doubles.notes.md.
+# What we have shown between us (we.hcp.min: my HCP and partner's floor):
+define pen_known_good_trumps = 17       # four good trumps double at this much known; primitive: balance of power (the cut from the DD doubling study)
+define pen_known_one_level = 19         # four trumps double their one-level overcall; primitive: balance of power (the cut from the DD doubling study)
+define pen_known = 20                   # any four trumps; over our game; the expert part-score double; primitive: balance of power (the cut from the DD doubling study)
+define balance_known = 21               # the balance is ours: three trumps, their notrump, their game; primitive: balance of power (`power is ours`, valuation.power_majority 21)
+define pen_known_alone = 22             # the double stands on what is known, whatever my trumps; primitive: balance of power (the cut from the DD doubling study)
+define sac_balance_known = 16           # the balance as shown, against their sacrifice; primitive: balance of power (the cut came from a DD feature study)
+# What I hold:
+define big_hand_min = 17                # their game or preempt doubled on my own strength; primitive: DD doubling study
+define sac_values_min = 18              # their sacrifice doubled on values alone (GIB's 18); primitive: DD doubling study
+define values_double_min = 15           # values to double with two of their trumps; primitive: DD doubling study
+define nt_double_min = 15               # the penalty double of their 1NT (and its runouts); primitive: stays a constant (the agreement: a penalty double of their 1NT is 15+)
+define nt_doubler_partner_min = 8       # the doubler's partner doubles their runout with three; primitive: DD doubling study
+define opening_values = 12              # my own opening values; primitive: stays a constant (opening strength)
+define expert_double_hcp = 10           # the expert-style doubles' HCP in my hand; primitive: DD doubling study
+define long_trumps_double_min = 9       # five of their trumps over partner's preempt; primitive: DD doubling study, with hand quality (trump quality)
+define stack_hcp_min = 8                # a trump stack; primitive: DD doubling study, with hand quality (trump quality)
+define their_2nt_double_points = 14     # their 2NT over partner's weak two (GIB's floor); primitive: DD doubling study
+# Quick tricks:
+define qt_for_double = 2                # defence enough to double, or to sit; primitive: quick tricks/defence
+define little_defence_qt = 2            # this many or fewer: little defence, bid on; primitive: quick tricks/defence
+define sound_defence_qt = 3             # sure defence: partner's DSI double is left in; primitive: quick tricks/defence
+define sac_qt_min = 1                   # a quick trick against their sacrifice; primitive: quick tricks/defence
+
 # Where they will play: passed round to me, or a fit found, or game.
 # Directly over a new suit the auction may be forcing.
 define settled(x) = passed_round | they.fit(x).min>=7 | they.game_reached
@@ -34,7 +63,7 @@ define good_trumps(x) = x>=4, quality(x)>=good | top5(x)>=3
 # They have bid game and I hold 17 or more: they have 23 at most between
 # them, whatever partner's silence hides (2026-10-02; 18 doubles fewer
 # contracts that make but gains less, notes).
-define big_hand_vs_game = they.game_reached, hcp>=17
+define big_hand_vs_game = they.game_reached, hcp>=big_hand_min
 
 # What I hold in their suit against what we have shown between us
 # (we.hcp.min: my HCP and the bottom of partner's range). Good four at
@@ -47,7 +76,7 @@ define big_hand_vs_game = they.game_reached, hcp>=17
 # still doubles (2026-10-14 board 7, 4S doubled went down). The
 # takeout doubler keeps the old count: his pass of their game still
 # denies 17+ (else the advancer loses the shape the double showed).
-define pen_suit(x) = (good_trumps(x), we.hcp.min>=17) | (x>=4, we.hcp.min>=20) | (x>=3, we.hcp.min>=21) | we.hcp.min>=22 | (big_hand_vs_game, x>=2 | longest<=5 | me.last=X)
+define pen_suit(x) = (good_trumps(x), we.hcp.min>=pen_known_good_trumps) | (x>=4, we.hcp.min>=pen_known) | (x>=3, we.hcp.min>=balance_known) | we.hcp.min>=pen_known_alone | (big_hand_vs_game, x>=2 | longest<=5 | me.last=X)
 
 # Responder's first call over their overcall: the double is negative.
 define responder_first = partner.opened, me.bids=0, !passed_hand, !me.last=X, !me.last=XX
@@ -88,7 +117,7 @@ define natural_last(x) = (direct, rho.named(x), !rho.last_artificial, !lho.last=
 # without four good trumps lost 173 IMPs static over 155 boards). Majors
 # only: on diamonds and clubs the same test cost 62 IMPs. Four trumps
 # with 22 known still doubles (after our redouble, say).
-define fit_pen(x) = they.level>=3 | they.fit(x).min<=6 | hcp>=12 | good_trumps(x) | (x>=4, we.hcp.min>=22)
+define fit_pen(x) = they.level>=3 | they.fit(x).min<=6 | hcp>=opening_values | good_trumps(x) | (x>=4, we.hcp.min>=pen_known_alone)
 
 when they.bid, direct | passed_round, !asked, they.level>=2, !responder_first
   X   "Penalty double of their spades"
@@ -116,7 +145,7 @@ when they.bid, direct | passed_round, !asked, they.level>=2, !responder_first
 # which vs-1nt.bid and the defences answer).
 when they.bid, passed_round | (direct, they.game_reached), !asked, !responder_first, they.strain is N, lho.bids + rho.bids >= 2
   X   "Penalty double of their notrump"
-      shows we.hcp.min>=21 | big_hand_vs_game
+      shows we.hcp.min>=balance_known | big_hand_vs_game
       sets  ask=penalty
       priority -6
 
@@ -126,7 +155,7 @@ when they.bid, passed_round | (direct, they.game_reached), !asked, !responder_fi
 # signoff's "nothing to add" pass (rebids.bid, priority -5) would
 # otherwise sell out, so this double sits at -5.
 define our_game_bid = me.last=3N | me.last=4H | me.last=4S | me.last=5C | me.last=5D | me.last=5H | me.last=5S | partner.last=3N | partner.last=4H | partner.last=4S | partner.last=5C | partner.last=5D | partner.last=5H | partner.last=5S
-define over_our_game(x) = x>=2, hcp>=12 | we.hcp.min>=20
+define over_our_game(x) = x>=2, hcp>=opening_values | we.hcp.min>=pen_known
 
 when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they.level>=4, they.strain is not N, !sacrifice_round
   X   "Penalty double of their spades"
@@ -161,10 +190,10 @@ when they.bid, direct | passed_round, !asked | asked signoff, our_game_bid, they
 # E1, their game while the balance is ours (queue item 1): 21 known
 # between us, 10 in my hand and two quick tricks. (19 known and 8 HCP
 # lost.)
-define e1(x) = we.hcp.min>=21, hcp>=10, quick_tricks>=2
+define e1(x) = we.hcp.min>=balance_known, hcp>=expert_double_hcp, quick_tricks>=qt_for_double
 # E2, their three-level part score (item 5): 20 known, three of their
 # trumps with an honour, two quick tricks. (Two trumps lost.)
-define e2(x) = we.hcp.min>=20, x>=3, quality(x)>=fair, quick_tricks>=2
+define e2(x) = we.hcp.min>=pen_known, x>=3, quality(x)>=fair, quick_tricks>=qt_for_double
 # Item 2, their one- or two-level part score: not built. The same test
 # at the two level (20 known, three trumps with an honour, two quick
 # tricks) was even (-10 IMPs); with two trumps it lost 304.
@@ -172,7 +201,7 @@ define e2(x) = we.hcp.min>=20, x>=3, quality(x)>=fair, quick_tricks>=2
 # trumps with two of the top three, two quick tricks and 10 HCP. (Three
 # with one honour, or four and 8 HCP, doubled 925 boards and lost 554
 # IMPs of doubling errors.)
-define e4(x) = x>=3, quality(x)>=good, quick_tricks>=2, hcp>=10
+define e4(x) = x>=3, quality(x)>=good, quick_tricks>=qt_for_double, hcp>=expert_double_hcp
 define we_competed = me.has_bid | partner.has_bid
 define e_spot(x) = natural_theirs(x), !partner_nt
 
@@ -241,7 +270,7 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
       priority -6
 # Item 2, their two-level part score (rebalance step 5, +25 alone): 21 known, three of
 # their trumps with an honour, two quick tricks.
-define e2b(x) = we.hcp.min>=21, x>=3, quality(x)>=fair, quick_tricks>=2
+define e2b(x) = we.hcp.min>=balance_known, x>=3, quality(x)>=fair, quick_tricks>=qt_for_double
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, they.strain is not N
   X   "Penalty: their two-level part score, the balance is ours"
       shows e2b(S)
@@ -267,7 +296,7 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
 # A trump stack (rebalance step 5, +80 alone): five or more of their suit with a top
 # honour and 8 HCP, partner has bid, their part score at the two
 # level (at the three level it lost: 3C, 3H, 3S passed round, -50).
-define stack(x) = x>=5, quality(x)>=fair, hcp>=8
+define stack(x) = x>=5, quality(x)>=fair, hcp>=stack_hcp_min
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, partner.has_bid
   X   "Penalty: a trump stack in their suit"
       shows stack(S)
@@ -332,7 +361,7 @@ define sacrifice_round = passed_round, my_game_bid, they.level>=5
 # AKQJ85.QT8732.5.-: "an all-offense hand and little defense"): a
 # freak two-suiter, eleven or more cards in two suits (6-5, 6-6, 7-4),
 # with fewer than three quick tricks.
-define offence_hand = longest + second_longest >= 11, quick_tricks <= 2
+define offence_hand = longest + second_longest >= 11, quick_tricks <= little_defence_qt
 # Below GIB's 18 the double needs sure defence: good trumps (two or more
 # of theirs with an honour) or sure tricks (two aces: a side king-queen
 # is no sure trick against a sacrifice, which may ruff it), not
@@ -354,7 +383,7 @@ define two_aces = (has(A,S), has(A,H)) | (has(A,S), has(A,D)) | (has(A,S), has(A
 # (`lho.last_artificial`: passed round, LHO made it), as in the other
 # game doubles.
 define ten_trumps = we.fit(S).min>=10 | we.fit(H).min>=10
-define sac_sound = quick_tricks>=1, !ten_trumps, !lho.last_artificial
+define sac_sound = quick_tricks>=sac_qt_min, !ten_trumps, !lho.last_artificial
 define sac_trumps = they.strain>=3, sac_sound
 # Or the balance as the auction shows it: my HCP and partner's shown
 # floor make 16 or more (we.hcp.min), whatever my trumps, with the same
@@ -363,17 +392,17 @@ define sac_trumps = they.strain>=3, sac_sound
 # Rick, 2026-12-05: conditions on doubles come from such studies) found
 # it the largest gain in all four populations; the held-out threshold
 # is 14-16, and 16 the conservative choice.
-define sac_balance_floor = we.hcp.min>=16
+define sac_balance_floor = we.hcp.min>=sac_balance_known
 define sac_balance = sac_balance_floor, sac_sound
-define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (hcp>=12 | we.hcp.min>=20)
+define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (hcp>=opening_values | we.hcp.min>=pen_known)
 # Partner's decision after a DSI double weighs defence against offence
 # (Rick, 2026-11-30): leave it in with a source of tricks, aces or trump
 # strength in their suit; pull with length beyond what the auction
 # showed, which leaves the other side short there.
-define sac_pull_defence = quick_tricks>=3 | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
+define sac_pull_defence = quick_tricks>=sound_defence_qt | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
   X   "Their sacrifice: values, partner may bid on"
-      shows (hcp>=18 | sac_defence, quick_tricks>=2) | sac_trumps | sac_balance
+      shows (hcp>=sac_values_min | sac_defence, quick_tricks>=qt_for_double) | sac_trumps | sac_balance
       shows !offence_hand
       sets  ask=dsi
       priority -5
@@ -425,7 +454,7 @@ define ran_to(x) = !(asked penalty) | (direct, !lho.named(x)) | (passed_round, !
 # partner with three and 8+ (doubling queue, 2026-11-30: experts double
 # 1NT (X) runouts 36% of the time when they go down above par, 51-62%
 # when the doubler held a strong-notrump hand; Rusty 37%).
-define ran_into(x) = x>=4 | (x>=3, me.last=X, hcp>=15) | (x>=3, partner.last=X, hcp>=8)
+define ran_into(x) = x>=4 | (x>=3, me.last=X, hcp>=nt_double_min) | (x>=3, partner.last=X, hcp>=nt_doubler_partner_min)
 
 when they.bid, direct | passed_round, they_ran
   X   "Penalty: four or more spades"
@@ -456,7 +485,7 @@ when they.bid, direct | passed_round, they_ran
 # double is written out). Three of their suit: partner sits.
 after (1N) X (2x) P (P)
   X   "Penalty: three or more of their runout suit"
-      shows x>=4 | (x>=3, quality(x)>=good), hcp>=15
+      shows x>=4 | (x>=3, quality(x)>=good), hcp>=nt_double_min
       sets  ask=penalty
       priority 0
 
@@ -470,7 +499,7 @@ define partner_preempted = partner.opened, partner.bids=1, partner.hcp.max<=11
 # needs 15, or four good trumps and 12 (doubling queue, 2026-11-30: the
 # two-level doubles on length and 9-14 HCP lost 79 IMPs static over 42
 # boards of 100,000 random deals).
-define vs_overcall_of_preempt(x) = (they.level>=3, (x>=2, hcp>=15) | (x>=4, hcp>=12) | (x>=3, hcp>=12, quality(x)>=good | top5(x)>=3) | (x>=5, hcp>=9)) | (they.level<=2, (x>=2, hcp>=15) | (x>=4, hcp>=12, quality(x)>=good | top5(x)>=3))
+define vs_overcall_of_preempt(x) = (they.level>=3, (x>=2, hcp>=values_double_min) | (x>=4, hcp>=opening_values) | (x>=3, hcp>=opening_values, quality(x)>=good | top5(x)>=3) | (x>=5, hcp>=long_trumps_double_min)) | (they.level<=2, (x>=2, hcp>=values_double_min) | (x>=4, hcp>=opening_values, quality(x)>=good | top5(x)>=3))
 
 when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
   X   "Penalty double of their spades"
@@ -500,7 +529,7 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
 # weaker, as Brill's "best partscore" 2NT is (the Brill field: 24
 # positions, all down); the engine cannot see that yet (notes).
   X   "Penalty double of their notrump"
-      shows hcp+length_points>=14
+      shows hcp+length_points>=their_2nt_double_points
       when  they.strain is N, they.level=2
       sets  ask=penalty
       priority -6
@@ -511,7 +540,7 @@ when they.bid, direct | passed_round, !asked, partner_preempted, me.bids=0
 # notes).
 # Four trumps at 19, not three (doubling queue, 2026-11-30: with three
 # the one-level double made 27 times in 53 on 100,000 random deals).
-define one_level_pen(x) = (x>=4, we.hcp.min>=19) | (x>=2, we.hcp.min>=22)
+define one_level_pen(x) = (x>=4, we.hcp.min>=pen_known_one_level) | (x>=2, we.hcp.min>=pen_known_alone)
 
 when they.bid, passed_round, !asked, they.level=1, me.has_bid, partner.has_bid
   X   "Penalty double of their spades"

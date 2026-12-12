@@ -54,6 +54,12 @@ from the call grid".
 
 Responder's six-card major with game values now goes through fourth suit forcing (responder-rebids.bid no longer lets it bid 3NT), and after any answer that does not show three-card support responder bids 4M, not 3NT (rusty-bidding-bot BIDDING-MODEL 3.12). The cost: opposite opener's void 3NT is sometimes the only game. Measured with the rest in responder-rebids.notes.md.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 4 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.

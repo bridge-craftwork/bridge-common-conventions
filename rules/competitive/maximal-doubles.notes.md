@@ -55,6 +55,12 @@ the maximal double 16-17, 3M up to 15, 4M 18+ (were 17-18 / 16 / 19
 support points; GIB's tree after 1♠-P-2♠-3♥ bids 4♠ with 18-22, after
 1♠-2♥-2♠-3♥ with 19-22). Partner's accept keeps support points.
 
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 2 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Bridge Bum, "Maximal Double" (https://www.bridgebum.com/maximal_double.php):

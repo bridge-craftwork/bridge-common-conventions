@@ -1465,6 +1465,25 @@ field (-91) drop them. Not adopted; whether to build it for the expert
 opponents is Rick's call. The scoring term exists already (`imps`,
 `they.vul`): no engine change was needed.
 
+## Doubling constants named (2026-12-10)
+
+Rick, 2026-12-05: constants are "named, not removed". The HCP, total
+point and quick-trick values the doubles test are `define` constants at
+the top of penalty-doubles.bid (and, for one module's own, beside its
+rule), one name per meaning, shared where the same value means the
+same thing: `balance_known` 21 (the balance is ours: e1, e2b, three
+trumps, their notrump), `pen_known` 20, `pen_known_alone` 22,
+`opening_values` 12 (fit_pen, over our game, the sacrifice double,
+partner's preempt, the double of their 3NT over our weak two),
+`qt_for_double` 2 (the expert doubles, the sacrifice double, Texas
+opener's sit), `little_defence_qt` 2, `sound_defence_qt` 3 (the DSI
+and sacrifice pull), `nt_double_min` 15 (the double of their 1NT and
+its runouts), `their_preempt_max` 12 (vs-preempts and the two-suited
+overcalls over a preempt), and the rest. Each carries the primitive
+expected to replace it; the whole list is docs/DOUBLING-CONSTANTS.md. A refactor: the values are
+unchanged and no call changed (bid test, compare --limit 50 of every
+scenario, the 100,000 random deals).
+
 ## Sources
 
 - **Standard practice, not yet cited:** double when they are too high

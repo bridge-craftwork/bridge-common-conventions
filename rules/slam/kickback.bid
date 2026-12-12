@@ -106,21 +106,24 @@ when kickback_on, asked kickback(t), rho.last = P
   4S  "Kickback: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is C, kb_first_14
   4S  "Kickback: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is C, !kb_first_14
   4N  "Kickback: 2 or 5 keycards, no {t} queen"    shows keycards(t) in 2|5, !has(Q,t)   artificial   when t is C
-  5C  "Kickback: 2 or 5 keycards and the {t} queen"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is C
+  5C  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is C
+  5C  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5   artificial   when t is C, q10(t), !has(Q,t)   priority 1   # ten trumps count as the queen (Rick 2026-12-09)
 
   4S  "Kickback: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is D, kb_first_14
   4S  "Kickback: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is D, !kb_first_14
   4N  "Kickback: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is D, kb_first_14
   4N  "Kickback: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is D, !kb_first_14
   5C  "Kickback: 2 or 5 keycards, no {t} queen"    shows keycards(t) in 2|5, !has(Q,t)   artificial   when t is D
-  5D  "Kickback: 2 or 5 keycards and the {t} queen"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is D
+  5D  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is D
+  5D  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5   artificial   when t is D, q10(t), !has(Q,t)   priority 1   # ten trumps count as the queen (Rick 2026-12-09)
 
   4N  "Kickback: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is H, kb_first_14
   4N  "Kickback: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is H, !kb_first_14
   5C  "Kickback: 0 or 3 keycards"             shows keycards(t) in 0|3   artificial   when t is H, kb_first_14
   5C  "Kickback: 1 or 4 keycards"             shows keycards(t) in 1|4   artificial   when t is H, !kb_first_14
   5D  "Kickback: 2 or 5 keycards, no {t} queen"    shows keycards(t) in 2|5, !has(Q,t)   artificial   when t is H
-  5H  "Kickback: 2 or 5 keycards and the {t} queen"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is H
+  5H  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5, has(Q,t)   artificial   when t is H
+  5H  "Kickback: 2 or 5 keycards and the {t} queen (or ten trumps between us)"  shows keycards(t) in 2|5   artificial   when t is H, q10(t), !has(Q,t)   priority 1   # ten trumps count as the queen (Rick 2026-12-09)
 
 # ── The asker places the contract ─────────────────────────────────────
 #

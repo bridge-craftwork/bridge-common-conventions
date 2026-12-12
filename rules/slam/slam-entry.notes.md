@@ -827,6 +827,46 @@ bid slam 58-65% of the time when we ended in notrump (BBA 87-97%), and
   narrow version is kept as a catch, the size of the leak is in the
   routes above.
 
+## Backlink from honours to HCP: rejected (Rick, 2026-12-10)
+
+An engine change (local commit `backlink-honours`, not merged) tied the
+honour knowledge back into the HCP range and the lengths: the honours
+left bound the HCP (at least the poorest holding, at most the richest
+plus four for the jacks), so three keycards with no queen read as 12+
+HCP. Measured against today's engine:
+
+- 100,000 random deals, offset 1: -7.9 IMPs on 4 changed boards; the
+  halves disagree (0 / -7.9).
+- Offset 2: 0 IMPs on 1 changed board.
+- BEN paired match: 0 of 10,000 boards changed.
+- bid test: two cases change, both for the worse. gerber.test:21
+  (KQ3.KQ2.KQ84.KJ3, `1NT P 4C P 4D P`: 5C to 7NT) and
+  weak-two-responses.test:124 (KQJT3.AK8.6.AKQJ, `2D P 2NT P 3NT P`:
+  Pass to 4NT).
+
+Rick rejected it. The higher floor feeds cuts set on the old floor (the
+Gerber grand cut, the weak-two 4NT band; notes there), which would need
+re-setting first, and nothing gained. Data: bcc-worktrees/bl-runs/ on
+Rick's machine.
+
+## The slam bands on partner's total points (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 2): group 1 moved this module's combined-value literals onto the HCP form of the band, `strength(X, hcp)`, partner's likely HCP floor. Here they read his likely total points, `strength(X, points)`: a long suit or shortness of his counts toward slam. Measured family by family with one batch of all 17 group 1 files (bottom-review 53732c0, rbb 26ce817), the changed boards attributed by the rule at the first differing call, the actor's contract errors p-weighted (errors_diff, p default):
+
+- The 100k, offset 1: +79.0 IMPs on 57 boards (halves +50.0 / +29.0); offset 2: +75.8 on 53 (+50.8 / +25.0); c50 +36 on 15. The 6NT entry on 33 between us (slam-entry.bid, "Small slam in notrump").
+
+The three slam families landed together on bottom-review d62e558 (pack #184), confirmed against that base: the 100k offset 1 +297.0 IMPs on 114 boards (halves +132.0 / +165.0, agree), offset 2 +262.8 on 109 (+170.8 / +92.0, agree), c50 +228.0 on 40 (+90.0 / +138.0); bid test 4113/4113. The other group 1 families stay on HCP: new-minor-forcing loses on total points (-25.6 / -20.5, as the NMF pilot did) and more with the vulnerable game (IMPs, -35.6 / -27.8, halves agree); responder-rebids -5 / -6 on one board; the rest change no random board.
+
+### The BEN match check (Rick 2026-12-10)
+
+The BEN match (10,000 Pavlicek deals from 5,000,000, 21GF-GIB with meanings) was first read as #184 losing about 67 IMPs on 9 boards. It gains. `match.py --paired` then printed RUN2's A minus RUN1's, RUN2 being the `--paired` argument, and the pairings were run as `--run NEW --paired OLD`, so a negative sum there meant the new rules won (rusty-bidding-bot's fix of 2026-12-10 makes it print RUN minus PAIRED, so `--run NEW --paired OLD` now reads NEW minus OLD directly). Per board, A's IMPs with #184 minus without, identical in both pairings (prim-runs/ben-pbase vs ben-nto25, and the floor agent's .rbb-cache/match/base3d62e558 vs tpslam8b5d970; totals -11589 and -11555): **+34 IMPs on 9 boards**. The nto25 pairing's -50 on 11 is +50 by the same sign, the 2 extra boards being #187's 1NT-overcall advances (+16). The first differing calls replay on bottom-review 2d228f7 with rbb 0.22.0 (`call --batch`, `--rules-at f996bab^1` for the before state).
+
+- slam-entry 6NT, "Small slam in notrump: 33 between us" (slam-entry.bid:396): 5705 +11 (31 HCP and a seven-card diamond suit, 6NT made 13 over 3NT), 8015 +14 (33 HCP, over 2D inverted), 8874 +13 (34 HCP and a void, over 1H), 756 0 (34 HCP, 6NT down one where the old auction's 6H also went down one), 3346 -12 (2C-2D-3C, responder's 11 HCP and the opener's 22: 33 HCP exactly, the rule's own textbook count, but 10 tricks in notrump; par 6S on a 4-4 fit).
+- over-3nt 4D, "Slam try: six or more diamonds" (over-3nt.bid:58): 2999 0, 7430 0, 3850 -3. Partner answered 4NT "No fit" (over-3nt.bid:107) every time and the trier passed. 3850 lost 3 by the extra undertrick in 4NT, played from the wrong side (12 tricks by South, 8 by North); 2999 and 7430 stopped in 4NT with 6NT and 7NT cold.
+- rkcb-1430 7S, "Grand slam" (rkcb-1430.bid:389): 6203 +11 (7S made).
+
+No guard: the one real loss (3346) is a deal with 33 real HCP that would fail by any count, and the guards proposed (total points only with a known fit, HCP for a notrump slam, no 6NT with a four-card major) would remove 5705, 8015 or 8874 (+38) to save it. Held, nothing changed. A follow-up for the slam try: after "No fit" the trier's 6NT counts `hcp + partner.hcp.min >= 34` (over-3nt.bid:109), so his long suit's tricks are not counted (2999: 32 HCP and seven diamonds; 7430: 34 HCP, the trier's floor reading of partner too low); not measured.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -875,3 +915,5 @@ bid slam 58-65% of the time when we ended in notrump (BBA 87-97%), and
 - **Rick's ruling (2026-11-28):** the notrump opener does not ask for
   keycards.
 - Rebalance step 4 measurements: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
+- Rick 2026-12-10: the foundation pass item, total points at group 1's HCP-form sites; measured on the two 100k random sets (offsets 1 and 2) and their IMP rescoring, adopted by the adoption rule.
+- Rick 2026-12-10: the BEN match check of #184 (prim-runs ben-pbase / ben-nto25 and the floor agent's .rbb-cache/match pairing in rusty-bidding-bot), the first differing calls replayed on bottom-review 2d228f7.

@@ -62,3 +62,21 @@ S AKJ85.K.J752.QJ3      | 1S P 2NT P 3H P 3S P             | !4H    | the single
 # is why BBA blasts 4NT there and cue-bids on the 21GF cards.
 card    21GF-DEFAULT bidding_conventions/control_bids=false
 S AKQT65.A.K82.JT5      | 1S P 2NT P 3H P 3S P             | !4D    | no control bids on this card
+
+# ── `traditional`: first cue first-round, a second cue second-round ──
+#
+# Rick, 2026-11-24. The first control bid in a suit is an ace or void
+# (as under `first_round`); a control bid in a suit partner has already
+# control-bid shows the king or a singleton there.
+card    21GF-DEFAULT bidding_conventions/control_bids:style=traditional
+S AKQT65.A.K82.JT5      | 1S P 2NT P 3H P 3S P             | 4H     | the ♦K is no first control here: the singleton ♥A is
+S AKQT6.K5.K82.K43      | 1S P 2NT P 3S P 4C P             | 5C     | partner's 4♣ is the ace; no ace of mine to show, and ♣K is second-round control in his suit
+S AKQT6.K5.832.K43      | 1S P 2NT P 3S P 4C P             | 4S     | ♦832: a suit neither hand is known to control, so no second cue past game
+# The same player's repeat (Rick, 2026-12-10): my 4♣ showed the ace;
+# 5♣ now shows the king as well.
+N K842.K73.65.AK92      | 1S P 2NT P 3S P 4C P 4D P        | 5C     | ♣AK: my second club cue shows the king, hearts controlled by my king
+N K842.973.65.AK92      | 1S P 2NT P 3S P 4C P 4D P        | 4S     | ♥973: a suit neither hand is known to control, so no repeat past game
+# Second-round control is the king or a singleton (the coordinator's
+# check, 2026-12-10): both repeats admit the singleton.
+N KQ84.K73.T6532.A      | 1S P 2NT P 3S P 4C P 4D P        | 5C     | the singleton ♣A: my repeat shows second-round control as well
+S AKQT6.K5.K8732.4      | 1S P 2NT P 3S P 4C P             | 5C     | partner's 4♣ is the ace; my singleton club is second-round control

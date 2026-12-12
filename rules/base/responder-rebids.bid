@@ -19,6 +19,7 @@ module responder-rebids "Responder's second call"
   needs  rebids
   skill  partnership_bidding/responders_rebid
   skill  bidding_conventions/fourth_suit_forcing
+  param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts below read (strength(..., min_open))
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
   param  nt1718 = tuning.rebids.after_1m_1nt.two_nt_17_18     # false; brill true (as rebids.bid)
@@ -104,11 +105,11 @@ after 1M (P) 1y (P) 1N (P)
   # The raise itself agrees opener's major (five facing three): trump is
   # set (Rick, 2026-10-03: "1H-1S-1NT-3H, where the bid itself makes the
   # agreement").
-  3M  "Invitational: 3 {M}"  shows M=3, tp(M)+partner.hcp.min>=23, tp(M)+partner.hcp.min<=24   sets trump=M, ask=invite(M)
+  3M  "Invitational: 3 {M}"  shows M=3, strength(tp(M), hcp)>=invite, strength(tp(M), hcp)<=invite   sets trump=M, ask=invite(M)
   # Opener's major is five: three cards make the fit, and a major fit plays
   # better than notrump (Rick, ticket b400, 2026-10-02). Support points,
   # as the support hand counts.
-  4M  "Game in opener's major: 3+ {M}"  shows M>=3, tp(M)+partner.hcp.min>=25
+  4M  "Game in opener's major: 3+ {M}"  shows M>=3, strength(tp(M), hcp)>=game
       sets  trump=M
       priority 1
 
@@ -161,7 +162,7 @@ after 1x (P) 1y (P) 2y (P) when !tw(x)
 after 1x (P) 1M (P) 2M (P) when !tw(x)
   4M  "Game: 13+"                          shows tp(M)>=game_points-12
 after 1C (P) 1D (P) 2D (P) when !tw(C)
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 
 # ── Opener bid a new suit at the one level (not forcing) ─────────────
 # The fourth suit at the one level stays natural whatever the card says
@@ -183,15 +184,15 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !xyz                           # XYZ: 2NT relays to 3C
       when  y<=5 | y is C | y is D                          # six of a major: 3y below (BIDDING-MODEL 3.12)
-  3N  "Game: 13+"                          shows points>=13, z<=3
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game, z<=3
       when  y<=5 | y is C | y is D
   # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
   # game values and no fourth suit forcing, game in it.
-  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, hcp, min_open)>=game
       when  y is H | y is S
       priority -1
 after 1x (P) 1y (P) 1M (P) when !tw(x)
-  4M  "Game raise: 4+ {M}, 13+"            shows M>=4, points>=13
+  4M  "Game raise: 4+ {M}, 13+"            shows M>=4, strength(points, hcp, min_open)>=game
 # Responder's 1♠ over 1♣-1♦-1♥ (above) is unlimited, and opener's
 # minimum answers (rebids.bid, "Responder bid a fourth suit at the one
 # level") set `ask=signoff`, which left a game-going responder only the
@@ -199,12 +200,12 @@ after 1x (P) 1y (P) 1M (P) when !tw(x)
 # is common). Game and invitations as after any minimum rebid.
 after 1x (P) 1y (P) 1z (P) 1M (P) 1N (P) when !tw(x)
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=nt_invite
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 after 1x (P) 1y (P) 1z (P) 1M (P) 2M (P) when !tw(x)
   3M  "Invitational: {t_invitational_support_points_min}-{t_invitational_support_points_max}"                shows tp(M)=t_invitational_support_points_min..t_invitational_support_points_max   sets ask=invite(M)
-  4M  "Game: 13+"                          shows tp(M)>=13
+  4M  "Game: 13+"                          shows strength(tp(M), hcp, min_open)>=game
 after 1x (P) 1y (P) 1z (P) 1M (P) 2x (P) when !tw(x)
-  3N  "Game: 13+"                          shows points>=13
+  3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 
 # The fourth suit at the two level: natural unless the card plays fourth
 # suit forcing (`other_conventions.fourth_suit_forcing.play`, set by
@@ -253,7 +254,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
 # (Rick, ticket b400, 2026-10-02: 1H-1S-2C, AKQ5.Q832.T84.Q7 bid 3NT with
 # a nine-card heart fit; BBA plays 4H).
 after 1M (P) 1y (P) 2z (P) when z is not M, z is not y
-  4M  "Game in opener's major: 3+ {M}, 13+ support points"  shows M>=3, tp(M)>=13
+  4M  "Game in opener's major: 3+ {M}, 13+ support points"  shows M>=3, strength(tp(M), hcp, min_open)>=game
       sets  trump=M
       priority 1
 
@@ -313,7 +314,7 @@ after 1C (P) 1D (P) 2N (P)
 # A raise of opener's minor: four or more, slam interest (with game only,
 # 3NT). A six-card major with slam interest bids three of it (4M is game).
 after 1m (P) 1y (P) 2N (P) when !tw(m), y is not m
-  3{m}  "Raise: 4+ {m}, slam interest"   shows m>=4, points>=t_cue_bid_stopper_total_points_min, points + partner.hcp.min >= 31
+  3{m}  "Raise: 4+ {m}, slam interest"   shows m>=4, points>=t_cue_bid_stopper_total_points_min, strength(points, hcp)>=slam_invite
       sets  forcing=game, trump=m
 after 1x (P) 1M (P) 2N (P) when !tw(x)
   3{M}  "Six or more {M}, slam interest"   shows M>=6, points>=t_stopper_looking_total_points_min
@@ -392,6 +393,12 @@ after 1x (P) 1N (P) 2z (P) when z is not x
   # card plays it (impossible-2s.bid); otherwise it raises too (it passed).
   3z  "Raise: 4+ {z}, {t_invitational_total_points_min}+ points"          shows z>=4, points>=t_invitational_total_points_min   sets ask=invite(z)
       when  z is C | z is D, x is not H | !imp2s
+  # 1S 1NT 2H with four hearts and 11+ points: game. No rule bid it
+  # before, and the hand passed 2H (bba-gap study, 2026-12-11: 100k
+  # random deals, 28 boards where we passed and BBA bid 4H or 3H, -114
+  # IMPs on our contract errors).
+  4z  "Game: 4+ {z}, {t_invitational_total_points_min}+ points"          shows z>=4, points>=t_invitational_total_points_min
+      when  z is H, x is S
   # Over the reverse (forcing) a hand with none of the above passed it
   # (passed-force scan of the 100k random deals, 2026-12-08: 4 boards,
   # 1H-1N-2S with three spades and a void or singleton heart): 2NT is
@@ -679,11 +686,11 @@ after 1y (P) 2x (P) 2N (P) when x is not y, !(wjs_on, two_level_jump(x, y))
 # invites over the 3NT.
 after 1D (P) 2C (P) 2N (P) when partner.hcp.min <= 14, partner.hcp.max >= 18
   6N  "Slam in notrump"
-      shows points + partner.hcp.min >= 33
+      shows strength(points, hcp)>=slam
       priority 1
   4N  "Quantitative: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
-      shows points + partner.hcp.min >= 31
+      shows strength(points, hcp)>=slam_invite
       sets  ask=quant
       priority 1
 after 1y (P) 2x (P) 3y (P) when x is not y, !(wjs_on, two_level_jump(x, y))
@@ -1004,7 +1011,7 @@ after 1x (*) X (*) P (P) when they.bid
 # opener that passed: 97 corpus boards with 25+ HCP and game on). Only
 # where 3NT is still available.
 after 1x (1y) X (1y) P (P) | 1x (1y) X (2y) P (P) | 1x (1y) X (3y) P (P) | 1x (2y) X (3y) P (P) when y is not x
-  3N  "Game: 13+ with a stopper in {y}"     shows points>=13, stop(y)
+  3N  "Game: 13+ with a stopper in {y}"     shows strength(points, hcp, min_open)>=game, stop(y)
   4{x} "Game in partner's major: 13+ with three"   shows x>=3, points>=13
       when  x is H | x is S
   5{x} "Game in partner's minor: 13+ with three"   shows x>=3, points>=13
@@ -1192,10 +1199,17 @@ when asked rev(w, m, y, z)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows m>=3, hcp + partner.points.min >= 32
       sets  trump=m, ask=keycards(m)
       artificial
+      priority 2
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb
+      shows m>=3, hcp + partner.points.min >= 32
+      sets  trump=m
       priority 2
   cheapest(z) "Six or more {z}"              shows z>=6
       when  z is H | z is S
@@ -1238,10 +1252,17 @@ when asked js(w, m, z)
       artificial
       priority 3
   4N  "Keycard ask in {m}"
+      when  kc_safe(m)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  rkcb
       shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
       sets  trump=m, ask=keycards(m)
       artificial
+      priority 3
+  6{m}  "Small slam: no room to ask for keycards in the minor"
+      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  rkcb
+      shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
+      sets  trump=m
       priority 3
   jump(w) "Four {w}, a minimum"              shows w>=4, hcp<=t_invitational_stopper_hcp_min-1
       when  w is H | w is S
@@ -1636,17 +1657,17 @@ after 1x (X) XX (1y) 2x (P) | 1x (X) XX (2y) 2x (P) | 1x (X) XX (1y) 3x (P) | 1x
 # the major instead.
 when partner.last=1N | partner.last=2N, me.has_bid | !nt_own_bid, partner.balanced, !they.bid | lho.last=P, we.trump is none, !asked
   3N  "Game in notrump"
-      shows we.points.min >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
+      shows strength(points, points)>=game, we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -8
   2N  "Invitational"
       shows we.points.max >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
       when  partner.last=1N
       priority -8
   4S  "Game in the spade fit"
-      shows we.points.min >= 25, we.fit(S).min >= 8
+      shows strength(points, points)>=game, we.fit(S).min >= 8
       priority -8
   4H  "Game in the heart fit"
-      shows we.points.min >= 25, we.fit(H).min >= 8
+      shows strength(points, points)>=game, we.fit(H).min >= 8
       priority -8
   3S  "Invitation in the spade fit"
       shows we.points.max >= 25, we.fit(S).min >= 8
@@ -1682,19 +1703,19 @@ when partner.last=1N | partner.last=2N, me.has_bid | !nt_own_bid, partner.balanc
 # game in notrump on 25 between us, or game in an eight-card major fit.
 when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we.trump is none, !game_reached
   3N  "Game in notrump: partner holds their suit"
-      shows we.points.min >= 25, we.fit(S).min <= 7, we.fit(H).min <= 7
+      shows strength(points, points)>=game, we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -4
   4S  "Game in the spade fit"
-      shows we.points.min >= 25, we.fit(S).min >= 8
+      shows strength(points, points)>=game, we.fit(S).min >= 8
       priority -4
   4S  "Game: six or more spades"
-      shows we.points.min >= 25, S>=6
+      shows strength(points, points)>=game, S>=6
       priority -3
   4H  "Game in the heart fit"
-      shows we.points.min >= 25, we.fit(H).min >= 8
+      shows strength(points, points)>=game, we.fit(H).min >= 8
       priority -4
   4H  "Game: six or more hearts"
-      shows we.points.min >= 25, H>=6, S<=5
+      shows strength(points, points)>=game, H>=6, S<=5
       priority -3
 # Partner's minimum rebid after my free bid asks me to sign off
 # (rebids.bid), but an opening hand opposite an opening is still game:
@@ -1702,13 +1723,13 @@ when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we
 # 1C-P-1H-1S-2C-P with AKQ4.A9865.QT97., field 3NT 8, 2S 4).
 when asked signoff, partner.opened, they.bid, !game_reached
   3N  "Game: an opening hand opposite partner's, their suit held"
-      shows we.points.min >= 25, stop(they.strain), we.fit(S).min <= 7, we.fit(H).min <= 7
+      shows strength(points, points)>=game, stop(they.strain), we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -4
   4S  "Game in the spade fit"
-      shows we.points.min >= 25, we.fit(S).min >= 8
+      shows strength(points, points)>=game, we.fit(S).min >= 8
       priority -4
   4H  "Game in the heart fit"
-      shows we.points.min >= 25, we.fit(H).min >= 8
+      shows strength(points, points)>=game, we.fit(H).min >= 8
       priority -4
 
 # Opener's strong double after 1x (X) 1z (1y): describe, cheapest first

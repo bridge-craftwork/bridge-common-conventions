@@ -714,6 +714,19 @@ losers or fewer, or 15+ HCP with four losers.
   board 4 of the MP strongest hand 12-07, pass -> 4S, 12.1% -> 63.8%;
   that hand bids 4S under the narrowed entry too.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 2 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 34 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
+- 26 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump

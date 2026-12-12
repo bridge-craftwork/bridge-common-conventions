@@ -57,11 +57,14 @@ module advances "Advancing partner's overcall"
   param  t_stopper_8_points_min = tuning.competitive.advances.second_call.stopper_8.points_min   # 8
   param  t_stopper_points_max = tuning.competitive.advances.second_call.stopper.points_max   # 12
   param  t_stopper_points_min = tuning.competitive.advances.second_call.stopper.points_min   # 11
-  param  t_try_points_max = tuning.competitive.advances.rebid.try.points_max   # 16
-  param  t_try_points_min = tuning.competitive.advances.rebid.try.points_min   # 15
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_mixed_raise_support_support_points_max = tuning.competitive.advances.second_call.mixed_raise_support.support_points_max   # 9
   param  t_mixed_raise_support_support_points_min = tuning.competitive.advances.second_call.mixed_raise_support.support_points_min   # 7
+  param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
+  param  two_min = overcalls.two_level_min default 12   # partner's nominal floor for the game cuts (strength(..., two_min))
+
+define one_raise_min = 8   # the floor of a single raise of my one-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
+define two_raise_min = 10   # the floor of a single raise of my natural two-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 
 after (1x) 1y (P)
   2{y} "Raise: {t_stopper_8_points_min}-11 with three {y}, up to 11 with four"
@@ -275,7 +278,7 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is S | (x is H
       shows balanced, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(x), y<=2
   3N  "13+ total points, balanced, a stopper in {x}"
-      shows balanced, hcp+length_points>=13
+      shows balanced, strength(hcp+length_points, hcp, two_min)>=game
       when  stop(x), y<=2
   # The jump in a major: a game force (call grid, 2026-12-02: GIB's tree
   # at 1H-2C-P-3S, 13+ HCP, forcing).
@@ -392,12 +395,12 @@ after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P
 # (redouble and 1NT are the opener's side's strength): there the try
 # and the game lost on random deals (notes).
 after (1x) 1y (P) 2y (P) | (1x) 1y (1z) 2y (P)
-  4{y} "Game: 17+ total points"                  shows hcp+length_points>=17
+  4{y} "Game: 17+ total points"                  shows strength(hcp+length_points, hcp, one_raise_min)>=game
       when  y is H | y is S
-  3{y} "Game try: {t_try_points_min}-{t_try_points_max} total points"            shows hcp+length_points=t_try_points_min..t_try_points_max
+  3{y} "Game try: 15-16 total points"            shows strength(hcp+length_points, hcp, one_raise_min)=invite
       when  y is H | y is S
       sets  ask=invite(y)
-  P   "Minimum overcall"                         shows hcp+length_points<=14
+  P   "Minimum overcall"                         shows strength(hcp+length_points, hcp, one_raise_min)<=signoff
       priority -5
   P   "No further bid"                           priority -6
 after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
@@ -406,10 +409,10 @@ after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
       priority 1                                 # above the generic answer to a try, which reads the try's support points low
   P   "Declines"                                 priority -5
 after (1x) 2y (P) 3y (P) when y is not x, y is H | y is S, x is S | (x is H, y is not S) | (x is D, y is C)
-  4{y} "Game: 15+ total points"                  shows hcp+length_points>=15
+  4{y} "Game: 15+ total points"                  shows strength(hcp+length_points, hcp, two_raise_min)>=game
   P   "No further bid"                           priority -5
 after (1x) 1y (P) 3y (P) when jump_raise is weak
-  4{y} "Game: 18+ total points"                  shows hcp+length_points>=18
+  4{y} "Game: 18+ total points"                  shows strength(hcp+length_points, hcp, adv_min)>=game
       when  y is H | y is S
   P   "No further bid"                           priority -5
 
@@ -681,6 +684,50 @@ when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.str
       shows C>=6
       when  own_suit(C), long_rebid(C), defenders_contest, cheapest_rank(C)<=15
       priority -4
+
+# ── A defender with extra values does not fall silent ────────────────
+# We are defending and they bid on; my earlier call (an overcall or a
+# takeout double) did not show 16+ HCP. Before these rules such a hand
+# found nothing above the silence pass below (bba-gap study, 2026-12-11:
+# BEN triangle, 125 tables where we passed here and BBA bid on, -214
+# IMPs on our contract errors; e.g. Pass 2S X Pass 2NT Pass 3C Pass 3D
+# Pass with A.AKQJ.64.QJ9532, or 1D P P X 1H P 2D with AKQ874.KJ92..KJ3).
+# With six cards of a suit nobody else has bid I bid it; with four of
+# partner's suit I raise; up to the four level. Standard practice: a
+# strong hand bids again when partner may hold nothing.
+when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(partner.last=X), !(partner.last=XX), !(me.last=P), !partner.last_artificial
+  cheapest(S) "Extra values: six or more spades, 16+"
+      shows S>=6, hcp>=16
+      when  !lho.named(S), !rho.named(S), cheapest_rank(S)<=23
+      priority -6
+  cheapest(H) "Extra values: six or more hearts, 16+"
+      shows H>=6, hcp>=16
+      when  !lho.named(H), !rho.named(H), cheapest_rank(H)<=22
+      priority -6
+  cheapest(D) "Extra values: six or more diamonds, 16+"
+      shows D>=6, hcp>=16
+      when  !lho.named(D), !rho.named(D), cheapest_rank(D)<=21
+      priority -6
+  cheapest(C) "Extra values: six or more clubs, 16+"
+      shows C>=6, hcp>=16
+      when  !lho.named(C), !rho.named(C), cheapest_rank(C)<=20
+      priority -6
+  cheapest(S) "Extra values: four-card support, 16+"
+      shows S>=4, hcp>=16
+      when  partner.named(S), !lho.named(S), !rho.named(S), cheapest_rank(S)<=23
+      priority -6
+  cheapest(H) "Extra values: four-card support, 16+"
+      shows H>=4, hcp>=16
+      when  partner.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=22
+      priority -6
+  cheapest(D) "Extra values: four-card support, 16+"
+      shows D>=4, hcp>=16
+      when  partner.named(D), !lho.named(D), !rho.named(D), cheapest_rank(D)<=21
+      priority -6
+  cheapest(C) "Extra values: four-card support, 16+"
+      shows C>=4, hcp>=16
+      when  partner.named(C), !lho.named(C), !rho.named(C), cheapest_rank(C)<=20
+      priority -6
 
 # ── The defending side once the opening side bids on ─────────────────
 # They opened; we have overcalled, advanced or raised, and they have bid

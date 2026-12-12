@@ -277,6 +277,57 @@ same card field and default (`slam.cue_bids.style`,
 inference is unchanged; `bare_suits <= 1` would say the same but would
 add that denial, a change to measure on its own.
 
+## The traditional style (Rick, 2026-11-24; added 2026-12-10)
+
+`bidding_conventions/control_bids:style` takes a third option,
+`traditional`. In Rick's words: "a suit's first cue shows first-round
+control and a second cue in it shows second-round". So:
+
+- The first control bid in a suit shows an ace or void, as under
+  `first_round`. Every module that reads the style (slam-entry's
+  `controlled`, splinters, blackwood) treats any style except
+  `first_or_second_round` that way, so no other change was needed.
+- A control bid in a suit partner has already control-bid shows the king
+  or a singleton there (`second_round(x)`). This is Goren's rule that
+  cue-bidding the suit partner cue-bid shows second-round control. We
+  read Rick's "second cue in it" as the partner's repeat, not the same
+  player cueing the suit again. (The 2026-12-10 request described the
+  first cue as first- or second-round control; this follows Rick's
+  11-24 words, first-round.) It is a level higher than partner's cue, so it is nearly
+  always past game. It shares the past-game ceiling and priority of the
+  first-round control bids there, goes up the line with them, and is
+  made only when every side suit is controlled between us
+  (`we.uncontrolled = 0`, the engine's P6 term from rbb #130). The
+  engine reads partner's repeat through `partner.control(x)`.
+- The default card (`first_or_second_round`) is unchanged, and no
+  default call changed: bid test, compare --limit 50 and the 100,000
+  random deals.
+
+The same player's repeat (Rick, 2026-12-10: yes, the same player may
+cue a suit a second time to show second-round control, in addition to
+partner's repeat). A suit I control-bid (an ace, under this style) and
+partner has not, bid again past game under the same ceiling and gate,
+shows second-round control as well. Only once: the rule needs `maybe
+!(shown.has(K,x) | shown.x<=1)`, which my repeat ends. Two .test cases.
+
+Second-round control is the king or a singleton (the coordinator's
+check, 2026-12-10). Partner's repeat (#192) already admitted a singleton
+(`second_round(x) = has(K,x) | x=1`, now `x<=1`); my own repeat (#194)
+was king-only (`shows has(K,x)`, guard `maybe !shown.has(K,x)`), and
+now shows `second_round(x)` too: after an ace, the singleton ace. The
+engine's reading needed nothing: `partner.control(x)` is true for any
+control bid in x. Under the current ceiling a third cue in a suit is
+out of reach anyway (a repeat is a level above the first cue, and the
+first cue is at the four level). A .test case each for the singleton.
+
+The default style stays `first_or_second_round` (Rick plays it): the
+field's default in convention.toml, the modules' param defaults, and
+the 21GF cards, which turn control bids on without naming a style.
+
+**No .bbsa key** (Rick, 2026-12-10: he knows of none). BBA's .bbsa has
+only the `Cue bid` switch (`slam.cue_bids.play`), so the style is left
+unmapped in convention-card's bbsa map; a card sets it in its JSON.
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game

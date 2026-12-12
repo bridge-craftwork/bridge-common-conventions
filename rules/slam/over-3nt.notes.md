@@ -196,6 +196,24 @@ deals +19; BEN match identical. Double-dummy 6NT made on 61-100% of the
 invitation reaches the same contracts as bidding 6NT directly on 6+,
 which is what Rick adopted.
 
+## The slam bands on partner's total points (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 2): group 1 moved this module's combined-value literals onto the HCP form of the band, `strength(X, hcp)`, partner's likely HCP floor. Here they read his likely total points, `strength(X, points)`: a long suit or shortness of his counts toward slam. Measured family by family with one batch of all 17 group 1 files (bottom-review 53732c0, rbb 26ce817), the changed boards attributed by the rule at the first differing call, the actor's contract errors p-weighted (errors_diff, p default):
+
+- The 100k, offset 1: +44.0 IMPs on 39 boards (halves +15.0 / +29.0); offset 2: +68.0 on 38 (+52.0 / +16.0); the same at IMPs (the sets rescored). Mostly the six-card minor slam try (4NT/4m over 3NT) and the quantitative 4NT made where partner's shape brings the total to a slam try.
+
+The three slam families landed together on bottom-review d62e558 (pack #184), confirmed against that base: the 100k offset 1 +297.0 IMPs on 114 boards (halves +132.0 / +165.0, agree), offset 2 +262.8 on 109 (+170.8 / +92.0, agree), c50 +228.0 on 40 (+90.0 / +138.0); bid test 4113/4113. The other group 1 families stay on HCP: new-minor-forcing loses on total points (-25.6 / -20.5, as the NMF pilot did) and more with the vulnerable game (IMPs, -35.6 / -27.8, halves agree); responder-rebids -5 / -6 on one board; the rest change no random board.
+
+### The BEN match check (Rick 2026-12-10)
+
+The BEN match (10,000 Pavlicek deals from 5,000,000, 21GF-GIB with meanings) was first read as #184 losing about 67 IMPs on 9 boards. It gains. `match.py --paired` then printed RUN2's A minus RUN1's, RUN2 being the `--paired` argument, and the pairings were run as `--run NEW --paired OLD`, so a negative sum there meant the new rules won (rusty-bidding-bot's fix of 2026-12-10 makes it print RUN minus PAIRED, so `--run NEW --paired OLD` now reads NEW minus OLD directly). Per board, A's IMPs with #184 minus without, identical in both pairings (prim-runs/ben-pbase vs ben-nto25, and the floor agent's .rbb-cache/match/base3d62e558 vs tpslam8b5d970; totals -11589 and -11555): **+34 IMPs on 9 boards**. The nto25 pairing's -50 on 11 is +50 by the same sign, the 2 extra boards being #187's 1NT-overcall advances (+16). The first differing calls replay on bottom-review 2d228f7 with rbb 0.22.0 (`call --batch`, `--rules-at f996bab^1` for the before state).
+
+- slam-entry 6NT, "Small slam in notrump: 33 between us" (slam-entry.bid:396): 5705 +11 (31 HCP and a seven-card diamond suit, 6NT made 13 over 3NT), 8015 +14 (33 HCP, over 2D inverted), 8874 +13 (34 HCP and a void, over 1H), 756 0 (34 HCP, 6NT down one where the old auction's 6H also went down one), 3346 -12 (2C-2D-3C, responder's 11 HCP and the opener's 22: 33 HCP exactly, the rule's own textbook count, but 10 tricks in notrump; par 6S on a 4-4 fit).
+- over-3nt 4D, "Slam try: six or more diamonds" (over-3nt.bid:58): 2999 0, 7430 0, 3850 -3. Partner answered 4NT "No fit" (over-3nt.bid:107) every time and the trier passed. 3850 lost 3 by the extra undertrick in 4NT, played from the wrong side (12 tricks by South, 8 by North); 2999 and 7430 stopped in 4NT with 6NT and 7NT cold.
+- rkcb-1430 7S, "Grand slam" (rkcb-1430.bid:389): 6203 +11 (7S made).
+
+No guard: the one real loss (3346) is a deal with 33 real HCP that would fail by any count, and the guards proposed (total points only with a known fit, HCP for a notrump slam, no 6NT with a four-card major) would remove 5705, 8015 or 8874 (+38) to save it. Held, nothing changed. A follow-up for the slam try: after "No fit" the trier's 6NT counts `hcp + partner.hcp.min >= 34` (over-3nt.bid:109), so his long suit's tricks are not counted (2999: 32 HCP and seven diamonds; 7430: 34 HCP, the trier's floor reading of partner too low); not measured.
+
 ## Sources
 
 - **The thresholds:** the textbook combined counts for 6NT and a
@@ -228,3 +246,5 @@ which is what Rick adopted.
   from branch `quant-4nt-3nt` (5842296; section above). The 31 combined
   HCP for 6NT here is below the textbook 33 by Rick's ruling and the
   double-dummy make rates.
+- Rick 2026-12-10: the foundation pass item, total points at group 1's HCP-form sites; measured on the two 100k random sets (offsets 1 and 2) and their IMP rescoring, adopted by the adoption rule.
+- Rick 2026-12-10: the BEN match check of #184 (prim-runs ben-pbase / ben-nto25 and the floor agent's .rbb-cache/match pairing in rusty-bidding-bot), the first differing calls replayed on bottom-review 2d228f7.

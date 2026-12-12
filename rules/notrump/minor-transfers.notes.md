@@ -189,6 +189,15 @@ with the suit held is there (`rbb bid rules -a "1NT P 3C P 3D P 3H P"
 --all`: "call `4{trump}` names no call here"). Since 2026-12-03; not
 fixed in the rename, which is call-identical.
 
+## Over their double of 1NT: `bba` only (bba-gap, 2026-12-11)
+
+`tuning notrump.minor_transfers.vs_double` (default false; `general.style=bba`
+true): the card's minor transfers stay on over their double (2S/3C for
+`two_s_three_c`, the card's own calls for the other styles), no HCP floor,
+the transfer outranking the weak escape. BBA keeps 2S (clubs) and 3C
+(diamonds) there: 9 random / 119 corpus boards, -22 / -294 IMPs on our
+contract errors with us passing. By default the double ends the transfers.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick

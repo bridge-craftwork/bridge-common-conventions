@@ -38,6 +38,12 @@ Gazzilli after 1♥/1♠ - 1NT and 1♥ - 1♠. Partial (2026-10-05). Cases:
   to interference (the convention is off in competition).
 - BBA starts 18-19 balanced with 2♣ too (then 2NT); we bid 2NT at once.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 2 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Robert S. Todd, "Constructive Bidding: Modern Gazzilli", Advancing in

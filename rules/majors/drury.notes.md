@@ -122,6 +122,12 @@ game and otherwise signs off in 4M, and opener passes the sign-off
 below 22. **+388 IMPs** (halves +291 / +97), par +310, 139 boards;
 most of it opener's pass after 4S / 4H.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 5 Bergen/Drury support counts (support points or declarer points opposite a raise): a support valuation the band does not express.
+
 ## Sources
 
 - **Convention descriptions**: Bridgebum, "Drury"

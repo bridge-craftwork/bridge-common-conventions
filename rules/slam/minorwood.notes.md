@@ -79,6 +79,14 @@ treatment). The answers and what follows are rkcb-1430.bid's
 (`asked queen`, `answered queen`; rkcb-1430.notes.md, "The queen ask").
 The card's `slam.rkcb.queen_ask` turns it off. Cases: `minorwood.test`.
 
+## Ten trumps in the 2-or-5 answers (Rick 2026-12-09)
+
+With ten trumps between us the fourth step ("2 or 5 keycards and the
+queen") is bid without the queen, and the asker counts the queen with
+ten (rkcb-1430.notes.md, "Ten trumps in the 2-or-5 answers"). Its text
+reads "the queen (or ten trumps between us)"; the inference about
+partner's trump length is not expressible in `shows` (gap noted there).
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: Minorwood",
@@ -92,3 +100,4 @@ The card's `slam.rkcb.queen_ask` turns it off. Cases: `minorwood.test`.
 - **The queen ask, Rick 2026-12-09:** Rick's ruling (above); the
   structure is RKCB's queen ask (rkcb-1430.notes.md: Kantar, *Roman
   Keycard Blackwood: The Final Word*, not checked against page numbers).
+- **Ten trumps in the 2-or-5 answers, Rick 2026-12-09:** Rick's ruling (above).

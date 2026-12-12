@@ -207,7 +207,7 @@ when kstyle is five_nt, answered kings(N)
   7{trump}  "Grand slam"
             when bw_kings + partner_kings >= 4
   7{trump}  "Grand slam"
-            when bw_kings + partner_kings >= 3, hcp + partner.hcp.min >= 33
+            when bw_kings + partner_kings >= 3, strength(hcp, hcp)>=slam
   P         "To play"
             when partner.last = 6{trump}
   6{trump}  "Small slam"

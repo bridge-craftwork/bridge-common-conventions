@@ -58,7 +58,7 @@ after 1N (P) when !texas_4c, !tu
       artificial
       priority 1                         # ahead of 6NT: check the aces first
   4C  "Gerber: how many aces?"  alert
-      shows balanced, hcp>=31-partner.hcp.min, H<=4, S<=4
+      shows balanced, strength(hcp, hcp)>=slam_invite, H<=4, S<=4
       when  gerber_values is hcp
       sets  ask=gerber
       artificial
@@ -74,7 +74,7 @@ after nt2 when !tu
       artificial
       priority 1
   4C  "Gerber: how many aces?"  alert
-      shows H<=4, S<=4, (balanced, hcp>=31-partner.hcp.min) | (C>=6, hcp>=29-partner.hcp.min)
+      shows H<=4, S<=4, (balanced, strength(hcp, hcp)>=slam_invite) | (C>=6, hcp>=29-partner.hcp.min)
       when  gerber_values is hcp
       sets  ask=gerber
       artificial
@@ -86,7 +86,7 @@ after nt2 when !tu
 # the hands, as over-3nt.bid counts.
 after 3N (P) when g3n
   4C  "Gerber: how many aces?"  alert
-      shows hcp>=31-partner.hcp.min
+      shows strength(hcp, hcp)>=slam_invite
       sets  ask=gerber
       artificial
       priority 1
@@ -97,7 +97,7 @@ after 3N (P) when g3n
 # (over-3nt.bid), and has no rule after interference (notes, "Gaps").
 after 2C (*) P (P) 3N (P) | 2C (P) 2D (*) 3N (P) when g2c3n
   4C  "Gerber: how many aces?"  alert
-      shows hcp>=31-partner.hcp.min
+      shows strength(hcp, hcp)>=slam_invite
       sets  ask=gerber
       artificial
       priority 1
@@ -113,7 +113,7 @@ after 1N (X) when !texas_4c, !tu
       artificial
       priority 1
   4C  "Gerber: how many aces?"  alert
-      shows balanced, hcp>=31-partner.hcp.min
+      shows balanced, strength(hcp, hcp)>=slam_invite
       when  gerber_values is hcp
       sets  ask=gerber
       artificial
@@ -126,7 +126,7 @@ after 1N (2y) when y is not N, !texas_4c, !tu
       artificial
       priority 1
   4C  "Gerber: how many aces?"  alert
-      shows balanced, hcp>=31-partner.hcp.min
+      shows balanced, strength(hcp, hcp)>=slam_invite
       when  gerber_values is hcp
       sets  ask=gerber
       artificial
@@ -166,7 +166,7 @@ after 1m (P) 2N (P) when !only_openings, nt_seq
       priority 1
 after 2C (P) 2N (P) when !only_openings, nt_seq
   4C  "Gerber: how many aces?"  alert
-      shows balanced, points>=33-partner.hcp.min
+      shows balanced, strength(points, hcp)>=slam
       sets  ask=gerber
       artificial
       priority 1
@@ -191,7 +191,7 @@ when answered gerber
       when  we.keycards(N)=4, points + partner.hcp.min >= 35
       priority 3
   5C  "Gerber: how many kings?"  alert
-      when  we.keycards(N)=4, points + partner.hcp.min >= 33, points + partner.hcp.min <= 34
+      when  we.keycards(N)=4, strength(points, hcp)>=slam, points + partner.hcp.min <= 34
       when  C<=5                         # a long club suit settles for six
       sets  ask=gerber_kings
       artificial

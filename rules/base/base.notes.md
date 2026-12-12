@@ -289,6 +289,12 @@ third seat lose until the raises read the opener's length.
   (three-card support; `S + partner.S.min >= 8` reads knowledge, the raise
   rules' `S>=3` do not), as Rick ruled responder reads five.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`

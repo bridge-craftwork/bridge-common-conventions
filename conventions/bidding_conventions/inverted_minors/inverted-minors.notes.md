@@ -87,6 +87,18 @@ other fixes of that day: 51 boards, errors +74 IMPs to us.
 
 Game values, five or more diamonds, unbalanced, no stopper in the other major. Forcing; opener signs off in 5♦ or goes toward slam.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 9 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
+## Partner's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the card's nominal opening floor (`strength(X, hcp, min_open)`, band groups 3 and 4) were tried on partner's likely floor (the two-argument form) and on his honest floor (`strength(X, hcp, 0)`), measured on bottom-review 53732c0 with rbb 26ce817, the actor's contract errors p-weighted. A one-level opening's likely floor sits at 10-11, not 12, so both make the cuts stricter and miss games. Not adopted; the nominal floor stays.
+
+- Here (2 sites, opener's minimum pass): no board changed on the 100k offset 1 or c50.
+
 ## Sources
 
 - **The convention:** inverted minor raises. The structure is modelled on
@@ -105,3 +117,4 @@ Game values, five or more diamonds, unbalanced, no stopper in the other major. F
   cheapest stopper with 15+ or an unbalanced hand), so opener agrees
   about 42% of the time.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).

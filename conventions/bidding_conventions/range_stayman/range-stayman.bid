@@ -1,0 +1,49 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Range Stayman: the 2♠ size ask over 1NT (Robert S. Todd, "NT Auctions:
+# 2S Size Ask Response", Adventures in Bridge). Responder with the
+# balanced invitation that would bid a natural 2NT bids 2♠ instead;
+# opener answers 2NT with a minimum, 3♣ with a maximum; responder passes
+# 2NT or bids 3NT over 3♣. The invitation hides nothing opener needs and
+# leaves 2NT free.
+#
+# The invitation and the answer are ruling d's (Rick 2026-12-10, one-nt.bid
+# `nt_invites`, `nt_accepts`): responder invites at the card's invitation
+# floor (`notrump.one_nt.invite_floor`), opener accepts with 17 or a good
+# 16 (`notrump.one_nt.invite_answer`), so the ask is the 2NT invitation
+# in another seat of the auction and the two are measured together.
+#
+# Here 2♠ is the size ask alone: it plays where 2♠ is free, without
+# minor-suit transfers or with 2NT/3♣ transfers (`two_nt_three_c`), and
+# not with Minor Suit Stayman over 1NT. Todd's 2♠ is also the club
+# transfer of four-way transfers (weak or invitational with six clubs:
+# 3♣ over 2NT, pass or 3NT over 3♣); that form is not written yet
+# (range-stayman.notes.md). Uncontested only.
+
+module range-stayman "Range Stayman: 2♠ asks opener's range"
+  kind   convention
+  convention  bidding_conventions/range_stayman
+  needs  notrump-base
+  skill  bidding_conventions/range_stayman
+  param  mtp    = bidding_conventions/minor_suit_transfers:over_1nt default true
+  param  minors = bidding_conventions/minor_suit_transfers:style default relay
+  param  mss    = bidding_conventions/minor_suit_stayman default false
+  param  mss1   = bidding_conventions/minor_suit_stayman:over_1nt default true
+
+# 2♠ is free: no minor-suit transfer and no Minor Suit Stayman uses it.
+define range_ask_free = !mtp | minors is two_nt_three_c, !(mss, mss1)
+
+after nt1_undoubled when !they.bid, range_ask_free
+  2S  "Range ask: a balanced invitation, no four-card major unless 4-3-3-3"  alert
+      shows strength=invite, nt_invites, (H<=3, S<=3) | shape 4333, C<=5, D<=5   # Stayman takes the other majors
+      sets  forcing=round, ask=range_ask
+      artificial
+      priority 1                          # ahead of the natural 2NT invitation
+
+when asked range_ask
+  3C  "Maximum"   alert  shows nt_accepts   artificial
+  2N  "Minimum"   alert  shows !nt_accepts  artificial
+
+when answered range_ask
+  P   "Opener is minimum: play 2NT"           when partner.last=2N
+  3N  "Opener is maximum: game"               when partner.last=3C

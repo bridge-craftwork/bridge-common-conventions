@@ -116,6 +116,14 @@ the old `S>=5` while the setting is off). Checkback, two-way NMF and XYZ
 are not taught the spade answer yet. Standard practice for Walsh players
 (the checkback finds the spade fit), not yet cited to a book.
 
+## Total points and the vulnerable game: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 2): group 1's HCP-form bands here were tried on partner's total points (`strength(X, points)`) and, with that, on the vulnerable game threshold (`strength(X+25-game_points, points)` on the game cuts: game 24 at IMPs vulnerable). Measured on the two 100k random sets (MP, and rescored to IMPs for the vulnerable game), the actor's contract errors p-weighted. Not adopted; the family stays on HCP.
+
+- Total points: offset 1 -25.6 IMPs on 24 boards (halves -1.4 / -24.3), offset 2 -20.5 on 24 (+0.9 / -21.3), as the NMF pilot (-25.6). It would have changed new-minor-forcing.test:10 (12 points opposite a 12-13 minimum with five clubs: Pass -> 3NT).
+- With the vulnerable game (IMPs): offset 1 -35.6 on 108 boards (halves -14.7 / -20.9, agree), offset 2 -27.8 on 136 (-10.2 / -17.6, agree).
+- The slam families (slam-entry, over-3nt, rkcb-1430) gained on total points and moved; the other group 1 families change no random board either way.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -134,3 +142,4 @@ are not taught the spade answer yet. Standard practice for Walsh players
   1C-1S-2C-2D: `/explain` cache, 2026-11-28.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Walsh-style spade answer (2026-12-07): standard practice, not yet cited; measured with the setting in rebids.notes.md.
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).

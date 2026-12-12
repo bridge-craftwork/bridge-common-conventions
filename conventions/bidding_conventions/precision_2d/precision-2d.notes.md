@@ -32,6 +32,12 @@
   natural invite in Bridge Bum's scheme; they sign off at two or use 2NT.
 - No defence to interference beyond opener passing.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 5 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Bridge Bum, "Precision 2D", https://www.bridgebum.com/precision_2d.php:

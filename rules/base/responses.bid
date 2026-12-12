@@ -20,6 +20,7 @@ module responses "Responses to one-level suit openings"
   param  rbergen     = bidding_conventions/bergen_raises:reverse default false
   param  strong_js   = bidding_conventions/strong_jump_shifts:two_level default true
   param  inv_js      = bidding_conventions/strong_jump_shifts:invitational default false
+  param  js_hcp      = tuning.responses.second_call.invitational_jump_shift.hcp_only   # false; bba true: 10-12 HCP, not points (general.style=bba)
   param  weak_js3    = bidding_conventions/weak_jump_shifts:three_level default false
   param  soloway     = bidding_conventions/soloway default false
   param  over_1c     = minor_openings.one_club_responses default up_the_line
@@ -78,6 +79,7 @@ module responses "Responses to one-level suit openings"
   param  t_limit_raise_support_support_points_min = tuning.responses.second_call.limit_raise_support.support_points_min   # 10
   param  t_major_total_points_max = tuning.responses.second_call.major.total_points_max   # 17
   param  t_major_total_points_min = tuning.responses.second_call.major.total_points_min   # 16
+  param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts read (strength(..., min_open))
   param  t_over_13_hcp_min = tuning.responses.second_call.over_13.hcp_min   # 13
   param  t_over_hcp_min = tuning.responses.second_call.over.hcp_min   # 12
   param  t_over_total_points_min = tuning.responses.second_call.over.total_points_min   # 13
@@ -136,7 +138,8 @@ after 1D (P)
   2C  "Two over one, game forcing: 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), H<=3 | C>H, S<=3 | C>S
       when  gf21, !passed_hand
       sets forcing=game
-  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"  shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=3, S<=3  when inv_js, !weak_js3
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"  shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=3, S<=3  when inv_js, !weak_js3, !js_hcp
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ clubs"  shows C>=6, hcp=t_invitational_jump_shift_total_points_min..12, H<=3, S<=3  when inv_js, !weak_js3, js_hcp
 
 after 1m (P)
   2m  "Raise: {resp_min}-9, 5+ {m}, no 4-card major"     shows m>=5, hcp>=resp_min, points<=t_invitational_jump_shift_total_points_min-1, H<=3, S<=3
@@ -146,7 +149,7 @@ after 1m (P)
   # With inverted minors the raises are in inverted-minors.bid.
   # Game values, a fit and no major, without inverted minors: 3NT, as BBA
   # (probes/minor-resp-std-1C.toml). A fallback below the natural calls.
-  3N  "Game values, no 4-card major"            shows hcp>=13, H<=3, S<=3
+  3N  "Game values, no 4-card major"            shows strength(hcp, hcp, min_open)>=game, H<=3, S<=3
       when  !inverted
       priority -1
   2N  "Invitational: 11-12, balanced, no 4-card major"        shows balanced, (m is C, points=c2n_inv_min..c2n_inv_max) | (m is D, points=d2n_inv_min..d2n_inv_max), H<=3, S<=3
@@ -246,7 +249,7 @@ after 1H (P)
   2C  "Two over one, game forcing: 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>=D, S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
       when  gf21, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
-      when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
+      when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
       sets forcing=game               # with 4 spades and no longer minor: 1S first
   2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C, S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
       when  !gf21
@@ -254,7 +257,7 @@ after 1H (P)
       sets forcing=round
   2D  "Two over one, game forcing: 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C, S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
       when  gf21, !passed_hand
-      when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
+      when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
       sets forcing=game
   3H  "Limit raise: {t_band_support_points_min}-12 support points, 3+ hearts"  shows H>=3, tp(H)=t_band_support_points_min..t_band_13_support_points_min-1 | (H>=4, tp(H)=t_limit_raise_support_support_points_min, shortest<=2), hcp<=t_over_13_hcp_min-1
       when  !passed_hand | (!drury, !drury_rev)
@@ -268,8 +271,10 @@ after 1H (P)
       when  !passed_hand | (!drury, !drury_rev)
       when inv_jump_raise, lr is four_trumps
       sets trump=H
-  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"     shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=2  when inv_js, !weak_js3
-  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ diamonds"  shows D>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=2  when inv_js, !weak_js3
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"     shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=2  when inv_js, !weak_js3, !js_hcp
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ clubs"     shows C>=6, hcp=t_invitational_jump_shift_total_points_min..12, H<=2  when inv_js, !weak_js3, js_hcp
+  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ diamonds"  shows D>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=2  when inv_js, !weak_js3, !js_hcp
+  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ diamonds"  shows D>=6, hcp=t_invitational_jump_shift_total_points_min..12, H<=2  when inv_js, !weak_js3, js_hcp
 
 after 1S (P)
   1N  "{resp_min}-10 HCP, no spade fit"             shows hcp=resp_min..t_band_11_hcp_min-1, S<=2
@@ -312,7 +317,7 @@ after 1S (P)
   2C  "Two over one, game forcing: 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>=D, C>=H
       when  gf21, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
-      when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
+      when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
       sets forcing=game
   2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C, D>=H
       when  !gf21
@@ -320,7 +325,7 @@ after 1S (P)
       sets forcing=round
   2D  "Two over one, game forcing: 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C, D>=H
       when  gf21, !passed_hand
-      when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
+      when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=game
   2H  "{t_band_total_points_min}+ points, 5+ hearts"          shows H>=5, points>=t_band_total_points_min | H>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min
       when  !gf21
@@ -328,7 +333,7 @@ after 1S (P)
       sets forcing=round
   2H  "Two over one, game forcing: 5+ hearts"          shows H>=5, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min)
       when  gf21, !passed_hand
-      when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
+      when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=game
   3S  "Limit raise: {t_band_support_points_min}-12 support points, 3+ spades"  shows S>=3, tp(S)=t_band_support_points_min..t_band_13_support_points_min-1 | (S>=4, tp(S)=t_limit_raise_support_support_points_min, shortest<=2), hcp<=t_over_13_hcp_min-1
       when  !passed_hand | (!drury, !drury_rev)
@@ -344,9 +349,12 @@ after 1S (P)
   2H  "{t_band_hcp_min}+ points, 5+ hearts"       shows H>=5, hcp>=t_limit_raise_major_hcp_min, S<=2 | hcp>=t_over_13_hcp_min | (hcp>=t_over_hcp_min, shortest<=2) | (hcp>=t_band_hcp_min, S>=4)
       when  h10, !gf21          # BBA: ten HCP and five hearts are enough (not a 2/1 game force)
       sets forcing=round
-  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"     shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3
-  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ diamonds"  shows D>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3
-  3H  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ hearts"    shows H>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"     shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3, !js_hcp
+  3C  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ clubs"     shows C>=6, hcp=t_invitational_jump_shift_total_points_min..12, S<=2  when inv_js, !weak_js3, js_hcp
+  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ diamonds"  shows D>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3, !js_hcp
+  3D  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ diamonds"  shows D>=6, hcp=t_invitational_jump_shift_total_points_min..12, S<=2  when inv_js, !weak_js3, js_hcp
+  3H  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 points, 6+ hearts"    shows H>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3, !js_hcp
+  3H  "Invitational jump shift: {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ hearts"    shows H>=6, hcp=t_invitational_jump_shift_total_points_min..12, S<=2  when inv_js, !weak_js3, js_hcp
 
 after 1M (P)
   # Without the limit raise (a card with no "1M-3M inviting") 2M is the

@@ -38,6 +38,12 @@
   natural 2M` (then Multi would hold only the strong options)? We follow
   BBA: Multi takes them.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Bridge Bum, "Multi 2D", https://www.bridgebum.com/multi_2d.php: the

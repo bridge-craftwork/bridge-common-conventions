@@ -43,7 +43,7 @@ module cappelletti "Cappelletti and Modified Cappelletti over their 1NT"
 # ── Direct and balancing: the calls both versions share ──────────────
 after (1N) | (1N) P (P) when def is competitive_bidding/cappelletti | def is competitive_bidding/modified_cappelletti
   X   "Penalty: 15+ HCP"
-      shows hcp>=15
+      shows hcp>=nt_double_min
       sets  ask=nt_penalty
   2D  "Cappelletti: both majors, 5-4 or longer"   alert
       shows H>=4, S>=4, H+S>=9, hcp+length_points>=t_cappelletti_minor_points_min, hcp<=t_cappelletti_both_majors_hcp_max

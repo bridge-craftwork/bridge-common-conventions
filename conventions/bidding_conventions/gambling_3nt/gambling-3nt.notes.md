@@ -35,6 +35,12 @@ divergences:
   meaning. Decision: leave it out, as the SAYC booklet.
 - Fourth seat: no Gambling 3NT (seat<=3), as Namyats. Decision taken.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 3 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - **ACBL SAYC booklet** (Gambling 3NT: a solid seven-card minor, no

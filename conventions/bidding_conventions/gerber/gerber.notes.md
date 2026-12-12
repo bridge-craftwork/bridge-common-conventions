@@ -228,6 +228,18 @@ the hands (six clubs from 29 over 2NT) is `tuning.slam.gerber.ask_values
 = "hcp"` (default `total_points`), set by the `bba` profile. Compare
 identical.
 
+## The grand cut sits on the old floor (Rick, 2026-12-10)
+
+The grand cut (`points + partner.hcp.min >= 35`, 7NT with all four
+aces; 33-34 asks for kings) was set by the corpus A/B on opener's floor
+as the engine read it then. If knowledge raises the floor (honours
+answered back into opener's HCP, as the rejected backlink did: three
+aces with no queen are 12 HCP at least), the same 35 is reached on
+weaker hands, and the cut needs re-setting by the same A/B. The
+backlink took `1NT P 4C P 4D P` with KQ3.KQ2.KQ84.KJ3 from 5C to 7NT
+(gerber.test:21); rejected, slam-entry.notes.md, "Backlink from honours
+to HCP: rejected".
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

@@ -11,6 +11,12 @@ responder's major). The other use of 3C in the full convention (a slam or
 game try through the relay, and 3D/3H/3S follow-ups showing shape) is not
 built.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+
 ## Sources
 
 - Rick, 2026-09-30 ("There is a convention where 3C there is to stop in

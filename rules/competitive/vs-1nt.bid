@@ -30,6 +30,7 @@ module vs-1nt "Over their 1NT: what every defence shares"
   needs  base
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  param  cue2 = tuning.competitive.vs_1nt.cue_transfer_two_suiter   # false; bba true: a cue of the transfer's suit is a two-suiter
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_invitational_raise_hcp_max = tuning.competitive.vs_1nt.invitational_raise.hcp_max   # 12
   param  t_invitational_raise_hcp_min = tuning.competitive.vs_1nt.invitational_raise.hcp_min   # 11
@@ -58,6 +59,21 @@ after (1N) when !(def is none)
       priority 1
 after (1N) | (1N) P (P)
   P   "No overcall"             priority -10
+
+# ── Their transfer: the cue of its suit (`competitive.vs_1nt.cue_transfer_two_suiter`) ──
+# BBA's treatment, general.style=bba (bba-gap 2026-12-11: 1NT P 2D and
+# 1NT P 2H, 69 boards, -53 IMPs on our contract errors; alert "Michaels
+# Cuebid"): after partner's pass and their transfer, a bid of the suit
+# it shows is a two-suiter in the other major and a minor, five cards
+# each at least, any strength from 5 HCP (the probed hands run 5 to 17).
+after (1N) P (2D) when cue2
+  2H  "Michaels-style cuebid: spades and a minor"  alert
+      shows S>=5, C>=5 | D>=5, H<=2
+      priority 1
+after (1N) P (2H) when cue2
+  2S  "Michaels-style cuebid: hearts and a minor"  alert
+      shows H>=5, C>=5 | D>=5, S<=2
+      priority 1
 
 # ── Partner has both majors ──────────────────────────────────────────
 # Cappelletti 2♦, Landy and Multi-Landy 2♣, DONT 2♥, Meckwell X then 2♥.

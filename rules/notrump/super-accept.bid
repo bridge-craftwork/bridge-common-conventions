@@ -15,9 +15,9 @@ module super-accept "Super-accepting a Jacoby transfer"
 # maximums with a doubleton choose the more descriptive doubleton bids, so
 # this is left for maximums without one (4-3-3-3).
 after nt1 2D (P) when !jmin
-  3H  "Super-accept: 4+ hearts, a maximum"   shows H>=4, hcp>=16
+  3H  "Super-accept: 4+ hearts, a maximum"   shows H>=4, maximum
 after nt1 2H (P) when !jmin
-  3S  "Super-accept: 4+ spades, a maximum"   shows S>=4, hcp>=16
+  3S  "Super-accept: 4+ spades, a maximum"   shows S>=4, maximum
 
 # brill (the Brill card): the jump is the minimum with four trumps (a
 # 4-3-3-3 minimum completes, jacoby-transfers.bid); maximums with four

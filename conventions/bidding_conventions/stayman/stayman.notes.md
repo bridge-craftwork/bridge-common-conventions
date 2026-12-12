@@ -332,6 +332,13 @@ The `bba` style's continuations after 1NT-2C now use counts fitted to BBA's
 answers on random hands, as with pass/2NT/3NT directly over 1NT
 (one-nt.notes.md):
 
+Since 2026-12-10 these counts are tuning tables the `bba` profile supplies
+(`tuning/bba.toml`, read by `hand_quality(<table>) >= 0`): `bba_stay_nt_*`
+is `stay_nt_mp` / `stay_nt_imps`, `bba_stay_raise_*` and `bba_stay_game_*`
+are `stay_raise_h_*` and `stay_game_h_*`, `bba_stay_sraise_*` and
+`bba_stay_sgame_*` are `stay_raise_s_*` and `stay_game_s_*`. The numbers
+moved from the engine's Rust unchanged; the calls are identical.
+
 - **After 2D (no major fit):** pass vs 2NT, then 2NT vs 3NT. The measures are
   `bba_stay_nt_points` and `bba_stay_nt_imp_points`.
 - **After 2H, responder with four hearts:** pass vs 3H, then 3H vs 4H. The
@@ -724,6 +731,29 @@ boards change (124 even, 112 odd); the acting side's contract errors
 71 boards +105; 2♥: 78 boards +85); the 3oM raise against our standard
 one is about even (3♠ -> 4♣ 38 boards -6, 3♥ -> 4♣ 37 boards +14).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 20 BBA counts (`bba_*`): BBA's own fitted valuation, which the band does not express.
+- 27 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
+- 6 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
+## Ruling d: the invitation and its answers (Rick 2026-12-10)
+
+Stayman shares the 1NT invitation's floor and answer (one-nt.notes.md,
+"Hand quality", for the grid):
+- Stayman's invitational ask reads `stay_invites`, which applies the
+  floor (`notrump.one_nt.invite_floor.<scoring>`; band leaves it as it
+  was). At IMPs the floor is good_eight: an 8 that is not good passes
+  1NT rather than start Stayman.
+- Opener's answers to the raise in the fit (`fit_invite`) and to the
+  5-4 invitation (`spades_invite`) read `nt_accepts`: 17, or a good 16
+  (17 only, vulnerable at IMPs). Under the band answer they keep the old
+  rules (the BBA count, and the top two points).
+- The minimum / cooperating answers to the slam tries read `minimum`,
+  the hand-quality middle point.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
@@ -781,3 +811,5 @@ one is about even (3♠ -> 4♣ 38 boards -6, 3♥ -> 4♣ 37 boards +14).
 - **Rick's ruling (2026-11-28):** the notrump opener does not ask for
   keycards; he may control-bid.
 - Rebalance step 1 measurement (2026-12-02): 100k random deals, pack branch `rebal-declarer` variants cf6a1a5 and c5a7895; runs in bcc-worktrees/rebal-declarer-runs/.
+- Ruling d (Rick 2026-12-10): the invitation's floor and its answer by
+  hand quality, tuned as a pair by scoring (one-nt.notes.md, "Hand quality").

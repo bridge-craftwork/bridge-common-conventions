@@ -117,6 +117,12 @@ interference and business redouble likewise. Found while making the
 follow-ups of light third- and fourth-seat openings fair
 (base.notes.md); measured there.
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 1 cut that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
 ## Sources
 
 - Jacoby 2NT: Oswald Jacoby's game-forcing raise; the answers as

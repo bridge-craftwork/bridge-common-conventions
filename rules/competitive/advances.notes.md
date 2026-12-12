@@ -555,6 +555,41 @@ all at these positions; BEN bench 8 calls changed, all passes of these
 forces. The one losing pattern: 1S 2C 2S 3H P 4C (six clubs over their
 raise, 4 boards, -20).
 
+## Strength bands: cuts left literal (2026-12-10)
+
+The combined-value literals here read `strength(mine, his)` since band groups 1-4 (rbb #123/#124, Rick 2026-12-09/10). These own-hand cuts stay numbers, since a band would change calls (the refactor reproduces today's calls; moving them is a behaviour change under the adoption rule):
+
+- 2 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
+
+## Strength bands in competition: cuts left literal (2026-12-10)
+
+The contested game cuts that reproduce today's calls read `strength(mine, his[, floor])` (P3g group 1, pack #177; floors from the card: opening, response, overcall and advance minimums, Rick 2026-12-10). These stay numbers, since a band would change calls:
+
+- 4 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
+
+## Advancer's likely floor for the game cuts: not adopted (Rick 2026-12-10)
+
+Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the card's advance minimum (`strength(X, hcp, adv_min)`, #176) were tried on advancer's likely floor, measured on bottom-review 3dd6463, the actor's contract errors p-weighted. Not adopted; adv_min stays. (The honest floor was not tried: advancer's is 0, a 25-point overcall for game.)
+
+- Here (4y, 18+ total points): offset 1 +13.0 on 6 boards (halves +1.0 / +12.0), offset 2 +0.0 on 6 (halves -2.0 / +2.0, differ): no evidence either way, so it stays with the family.
+
+## `overcalls.advance_min` has no .bbsa key (Rick, 2026-12-10)
+
+The advancer's minimum (`overcalls.advance_min`, settings/overcalls.toml,
+default 7) is left unmapped in convention-card's bbsa map: Rick knows of
+no BBA key for it, so a .bbsa import leaves the default and a card sets
+it in its JSON.
+
+## bba-gap study (2026-12-11): a defender with extra values
+
+Once they bid on, a defender whose overcall or takeout double did not
+show 16+ HCP had nothing above the silence pass. Against BEN this was
+the largest single leak of the four-level family (125 tables, -214 on
+the contract errors; e.g. AKQ874.KJ92..KJ3 passing 1D P P X 1H P 2D).
+New fallbacks at priority -6: six cards of an unbid suit, or four of
+partner's natural suit, with 16+ HCP bid again, up to the four level;
+not when partner doubled or made an artificial call.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -594,3 +629,5 @@ raise, 4 boards, -20).
 - The overcaller after advancer's raise (2026-11-28): standard practice (the opener's game try after a single raise, 25 total points for game), not yet cited; motive, the Brill dailies' regret queue (rusty-bidding-bot `docs/reviews/2026-11-28-brill-regret.md`, `advances.bid` "No further bid" row); judged on 100,000 random deals.
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
+- Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.
