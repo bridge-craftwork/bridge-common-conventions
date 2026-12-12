@@ -14,7 +14,13 @@ so the measurements set `bidding_conventions/precision_1c`.
 
 ## Measurement (self A/B: BBA does not play Mathe; the Mathe scenario's own button text)
 
-See the PR.
+Self A/B on the Mathe scenario (500 boards; bdb5e33, Precision 1C on for both pairs in both
+arms, only the defence toggled on North-South; NS's contract errors, p-weighted): +12.4 IMPs on
+356 changed boards (+0.03 a board), halves +8.1 / +4.3, agreeing. The first trial, with the
+minors 1NT at 6+ HCP, lost (-97 IMPs, all in the 1NT: 54 boards at 8 or fewer HCP, -79); the
+floor of 9 HCP is that result's fix. The 3-card tripwire against `precision`: 0 changed calls on
+6,885 boards each for 21GF-DEFAULT, 21GF-GIB and Brill (scripts/precision_tripwire.py).
+The result is small; the opponents' side is our own Precision, which does not compete back.
 
 ## Open
 
