@@ -417,19 +417,19 @@ after 1x (2y) | 1x (3y) when y is not x
       when  cheapest_rank(x)>=15
   cheapest(S) "{t_band_points_min}+ total points, five or more spades"
       shows S>=5, hcp+length_points>=t_band_points_min
-      when  x is not S, y is not S, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
+      when  x is not S, y is not S, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | they.level>=3 | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
       sets  forcing=round
   cheapest(H) "{t_band_points_min}+ total points, five or more hearts"
       shows H>=5, S<=4, hcp+length_points>=t_band_points_min
-      when  x is not H, y is not H, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
+      when  x is not H, y is not H, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | they.level>=3 | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
       sets  forcing=round
   cheapest(D) "{t_band_points_min}+ total points, five or more diamonds"
       shows D>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min
-      when  x is not D, y is not D, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
+      when  x is not D, y is not D, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | they.level>=3 | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
       sets  forcing=round
   cheapest(C) "{t_band_points_min}+ total points, five or more clubs"
       shows C>=5, S<=4, H<=4, hcp+length_points>=t_band_points_min
-      when  x is not C, y is not C, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
+      when  x is not C, y is not C, new_suit_forcing, !leb1m | x is H | x is S | y is C | y is D | they.level>=3 | hcp>=t_leb1m_direct_hcp_min | hcp<=t_leb1m_relay_hcp_min-1 | (C<=5 | x is C, D<=5 | x is D, H<=5 | y is H)
       sets  forcing=round
 
 # The jump in a new suit over their two-level overcall, where a new suit
