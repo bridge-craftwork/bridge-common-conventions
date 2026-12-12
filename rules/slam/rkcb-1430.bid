@@ -342,11 +342,26 @@ when rkcb, answered keycards(t)
         when kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
+  5N    "King ask: the higher count is the likelier, and the grand is live"
+        when kstyle is five_nt, grand_odds(t), has(Q,t) | partner.last = 5S | q10(t)
+        sets ask=kings(t)
+        artificial
   6{t}  "Small slam"
         when kc_high(t)
-  # The answerer corrects an ambiguous answer on a card where he does
-  # (`slam.rkcb.responder_self_corrects`, the default): the asker signs off
-  # in five and partner bids six with the higher count.
+  # An answer that is one of two counts ("1 or 4", "0 or 3") that the
+  # deck and partner's strength do not settle (Rick, 2026-12-11):
+  # - the asker bids six on the higher count when the odds among the hands
+  #   partner's calls allow say so (`we.keycards_high`, the share of them
+  #   holding the higher count): 95 when the answerer corrects, since a
+  #   sign-off costs little then; 60 on a card whose answerer never does
+  #   (GIB, Brill: RKC0314 ResponderSelfCorrects = 0);
+  # - otherwise he signs off in five, and the answerer corrects to six
+  #   with the higher count (`keycard_correct`), where the card plays it
+  #   (`slam.rkcb.responder_self_corrects`, the default).
+  6{t}  "Small slam: the higher count, near sure"
+        when kselfc, maybe we.keycards(t)>=4, we.keycards_high(t) >= 95
+  6{t}  "Small slam: the higher count is the likelier"
+        when !kselfc, maybe we.keycards(t)>=4, we.keycards_high(t) >= 60
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
   5{t}  "Signoff"
@@ -356,13 +371,6 @@ when rkcb, answered keycards(t)
   5{t}  "Signoff"
         when kselfc, maybe we.keycards(t)>=4   # 0 or 3 / 1 or 4 still open
         sets ask=keycard_correct(t)
-  # A card whose answerer never corrects (GIB, Brill: RKC0314
-  # ResponderSelfCorrects = 0, Rick 2026-12-11): the asker settles it, by
-  # the deck first (`we.keycards`), then by the odds among the hands
-  # partner's calls allow that he holds the higher count (`we.keycards_high`,
-  # the same hands that give his likely ranges), else the lower count.
-  6{t}  "Small slam: the higher count is the likelier"
-        when !kselfc, maybe we.keycards(t)>=4, we.keycards_high(t) >= 50
   5{t}  "Signoff"
         when !kselfc
   # With clubs as trumps every answer but 5♣ passes the sign-off
@@ -501,8 +509,12 @@ when answered king_in(z)
 
 # When the answer was ambiguous the asker signs off in five, and the answerer
 # corrects to six holding the higher count (3 or 4 keycards).
+# The exception (Rick, 2026-12-11): when the strength the answer showed
+# can only hold the higher count, the asker knew it and chose to stop, so
+# the answerer passes.
 when rkcb, asked keycard_correct(t)
   6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5
+        when shown.keycards(t).min < 3
   P     "Accepts the sign-off"
 
 # ── The queen ask (Rick, 2026-12-09) ─────────────────────────────────
@@ -527,8 +539,8 @@ when rkcb, asked keycard_correct(t)
 #
 # Keycards between us: all five, or at least four, known exactly or by
 # `kc_high` (30 HCP on our floor settle an open count, slam-entry.bid).
-define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5)
-define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t)
+define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5) | grand_odds(t)
+define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t) | grand_odds(t)
 define q10(t) = we.fit(t).min >= 10
 define q_mine(t) = has(Q,t) | q10(t)
 

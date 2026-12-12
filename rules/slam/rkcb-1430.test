@@ -6,29 +6,42 @@ dealer  S
 
 # seat hand             | auction                              | expect | why
 N 8.AQ9732.K94.AKJ      | 1NT P 4D P 4H P 4NT P 5C P           | 5H     | "1 or 4" facing my two: only 1 fits, two are missing
-N 8.AQ9732.K94.AJ2      | 1NT P 4D P 4H P 4NT P 5D P           | 5H     | "0 or 3" facing my two: 2 or 5, and 29 HCP leave both open: sign off
+N 8.AQ9732.K94.AJ2      | 1NT P 4D P 4H P 4NT P 5D P           | 6H     | "0 or 3" facing my two: 2 or 5; a 1NT opener holds none 1% of the time, so three is 99%, over the 95 bar (was a sign-off before 2026-12-11)
 N 8.AQ9732.K94.AKJ      | 1NT P 4D P 4H P 4NT P 5D P           | 5NT    | the same with 32 HCP between us: three missing would be 11 HCP, so 5, and the queen is mine
 N KQ8.AQ9732.K4.KQ      | 1NT P 4D P 4H P 4NT P 5D P           | 6H     | "0 or 3" facing my one, 34 HCP: 4, one missing, six without the sign-off
 S AK5.K74.KQ82.A93      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | 6H     | three keycards: correct to six
 S KJ5.K74.KQ82.Q93      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | P      | no keycards: accept the sign-off
 
-# An answerer who never corrects (`responder_self_corrects=false`: GIB and
-# Brill play RKC0314 ResponderSelfCorrects = 0, Rick 2026-12-11). The asker
-# settles "1 or 4" and "0 or 3" himself, by the deck first, then by which
-# count is likelier from partner's shown strength, else the lower. The
-# first line is the Brill daily board 6 (dealer E): partner's 4H over our
-# 1H is a strong raise, and 1 keycard facing "1 or 4" is 2 or 5.
-card    21GF-DEFAULT bidding_conventions/roman_keycard:style=0314 bidding_conventions/roman_keycard:responder_self_corrects=false
-dealer  E
-S K964.QT763.A8.J8      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | Brill daily board 6: 4 keycards is 35-39% of the hands left (1x-1M-4M still read as 14+); at 18+ it should pass 50% and give 6H: re-check when that reading lands
-S K964.QT763.A8.J8      | P P P 1D P 1H P 4H P 4NT P 5C P      | 6H     | 0 or 3 facing my one: three keycards is the likelier for a strong raise, so six
+# An ambiguous answer ("1 or 4", "0 or 3") the deck and partner's strength
+# do not settle (Rick, 2026-12-11). The asker bids six on the higher count
+# when the odds among partner's consistent hands (`we.keycards_high`) reach
+# 95 where the answerer corrects (the default card) and 60 where he never does
+# (`responder_self_corrects=false`: GIB and Brill, RKC0314
+# ResponderSelfCorrects = 0); else he signs off in five and, where the
+# answerer corrects, the answerer bids six with the higher count.
+# Measured odds: a 1NT opener's "1 or 4" 19% and "0 or 3" 99%; the 1D, 1H,
+# 4H opener's "1 or 4" 35-39% (1x-1M-4M still read as 14+; board 6).
 card    21GF-DEFAULT bidding_conventions/roman_keycard:style=0314
+dealer  N
+S K54.Q865.A874.J2      | 1NT P 4D P 4H P 4NT P 5C P           | 6H     | ON, "0 or 3" facing my one: three is 99%, over the 95 bar: six
+S K54.Q865.A874.J2      | 1NT P 4D P 4H P 4NT P 5D P           | 5H     | ON, "1 or 4": four is 19%: sign off, partner corrects
+N A5.AK52.KT532.A6      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | 6H     | and the answerer with four corrects to six
 dealer  E
-S K964.QT763.A8.J8      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | the default card signs off and lets partner correct
+S K964.QT763.A8.J8      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | board 6, ON, no grand interest: 35-39% is under 95, sign off (flips with the 18+ reading, four-m-18)
+N A5.AK52.KT532.A6      | P P P 1D P 1H P 4H P 4NT P 5D P 5H P | 6H    | the answerer corrects with four
+S K964.QJ763.A8.KJ      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | ON, grand interest (14 HCP, partner's top 21) but the lower count is likelier: sign off
+S A964.Q9763.A8.KQ      | P P P 1D P 1H P 4H P 4NT P 5C P      | 5NT    | ON, grand interest and the higher count likelier: all five assumed, queen held, so the king ask
 card    21GF-DEFAULT bidding_conventions/roman_keycard:style=0314 bidding_conventions/roman_keycard:responder_self_corrects=false
+dealer  N
+S K54.Q865.A874.J2      | 1NT P 4D P 4H P 4NT P 5C P           | 6H     | OFF, "0 or 3": three is 99%, over the 60 bar: six
+S K54.Q865.A874.J2      | 1NT P 4D P 4H P 4NT P 5D P           | 5H     | OFF, "1 or 4": four is 19%: the lower count, sign off
 dealer  S
-S AK5.K74.KQ82.A93      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | P      | three keycards, but the sign-off was no question: pass
-N 8.AQ9732.K94.AJ2      | 1NT P 4D P 4H P 4NT P 5D P           | 5H     | "0 or 3" facing my two, 29 HCP: partner's 1NT opening holds none more often, so the lower count: sign off
+S AK5.K74.KQ82.A93      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | P      | OFF: three keycards, but the sign-off was no question: pass
+dealer  E
+S K964.QT763.A8.J8      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | board 6, OFF: under 60 at 14+ for 1x-1M-4M, so the lower count (6H once four-m-18 lands)
+N A5.AK52.KT532.A6      | P P P 1D P 1H P 4H P 4NT P 5D P 5H P | P      | OFF: the answerer never corrects
+S K964.QJ763.A8.KJ      | P P P 1D P 1H P 4H P 4NT P 5D P      | 5H     | OFF, grand interest, the lower count likelier: sign off
+S A964.Q9763.A8.KQ      | P P P 1D P 1H P 4H P 4NT P 5C P      | 5NT    | OFF, grand interest and the higher count likelier: the king ask
 card    21GF-DEFAULT
 dealer  S
 
