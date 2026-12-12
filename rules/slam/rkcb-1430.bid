@@ -361,12 +361,17 @@ when rkcb, answered keycards(t)
   # - otherwise he signs off in five, and the answerer corrects to six
   #   with the higher count (`keycard_correct`), where the card plays it
   #   (`slam.rkcb.responder_self_corrects`, the default).
+  # The shape gate (Rick 2026-12-12, provisional): below 29 combined HCP
+  # (my HCP and partner's floor) the average 6M does not pay even opposite
+  # the higher count unless the asker's shape helps (rkcb-1430.notes.md,
+  # calibration): a singleton or void, six trumps, or a ten-card fit.
+  define kc_shape(t) = hcp + partner.hcp.min >= 29 | C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | we.fit(t).min >= 10
   6{t}  "Small slam: the higher count, near sure"
-        when kselfc, !partner.hcp.min >= 15, maybe we.keycards(t)>=4, we.keycards_high(t) >= bar_correct
+        when kselfc, !partner.hcp.min >= 15, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_correct
   6{t}  "Small slam: the higher count, a strong teller"
-        when kselfc, partner.hcp.min >= 15, maybe we.keycards(t)>=4, we.keycards_high(t) >= bar_strong
+        when kselfc, partner.hcp.min >= 15, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_strong
   6{t}  "Small slam: the higher count is the likelier"
-        when !kselfc, maybe we.keycards(t)>=4, we.keycards_high(t) >= bar_nocorrect
+        when !kselfc, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_nocorrect
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
   5{t}  "Signoff"
