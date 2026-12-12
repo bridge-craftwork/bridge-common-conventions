@@ -705,6 +705,9 @@
 "minor_transfers.vs_double" = { value = false, kind = "switch", desc = "1N (X): the minor transfers (2S/3C or the card's style) stay on over their double (BBA)" }
 
 [slam]
+"rkc.bar_selfcorrect" = { value = 95, min = 50, max = 100, kind = "judgment", desc = "RKCB: with a teller who corrects an ambiguous answer, the asker bids six on the higher count from this chance (percent, we.keycards_high), else signs off in five; the break-even from the calibration study (rkcb-1430.notes.md)" }
+"rkc.bar_strong_teller" = { value = 85, min = 50, max = 100, kind = "judgment", desc = "RKCB: the same bar facing a limited strong teller (partner HCP floor 15 or more: a jump to game, a notrump opening or rebid, 2C), who corrects less often" }
+"rkc.bar_no_correct" = { value = 60, min = 50, max = 100, kind = "judgment", desc = "RKCB: the bar where the teller never corrects (GIB, Brill card)" }
 "after_2c_3nt.gerber" = { value = false, kind = "switch", desc = "2C (interference) ... 3NT: 4C is Gerber, not the club slam try" }
 "over_3nt_opening.gerber" = { value = false, kind = "switch", desc = "3NT opening - 4C is Gerber (31 between the hands), not the club slam try" }
 "gerber.after_stayman_2d" = { value = true, kind = "switch", desc = "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)" }
