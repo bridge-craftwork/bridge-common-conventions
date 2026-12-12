@@ -1,0 +1,10 @@
+# RKCB odds table, asker holding exactly 2 keycards (spades trumps: the four
+# aces and the spade king; the suit is symmetric). A 2-D frequency: combined
+# NS HCP (0-40) by North's keycards (0-5). dealer3 -f none -s 20261212 keycards-2.dlr
+generate 40000000
+produce 4000000
+kcS = aces(south) + hascard(south, KS)
+kcN = aces(north) + hascard(north, KS)
+hcpNS = hcp(north) + hcp(south)
+condition kcS == 2
+action frequency "NS HCP x N keycards" (hcpNS, 0, 40, kcN, 0, 5)
