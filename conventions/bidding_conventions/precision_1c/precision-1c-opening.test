@@ -28,3 +28,10 @@ card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/p
 S AK52.KQ3.KQ4.Q54      |         | 2NT    | 19 balanced with the 19-20 option
 S AK52.KQ3.KQ4.AJ4      |         | 1C     | 22 balanced: still 1C
 S AQ52.KJ3.AJ4.Q54      |         | 1C     | 17 balanced: 1C
+
+# P1-B (Neill App. D p. 201, p. 55): a six-card suit is opened before a five-card
+# major; 1D takes a six-card diamond suit with a five-card major, and 4135 / 1435.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_2d=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+S KQ985.4.8.AQ9752      |         | 2C     | five spades and six clubs: 2C, the longer suit
+S 4.KQ985.AQ9752.8      |         | 1D     | five hearts and six diamonds: 1D
+S 4.KQ83.AQ95.9874      |         | 1D     | 1-4-4-4 (singleton spade): 1D, not a 2D shape

@@ -86,6 +86,19 @@ switch: a card that does not play it bids exactly as before).
   principle, the impossible negative (not played), 1♣ rebids over 1♦ (1NT 17-19,
   2NT 22-24, 3NT 25-27; p. 15).
 
+## P1-B: re-check against the book (2026-12-12)
+
+Re-read Neill pp. 12-15, 36, 45, 55, 56, 69, 70, 74, 90, 124, App. D 201-204
+against P1. Confirmed as written: 1♣ 16+/17+ balanced and the bands; 1♦ 0-7;
+1♥ 8-11 any shape; the 12+ responses and 2♠ 4441; passed-hand positives
+8-10; 1♦ "could be short" only when balanced 11-13, long or six diamonds
+with a five-card major also open 1♦, 4135/1435 open 1♦ (p. 55, test cases);
+a six-card suit is opened before a five-card major (App. D, p. 201: the base
+rule's `S>=C` already does it, test cases); 2♣ six clubs, any side suit (p. 74).
+Not in the book's Part 1, kept as ours: the 1♣ 15-point upgrade test, the
+7-point step-response upgrade (p. 36 gives the principle, not a count).
+Open for P2: the 2♥-response structure after 2♣ (p. 75) and the 1♦ rebids.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
