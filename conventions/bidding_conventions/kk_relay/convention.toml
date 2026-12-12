@@ -1,0 +1,29 @@
+id = "bidding_conventions/kk_relay"
+name = "KK Relay"
+source = "proposed"
+level = 10
+contexts = ["minor_openings"]
+names = ["KK Relay", "Kit Woolsey relay", "McCallum Woolsey relay"]
+summary = """
+A symmetric-style relay system over a Precision 1♣ positive. The
+relayer asks, the other hand describes its hand type (balanced, one-suited,
+two-suited, three-suited) and then its exact shape by steps, and the
+auction ends with a control ask and denial cue bids before slam.
+"""
+see = [
+  { title = "KK Relay", by = "Karen McCallum and Kit Woolsey", site = "Bridge Winners Press", kind = "book" },
+]
+
+[treatments.control_ask]
+kind = "bool"
+label = "Control Ask"
+desc = "After the shape is known, a bid asks the controls held"
+default = true
+level = 10
+
+[treatments.denial_cuebids]
+kind = "bool"
+label = "Denial cue bids"
+desc = "Once the shape is known, a cue bid shows no control there"
+default = true
+level = 10
