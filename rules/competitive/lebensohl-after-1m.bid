@@ -4,9 +4,10 @@
 # (`competitive_bidding/lebensohl:after_1m`; BBA's "Lebensohl after 1m",
 # on by the 21GF cards). 1C (2H), 1C (2S), 1D (2H), 1D (2S):
 #
-# - 2NT is the relay to 3C: a weak hand (6-10 HCP) with a six-card suit
-#   that would bid it at the three level without the values for a free
-#   bid. Opener bids 3C as asked; responder passes with clubs or bids
+# - 2NT is the relay to 3C: a weak hand (8-10 HCP) with a six-card suit
+#   that has to be bid at the three level (not their suit's cheap
+#   two-level answer: a spade suit over (2H) is bid 2S, as BBA does, and
+#   not partner's minor, which is raised). Opener bids 3C as asked; responder passes with clubs or bids
 #   his suit, to play (the slow route is the weak one).
 # - A direct three-level suit is the constructive one: 11+ HCP
 #   (after-interference.bid, `leb1m`); the cue of their suit stays the
@@ -22,12 +23,13 @@ module lebensohl-after-1m "Lebensohl after our 1m is overcalled"
   needs  base
   skill  competitive_bidding/lebensohl
   param  leb1m = competitive_bidding/lebensohl:after_1m default false
+  param  t_relay_hcp_min = tuning.competitive.after_interference.leb1m.relay_hcp_min   # 8
   param  t_relay_hcp_max = tuning.competitive.after_interference.leb1m.relay_hcp_max   # 10
 
 after 1x (2y) when leb1m, x is C | x is D, y is H | y is S
   2N  "Lebensohl: relay to 3C, a weak hand with a long suit"
       alert  artificial
-      shows  hcp=6..t_relay_hcp_max, C>=6 | D>=6 | H>=6 | S>=6
+      shows  hcp=t_relay_hcp_min..t_relay_hcp_max, (C>=6, x is not C) | (D>=6, x is not D) | (H>=6, y is S)
       sets   forcing=round, ask=leb_relay_1m
       priority 2
 
