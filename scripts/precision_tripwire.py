@@ -67,10 +67,14 @@ def main():
     ap.add_argument("--per-scenario", type=int, default=20)
     ap.add_argument("--cards", nargs="+", default=["21GF-DEFAULT", "21GF-GIB", "Brill"])
     ap.add_argument("--gate", default="")
+    ap.add_argument("--deals", help="a PBN file of deals to bid instead of the PBS scenarios (e.g. 100k random deals: `rbb deal run random.dlr --seed 1 -o FILE`, a script with `produce 100000` and no condition)")
     a = ap.parse_args()
     pack = pathlib.Path.cwd()
     pbn = pack / ".rbb-cache" / "precision-tripwire" / "deals.pbn"
-    deals(pathlib.Path(a.pbs), a.per_scenario, pbn)
+    if a.deals:
+        pbn = pathlib.Path(a.deals).resolve()
+    else:
+        deals(pathlib.Path(a.pbs), a.per_scenario, pbn)
     gate = shlex.split(a.gate)
     changed = 0
     for card in a.cards:
