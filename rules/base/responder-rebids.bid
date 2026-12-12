@@ -229,7 +229,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   # fourth suit forcing, or bid game when the card has none.
   3y  "Invitational: 6+ {y}, {t_invitational_total_points_min}-12"        shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(y)
       when  !(we.forcing = round), y is H | y is S
-  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, points)>=game
       when  y is H | y is S
       priority -1
   # Opposite the reverse 11-12 is game too, as for 3NT below: the
@@ -243,7 +243,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   # 2NT read as 11-12).
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !(we.forcing = round), y<=5 | y is C | y is D
-  3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
+  3N  "Game: 13+"                          shows strength(points, points)>=game, z<=3 | z is C | z is D
       when  y<=5 | y is C | y is D
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
       when  we.forcing = round, y<=5 | y is C | y is D
@@ -554,7 +554,7 @@ after 1y (P) 2x (P) 2z (P) when x is not y, !(wjs_on, two_level_jump(x, y))
   2N  "Invitational, no fit: {t_invitational_total_points_min}-12"        shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, y<=2 | y is C | y is D
       when  !we.gf
       sets  ask=nt_invite
-  3N  "Game, no fit"                       shows points>=13, y+partner.y.min<=7 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
+  3N  "Game, no fit"                       shows strength(points, points)>=game, y+partner.y.min<=7 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
       when  !we.gf
   # In a game force (2/1 cards) the notrump rebids are two ranges (Rick,
   # 2026-11-06, bridge-classroom-bug-artifacts #91): 2NT is 12-14 or
@@ -923,7 +923,7 @@ after 1x (*) 1y (*) 1z (*) when they.bid, y is not x, z is not x, z is not y
   jump(y) "Invitational: six or more {y}, {t_invitational_total_points_min}-12"  shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(y)
   jump(N) "Game: {t_cue_bid_stopper_total_points_min}+"                       shows points>=t_cue_bid_stopper_total_points_min, z<=3
       when  nt_jump_to_game                  # 3NT at most (rebids.bid)
-  4{z} "Game raise: four or more {z}, 13+"  shows z>=4, points>=13
+  4{z} "Game raise: four or more {z}, 13+"  shows z>=4, strength(points, points)>=game
       when  z is H | z is S
       sets  trump=z
   P   "No further bid"  priority -10
@@ -977,7 +977,7 @@ after 1x (*) X (*) 1N (*) | 1x (*) X (*) 2N (*) when they.bid, partner.hcp.min <
   cheapest(H) "Weak: six or more hearts"    shows H>=6, S<=5, points<=t_invitational_total_points_min-1   sets ask=signoff
   cheapest(N) "Invitational: {t_invitational_total_points_min}-12"         shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=nt_invite
       when  partner.last=1N                 # over 2NT it is 3NT, the game below
-  3N      "Game: 13+"                       shows points>=13   # was jump(N): 4NT over the 2NT answer
+  3N      "Game: 13+"                       shows strength(points, points)>=game   # was jump(N): 4NT over the 2NT answer
       when  !partner.jumped
   P   "No further bid"  priority -10
 
@@ -1012,9 +1012,9 @@ after 1x (*) X (*) P (P) when they.bid
 # where 3NT is still available.
 after 1x (1y) X (1y) P (P) | 1x (1y) X (2y) P (P) | 1x (1y) X (3y) P (P) | 1x (2y) X (3y) P (P) when y is not x
   3N  "Game: 13+ with a stopper in {y}"     shows strength(points, hcp, min_open)>=game, stop(y)
-  4{x} "Game in partner's major: 13+ with three"   shows x>=3, points>=13
+  4{x} "Game in partner's major: 13+ with three"   shows x>=3, strength(points, points)>=game
       when  x is H | x is S
-  5{x} "Game in partner's minor: 13+ with three"   shows x>=3, points>=13
+  5{x} "Game in partner's minor: 13+ with three"   shows x>=3, strength(points, points)>=game
       when  x is C | x is D
       priority -1
 
@@ -1532,13 +1532,13 @@ when asked values(M, x, y), rho.last=P, partner.last=X
 after 1x (1z) 1y (P) 2x (P) when z is not x, z is not y, y is not x
   3x  "Invitational: 3+ {x}, {t_invitational_total_points_min}-12"        shows x>=3, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
       sets  ask=invite(x)
-  4x  "Game: 3+ {x}, 13+"                  shows x>=3, points>=13
+  4x  "Game: 3+ {x}, 13+"                  shows x>=3, strength(points, points)>=game
       when  x is H | x is S
   3y  "Invitational: 6+ {y}, {t_invitational_total_points_min}-12"        shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
       sets  ask=invite(y)
   2N  "Invitational: {t_invitational_total_points_min}-12, {z} stopped"   shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, stop(z), x<=2
       sets  ask=nt_invite
-  3N  "Game: 13+, {z} stopped"             shows points>=13, stop(z), x<=2 | x is C | x is D
+  3N  "Game: 13+, {z} stopped"             shows strength(points, points)>=game, stop(z), x<=2 | x is C | x is D
   cheapest(z) "Cue bid: {t_cue_bid_stopper_total_points_min}+, no stopper in {z}, forcing to game"
       alert  artificial
       shows points>=t_cue_bid_stopper_total_points_min
@@ -1550,15 +1550,15 @@ after 1x (1z) 1y (P) 2y (P) when z is not x, z is not y, y is not x
       sets  ask=invite(y)
   4y  "Game: 13+ with the fit"             shows tp(y)>=13
       when  y is H | y is S
-  3N  "Game: 13+, {z} stopped"             shows points>=13, stop(z)
+  3N  "Game: 13+, {z} stopped"             shows strength(points, points)>=game, stop(z)
       when  y is C | y is D
 after 1x (1z) 1y (P) 1N (P) | 1x (P) 1y (1z) 1N (P) when z is not x, z is not y, y is not x, partner.hcp.min <= 13 | partner.hcp.max <= 16
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, y<=5
       sets  ask=nt_invite
-  3N  "Game: 13+"                          shows points>=13, y<=5 | y is C | y is D
+  3N  "Game: 13+"                          shows strength(points, points)>=game, y<=5 | y is C | y is D
   3y  "Invitational: 6+ {y}, {t_invitational_total_points_min}-12"        shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
       sets  ask=invite(y)
-  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, points)>=game
       when  y is H | y is S
 # Above a weak notrump opener's 1NT is 15-17 (rebids.bid): the counts
 # are against his range, as after the uncontested 1NT rebid.
@@ -1578,10 +1578,10 @@ after 1x (1z) 1y (P) 1N (P) | 1x (P) 1y (1z) 1N (P) when z is not x, z is not y,
 # (2026-09-25: the forcing auctions died in opener's rebid).
 # Opener named a major:
 after 1x (1y) 2z (P) 2M (P) | 1x (1y) 2z (P) 3M (P) | 1x (2y) 2z (P) 2M (P) | 1x (2y) 2z (P) 3M (P) | 1x (2y) 3z (P) 3M (P) when y is not x, z is not x, z is not y, M is not x, M is not y, M is not z
-  4M  "Game: four {M}, 13+"                shows M>=4, points>=13
+  4M  "Game: four {M}, 13+"                shows M>=4, strength(points, points)>=game
   cheapest(M) "Raise: four {M}, {t_invitational_total_points_min}-12"     shows M>=4, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
       sets  ask=invite(M)
-  3N  "Game: 13+, {y} stopped"             shows points>=13, stop(y), M<=3
+  3N  "Game: 13+, {y} stopped"             shows strength(points, points)>=game, stop(y), M<=3
   cheapest(x) "Preference: {t_invitational_total_points_min}-12"          shows x>=3, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, M<=3
       sets  ask=invite(x)
       priority -1
@@ -1597,9 +1597,9 @@ after 1x (1y) 2z (P) 2M (P) | 1x (1y) 2z (P) 3M (P) | 1x (2y) 2z (P) 2M (P) | 1x
       priority -6
 # Opener rebid his own suit or raised mine:
 after 1x (1y) 2z (P) 2x (P) | 1x (1y) 2z (P) 3x (P) | 1x (2y) 2z (P) 3x (P) | 1x (2y) 3z (P) 3x (P) when y is not x, z is not x, z is not y
-  4x  "Game: 3+ {x}, 13+"                  shows x>=3, points>=13
+  4x  "Game: 3+ {x}, 13+"                  shows x>=3, strength(points, points)>=game
       when  x is H | x is S
-  3N  "Game: 13+, {y} stopped"             shows points>=13, stop(y)
+  3N  "Game: 13+, {y} stopped"             shows strength(points, points)>=game, stop(y)
   cheapest(x) "Invitational raise: 3+ {x}, {t_invitational_total_points_min}-12"   shows x>=3, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
       sets  ask=invite(x)
   cheapest(y) "Cue bid: {t_cue_bid_stopper_total_points_min}+, no stopper, forcing to game"
@@ -1609,9 +1609,9 @@ after 1x (1y) 2z (P) 2x (P) | 1x (1y) 2z (P) 3x (P) | 1x (2y) 2z (P) 3x (P) | 1x
       sets  forcing=game
       priority -2
 after 1x (1y) 2z (P) 3z (P) | 1x (2y) 2z (P) 3z (P) when y is not x, z is not x, z is not y
-  4z  "Game in the fit: 13+"               shows points>=13
+  4z  "Game in the fit: 13+"               shows strength(points, points)>=game
       when  z is H | z is S
-  3N  "Game: 13+, {y} stopped"             shows points>=13, stop(y)
+  3N  "Game: 13+, {y} stopped"             shows strength(points, points)>=game, stop(y)
       when  z is C | z is D
   cheapest(y) "Cue bid: {t_cue_bid_stopper_total_points_min}+, no stopper, forcing to game"
       alert  artificial
@@ -1622,7 +1622,7 @@ after 1x (1y) 2z (P) 3z (P) | 1x (2y) 2z (P) 3z (P) when y is not x, z is not x,
 # Opener raised a three-level minor to four: no room for a cue bid or
 # 3NT (2026-09-25: the cue bid landed at 4 of their suit).
 after 1x (2y) 3z (P) 4z (P) when y is not x, z is not x, z is not y, z is C | z is D
-  5{z}  "Game in the minor: 13+"           shows points>=13
+  5{z}  "Game in the minor: 13+"           shows strength(points, points)>=game
   P     "No game"                          shows points<=12
         priority -5
 
