@@ -31,17 +31,18 @@ module precision-1c-opening "Precision 1♣: the opening and its meaning"
 
 opening 1C = strong_club
 
-# 16+ unbalanced; balanced above the 1NT range and below 2NT, or above
-# 2NT (22+). A 15 with the playing strength of a strong hand upgrades
+# 16+ unbalanced; balanced above the card's 1NT range (17+ when it is 14-16,
+# 16+ when it is 13-15: `min_hcp_balanced` is informational, the 1NT range
+# decides) and below 2NT, or above 2NT (22+). A 15 with the playing strength of a strong hand upgrades
 # (Neill p. 13: "wants to be in game opposite a random 8 HCP"); our
 # test: six or more losers fewer than a minimum, five losers or fewer
 # and 17 points counting length.
-define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min_bal, hcp>=nt_max+1, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
+define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
 
 define four441 = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
 
 when opening
-  1C  "Strong, artificial: {c_min}+ HCP (balanced {c_min_bal}+)"  alert
+  1C  "Strong, artificial: {c_min}+ HCP (balanced above the 1NT range)"  alert
       shows strong_club
       artificial
       sets  forcing=game
