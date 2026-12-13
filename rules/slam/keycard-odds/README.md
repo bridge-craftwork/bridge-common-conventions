@@ -28,4 +28,5 @@ only), asker North in every rotation, eight or more spades between the hands:
 `build_keycards_fit.py RBB OUT`. "1 or 4" is four 10% / 52% / 97% at 25 / 27 / 29 combined HCP
 unconditionally (the tables above) and 21% / 75% / 99% on fit deals. Calibration of the fit
 table's P(higher) by band against held-out halves of the 10M agrees to 0.1 point.
-`we.keycards_assume_high` reads it; `we.keycards_high` still reads the unconditional tables.
+`we.keycards_high` and `we.keycards_assume_high` both read it (the fit-conditioned table, since rbb 5223a55);
+the unconditional tables above are the dealer3 derivation and the cross-check.

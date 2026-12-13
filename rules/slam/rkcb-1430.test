@@ -14,8 +14,11 @@ S KJ5.K74.KQ82.Q93      | 1NT P 4D P 4H P 4NT P 5D P 5H P      | P      | no key
 
 # An ambiguous answer ("1 or 4", "0 or 3") the deck and partner's strength
 # do not settle (Rick, 2026-12-11). The asker bids six on the higher count
-# when the odds among partner's consistent hands (`we.keycards_high`) reach
-# 95 where the answerer corrects (the default card) and 60 where he never does
+# when the odds among partner's consistent hands (`we.keycards_high`, the
+# fit-conditioned table) reach the bar of `we.keycards_assume_high`: L / (L + (1 - c) G)
+# of the scoring and vulnerability, `c` the chance the answerer corrects. The 95 and 60
+# bars named in the comments below are the old fixed ones, which that
+# primitive replaced: about 95 where the answerer corrects (the default card) and 60 where he never does
 # (`self_correct=never`: GIB and Brill, RKC0314
 # ResponderSelfCorrects = 0); else he signs off in five and, where the
 # answerer corrects, the answerer bids six with the higher count.
