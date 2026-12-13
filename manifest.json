@@ -1,12 +1,12 @@
 {
  "schema": "pack-manifest/v1",
- "source_commit": "dcf112a09c8251124926386907ed0ecadb5ada34",
- "rules_number": 41,
+ "source_commit": "2fde4de457e1afcf1be2675e371fa2d5777d6105",
+ "rules_number": 42,
  "name": "bridge-common-conventions",
  "pack_format_version": 1,
  "card_schema_version": 3,
  "rule_language_version": 4,
- "checked_with": "rbb 0.22.0 (rule language 4)",
+ "checked_with": "rbb 0.22.0 (rule language 5)",
  "files": {
   "alerts.toml": {
    "sha256": "2076adc727ddac64cab6d0c83a495ad1ab42aeb7b87fdf34ae7131a3bd4c44ec",
@@ -225,8 +225,8 @@
    "changed": "2026-12-09T23:36:54-08:00"
   },
   "conventions/bidding_conventions/gazzilli/gazzilli.test": {
-   "sha256": "75b5f92a6816b890cc0bbbba84289117b0b9ba9cc7984daa711efc9bf8a5f91e",
-   "changed": "2026-11-13T23:15:09-08:00"
+   "sha256": "ccdee7c035b12d8eec6ed07f9275f14f1307bf1ef0fbf234cb75ff6efe402fc4",
+   "changed": "2026-12-12T20:11:25-08:00"
   },
   "conventions/bidding_conventions/gerber/convention.toml": {
    "sha256": "2e44a6699fa43594c29eed13901de4a1b3e154cf5932eb7dac25288159e77889",
@@ -1473,20 +1473,20 @@
    "changed": "2026-12-06T07:28:22-08:00"
   },
   "rules/base/rebids.bid": {
-   "sha256": "f792de2e4b590a582e2c6201b4bbac52f635cdbc45cba834a7ca6451654199e7",
-   "changed": "2026-12-11T23:17:58-08:00"
+   "sha256": "42b65f404e66b30f2c877e77a35ccc775227a3b3e30252b63adfc414eaca4c37",
+   "changed": "2026-12-12T07:42:40-08:00"
   },
   "rules/base/rebids.notes.md": {
-   "sha256": "380395ce9f1ef6eb58c577a7ffaa39e10e8397689c330d11518dea82d7a8058f",
-   "changed": "2026-12-11T21:47:48-08:00"
+   "sha256": "4be3525c1602779c43e609f1d456b3dbc82b0eedda0d3b0893504169b070598b",
+   "changed": "2026-12-12T07:42:40-08:00"
   },
   "rules/base/rebids.test": {
-   "sha256": "3c925345f9228a83943edbdf9810859f0446149c61be5463c50e0da40f9d68c6",
-   "changed": "2026-12-11T23:17:58-08:00"
+   "sha256": "9b5ecf92f5bcb4dabdfe002cf1a80ed208c5f322d3a387b97b08c483ea8fbca6",
+   "changed": "2026-12-12T07:42:40-08:00"
   },
   "rules/base/responder-rebids.bid": {
-   "sha256": "7bee5b46b8f60021c9ad39c584fd8fff91b98a8c8b13339e176826e60d37929a",
-   "changed": "2026-12-11T12:32:47-08:00"
+   "sha256": "f037114bccbfa26f8912e58d66159367a16c11ab2ddaa900bfd87e83d39d3bdf",
+   "changed": "2026-12-12T22:59:43-08:00"
   },
   "rules/base/responder-rebids.notes.md": {
    "sha256": "6f51f9aa98679d2ad69222d319c40eb143b9b207850091362f30fc91833ae998",
@@ -1494,7 +1494,7 @@
   },
   "rules/base/responder-rebids.test": {
    "sha256": "5e1d7fbcb6c33069762a44b2aaf00af5b09577791d871b4d55ae9b5d547b9fc9",
-   "changed": "2026-12-11T12:32:47-08:00"
+   "changed": "2026-12-12T23:12:06-08:00"
   },
   "rules/base/responses.bid": {
    "sha256": "83334904451ea6a279780dd9590d338863ba0b7f669f07ee44efc80c4bf3b1e7",
@@ -2064,6 +2064,18 @@
    "sha256": "00d147b44c9f9e3dae34d0f8c8ae190de44716c7667579b06d769e11832027ae",
    "changed": "2026-12-09T17:37:00-08:00"
   },
+  "rules/slam/keycard-odds/keycards-0.dlr": {
+   "sha256": "7f534c061aa5650cda6c6f276ee3099e7adb5c233badc017d0c8982b9a1ce1c8",
+   "changed": "2026-12-12T09:29:23-08:00"
+  },
+  "rules/slam/keycard-odds/keycards-1.dlr": {
+   "sha256": "ccf900f26fe88c3fa600118040a4cfe8dc7c34fde442dc5c5dd4712011f73e8d",
+   "changed": "2026-12-12T09:29:23-08:00"
+  },
+  "rules/slam/keycard-odds/keycards-2.dlr": {
+   "sha256": "8c15c08a12917a9e2094567863fe3917e208ab9012c3f7a1c72108a60ecc1b07",
+   "changed": "2026-12-12T09:29:23-08:00"
+  },
   "rules/slam/kickback.bid": {
    "sha256": "01a41fce33786535e3cc3ecb6ca2fe162d9a2e4874a328c3e1552e69bfeaa794",
    "changed": "2026-12-09T15:27:59-08:00"
@@ -2101,16 +2113,16 @@
    "changed": "2026-12-07T10:38:30-08:00"
   },
   "rules/slam/rkcb-1430.bid": {
-   "sha256": "7ebc88b5520c4b9ecc264de7874e6e21318c754a4254c099d614691eb3ece225",
-   "changed": "2026-12-10T12:21:54-08:00"
+   "sha256": "bae58617fdd5a4afb75541c452279e18e01595edd5e3f8c5d25cf78b3eeaf239",
+   "changed": "2026-12-13T02:13:42-08:00"
   },
   "rules/slam/rkcb-1430.notes.md": {
-   "sha256": "64d35a4fcf99cc502bb972b192a86b93ac8f2467de788f8c126d322b2dade752",
-   "changed": "2026-12-10T15:00:40-08:00"
+   "sha256": "6fcb8eb9cca3d380ea2ff229b9bce87b5eefbbe752fb2cb2a78eb644aa85697f",
+   "changed": "2026-12-13T02:13:42-08:00"
   },
   "rules/slam/rkcb-1430.test": {
-   "sha256": "2054546da9b1fb3fcfa4205cf994f4167abaac4e9cabbb2d72b36bb1a887bf81",
-   "changed": "2026-12-09T15:27:59-08:00"
+   "sha256": "a7dfd2aa7a43eced6486cd1b4a864b5c40cf3133287542687b9fad8debe646df",
+   "changed": "2026-12-12T22:23:48-08:00"
   },
   "rules/slam/serious-3nt.bid": {
    "sha256": "d7b8157944dbb94867d22743a0dcdcc5e77a63f34325a8e42c20171cfecde5fd",
@@ -2137,8 +2149,8 @@
    "changed": "2026-12-02T21:21:39-08:00"
   },
   "rules/slam/slam-entry.bid": {
-   "sha256": "708e3d7b8a07d9ca90bbf2e181d7a8ef0ef636669aaf0a4a8f78645a3a550aff",
-   "changed": "2026-12-10T12:21:54-08:00"
+   "sha256": "7b41aab212244fc88bb58d08eeefae9f4c43bba1e74716332a21b693451609aa",
+   "changed": "2026-12-12T07:47:01-08:00"
   },
   "rules/slam/slam-entry.notes.md": {
    "sha256": "f3f7dbaaa1166eb8237f0ef6078649470137e701c94232595f0fbf721f8a3aa3",
@@ -2322,7 +2334,7 @@
   },
   "tuning/common.toml": {
    "sha256": "6c4b01095a44a6b9bb60557181483d3608f8049f59253e211ec0d01072499a80",
-   "changed": "2026-12-12T01:57:38-08:00"
+   "changed": "2026-12-13T02:13:42-08:00"
   },
   "tuning/gib.toml": {
    "sha256": "31531df3bb0100840c6c45753d6ac8df8e890a9777d24a13474f752f176a481d",
@@ -2333,5 +2345,5 @@
    "changed": "2026-12-05T21:15:35-08:00"
   }
  },
- "pack_sha256": "4ec5575b64a44e616955fbd103b4db0f7aa9db7a3b6dc5bdec4432e1e2eb7199"
+ "pack_sha256": "583019f37b3b82b94d5aea4a0146bd61877ec10046c292060adcec92a87b9f17"
 }
