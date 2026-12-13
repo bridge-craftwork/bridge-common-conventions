@@ -211,10 +211,14 @@ and 4C five-five minors 6-10, 3H/3S seven cards 6-9 (alert in the book).
 Opener: 1NT 11-13 (the card's 1NT is 14-16, so a balanced 1D is 11-13), 2NT six
 diamonds balanced 14-15, 2C both minors four-four or better, or 1-4-x-x (p. 57),
 the reverse 2H 14-15 non-forcing (p. 57), jump 3C five-five 13-15, 3D a long good suit.
-**Not written**: Part 2 structure after 1D-2C/2D (opener's 2D/2H/2S/2NT/3C
-meanings, the 2S puppet, undisclosed splinter, pp. 59-61), the passed-hand
-variant, interference over 1D (P3). The base machinery plays those auctions
-naturally (they are rare in Weak_NT_* style scenarios).
+**1D-2C / 1D-2D** (pp. 59-61): the artificial rebids are written: 2D (over 2C) five
+or more diamonds, 2H 11-13 balanced (says nothing about hearts), 2S the
+undisclosed splinter, 2NT/3NT exactly 4-4-4-1 (over 2C) or six diamonds balanced
+(over 2D), 3D/3H/3S the diamond hands; responder after 2H: 3NT, the 2S puppet,
+3 of the minor invitational. **Not written**: the 2NT that asks which splinter,
+the 3C "three cards in your minor, five in the other, four of a major" call and its
+3D ask, responder's 2NT slam try after 2H, the passed-hand variant, interference
+over 1D (P3).
 
 ## P2d: the 2C opening and the 2D opening (pp. 74-84)
 

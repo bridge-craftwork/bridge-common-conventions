@@ -77,3 +77,71 @@ after 1D (P) 1S (P)
       shows H>=4, D>=5, hcp=14..15, S<=3
       sets  forcing=none
       priority 2
+
+# ── 1D-2C and 1D-2D: the game-forcing minor (Neill pp. 59-61) ───────────
+# Responder's 2C or 2D is game forcing (or invites with a long minor); opener
+# may hold only two diamonds, so the rebids are artificial:
+#   2D  (over 2C) five or more diamonds, unbalanced, under four clubs
+#   2H  11-13 balanced; says nothing about hearts (the commonest 1D hand)
+#   2S  an undisclosed splinter: four or more cards in responder's minor, unbalanced
+#   2NT (over 2C) exactly 4-4-4-1 minimum, 3NT maximum
+#       (over 2D) six diamonds, balanced, minimum; 3NT maximum
+#   3D  (over 2C) a very good six-card diamond suit, game forcing
+#   3H 3S  six diamonds and five of the major, game forcing
+# Responder after 2H: 3NT to play, 2S a puppet that makes opener declare, 3 of
+# his minor an invitation (11-12), 3 of a major six of the minor and four of that
+# major. 2NT, slam interest asking for a four-card minor, is not written.
+after 1D (P) 2C (P)
+  2D  "Five or more diamonds, unbalanced, fewer than four clubs: not game forcing"  alert
+      shows D>=5, !balanced, C<=3
+      artificial
+      priority 2
+after 1D (P) 2y (P) when y is C | y is D
+  2H  "11-13 HCP, balanced: says nothing about hearts"  alert
+      shows balanced, hcp=11..13
+      artificial
+      priority 2
+  2S  "Undisclosed splinter: four or more {y}, unbalanced"  alert
+      shows y>=4, !balanced
+      artificial
+      priority 2
+after 1D (P) 2C (P)
+  2N  "Exactly 4-4-4-1, minimum"  alert  shows four441, hcp<=12
+      artificial
+      priority 2
+  3N  "Exactly 4-4-4-1, maximum"  alert  shows four441, hcp>=13
+      artificial
+      priority 2
+  3D  "A very good six-card diamond suit, game forcing"  alert
+      shows D>=6, quality(D)>=good, hcp>=12
+      sets  forcing=game
+      priority 2
+  3H  "Six diamonds and five hearts, game forcing"  alert  shows D>=6, H>=5
+      sets  forcing=game
+      priority 2
+  3S  "Six diamonds and five spades, game forcing"  alert  shows D>=6, S>=5
+      sets  forcing=game
+      priority 2
+after 1D (P) 2D (P)
+  2N  "Six diamonds, balanced, minimum"  alert  shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp<=12
+      artificial
+      priority 2
+  3N  "Six diamonds, balanced, maximum"  alert  shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp>=13
+      artificial
+      priority 2
+after 1D (P) 2y (P) 2H (P) when y is C | y is D
+  3N  "To play: opener's hearts and spades unknown"  shows hcp>=13
+      priority 1
+  2S  "Puppet: opener declares notrump"  alert
+      shows hcp>=13, S<=2 | H<=2
+      artificial
+      sets  forcing=game
+      priority 2
+  3y  "Invitation: 11-12 HCP, a long minor"   shows hcp=11..12, y>=6
+      priority 1
+  P   "Nothing"  priority -5
+after 1D (P) 2y (P) 2H (P) 2S (P) when y is C | y is D
+  2N  "Forced: opener declares"  alert  artificial
+      priority 2
+after 1D (P) 2y (P) 2H (P) 2S (P) 2N (P) when y is C | y is D
+  3N  "To play"  priority 2
