@@ -229,7 +229,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   # fourth suit forcing, or bid game when the card has none.
   3y  "Invitational: 6+ {y}, {t_invitational_total_points_min}-12"        shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(y)
       when  !(we.forcing = round), y is H | y is S
-  4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, points)>=game
+  4y  "Game: 6+ {y}, 13+"                  shows y>=6, points>=13
       when  y is H | y is S
       priority -1
   # Opposite the reverse 11-12 is game too, as for 3NT below: the
@@ -243,7 +243,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   # 2NT read as 11-12).
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !(we.forcing = round), y<=5 | y is C | y is D
-  3N  "Game: 13+"                          shows strength(points, points)>=game, z<=3 | z is C | z is D
+  3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
       when  y<=5 | y is C | y is D
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
       when  we.forcing = round, y<=5 | y is C | y is D
