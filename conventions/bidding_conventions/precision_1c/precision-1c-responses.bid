@@ -42,6 +42,7 @@ after 1C:strong_club (P)
       shows hcp<=6 | (hcp=7, !upgrade7)
       when  resp is strength | resp is natural
       artificial
+      sets  forcing=none
       priority -1
   1H  "Game forcing: 8-11 HCP, any shape"  alert
       shows hcp=8..11 | upgrade7
@@ -96,6 +97,7 @@ after 1C:strong_club (P) when passed_hand
       shows hcp<=10
       when  resp is strength, !phpos
       artificial
+      sets  forcing=none
       priority -1
 
 # ── natural: a suit or notrump at 8+, the classic positives
