@@ -20,6 +20,8 @@ module base "Natural opening bids"
   # but a forcing 1C card keeps 2C until 1C is built, strong-openings.bid)
   param  forcing_2c = general.forcing_opening_2c default true
   param  forcing_1c = general.forcing_opening_1c default false
+  # Precision 1C on the card: the natural 1C and 1D openings are off (conventions/bidding_conventions/precision_1c), the one-level suit openings stop at 15.
+  param  prec = bidding_conventions/precision_1c default false
   # The strong 2♣'s HCP floor: the one-level openings stop below it (Phase A, 2026-12-05)
   param  c_min = two_level.two_clubs.min_hcp default 22
   # The unbalanced strong cut (strong-openings.bid): from 19 HCP and 23
@@ -74,7 +76,7 @@ define majors44 = H=4, S=4, longest<=4
 define short_d = D<=d_len-1
 #
 # The one-level suit openings, shared by the styles and seats below.
-define open_floor = hcp>=10, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1 | (!forcing_2c, !forcing_1c)
+define open_floor = hcp>=10, hcp<=15 | !prec, hcp<=c_min-1 | (!forcing_2c, !forcing_1c), hcp+length_points<=cut_dp-1 | hcp<=cut_hcp-1 | (!forcing_2c, !forcing_1c)
 define open_1s = open_floor, hcp+length_points>=min_open | light_open(S), maj_len(S), S>=H, (S>=D, S>=C) | !may5, S>=5 | H<=3 | longest>=5
 define open_1h = open_floor, hcp+length_points>=min_open | light_open(H), maj_len(H), H>S, (H>=D, H>=C) | !may5
 define open_1d = open_floor, hcp+length_points>=min_open, D>=d_len, D>C | D>=4, D>=C, short_maj(H) | (H<D, may5) | majors44, short_maj(S) | (S<D, may5) | majors44
@@ -118,13 +120,13 @@ when opening
       when  !tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
       shows open_1d
-      when  !tenc
+      when  !tenc, !prec
   1C  "{c_len}+ clubs"
       shows open_1c
-      when  !tenc, d_len<=3
+      when  !tenc, d_len<=3, !prec
   1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c
-      when  !tenc, d_len>=4
+      when  !tenc, d_len>=4, !prec
   1S  "Major opening: {mj12}+ spades"
       shows open_1s, hcp>=t_open_1s_11_hcp_min | S<=5 | H<=3 | controls_kept
       when  tenc, seat<=2 | mj34>=mj12
@@ -139,13 +141,13 @@ when opening
       when  tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
       shows open_1d, hcp>=t_open_1d_hcp_min | D<=5 | (H<=3, S<=3) | controls_kept
-      when  tenc
+      when  tenc, !prec
   1C  "{c_len}+ clubs"
       shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
-      when  tenc, d_len<=3
+      when  tenc, d_len<=3, !prec
   1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
-      when  tenc, d_len>=4
+      when  tenc, d_len>=4, !prec
   P   "No opening bid"
       shows hcp<=min_open-1, hcp+length_points<=min_open-1 | hcp<=9
       priority -10

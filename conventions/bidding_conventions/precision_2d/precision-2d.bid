@@ -25,6 +25,8 @@ module precision-2d "Precision 2♦"
   convention  bidding_conventions/precision_2d
   needs  preempts
   skill  bidding_conventions/precision_2d
+  param  shapes = bidding_conventions/precision_2d:shapes default 4414_4405
+  param  prec   = bidding_conventions/precision_1c default false
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_asks_shape_strength_hcp_min = tuning.openings.precision_2d.second_call.asks_shape_strength.hcp_min   # 11
   param  t_band_hcp_min = tuning.openings.precision_2d.band.hcp_min   # 14
@@ -33,7 +35,12 @@ module precision-2d "Precision 2♦"
   param  t_open_2d_hcp_min = tuning.openings.precision_2d.open_2d.hcp_min   # 11
   param  t_preemptive_length_min = tuning.openings.precision_2d.second_call.preemptive.length_min   # 6
 
-define prec_2d_shape = (S=4, H=4, D=1, C=4) | (S=4, H=4, D=0, C=5) | (S=4, H=3, D=1, C=5, quality(C)<=fair) | (S=3, H=4, D=1, C=5, quality(C)<=fair)
+# 4-4-1-4 and 4-4-0-5 always. 4-3-1-5 and 3-4-1-5 (Neill p. 12 puts them in 2♦,
+# and answers a 2♥ response by correcting with them) when the card plays
+# `shapes = with_4315`; on a card without the strong club they stay a
+# stand-in for the missing natural 2♣ (weak clubs only), as before.
+define shape4315 = (S=4, H=3, D=1, C=5) | (S=3, H=4, D=1, C=5)
+define prec_2d_shape = (S=4, H=4, D=1, C=4) | (S=4, H=4, D=0, C=5) | (shape4315, shapes is with_4315) | (shape4315, !prec, quality(C)<=fair)
 
 # ── The opening ──────────────────────────────────────────────────────
 # Priority 1: it takes these hands from the one-level openings.

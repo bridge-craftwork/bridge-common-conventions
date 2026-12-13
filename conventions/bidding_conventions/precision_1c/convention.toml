@@ -10,3 +10,211 @@ In Precision, an opening 1♣ is artificial and forcing: it shows a strong
 hand, 16 points or more, and says nothing about clubs. Responder's 1♦ is
 the negative, and other responses are positive and forcing to game.
 """
+see = [
+  { title = "Standard Modern Precision, 2nd edition", by = "Daniel Neill", site = "Master Point Press", kind = "book" },
+  { title = "Precision Notes", by = "Chris Lambie-Hanson and Marla Slusky", url = "https://math.cmu.edu/~clambieh/precision.pdf" },
+  { title = "Imprecise Precision", by = "Paul F. Dubois", kind = "book" },
+]
+
+# How responder shows a positive hand. strength: 1D is 0-7, 1H is 8-11
+# game-forcing and any shape but 4441, the other responses 12+ (Standard
+# Modern Precision, Dubois, BBA). natural: classic positives, a suit or
+# notrump at 8+ (some 9+). A transfer-positive value is a later, separate task
+# (Lambie-Hanson and Slusky, section 2).
+[treatments.responses]
+kind = "enum"
+label = "Responses to 1♣"
+desc = "strength: 1♦ 0-7, 1♥ 8-11 any shape but 4441, 12+ hands bid their suit; natural: positives bid their suit"
+options = ["strength", "natural"]
+default = "strength"
+level = 7
+
+[treatments.min_hcp]
+kind = "int"
+label = "1♣: minimum HCP"
+desc = "Points for the strong club, before upgrades and downgrades"
+min = 15
+max = 18
+default = 16
+level = 7
+
+[treatments.min_hcp_balanced]
+kind = "int"
+label = "1♣: minimum HCP, balanced"
+desc = "A balanced hand opens 1NT below this"
+min = 16
+max = 19
+default = 17
+level = 7
+
+[treatments.impossible_negative]
+kind = "bool"
+label = "Impossible negative"
+desc = "A 1♦ response may hold a 4441 hand of 8-10 points, which has no positive response"
+level = 8
+
+[treatments.three_suited]
+kind = "enum"
+label = "Three-suited positives"
+desc = "two_s: 2♠ shows the 4441 hand; by_shortness: jumps show the singleton or void (12+)"
+options = ["two_s", "by_shortness"]
+default = "two_s"
+level = 8
+
+[treatments.passed_hand]
+kind = "bool"
+label = "Positive responses by a passed hand"
+desc = "A passed hand answers the 1♣ opening with the same positive responses"
+default = true
+level = 7
+
+[treatments.rebid_ladder]
+kind = "enum"
+label = "Opener's rebids after 1♣-1♦"
+desc = "smp: 1NT 17-19, 2NT 22-24, 3NT 25-27; heart_relay: 1♥ is hearts or a balanced 20+, then 1NT 17-19 (Dubois); gf_relay: 2♥ is a game-forcing relay to 2♠ (Lambie-Hanson)"
+options = ["smp", "heart_relay", "gf_relay"]
+default = "smp"
+level = 8
+
+[treatments.kokish]
+kind = "bool"
+label = "Kokish after 1♣-1♦"
+desc = "1♣-1♦-2♥ is a game-forcing relay to 2♠, then 2NT shows 25-26 balanced"
+level = 8
+
+[treatments.vs_interference]
+kind = "enum"
+label = "Over their interference to 1♣"
+desc = "smp: semipositive double, systems on over low overcalls; pass_double: pass 0-5, double or redouble by strength (Dubois); transfer: submarine transfers (Lambie-Hanson)"
+options = ["smp", "pass_double", "transfer"]
+default = "smp"
+level = 8
+
+# Slam method after a positive response. Each asking bid is its own switch;
+# a card may play Lambie-Hanson's set (TAB, TAB4, SAB, SCAB, CAB) or
+# Dubois's (Beta, TAB, CAB). All off: natural cue bids and Blackwood.
+[treatments.tab]
+kind = "bool"
+label = "TAB (trump asking bid)"
+desc = "After a positive response shows or implies a suit, a bid that asks about the trump suit"
+level = 9
+
+[treatments.tab4]
+kind = "bool"
+label = "TAB4 (trump ask at the four level)"
+desc = "The trump asking bid when the agreed suit is a major and the ask would pass 3NT"
+level = 9
+
+[treatments.sab]
+kind = "bool"
+label = "SAB (side-suit asking bid)"
+desc = "A bid that asks about the quality of a side suit"
+level = 9
+
+[treatments.scab]
+kind = "bool"
+label = "SCAB (side-suit control asking bid)"
+desc = "A bid that asks which controls a side suit holds"
+level = 9
+
+[treatments.cab]
+kind = "bool"
+label = "CAB (control asking bid)"
+desc = "A bid that asks for the controls held, answered by steps"
+level = 9
+
+[treatments.beta]
+kind = "bool"
+label = "Beta (control steps)"
+desc = "After a positive response, the steps above the opener's rebid show controls in order, before any trump ask"
+level = 9
+
+# Where balanced 20-21 goes. smp: 2NT 20-21, may hold a five-card suit
+# (Neill pp. 12, 90). smp_19_20: 2NT 19-20 with a 14-16 1NT (Neill p. 124).
+# bba: no 2NT opening; every balanced hand above the 1NT range opens 1C and
+# shows its strength at the rebid, 1NT 16-19, 2NT 20-22, 3NT 23+ (BBA's
+# Precision cards, probes 2026-12-12, black box).
+[treatments.two_nt_opening]
+kind = "enum"
+label = "2NT opening"
+desc = "smp: balanced 20-21; smp_19_20: balanced 19-20 (1NT 14-16); bba: no 2NT opening, balanced 20-22 bids 1C then 2NT"
+options = ["smp", "smp_19_20", "bba"]
+default = "smp"
+level = 8
+
+[[deals]]
+name = "Strong 1C, unbalanced"
+file = "deals-opening-1c-unbalanced.dlr"
+
+[[deals]]
+name = "Strong 1C, balanced 17-19 or 22+"
+file = "deals-opening-1c-balanced.dlr"
+
+[[deals]]
+name = "1NT 14-16 balanced (not 1C)"
+file = "deals-opening-1nt-14-16.dlr"
+
+[[deals]]
+name = "2NT 20-21 balanced"
+file = "deals-opening-2nt-20-21.dlr"
+
+[[deals]]
+name = "1D: 2+ diamonds, good 10-15 or balanced 11-13, no five-card major"
+file = "deals-opening-1d.dlr"
+
+[[deals]]
+name = "1H: five or more hearts, good 10-15"
+file = "deals-opening-1h.dlr"
+
+[[deals]]
+name = "1S: five or more spades, good 10-15"
+file = "deals-opening-1s.dlr"
+
+[[deals]]
+name = "2C: six or more clubs, good 10-15"
+file = "deals-opening-2c-natural.dlr"
+
+[[deals]]
+name = "2D: short diamonds 4414 4405 4315 3415, good 10-15"
+file = "deals-opening-2d-short.dlr"
+
+[[deals]]
+name = "1C-1D: 0-7 HCP, any shape"
+file = "deals-1c-negative-1d.dlr"
+
+[[deals]]
+name = "1C-1H: 8-11 HCP, any shape"
+file = "deals-1c-minimum-1h.dlr"
+
+[[deals]]
+name = "1C-1H: 8-11 HCP with a 4441, which has no response of its own"
+file = "deals-1c-1h-with-4441.dlr"
+
+[[deals]]
+name = "1C-1S: 12+ HCP, five or more spades"
+file = "deals-1c-12plus-1s.dlr"
+
+[[deals]]
+name = "1C-2C: 12+ HCP, five or more clubs"
+file = "deals-1c-12plus-2c.dlr"
+
+[[deals]]
+name = "1C-2D: 12+ HCP, five or more diamonds"
+file = "deals-1c-12plus-2d.dlr"
+
+[[deals]]
+name = "1C-2H: 12+ HCP, five or more hearts"
+file = "deals-1c-12plus-2h.dlr"
+
+[[deals]]
+name = "1C-1NT: 12+ HCP, balanced, no five-card suit"
+file = "deals-1c-12plus-1nt.dlr"
+
+[[deals]]
+name = "1C-2S: 12+ HCP, any 4441 (2NT asks for the singleton)"
+file = "deals-1c-12plus-2s-4441.dlr"
+
+[[deals]]
+name = "1C by partner, responder a passed hand with 8-9 HCP"
+file = "deals-1c-passed-hand-positive.dlr"
+
