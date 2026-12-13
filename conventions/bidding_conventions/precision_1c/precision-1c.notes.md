@@ -201,6 +201,41 @@ responder's second call could not pass (a pass after 1C-1D-2C was "forcing").
   second suits and fit raises; the effect on the 2/1 cards is nil (the switch is
   the card's).
 
+## P2c: the 1D opening (pp. 55-67)
+
+`precision-1d.bid`, `.test`. The natural responses of base/responses stay
+(inverted minors and Reverse Flannery as the card says; the stock card plays 2H
+only, Neill p. 63 has both 2H 6-9 and 2S invitational). Added:
+2NT 11-12 balanced no four-card major, 3NT 13-16, 3C five-four minors
+and 4C five-five minors 6-10, 3H/3S seven cards 6-9 (alert in the book).
+Opener: 1NT 11-13 (the card's 1NT is 14-16, so a balanced 1D is 11-13), 2NT six
+diamonds balanced 14-15, 2C both minors four-four or better, or 1-4-x-x (p. 57),
+the reverse 2H 14-15 non-forcing (p. 57), jump 3C five-five 13-15, 3D a long good suit.
+**Not written**: Part 2 structure after 1D-2C/2D (opener's 2D/2H/2S/2NT/3C
+meanings, the 2S puppet, undisclosed splinter, pp. 59-61), the passed-hand
+variant, interference over 1D (P3). The base machinery plays those auctions
+naturally (they are rare in Weak_NT_* style scenarios).
+
+## P2d: the 2C opening and the 2D opening (pp. 74-84)
+
+- `precision-2c.bid`, `.test` (pp. 74-80). The opening now declares
+  `opening 2C = natural_clubs`, so the strong-2C responses of strong-openings.bid
+  stand aside on a Precision card. Responder: 2D asks (10+), 2H/2S natural five
+  8-11 not forcing, 2NT puppet to 3C, 3C/3D/3H six in the next suit, 3S 6-4
+  game force, 4C preemptive raise. Opener after 2D: 2H a four-card major
+  (2S asks: 2NT/3C hearts/spades 10-13, 3D/3H 14-15), 2S medium or maximum
+  without a major (2NT asks: 3C medium, 3D/3H/3S shortness, 3NT), 2NT maximum
+  with both majors stopped, 3C "the pits", 3D/3H/3S a side five-card suit.
+  Ours: the 10-13 / 14-15 splits, 12-13 for medium, 10+ for the ask. The 2NT 5-5
+  game-forcing hands (p. 77), responder's slam tries (3D) and the competitive
+  structure (p. 80) are not written.
+- `precision-2d.bid`: Bridge Bum's answers stay on a card without the strong
+  club; **a Precision card answers the 2NT inquiry as Neill does** (p. 83): 3C
+  every minimum (10-12), 3D a maximum 4-4 in the majors (game forcing), 3H
+  maximum 4315, 3S maximum 3415, then 3D asks a three-card major after 3C; with
+  exactly 4315 opener takes a 2H sign-off to 2S. The 4C/4D/RKC puppets after the
+  relays and the mixed raises 3M (p. 83-84) are not written.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the

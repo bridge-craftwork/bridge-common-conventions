@@ -1,0 +1,21 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# The 1D opening: responses and rebids of the limited opener (Neill pp. 55-67). Hands are our own.
+# seat dealer N: N opened 1D
+S A92.K54.T97.AT76       | 1D P | 2NT | 11-12 balanced, no four-card major: invitation
+S Q64.A83.KQ4.AT52       | 1D P | 3NT | 13-16 balanced, no four-card major
+S T2.QJ.KT942.9854       | 1D P | 3C | five clubs and four diamonds, 6-10: both minors
+S J2.Q.QJT96.QJ432       | 1D P | 4C | five-five minors
+S 52.AKQT975.75.32       | 1D P | 3H | seven hearts, 6-9
+S AJ86532.Q6.T8.Q6       | 1D P | 3S | seven spades, 6-9
+N A73.872.KJ85.AJ7       | 1D P 1S P | 1NT | 11-13 balanced
+N AT6.Q54.AT53.K83       | 1D P 1H P | 1NT | 11-13 balanced
+N J.AT72.K654.KQ85       | 1D P 1S P | 2C | singleton spade, four hearts: 2C
+N K.KQT7.643.AQ875       | 1D P 1S P | 2C | singleton spade, four hearts: 2C
+N KJ8.7.KQ84.Q9652       | 1D P 1S P | 2C | both minors, a singleton heart: 2C
+N T6.AQ92.AQJ63.Q4       | 1D P 1S P | 2H | reverse, 14-15, five diamonds and four hearts
+N KQ9.74.KJ6532.KQ       | 1D P 1H P | 2NT | six diamonds, balanced, 14-15
+N A7.A.QT754.A7632       | 1D P 1H P | 3C | five-five minors, 13-15
