@@ -20,6 +20,7 @@
 module mathe "Mathe over a strong 1♣"
   kind   convention
   convention  competitive_bidding/mathe
+  needs  precision-1c-opening
   skill  competitive_bidding/mathe
 
 define mathe_hcp  = hcp=6..14
@@ -46,7 +47,7 @@ after (1C:strong_club)
       priority 0
 
 # ── Advancer: the majors ─────────────────────────────────────────────
-after (1C:strong_club) X (P) | (1C:strong_club) X (XX)
+after (1C:strong_club) X (P)
   4S  "To play: four or more spades, game values"   shows S>=4, S>=H, hcp>=13
       priority 3
   4H  "To play: four or more hearts, game values"   shows H>=4, H>S, hcp>=13
@@ -61,7 +62,7 @@ after (1C:strong_club) X (P) | (1C:strong_club) X (XX)
       priority 1
 
 # ── Advancer: the minors ─────────────────────────────────────────────
-after (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
+after (1C:strong_club) 1N (P)
   5D  "To play: four or more diamonds, game values"   shows D>=4, D>=C, hcp>=13
       priority 3
   5C  "To play: four or more clubs, game values"      shows C>=4, C>D, hcp>=13

@@ -22,6 +22,7 @@
 module crash "CRASH over a strong 1♣"
   kind   convention
   convention  competitive_bidding/crash
+  needs  precision-1c-opening
   skill  competitive_bidding/crash
 
 define crash_hcp = hcp=6..14
