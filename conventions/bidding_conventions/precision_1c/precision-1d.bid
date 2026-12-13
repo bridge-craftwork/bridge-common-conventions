@@ -24,6 +24,7 @@
 module precision-1d "Precision 1♦: responses and rebids of the limited opening"
   kind   convention
   convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
   needs  precision-1c-opening
 
 after 1D (P)
