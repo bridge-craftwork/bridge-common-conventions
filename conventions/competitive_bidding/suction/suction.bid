@@ -23,7 +23,7 @@
 # or corrects. Treatments: `balancing = rotated` (the seats where their opener
 # is on our left: a suit bid shows the next two suits up, or the suit above
 # those, so the overcaller names and plays his one-suiter and the opener is on
-# lead) and `weak_nt_double = penalty`.
+# lead) and `weak_nt_double = penalty | natural`.
 
 module suction "Suction over their 1NT and strong openings"
   kind   convention
@@ -64,7 +64,11 @@ define suc_hcp_vs_strong = hcp=6..14       # Mathe's and CRASH's band: the stren
 
 # ── The contexts ─────────────────────────────────────────────────────
 # Over 1NT: the strong part, or the weak part against a weak 1NT (vs-1nt.bid).
-define suc_nt_on = (def is competitive_bidding/suction, !nt_weak_part) | (defw is competitive_bidding/suction, nt_weak_part)
+# `weak_nt_double = natural`: over a weak 1NT (their range's top 14 or less, read from their
+# side whether or not the card fills `weak`) Suction is off and the natural overcalls
+# (overcalls.bid) are played; Suction stays on over a strong 1NT.
+define suc_wnat  = wnd is natural, ((rho.opened, rho.hcp.max<=their_nt_weak_top) | (lho.opened, lho.hcp.max<=their_nt_weak_top))
+define suc_nt_on = ((def is competitive_bidding/suction, !nt_weak_part) | (defw is competitive_bidding/suction, nt_weak_part)), !suc_wnat
 # X of a weak 1NT is for penalties (HCP at least the bottom of their announced range).
 define suc_pen   = wnd is penalty, nt_weak_part, defw is competitive_bidding/suction
 define auction suc_nt_dir = (1N)

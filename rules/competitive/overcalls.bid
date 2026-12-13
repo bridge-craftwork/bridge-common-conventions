@@ -35,6 +35,7 @@ module overcalls "Suit and notrump overcalls"
   param  semi_nt = tuning.competitive.nt_overcall.semibalanced   # false; brill true: balanced or semi-balanced
   param  nt_def  = defence_to_1nt.strong
   param  nt_defw = defence_to_1nt.weak
+  param  suc_wnd = competitive_bidding/suction:weak_nt_double default suction
   param  raptor  = competitive_bidding/raptor default false
   param  sandwich = competitive_bidding/sandwich_nt default false
   # Agreement values (tuning/common.toml; Phase A inventory names).
@@ -175,11 +176,13 @@ after (1x) 1N (2y) when y is not x, y is not N
 # preempt in a narrower range (vs-1nt.bid). Landy keeps the natural 2♦/2♥/2♠ and uses 2♣ for the majors
 # (multi-landy.bid).
 # `natural` is the card's explicit word for it (convention-card 0.43; it used to load as `other`).
-after (1N) when ((nt_def is none | nt_def is competitive_bidding/landy), !nt_weak_part) | (nt_defw is competitive_bidding/landy, nt_weak_part)
+# Suction with `weak_nt_double = natural` plays these over a weak 1NT (suction.bid `suc_wnat`).
+define nt_suction_natural = suc_wnd is natural, ((rho.opened, rho.hcp.max<=their_nt_weak_top) | (lho.opened, lho.hcp.max<=their_nt_weak_top)), ((nt_def is competitive_bidding/suction, nt_defw is none) | nt_defw is competitive_bidding/suction)
+after (1N) when ((nt_def is none | nt_def is competitive_bidding/landy), !nt_weak_part) | (nt_defw is competitive_bidding/landy, nt_weak_part) | nt_suction_natural
   2S  "Natural: five spades, {t_level_2_12_points_min}+ total points"    shows S>=5, S>=H, S>=D, S>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
   2H  "Natural: five hearts, {t_level_2_12_points_min}+ total points"    shows H>=5, H>S, H>=D, H>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
   2D  "Natural: five diamonds, {t_level_2_12_points_min}+ total points"  shows D>=5, D>S, D>H, D>=C, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
-after (1N) when nt_def is none, !nt_weak_part
+after (1N) when (nt_def is none, !nt_weak_part) | nt_suction_natural
   2C  "Natural: five clubs, {t_level_2_12_points_min}+ total points"     shows C>=5, C>S, C>H, C>D, hcp+length_points>=t_level_2_12_points_min, hcp<=t_level_2_17_hcp_max
   3S  "Preemptive: seven spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"            shows S>=t_level_3_7_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
       priority 1

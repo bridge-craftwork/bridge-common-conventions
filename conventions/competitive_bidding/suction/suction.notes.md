@@ -70,12 +70,24 @@ opening.
   or spades); advancer names the better of the pair (`suc_rot`), the
   overcaller passes with the pair or bids and plays his one-suiter
   (`suc_fix`). X and NT keep their direct meanings.
-  `weak_nt_double = suction | penalty`: with `penalty`, where Suction is the
+  `weak_nt_double = suction | penalty | natural`: with `penalty`, where Suction is the
   `weak` part, X of a weak 1NT is for penalties with HCP at least the bottom
   of THEIR announced range (`rho.hcp.min`, `lho.hcp.min` in the balancing
   seat); clubs and hearts then have no call, the hand passes. **Our reading
   of Rick's "equiv of their range or better"** (answer 3): read from their
   range, not a literal 15.
+  `weak_nt_double = natural` (Rick 2026-12-13): over a weak 1NT (their range's
+  top 14 or less) no Suction call is made and the natural overcalls play
+  (overcalls.bid, `nt_suction_natural`), over a strong 1NT Suction stays on.
+  **Decision:** the weak NT is read from THEIR range (`rho.hcp.max`, `lho.hcp.max`)
+  whether or not the card fills `weak`, because without `natural` there was no
+  way to play Suction over strong and natural over weak (an unfilled `weak`
+  plays the strong part against every range). It applies when Suction is the
+  strong part with `weak` unset, or the weak part itself; if the card's `weak` is
+  another defence, that defence plays and the setting is moot. The preempts
+  over a conventional defence (vs-1nt.bid) stay as they are; the natural block's
+  own three-level preempts are not added (the card has a conventional strong
+  part). Default `suction`: no card changes.
 - **Over their X, XX and bids**: every answer rule allows `rho.last` P, X
   and XX (the Mathe/CRASH lesson). Their bid over our artificial call:
   advancer passes, or bids the relay suit naturally with three cards up to
@@ -186,7 +198,7 @@ doubling +84; other side doubling -238; double-dummy +238; halves +60/-8
   `spec/conventions/competitive_bidding/suction.toml` cites it.
 - **Where we differ:** strength thresholds follow our other 1NT
   defences (cappelletti.bid), not Bridge Bum (which gives none).
-- **Rick, 2026-12-13**: the contexts, the 1NT meanings across them, the
+- **Rick, 2026-12-13**: the `natural` value of `weak_nt_double` (Suction over strong, natural over weak NT), the contexts, the 1NT meanings across them, the
   penalty-X option, the balancing rotation, "level shows shape", the
   answers to the design note's seven questions (pack #242).
 - **ACBL**: Suction over a strong artificial 1C is allowed (Rick, 2026-12-13);
