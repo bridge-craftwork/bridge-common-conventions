@@ -114,10 +114,32 @@ none` (param `ab = bidding_conventions/precision_1c:asking_bids default none`),
 or the interest condition decides. Nothing here edits `precision-1c-rebids.bid`
 or P2's files.
 
-## Judgment
+## Judgment (2026-12-13)
 
-`probes/tools/self_ab.py` of `none` against `tab_cab` and `beta` on pre-solved
-deals (a 1♣ opener opposite a 12+ positive, 29+ combined HCP): see the PR.
+Self A/B, `none` against each option for North-South only (`--ns-set`), on
+2,000 pre-solved deals of the Pavlicek index (`rbb select --from pavlicek
+--rotate`, first 2,000 matches): South a 1♣ opener (16+, or 17-19 and 22+
+balanced), North 12+ with a five-card suit that is his longest (1♠, 2♥, 2♦,
+2♣), 29+ combined HCP, East and West under 10. Both pairs on the
+Standard-Modern-Precision card (East-West: 21GF-DEFAULT). Verdict: the
+`errors_diff.py` line, contract errors of North-South, p-weighted (profile
+`default`), halves = even / odd boards; one binary (engine
+`precision-asking`), probes/tools/self_ab.py.
+
+| Option | Boards changed | Verdict (IMPs) | Taken as doubled | Halves | z | Word |
+|---|---|---|---|---|---|---|
+| `tab_cab` | 1,540 | +875 | +803 | +600 / +275, agree | +3.9 | gains |
+| `beta` | 708 | -221 | -270 | -42 / -179, agree | -1.3 | leans loss |
+
+DD IMPs to North-South: +1,584 (`tab_cab`), -203 (`beta`). The other side's
+contract errors: -67 and +5. Caveats: the reference auction in the deals
+file is a placeholder (`1C P 1S P 4S`), so nothing here is scored against
+BBA; the deals are the opener-with-a-fit slam zone, not all 1♣ auctions;
+the changed boards are mostly opener's first rebid (TAB or Beta against a
+natural raise or game bid). Read as: asking beats the natural slam
+judgment on these deals when the answers are honours (TAB, SCAB), and the
+controls count (Beta) alone does not; Beta's later TAB and CAB are the same
+machinery. Lackwood and the trump jack are later.
 
 ## Sources
 
