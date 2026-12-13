@@ -27,3 +27,8 @@ shortness overstated the shortness-heavy pairs; on held-out 4-4 deals the log lo
 zone the equal-length overprediction of 5-14 points is gone. `slam-odds-hand-joint.txt` gives a
 single hand's HCP and shortness together by trump length, which the engine needs to read
 partner's HCP and shortness apart.
+
+**Bid-filtered rows (2026-12-13).** `bid-odds.txt` counts the same cells again on the deals our
+rules bid to a target auction (1x-1M-4M first), one row per knowledge-feature key, with even and
+odd halves; Layer 1 reads the row in place of the average over partner's range. How an auction
+becomes a key, and how the engine looks it up: `bid-odds.md`. Built by `build_bid_odds.py`.
