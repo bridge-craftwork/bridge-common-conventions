@@ -36,6 +36,10 @@ module benjamin "Benjamin 2♣ and 2♦"
   param  t_slam_maximum_hcp_min = tuning.openings.benjamin_2d.rebid.slam_maximum.hcp_min   # 23
   param  t_weak_hcp_max = tuning.openings.benjamin_2d.later.weak.hcp_max   # 5
 
+# The opening 2D is not the weak two of the standard table: a game force
+# (its defence is not the weak-two defence either).
+opening 2D = benjamin_2d
+
 when opening
 # The strong two: about nine tricks.
   2C  "Benjamin 2♣: {t_open_2c_22_hcp_min}-{t_open_2c_hcp_max}, or a strong two"   alert
@@ -90,7 +94,7 @@ when asked benjamin
 # raise agrees the suit, and the slam modules take over (keycards).
 # Until 2026-10-07 opener had no rule here and the base 3NT ended the
 # auction (Benjamin_2D: 2♦-2♥-3NT-pass on boards with a grand slam).
-after 2D (P) 2y (P) | 2D (P) 3y (P) when y is not N
+after 2D:benjamin_2d (P) 2y (P) | 2D:benjamin_2d (P) 3y (P) when y is not N
   cheapest(y) "Raise: three or more {y}"   shows y>=3   sets trump=y
       priority 1
   cheapest(S) "Five or more spades"        shows S>=5   when y is not S
@@ -103,7 +107,7 @@ after 2D (P) 2y (P) | 2D (P) 3y (P) when y is not N
 # Responder after opener's raise of the major: with 0-5 the fast arrival
 # to game (BBA: 4 of 4 with 0-6 there, two of them 3NT); more cue-bids
 # (control-bids.bid) or asks.
-after 2D (P) 2M (P) 3M (P)
+after 2D:benjamin_2d (P) 2M (P) 3M (P)
   4M  "Weak: 0-{t_weak_hcp_max}, game"    shows hcp<=t_weak_hcp_max
       priority 2
 
@@ -112,14 +116,14 @@ after 2D (P) 2M (P) 3M (P)
 # losers (BBA: asked on 4 of 4 with two or fewer, passed 5 of 6 with
 # three or more, Benjamin_2D). With fewer the generic keycard ask
 # (rkcb-1430.bid, 18 of my own) asks anyway.
-after 2D (P) 2M (P) 3M (P) 4M (P) | 2D (P) 2N (P) 3M (P) 4M (P)
+after 2D:benjamin_2d (P) 2M (P) 3M (P) 4M (P) | 2D:benjamin_2d (P) 2N (P) 3M (P) 4M (P)
   P   "No slam interest"   shows losers>=3
       priority 1
 
 # Responder after opener's suit: raise with three (agreeing it), rebid a
 # six-card major or a seven-card minor, else notrump. (A six-card minor
 # rebid at the four level left opener without a rule: four boards.)
-after 2D (P) 2y (P) 2z (P) | 2D (P) 2y (P) 3z (P) | 2D (P) 3y (P) 3z (P) when y is not N, z is not N, z is not y
+after 2D:benjamin_2d (P) 2y (P) 2z (P) | 2D:benjamin_2d (P) 2y (P) 3z (P) | 2D:benjamin_2d (P) 3y (P) 3z (P) when y is not N, z is not N, z is not y
   cheapest(z) "Three or more {z}: agrees it"   shows z>=3   sets trump=z
       priority 1
   cheapest(y) "Six or more {y}"                shows y>=6
@@ -133,20 +137,20 @@ after 2D (P) 2y (P) 2z (P) | 2D (P) 2y (P) 3z (P) | 2D (P) 3y (P) 3z (P) when y 
 # 24+ facing 7+: slam is there. BBA (Benjamin_2D, 41 boards) bids slam
 # on every one: mostly 5NT, which responder answers 6NT, or 7NT with a
 # maximum; 6NT or 7NT directly with more.
-after 2D (P) 3N (P)
+after 2D:benjamin_2d (P) 3N (P)
   # 37 or more between us.
   7N  "Grand slam"   shows hcp + partner.hcp.min >= 37
       priority 3
   5N  "Slam: 6NT, or 7NT with a maximum"    shows hcp>=t_slam_maximum_hcp_min
       sets  forcing=game
       priority 2
-after 2D (P) 3N (P) 5N (P)
+after 2D:benjamin_2d (P) 3N (P) 5N (P)
   7N  "A maximum: 12+ HCP"    shows hcp>=12
       priority 1
   6N  "6NT"
 
 # ── Opener after the negative 2NT: natural ───────────────────────────
-after 2D (P) 2N (P)
+after 2D:benjamin_2d (P) 2N (P)
   3C  "Five or more clubs"       shows C>=5
   3D  "Five or more diamonds"    shows D>=5
   3H  "Five or more hearts"      shows H>=5
@@ -159,7 +163,7 @@ after 2D (P) 2N (P)
 
 # Responder after opener's suit over the negative: raise with three
 # (agreeing it: opener's 24+ then asks for keycards), else 3NT.
-after 2D (P) 2N (P) 3z (P) when z is not N
+after 2D:benjamin_2d (P) 2N (P) 3z (P) when z is not N
   4z  "Three or more {z}"    shows z>=3   sets trump=z
       when  z is H | z is S
       priority 1
