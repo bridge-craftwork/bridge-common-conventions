@@ -20,51 +20,51 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked
   # The major fit first: three cards raise a five-card major, setting the suit.
   cheapest(S) "Raise: three or more spades, sets the suit"
       shows S>=3
-      when  partner.named(S), !me.named(S) | S>=3
+      when  partner.S.min>=5
       sets  trump=S
       priority -20
   cheapest(H) "Raise: three or more hearts, sets the suit"
       shows H>=3
-      when  partner.named(H), !me.named(H) | H>=3
+      when  partner.H.min>=5
       sets  trump=H
       priority -20
   # Then a new suit of five or more: the longer, the higher of equals.
   cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
-      when  !partner.named(S), !me.named(S)
+      when  partner.S.min<=4, shown.S.min<=4
       priority -23
   cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
-      when  !partner.named(H), !me.named(H)
+      when  partner.H.min<=4, shown.H.min<=4
       priority -23
   cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
-      when  !partner.named(D), !me.named(D)
+      when  partner.D.min<=4, shown.D.min<=4
       priority -23
   cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
-      when  !partner.named(C), !me.named(C)
+      when  partner.C.min<=4, shown.C.min<=4
       priority -23
   # A fit in a minor of four cards, when no major is in sight.
   cheapest(D) "Raise: four or more diamonds"  shows D>=4
-      when  partner.named(D), S<=4, H<=4
+      when  partner.D.min>=5, S<=4, H<=4
       sets  trump=D
       priority -24
   cheapest(C) "Raise: four or more clubs"     shows C>=4
-      when  partner.named(C), S<=4, H<=4
+      when  partner.C.min>=5, S<=4, H<=4
       sets  trump=C
       priority -24
   # A long suit again.
-  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S)
+  cheapest(S) "Six or more spades"    shows S>=6   when  shown.S.min>=5
       priority -25
-  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H)
+  cheapest(H) "Six or more hearts"    shows H>=6   when  shown.H.min>=5
       priority -25
-  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D)
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  shown.D.min>=5
       priority -25
-  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C)
+  cheapest(C) "Six or more clubs"     shows C>=6   when  shown.C.min>=5
       priority -25
   # A four-card major to show.
   cheapest(S) "Four or more spades"   shows S>=4
-      when  !partner.named(S), !me.named(S)
+      when  partner.S.min<=4, shown.S.min<=4
       priority -27
   cheapest(H) "Four or more hearts"   shows H>=4
-      when  !partner.named(H), !me.named(H)
+      when  partner.H.min<=4, shown.H.min<=4
       priority -27
   # Nothing else: notrump.
   cheapest(N) "No fit, no suit to show: notrump"
