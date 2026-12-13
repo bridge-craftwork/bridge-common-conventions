@@ -29,8 +29,9 @@ All off or at the SMP default; nothing bids differently on a 2/1 card.
 - `precision_1c` (the module switch): `responses` (`strength` default, `natural`), `min_hcp` (16), `min_hcp_balanced` (17), `impossible_negative`,
   `three_suited` (`two_s` | `by_shortness`), `passed_hand`, `rebid_ladder`
   (`smp` | `heart_relay` | `gf_relay`), `kokish`, `vs_interference`
-  (`smp` | `pass_double` | `transfer`; the last two are not built), and the asking bids `tab`, `tab4`,
-  `sab`, `scab`, `cab`, `beta` (each its own switch, all off).
+  (`smp` | `pass_double` | `transfer`; the last two are not built), and `asking_bids`
+  (`none` | `tab_cab` | `beta`, default `none`; P4, precision-1c-asking.notes.md; it replaced
+  six switches `tab`, `tab4`, `sab`, `scab`, `cab`, `beta`).
 - `precision_2d:shapes` (`4414_4405` | `with_4315`).
 - Own definitions, off: `kk_relay` (with `control_ask` and
   `denial_cuebids`), `grammy`, `two_to_go`.
