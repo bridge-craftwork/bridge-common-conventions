@@ -79,7 +79,7 @@ N 9843.A75.K32.J94         | 1C 1D P 1H P 1S P | P  | keeps spades
 # ── Over 1♣ P 1♦ (the fourth seat): the 1♦ response is artificial on SMP ──
 dealer  E
 N 5.KQJ75.4.AQ8762         | 1C P 1D | X      | hearts and clubs, over their artificial 1D
-N 52.KQJ75.Q74.A87         | 1C P 1D | 2D     | the cue of 1D: a good five hearts (relay 2H)
+N 52.KQJ75.Q74.A87         | 1C P 1D | P      | five hearts is not enough for the cue of 1D (the sound tier is six)
 N 5.AKJ975.Q74.872         | 1C P 1D | 2D     | six hearts
 
 # ── Over their strong 2♣ (strong_2c), 21GF-DEFAULT East-West ─────────
@@ -138,7 +138,7 @@ S KJ9754.5.Q74.A87         | 1NT    | 2H     | the direct seat keeps the direct 
 card    21GF-DEFAULT defence_to_strong_openings.1c_1d=competitive_bidding/suction competitive_bidding/suction:balancing=rotated
 ew-card Standard-Modern-Precision
 dealer  E
-N 52.KQJ75.Q74.A87         | 1C P 1D | 1S     | rotated: spades (1S) shows clubs and diamonds, or hearts
+N 5.KQJ975.Q74.A87         | 1C P 1D | 1S     | rotated: spades (1S) shows clubs and diamonds, or hearts
 
 # ── Over a weak 1NT: Suction as the weak part, the penalty double ────
 card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defence_to_1nt.weak=competitive_bidding/suction competitive_bidding/suction:weak_nt_double=penalty
@@ -153,3 +153,10 @@ card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defen
 ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
 dealer  E
 S 5.KQJ75.4.J87632         | 1NT     | X      | the default weak_nt_double: Suction's X, clubs and hearts
+
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+dealer  E
+S 52.KQJ75.Q74.A87         | 1NT     | P      | a good five alone is not enough over 1NT (measured: -56 IMPs, suction.notes.md)
+S 5.K32.Q74.AKJ987         | 1NT     | 2S     | six clubs: the clubs one-suiter is a long-tier call
+S 5.K32.QJ74.AKJ98         | 1NT     | P      | five clubs: pass (Rick 2026-12-13, answer 7; self A/B +72 IMPs)

@@ -50,7 +50,7 @@ module suction "Suction over their 1NT and strong openings"
 # 4-4 at favourable vulnerability or 5-4, 5-4, 5-5, 6-5. (`,` binds looser than `|`:
 # every alternative below is parenthesised.)
 define suc_one_light(x) = x>=5, second_longest<=4
-define suc_one(x)       = (x>=6, second_longest<=4) | (x=5, quality(x)>=good, second_longest<=3)
+define suc_one(x)       = x>=6, second_longest<=4     # a good five was written here once but never fired (`,` binds looser than `|`); admitting it lost 56 IMPs over 1NT (suction.notes.md)
 define suc_one_long(x)  = x>=6, second_longest<=4
 define suc_one_freak(x) = x>=7
 define suc_two_light(a, b) = a>=4, b>=4, (a+b>=9 | favourable)
