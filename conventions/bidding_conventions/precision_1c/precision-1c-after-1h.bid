@@ -19,6 +19,7 @@
 module precision-1c-after-1h "Precision 1♣: opener's rebid after a positive response"
   kind   convention
   convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
   needs  precision-1c-after-1d
   param  tno = bidding_conventions/precision_1c:two_nt_opening default smp
 

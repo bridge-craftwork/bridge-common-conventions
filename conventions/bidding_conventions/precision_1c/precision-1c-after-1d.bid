@@ -29,6 +29,7 @@
 module precision-1c-after-1d "Precision 1♣: opener's rebids and responder's second call after 1♦"
   kind   convention
   convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
   needs  precision-1c-rebids
   param  kokish = bidding_conventions/precision_1c:kokish default false
 
