@@ -51,7 +51,9 @@ switch: a card that does not play it bids exactly as before).
   while the strong club is played. The natural 1♣/1♦ rules and the strong 2♣ are
   off. **Our own definition, not the book's:** the 15-point upgrade
   (p. 13: "wants to be in game opposite a random 8 HCP") is 15 HCP, an unbalanced
-  hand, at most five losers and 17 points counting length. "Good 10" (Rick's Q6)
+  hand with a six-card suit, at most five losers and 17 points counting length (P2: the
+  5-5 fifteens bid better as majors than as 1C on 13 SCS boards, errors 83 vs 117;
+  the book's examples are six-card suits). "Good 10" (Rick's Q6)
   is not defined: a ten-count opens when base.bid's 12 total points say so.
 - **1♣ responses, `strength`** (Neill pp. 15, 36, 45; App. D p. 202): 1♦ 0-7;
   1♥ 8-11 any shape; 12+ natural (1♠, 2♣, 2♦, 2♥ five or more, 1NT balanced
@@ -116,6 +118,88 @@ rule's `S>=C` already does it, test cases); 2♣ six clubs, any side suit (p. 74
 Not in the book's Part 1, kept as ours: the 1♣ 15-point upgrade test, the
 7-point step-response upgrade (p. 36 gives the principle, not a count).
 Open for P2: the 2♥-response structure after 2♣ (p. 75) and the 1♦ rebids.
+
+## P2a: after 1C-1D (opener's rebids, responder's second call)
+
+`precision-1c-after-1d.bid`, `.test` (Neill pp. 15-29). The notrump rebids are
+`precision-1c-rebids.bid`'s (P1). **Gap closed from P1:** the 1D response now
+sets `forcing=none`; the opening's game force had stayed on, so a weak
+responder's second call could not pass (a pass after 1C-1D-2C was "forcing").
+
+- **Opener, unbalanced** (pp. 16-17, "Majors First, Always"): a four-card or
+  longer major is rebid first, even over a longer minor: 1H, 1S, forcing one
+  round (`forcing=round`). Two majors: the longer, the lower of two fours
+  (quiz: 4-4 bids 1H), the higher of two fives. The jump to 2H/2S is game forcing
+  with five or more; our own threshold is 21 HCP (the book says "a game forcing
+  hand", p. 16). No four-card major: 2C or 2D with six cards or a five-card suit
+  with a four-card minor, not forcing; 3C/3D the same with 21+. The freak
+  4S rebid (p. 16-17) and the 3M "sets the suit" jump are not written.
+- **Kokish** (`precision_1c:kokish`, off by default; the book calls it optional,
+  p. 15): 2H is five or more hearts with a game force or a balanced 25-26; the 2S relay
+  is answered 2NT (balanced) or 3H; 3NT is then 27 and over. With it off, 2H is
+  the natural game force.
+- **Responder after 1M** (pp. 19-21): 1S over 1H with four spades, denying four
+  hearts; 1NT "the double negative" 0-5, no support, no four spades; 2C "good
+  hand, no fit" 6-7; 2D three-card support 5-7, forcing; 2M four or five trumps
+  0-4; 2NT mini-splinter, four trumps and a singleton, 5-7; 3M four trumps,
+  balanced, 5-7. The book's jump shifts (4-6 HCP, a great six-card suit), the
+  double jump shift (a "splinter of splinters") and the opener's 4C/4D splinter
+  answers are not written.
+- **Opener's second call** after the raise (pass), the double negative (second
+  suit, six-card suit, 2NT 22-23, 3m game force), 2C (2D: minimum, artificial,
+  asking for doubleton support or the other major; the doubleton answers are not
+  written), 2D (sign off or invite), 1H-1S (the raise 2S/3S, p. 19). 1NT meaning
+  "1444 likely" (p. 19) is not written.
+- **Responder after opener's minor** (p. 28): pass 0-5, 2M five or more 6-7, 2NT
+  6-7, 3M seven cards.
+- **Thresholds that are ours**: 21 HCP for the game-forcing jump; 5-7 vs 0-4 for the
+  split of responder's second call (the book: "0-4 HCP" for a single raise, 5-7
+  for the mini-splinter); 16-19 / 20-21 for opener's second call.
+- Unmeasured: needs the P1-gap and tripwire runs below. Competitive auctions over
+  1C-1D are P3's.
+
+## P2b: after 1C-1H and the positive responses
+
+`precision-1c-after-1h.bid`, `.test` (Neill pp. 36-45).
+
+- **Opener's rebid after 1H** (p. 36): balanced 1NT 17-19, 2NT 22-24, 3NT 25-27
+  (the `two_nt_opening` ladders, as after 1D; responder then bids the 1NT or
+  2NT system, "systems on"); unbalanced, the primary suit: the longest of five
+  or more, the higher of two fives, the five-card suit before a four-card
+  one. A four-card major is **not** shown first here (the book's 1C-1H-2C with four hearts,
+  p. 42). 4-4-4-1: the jump to 2S, 2NT asks, 3C 3D 3H 3S name the singleton
+  (p. 41). A self-sufficient suit jumps (p. 41); the jump sets the suit and the
+  cue bids follow in the slam layer. Our own: six good cards or seven,
+  21+ HCP (P2: at 19-20 the jump lost 53 error-IMPs over ten SCS boards against a natural
+  rebid, the cue-bid follow-ups being the generic layer).
+- **Responder's second call** (pp. 36-40): the major fit is "flagged" at once, the
+  raise of opener's suit with three cards, setting trumps and keeping the game force
+  (`sets trump=...`), the hand-off to cue bids, Kickback and Serious 3NT; a new suit is
+  responder's own primary suit; 2NT is the waiting bid with no fit and no side
+  suit (p. 40). Minors are raised with four cards (the book raises on three
+  in one example, p. 38; two examples disagree and 2NT is "more descriptive").
+  The 4M super-splinter, jump shifts after 1H (splinters) and the 3-level
+  waiting structure of p. 40 (3C/3D/3H answers) are not written; the generic
+  game-force machinery covers those auctions.
+- **12+ positives** (p. 45): opener raises a natural major of responder's
+  (1S, 2H) with three cards, setting the suit; a minor with four; else the
+  primary suit. The auction "proceeds exactly as over a 1H response". The 2S
+  (4-4-4-1) response's 2NT ask is written for the 1H case only; its answers
+  after a positive are not.
+- Not written: continuations after 1C-1NT (opener's notrump systems on, p. 45),
+  the interaction of Kickback (P0's field), the KK/Rowberg options.
+
+- **Natural game-force development** (`precision-1c-gf.bid`; pp. 36-40): a fallback
+  family at priority -20 to -29, between the conventions' own rules and the
+  game fallbacks of base.bid at -40, wherever we are in a game force, no suit is
+  agreed and they are silent: raise a major with three cards (the suit is then
+  trumps for the slam layer), a new suit of five, a six-card suit again, a
+  four-card major, then notrump. It is on whenever the card plays `precision_1c`,
+  so it also decides game-forcing auctions that do not start 1C (a 2/1 response
+  on the Precision card): the old outcome there was the 3NT or 4M fallback.
+  On the 50-board SCS corpus the auctions after 1C-1H went from 3NT stops to
+  second suits and fit raises; the effect on the 2/1 cards is nil (the switch is
+  the card's).
 
 ## Practice deals (P6, 2026-12-13)
 

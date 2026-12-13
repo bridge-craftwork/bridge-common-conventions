@@ -1,0 +1,72 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Natural development of a game force before a trump suit is agreed (Neill
+# pp. 36-40): the goal is a major fit; "the moment someone knows there is an
+# 8+ card major fit, they raise the major to set the suit as trumps" (p. 37).
+# The rules are fallbacks below every convention's own (priority -20 and
+# lower, above the game fallbacks of base.bid at -40): a suit raised with
+# support, a new suit of five or more, a long suit rebid, a four-card second
+# suit, then notrump. They apply wherever the engine says we are in a game
+# force with no suit agreed and the opponents silent: after 1C-1H and the
+# positives above all, where the one-level strong club has no 2/1-style
+# machinery of its own.
+
+module precision-1c-gf "Precision 1♣: natural game-force development"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-opening
+
+when we.gf, !they.bid, we.trump is none, !game_reached, !asked
+  # The major fit first: three cards raise a five-card major, setting the suit.
+  cheapest(S) "Raise: three or more spades, sets the suit"
+      shows S>=3
+      when  partner.S.min>=5
+      sets  trump=S
+      priority -20
+  cheapest(H) "Raise: three or more hearts, sets the suit"
+      shows H>=3
+      when  partner.H.min>=5
+      sets  trump=H
+      priority -20
+  # Then a new suit of five or more: the longer, the higher of equals.
+  cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
+      when  partner.S.min<=4, shown.S.min<=4
+      priority -23
+  cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
+      when  partner.H.min<=4, shown.H.min<=4
+      priority -23
+  cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
+      when  partner.D.min<=4, shown.D.min<=4
+      priority -23
+  cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
+      when  partner.C.min<=4, shown.C.min<=4
+      priority -23
+  # A fit in a minor of four cards, when no major is in sight.
+  cheapest(D) "Raise: four or more diamonds"  shows D>=4
+      when  partner.D.min>=5, S<=4, H<=4
+      sets  trump=D
+      priority -24
+  cheapest(C) "Raise: four or more clubs"     shows C>=4
+      when  partner.C.min>=5, S<=4, H<=4
+      sets  trump=C
+      priority -24
+  # A long suit again.
+  cheapest(S) "Six or more spades"    shows S>=6   when  shown.S.min>=5
+      priority -25
+  cheapest(H) "Six or more hearts"    shows H>=6   when  shown.H.min>=5
+      priority -25
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  shown.D.min>=5
+      priority -25
+  cheapest(C) "Six or more clubs"     shows C>=6   when  shown.C.min>=5
+      priority -25
+  # A four-card major to show.
+  cheapest(S) "Four or more spades"   shows S>=4
+      when  partner.S.min<=4, shown.S.min<=4
+      priority -27
+  cheapest(H) "Four or more hearts"   shows H>=4
+      when  partner.H.min<=4, shown.H.min<=4
+      priority -27
+  # Nothing else: notrump.
+  cheapest(N) "No fit, no suit to show: notrump"
+      priority -29
