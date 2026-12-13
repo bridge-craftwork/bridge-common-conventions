@@ -1,0 +1,431 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Asking bids after a 12+ positive response to the strong 1C, Dubois's set
+# (precision_1c:asking_bids = beta): Beta (a control count in steps), then
+# TAB (the trump suit again), repeat TAB, CAB (a side suit, answered by
+# control round), repeat CAB, ETA (the 4441 hand's suit). Imprecise Precision
+# builds them on transfer positives; ours are strength-first, so as in
+# precision-1c-asking-lh.bid the asks begin at opener's first rebid over a
+# natural 12+ positive. The TAB answers and the placement rules are
+# precision-1c-asking-lh.bid's (`ab is tab_cab | ab is beta`). Dubois's steps
+# in CAB run opposite to Lambie-Hanson's SCAB: the nearest step shows no
+# control. Design: docs/precision-asking-bids.md; notes:
+# precision-1c-asking.notes.md.
+
+module precision-1c-beta "Precision 1♣: asking bids (Dubois)"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  precision-1c-asking-lh
+  param  ab = bidding_conventions/precision_1c:asking_bids default none
+
+# ── Beta: opener's raise of responder's 12+ suit asks for controls ──────
+
+after 1C:strong_club (P) 1S (P)
+  2S  "Beta: asks for controls in steps"  alert  artificial
+      shows S>=3
+      when  ab is beta, ask_interest(S)
+      sets  trump=S, forcing=game, ask=beta
+      priority 5
+  4S  "Game: no slam interest"  shows S>=3
+      when  ab is beta, !ask_interest(S)
+      sets  trump=S
+      priority 5
+
+after 1C:strong_club (P) 2H (P)
+  3H  "Beta: asks for controls in steps"  alert  artificial
+      shows H>=3
+      when  ab is beta, ask_interest(H)
+      sets  trump=H, forcing=game, ask=beta
+      priority 5
+  4H  "Game: no slam interest"  shows H>=3
+      when  ab is beta, !ask_interest(H)
+      sets  trump=H
+      priority 5
+
+after 1C:strong_club (P) 2C (P)
+  3C  "Beta: asks for controls in steps"  alert  artificial
+      shows C>=4
+      when  ab is beta, ask_interest(C)
+      sets  trump=C, forcing=game, ask=beta
+      priority 5
+  3N  "Game: no slam interest"  shows C>=4
+      when  ab is beta, !ask_interest(C)
+      
+      priority 5
+
+after 1C:strong_club (P) 2D (P)
+  3D  "Beta: asks for controls in steps"  alert  artificial
+      shows D>=4
+      when  ab is beta, ask_interest(D)
+      sets  trump=D, forcing=game, ask=beta
+      priority 5
+  3N  "Game: no slam interest"  shows D>=4
+      when  ab is beta, !ask_interest(D)
+      
+      priority 5
+
+# Beta(3): the first step is up to three controls (ace 2, king 1), then one
+# control more a step.
+when ab is beta, asked beta, rho.last = P
+  step(1)  "Beta: up to three controls"  alert  artificial  shows controls<=3
+  step(2)  "Beta: four controls"         alert  artificial  shows controls=4
+  step(3)  "Beta: five controls"         alert  artificial  shows controls=5
+  step(4)  "Beta: six controls"          alert  artificial  shows controls=6
+  step(5)  "Beta: seven or more controls"  alert  artificial  shows controls>=7
+
+# ── After the Beta answer: TAB, the trump suit again ───────────────────
+
+when ab is beta, answered beta, rho.last = P, we.trump is S
+  cheapest(S)  "TAB: asks for the ♠ honours"  alert  artificial
+      when  ask_interest(S), under_game(S)
+      sets  ask=tab(S)
+      priority 20
+
+when ab is beta, answered beta, rho.last = P, we.trump is H
+  cheapest(H)  "TAB: asks for the ♥ honours"  alert  artificial
+      when  ask_interest(H), under_game(H)
+      sets  ask=tab(H)
+      priority 20
+
+when ab is beta, answered beta, rho.last = P, we.trump is D
+  cheapest(D)  "TAB: asks for the ♦ honours"  alert  artificial
+      when  ask_interest(D), under_game(D)
+      sets  ask=tab(D)
+      priority 20
+
+when ab is beta, answered beta, rho.last = P, we.trump is C
+  cheapest(C)  "TAB: asks for the ♣ honours"  alert  artificial
+      when  ask_interest(C), under_game(C)
+      sets  ask=tab(C)
+      priority 20
+
+# ── Repeat TAB: the trump suit again, at once ──────────────────────────
+# After none or three of the top honours the answer counts length (7+, 6,
+# 5); after one it names which (A, K, Q); after two which pair (AK, AQ, KQ).
+# The answerer knows what he showed from his own hand.
+when ab is beta, asked tab_re(t), rho.last = P
+  step(1)  "Repeat TAB: seven or more {t}"  alert  artificial  shows quality(t)=0 | quality(t)=3, t>=7
+  step(2)  "Repeat TAB: six {t}"            alert  artificial  shows quality(t)=0 | quality(t)=3, t=6
+  step(3)  "Repeat TAB: five {t}"           alert  artificial  shows quality(t)=0 | quality(t)=3, t<=5
+  step(1)  "Repeat TAB: the ace"            alert  artificial  shows quality(t)=1, has(A,t)
+  step(2)  "Repeat TAB: the king"           alert  artificial  shows quality(t)=1, has(K,t)
+  step(3)  "Repeat TAB: the queen"          alert  artificial  shows quality(t)=1, has(Q,t)
+  step(1)  "Repeat TAB: A K"                alert  artificial  shows quality(t)=2, has(A,t), has(K,t)
+  step(2)  "Repeat TAB: A Q"                alert  artificial  shows quality(t)=2, has(A,t), has(Q,t)
+  step(3)  "Repeat TAB: K Q"                alert  artificial  shows quality(t)=2, has(K,t), has(Q,t)
+
+
+when ab is beta, answered tab(t), rho.last = P, we.trump is S
+  cheapest(S)  "Repeat TAB: which honours"  alert  artificial
+      when  grand_interest(S), we.quality(S) <= 2
+      sets  ask=tab_re(S)
+      priority 23
+
+when ab is beta, answered tab(t), rho.last = P, we.trump is H
+  cheapest(H)  "Repeat TAB: which honours"  alert  artificial
+      when  grand_interest(H), we.quality(H) <= 2
+      sets  ask=tab_re(H)
+      priority 23
+
+when ab is beta, answered tab(t), rho.last = P, we.trump is D
+  cheapest(D)  "Repeat TAB: which honours"  alert  artificial
+      when  grand_interest(D), we.quality(D) <= 2
+      sets  ask=tab_re(D)
+      priority 23
+
+when ab is beta, answered tab(t), rho.last = P, we.trump is C
+  cheapest(C)  "Repeat TAB: which honours"  alert  artificial
+      when  grand_interest(C), we.quality(C) <= 2
+      sets  ask=tab_re(C)
+      priority 23
+
+# ── CAB: a side suit asks for its control round ────────────────────────
+# Opener bids the suit he asks about; the answer is the round of the control
+# held, nearest step the least: none, third round (queen or doubleton), second
+# (king or singleton), first (ace or void), and A with K or Q. Nearest suit
+# first in the order of the cheapest.
+
+when ab is beta, answered, rho.last = P, we.trump is S, !above_game
+  cheapest(H)  "CAB: asks about ♥"  alert  artificial
+      when  ask_interest(S), sc_open(H)
+      sets  ask=cab(H)
+      priority 20
+  cheapest(C)  "CAB: asks about ♣"  alert  artificial
+      when  ask_interest(S), sc_open(C)
+      sets  ask=cab(C)
+      priority 19
+  cheapest(D)  "CAB: asks about ♦"  alert  artificial
+      when  ask_interest(S), sc_open(D)
+      sets  ask=cab(D)
+      priority 18
+
+when ab is beta, answered, rho.last = P, we.trump is H, !above_game
+  cheapest(S)  "CAB: asks about ♠"  alert  artificial
+      when  ask_interest(H), sc_open(S)
+      sets  ask=cab(S)
+      priority 20
+  cheapest(C)  "CAB: asks about ♣"  alert  artificial
+      when  ask_interest(H), sc_open(C)
+      sets  ask=cab(C)
+      priority 19
+  cheapest(D)  "CAB: asks about ♦"  alert  artificial
+      when  ask_interest(H), sc_open(D)
+      sets  ask=cab(D)
+      priority 18
+
+when ab is beta, answered, rho.last = P, we.trump is D, !above_game
+  cheapest(H)  "CAB: asks about ♥"  alert  artificial
+      when  ask_interest(D), sc_open(H)
+      sets  ask=cab(H)
+      priority 20
+  cheapest(S)  "CAB: asks about ♠"  alert  artificial
+      when  ask_interest(D), sc_open(S)
+      sets  ask=cab(S)
+      priority 19
+  cheapest(C)  "CAB: asks about ♣"  alert  artificial
+      when  ask_interest(D), sc_open(C)
+      sets  ask=cab(C)
+      priority 18
+
+when ab is beta, answered, rho.last = P, we.trump is C, !above_game
+  cheapest(H)  "CAB: asks about ♥"  alert  artificial
+      when  ask_interest(C), sc_open(H)
+      sets  ask=cab(H)
+      priority 20
+  cheapest(S)  "CAB: asks about ♠"  alert  artificial
+      when  ask_interest(C), sc_open(S)
+      sets  ask=cab(S)
+      priority 19
+  cheapest(D)  "CAB: asks about ♦"  alert  artificial
+      when  ask_interest(C), sc_open(D)
+      sets  ask=cab(D)
+      priority 18
+
+# CAB answers, Dubois's order. At the five level (partner.last >= 5C) they
+# compress to three: neither control, second, first.
+when ab is beta, asked cab(x), rho.last = P, partner.last < 5C
+  step(1)  "CAB: no control in {x}"                 alert  artificial  shows !has(A,x), !has(K,x), !has(Q,x), x>=3
+  step(2)  "CAB: third-round control in {x}"        alert  artificial  shows !has(A,x), !has(K,x), x>=2, has(Q,x) | x=2
+  step(3)  "CAB: second-round control in {x}"       alert  artificial  shows !has(A,x), x>=1, has(K,x) | x=1
+  step(4)  "CAB: first-round control in {x}"        alert  artificial  shows (has(A,x), !has(K,x), !has(Q,x)) | x=0
+  step(5)  "CAB: the ace and the king or queen of {x}"  alert  artificial  shows has(A,x), has(K,x) | has(Q,x)
+when ab is beta, asked cab(x), rho.last = P, partner.last >= 5C
+  step(1)  "CAB five level: no first or second-round control in {x}"  alert  artificial  shows !has(A,x), !has(K,x), x>=2
+  step(2)  "CAB five level: second-round control in {x}"  alert  artificial  shows !has(A,x), x>=1, has(K,x) | x=1
+  step(3)  "CAB five level: first-round control in {x}"   alert  artificial  shows has(A,x) | x=0
+
+# Repeat CAB: the same suit again. Step 1 says the control was length, step 2
+# the honour, step 3 the honour and the one below.
+when ab is beta, asked cab_re(x), rho.last = P
+  step(1)  "Repeat CAB: length, no honour"  alert  artificial  shows x=0 | (x=1, !has(A,x)) | (x=2, !has(A,x), !has(K,x), !has(Q,x))
+  step(2)  "Repeat CAB: the honour"         alert  artificial  shows (has(A,x), !has(K,x), x>=1) | (!has(A,x), has(K,x), !has(Q,x), x>=2) | (!has(A,x), !has(K,x), has(Q,x))
+  step(3)  "Repeat CAB: the honour and the next one down"  alert  artificial  shows (has(A,x), has(K,x)) | (!has(A,x), has(K,x), has(Q,x))
+
+
+when ab is beta, answered cab(x), rho.last = P, we.trump is S, !above_game
+  cheapest(H)  "Repeat CAB: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=cab_re(H)
+      priority 23
+  cheapest(C)  "Repeat CAB: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=cab_re(C)
+      priority 23
+  cheapest(D)  "Repeat CAB: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=cab_re(D)
+      priority 23
+
+when ab is beta, answered cab(x), rho.last = P, we.trump is H, !above_game
+  cheapest(S)  "Repeat CAB: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=cab_re(S)
+      priority 23
+  cheapest(C)  "Repeat CAB: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=cab_re(C)
+      priority 23
+  cheapest(D)  "Repeat CAB: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=cab_re(D)
+      priority 23
+
+when ab is beta, answered cab(x), rho.last = P, we.trump is D, !above_game
+  cheapest(H)  "Repeat CAB: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=cab_re(H)
+      priority 23
+  cheapest(S)  "Repeat CAB: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=cab_re(S)
+      priority 23
+  cheapest(C)  "Repeat CAB: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=cab_re(C)
+      priority 23
+
+when ab is beta, answered cab(x), rho.last = P, we.trump is C, !above_game
+  cheapest(H)  "Repeat CAB: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=cab_re(H)
+      priority 23
+  cheapest(S)  "Repeat CAB: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=cab_re(S)
+      priority 23
+  cheapest(D)  "Repeat CAB: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=cab_re(D)
+      priority 23
+
+# ── ETA: the 4441 hand's trump suit ────────────────────────────────────
+# After the singleton (precision-1c-asking-lh.bid) opener bids a four-card
+# suit of his own, the trump suit, as an ask. Dubois's steps count the top
+# honours and the jack; the jack is not tracked, so the steps with it are
+# not used: none, one, two, three of the top three (steps 1, 2, 4, 6).
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
+  cheapest(S)  "ETA: ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is beta, ask_interest(S)
+      sets  trump=S, forcing=game, ask=eta(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is beta, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(H)  "ETA: ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is beta, ask_interest(H)
+      sets  trump=H, forcing=game, ask=eta(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is beta, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(D)  "ETA: ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is beta, ask_interest(D)
+      sets  trump=D, forcing=game, ask=eta(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is beta, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
+  cheapest(S)  "ETA: ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is beta, ask_interest(S)
+      sets  trump=S, forcing=game, ask=eta(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is beta, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(H)  "ETA: ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is beta, ask_interest(H)
+      sets  trump=H, forcing=game, ask=eta(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is beta, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(C)  "ETA: ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is beta, ask_interest(C)
+      sets  trump=C, forcing=game, ask=eta(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is beta, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
+  cheapest(S)  "ETA: ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is beta, ask_interest(S)
+      sets  trump=S, forcing=game, ask=eta(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is beta, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(D)  "ETA: ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is beta, ask_interest(D)
+      sets  trump=D, forcing=game, ask=eta(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is beta, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+  cheapest(C)  "ETA: ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is beta, ask_interest(C)
+      sets  trump=C, forcing=game, ask=eta(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is beta, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3S (P)
+  cheapest(H)  "ETA: ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is beta, ask_interest(H)
+      sets  trump=H, forcing=game, ask=eta(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is beta, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(D)  "ETA: ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is beta, ask_interest(D)
+      sets  trump=D, forcing=game, ask=eta(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is beta, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+  cheapest(C)  "ETA: ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is beta, ask_interest(C)
+      sets  trump=C, forcing=game, ask=eta(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is beta, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+when ab is beta, asked eta(t), rho.last = P
+  step(1)  "ETA: no top honour in {t}"   alert  artificial  shows quality(t)=0
+  step(2)  "ETA: one top honour in {t}"  alert  artificial  shows quality(t)=1
+  step(4)  "ETA: two top honours in {t}" alert  artificial  shows quality(t)=2
+  step(6)  "ETA: A K Q of {t}"           alert  artificial  shows quality(t)=3

@@ -90,43 +90,21 @@ options = ["smp", "pass_double", "transfer"]
 default = "smp"
 level = 8
 
-# Slam method after a positive response. Each asking bid is its own switch;
-# a card may play Lambie-Hanson's set (TAB, TAB4, SAB, SCAB, CAB) or
-# Dubois's (Beta, TAB, CAB). All off: natural cue bids and Blackwood.
-[treatments.tab]
-kind = "bool"
-label = "TAB (trump asking bid)"
-desc = "After a positive response shows or implies a suit, a bid that asks about the trump suit"
-level = 9
-
-[treatments.tab4]
-kind = "bool"
-label = "TAB4 (trump ask at the four level)"
-desc = "The trump asking bid when the agreed suit is a major and the ask would pass 3NT"
-level = 9
-
-[treatments.sab]
-kind = "bool"
-label = "SAB (side-suit asking bid)"
-desc = "A bid that asks about the quality of a side suit"
-level = 9
-
-[treatments.scab]
-kind = "bool"
-label = "SCAB (side-suit control asking bid)"
-desc = "A bid that asks which controls a side suit holds"
-level = 9
-
-[treatments.cab]
-kind = "bool"
-label = "CAB (control asking bid)"
-desc = "A bid that asks for the controls held, answered by steps"
-level = 9
-
-[treatments.beta]
-kind = "bool"
-label = "Beta (control steps)"
-desc = "After a positive response, the steps above the opener's rebid show controls in order, before any trump ask"
+# Slam method after a 12+ positive response. none: SMP's own (no asking bids;
+# natural and control bidding, Kickback). tab_cab: Lambie-Hanson and Slusky's
+# set (TAB, TAB4, SAB, SCAB with its re-ask, CAB). beta: Dubois's (Beta control
+# steps, TAB and repeat TAB, CAB with its re-ask, ETA). One field because the
+# answers interlock (reserved bids, the order of the steps); the six switches
+# it replaces had no combination worth a card. Under tab_cab or beta, opener's
+# raise of responder's suit below game is the ask, whatever his strength.
+# Design: docs/precision-asking-bids.md in rusty-bidding-bot; notes in
+# precision-1c-asking.notes.md.
+[treatments.asking_bids]
+kind = "enum"
+label = "Asking bids after a 12+ positive"
+desc = "none: SMP's natural and control bidding; tab_cab: Lambie-Hanson's TAB, SAB, SCAB and CAB; beta: Dubois's Beta, TAB, CAB and ETA"
+options = ["none", "tab_cab", "beta"]
+default = "none"
 level = 9
 
 # Where balanced 20-21 goes. smp: 2NT 20-21, may hold a five-card suit

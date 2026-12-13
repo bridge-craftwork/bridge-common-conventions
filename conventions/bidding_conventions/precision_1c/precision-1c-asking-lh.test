@@ -1,0 +1,94 @@
+# Asking bids after a 12+ positive, the Lambie-Hanson set (asking_bids = tab_cab;
+# Precision Notes section 12; the design is rusty-bidding-bot's
+# docs/precision-asking-bids.md). Hands are our own. Opener is North (the
+# dealer) and every auction is uncontested unless a case says so.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:asking_bids=tab_cab general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# TAB: the trigger (opener raises responder's suit and asks) and its six answers; placement after an answer
+N KJ4.AK5.AKQ5.AQ4     | 1C P 1S P | 2S | spades: slam interest, 2S asks (TAB)
+N J76.QJ4.JT5.AKQ2     | 1C P 1S P | 4S | no slam interest: game
+N AQ4.KJ5.AQ82.A76     | 1C P 2H P | 3H | hearts: TAB at the three level
+N AQ4.K5.AQ82.AJ76     | 1C P 2C P | 3C | clubs: TAB
+N J76.QJ4.AK2.JT52     | 1C P 2C P | 3NT | clubs, no slam interest: 3NT
+N AQ4.K5.AQ82.AJ76     | 1C P 2D P | 3D | diamonds: TAB
+N J76.QJ4.QT52.AK2     | 1C P 2D P | 3NT | diamonds, no slam interest: 3NT
+N J76.QJ4.JT5.AKQ2     | 1C P 2H P | 4H | hearts, no interest: game
+S J8765.A32.QJ.KJ2     | 1C P 1S P 2S P | 2NT | TAB step 1: no top honour
+S K8765.AJ2.QJ.J32     | 1C P 1S P 2S P | 3C | step 2: one honour, five spades
+S KQ765.A32.QJ.J32     | 1C P 1S P 2S P | 3D | step 3: two honours, five spades
+S K87654.AJ.QJ.J32     | 1C P 1S P 2S P | 3H | step 4: one honour, six spades
+S KQ8765.A3.QJ.J32     | 1C P 1S P 2S P | 3S | step 5: two honours, six spades
+S AKQ65.J32.QJ.J32     | 1C P 1S P 2S P | 3NT | step 6: A K Q
+S 86.J8765.AQ4.KJ2     | 1C P 2H P 3H P | 3S | hearts TAB step 1
+S 86.AKQ65.QJ4.J32     | 1C P 2H P 3H P | 4S | hearts TAB step 6
+S J8.86.KQ765.AQ43     | 1C P 2D P 3D P | 3NT | diamonds TAB step 3: two honours, five diamonds
+N KJ4.AK5.AKQ5.AQ4     | 1C P 1S P 2S P 3D P | 7S | grand: all first-round controls, K J of spades and a partner with two top honours
+N KJ4.AK5.AKQ5.AQ4     | 1C P 1S P 2S P 3C P | 6S | one top honour missing: stop in six
+N KJ4.AK5.AKQ5.AQ4     | 1C P 1S P 2S P 2N P | 6S | no honour: six
+
+# SAB (a new suit asks), CAB over 1NT
+N A7.AKQJ5.K4.KQ72     | 1C P 1S P | 2H | SAB: a five-card heart suit that asks
+N AK.5.AQJ752.KQ72     | 1C P 1S P | 2D | SAB in diamonds
+S KQJ76.32.AQ4.J72     | 1C P 1S P 2H P | 2S | SAB step 1: no support, up to three controls
+S AKJ76.32.AQ4.J72     | 1C P 1S P 2H P | 2NT | SAB step 2: no support, four or more controls
+S KQJ76.Q32.Q4.A72     | 1C P 1S P 2H P | 3C | SAB step 3: support, up to three controls
+S AKQ76.J32.AQ4.72     | 1C P 1S P 2H P | 3D | SAB step 4: support, four or more controls
+N AKQ.KQ4.AKJ5.Q94     | 1C P 1N P | 2NT | CAB: slam interest over 1NT
+N KQ4.A52.K54.QJ92     | 1C P 1N P | 3NT | no slam interest: game in notrump
+S KJ4.Q84.QJ54.K92     | 1C P 1N P 2N P | 3C | CAB step 1: up to two controls
+S AQ4.Q84.QJ54.K92     | 1C P 1N P 2N P | 3D | CAB step 2: three or four controls
+S AQ4.K84.QJ54.A92     | 1C P 1N P 2N P | 3H | CAB step 3: five or six controls
+S AK4.KQ4.AJ54.K92     | 1C P 1N P 2N P | 3S | CAB step 4: seven or more controls
+N AK5.KQ4.AJ54.KQ2     | 1C P 1N P 2N P 3C P | 3NT | seven controls and up to two: game
+N AK5.KQ4.AJ54.KQ2     | 1C P 1N P 2N P 3D P | 6NT | seven and three or four: small slam
+N AK5.KQ4.AJ54.KQ2     | 1C P 1N P 2N P 3H P | 7NT | seven and five or six: grand
+
+# SCAB: the ask in each trump suit with its reserved bids, its answers, re-ask
+N AKJ.Q54.AK54.Q94     | 1C P 1S P 2S P 2N P | 3C | SCAB: hearts are the first suit asked (spades trump)
+N AKJ.KQ4.A854.Q94     | 1C P 1S P 2S P 2N P | 3D | hearts covered: the second ask is clubs
+N AKJ.KQ4.Q854.A94     | 1C P 1S P 2S P 2N P | 3H | hearts and clubs covered: diamonds, the third step
+S KJ876.A32.QJ.KJ2     | 1C P 1S P 2S P 2N P 3C P | 3D | SCAB step 1: first-round control (the ace)
+S KJ876.K32.QJ.AJ2     | 1C P 1S P 2S P 2N P 3C P | 3H | SCAB step 2: second-round control (the king)
+S KJ876.Q32.AJ.KJ2     | 1C P 1S P 2S P 2N P 3C P | 3S | SCAB step 3: third-round control (the queen)
+S KJ876.32.AQJ.KQ2     | 1C P 1S P 2S P 2N P 3C P | 3S | SCAB step 3: a doubleton is third round
+S KJ876.J32.AQ.KQ2     | 1C P 1S P 2S P 2N P 3C P | 3NT | SCAB step 4: no control
+S KJ8765.3.AQ.KQJ2     | 1C P 1S P 2S P 2N P 3C P | 3H | SCAB: a singleton is second round
+S KJ8765..AQ4.KQJ2     | 1C P 1S P 2S P 2N P 3C P | 3D | SCAB: a void is first round
+N AKJ.Q54.AK54.Q94     | 1C P 1S P 2S P 2N P 3C P 3D P | 3S | first-round heart control found: the next ask is clubs
+N AKJ.Q54.AK54.Q94     | 1C P 1S P 2S P 2N P 3C P 3NT P | 4S | no heart control: slam is off, game
+N AKJ.KQ4.A854.Q94     | 1C P 1S P 2S P 2N P 3D P 3H P | 3NT | first-round club control found, every side suit covered, grand interest: the same suit again
+N AKJ.KQ4.A854.Q94     | 1C P 1S P 2S P 2N P 3D P 4C P | 4S | no club control: game
+N AKJ.Q54.AK54.KQ4     | 1C P 1S P 2S P 2N P 3C P 3D P | 3H | grand interest: the same suit again (re-ask)
+S KJ8765..AQ4.KQJ2     | 1C P 1S P 2S P 2N P 3C P 3D P 3H P | 3S | re-ask step 1: it was length (a void)
+S KJ876.A32.QJ.KJ2     | 1C P 1S P 2S P 2N P 3C P 3D P 3H P | 3NT | re-ask step 2: the honour (the ace)
+S KJ876.AK2.QJ.J32     | 1C P 1S P 2S P 2N P 3C P 3D P 3H P | 4C | re-ask step 3: the honour and the next one down
+S KJ876.AKQ.J4.J32     | 1C P 1S P 2S P 2N P 3C P 3D P 3H P | 4D | re-ask step 4: A K Q
+N AQ4.KJ5.52.AKQ72     | 1C P 2H P 3H P 3N P | 4NT | hearts trump: diamonds, the third step, over 4H and 4S
+N Q52.AK5.AQ54.KJ2     | 1C P 2D P 3D P 3H P | 4C | diamonds trump: spades, the second step, over 3NT
+N AK5.AKQ.Q52.Q852     | 1C P 2C P 3C P 3S P | 4S | clubs trump: diamonds, the third step, over 3NT and 4D
+
+# 1C-2S, the 4441: the singleton ask and TAB4
+N AKJ5.AK5.AQ52.K4     | 1C P 2S P | 2NT | opener asks for the singleton
+S KQ75.AJ43.Q982.4     | 1C P 2S P 2N P | 3C | singleton club
+S KQ75.AJ43.4.Q982     | 1C P 2S P 2N P | 3D | singleton diamond
+S KQ75.4.AJ43.Q982     | 1C P 2S P 2N P | 3H | singleton heart
+S 4.KQ75.AJ43.Q982     | 1C P 2S P 2N P | 3S | singleton spade
+N AKJ5.AK5.AQ52.K4     | 1C P 2S P 2N P 3H P | 3S | TAB4: a four-card suit of mine is trump and asks
+N AKJ5.AK5.AQ52.K4     | 1C P 2S P 2N P 3C P | 3S | TAB4 after the club singleton
+N AKJ5.K5.AQ52.AK4     | 1C P 2S P 2N P 3S P | 4D | TAB4 after the spade singleton: diamonds, cheapest
+S J875.4.AQ43.K982     | 1C P 2S P 2N P 3H P 3S P | 3NT | TAB4 step 1: no top honour
+S Q875.4.AQ43.K982     | 1C P 2S P 2N P 3H P 3S P | 4C | TAB4 step 2: one top honour
+S KQ75.4.AJ43.K982     | 1C P 2S P 2N P 3H P 3S P | 4D | TAB4 step 3: two top honours
+S AKQ5.4.J843.K982     | 1C P 2S P 2N P 3H P 3S P | 4H | TAB4 step 4: A K Q
+
+# Interference: the asks are off
+S J8765.A32.QJ.KJ2     | 1C P 1S P 2S 3D | 4S | an ask over interference is off: no step answer, natural
+N KJ4.AK5.AKQ5.AQ4     | 1C P 1S 2H | 4S | over an overcall there is no ask: natural
+
+# asking_bids = none: the same raise is not an ask.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:asking_bids=none general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+S J8765.A32.QJ.KJ2     | 1C P 1S P 2S P | 3C | asking_bids = none: 2S is a plain raise, not an ask; no step answer
