@@ -101,8 +101,8 @@ define r_nofit = M<=2
 after 1C:strong_club (P) 1D (P) 1M (P)
   2M  "Raise: four or five trumps, 0-4 HCP, not forcing"
       shows M>=4, hcp<=4
-  3M  "Invitational raise: four trumps, balanced, 5-7 HCP"
-      shows M=4, balanced, hcp=5..7
+  3M  "Invitational raise: four or more trumps, balanced, 5-7 HCP"
+      shows M>=4, balanced, hcp=5..7
   2N  "Mini-splinter: four or more trumps, a singleton or void, 5-7 HCP"  alert
       shows M>=4, hcp=5..7, !balanced, shortest<=1
       artificial
@@ -115,6 +115,13 @@ after 1C:strong_club (P) 1D (P) 1M (P)
       shows hcp<=5, M<=3
       when  M is S | S<=3
       priority -1
+  # The remaining hands (four or more trumps and 5-7 without a singleton or a
+  # balanced hand, or 6-7 with a four-card major of their own): the cheapest
+  # honest call, the raise.
+  2M  "Raise: four or more trumps, 5-7 HCP"  shows M>=4, hcp<=7
+      priority -3
+  1N  "No better call, 0-7 HCP"  shows hcp<=7
+      priority -4
   2C  "6-7 HCP, no fit: forcing"  alert
       shows hcp=6..7, M<=2
       when  M is S | S<=3
@@ -176,6 +183,8 @@ after 1C:strong_club (P) 1D (P) 1M (P) 2M (P)
 after 1C:strong_club (P) 1D (P) 1M (P) 1N (P)
   P   "Four-card suit, typically 4-4-1-4: pass"   shows M=4, !balanced
       priority -2
+  P   "Nothing more to say: pass"
+      priority -6
   2M  "Six or more cards"                         shows M>=6
   2C  "Four or more clubs, not forcing"           shows C>=4, M<=5
   2D  "Four or more diamonds, not forcing"        shows D>=4, M<=5
