@@ -840,6 +840,54 @@ length count gets wrong: a suit like 65432 may not earn its length
 points, and 9s and 8s together with higher cards may be worth something.
 (Not ruled: the 8-point vulnerable 2NT invitation is unchanged meanwhile.)
 
+## Vulnerable IMPs: the invitation floor follows game (Rick, 2026-12-13)
+
+**Decided (Rick, 2026-12-13):** `valuation.invite_points.imps_vul` = 23,
+game minus one (was 25). With game at 24 vulnerable at IMPs and the
+invitation floor left at 25 (the 2026-12-06 entry above), the `invite`
+strength band (`invite - p.hi ..= game - 1 - p.lo`) was empty opposite any
+partner whose likely range spans less than two points, so no hand could
+invite there. Matchpoints and not vulnerable stay 25/25. The change also
+moves the notrump rebid counts of responder-rebids.bid, which read
+`invite_points`: vulnerable at IMPs, 1x-1y-1NT is a signoff to 20, an
+invitation 21-23, game from 24 (was signoff to 22, the single count 23 an
+invitation, game from 24).
+
+**Targeted test** (Rick's rule: ~2,000 selected deals, paired arms, no
+big run): 2,100 Pavlicek deals chosen with `rbb select` for the invite
+zone, North dealer, NS vulnerable, IMPs, 21GF-DEFAULT against 21GF-GIB,
+three groups of 700: (g1) 15-17 balanced opposite 7-10, combined 22-26;
+(g2) a 5-card major opposite 3+ in it, 12-17 against 7-11, combined 21-26;
+(g3) balanced 12-14 without a major opposite 9-12, combined 22-26. Base
+`--rules-at origin/bottom-review`, variant this branch, one binary (rbb
+0.24.0), `compare --par-all`; scored with `errors_diff.py` (actor = the
+side that made the first differing call). 145 boards changed (7%).
+
+| yardstick | IMPs | halves (even / odd) |
+|---|---|---|
+| **VERDICT**: actor contract errors, p default | -29.9 | +33.4 / -63.3, differ |
+| same, p natural | -30.4 | +33.0 / -63.4, differ |
+| same, taken as doubled (p = 1, the old verdict) | -257 | -51 / -206, agree |
+| DD IMPs to the actor | -64 | +39 / -103, differ |
+| distance from par | +14 | +25 / -11, differ |
+
+By group (p default): g1 +5.1 (20 boards), g2 +19.0 (73), g3 -54.0 (52).
+By first call: the opener's 3M try after 1M-2M (35 boards in g2) +20.5, 7
+in g3 -15.2; the 2NT invitation after 1x-1y-1NT (g3, 29 boards) -38.5; 1NT-(2C)-X
+(4 boards) -17.2. `bid test`: 4,403 of 4,403 pass, no `.test` expectation
+changed (no case sets vulnerability and scoring).
+
+**Read:** not a clear loss and not a gain: the verdict is mixed (halves
+differ, the sign splits across yardsticks), a loss under the old p = 1
+yardstick that both halves share, driven by the g3 invitations after the
+1NT rebid and the 1M-2M-3M tries that went to 4M and failed. The worst
+boards: 685 (1NT-(2C): X, then 4SX for -12), 384 and 443 (1NT-2H-2S
+auctions that stop in 3S instead of 4S, -10 each), 1405 (1D-1H-2H-3H
+passed out, -10). Open for Rick: the 1NT-(2C) double is a side effect, not
+the target; whether the g3 invitations want a higher point count than the
+floor shift gives them is a judgment question for the live sims. The
+change is made as Rick ruled; measured, not adopted by the adoption rule.
+
 ## The BBA treatment in tuning (2026-12-08)
 
 `style is bba` is gone from one-nt.bid. Responder's notrump calls read
@@ -1085,3 +1133,10 @@ Open questions for Rick:
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - **Rick, 2026-12-07**: keep total points for the game bands, short term; simulation and a Phase C valuation primitive to settle it (relayed by the measurement session).
 - **Rick, 2026-12-06**: game at 24 vulnerable at IMPs (quoted in "Game at 24 vulnerable at IMPs"); measured in rusty-bidding-bot docs/reviews/2026-12-06-game-thresholds-ab.md (100k random deals at IMPs, the BEN check, real-play rescoring).
+- **Vulnerable IMPs invitation floor (2026-12-13):** Rick's go, 2026-12-13
+  (invite = game - 1 = 23); the targeted test is in the run directory
+  bcc-worktrees/invite-vul-runs (`sel/all.pbn`, base.json, var.json),
+  `rbb select` with the three conditions above and `errors_diff.py`;
+  internal Pavlicek deals, never committed. Differs from the 2026-12-06
+  ruling, which left `invite_points` at 25 (rusty-bidding-bot
+  docs/BIDDING-MODEL.md 3.18).

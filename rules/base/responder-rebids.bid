@@ -82,7 +82,7 @@ module responder-rebids "Responder's second call"
 # opposite 12-14 weak 10 or less, invitational 11-12, game 13+; opposite
 # the weak-notrump card's 1NT, a good 14 to 17 (rebids.bid, Rick
 # 2026-11-07), 8 or less, 9-10, 11+.
-# (25 is `game_points` and `invite_points`: tuning valuation.*_points.*.)
+# (25 is `game_points` and `invite_points`, except vulnerable at IMPs: game 24, invite 23; tuning valuation.*_points.*.)
 define nt_rebid_signoff = points + partner.hcp.min <= invite_points - 3
 define nt_rebid_invite = points + partner.hcp.min >= invite_points - 2, points + partner.hcp.min <= game_points - 1
 define nt_rebid_game = points + partner.hcp.min >= game_points
