@@ -1,0 +1,53 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# Interference over 1C (Neill pp. 46-54, 137-139, 147-149). Hands are our own.
+# ── responder over their double
+S 876.J54.Q9753.T4      | 1C X | P | 0-5 HCP
+S 98.KJ7.QT843.T92       | 1C X | XX | 6-7 HCP, any shape
+S AQJ84.K93.J52.74      | 1C X | 1S | 8+ HCP, five spades: game forcing
+S K73.QT4.J85.A952       | 1C X | 1NT | 8+ balanced, game forcing
+S 3.QJT8.QJ8.AT986       | 1C X | 2C | 8+ HCP, five clubs: game forcing
+S 65.94.KQT9854.J4       | 1C X | 2D | jump shift: seven good diamonds, 6 HCP
+# ── responder over a one-level overcall
+S 986.J54.Q9753.T4      | 1C 1H | P | 0-5 HCP
+S AQ982.94.J85.T52       | 1C 1H | X | 6-7 HCP, any shape
+S KQ3.642.QJ5.K952       | 1C 1H | 2H | balanced game force with no heart stopper: cue bid
+S KQ3.QJ5.QJ5.K952       | 1C 1H | 1NT | balanced game force with a heart stopper
+S AKJ873.5.874.J52       | 1C 1H | 1S | 8+ HCP, five spades: game forcing
+S K72.5.AQ75.J8765       | 1C 1H | 3H | three-suited, short in their suit: game force
+S 8.94.KQJ9854.832       | 1C 1H | 3D | seven diamonds, 5-7 HCP: jump shift
+S 98.Q43.KJ6.T9872       | 1C 1S | X | 6 HCP, no spade stopper: semipositive double
+# ── the trap pass
+S 64.KQJ98.763.T82      | 1C 1H | P | five good hearts, 6+ HCP: trap, opener will reopen
+# ── responder over a two-level overcall
+S KJ73.642.QJ5.K52       | 1C 2D | 2NT | game force, balanced, a diamond stopper
+S Q54.A65.J92.K986       | 1C 2D | X | balanced game force with no diamond stopper: double
+S AQ982.54.J85.952       | 1C 2D | X | 6-7 HCP: semipositive double
+S AKJ73.62.QJ5.K52       | 1C 2H | 2S | five spades, 8+: game forcing
+# ── responder over a three-level overcall
+S KJ73.642.QJ5.K52       | 1C 3H | X | game values, no primary suit: double
+S AKJ73.62.QJ5.K52       | 1C 3H | 3S | five spades, 8+: game forcing
+S KJ73.A42.Q5.K952       | 1C 3H | 3NT | a heart stopper
+S 8763.642.J5.K952       | 1C 3H | P | 0-6 HCP
+# ── opener after the semipositive double
+N KJ7.KQ3.A5.AKJ98       | 1C 1S X P | 2NT | balanced 19+ with a spade stopper: game forcing
+N AK4.QJ.AQ5.AKJ98       | 1C 1H X P | 2C | five clubs: forcing one round
+N A4.K3.AQJ985.Q32       | 1C 1H X P | 2D | six diamonds, 16 HCP: forcing one round
+N A4.K3.AKQ985.AQ3       | 1C 1H X P | 3D | a good six-card suit and 22 HCP: game forcing
+N AK984.A3.KQ.A432       | 1C 1H X P | 1S | five spades, forcing one round
+N AKQ3.4.KQ76.A965       | 1C 1H X P | 1S | four spades, no five-card suit: forcing one round
+N AK3.52.KQ65.AKJ4       | 1C 1H X P | 2H | general game force: no five-card suit, no heart stopper
+N AKQJ75.AKJ.K2.A2       | 1C 1H X P | 2S | game forcing, a good six-card suit
+N Q4.AK3.AKJ5.AKJ8       | 1C 1H X P | 2NT | 19+ balanced with a stopper
+N A32.KQJ54.K5.AQ3       | 1C 1H X P | P | penalty pass: a heart stack
+# ── responder's second call after the double
+S Q987.642.J62.A82       | 1C 1H X P 1S P | 2S | three or more spades, 6-7: raise
+S Q8.K72.J862.9872       | 1C 1H X P 1S P | 1NT | stopper in their suit, no fit, 6-7
+S Q987.642.J62.A98      | 1C 2H X P 2S P | 4S | four spades, 6-7: game over a two-level overcall
+# ── opener over the redouble, and the reopening
+N AKJ53.5.K65.AKQ8       | 1C X XX P | 1S | five spades: forcing one round
+N AK3.54.KQJ5.AKQ8       | 1C 1H P P | X | takeout double protects the trap pass
+N AK3.KJ6.A54.AKQ8       | 1C 1H P P | 1NT | balanced 17-19, a stopper

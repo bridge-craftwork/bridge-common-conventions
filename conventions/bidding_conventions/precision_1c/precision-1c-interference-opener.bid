@@ -1,0 +1,218 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Opener's calls over their interference to 1C (precision_1c:vs_interference
+# = smp), and after interference over the 1D response. Standard Modern
+# Precision, Neill, Part 1 "Handling interference over 1C" (pp. 29-34 for 1D
+# then fourth-seat interference, pp. 46-54), Part 2 "Continuations after a
+# semipositive (6-7) double" (pp. 137-139).
+#
+# 1. After responder's semipositive double (1C (1x) X (P), p. 137-139):
+#      Pass    a stack in their suit: the penalty beats game
+#      1S 1H   four or more cards, forcing one round: only at the one level
+#      2x      five or more cards (a primary suit), forcing one round
+#      1NT     17-18, a stopper, not forcing; systems on
+#      2NT     over a one-level overcall, game forcing, balanced, 19+, a stopper
+#      their suit  general game force, no side five-card suit and no stopper
+#      jump    game forcing, a good six-card suit
+#    After a two-level overcall the suit rebids are the same (forcing one
+#    round); 2NT is 17-18 and not forcing.
+# 2. After 1C (P) 1D (1x) (p. 29-34): opener pretends they opened:
+#      Pass    balanced 17-19 without a stopper, or the trap
+#      X       takeout, or any hand of 21+; with 22-23 balanced double first
+#      1NT     17-19, a stopper;  2NT (over a two-level overcall) 22-23
+#      suit    five or more cards, 16-20 HCP, not forcing
+#      cue     Michaels: five in the other major and a minor (over a major),
+#              five-five majors (over a minor)
+#      2NT     over a one-level overcall: Unusual, five-five in the lowest
+#              two unbid suits
+#      jump    a long good suit, invitational on tricks, not forcing (the
+#              reverse of a weak jump overcall)
+# 3. A reopening after 1C (1x) P (P): the takeout double protects a trap pass
+#    (p. 53); suits natural.
+#
+# Our thresholds: "good" suit means two of the top three (quality good), a stack
+# five cards headed by three of the top five. The 1NT stopper is `stop(x)`.
+# See precision-1c.notes.md, "P3".
+
+module precision-1c-interference-opener "Precision 1♣: opener over interference"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-interference
+  param  vi = bidding_conventions/precision_1c:vs_interference default smp
+
+# Takeout shape over their suit x: three or more in each unbid suit, two or
+# fewer in theirs (the double is the 16+ hand's reopening, or any 21+).
+define takeout_shape = (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
+
+# The longest suit of five or more (the higher of equals), their suit x ignored.
+define ov_s = S>=5, (S>=H | x is H), (S>=D | x is D), (S>=C | x is C)
+define ov_h = H>=5, (H>S | x is S), (H>=D | x is D), (H>=C | x is C)
+define ov_d = D>=5, (D>S | x is S), (D>H | x is H), (D>=C | x is C)
+define ov_c = C>=5, (C>S | x is S), (C>H | x is H), (C>D | x is D)
+
+# ── After the semipositive double ────────────────────────────────────
+after 1C:strong_club (1x) X (P) | 1C:strong_club (2x) X (P) when vi is smp
+  P   "Penalty: a stack in their suit"
+      shows x>=5, top5(x)>=3
+      when  x is not C
+      priority 2
+  cheapest(S) "Four or more spades at the one level, five or more above: forcing one round"
+      shows S>=5 | (S>=4, !balanced)
+      when  x is not S, cheapest_rank(S)<=8 | S>=5
+      sets  forcing=round
+  cheapest(H) "Four or more hearts at the one level, five or more above: forcing one round"
+      shows H>=5 | (H>=4, !balanced)
+      when  x is not H, cheapest_rank(H)<=7 | H>=5
+      sets  forcing=round
+  cheapest(D) "Five or more diamonds: forcing one round"
+      shows ov_d
+      when  x is not D
+      sets  forcing=round
+  cheapest(C) "Five or more clubs: forcing one round"
+      shows ov_c
+      when  x is not C
+      sets  forcing=round
+  1N  "17-18 HCP, balanced, a stopper in their suit: not forcing"
+      shows balanced, hcp=17..18, stop(x)
+      priority 1
+  2N  "17-18 HCP, balanced, a stopper in their suit: not forcing"
+      shows balanced, hcp=17..18, stop(x)
+      when  they.level=2
+      priority 1
+  2N  "Game forcing: balanced, 19+ HCP, a stopper in their suit"
+      shows balanced, hcp>=19, stop(x)
+      when  they.level=1
+      sets  forcing=game
+      priority 1
+  cheapest(x) "General game force: no five-card suit and no stopper"  alert
+      shows hcp>=19
+      artificial
+      sets  forcing=game
+      priority -1
+  jump(S) "Game forcing: a good six-card suit"
+      shows S>=6, quality(S)>=good, hcp>=19
+      when  x is not S
+      sets  forcing=game
+  jump(H) "Game forcing: a good six-card suit"
+      shows H>=6, quality(H)>=good, hcp>=19
+      when  x is not H
+      sets  forcing=game
+  jump(D) "Game forcing: a good six-card suit"
+      shows D>=6, quality(D)>=good, hcp>=19
+      when  x is not D
+      sets  forcing=game
+  jump(C) "Game forcing: a good six-card suit"
+      shows C>=6, quality(C)>=good, hcp>=19
+      when  x is not C
+      sets  forcing=game
+
+# ── After the redouble (6-7 HCP, no suit of theirs to heed) ───────────
+after 1C:strong_club (X) XX (P) when vi is smp
+  cheapest(S) "Four or more spades, forcing one round"
+      shows S>=5 | (S>=4, !balanced)
+      sets  forcing=round
+  cheapest(H) "Four or more hearts, forcing one round"
+      shows H>=5 | (H>=4, !balanced)
+      sets  forcing=round
+  cheapest(D) "Five or more diamonds, forcing one round"
+      shows D>=5
+      sets  forcing=round
+  cheapest(C) "Five or more clubs, forcing one round"
+      shows C>=5
+      sets  forcing=round
+  1N  "17-18 HCP, balanced"
+      shows balanced, hcp=17..18
+      priority 1
+  2N  "Game forcing: balanced, 19+ HCP"
+      shows balanced, hcp>=19
+      sets  forcing=game
+      priority 1
+
+# ── After a negative 1D and their overcall: pretend they opened ──────
+after 1C:strong_club (P) 1D (1x) | 1C:strong_club (P) 1D (2x) when vi is smp
+  P   "Balanced 17-19 without a stopper"
+      shows balanced, hcp>=17, !stop(x)
+      priority -2
+  P   "Trap pass: five or more good cards in their suit, hoping partner reopens"
+      shows x>=5, top5(x)>=3
+      when  x is not C
+      priority 1
+  X   "Takeout of their suit, or any hand of 21+ HCP"
+      shows hcp>=16, takeout_shape | hcp>=21
+  1N  "17-19 HCP, balanced, a stopper in their suit"
+      shows balanced, hcp=17..19, stop(x)
+      when  they.level=1
+      priority 1
+  2N  "22-23 HCP, balanced, a stopper in their suit"
+      shows balanced, hcp=22..23, stop(x)
+      when  they.level=2
+      priority 1
+  cheapest(S) "Overcall: five or more spades, 16-20 HCP, not forcing"
+      shows ov_s, hcp=16..20
+      when  x is not S
+  cheapest(H) "Overcall: five or more hearts, 16-20 HCP, not forcing"
+      shows ov_h, hcp=16..20
+      when  x is not H
+  cheapest(D) "Overcall: five or more diamonds, 16-20 HCP, not forcing"
+      shows ov_d, hcp=16..20
+      when  x is not D
+  cheapest(C) "Overcall: five or more clubs, 16-20 HCP, not forcing"
+      shows ov_c, hcp=16..20
+      when  x is not C
+  cheapest(x) "Michaels: five or more of the other major and a minor"  alert
+      shows (S>=5 | H>=5), (C>=5 | D>=5), !balanced
+      when  x is S | x is H, they.level=1
+      artificial
+  cheapest(x) "Michaels: five-five in the majors"  alert
+      shows S>=5, H>=5
+      when  x is C | x is D, they.level=1
+      artificial
+  2N  "Unusual: five-five in the lowest two unbid suits"  alert
+      shows C>=5, D>=5
+      when  x is S | x is H, they.level=1
+      artificial
+  2N  "Unusual: five-five in the lowest two unbid suits"  alert
+      shows C>=5, H>=5
+      when  x is D, they.level=1
+      artificial
+  2N  "Unusual: five-five in the lowest two unbid suits"  alert
+      shows D>=5, H>=5
+      when  x is C, they.level=1
+      artificial
+  jump(S) "Invitational on tricks: a long good spade suit, not forcing"
+      shows S>=6, quality(S)>=good, hcp>=16
+      when  x is not S
+  jump(H) "Invitational on tricks: a long good heart suit, not forcing"
+      shows H>=6, quality(H)>=good, hcp>=16
+      when  x is not H
+  jump(D) "Invitational on tricks: a long good diamond suit, not forcing"
+      shows D>=6, quality(D)>=good, hcp>=16
+      when  x is not D
+  jump(C) "Invitational on tricks: a long good club suit, not forcing"
+      shows C>=6, quality(C)>=good, hcp>=16
+      when  x is not C
+  3N  "To play: a long running minor and a stopper in their suit"
+      shows hcp>=17, stop(x), C>=7 | D>=7
+
+# ── Opener reopens: their overcall, responder's pass ─────────────────
+# Responder passed 0-5 or trapped: the takeout double protects the trap.
+after 1C:strong_club (1x) P (P) | 1C:strong_club (2x) P (P) when vi is smp
+  X   "Takeout: short in their suit, support for the others"
+      shows hcp>=16, takeout_shape
+      when  x is not C
+  cheapest(S) "Five or more spades: natural"
+      shows ov_s, hcp>=16
+      when  x is not S
+  cheapest(H) "Five or more hearts: natural"
+      shows ov_h, hcp>=16
+      when  x is not H
+  cheapest(D) "Five or more diamonds: natural"
+      shows ov_d, hcp>=16
+      when  x is not D
+  cheapest(C) "Five or more clubs: natural"
+      shows ov_c, hcp>=16
+      when  x is not C
+  cheapest(N) "17-19 HCP, balanced, a stopper in their suit"
+      shows balanced, hcp>=17, stop(x)
+      priority 1
