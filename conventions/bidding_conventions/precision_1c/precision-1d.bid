@@ -1,0 +1,148 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The 1D opening of Standard Modern Precision: 2+ diamonds, good 10-15 or
+# balanced 11-13 (Neill pp. 55-67). It is the catch-all, so the limited-opener
+# rules matter: the notrump rebid is 11-13 (a balanced 14-16 opened 1NT), the
+# reverse and the jump rebids are not forcing, and responder is the captain.
+#
+# Responder (the natural responses of responses.bid stay, with inverted minors
+# and Reverse Flannery as the card says; these are the calls the book adds):
+#   2NT   11-12 balanced, no four-card major: invitation
+#   3NT   13-16 balanced, no four-card major
+#   3C    5-4 in the minors (either way), 6-10, no four-card major
+#   4C    5-5 or better in the minors, 6-10
+#   3H 3S seven cards, 6-9
+# Opener, after a one-of-a-major response:
+#   1NT   11-13 balanced (never with a singleton in responder's major)
+#   2NT   six diamonds, balanced, 14-15: not forcing
+#   2C    both minors, or 1-4-4-4 / 1-4-5-3 / 1-4-3-5 after 1S: the "no spade
+#         fit" call, p. 57; responder takes a preference or bids the major
+#   2H    the reverse over 1S: 14-15, five diamonds, four hearts: not forcing
+# Not written: Part 2's 1D-2C/2D structure (the 2H puppet, the 2S splinter,
+# opener's 3C three-card call), which waits for the transfers after 1D-(2C).
+
+module precision-1d "Precision 1♦: responses and rebids of the limited opening"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-opening
+
+after 1D (P)
+  2N  "11-12 HCP, balanced, no four-card major: invitation"
+      shows balanced, hcp=11..12, S<=3, H<=3
+      priority 2
+  3N  "13-16 HCP, balanced, no four-card major"
+      shows balanced, hcp=13..16, S<=3, H<=3
+      priority 2
+  3C  "Both minors, five and four, 6-10 HCP"  alert
+      shows C>=4, D>=4, C+D>=9, C+D<=9, S<=3, H<=3, hcp=6..10
+      priority 2
+  4C  "Both minors, five and five or more, 6-10 HCP"  alert
+      shows C>=5, D>=5, S<=3, H<=3, hcp=6..10
+      priority 2
+  3H  "Seven hearts, 6-9 HCP"  alert  shows H>=7, hcp=6..9
+      priority 2
+  3S  "Seven spades, 6-9 HCP"  alert  shows S>=7, hcp=6..9
+      priority 2
+
+# Opener's notrump rebid is 11-13 whatever the base says: this opening never has
+# 14-16 balanced (that is the 1NT opening).
+after 1D (P) 1H (P) | 1D (P) 1S (P)
+  1N  "11-13 HCP, balanced"
+      shows balanced, hcp=11..13
+      priority 2
+  2N  "Six diamonds, balanced, 14-15 HCP: not forcing"
+      shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp=14..15
+      priority 2
+  3C  "Five clubs and five diamonds, 13-15 HCP: not forcing"
+      shows C>=5, D>=5, hcp=13..15
+      priority 1
+  3D  "A long good diamond suit, 13-15 HCP: not forcing"
+      shows D>=6, quality(D)>=good, hcp=13..15
+      priority 1
+
+# Both minors, unbalanced: 2C, whatever the singleton (Neill p. 57).
+after 1D (P) 1H (P) | 1D (P) 1S (P)
+  2C  "Both minors, four or more in each: not forcing"  alert
+      shows C>=4, D>=4, C+D>=8, !balanced, S<=3 | H>=5
+      priority 1
+
+# The call for a hand that cannot rebid notrump over 1S: a singleton spade with
+# four hearts and the minors, or both minors (Neill p. 57).
+after 1D (P) 1S (P)
+  2C  "Both minors, or 1-4-x-x with no spade fit: not forcing"  alert
+      shows S<=1, H>=4, C>=3, D>=3, C+D>=8
+      priority 2
+  # The reverse, 14-15 with five diamonds and four hearts, is not forcing.
+  2H  "Reverse: 14-15 HCP, five diamonds and four hearts: not forcing"
+      shows H>=4, D>=5, hcp=14..15, S<=3
+      sets  forcing=none
+      priority 2
+
+# ── 1D-2C and 1D-2D: the game-forcing minor (Neill pp. 59-61) ───────────
+# Responder's 2C or 2D is game forcing (or invites with a long minor); opener
+# may hold only two diamonds, so the rebids are artificial:
+#   2D  (over 2C) five or more diamonds, unbalanced, under four clubs
+#   2H  11-13 balanced; says nothing about hearts (the commonest 1D hand)
+#   2S  an undisclosed splinter: four or more cards in responder's minor, unbalanced
+#   2NT (over 2C) exactly 4-4-4-1 minimum, 3NT maximum
+#       (over 2D) six diamonds, balanced, minimum; 3NT maximum
+#   3D  (over 2C) a very good six-card diamond suit, game forcing
+#   3H 3S  six diamonds and five of the major, game forcing
+# Responder after 2H: 3NT to play, 2S a puppet that makes opener declare, 3 of
+# his minor an invitation (11-12), 3 of a major six of the minor and four of that
+# major. 2NT, slam interest asking for a four-card minor, is not written.
+after 1D (P) 2C (P)
+  2D  "Five or more diamonds, unbalanced, fewer than four clubs: not game forcing"  alert
+      shows D>=5, !balanced, C<=3
+      artificial
+      priority 2
+after 1D (P) 2y (P) when y is C | y is D
+  2H  "11-13 HCP, balanced: says nothing about hearts"  alert
+      shows balanced, hcp=11..13
+      artificial
+      priority 2
+  2S  "Undisclosed splinter: four or more {y}, unbalanced"  alert
+      shows y>=4, !balanced
+      artificial
+      priority 2
+after 1D (P) 2C (P)
+  2N  "Exactly 4-4-4-1, minimum"  alert  shows four441, hcp<=12
+      artificial
+      priority 2
+  3N  "Exactly 4-4-4-1, maximum"  alert  shows four441, hcp>=13
+      artificial
+      priority 2
+  3D  "A very good six-card diamond suit, game forcing"  alert
+      shows D>=6, quality(D)>=good, hcp>=12
+      sets  forcing=game
+      priority 2
+  3H  "Six diamonds and five hearts, game forcing"  alert  shows D>=6, H>=5
+      sets  forcing=game
+      priority 2
+  3S  "Six diamonds and five spades, game forcing"  alert  shows D>=6, S>=5
+      sets  forcing=game
+      priority 2
+after 1D (P) 2D (P)
+  2N  "Six diamonds, balanced, minimum"  alert  shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp<=12
+      artificial
+      priority 2
+  3N  "Six diamonds, balanced, maximum"  alert  shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp>=13
+      artificial
+      priority 2
+after 1D (P) 2y (P) 2H (P) when y is C | y is D
+  3N  "To play: opener's hearts and spades unknown"  shows hcp>=13
+      priority 1
+  2S  "Puppet: opener declares notrump"  alert
+      shows hcp>=13, S<=2 | H<=2
+      artificial
+      sets  forcing=game
+      priority 2
+  3y  "Invitation: 11-12 HCP, a long minor"   shows hcp=11..12, y>=6
+      priority 1
+  P   "Nothing"  priority -5
+after 1D (P) 2y (P) 2H (P) 2S (P) when y is C | y is D
+  2N  "Forced: opener declares"  alert  artificial
+      priority 2
+after 1D (P) 2y (P) 2H (P) 2S (P) 2N (P) when y is C | y is D
+  3N  "To play"  priority 2
