@@ -238,6 +238,9 @@ over 1D (P3).
   its own), so an overcall over it is the generic advance until a defence names
   `2C:natural_clubs`. The call grid of 2026-12-13: AKQJ75.K3.A4.Q75 over (2C)
   overcalls 2S ("extra values") by the generic rule; a 17-count balanced passes.
+- **Rick, 2026-12-13:** the 2C puppet 2NT (four clubs, 0-5 HCP) and the 4C
+  preemptive raise (6-9 HCP) are accepted as our reading of the book (p. 77 is
+  loose). A BBA probe can check it later.
 - `precision-2d.bid`: Bridge Bum's answers stay on a card without the strong
   club; **a Precision card answers the 2NT inquiry as Neill does** (p. 83): 3C
   every minimum (10-12), 3D a maximum 4-4 in the majors (game forcing), 3H
@@ -371,35 +374,34 @@ balanced, 1NT, 2NT, 1D, 1H, 1S, 2C, 2D short) and per first response
 2H, 1NT, 2S for 4441, and a passed hand's positive). The impossible negative has
 no script: there is no rule for it yet (see Open questions).
 
-Hit rate: 100 deals each (seed 7), bid with `bid-pbn --json` on
-Standard-Modern-Precision (both sides) against the pack at this commit; a hit
-is the target call at the target seat.
+Hit rate: 100 deals each (seed 7), bid with `bid-pbn --json` on the
+Standard-Modern-Precision card JSON with `general.min_hcp_open = 11` (engine
+card change, Rick 2026-12-13), pack at origin/precision 87cac61; a hit is the
+target call at the target seat.
 
 | script | hits |
 |---|---|
-| opening 1C unbalanced, 1C balanced, 1NT, 2NT, 1D, 1H, 1S, 2D short | 100 |
-| opening 2C natural | 98 (two Gambling 3NT hands) |
-| 1C-1H (8-11), 1H upgraded seven, 1H with 4441, 1S, 2H | 100 |
-| 1C-1NT, 1C-2D, 1C-2S (4441) | 87, 86, 87 |
-| 1C-2C | 85 |
+| every opening, every 12+ response, 1H (8-11, upgraded seven, 4441) | 100 |
+| opening 2C natural | 99 (a Gambling 3NT hand) |
+| passed-hand positive | 96 (opponents' weak twos) |
 | 1C-1D | 85 |
-| passed-hand positive | 96 |
 
-Where the rest go (engine findings, not script faults; the scripts state the
-system):
+Before the card change (min_hcp_open 12, ranges 12-14) the same scripts hit
+the same except the 12+ responses (85-87, a direct 6NT from the slam-entry
+rule, since fixed) and 1S/1H/2D short on the 10-15 ranges (74-84, because the
+card passed the lighter hands).
 
-- **A direct 6NT (or 7NT) after 1C** from a 12+ responder: the rule is
-  `slam-entry.bid:396`, which bids the slam over the strong club without the
-  positive response first (12 to 15 of every 100 deals in the 12+ scripts).
-- **A 1H step response from a hand with 6 HCP or fewer**: the `upgrade7`
-  define in `precision-1c-responses.bid` joins its parts with `|`, so
-  `longest>=6`, a void and 5-5 each stand alone and upgrade any strength
-  (the intent is a seven with one of them). Shows up as 15 of the 100
-  negative-1D hands answered 1H.
-- The natural opening scripts keep to 12-14 HCP (2D: 11-14): the card opens
-  12+ (`general.min_hcp_open`), a 15 may upgrade to 1C or be a 1NT, and "good
-  10" waits on Rick's Q6. Five-card 5332 hands with 14 are 1NT, so the major
-  scripts leave them out.
+Open: **1C-1D** is 85 because of the `upgrade7` define in
+`precision-1c-responses.bid`, which joins its parts with `|`, so `longest>=6`,
+a void and 5-5 each stand alone and upgrade any strength (the intent is a
+seven with one of them): a 6-HCP six-card hand answers 1H.
+
+Ranges: the natural opening scripts deal 11-14 HCP (2D 11-14). SMP opens every
+11-count and a 10 by the Rule of 19 (Neill p. 128); the card does the 11 now
+(`min_hcp_open`), not the 10s, which wait on a shared rule-of-N card setting.
+A 15 may upgrade to 1C or be a 1NT, and 5332 hands with 14 are 1NT, so the
+major scripts leave them out. Third-seat lighter openings (p. 131) are not
+dealt here.
 
 ## Open questions
 
