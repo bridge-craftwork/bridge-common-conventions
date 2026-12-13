@@ -50,7 +50,7 @@ after (1C:strong_club)
       priority 0
 
 # Advancer: the longest of the possible suits.
-after (1C:strong_club) 1D (P)
+after (1C:strong_club) 1D (P) | (1C:strong_club) 1D (X) | (1C:strong_club) 1D (XX)
   1H  "Hearts: diamonds and hearts"   shows H>=D, H>=3, H>=S, H>=C
       priority 1
   1S  "Spades: clubs and spades"      shows S>H, S>=3
@@ -59,7 +59,7 @@ after (1C:strong_club) 1D (P)
       priority 1
   2D  "Diamonds: diamonds and hearts" shows D>=4, D>H, D>S
       priority 1
-after (1C:strong_club) 1H (P)
+after (1C:strong_club) 1H (P) | (1C:strong_club) 1H (X) | (1C:strong_club) 1H (XX)
   1S  "Spades: the majors"   shows S>=H, S>=3
       priority 1
   2H  "Hearts: the majors"   shows H>S, H>=3
@@ -68,7 +68,7 @@ after (1C:strong_club) 1H (P)
       priority 1
   2D  "Diamonds: the minors" shows D>C, D>=4
       priority 1
-after (1C:strong_club) 1N (P)
+after (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
   2C  "Clubs: clubs and hearts"       shows C>=4, C>=H, C>=S, C>=D
       priority 1
   2H  "Hearts: clubs and hearts"      shows H>=4, H>C
@@ -76,4 +76,75 @@ after (1C:strong_club) 1N (P)
   2S  "Spades: diamonds and spades"   shows S>=4, S>D, S>=C
       priority 1
   2D  "Diamonds: diamonds and spades" shows D>=4, D>S
+      priority 1
+
+# ── The overcaller corrects (the header: "the overcaller corrects when it is the
+# other pair"). Advancer named a suit, at the one or two level; a pass when it is
+# one of the overcaller's pair, else the longer suit of the other pair, cheapest.
+# Their double or redouble of the overcall changes nothing.
+define auction crash_d = (1C:strong_club) 1D (P) | (1C:strong_club) 1D (X) | (1C:strong_club) 1D (XX)
+define auction crash_h = (1C:strong_club) 1H (P) | (1C:strong_club) 1H (X) | (1C:strong_club) 1H (XX)
+define auction crash_n = (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
+
+after crash_d 1y (P) | crash_d 2y (P)
+  P   "Advancer found the pair: pass"
+      shows (crash_two(C,S), y is C | y is S) | (crash_two(D,H), y is D | y is H)
+      priority 2
+  cheapest(S) "Corrects to spades: clubs and spades"
+      shows crash_two(C,S), S>=C
+      when  y is D | y is H
+      priority 1
+  cheapest(C) "Corrects to clubs: clubs and spades"
+      shows crash_two(C,S), C>S
+      when  y is D | y is H
+      priority 1
+  cheapest(H) "Corrects to hearts: diamonds and hearts"
+      shows crash_two(D,H), H>=D
+      when  y is C | y is S
+      priority 1
+  cheapest(D) "Corrects to diamonds: diamonds and hearts"
+      shows crash_two(D,H), D>H
+      when  y is C | y is S
+      priority 1
+
+after crash_h 1y (P) | crash_h 2y (P)
+  P   "Advancer found the pair: pass"
+      shows (crash_two(H,S), y is H | y is S) | (crash_two(C,D), y is C | y is D)
+      priority 2
+  cheapest(S) "Corrects to spades: the majors"
+      shows crash_two(H,S), S>=H
+      when  y is C | y is D
+      priority 1
+  cheapest(H) "Corrects to hearts: the majors"
+      shows crash_two(H,S), H>S
+      when  y is C | y is D
+      priority 1
+  cheapest(C) "Corrects to clubs: the minors"
+      shows crash_two(C,D), C>=D
+      when  y is H | y is S
+      priority 1
+  cheapest(D) "Corrects to diamonds: the minors"
+      shows crash_two(C,D), D>C
+      when  y is H | y is S
+      priority 1
+
+after crash_n 1y (P) | crash_n 2y (P)
+  P   "Advancer found the pair: pass"
+      shows (crash_two(C,H), y is C | y is H) | (crash_two(D,S), y is D | y is S)
+      priority 2
+  cheapest(C) "Corrects to clubs: clubs and hearts"
+      shows crash_two(C,H), C>=H
+      when  y is D | y is S
+      priority 1
+  cheapest(H) "Corrects to hearts: clubs and hearts"
+      shows crash_two(C,H), H>C
+      when  y is D | y is S
+      priority 1
+  cheapest(S) "Corrects to spades: diamonds and spades"
+      shows crash_two(D,S), S>=D
+      when  y is C | y is H
+      priority 1
+  cheapest(D) "Corrects to diamonds: diamonds and spades"
+      shows crash_two(D,S), D>S
+      when  y is C | y is H
       priority 1
