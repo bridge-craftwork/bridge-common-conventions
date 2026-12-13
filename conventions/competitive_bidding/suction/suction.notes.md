@@ -101,7 +101,66 @@ strong 2C), the rotation and the penalty double.
 
 ## Measurements (2026-12-13)
 
-MEASUREMENTS_PLACEHOLDER
+Targeted deals: `rbb select --rotate` (pavlicek index, 2,000 deals a
+context, East dealer except the fourth-seat contexts' North), through
+self_ab's no-reference path (rbb #158), part unfilled (base) against filled
+(variant) on North-South only, `--p-model default`, rbb 0.24.0, pack
+`suction-impl` after the six-card correction. The verdict is NS's contract
+errors, p-weighted; positive = Suction makes fewer. "Other" and DD IMPs are
+the whole table. East's conditions: strong 1C and 1C-1D, 16+ (17+ balanced),
+West 0-7 for 1C-1D; strong 2C and 2C-2D, 22+ or 19+ unbalanced; 2NT 20-21
+balanced; NT 15-17 (strong) or 12-14 (weak, a 12-14 card on East-West);
+South 6-14 HCP with a five-card suit (NT: 8-17); for the fourth-seat contexts
+North, with South 11 or less. EW cards: Standard-Modern-Precision over 1C,
+21GF-DEFAULT elsewhere.
+
+| Context | boards changed | VERDICT (NS contract errors) | halves | z | other side's contract errors | DD IMPs to NS |
+|---------|---------------:|-----------------------------:|--------|---|-----------------------------:|--------------:|
+| strong 1C | 1,763 | **+146** | +92 / +54 agree | +4.2 | -1,123 | +1,252 |
+| 1C-1D | 1,510 | **+153** | +106 / +47 agree | +4.0 | -739 | +766 |
+| strong 2C | 371 | +46 | +57 / -11 differ | +1.4 | -107 | +103 |
+| 2C-2D | 258 | +1 | +0 / +1 | 0 | -331 | +397 |
+| 2NT | 590 | **-1,350** | -439 / -911 agree | -14.6 | +969 | +1,181 |
+| strong NT (vs natural) | 1,092 | -61 | -12 / -50 agree | | -33 | +474 |
+| weak NT (vs natural) | 983 | **-284** | -125 / -159 agree | | +234 | +28 |
+
+(Whole table: the other side's contract errors go the other way from ours
+when Suction pushes them to bid on or to defend; DD IMPs are scored at
+double dummy to the Suction side.) Read:
+
+- **Over 1C and 1C-1D Suction gains** on NS's own contract errors with both
+  halves agreeing (+0.08 and +0.10 an IMP a board over the 2,000), and the
+  whole table agrees (+0.71 and +0.51 DD IMPs a board to the defenders).
+  Against BBA's Precision (probes/tools/bba_opp.py, 300 boards of the same
+  deals, Rusty NS with Suction on against off, BBA East-West on
+  `Precision.bbsa`, Precision 1C on in the card Rusty reads it by): 185
+  boards differ, **+501 IMPs to Suction (+1.67 a board; even +288, odd
+  +213)**.
+- **Strong 2C**: +46, but the halves differ (+57 / -11): neutral. Against
+  BBA's 21GF-DEFAULT (strong 2C): 43 boards differ, +56 IMPs (+0.19 a board;
+  even +38, odd +18). 2C-2D: neutral.
+- **Over 2NT it loses badly** (-1,350, both halves, z -14.6, though the DD
+  total to NS is +1,181: the opponents' failure to double and our
+  overbidding at the three and four level). Every Suction call over 2NT is
+  made at the three level or higher and the one-suiters' relay sits at the
+  four level (3S, clubs, relays 4C): 6-14 HCP is too wide there. Not tuned
+  here: the context stays available but should not be recommended until
+  the band is measured upward (9-14, 10+). **Question for Rick.**
+- **Over 1NT**: against the natural default (21GF-DEFAULT, no defence),
+  Suction leans a loss on contract errors (-61, halves agree) but gains on
+  DD IMPs (+474); against a weak 1NT it loses (-284, halves agree). The
+  1NT module itself did not change: against the old suction.bid the new one
+  differs on **0 of 2,000 boards**. The old 2S already needed six cards, so
+  Rick's answer 7 needs no change (the "good five" clause of `suction_one`
+  never fired; admitting it cost 56 IMPs on 123 changed boards and a further
+  72 at 2S alone, so it was dropped).
+- **Worst boards read**: no engine bug found. The losses are the risks of the
+  convention itself: a 5-4 pair shown at the two level, then doubled in the
+  unbid suit (`1C 1S X 2C P 2D X`, -1,700; `1C 1H P 1S P 2C X`, -1,400), and
+  a seven-card suit bid at the four level over their strong 2C (`2C 3S P 4C`
+  doubled). One design weakness to consider: the correction of a pair is
+  passed back to the doubled suit (`suc_keep` passes with a>=b even after
+  their double): a runout rule after X would pay.
 
 ## Self A/B (2026-10-05)
 
