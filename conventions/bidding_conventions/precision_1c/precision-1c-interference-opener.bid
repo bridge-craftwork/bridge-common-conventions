@@ -166,7 +166,7 @@ after 1C:strong_club (P) 1D (1x) | 1C:strong_club (P) 1D (2x) when vi is smp
       artificial
   cheapest(x) "Michaels: five-five in the majors"  alert
       shows S>=5, H>=5
-      when  x is C | x is D, they.level=1
+      when  x is C | x is D
       artificial
   2N  "Unusual: five-five in the lowest two unbid suits"  alert
       shows C>=5, D>=5

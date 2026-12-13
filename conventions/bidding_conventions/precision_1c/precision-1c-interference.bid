@@ -91,12 +91,25 @@ after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
       shows hcp>=8, balanced, !stop(x)
       when  they.level=2
       priority -1
+  X   "Game force: no suit of five and no notrump bid"
+      shows hcp>=8, !(S>=5 | H>=5 | D>=5 | C>=5), !(balanced, stop(x))
+      when  they.level=2
+      priority -2
   cheapest(x) "Cue bid: game force, balanced, no stopper in their suit"  alert
       shows hcp>=8, balanced, !stop(x)
       when  they.level=1
       artificial
       sets  forcing=game
       priority -1
+  # No primary suit, no stopper to bid notrump on, not balanced (a 4-4-4-1, say):
+  # the cue bid is the only game-forcing call left (our reading of the book's
+  # "none of the above" cue bid, p. 137).
+  cheapest(x) "Cue bid: game force, no suit of five and no notrump bid"  alert
+      shows hcp>=8, !(S>=5 | H>=5 | D>=5 | C>=5), !(balanced, stop(x))
+      when  they.level=1
+      artificial
+      sets  forcing=game
+      priority -2
   3x  "Cue bid: game force, three suits, short in their suit"  alert
       shows hcp>=8, x<=1, shortest<=1, longest<=5
       artificial
@@ -129,6 +142,30 @@ after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
   jump(D) "Jump shift: 5-7 HCP, a long good diamond suit"
       shows hcp=5..7, D>=6, quality(D)>=good
       when  x is not D, D>=7 | they.level=1
+
+# ── Their notrump overcall (a natural one, or a two-suiter we ignore) ──
+after 1C:strong_club (1N) | 1C:strong_club (2N) when vi is smp
+  P   "0-5 HCP"
+      shows hcp<=5
+      priority -1
+  X   "6-7 HCP, any shape"
+      shows hcp=6..7
+  cheapest(S) "8+ HCP, five or more spades: game forcing"
+      shows hcp>=8, prim_s
+      sets  forcing=game
+  cheapest(H) "8+ HCP, five or more hearts: game forcing"
+      shows hcp>=8, prim_h
+      sets  forcing=game
+  cheapest(D) "8+ HCP, five or more diamonds: game forcing"
+      shows hcp>=8, prim_d
+      sets  forcing=game
+  cheapest(C) "8+ HCP, five or more clubs: game forcing"
+      shows hcp>=8, prim_c
+      sets  forcing=game
+  cheapest(N) "Game forcing: balanced, no five-card suit"
+      shows hcp>=8, balanced, no5
+      sets  forcing=game
+      priority -1
 
 # ── Their overcall at the three level or higher ──────────────────────
 after 1C:strong_club (3x) when vi is smp
