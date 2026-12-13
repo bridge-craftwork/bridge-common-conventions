@@ -238,6 +238,9 @@ over 1D (P3).
   its own), so an overcall over it is the generic advance until a defence names
   `2C:natural_clubs`. The call grid of 2026-12-13: AKQJ75.K3.A4.Q75 over (2C)
   overcalls 2S ("extra values") by the generic rule; a 17-count balanced passes.
+- **Rick, 2026-12-13:** the 2C puppet 2NT (four clubs, 0-5 HCP) and the 4C
+  preemptive raise (6-9 HCP) are accepted as our reading of the book (p. 77 is
+  loose). A BBA probe can check it later.
 - `precision-2d.bid`: Bridge Bum's answers stay on a card without the strong
   club; **a Precision card answers the 2NT inquiry as Neill does** (p. 83): 3C
   every minimum (10-12), 3D a maximum 4-4 in the majors (game forcing), 3H
