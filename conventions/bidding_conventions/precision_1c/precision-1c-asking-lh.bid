@@ -167,6 +167,9 @@ after 1C:strong_club (P) 1N (P)
       when  ab is tab_cab, strength>=slam_invite
       sets  forcing=game, ask=cab_nt
       priority 5
+  3N  "Game in notrump: no slam interest"
+      when  ab is tab_cab, !strength>=slam_invite
+      priority 5
 when ab is tab_cab, asked cab_nt, rho.last = P
   step(1)  "CAB: up to two controls"      alert  artificial  shows controls<=2
   step(2)  "CAB: three or four controls"  alert  artificial  shows controls=3..4
@@ -174,8 +177,10 @@ when ab is tab_cab, asked cab_nt, rho.last = P
   step(4)  "CAB: seven or more controls"  alert  artificial  shows controls>=7
 when ab is tab_cab, answered cab_nt, rho.last = P
   7N  "Grand slam in notrump"  when  controls + partner.controls.min >= 12
+      priority 24
   6N  "Slam in notrump"        when  controls + partner.controls.min >= 10
-  3N  "Game in notrump"        priority -1
+      priority 22
+  3N  "Game in notrump"        priority 13
 
 # ── TAB answers ────────────────────────────────────────────────────────
 # Six steps above the ask: no honour; one or two honours with five trumps;

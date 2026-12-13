@@ -22,6 +22,7 @@ module precision-1c-after-1h "Precision 1♣: opener's rebid after a positive re
   skill  bidding_conventions/precision_1c
   needs  precision-1c-after-1d
   param  tno = bidding_conventions/precision_1c:two_nt_opening default smp
+  param  ab = bidding_conventions/precision_1c:asking_bids default none
 
 # The balanced rebids after 1H, as after 1D (precision-1c-rebids.bid).
 after 1C:strong_club (P) 1H (P)
@@ -106,7 +107,7 @@ after 1C:strong_club (P) 1H (P) 2y (P) when y is not S
       sets  trump=y, forcing=game
       priority 1
   cheapest(y)  "Raise: four or more {y}, sets the suit"    shows y>=4
-      when  y is C | y is D
+      when  y is C | y is D, ab is none
       sets  trump=y, forcing=game
   cheapest(S)  "Five or more spades"     shows prim_s
   cheapest(H)  "Five or more hearts"     shows prim_h   when y is not H
@@ -122,10 +123,12 @@ after 1C:strong_club (P) 1H (P) 2y (P) when y is not S
 # 1H: the primary suit, then notrump.
 after 1C:strong_club (P) 1S (P)
   2S  "Raise: three or more spades, sets the suit"   shows S>=3
+      when  ab is none
       sets  trump=S, forcing=game
       priority 2
 after 1C:strong_club (P) 2H (P)
   3H  "Raise: three or more hearts, sets the suit"   shows H>=3
+      when  ab is none
       sets  trump=H, forcing=game
       priority 2
 after 1C:strong_club (P) 1S (P)

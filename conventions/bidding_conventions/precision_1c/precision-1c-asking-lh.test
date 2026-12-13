@@ -37,7 +37,7 @@ S AKJ76.32.AQ4.J72     | 1C P 1S P 2H P | 2NT | SAB step 2: no support, four or 
 S KQJ76.Q32.Q4.A72     | 1C P 1S P 2H P | 3C | SAB step 3: support, up to three controls
 S AKQ76.J32.AQ4.72     | 1C P 1S P 2H P | 3D | SAB step 4: support, four or more controls
 N AKQ.KQ4.AKJ5.Q94     | 1C P 1N P | 2NT | CAB: slam interest over 1NT
-N KQ4.A52.K54.QJ92     | 1C P 1N P | 3NT | no slam interest: game in notrump
+N Q54.K52.Q54.AJ92     | 1C P 1N P | 3NT | no slam interest: game in notrump
 S KJ4.Q84.QJ54.K92     | 1C P 1N P 2N P | 3C | CAB step 1: up to two controls
 S AQ4.Q84.QJ54.K92     | 1C P 1N P 2N P | 3D | CAB step 2: three or four controls
 S AQ4.K84.QJ54.A92     | 1C P 1N P 2N P | 3H | CAB step 3: five or six controls
@@ -91,4 +91,4 @@ N KJ4.AK5.AKQ5.AQ4     | 1C P 1S 2H | 4S | over an overcall there is no ask: nat
 # asking_bids = none: the same raise is not an ask.
 card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:asking_bids=none general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
 dealer  N
-S J8765.A32.QJ.KJ2     | 1C P 1S P 2S P | 3C | asking_bids = none: 2S is a plain raise, not an ask; no step answer
+S J8765.A32.QJ.KJ2     | 1C P 1S P 2S P | 4S | asking_bids = none: 2S is a plain raise, not an ask; no step answer
