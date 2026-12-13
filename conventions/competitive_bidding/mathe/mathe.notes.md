@@ -22,6 +22,18 @@ floor of 9 HCP is that result's fix. The 3-card tripwire against `precision`: 0 
 6,885 boards each for 21GF-DEFAULT, 21GF-GIB and Brill (scripts/precision_tripwire.py).
 The result is small; the opponents' side is our own Precision, which does not compete back.
 
+## The switch (2026-12-13)
+
+`mathe.bid` (and `crash.bid`) said `needs precision-1c-opening`, which is checked
+against the defender's own card: a card without `precision_1c` (every 2/1 card)
+had Mathe "not active", so `--ns-set competitive_bidding/mathe=true` changed 0
+boards. The opening's override is the opener's, so the `needs` is gone. The
+.test cases give both sides one card, so they could not see it. Measured on the
+Mathe scenario (500 boards, NS 21GF-DEFAULT, EW Precision, off vs on, errors_diff):
+376 boards change, VERDICT -38.3 IMPs (-0.10 a board, halves -8.7 / -29.6,
+agreeing): the 1NT minors -41 on 60 boards, 1H -15, X +12. The earlier +12 was against an opponent
+with no reply (before P3's responder rules); against SMP's replies Mathe loses.
+
 ## Open
 
 - Advancer's levels are this module's; the pages give none. Opponent interference after
