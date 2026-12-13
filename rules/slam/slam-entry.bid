@@ -249,6 +249,14 @@ define two_bare_beside(t) = (bare_beside(C,t), bare_beside(D,t)) | (bare_beside(
 # deck's limit are 3 apart (2|5, 1|4, 0|3), so the count is the high one.
 define kc_high(t) = maybe we.keycards(t) >= 4, hcp + partner.hcp.min >= 30
 
+# Grand interest (Rick, 2026-12-11): the higher count of an ambiguous
+# answer would make all five keycards ours and the strength supports the
+# grand. A sign-off at five spends the room for the queen ask and the 5NT
+# king ask, so here the asker goes by the odds among the hands partner's
+# calls allow (`we.keycards_high`): the likelier count is the higher one,
+# and he keeps asking as if he held it.
+define grand_odds(t) = maybe we.keycards(t) = 5, we.keycards_high(t) >= 50, hcp + partner.hcp.max >= 35
+
 # ── Fast arrival (Phase 1, 2026-09-30) ────────────────────────────────
 #
 # In a game force with an eight-card fit known and no suit agreed, the
