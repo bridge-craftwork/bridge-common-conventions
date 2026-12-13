@@ -17,3 +17,14 @@ N 82.K943.QJ97.J96         | 1C 1D P     | 1H     | hearts preferred: diamonds a
 N Q82.43.J972.QJ96         | 1C 1D P     | 2C     | clubs: clubs and spades
 N Q982.K43.J72.QJ9        | 1C 1H P     | 1S     | the majors: spades
 N 82.43.KJ972.QJ96         | 1C 1H P     | 2D     | the minors: diamonds
+
+# East-West play the Precision card: their double or redouble of the overcall does not
+# cancel the advance, and the overcaller corrects (the header's "the overcaller corrects").
+card    21GF-DEFAULT competitive_bidding/crash=true
+ew-card Standard-Modern-Precision
+dealer  E
+N Q9742.K3.83.8754        | 1C 1N X | 2S | spades: clubs and hearts or diamonds and spades; their double changes nothing
+N 82.K943.QJ97.J96        | 1C 1D X | 1H | hearts, over their double
+S K9753.96432.K.Q2        | 1C 1H P 2D P | 2S | advancer took the minors; the overcaller has the majors and corrects
+S Q2.K3.AQJ85.9852       | 1C 1H P 2D P | P | advancer found the minors: pass
+S AQ82.7.KQ986.T94        | 1C 1N P 2H P | 3D | advancer took hearts; the overcaller has diamonds and spades
