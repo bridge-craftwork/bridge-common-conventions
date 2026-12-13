@@ -64,6 +64,7 @@ module vs-preempts "Defence against preempts"
   param  t_stopped_hcp_max = tuning.competitive.vs_preempts.direct.stopped.hcp_max   # 18
   param  t_stopped_hcp_min = tuning.competitive.vs_preempts.direct.stopped.hcp_min   # 16
   param  t_strong_jump_overcall_hcp_min = tuning.competitive.vs_preempts.direct.strong_jump_overcall.hcp_min   # 15
+  param  s2c = defence_to_strong_openings.strong_2c
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
 # ── Over their strong 2♣ (call grid, 2026-11-28) ─────────────────────
@@ -77,7 +78,7 @@ define leb_adv_min = 6   # the floor of partner's Lebensohl 2NT advance of my do
 define vs_preempt_adv_min = 8   # the floor of partner's advance of my takeout double of a preempt that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 define their_preempt_max = 12           # their opening or overcall is a preempt (not a strong hand); primitive: stays a constant (what a preempt shows; the reading of their call)
 define their_strong_2c_min = 17         # their 2C is strong; primitive: stays a constant (what their strong 2C shows)
-after (2C) when rho.hcp.min >= their_strong_2c_min
+after (2C) when rho.hcp.min >= their_strong_2c_min, s2c is none   # a card that fills defence_to_strong_openings.strong_2c plays that defence instead
   X   "Lead-directing: good clubs"
       shows C>=5, top5(C)>=3 | (has(A,C), has(K,C)), hcp>=t_lead_directing_good_hcp_min
   2D  "Natural: five or more diamonds, a good suit"
