@@ -28,3 +28,13 @@ N 82.K943.QJ97.J96        | 1C 1D X | 1H | hearts, over their double
 S K9753.96432.K.Q2        | 1C 1H P 2D P | 2S | advancer took the minors; the overcaller has the majors and corrects
 S Q2.K3.AQJ85.9852       | 1C 1H P 2D P | P | advancer found the minors: pass
 S AQ82.7.KQ986.T94        | 1C 1N P 2H P | 3D | advancer took hearts; the overcaller has diamonds and spades
+
+# CRASH: NS play it against an East-West strong club (ew-card line).
+card    21GF-DEFAULT competitive_bidding/crash=true
+ew-card Standard-Modern-Precision
+dealer  E
+vul     None
+
+# seat hand                  | auction     | expect | why
+S KQ752.43.84.AJ62         | 1C          | 1D     | clubs and spades: the same colour
+S 82.43.KJ752.AQ95           | 1C          | 1H     | both minors: the same rank

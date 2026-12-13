@@ -281,3 +281,17 @@ S A.5.KQ7532.AQJ52          | 1S P 4S | P  | the same over 4S
 S 5.AKQ752.A.KQ753          | 1S P 4S | P  | six hearts and five clubs: 5H rejected by the sim for now
 S 5.KJ8752.K.QJ753          | 1S P 4S | P  | six-five, 10 HCP, five losers: pass
 N 9.85.KJ863.QT842          | 1H P 4H 4N P | 5C | advancer: five-five, the lower minor
+
+# Their 2C is read from their side (ew-card), not our two_clubs.meaning: our natural-2C
+# card facing a strong 2C still sees the cue bid 3C over it as the preempt, so the
+# advancer does not run to partner's major (before the fix: 4H / 4S).
+card    21GF-DEFAULT two_level.two_clubs.meaning=natural competitive_bidding/michaels=true competitive_bidding/michaels:over_major=true
+ew-card 21GF-DEFAULT
+dealer  E
+vul     None
+N KQ52.AJ973.43.62         | 2C 3C P | P | strong 2C against a natural-2C card: no two-suiter advance
+N AQ752.K43.J84.62         | 2C 3C P | P | the same, four hearts only
+# The reverse: their natural 2C (the Precision card) is not bound by (2x) at all.
+card    21GF-DEFAULT competitive_bidding/michaels=true competitive_bidding/michaels:over_major=true
+ew-card Standard-Modern-Precision
+N KQ52.AJ973.43.62         | 2C 3C P | P | their natural 2C: no two-suiter advance either
