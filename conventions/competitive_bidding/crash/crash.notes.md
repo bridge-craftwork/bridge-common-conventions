@@ -17,6 +17,13 @@ Self A/B on 500 dealer-script deals (East 16+, South 6-14 with a two-suiter or f
 see the PR. The Practice-Bidding-Scenarios CRASH button's own script needs its
 `script/Leveling` include, so the deals here come from a simpler script.
 
+## Function (2026-12-13)
+
+Declares `implements = ["defence_to_strong_openings.strong_1c"]`, the part Suction
+fills over a strong 1C: a card that plays it with Suction (or the other of Mathe and
+CRASH) for that part is reported as a conflict by the card reader. Over 1C only;
+the other parts of the function are free (suction.notes.md).
+
 ## Open
 
 - The corrections after advancer's preference (overcaller choosing the other pair) are not

@@ -90,9 +90,13 @@ opening.
   declares no opening override (only 1C does); the strong_2c context against
   SMP's natural 2C is kept off by the 17-HCP floor, not by the opening's
   meaning. The override is a separate small PR (Rick's answer 5).
-- Mathe and CRASH are not yet declared as implementing
-  `defence_to_strong_openings.strong_1c`, so a card playing Mathe and Suction
-  for `strong_1c` is not reported as a conflict. Left for a migration.
+- Mathe and CRASH now declare `implements = ["defence_to_strong_openings.strong_1c"]`
+  (2026-12-13), so a card playing either with Suction for `strong_1c` (Suction's
+  entry with no `for`, or `for` naming that part) is reported as a conflict by the
+  card reader (`bridge_card::Card::from_json`, `LoadReport.conflicts`). Mathe and
+  CRASH defend only the strong 1C, so they fill that part only; Suction's other
+  parts (`1c_1d`, ...) stay free for them. Note: `rbb card check` does not print
+  conflicts yet (its `print_load_report` omits them): an engine gap, not a pack one.
 
 Tests: `suction.test` (an `ew-card` line gives East-West the opening's card):
 each context, the answers over their X, XX and bids, the negative cases (a
