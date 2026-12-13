@@ -117,6 +117,45 @@ Not in the book's Part 1, kept as ours: the 1♣ 15-point upgrade test, the
 7-point step-response upgrade (p. 36 gives the principle, not a count).
 Open for P2: the 2♥-response structure after 2♣ (p. 75) and the 1♦ rebids.
 
+## Practice deals (P6, 2026-12-13)
+
+Twenty dealer scripts sit beside the rules (`deals-*.dlr`, each named by a
+`[[deals]]` entry in `convention.toml`): one per opening (1C unbalanced and
+balanced, 1NT, 2NT, 1D, 1H, 1S, 2C, 2D short) and per first response
+(negative 1D, 1H 8-11, a seven upgraded to 1H, 1H with a 4441, 1S, 2C, 2D,
+2H, 1NT, 2S for 4441, and a passed hand's positive). The impossible negative has
+no script: there is no rule for it yet (see Open questions).
+
+Hit rate: 100 deals each (seed 7), bid with `bid-pbn --json` on
+Standard-Modern-Precision (both sides) against the pack at this commit; a hit
+is the target call at the target seat.
+
+| script | hits |
+|---|---|
+| opening 1C unbalanced, 1C balanced, 1NT, 2NT, 1D, 1H, 1S, 2D short | 100 |
+| opening 2C natural | 98 (two Gambling 3NT hands) |
+| 1C-1H (8-11), 1H upgraded seven, 1H with 4441, 1S, 2H | 100 |
+| 1C-1NT, 1C-2D, 1C-2S (4441) | 87, 86, 87 |
+| 1C-2C | 85 |
+| 1C-1D | 85 |
+| passed-hand positive | 96 |
+
+Where the rest go (engine findings, not script faults; the scripts state the
+system):
+
+- **A direct 6NT (or 7NT) after 1C** from a 12+ responder: the rule is
+  `slam-entry.bid:396`, which bids the slam over the strong club without the
+  positive response first (12 to 15 of every 100 deals in the 12+ scripts).
+- **A 1H step response from a hand with 6 HCP or fewer**: the `upgrade7`
+  define in `precision-1c-responses.bid` joins its parts with `|`, so
+  `longest>=6`, a void and 5-5 each stand alone and upgrade any strength
+  (the intent is a seven with one of them). Shows up as 15 of the 100
+  negative-1D hands answered 1H.
+- The natural opening scripts keep to 12-14 HCP (2D: 11-14): the card opens
+  12+ (`general.min_hcp_open`), a 15 may upgrade to 1C or be a 1NT, and "good
+  10" waits on Rick's Q6. Five-card 5332 hands with 14 are 1NT, so the major
+  scripts leave them out.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the

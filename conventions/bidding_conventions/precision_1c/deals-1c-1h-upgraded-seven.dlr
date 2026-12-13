@@ -1,0 +1,9 @@
+# 1C-1H: a 7 HCP responder upgraded to the game-forcing step response.
+# Auction: 1C P 1H. Source: SMP p. 36 (the seven with two quick tricks or good shape).
+# Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
+# the opener (dealer south); both opponents are kept quiet. North holds 7 HCP and
+# a void, a six-card suit, five-five, or three controls (two aces, or an ace and a king).
+dealer south
+produce 100
+condition ((not shape(south, any 4333+any 4432+any 5332) and hcp(south)>=16) or (shape(south, any 4333+any 4432+any 5332) and ((hcp(south)>=17 and hcp(south)<=19) or hcp(south)>=22))) and hcp(north)==7 and (spades(north)==0 or hearts(north)==0 or diamonds(north)==0 or clubs(north)==0 or shape(north, any 5521+any 5530+any 6322+any 6331+any 6421+any 6430+any 7222+any 7321+any 7330) or (2*(hascard(north, AS) + hascard(north, AH) + hascard(north, AD) + hascard(north, AC)) + hascard(north, KS) + hascard(north, KH) + hascard(north, KD) + hascard(north, KC) >= 3)) and hcp(east)<10 and hcp(west)<10
+action printpbn
