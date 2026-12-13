@@ -86,7 +86,7 @@ S J4.JT.AKJ72.J954      | 1D P 1H P 2C P 3C P  | P      | 10: declines
 
 # ── The fourth suit at the one level
 S KT64.KQ98.AQ.T94      | 1C P 1D P 1H P 1S P  | 2S     | four spades, minimum: raise
-S AJ84.Q952.A.AT63      | 1C P 1D P 1H P 1S P  | 3S     | four spades, 16-18: jump raise
+S AJ84.Q952.A.AT63      | 1C P 1D P 1H P 1S P  | 4S     | four spades, 16 HCP and a singleton: 18+ support points, game (Rick 2026-12-12)
 
 # ── A big one-suiter after a 1NT response
 S AJ8.AKQ96432..K4      | 1H P 1NT P           | 4H     | 19+ with six hearts: game
@@ -671,3 +671,19 @@ card    21GF-GIB
 dealer  W
 vul     All
 S A63.AKJ9852.Q5.K          | P P 1C X P 3S P | 4H | seven hearts, 17 HCP: game opposite partner's floor, and no try left below 3S
+
+dealer  S
+# ── 1x P 1M P 4M shows 18+ support points, 15+ HCP: responder may hold only 6 (Rick 2026-12-12)
+S AKJ3.AQ842.A7.72      | 1H P 1S P    | 4S     | 18 HCP, four spades: game
+S AQJ5.AKQJ7.K7.72      | 1H P 1S P    | 4S     | 20 HCP: game
+S KQ84.AKJ53.-.Q972     | 1H P 1S P    | 4S     | 16 HCP with a void: 18+ support points, game (Rick 2026-12-12)
+S AJ84.AK753.-.Q972     | 1H P 1S P    | 3S     | 14 HCP with a void: below the 15 HCP floor, jump raise
+S A5.AK52.KT532.A6      | 1D P 1H P    | 4H     | Brill board 6: 18 HCP, game raise
+
+# ── A passed hand's new suit is not forcing (Rick 2026-12-11)
+dealer  S
+N K72.J83.AQ852.J7      | P P 1D P 1H P | P  | minimum, three hearts: opener passes
+N K72.Q843.AJ85.43      | P P 1D P 1H P | 2H | four hearts: raise, not pass
+N K2.Q83.AJ8542.J7      | P P 1D P 1H P | 2D | six-card suit rebids
+dealer  N
+N K72.J83.AQ852.J7      | 1D P 1H P | 1NT | unpassed response is forcing: opener bids

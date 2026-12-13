@@ -42,9 +42,18 @@ label = "King ask: specific kings"
 desc = "The king ask is answered by the cheapest side king below six of trumps (six of trumps with none) instead of the number of kings. A new suit below trumps then asks for that king: seven of trumps with it, six of a higher suit below trumps with that king instead, six of trumps with neither. The asker places the grand"
 level = 7
 
-[treatments.responder_self_corrects]
-kind = "bool"
-label = "RKCB: the answerer corrects an ambiguous answer after a sign-off"
-desc = "After an answer that is one of two counts (1 or 4, 0 or 3) the asker signs off in five, and the answerer bids six holding the higher count. Off: the answerer always passes, so the asker settles it himself, by the deck's five keycards, then by which count is likelier from the answerer's shown strength, else the lower"
-default = true
+[treatments.self_correct]
+kind = "enum"
+label = "RKCB: the teller corrects an ambiguous answer"
+desc = "After an answer that is one of two counts (1 or 4, 0 or 3) the asker signs off in five and the teller corrects to six holding the higher count. always: he does; unless_strong: he does unless the strength he has shown already promises it (an HCP floor of self_correct_floor or more: a jump to game, a notrump opening, 2C); never: he passes, so the asker settles it himself by the odds"
+options = ["always", "unless_strong", "never"]
+default = "always"
 level = 6
+
+[treatments.self_correct_floor]
+kind = "int"
+label = "RKCB: the shown HCP floor from which an unless_strong teller does not correct"
+min = 10
+max = 25
+default = 15
+level = 7
