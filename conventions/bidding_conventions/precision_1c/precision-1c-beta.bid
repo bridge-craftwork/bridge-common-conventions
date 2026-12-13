@@ -2,7 +2,7 @@
 #
 # Asking bids after a 12+ positive response to the strong 1C, Dubois's set
 # (precision_1c:asking_bids = beta): Beta (a control count in steps), then
-# TAB (the trump suit again), repeat TAB, CAB (a side suit, answered by
+# TAB (the trump suit again), CAB (a side suit, answered by
 # control round), repeat CAB, ETA (the 4441 hand's suit). Imprecise Precision
 # builds them on transfer positives; ours are strength-first, so as in
 # precision-1c-asking-lh.bid the asks begin at opener's first rebid over a
@@ -99,45 +99,14 @@ when ab is beta, answered beta, rho.last = P, we.trump is C
       sets  ask=tab(C)
       priority 20
 
-# ── Repeat TAB: the trump suit again, at once ──────────────────────────
-# After none or three of the top honours the answer counts length (7+, 6,
-# 5); after one it names which (A, K, Q); after two which pair (AK, AQ, KQ).
-# The answerer knows what he showed from his own hand.
-when ab is beta, asked tab_re(t), rho.last = P
-  step(1)  "Repeat TAB: seven or more {t}"  alert  artificial  shows quality(t)=0 | quality(t)=3, t>=7
-  step(2)  "Repeat TAB: six {t}"            alert  artificial  shows quality(t)=0 | quality(t)=3, t=6
-  step(3)  "Repeat TAB: five {t}"           alert  artificial  shows quality(t)=0 | quality(t)=3, t<=5
-  step(1)  "Repeat TAB: the ace"            alert  artificial  shows quality(t)=1, has(A,t)
-  step(2)  "Repeat TAB: the king"           alert  artificial  shows quality(t)=1, has(K,t)
-  step(3)  "Repeat TAB: the queen"          alert  artificial  shows quality(t)=1, has(Q,t)
-  step(1)  "Repeat TAB: A K"                alert  artificial  shows quality(t)=2, has(A,t), has(K,t)
-  step(2)  "Repeat TAB: A Q"                alert  artificial  shows quality(t)=2, has(A,t), has(Q,t)
-  step(3)  "Repeat TAB: K Q"                alert  artificial  shows quality(t)=2, has(K,t), has(Q,t)
+# ── Repeat TAB: not built ──────────────────────────────────────────────
+# Dubois's repeat TAB is the trump suit again at once, below game. Over our
+# strength-first positives the asks sit one level lower than over his
+# transfers, so the trump suit again is already game (4S after 2S-3S): a
+# repeat TAB could not be told from the sign-off, and partner answered
+# sign-offs as asks (probed 2026-12-13). The first TAB's answers say which
+# honours; CAB and the placement rules do the rest.
 
-
-when ab is beta, answered tab(t), rho.last = P, we.trump is S
-  cheapest(S)  "Repeat TAB: which honours"  alert  artificial
-      when  grand_interest(S), we.quality(S) <= 2
-      sets  ask=tab_re(S)
-      priority 23
-
-when ab is beta, answered tab(t), rho.last = P, we.trump is H
-  cheapest(H)  "Repeat TAB: which honours"  alert  artificial
-      when  grand_interest(H), we.quality(H) <= 2
-      sets  ask=tab_re(H)
-      priority 23
-
-when ab is beta, answered tab(t), rho.last = P, we.trump is D
-  cheapest(D)  "Repeat TAB: which honours"  alert  artificial
-      when  grand_interest(D), we.quality(D) <= 2
-      sets  ask=tab_re(D)
-      priority 23
-
-when ab is beta, answered tab(t), rho.last = P, we.trump is C
-  cheapest(C)  "Repeat TAB: which honours"  alert  artificial
-      when  grand_interest(C), we.quality(C) <= 2
-      sets  ask=tab_re(C)
-      priority 23
 
 # ── CAB: a side suit asks for its control round ────────────────────────
 # Opener bids the suit he asks about; the answer is the round of the control
@@ -145,7 +114,7 @@ when ab is beta, answered tab(t), rho.last = P, we.trump is C
 # (king or singleton), first (ace or void), and A with K or Q. Nearest suit
 # first in the order of the cheapest.
 
-when ab is beta, answered, rho.last = P, we.trump is S, !above_game
+when ab is beta, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is S, !above_game
   cheapest(H)  "CAB: asks about ♥"  alert  artificial
       when  ask_interest(S), sc_open(H)
       sets  ask=cab(H)
@@ -159,7 +128,7 @@ when ab is beta, answered, rho.last = P, we.trump is S, !above_game
       sets  ask=cab(D)
       priority 18
 
-when ab is beta, answered, rho.last = P, we.trump is H, !above_game
+when ab is beta, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is H, !above_game
   cheapest(S)  "CAB: asks about ♠"  alert  artificial
       when  ask_interest(H), sc_open(S)
       sets  ask=cab(S)
@@ -173,7 +142,7 @@ when ab is beta, answered, rho.last = P, we.trump is H, !above_game
       sets  ask=cab(D)
       priority 18
 
-when ab is beta, answered, rho.last = P, we.trump is D, !above_game
+when ab is beta, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is D, !above_game
   cheapest(H)  "CAB: asks about ♥"  alert  artificial
       when  ask_interest(D), sc_open(H)
       sets  ask=cab(H)
@@ -187,7 +156,7 @@ when ab is beta, answered, rho.last = P, we.trump is D, !above_game
       sets  ask=cab(C)
       priority 18
 
-when ab is beta, answered, rho.last = P, we.trump is C, !above_game
+when ab is beta, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is C, !above_game
   cheapest(H)  "CAB: asks about ♥"  alert  artificial
       when  ask_interest(C), sc_open(H)
       sets  ask=cab(H)

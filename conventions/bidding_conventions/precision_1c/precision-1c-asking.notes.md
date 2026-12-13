@@ -43,7 +43,7 @@ auction stays SMP's (Rick 12-13: asks only after 12+ positives).
 | SCAB | after a TAB or SAB answer (support shown) | four steps by control round; re-ask |
 | CAB (L-H) | 1♣–1NT–2NT, `strength>=slam_invite` | four steps of two controls |
 | Beta | opener's raise, as TAB's trigger | five steps, controls up to 3, 4, 5, 6, 7+ |
-| TAB / repeat TAB | after Beta: the trump suit; again at once | the TAB steps; repeat: length, which one, which pair |
+| TAB | after Beta: the trump suit again | the TAB steps (repeat TAB is not built, see below) |
 | CAB (Dubois) | a side suit, after TAB | five steps, nearest = no control; five-level compression; repeat |
 | ETA | the 4441's suit, as TAB4 | none, one, two, three top honours (steps 1, 2, 4, 6) |
 
@@ -86,6 +86,7 @@ Control bids are replaced: these rules rank above the base control bids
 
 ## Deviations and gaps
 
+- **Repeat TAB** (Dubois 6.3) is not built: see Judgment.
 - **Skipped, noted:** modified TAB (L-H 12.1.3, a guess at a multi-meaning
   call) has no use except opener naming the singleton after 1♣–2♠; opener
   never does. Not built. Above-game SCAB answers (L-H 12.3.3, three steps) are
@@ -114,32 +115,56 @@ none` (param `ab = bidding_conventions/precision_1c:asking_bids default none`),
 or the interest condition decides. Nothing here edits `precision-1c-rebids.bid`
 or P2's files.
 
-## Judgment (2026-12-13)
+## Judgment
 
 Self A/B, `none` against each option for North-South only (`--ns-set`), on
 2,000 pre-solved deals of the Pavlicek index (`rbb select --from pavlicek
---rotate`, first 2,000 matches): South a 1♣ opener (16+, or 17-19 and 22+
-balanced), North 12+ with a five-card suit that is his longest (1♠, 2♥, 2♦,
-2♣), 29+ combined HCP, East and West under 10. Both pairs on the
-Standard-Modern-Precision card (East-West: 21GF-DEFAULT). Verdict: the
-`errors_diff.py` line, contract errors of North-South, p-weighted (profile
-`default`), halves = even / odd boards; one binary (engine
-`precision-asking`), probes/tools/self_ab.py.
+--rotate`, first 2,000 matches): South a 1♣ opener, North 12+ with a five-card
+suit that is his longest, 29+ combined HCP, East and West under 10. Both
+pairs on the Standard-Modern-Precision card (East-West: 21GF-DEFAULT).
+Verdict: the `errors_diff.py` line, North-South contract errors, p-weighted,
+halves = even / odd boards. Deals carry no reference auction (self_ab.py adds
+a four-pass one, rusty-bidding-bot#158).
 
-| Option | Boards changed | Verdict (IMPs) | Taken as doubled | Halves | z | Word |
+| Run | Option | Changed | Verdict (IMPs) | Halves | z | Word |
 |---|---|---|---|---|---|---|
-| `tab_cab` | 1,540 | +875 | +803 | +600 / +275, agree | +3.9 | gains |
-| `beta` | 708 | -221 | -270 | -42 / -179, agree | -1.3 | leans loss |
+| 12-13, before the merges of P2 and #156 | `tab_cab` | 1,540 | +875 | +600 / +275 | +3.9 | gains |
+| | `beta` | 708 | -221 | -42 / -179 | -1.3 | leans loss |
+| 12-13, merged, after the fixes below | `tab_cab` | 1,515 | -543 | -183 / -360, agree | -2.6 | loses |
+| | `beta` | 669 | -260 | -74 / -186, agree | -1.7 | leans loss |
 
-DD IMPs to North-South: +1,584 (`tab_cab`), -203 (`beta`). The other side's
-contract errors: -67 and +5. Caveats: the reference auction in the deals
-file is a placeholder (`1C P 1S P 4S`), so nothing here is scored against
-BBA; the deals are the opener-with-a-fit slam zone, not all 1♣ auctions;
-the changed boards are mostly opener's first rebid (TAB or Beta against a
-natural raise or game bid). Read as: asking beats the natural slam
-judgment on these deals when the answers are honours (TAB, SCAB), and the
-controls count (Beta) alone does not; Beta's later TAB and CAB are the same
-machinery. Lackwood and the trump jack are later.
+The base arm (`none`) changed under the first run: P2's natural continuations
+(control bids, RKC after a raise) and #156's slam layers now bid these deals
+well, and the asking sequences lose to them most where they find fewer
+grands (base 7 to option 6: 46 boards, -479 IMPs for `tab_cab`; 37 boards,
+-369 for `beta`, before the fixes) and where they stop short of slam.
+
+**What the losing beta boards showed (12-13)**
+- Bug, fixed: opener's game sign-off (4♥ after the Beta and TAB answers) was
+  answered as a raise by the base keycard and cue-bid rules; partner went on
+  to 4NT or 5♣ and the auction ended in an unanswered ask (16 boards ending in
+  5♣, -166 IMPs). The answerer now passes opener's game sign-off.
+- Bug, fixed: after a keycard answer (5♥ over 4NT) the placement rules read
+  it as an answer to an ask of ours and passed ("the answer is game"). The
+  placement and ask contexts now exclude the keycard, queen, king, Kickback
+  and control answers.
+- Misreading of Dubois, fixed by removal: repeat TAB (the trump suit again, at
+  once) is 4♠ after 2♠-3♠ asks and answers: game, indistinguishable from the
+  sign-off, so partner answered sign-offs as asks. His repeat TAB sits below
+  game over his transfers; over our natural positives the asks start a level
+  lower and it never does. Not built.
+- Bug, fixed (tab_cab): opener with a fit and a second suit of five bid it as
+  SAB instead of raising (TAB); SAB now needs no fit (no three of a major,
+  no four of a minor in responder's suit).
+- Faithful loss, left: opener bids the small slam straight after an answer
+  where the base asks for keycards and finds the grand; the grand needs
+  first-round control everywhere and a solid trump suit
+  (`we.quality(t) = 3`). Loosening it (worth_yes(7) alone) bid 7♠ opposite a
+  trump suit with one honour, so the gate stays.
+- Judgment, left: slam layer calls after the answers (4-5 board groups each).
+
+tab_cab no longer beats the base on the merged branch. The default stays
+`none`; both options stay as faithful, measurable alternatives.
 
 ## Sources
 
