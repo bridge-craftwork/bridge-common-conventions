@@ -1,0 +1,19 @@
+# CRASH over a strong 1♣ (the default card with Precision 1♣ and CRASH on).
+card    21GF-DEFAULT bidding_conventions/precision_1c=true competitive_bidding/crash=true
+dealer  E
+vul     None
+
+# seat hand                  | auction     | expect | why
+S KQ752.43.84.AJ62         | 1C          | 1D     | clubs and spades: the same colour
+S 8.KJ973.AQ95.J62          | 1C          | 1D     | diamonds and hearts: the same colour
+S 82.43.KJ752.AQ95           | 1C          | 1H     | both minors: the same rank
+S KQ752.AJ97.43.62          | 1C          | 1H     | both majors: the same rank
+S 8.AJ973.43.KQ952          | 1C          | 1N     | clubs and hearts: the same shape
+S KQ752.4.AJ974.62          | 1C          | 1N     | diamonds and spades: the same shape
+S AQ9752.43.J8.J62          | 1C          | 1S     | natural spades
+S AQ54.KJ3.AQ4.KJ4         | 1C          | X      | 17 HCP, 4-3-3-3: the strength double
+# Advancer.
+N 82.K943.QJ97.J96         | 1C 1D P     | 1H     | hearts preferred: diamonds and hearts
+N Q82.43.J972.QJ96         | 1C 1D P     | 2C     | clubs: clubs and spades
+N Q982.K43.J72.QJ9        | 1C 1H P     | 1S     | the majors: spades
+N 82.43.KJ972.QJ96         | 1C 1H P     | 2D     | the minors: diamonds

@@ -1,0 +1,8 @@
+# 1NT 14-16 balanced (not 1C).
+# Auction: 1NT. Source: SMP p. 12, 70.
+# Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
+# the opener (dealer south); both opponents are kept quiet.
+dealer south
+produce 100
+condition shape(south, any 4333+any 4432+any 5332) and hcp(south)>=14 and hcp(south)<=16 and hcp(east)<10 and hcp(west)<10
+action printpbn

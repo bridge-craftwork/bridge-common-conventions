@@ -1,0 +1,35 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Opener's notrump rebids after 1C-1D, by `two_nt_opening`; the rest of
+# opener's rebids are P2's.
+#   smp        1NT 17-19   2NT 22-24   3NT 25-27   (Neill p. 15)
+#   smp_19_20  1NT 17-18   2NT 21-23   3NT 25-27   (Neill p. 124 gives the first
+#              two; 24 balanced and the 3NT edge are ours)
+#   bba        1NT 16-19   2NT 20-22   3NT 23-27   (BBA's Precision cards, probes
+#              probes/bba-2nt-*.toml in rusty-bidding-bot, 2026-12-12)
+# Responder then uses the notrump system as over a 1NT or 2NT opening (Neill
+# p. 15).
+
+module precision-1c-rebids "Precision 1♣: notrump rebids after 1♦"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  precision-1c-opening
+  param  tno = bidding_conventions/precision_1c:two_nt_opening default smp
+
+after 1C:strong_club (P) 1D (P)
+  1N  "17-19 HCP, balanced"   shows balanced, hcp=17..19
+      when  tno is smp
+  1N  "17-18 HCP, balanced"   shows balanced, hcp=17..18
+      when  tno is smp_19_20
+  1N  "16-19 HCP, balanced"   shows balanced, hcp=16..19
+      when  tno is bba
+  2N  "22-24 HCP, balanced"   shows balanced, hcp=22..24
+      when  tno is smp
+  2N  "21-23 HCP, balanced"   shows balanced, hcp=21..23
+      when  tno is smp_19_20
+  2N  "20-22 HCP, balanced"   shows balanced, hcp=20..22
+      when  tno is bba
+  3N  "25-27 HCP, balanced"   shows balanced, hcp=25..27
+      when  tno is smp | tno is smp_19_20
+  3N  "23-27 HCP, balanced"   shows balanced, hcp=23..27
+      when  tno is bba
