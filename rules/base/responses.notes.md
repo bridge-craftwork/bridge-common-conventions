@@ -552,6 +552,19 @@ o2 -71, i1 +64, i2 -47 (halves split), on the acting side's p-weighted
 contract errors, rbb 97b59ed vs bd4ec8c. Shelved by Rick 2026-12-11 (branch
 gap-game, not merged).
 
+## A passed hand's one-level new suit is not forcing (Rick 2026-12-11)
+
+Rick ruled 2026-12-11: a passed hand's 1-level new-suit response is not
+forcing; opener may pass a minimum with a fit or tolerance for the suit.
+This replaces the withdrawn "(c) BBA bug" ruling (which read BBA's opener
+passing such a response as a BBA bug). Every one-level new-suit response
+(over 1C: 1D 1H 1S, up the line and Walsh; over 1D: 1H 1S; over 1H: 1S) is
+now two rules: unpassed (`when !passed_hand`, `sets forcing=round`) and
+passed (`when passed_hand`, no `sets`). Opener's pass is in rebids.bid
+(after `1x (P) 1y (P)`: `y>=3`, `x<=5`, minimum suit points, partner capped
+at 11 HCP); it ranks below a four-card raise and any suit of opener's own.
+Tests: responses.test, rebids.test. Judged by `rbb adopt` (see the PR).
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
