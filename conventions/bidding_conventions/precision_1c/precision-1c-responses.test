@@ -36,4 +36,11 @@ card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_openi
 dealer  N
 S 5.2.AQ4.AKQJ9875     | 1C P | 2C | 12+ HCP, eight clubs: the positive, not 6NT
 S 95.J6.987653.A63      | 1C P | 1D | 5 HCP with a six-card suit: negative, not upgraded
-S 762.J9.J.AJT8742      | 1C P | 1H | 7 HCP with a seven-card suit: upgrades
+S 762.J9.J.AJT8742      | 1C P | 1D | 7 HCP with a poor seven-card suit: not upgraded
+# The 7-point upgrade (p. 36): ace and king, not three kings or any six-card suit.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+S A93.K765.985.632      | 1C P | 1H | 7 HCP, ace and king: upgrades
+S 4.QT84.KT9732.Q7      | 1C P | 1D | 7 HCP, a poor six-card suit: 1D
+
+S 4.8.KQJ976.J8432     | 1C P | 1H | 7 HCP, a good six-card suit: upgrades
