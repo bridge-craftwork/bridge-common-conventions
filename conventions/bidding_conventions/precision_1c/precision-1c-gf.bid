@@ -14,6 +14,7 @@
 module precision-1c-gf "Precision 1♣: natural game-force development"
   kind   convention
   convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
   needs  precision-1c-opening
 
 when we.gf, !they.bid, we.trump is none, !game_reached, !asked
