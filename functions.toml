@@ -29,7 +29,7 @@ setting = "competitive.vs_1nt_weak.system"
 label = "Defense vs weak 1NT"
 options = ["cappelletti", "modified_cappelletti", "landy", "multi_landy", "dont", "meckwell", "suction", "natural", "other"]
 value_aliases = { Hamilton = "cappelletti", Pottage = "cappelletti", "Disturbing Opponents NT" = "dont", Penalty = "other", Standard = "other", "Strong - Suction" = "suction", "Weak - Suction" = "suction", "Strong 14+ (Meckwell)" = "meckwell", "Weak (Cappelletti)" = "cappelletti", "Strong 1NT" = "other", "Weak 1NT" = "other", Strong = "other", Weak = "other", "(Strong)" = "other", "(Weak)" = "other", "Strong/Weak" = "other" }
-desc = "Not read by the rules yet: vs_1nt_strong.system is played against every range"
+desc = "Played against their weak 1NT (a range whose top is 14 or less, read from their announced range); unset, the strong part is played against every range"
 level = 5
 skill = ["competitive_bidding/defense_vs_1nt", "competitive_bidding/cappelletti", "competitive_bidding/modified_cappelletti", "competitive_bidding/dont", "competitive_bidding/meckwell", "competitive_bidding/landy", "competitive_bidding/multi_landy", "competitive_bidding/suction"]
 

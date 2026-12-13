@@ -49,3 +49,39 @@ W .KQ953.A43.AJ972      | 1NT P 2H        | 2S  | hearts and clubs over the tran
 card    21GF-DEFAULT
 dealer  N
 W AQJ64.97.A.K9765      | 1NT P 2D        | P   | by default we do not cue their transfer
+
+# ── The weak part (defence_to_1nt.weak), read for the first time ─────
+# Rick 2026-12-13: a weak 1NT is a range whose top is 14 or less, read from
+# THEIR announced range; our card says which defence we play. North-South play
+# Cappelletti against a strong 1NT and DONT against a weak one. EW's weak
+# 1NT is the default card with the range changed (12-14).
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defence_to_1nt.weak=competitive_bidding/dont
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+dealer  E
+vul     None
+S AQ652.QJ82.3.AJ2          | 1NT       | 2H     | their weak 1NT: DONT, hearts and a higher suit
+S AKJ5.KQJ6.Q4.K32          | 1NT       | P      | DONT has no penalty double: pass
+dealer  W
+S AQ652.QJ82.3.AJ2          | 1NT P P   | 2H     | balancing, their weak 1NT: DONT
+dealer  E
+# Against a strong 1NT (the default 15-17) the same card plays the strong part.
+ew-card 21GF-DEFAULT
+S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | their strong 1NT: Cappelletti, both majors
+dealer  W
+S AQ652.QJ82.3.AJ2          | 1NT P P   | 2D     | balancing, their strong 1NT: Cappelletti
+# 14-16 is strong: the top is above 14.
+dealer  E
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | a 14-16 1NT is strong
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=10 notrump.one_nt.range_max=12
+S AQ652.QJ82.3.AJ2          | 1NT       | 2H     | a 10-12 1NT is weak
+# With the weak part unset the strong part is played against every range.
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | weak part unset: Cappelletti against their weak 1NT too
+# A weak part with the strong part natural: natural calls over the strong 1NT, Cappelletti over the weak.
+card    21GF-DEFAULT defence_to_1nt.strong=none defence_to_1nt.weak=competitive_bidding/cappelletti
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | weak 1NT: Cappelletti
+ew-card 21GF-DEFAULT
+S AQ652.QJ82.3.AJ2          | 1NT       | 2S     | strong 1NT: natural five spades
