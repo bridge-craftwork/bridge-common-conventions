@@ -140,7 +140,7 @@ after 1x (P) 1y (P) when !tw(x)
       when  partner.hcp<=11
   2y  "Raise: 4+ {y}, minimum"             shows y>=4, tp(y)<=t_jump_raise_support_points_min-1   sets trump=y
       when  !raise_hcp
-  3y  "Jump raise: 4+ {y}, {t_jump_raise_support_points_min}-{t_jump_raise_support_points_max}"          shows y>=4, tp(y)=t_jump_raise_support_points_min..t_jump_raise_support_points_max   sets trump=y
+  3y  "Jump raise: 4+ {y}, {t_jump_raise_support_points_min}-{t_jump_raise_support_points_max}"          shows y>=4, tp(y)=t_jump_raise_support_points_min..t_jump_raise_support_points_max-1 | (tp(y)>=t_jump_raise_support_points_max, hcp<=14)   sets trump=y
       when  y is H | y is S, !raise_hcp   # a major: 19+ jumps to game
   # BBA raises a major on HCP and length, not shortness: 2y up to 14,
   # 3y 15-17 (HCP + a point a card beyond four), game with 18 HCP or 17
@@ -195,7 +195,10 @@ after 1x (P) 1y (P) when !tw(x)
       shows balanced | shape 5-4-2-2, above_weak_nt, y<=3
       when  weak_nt
 after 1x (P) 1M (P) when !tw(x)
-  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, strength(tp(M), hcp)>=game   sets trump=M
+  # 4M jumps to game on 18+ support points, 15+ HCP: responder may hold
+  # only 6 (Rick 2026-12-12; Brill's 161 such calls were all 18+ HCP, but
+  # Rick rules on support points: about 15 HCP and a singleton is enough).
+  4M  "Game raise: 4+ {M}, 18+ support points"            shows M>=4, hcp>=15, tp(M)>=18   sets trump=M
       when  !raise_hcp
       priority 1                           # support first, ahead of a jump shift (BBA)
   4M  "Game raise: 4+ {M}"
@@ -901,8 +904,11 @@ after 1x (P) 3y (P) when y is not x, we.trump is none, !weak_js3   # not a splin
 # fourth suit at the one level is always a major, so it binds to `M`.
 after 1x (P) 1y (P) 1z (P) 1M (P) when !tw(x)
   2M  "Raise: 4+ {M}, minimum"             shows M>=4, tp(M)<=t_jump_raise_support_points_min_2-1   sets trump=M, ask=signoff
-  3M  "Jump raise: 4+ {M}, {t_jump_raise_support_points_min_2}-{t_jump_raise_support_points_max_2}"          shows M>=4, tp(M)=t_jump_raise_support_points_min_2..t_jump_raise_support_points_max_2   sets trump=M, ask=invite(M)
-  4M  "Game raise: 4+ {M}, 19+"            shows M>=4, strength(tp(M), hcp)>=game   sets trump=M
+  3M  "Jump raise: 4+ {M}, {t_jump_raise_support_points_min_2}-{t_jump_raise_support_points_max_2}"          shows M>=4, tp(M)=t_jump_raise_support_points_min_2..t_jump_raise_support_points_max_2-1 | (tp(M)>=t_jump_raise_support_points_max_2, hcp<=14)   sets trump=M, ask=invite(M)
+  # 4M jumps to game on 18+ support points, 15+ HCP: responder may hold
+  # only 6 (Rick 2026-12-12; Brill's 161 such calls were all 18+ HCP, but
+  # Rick rules on support points: about 15 HCP and a singleton is enough).
+  4M  "Game raise: 4+ {M}, 18+ support points"            shows M>=4, hcp>=15, tp(M)>=18   sets trump=M
   1N  "Minimum, no fit for {M}"            shows M<=3, hcp<=t_fit_hcp_min-1   sets ask=signoff
   2N  "{t_fit_hcp_min}-{t_fit_hcp_max}, no fit for {M}"              shows M<=3, hcp=t_fit_hcp_min..t_fit_hcp_max   sets ask=nt_invite
   2x  "Six or more {x}"                    shows x>=6, suit_points<=t_band_suit_points_max   sets ask=signoff

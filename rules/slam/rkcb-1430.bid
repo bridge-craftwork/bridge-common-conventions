@@ -15,6 +15,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  style = bidding_conventions/control_bids:style default first_or_second_round
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
+  param  kself  = bidding_conventions/roman_keycard:self_correct default always   # always | unless_strong | never (Rick 2026-12-12); never on the GIB and Brill cards
   param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
 # ── A keycard ask in a minor out of room (Rick, 2026-12-09) ──────────
@@ -87,6 +88,27 @@ define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keyc
 # When the card plays control bids (`slam.cue_bids.play`), a hand with a
 # bare suit goes to `control-bids.bid` first and comes back here only
 # once partner has shown a control.
+
+# ── 1x P 1M P 4M, responder (Rick 2026-12-12): the slam layers ─────────
+#
+# Partner's jump to game over my major shows 18+ support points and 15+ HCP, a wide range, and
+# the old count bars could not tell a 13-count from a 16 (rkcb-1430.notes.md; -76 IMPs against
+# BEN on 10k boards). `worth` reads the chance of twelve tricks from the table of double-dummy
+# counts (`we.slam`, the pack's slam-odds) over what partner may hold, against the scoring: ask
+# for keycards only when the slam is worth it blind (`worth_yes`); bid six direct only with a
+# narrowly known partner (never here, his range is wide). Not on `worth_ask` (slam-site A/B,
+# 2026-12-12, rkcb-1430.notes.md): its chance is too high here and the answers bid six missing a
+# keycard whatever the chance, so those asks lost 366 IMPs on 57 boards.
+after 1x (P) 1M (P) 4M (P) when rkcb, we.trump is suit, !asked, !minor_given_way
+  6M  "Small slam: the chance is enough and partner is narrowly known"
+      when  we.worth_yes(6, M, 0)
+      when  partner.tp(M).max - partner.tp(M).min <= 4
+      priority 3
+  4N  "Keycard ask in {M}: the slam is worth asking for"
+      when  we.worth_yes(6, M, 0)
+      sets  ask=keycards(M)
+      artificial
+      priority 2
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
   4N  "Keycard ask in {trump}"
@@ -321,6 +343,12 @@ when rkcb, asked keycards(t)
 
 # The asker places the contract. we.keycards(t) combines my exact count
 # with partner's answer; the deck limit of 5 keycards resolves "1 or 4".
+# The shape gate (Rick 2026-12-12, provisional): below 29 combined HCP
+# (my HCP and partner's floor) the average 6M does not pay even opposite
+# the higher count unless the asker's shape helps (rkcb-1430.notes.md,
+# calibration): a singleton or void, six trumps, or a ten-card fit.
+define kc_shape(t) = hcp + partner.hcp.min >= 29 | C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | we.fit(t).min >= 10
+
 when rkcb, answered keycards(t)
   7{t}  "Grand slam"
         when we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
@@ -341,17 +369,35 @@ when rkcb, answered keycards(t)
         when kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
+  5N    "King ask: the higher count is the likelier, and the grand is live"
+        when kstyle is five_nt, grand_odds(t), has(Q,t) | partner.last = 5S | q10(t)
+        sets ask=kings(t)
+        artificial
   6{t}  "Small slam"
         when kc_high(t)
+  # An answer that is one of two counts ("1 or 4", "0 or 3") that the
+  # deck and partner's strength do not settle (Rick, 2026-12-11, 12-12):
+  # - the asker bids six on the higher count when the engine says to
+  #   (`we.keycards_assume_high`: the odds among the hands partner's calls
+  #   allow reach the break-even of six over five at this scoring and
+  #   vulnerability, given how likely the teller is to correct a sign-off,
+  #   which the card's self-correct setting and his strength decide);
+  # - otherwise he signs off in five, and the answerer corrects to six
+  #   with the higher count (`keycard_correct`), where the card plays it
+  #   (`roman_keycard:self_correct` always or unless_strong; always is the default).
+  6{t}  "Small slam: the higher count is the likelier"
+        when maybe we.keycards(t)>=4, kc_shape(t), we.keycards_assume_high(t, kself)
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
   5{t}  "Signoff"
-        when we.keycards(t).max<=3     # filtered out as illegal when the answer
-                                       # is already 5{t}; P above covers that
+        when kself is not never, we.keycards(t).max<=3     # filtered out as illegal when the answer
+                                               # is already 5{t}; P above covers that
         sets ask=keycard_correct(t)    # partner corrects only with 3-4
   5{t}  "Signoff"
-        when maybe we.keycards(t)>=4   # 0 or 3 / 1 or 4 still open
+        when kself is not never, maybe we.keycards(t)>=4   # 0 or 3 / 1 or 4 still open
         sets ask=keycard_correct(t)
+  5{t}  "Signoff"
+        when kself is never
   # With clubs as trumps every answer but 5♣ passes the sign-off
   # (2026-10-05: we passed partner's artificial 5♦ on ~30 boards). Six
   # then: the answer is never a place to play, and an open count ("0 or
@@ -488,8 +534,12 @@ when answered king_in(z)
 
 # When the answer was ambiguous the asker signs off in five, and the answerer
 # corrects to six holding the higher count (3 or 4 keycards).
+# The exception (Rick, 2026-12-11): when the strength the answer showed
+# can only hold the higher count, the asker knew it and chose to stop, so
+# the answerer passes.
 when rkcb, asked keycard_correct(t)
   6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5
+        when shown.keycards(t).min < 3
   P     "Accepts the sign-off"
 
 # ── The queen ask (Rick, 2026-12-09) ─────────────────────────────────
@@ -514,8 +564,8 @@ when rkcb, asked keycard_correct(t)
 #
 # Keycards between us: all five, or at least four, known exactly or by
 # `kc_high` (30 HCP on our floor settle an open count, slam-entry.bid).
-define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5)
-define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t)
+define kc_q5(t) = we.keycards(t) = 5 | (kc_high(t), we.keycards(t).max = 5) | grand_odds(t)
+define kc_q4(t) = we.keycards(t) >= 4 | kc_high(t) | grand_odds(t)
 define q10(t) = we.fit(t).min >= 10
 define q_mine(t) = has(Q,t) | q10(t)
 
