@@ -14,12 +14,8 @@
 #   balanced, 2S 4-4-4-1, all 8-10 and game forcing.
 # natural: classic positives: the suit or 1NT at 8+ (no step response),
 #   1D 0-7. Our reading; SMP does not play it.
-# transfer (Rowberg, public domain: "Precision 1C Auctions and System",
-#   samples 1-40; Lambie-Hanson and Slusky, section 2): every response of
-#   8+ is game forcing and shows a suit by the bid below it, 1H spades,
-#   2C diamonds, 2D hearts, 1NT clubs, 1S balanced with no five-card suit,
-#   2H 3C 2NT 3D 4-4-4-1 by its singleton (spades, diamonds, clubs, hearts).
-#   Opener's completions are the relay option's (P5), not written here.
+# A transfer-positive value (Lambie-Hanson and Slusky, section 2) is a later,
+# separate task.
 #
 # Opener's rebids are rebids.bid's natural ones for now (P2).
 
@@ -44,7 +40,7 @@ define prim_c = C>=5, C>S, C>H, C>D
 after 1C:strong_club (P)
   1D  "Negative: 0-7 HCP, any shape"  alert
       shows hcp<=6 | (hcp=7, !upgrade7)
-      when  resp is strength | resp is natural | resp is transfer
+      when  resp is strength | resp is natural
       artificial
       priority -1
   1H  "Game forcing: 8-11 HCP, any shape"  alert
@@ -124,53 +120,5 @@ after 1C:strong_club (P)
       sets  forcing=game
   2S  "Positive: 4-4-4-1, 8+ HCP"  alert  shows hcp>=8, four441
       when  resp is natural
-      artificial
-      sets  forcing=game
-
-# ── transfer (Rowberg): 8+ and game forcing, the suit by the bid below it
-after 1C:strong_club (P)
-  1H  "Transfer: five or more spades, 8+ HCP, game forcing"  alert
-      shows hcp>=8, prim_s
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  1S  "Balanced, 8+ HCP, no five-card suit, game forcing"  alert
-      shows hcp>=8, balanced, no5
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  1N  "Transfer: five or more clubs, 8+ HCP, game forcing"  alert
-      shows hcp>=8, prim_c
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  2C  "Transfer: five or more diamonds, 8+ HCP, game forcing"  alert
-      shows hcp>=8, prim_d
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  2D  "Transfer: five or more hearts, 8+ HCP, game forcing"  alert
-      shows hcp>=8, prim_h
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  2H  "4-4-4-1, singleton spade, 8+ HCP, game forcing"  alert
-      shows hcp>=8, S=1, four441
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  2N  "4-4-4-1, singleton club, 8+ HCP, game forcing"  alert
-      shows hcp>=8, C=1, four441
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  3C  "4-4-4-1, singleton diamond, 8+ HCP, game forcing"  alert
-      shows hcp>=8, D=1, four441
-      when  resp is transfer
-      artificial
-      sets  forcing=game
-  3D  "4-4-4-1, singleton heart, 8+ HCP, game forcing"  alert
-      shows hcp>=8, H=1, four441
-      when  resp is transfer
       artificial
       sets  forcing=game

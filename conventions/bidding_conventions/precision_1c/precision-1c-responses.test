@@ -24,18 +24,6 @@ S KQ854.J73.64.AT9      | P P 1C P | 1S     | passed hand: five spades, 8-10
 S Q54.K73.J64.AT92      | P P 1C P | 1NT    | passed hand: balanced 8-10
 S 85.K732.Q64.JT92      | P P 1C P | 1D     | passed hand: 5 HCP: negative
 
-# The transfer treatment (Rowberg; Lambie-Hanson and Slusky section 2).
-card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:responses=transfer general.forcing_opening_1c=true general.forcing_opening_2c=false
-dealer  N
-S KQ854.J73.64.AT9      | 1C P    | 1H     | five spades: transfer
-S 85.K732.AQ6.AJ72      | 1C P    | 1S     | balanced, no five-card suit
-S 85.K73.64.AQJ974      | 1C P    | 1NT    | six clubs: transfer
-S 85.K7.AQJ974.Q92     | 1C P    | 2C     | six diamonds: transfer
-S 85.AQJ974.K7.Q92     | 1C P    | 2D     | six hearts: transfer
-S A532.KQ64.QJ98.7      | 1C P    | 2NT    | 4-4-4-1, singleton club
-S 7.KQ64.QJ98.A532      | 1C P    | 2H     | 4-4-4-1 shape, singleton spade
-S 8542.7.KQ64.AJ98      | 1C P    | 3D     | singleton heart
-
 # The natural treatment (classic positives).
 card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:responses=natural general.forcing_opening_1c=true general.forcing_opening_2c=false
 S KQ854.J73.64.AT9      | 1C P    | 1S     | five spades, natural

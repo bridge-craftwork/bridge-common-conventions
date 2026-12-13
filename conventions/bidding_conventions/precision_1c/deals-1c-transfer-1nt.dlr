@@ -1,8 +1,0 @@
-# 1C-1NT: five or more clubs, 8+ (transfer).
-# Auction: 1C P 1NT. Source: Rowberg samples 1-40 (public domain); Lambie-Hanson and Slusky section 2.
-# Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
-# the opener (dealer south); both opponents are kept quiet.
-dealer south
-produce 100
-condition ((not shape(south, any 4333+any 4432+any 5332) and hcp(south)>=16) or (shape(south, any 4333+any 4432+any 5332) and ((hcp(south)>=17 and hcp(south)<=19) or hcp(south)>=22))) and hcp(north)>=8 and (clubs(north)>=5 and clubs(north)>spades(north) and clubs(north)>hearts(north) and clubs(north)>diamonds(north)) and hcp(east)<10 and hcp(west)<10
-action printpbn

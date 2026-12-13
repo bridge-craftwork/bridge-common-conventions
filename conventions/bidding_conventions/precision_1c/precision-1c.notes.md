@@ -18,7 +18,6 @@ written in our own words with our own hands, and cites chapter and page.
 | Master Point Press free sample of the same book | Contents, opening table (pp. 12-15) | Same | Cite "SMP sample" |
 | Chris Lambie-Hanson and Marla Slusky, *Precision Notes* (2014) | Transfer positives, NT ladder, TAB, TAB4, SAB, SCAB, CAB, interference over 1♣ | No licence stated: all rights reserved | Reference for the `transfer` responses and the asking bids; cite section numbers |
 | Paul F. Dubois, *Imprecise Precision*, release 10.3 (2022) | Strength-first responses, 2♠ three-suited, heart relay, Beta control steps, TAB, CAB | No licence stated: all rights reserved | Second source; the `pass_double` interference scheme, Beta; cite section numbers |
-| Andrew Rowberg, "Precision 1C Auctions and System" (Bridge-Lessons-by-Andrew-Rowberg) | Transfer positives, 1♠ balanced, 4441 by the singleton, waiting relays and their answers | Public domain (Unlicense). Credit Andrew Rowberg | May be adapted; our `.test` hands are still our own, so the tests check our reading |
 | Karen McCallum and Kit Woolsey, *KK Relay* (Bridge Winners Press, 2021) | Shape relays over 1♣ positives, Control Ask, denial cue bids; ch. 20: Two-to-Go and Grammy | All rights reserved | Scope only; rules in our words, citing chapter |
 | BBA `Precision.bbsa`, `Precision-14-16.bbsa` and the PBS corpus | The yardstick (1NT 13-15 and 14-16) | Black box only | `compare` against BBA's auctions; never model BBA's code (clean room) |
 | Bridge Bum pages (Precision 2♦, impossible negative, Mathe, CRASH) | Short descriptions | Copyrighted web text | Cite, never copy |
@@ -27,14 +26,13 @@ written in our own words with our own hands, and cites chapter and page.
 
 All off or at the SMP default; nothing bids differently on a 2/1 card.
 
-- `precision_1c` (the module switch): `responses` (`strength` default, `natural`,
-  `transfer`), `min_hcp` (16), `min_hcp_balanced` (17), `impossible_negative`,
+- `precision_1c` (the module switch): `responses` (`strength` default, `natural`), `min_hcp` (16), `min_hcp_balanced` (17), `impossible_negative`,
   `three_suited` (`two_s` | `by_shortness`), `passed_hand`, `rebid_ladder`
   (`smp` | `heart_relay` | `gf_relay`), `kokish`, `vs_interference`
-  (`smp` | `pass_double` | `transfer`), and the asking bids `tab`, `tab4`,
+  (`smp` | `pass_double` | `transfer`; the last two are not built), and the asking bids `tab`, `tab4`,
   `sab`, `scab`, `cab`, `beta` (each its own switch, all off).
 - `precision_2d:shapes` (`4414_4405` | `with_4315`).
-- Own definitions, off: `rowberg_relay`, `kk_relay` (with `control_ask` and
+- Own definitions, off: `kk_relay` (with `control_ask` and
   `denial_cuebids`), `grammy`, `two_to_go`.
 - The `.bbsa` map (convention-card): a Precision card (`System type` 3) turns
   `precision_1c` on with the defaults. BBA has no key for any other field here.
@@ -61,10 +59,9 @@ switch: a card that does not play it bids exactly as before).
   suits natural. The 7-point upgrade (ace-king, two aces, void, five-five or six
   cards) follows p. 36; the 11-point upgrade to 12+ is not written. The book's
   1♣-1♥ continuations (pp. 36-44) belong to P2.
-- **`natural`** (our reading, SMP does not play it) and **`transfer`**
-  (Rowberg samples 1-40; Lambie-Hanson and Slusky section 2): 8+ game forcing,
-  the transfer suits as in the register above. Opener's completions and the
-  waiting relays are the relay option's (P5).
+- **`natural`** (our reading, SMP does not play it): 8+ game forcing, the suit
+  or notrump. A transfer-positive value (Lambie-Hanson and Slusky, section 2) is
+  a later, separate task; so are the relay options.
 - **Balanced bands** (Neill p. 12 and p. 90; p. 124 for the option): 1NT 14-16,
   1♣ 17-19, 2NT 20-21, 1♣ 22+ (rebids 1NT 17-19, 2NT 22-24, 3NT 25-27, p. 15).
   BBA's Precision cards open 1♣ on 20-21 balanced, where SMP says 2NT: BBA's
@@ -127,5 +124,5 @@ fields exist so they can be answered by a card setting.
 
 ## Sources
 
-Cited above: Neill (SMP), Lambie-Hanson and Slusky, Dubois, Rowberg
-(public domain), McCallum and Woolsey, BBA corpus (black box), Bridge Bum.
+Cited above: Neill (SMP), Lambie-Hanson and Slusky, Dubois,
+McCallum and Woolsey, BBA corpus (black box), Bridge Bum.
