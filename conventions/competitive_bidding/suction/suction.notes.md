@@ -302,8 +302,15 @@ four per board (-1.97) and cuts the total loss to -415 on 210 boards, with
 the DD IMPs still positive (+349, +323 / +26, halves do not quite agree),
 but it is still a loss on the verdict (both halves) and on the net. As with
 the floor, restricting the convention shrinks the loss by acting less, not
-by turning it. The 2NT context stays off and the pack is unchanged. Next, if
-wanted: B2 with the 10+ floor (the two best together, about 100 boards).
+by turning it. The 2NT context stays off and the pack is unchanged.
+
+**Parked (Rick, 2026-12-13).** Suction over 2NT is parked; B2 with the 10+
+floor is not run (about 100 boards cannot settle it). The DD IMPs flatter
+Suction here: the opponents' doubling errors are the largest term in every
+2NT row (-3,818 at 6-14, -1,019 at B2), so DD credits Suction with the
+doubles our defending engine fails to make. Against opponents who double,
+the real loss is probably larger than the verdict shows. Suction is done
+apart from whatever comes back on the 1C card defaults.
 
 ## Self A/B (2026-10-05)
 
