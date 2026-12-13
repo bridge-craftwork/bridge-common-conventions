@@ -17,3 +17,12 @@ N 82.K943.QJ97.J96         | 1C 1D P     | 1H     | hearts preferred: diamonds a
 N Q82.43.J972.QJ96         | 1C 1D P     | 2C     | clubs: clubs and spades
 N Q982.K43.J72.QJ9        | 1C 1H P     | 1S     | the majors: spades
 N 82.43.KJ972.QJ96         | 1C 1H P     | 2D     | the minors: diamonds
+# CRASH: NS play it against an East-West strong club (ew-card line).
+card    21GF-DEFAULT competitive_bidding/crash=true
+ew-card Standard-Modern-Precision
+dealer  E
+vul     None
+
+# seat hand                  | auction     | expect | why
+S KQ752.43.84.AJ62         | 1C          | 1D     | clubs and spades: the same colour
+S 82.43.KJ752.AQ95           | 1C          | 1H     | both minors: the same rank

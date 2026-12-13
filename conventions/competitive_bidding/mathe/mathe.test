@@ -21,3 +21,12 @@ N 852.43.Q72.KQJ63           | 1C 1N P     | 2C     | clubs preferred
 dealer  E
 vul     EW
 S KQ52.AJ97.432.62           | 1C          | X      | 4-4 in the majors at favourable vulnerability
+# Mathe: NS play it against an East-West strong club (ew-card line).
+card    21GF-DEFAULT competitive_bidding/mathe=true
+ew-card Standard-Modern-Precision
+dealer  E
+vul     None
+
+# seat hand                  | auction     | expect | why
+S KQ52.AJ973.43.62           | 1C          | X      | five-four in the majors: Mathe over their strong club
+S 62.43.KJ752.AQ95           | 1C          | 1N     | minors, 5-4
