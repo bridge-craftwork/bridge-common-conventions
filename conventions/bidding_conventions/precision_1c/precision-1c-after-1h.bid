@@ -1,0 +1,155 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# After 1C-1H (8-11 HCP, any shape, game forcing) and after a 12+ positive
+# response: opener's rebid and the natural development to a fit and to game.
+# Standard Modern Precision, Neill pp. 36-45 ("Continuations after 1C-1H",
+# "Splinters", "Waiting 2NT", "Opener's jump rebids", "12+ HCP responses").
+# The asking bids after a positive (P4's) and Kickback are not here.
+#
+# Opener, 1C-1H (nothing about responder's shape):
+#   1NT 2NT 3NT  balanced; responder then uses the 1NT / 2NT system
+#                (17-19, 22-24, 25-27; the ladder of precision-1c-rebids.bid)
+#   1S 2C 2D 2H  the primary suit: the longest of five or more, the higher of two
+#                fives, the five-card suit before a four-card one; a four-card
+#                major is not shown first (the book's 1C-1H-2C with four hearts)
+#   2S           4-4-4-1, any singleton; 2NT asks for it, 3C 3D 3H 3S answer
+#   3x           a self-sufficient suit, slam interest: the suit is trumps
+# Game forcing from the first call: 1C set the force and 1H keeps it.
+
+module precision-1c-after-1h "Precision 1♣: opener's rebid after a positive response"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  precision-1c-after-1d
+  param  tno = bidding_conventions/precision_1c:two_nt_opening default smp
+
+# The balanced rebids after 1H, as after 1D (precision-1c-rebids.bid).
+after 1C:strong_club (P) 1H (P)
+  1N  "17-19 HCP, balanced"   shows balanced, hcp=17..19
+      when  tno is smp
+  1N  "17-18 HCP, balanced"   shows balanced, hcp=17..18
+      when  tno is smp_19_20
+  1N  "16-17 HCP, balanced"   shows balanced, hcp=16..17
+      when  tno is bba
+  2N  "22-24 HCP, balanced"   shows balanced, hcp=22..24
+      when  tno is smp
+  2N  "21-23 HCP, balanced"   shows balanced, hcp=21..23
+      when  tno is smp_19_20
+  2N  "18+ HCP, balanced"   shows balanced, hcp>=18
+      when  tno is bba
+  3N  "25-27 HCP, balanced"   shows balanced, hcp=25..27
+      when  tno is smp | tno is smp_19_20
+
+# The primary suit (Neill p. 36): five or more cards; of two five-card suits the
+# higher, of a longer and a shorter the longer.
+after 1C:strong_club (P) 1H (P)
+  1S  "Five or more spades: forcing"      shows prim_s, !balanced
+  2H  "Five or more hearts: forcing"      shows prim_h, !balanced
+  2D  "Five or more diamonds: forcing"    shows prim_d, !balanced
+  2C  "Five or more clubs: forcing"       shows prim_c, !balanced
+  2S  "4-4-4-1, any singleton: 2NT asks"  alert
+      shows four441, !balanced
+      artificial
+      priority 1
+  # A self-sufficient suit and slam interest (p. 41): the jump shift sets the suit.
+  3C  "Self-sufficient clubs, slam interest"    shows C>=7 | (C>=6, quality(C)>=good), hcp>=21
+      sets  trump=C
+  3D  "Self-sufficient diamonds, slam interest" shows D>=7 | (D>=6, quality(D)>=good), hcp>=21
+      sets  trump=D
+  3H  "Self-sufficient hearts, slam interest"   shows H>=7 | (H>=6, quality(H)>=good), hcp>=21
+      sets  trump=H
+  3S  "Self-sufficient spades, slam interest"   shows S>=7 | (S>=6, quality(S)>=good), hcp>=21
+      sets  trump=S
+
+# Responder asks for the 4-4-4-1 singleton.
+after 1C:strong_club (P) 1H (P) 2S (P)
+  2N  "Asks for the singleton"  alert
+      artificial
+      sets  ask=singleton4441
+after 1C:strong_club (P) 1H (P) 2S (P) 2N (P)
+  3C  "Singleton club"      shows four441, C=1
+  3D  "Singleton diamond"   shows four441, D=1
+  3H  "Singleton heart"     shows four441, H=1
+  3S  "Singleton spade"     shows four441, S=1
+
+# After the 12+ 4-4-4-1 response (1C-2S) opener asks for the singleton too.
+after 1C:strong_club (P) 2S (P)
+  2N  "Asks for the singleton"  alert
+      artificial
+      sets  ask=singleton4441
+      priority 1
+after 1C:strong_club (P) 2S (P) 2N (P)
+  3C  "Singleton club"      shows four441, C=1
+  3D  "Singleton diamond"   shows four441, D=1
+  3H  "Singleton heart"     shows four441, H=1
+  3S  "Singleton spade"     shows four441, S=1
+
+# ── Responder's second call (Neill pp. 36-40) ──────────────────────────
+# Opener has shown a primary suit of five or more (the rebid after 1H). The
+# moment a major fit of eight cards is known the major is raised, which sets
+# it as trumps (a "flag", p. 37) and leaves the cue bids to the slam layer. A
+# new suit is responder's own primary suit, five or more; 2NT waits with no
+# fit and no side suit (p. 40); a minor is raised on four.
+after 1C:strong_club (P) 1H (P) 1S (P)
+  2S  "Raise: three or more spades, sets the suit"   shows S>=3
+      sets  trump=S, forcing=game
+      priority 1
+  2H  "Five or more hearts"     shows prim_h
+  2D  "Five or more diamonds"   shows prim_d
+  2C  "Five or more clubs"      shows prim_c
+  2N  "Waiting: no fit, no side suit"  shows S<=2, H<=4, D<=4, C<=4
+      priority -1
+
+after 1C:strong_club (P) 1H (P) 2y (P) when y is not S
+  cheapest(y)  "Raise: three or more {y}, sets the suit"   shows y>=3
+      when  y is H
+      sets  trump=y, forcing=game
+      priority 1
+  cheapest(y)  "Raise: four or more {y}, sets the suit"    shows y>=4
+      when  y is C | y is D
+      sets  trump=y, forcing=game
+  cheapest(S)  "Five or more spades"     shows prim_s
+  cheapest(H)  "Five or more hearts"     shows prim_h   when y is not H
+  cheapest(D)  "Five or more diamonds"   shows prim_d   when y is not D
+  cheapest(C)  "Five or more clubs"      shows prim_c   when y is not C
+  cheapest(N)  "Waiting: no fit, no side suit"
+      shows S<=4, H<=4, D<=4, C<=4
+      priority -1
+
+# ── Opener after a 12+ positive (pp. 45, 36-40) ────────────────────────
+# Responder's suit is natural and five or more, so opener with three cards in a
+# major raises it and sets it as trumps; otherwise opener describes as after
+# 1H: the primary suit, then notrump.
+after 1C:strong_club (P) 1S (P)
+  2S  "Raise: three or more spades, sets the suit"   shows S>=3
+      sets  trump=S, forcing=game
+      priority 2
+after 1C:strong_club (P) 2H (P)
+  3H  "Raise: three or more hearts, sets the suit"   shows H>=3
+      sets  trump=H, forcing=game
+      priority 2
+after 1C:strong_club (P) 1S (P)
+  1N  "Balanced, 17-19 HCP"            shows balanced, hcp=17..19
+  cheapest(H) "Five or more hearts"    shows prim_h, !balanced
+  cheapest(D) "Five or more diamonds"  shows prim_d, !balanced
+  cheapest(C) "Five or more clubs"     shows prim_c, !balanced
+after 1C:strong_club (P) 2y (P) when y is not S
+  cheapest(y) "Raise: four or more {y}, sets the suit"  shows y>=4
+      when  y is C | y is D
+      sets  trump=y, forcing=game
+  cheapest(S) "Five or more spades"    shows prim_s, !balanced
+  cheapest(H) "Five or more hearts"    shows prim_h, !balanced   when y is not H
+  cheapest(D) "Five or more diamonds"  shows prim_d, !balanced   when y is not D
+  cheapest(C) "Five or more clubs"     shows prim_c, !balanced   when y is not C
+  cheapest(N) "Balanced, 17+ HCP: no fit shown"  shows balanced, hcp>=17
+      priority -1
+
+# After 1C-1NT (12+, balanced, no five-card suit) opener shows a suit of five or
+# more, or goes through notrump; the 1NT system's Stayman applies after a
+# notrump rebid (Neill p. 45).
+after 1C:strong_club (P) 1N (P)
+  cheapest(S)  "Five or more spades"    shows prim_s
+  cheapest(H)  "Five or more hearts"    shows prim_h
+  cheapest(D)  "Five or more diamonds"  shows prim_d
+  cheapest(C)  "Five or more clubs"     shows prim_c
+  2N  "Balanced, 17-24 HCP, no five-card suit"  shows balanced, hcp>=17
+      priority -1
