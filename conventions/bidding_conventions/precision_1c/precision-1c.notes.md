@@ -354,7 +354,9 @@ written. 2D is the Bridge Bum structure and already reads `2D (X)`; over an
 overcall it keeps the generic rules (p. 87's redouble for the better major is
 not written).
 
-**Open questions for Rick.**
+**Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
+
+**Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
    synced: the card loader refuses an unknown field. Set it to true in that
