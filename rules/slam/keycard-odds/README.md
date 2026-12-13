@@ -19,3 +19,13 @@ Reproduces Rick's table for South holding 1: P(4 | "1 or 4") 0.0% at 20
 combined HCP, 0.5% at 22, 3.8% at 24, 10% at 25, 25% at 26, 52% at 27, 81% at
 28, 97% at 29, 100% from 30; P(3 | "0 or 3") 34% at 20, 59% at 21, 81% at 22,
 93% at 23, 98% at 24, 99.7% at 25, 100% from 26.
+
+**On fit deals (Rick 2026-12-12, calibration of `we.keycards_assume_high`).** The tables above
+are not conditioned on a trump fit, but a keycard ask is made with one, and a fit puts the trump
+king and length in the same hands. `keycards-fit.txt` counts the same cells on the 10,485,760
+random solved deals of Richard Pavlicek (c) 2007, rpbridge.net (noncommercial use, aggregates
+only), asker North in every rotation, eight or more spades between the hands:
+`build_keycards_fit.py RBB OUT`. "1 or 4" is four 10% / 52% / 97% at 25 / 27 / 29 combined HCP
+unconditionally (the tables above) and 21% / 75% / 99% on fit deals. Calibration of the fit
+table's P(higher) by band against held-out halves of the 10M agrees to 0.1 point.
+`we.keycards_assume_high` reads it; `we.keycards_high` still reads the unconditional tables.

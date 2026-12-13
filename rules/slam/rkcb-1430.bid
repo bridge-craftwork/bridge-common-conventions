@@ -16,9 +16,6 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  kstyle = slam.king_ask.style default five_nt   # five_nt | next_step | none (convention-card 0.28); a card that is silent plays 5NT (2026-10-29)
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
   param  kselfc = bidding_conventions/roman_keycard:responder_self_corrects default true   # Rick 2026-12-11; off on the GIB and Brill cards
-  param  bar_correct = tuning.slam.rkc.bar_selfcorrect       # six on the higher count from this chance (percent) when the teller corrects
-  param  bar_strong = tuning.slam.rkc.bar_strong_teller      # the same facing a limited strong teller (jump to game, notrump, 2C), who is less likely to correct
-  param  bar_nocorrect = tuning.slam.rkc.bar_no_correct      # the same where the teller never corrects
   param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
 
 # ── A keycard ask in a minor out of room (Rick, 2026-12-09) ──────────
@@ -358,21 +355,17 @@ when rkcb, answered keycards(t)
   6{t}  "Small slam"
         when kc_high(t)
   # An answer that is one of two counts ("1 or 4", "0 or 3") that the
-  # deck and partner's strength do not settle (Rick, 2026-12-11):
-  # - the asker bids six on the higher count when the odds among the hands
-  #   partner's calls allow say so (`we.keycards_high`, the share of them
-  #   holding the higher count): 95 when the answerer corrects, since a
-  #   sign-off costs little then; 60 on a card whose answerer never does
-  #   (GIB, Brill: RKC0314 ResponderSelfCorrects = 0);
+  # deck and partner's strength do not settle (Rick, 2026-12-11, 12-12):
+  # - the asker bids six on the higher count when the engine says to
+  #   (`we.keycards_assume_high`: the odds among the hands partner's calls
+  #   allow reach the break-even of six over five at this scoring and
+  #   vulnerability, given how likely the teller is to correct a sign-off,
+  #   which the card's self-correct setting and his strength decide);
   # - otherwise he signs off in five, and the answerer corrects to six
   #   with the higher count (`keycard_correct`), where the card plays it
-  #   (`slam.rkcb.responder_self_corrects`, the default).
-  6{t}  "Small slam: the higher count, near sure"
-        when kselfc, !partner.hcp.min >= 15, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_correct
-  6{t}  "Small slam: the higher count, a strong teller"
-        when kselfc, partner.hcp.min >= 15, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_strong
+  #   (`roman_keycard:responder_self_corrects`, the default).
   6{t}  "Small slam: the higher count is the likelier"
-        when !kselfc, maybe we.keycards(t)>=4, kc_shape(t), we.keycards_high(t) >= bar_nocorrect
+        when maybe we.keycards(t)>=4, kc_shape(t), we.keycards_assume_high(t, kselfc)
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
   5{t}  "Signoff"
