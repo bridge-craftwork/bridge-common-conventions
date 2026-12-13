@@ -31,7 +31,7 @@ module precision-2c "Precision natural 2♣"
 # responses of strong-openings.bid, 2D waiting and the rest, stand aside).
 opening 2C = natural_clubs
 
-after 2C:natural_clubs (P)
+after 2C:natural_clubs (P) | 2C:natural_clubs (X)
   2D  "Asks: game interest, 10+ HCP"  alert
       shows hcp>=10
       artificial
@@ -55,15 +55,15 @@ after 2C:natural_clubs (P)
       priority -5
 
 # Opener answers the puppet; responder passes the 3C.
-after 2C:natural_clubs (P) 2N (P)
+after 2C:natural_clubs (P) 2N (P) | 2C:natural_clubs (X) 2N (P)
   3C  "Completes the puppet"  artificial   priority 1
-after 2C:natural_clubs (P) 2N (P) 3C (P)
+after 2C:natural_clubs (P) 2N (P) 3C (P) | 2C:natural_clubs (X) 2N (P) 3C (P)
   P   "Preemptive raise: to play in clubs"  shows hcp<=9
       priority 1
 
 # After a natural 2H or 2S (8-11, five or more): opener passes with tolerance,
 # raises with a fit and a maximum, else runs to 2NT or 3C (Neill p. 76).
-after 2C:natural_clubs (P) 2H (P)
+after 2C:natural_clubs (P) 2H (P) | 2C:natural_clubs (X) 2H (P)
   P   "Tolerance for hearts"      shows H>=2
   3H  "Raise: three or more hearts, a maximum"  shows H>=3, hcp>=13
       priority 1
@@ -71,7 +71,7 @@ after 2C:natural_clubs (P) 2H (P)
   2N  "No tolerance"     shows H<=1
       priority -1
   3C  "Seven or more clubs, no tolerance"    shows C>=7, H<=1
-after 2C:natural_clubs (P) 2S (P)
+after 2C:natural_clubs (P) 2S (P) | 2C:natural_clubs (X) 2S (P)
   P   "Tolerance for spades"      shows S>=2
   3S  "Raise: three or more spades, a maximum"  shows S>=3, hcp>=13
       priority 1
@@ -80,12 +80,12 @@ after 2C:natural_clubs (P) 2S (P)
   3C  "Seven or more clubs, no tolerance"    shows C>=7, S<=1
 
 # After the pits (3C) responder stops or bids game.
-after 2C:natural_clubs (P) 2D (P) 3C (P)
+after 2C:natural_clubs (P) 2D (P) 3C (P) | 2C:natural_clubs (X) 2D (P) 3C (P)
   P   "Stops: the brakes"        shows hcp<=12
   3N  "Game"                     shows hcp>=13
 
 # ── Opener answers 2D ────────────────────────────────────────────────
-after 2C:natural_clubs (P) 2D (P)
+after 2C:natural_clubs (P) 2D (P) | 2C:natural_clubs (X) 2D (P)
   3S  "Side five-card spade suit: game forcing"  shows S>=5, C>=6
       sets  forcing=game
       priority 1
@@ -105,7 +105,7 @@ after 2C:natural_clubs (P) 2D (P)
       priority -1
 
 # Responder asks medium or maximum after 2S; asks the major after 2H.
-after 2C:natural_clubs (P) 2D (P) 2S (P)
+after 2C:natural_clubs (P) 2D (P) 2S (P) | 2C:natural_clubs (X) 2D (P) 2S (P)
   2N  "Asks: medium or maximum"  alert
       shows hcp>=10
       artificial
@@ -114,7 +114,7 @@ after 2C:natural_clubs (P) 2D (P) 2S (P)
       shows hcp<=11
       artificial
       priority -1
-after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P)
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) | 2C:natural_clubs (X) 2D (P) 2S (P) 2N (P)
   3C  "Medium: 12-13"  alert  shows hcp=12..13
       artificial
   3D  "Maximum: a singleton or void in diamonds"  alert  shows hcp>=14, D<=1
@@ -125,12 +125,12 @@ after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P)
       artificial
   3N  "Maximum"  shows hcp>=14
       priority -1
-after 2C:natural_clubs (P) 2D (P) 2H (P)
+after 2C:natural_clubs (P) 2D (P) 2H (P) | 2C:natural_clubs (X) 2D (P) 2H (P)
   2S  "Asks which four-card major"  alert
       artificial
       sets  forcing=round
       priority 1
-after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P)
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P) | 2C:natural_clubs (X) 2D (P) 2H (P) 2S (P)
   2N  "Hearts, 10-13"   alert  shows H=4, hcp<=13
       artificial
   3C  "Spades, 10-13"   alert  shows S=4, hcp<=13, H<=3
@@ -144,7 +144,7 @@ after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P)
 
 # 3C 3D 3H are transfers to the next suit (invitational or better; Neill p. 77):
 # opener declines by completing, accepts by bidding higher or game.
-after 2C:natural_clubs (P) 3C (P)
+after 2C:natural_clubs (P) 3C (P) | 2C:natural_clubs (X) 3C (P)
   3D  "Completes the transfer: declines"  alert
       artificial
       priority 1
@@ -152,7 +152,7 @@ after 2C:natural_clubs (P) 3C (P)
       priority 2
   3N  "Accepts: a maximum, diamonds stopped"        shows hcp>=14, stop(D), D<=2
       priority 2
-after 2C:natural_clubs (P) 3D (P)
+after 2C:natural_clubs (P) 3D (P) | 2C:natural_clubs (X) 3D (P)
   3H  "Completes the transfer: declines"  alert
       artificial
       priority 1
@@ -160,7 +160,7 @@ after 2C:natural_clubs (P) 3D (P)
       priority 2
   3N  "Accepts: a maximum, hearts stopped"          shows hcp>=14, stop(H), H<=2
       priority 2
-after 2C:natural_clubs (P) 3H (P)
+after 2C:natural_clubs (P) 3H (P) | 2C:natural_clubs (X) 3H (P)
   3S  "Completes the transfer: declines"  alert
       artificial
       priority 1
@@ -168,14 +168,14 @@ after 2C:natural_clubs (P) 3H (P)
       priority 2
   3N  "Accepts: a maximum, spades stopped"          shows hcp>=14, stop(S), S<=2
       priority 2
-after 2C:natural_clubs (P) 3C (P) 3D (P) | 2C:natural_clubs (P) 3D (P) 3H (P) | 2C:natural_clubs (P) 3H (P) 3S (P)
+after 2C:natural_clubs (P) 3C (P) 3D (P) | 2C:natural_clubs (X) 3C (P) 3D (P) | 2C:natural_clubs (P) 3D (P) 3H (P) | 2C:natural_clubs (X) 3D (P) 3H (P) | 2C:natural_clubs (P) 3H (P) 3S (P) | 2C:natural_clubs (X) 3H (P) 3S (P)
   P   "Declined: pass"                    priority -3
-after 2C:natural_clubs (P) 4C (P)
+after 2C:natural_clubs (P) 4C (P) | 2C:natural_clubs (X) 4C (P)
   P   "Preemptive raise: pass"            priority -3
-after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3C (P)
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3C (P) | 2C:natural_clubs (X) 2D (P) 2S (P) 2N (P) 3C (P)
   3N  "Medium: game"                      shows hcp>=11
       priority 1
   P   "Medium: no game"                   shows hcp<=10
       priority -1
-after 2C:natural_clubs (P) 2H (P) 2N (P) | 2C:natural_clubs (P) 2S (P) 2N (P) | 2C:natural_clubs (P) 2H (P) 3C (P) | 2C:natural_clubs (P) 2S (P) 3C (P)
+after 2C:natural_clubs (P) 2H (P) 2N (P) | 2C:natural_clubs (X) 2H (P) 2N (P) | 2C:natural_clubs (P) 2S (P) 2N (P) | 2C:natural_clubs (X) 2S (P) 2N (P) | 2C:natural_clubs (P) 2H (P) 3C (P) | 2C:natural_clubs (X) 2H (P) 3C (P) | 2C:natural_clubs (P) 2S (P) 3C (P) | 2C:natural_clubs (X) 2S (P) 3C (P)
   P   "To play"  priority -3

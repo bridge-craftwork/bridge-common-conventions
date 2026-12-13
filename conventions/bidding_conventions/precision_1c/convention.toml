@@ -90,6 +90,17 @@ options = ["smp", "pass_double", "transfer"]
 default = "smp"
 level = 8
 
+# Transfers after 1D-(2C) and 1D-(3C): Standard Modern Precision, Neill
+# p. 153 (Part 2 "Transfers after 1D-(2C) and 1D-(3C)"). A 1D opener is
+# assumed 11-13 balanced in competition, so responder plays transfers as over
+# a 1NT opening. Off unless the card sets it (the stock SMP card does); a
+# passed hand plays natural negative free bids.
+[treatments.transfers_over_clubs]
+kind = "bool"
+label = "Transfers after 1♦-(2♣) and 1♦-(3♣)"
+desc = "Over their club overcall of 1♦: 2♦ hearts, 2♥ spades, 2♠ diamonds (3♦, 3♥, 3♠ over 3♣); the double is negative"
+level = 8
+
 # Slam method after a positive response. Each asking bid is its own switch;
 # a card may play Lambie-Hanson's set (TAB, TAB4, SAB, SCAB, CAB) or
 # Dubois's (Beta, TAB, CAB). All off: natural cue bids and Blackwood.

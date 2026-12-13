@@ -1,0 +1,125 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Transfers after 1D-(2C) and 1D-(3C) (precision_1c:transfers_over_clubs).
+# Standard Modern Precision, Neill, Part 2 "Transfers after 1D-(2C) and
+# 1D-(3C)" (p. 153): the 1D opener is taken for 11-13 balanced, so responder
+# plays transfers as over a 1NT opening.
+#
+#   1D (2C)      X   negative (the generic double)
+#                2D  five or more hearts, competitive or better
+#                2H  five or more spades, competitive or better
+#                2S  five or more diamonds, invitational or better
+#                2NT invitation with a club stopper
+#                3C  a balanced hand, asking for a club stopper
+#                3D  six or more diamonds, preemptive
+#   1D (3C)      X   negative
+#                3D  five or more hearts, invitational or better
+#                3H  five or more spades, invitational or better
+#                3S  five or more diamonds, game forcing
+#                3NT to play, a club stopper
+# Opener completes the transfer. A passed hand plays natural negative free bids
+# (the generic rules). After the completion, a cue bid of their suit (3C over
+# the 2-level auctions) is game forcing (the book's example).
+#
+# Our thresholds: "competitive" is 6+ HCP, "invitational" 10+, game forcing 13+.
+# The rest of 1D in competition (negative double with the unbid major, free
+# bids forcing one round, the 3C/3D weak jumps, p. 66-68, 143-153) is the
+# natural competitive structure; see precision-1c.notes.md, "P3".
+
+module precision-1d-competition "Precision 1♦: competition"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1d
+  param  tr = bidding_conventions/precision_1c:transfers_over_clubs default false
+after 1D (2C) when tr, !passed_hand
+  2D  "Transfer: five or more hearts, competitive or better"  alert
+      shows H>=5, hcp>=6, !(S>=5, S>H)
+      artificial
+      sets  forcing=round
+      priority 4
+  2H  "Transfer: five or more spades, competitive or better"  alert
+      shows S>=5, hcp>=6
+      artificial
+      sets  forcing=round
+      priority 4
+  2S  "Transfer: five or more diamonds, invitational or better"  alert
+      shows D>=5, hcp>=10, S<=4, H<=4
+      artificial
+      sets  forcing=round
+      priority 4
+  2N  "Invitation: balanced, a club stopper"
+      shows balanced, hcp=10..12, stop(C), S<=4, H<=4
+      priority 4
+  3C  "Balanced: asks for a club stopper"  alert
+      shows balanced, hcp>=13, S<=4, H<=4
+      artificial
+      sets  forcing=game
+      priority 4
+  3D  "Preemptive: six or more diamonds"
+      shows D>=6, hcp<=9
+      priority 4
+
+after 1D (3C) when tr, !passed_hand
+  3D  "Transfer: five or more hearts, invitational or better"  alert
+      shows H>=5, hcp>=10, !(S>=5, S>H)
+      artificial
+      sets  forcing=round
+      priority 4
+  3H  "Transfer: five or more spades, invitational or better"  alert
+      shows S>=5, hcp>=10
+      artificial
+      sets  forcing=round
+      priority 4
+  3S  "Five or more diamonds: game forcing"  alert
+      shows D>=5, hcp>=13, S<=4, H<=4
+      artificial
+      sets  forcing=game
+      priority 4
+  3N  "To play: a club stopper"
+      shows hcp>=13, stop(C), S<=4, H<=4, balanced
+      priority 4
+
+# Opener completes (the transfer was made by responder over 2C or 3C).
+after 1D (2C) 2D (P) when tr
+  2H  "Completes the transfer: hearts"  alert
+      artificial
+      priority 5
+after 1D (2C) 2H (P) when tr
+  2S  "Completes the transfer: spades"  alert
+      artificial
+      priority 5
+after 1D (2C) 2S (P) when tr
+  3D  "Completes the transfer: diamonds"  alert
+      artificial
+      priority 5
+after 1D (3C) 3D (P) when tr
+  3H  "Completes the transfer: hearts"  alert
+      artificial
+      priority 5
+after 1D (3C) 3H (P) when tr
+  3S  "Completes the transfer: spades"  alert
+      artificial
+      priority 5
+
+# After the completion: the cue bid is a game force (p. 153's example).
+after 1D (2C) 2D (P) 2H (P) | 1D (2C) 2H (P) 2S (P)
+  3C  "Cue bid: game forcing"  alert
+      shows hcp>=13
+      artificial
+      sets  forcing=game
+      priority 1
+
+# ── Over a one-level major overcall: the two jumps that stay as they are ─
+# Neill p. 66-68 and p. 143: "3C still both minors, less than invitational,
+# too valuable a tool to give up; 3D six or more diamonds, less than
+# invitational". The natural free bids and the negative double are the
+# generic competitive rules.
+after 1D (1M)
+  3C  "Both minors, five and four, less than invitational"  alert
+      shows C>=4, D>=4, C+D>=9, hcp=6..10
+      artificial
+      priority 4
+  3D  "Six or more diamonds, less than invitational"
+      shows D>=6, hcp=5..9
+      priority 4
