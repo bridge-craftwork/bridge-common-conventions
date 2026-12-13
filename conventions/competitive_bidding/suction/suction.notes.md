@@ -29,7 +29,79 @@ Suction's own calls).
   ("advancer usually assumes a one-suited hand, and bids that suit").
 - Our side after their double or redouble of a Suction call: not built
   (the problems seen in the scenario).
-- `vs_1nt_weak.system` is still not read (vs-1nt.bid).
+- `weak` is read now (vs-1nt.bid `nt_weak_part`).
+
+## Across contexts (2026-12-13, Rick's ruling and the design note, pack #242)
+
+One Suction convention, one setting per context. The meanings are the 1NT
+ones everywhere: a suit bid shows the next suit up, or the next two after
+that; NT diamonds and spades; X clubs and hearts.
+
+| Context | Card part | Their opening, read from their side |
+|---------|-----------|-------------------------------------|
+| strong NT | `defence_to_1nt.strong` | `(1N)`, their range's top above 14 |
+| weak NT | `defence_to_1nt.weak` | their range's top 14 or less (vs-1nt.bid `nt_weak_part`) |
+| strong 1C | `defence_to_strong_openings.strong_1c` | `(1C:strong_club)`: the opener's declared override |
+| 1C-1D | `.1c_1d` | `(1C:strong_club) P (1D)`, `rho.last_artificial` (a natural 1D under Precision `responses=natural` is excluded) |
+| strong 2C | `.strong_2c` | `(2C)`, `rho.hcp.min >= their_strong_2c_min` |
+| 2C-2D | `.2c_2d` | `(2C) P (2D)`, same floor, `rho.last_artificial` |
+| 2NT | `.2nt` | `(2N)` |
+
+`defence_to_strong_openings` is a function with those five parts (Rick's
+answer 1). vs-preempts' natural defence over a strong 2C steps aside when
+`strong_2c` is filled. No Suction rule reads a field of OUR card about their
+opening.
+
+- **Level shows shape** (Rick): the shape floor is the level at which we may
+  have to play: the relay's for a one-suiter, the first suit of the pair's
+  correction for a two-suiter, plus one for a jump and two for a double jump.
+  Eight named defines (`suc_one_light/_/_long/_freak`, `suc_two_...`); no
+  length in a rule line. Of two calls a hand can make, the higher (the
+  jump) is preferred (priority = jumps). Over 1NT there are no jumps and the
+  tiers reproduce the old shapes, except the clubs one-suiter (2S, relay 3C),
+  now six cards (Rick's answer 7, pending the self A/B below).
+- **HCP**: flat in a context. Over 1NT the old 10+ points, at most 17; over
+  the strong openings 6-14 (Mathe's and CRASH's band, Rick's answer 6, to be
+  measured).
+- **Treatments**: `balancing = direct | rotated`. Rotated applies in the
+  seats where their opener is on our left: `(1N) P (P)`, `(2N) P (P)` and
+  the fourth seat after 1C-1D and 2C-2D (Rick's answer 2). A suit bid shows
+  the next two suits up, or the suit above those (2C = diamonds and hearts,
+  or spades); advancer names the better of the pair (`suc_rot`), the
+  overcaller passes with the pair or bids and plays his one-suiter
+  (`suc_fix`). X and NT keep their direct meanings.
+  `weak_nt_double = suction | penalty`: with `penalty`, where Suction is the
+  `weak` part, X of a weak 1NT is for penalties with HCP at least the bottom
+  of THEIR announced range (`rho.hcp.min`, `lho.hcp.min` in the balancing
+  seat); clubs and hearts then have no call, the hand passes. **Our reading
+  of Rick's "equiv of their range or better"** (answer 3): read from their
+  range, not a literal 15.
+- **Over their X, XX and bids**: every answer rule allows `rho.last` P, X
+  and XX (the Mathe/CRASH lesson). Their bid over our artificial call:
+  advancer passes, or bids the relay suit naturally with three cards up to
+  the two level (`suc_natural_ceiling`); the overcaller's return after it is
+  a gap. Backstop: a Suction call that is passed out (`passes_out_artificial`)
+  bids the longest suit up to the four level.
+- **Found while building**: `,` binds looser than `|` in a condition, so the
+  old `suction_one` (`x>=6, second_longest<=4 | (x=5, ...)`) never accepted a
+  good five. The tier defines parenthesise their alternatives, so a good five
+  now bids at 1NT: an intended-but-never-active change, measured below.
+- **Dependency, not mine**: the natural 2C of Precision and Benjamin
+  declares no opening override (only 1C does); the strong_2c context against
+  SMP's natural 2C is kept off by the 17-HCP floor, not by the opening's
+  meaning. The override is a separate small PR (Rick's answer 5).
+- Mathe and CRASH are not yet declared as implementing
+  `defence_to_strong_openings.strong_1c`, so a card playing Mathe and Suction
+  for `strong_1c` is not reported as a conflict. Left for a migration.
+
+Tests: `suction.test` (an `ew-card` line gives East-West the opening's card):
+each context, the answers over their X, XX and bids, the negative cases (a
+natural 2C, no strong club, a natural 1D, our own natural 2C against their
+strong 2C), the rotation and the penalty double.
+
+## Measurements (2026-12-13)
+
+MEASUREMENTS_PLACEHOLDER
 
 ## Self A/B (2026-10-05)
 
@@ -55,3 +127,13 @@ doubling +84; other side doubling -238; double-dummy +238; halves +60/-8
   `spec/conventions/competitive_bidding/suction.toml` cites it.
 - **Where we differ:** strength thresholds follow our other 1NT
   defences (cappelletti.bid), not Bridge Bum (which gives none).
+- **Rick, 2026-12-13**: the contexts, the 1NT meanings across them, the
+  penalty-X option, the balancing rotation, "level shows shape", the
+  answers to the design note's seven questions (pack #242).
+- **ACBL**: Suction over a strong artificial 1C is allowed (Rick, 2026-12-13);
+  the convention chart's wording is still to be quoted (the PDF refused an
+  automated fetch). Over 1NT the ACBL disallows Suction in Basic and Basic+
+  and allows it in Open and Open+ (Bridge Bum).
+- **Our own choices, not cited**: the tier rule and its jump bump, the light
+  tier's 4-4 at favourable, the 6-14 HCP band, the rotation's advancer rules,
+  `suc_natural_ceiling`, the backstop.
