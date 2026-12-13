@@ -229,10 +229,10 @@ naturally (they are rare in Weak_NT_* style scenarios).
   Ours: the 10-13 / 14-15 splits, 12-13 for medium, 10+ for the ask. The 2NT 5-5
   game-forcing hands (p. 77), responder's slam tries (3D) and the competitive
   structure (p. 80) are not written.
-  **For P3:** the override means an opponent's  natural pattern no longer
+  **For P3:** the override means an opponent's natural `(2C)` pattern no longer
   reads this opening (on a 2/1 card the pack has no defence to a natural 2C of
   its own), so an overcall over it is the generic advance until a defence names
-  . The call grid of 2026-12-13: AKQJ75.K3.A4.Q75 over (2C)
+  `2C:natural_clubs`. The call grid of 2026-12-13: AKQJ75.K3.A4.Q75 over (2C)
   overcalls 2S ("extra values") by the generic rule; a 17-count balanced passes.
 - `precision-2d.bid`: Bridge Bum's answers stay on a card without the strong
   club; **a Precision card answers the 2NT inquiry as Neill does** (p. 83): 3C
