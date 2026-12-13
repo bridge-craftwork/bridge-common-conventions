@@ -216,3 +216,25 @@ after 1C:strong_club (1x) P (P) | 1C:strong_club (2x) P (P) when vi is smp
   cheapest(N) "17-19 HCP, balanced, a stopper in their suit"
       shows balanced, hcp>=17, stop(x)
       priority 1
+
+# ── Their double, responder's pass (0-5): opener bids as if the double were
+# not there (our reading; the book gives nothing for this case).
+after 1C:strong_club (X) P (P) when vi is smp
+  cheapest(S) "Five or more spades: natural"
+      shows S>=5, S>=H, S>=D, S>=C
+      priority 1
+  cheapest(H) "Five or more hearts: natural"
+      shows H>=5, H>S, H>=D, H>=C
+      priority 1
+  cheapest(D) "Five or more diamonds: natural"
+      shows D>=5, D>S, D>H, D>=C
+      priority 1
+  cheapest(C) "Five or more clubs: natural"
+      shows C>=5, C>S, C>H, C>D
+      priority 1
+  1N  "17-19 HCP, balanced"
+      shows balanced, hcp=17..19
+      priority 1
+  2N  "22-24 HCP, balanced"
+      shows balanced, hcp=22..24
+      priority 1
