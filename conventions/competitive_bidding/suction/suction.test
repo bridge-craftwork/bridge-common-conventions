@@ -160,3 +160,21 @@ dealer  E
 S 52.KQJ75.Q74.A87         | 1NT     | P      | a good five alone is not enough over 1NT (measured: -56 IMPs, suction.notes.md)
 S 5.K32.Q74.AKJ987         | 1NT     | 2S     | six clubs: the clubs one-suiter is a long-tier call
 S 5.K32.QJ74.AKJ98         | 1NT     | P      | five clubs: pass (Rick 2026-12-13, answer 7; self A/B +72 IMPs)
+
+# ── weak_nt_double = natural: Suction over a strong 1NT, natural over a weak one ──
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction competitive_bidding/suction:weak_nt_double=natural
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+dealer  E
+S 5.AKJ975.Q74.Q87         | 1NT     | 2H     | weak 1NT, natural: five hearts bids 2H, no Suction
+S 5.K32.Q74.AKJ987         | 1NT     | 2C     | weak 1NT, natural: six clubs bids 2C (Suction's 2S)
+S 5.KQJ75.4.J87632         | 1NT     | P      | weak 1NT, natural: no Suction X
+ew-card 21GF-DEFAULT
+S 5.AKJ975.Q74.Q87         | 1NT     | 2D     | strong 1NT: Suction stays on (hearts, or spades and clubs)
+S 5.KQJ75.4.J87632         | 1NT     | X      | strong 1NT: Suction's X, clubs and hearts
+# The same with Suction as the weak part: natural too.
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defence_to_1nt.weak=competitive_bidding/suction competitive_bidding/suction:weak_nt_double=natural
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+S 5.AKJ975.Q74.Q87         | 1NT     | 2H     | weak part Suction with natural: 2H natural
+# The default value is unchanged: Suction over the weak 1NT.
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction
+S 5.AKJ975.Q74.Q87         | 1NT     | 2D     | weak_nt_double unset: Suction over a weak 1NT too

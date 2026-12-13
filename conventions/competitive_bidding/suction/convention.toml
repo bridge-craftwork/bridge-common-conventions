@@ -25,7 +25,7 @@ level   = 9
 [treatments.weak_nt_double]
 kind    = "enum"
 label   = "Suction double of a weak 1NT"
-options = ["suction", "penalty"]
+options = ["suction", "penalty", "natural"]
 default = "suction"
-desc    = "penalty: over a weak 1NT (a range whose top is 14 or less) X is for penalties with at least the bottom of their announced range in HCP, and clubs and hearts have no call; applies where Suction is the defence_to_1nt.weak part"
+desc    = "penalty: over a weak 1NT (a range whose top is 14 or less) X is for penalties with at least the bottom of their announced range in HCP, and clubs and hearts have no call; applies where Suction is the defence_to_1nt.weak part. natural: over a weak 1NT Suction is off and the natural overcalls are played (Suction stays on over a strong 1NT), whether the card fills the weak part or not"
 level   = 9
