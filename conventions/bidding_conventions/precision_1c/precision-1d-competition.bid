@@ -26,7 +26,7 @@
 # bids forcing one round, the 3C/3D weak jumps, p. 66-68, 143-153) is the
 # natural competitive structure; see precision-1c.notes.md, "P3".
 
-module precision-1d-competition "Precision 1♦: transfers after a club overcall"
+module precision-1d-competition "Precision 1♦: competition"
   kind   convention
   convention  bidding_conventions/precision_1c
   skill  bidding_conventions/precision_1c
@@ -109,3 +109,17 @@ after 1D (2C) 2D (P) 2H (P) | 1D (2C) 2H (P) 2S (P)
       artificial
       sets  forcing=game
       priority 1
+
+# ── Over a one-level major overcall: the two jumps that stay as they are ─
+# Neill p. 66-68 and p. 143: "3C still both minors, less than invitational,
+# too valuable a tool to give up; 3D six or more diamonds, less than
+# invitational". The natural free bids and the negative double are the
+# generic competitive rules.
+after 1D (1M)
+  3C  "Both minors, five and four, less than invitational"  alert
+      shows C>=4, D>=4, C+D>=9, hcp=6..10
+      artificial
+      priority 4
+  3D  "Six or more diamonds, less than invitational"
+      shows D>=6, hcp=5..9
+      priority 4
