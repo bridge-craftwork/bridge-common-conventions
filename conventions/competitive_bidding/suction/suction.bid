@@ -1,76 +1,500 @@
 # Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
 #
-# Suction over their 1NT, direct and balancing (Bridge Bum, "Suction";
-# convention-card competitive_bidding/suction). Each two-level suit bid
-# shows the next suit up, or the two suits above that:
+# Suction over their 1NT and, with the same meanings, over their strong and
+# artificial openings (Bridge Bum, "Suction"; Rick 2026-12-13, suction.notes.md).
+# A suit bid shows the next suit up, or the next two after that; NT shows
+# diamonds and spades, X clubs and hearts:
 #
-#   X    clubs and hearts
-#   2♣   diamonds, or hearts and spades
-#   2♦   hearts, or spades and clubs
-#   2♥   spades, or clubs and diamonds
-#   2♠   clubs, or diamonds and hearts
-#   2NT  diamonds and spades
+#   X    clubs and hearts        bid in clubs     diamonds, or hearts and spades
+#   bid in diamonds   hearts, or spades and clubs
+#   bid in hearts     spades, or clubs and diamonds
+#   bid in spades     clubs, or diamonds and hearts
+#   NT   diamonds and spades
 #
-# A one-suiter is a good five or six or more; a two-suiter 5-4 or longer,
-# 5-5 when it may end at the three level (2♥, 2♠, 2NT). Strength as the
-# other defences (cappelletti.bid): HCP plus a point a card beyond four,
-# 10 or more, at most 17. Advancer assumes the one-suiter and bids the
-# next suit; the overcaller passes with it or shows the two-suiter, which
-# advancer passes or corrects. See suction.notes.md.
+# The contexts are parts of `defence_to_1nt` (strong, weak) and of
+# `defence_to_strong_openings` (strong_1c, 1c_1d, strong_2c, 2c_2d, 2nt). Each
+# is recognised from THEIR side only: the opener's declared 1C override, what
+# their calls have shown (rho.last_artificial, their announced strength), never
+# a field of our card about their opening. Level shows shape, not strength: the
+# shape floor is set by the level at which our side may have to play (the
+# relay's, or the correction's), named once in the eight tier defines;
+# the HCP band is flat within a context. Advancer assumes the one-suiter and
+# relays; the overcaller passes with it or shows the pair, which advancer keeps
+# or corrects. Treatments: `balancing = rotated` (the seats where their opener
+# is on our left: a suit bid shows the next two suits up, or the suit above
+# those, so the overcaller names and plays his one-suiter and the opener is on
+# lead) and `weak_nt_double = penalty`.
 
-module suction "Suction over their 1NT"
+module suction "Suction over their 1NT and strong openings"
   kind   convention
   convention  competitive_bidding/suction
   needs  vs-1nt
   skill  competitive_bidding/suction
   skill  competitive_bidding/defense_vs_1nt
-  param  def = defence_to_1nt.strong
+  param  def  = defence_to_1nt.strong
   param  defw = defence_to_1nt.weak
+  param  s1c   = defence_to_strong_openings.strong_1c
+  param  s1c1d = defence_to_strong_openings.1c_1d
+  param  s2c   = defence_to_strong_openings.strong_2c
+  param  s2c2d = defence_to_strong_openings.2c_2d
+  param  s2n   = defence_to_strong_openings.2nt
+  param  bal   = competitive_bidding/suction:balancing default direct
+  param  wnd   = competitive_bidding/suction:weak_nt_double default suction
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_suction_hcp_max = tuning.competitive.suction.direct.suction.hcp_max   # 17
   param  t_suction_points_min = tuning.competitive.suction.direct.suction.points_min   # 10
 
-define suction_one(x) = x>=6, second_longest<=4 | (x=5, quality(x)>=good, second_longest<=3)
+# ── The shape tiers: the level at which we may have to play ──────────
+# Agreement primitives (lengths appear only here). One-suiter: light (a
+# one-level relay), sound (two), long (three), freak (four). Two-suiter:
+# 4-4 at favourable vulnerability or 5-4, 5-4, 5-5, 6-5. (`,` binds looser than `|`:
+# every alternative below is parenthesised.)
+define suc_one_light(x) = x>=5, second_longest<=4
+define suc_one(x)       = x>=6, second_longest<=4     # a good five was written here once but never fired (`,` binds looser than `|`); admitting it lost 56 IMPs over 1NT (suction.notes.md)
+define suc_one_long(x)  = x>=6, second_longest<=4
+define suc_one_freak(x) = x>=7
+define suc_two_light(a, b) = a>=4, b>=4, (a+b>=9 | favourable)
+define suc_two(a, b)       = a>=4, b>=4, a+b>=9
+define suc_two_long(a, b)  = a>=5, b>=5
+define suc_two_freak(a, b) = (a>=6, b>=5) | (a>=5, b>=6)
 
-after (1N) | (1N) P (P) when (def is competitive_bidding/suction, !nt_weak_part) | (defw is competitive_bidding/suction, nt_weak_part)
-  X   "Suction: clubs and hearts"                       alert
-      shows C>=4, H>=4, C+H>=9, hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+# The strength band of a context family (the shape carries the level).
+define suc_hcp_vs_nt     = hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+define suc_hcp_vs_strong = hcp=6..14       # Mathe's and CRASH's band: the strength is theirs (Rick 2026-12-13, answer 6; measured in suction.notes.md)
+
+# ── The contexts ─────────────────────────────────────────────────────
+# Over 1NT: the strong part, or the weak part against a weak 1NT (vs-1nt.bid).
+define suc_nt_on = (def is competitive_bidding/suction, !nt_weak_part) | (defw is competitive_bidding/suction, nt_weak_part)
+# X of a weak 1NT is for penalties (HCP at least the bottom of their announced range).
+define suc_pen   = wnd is penalty, nt_weak_part, defw is competitive_bidding/suction
+define auction suc_nt_dir = (1N)
+  (1N) P (P)   when bal is direct
+define auction suc_nt_rot = (1N) P (P)   when bal is rotated
+define auction suc_vs_1c  = (1C:strong_club)
+define auction suc_1c1d_dir = (1C:strong_club) P (1D)   when rho.last_artificial, bal is direct
+define auction suc_1c1d_rot = (1C:strong_club) P (1D)   when rho.last_artificial, bal is rotated
+# Their 2C is strong by its announced strength: a natural Precision or Benjamin
+# 2C (10-15 or eight tricks) fails the floor. The proper test is an opening
+# override on those cards (a separate pack PR); until then the floor stands.
+define auction suc_vs_2c  = (2C)   when rho.hcp.min >= their_strong_2c_min
+define auction suc_2c2d_dir = (2C) P (2D)   when lho.hcp.min >= their_strong_2c_min, rho.last_artificial, bal is direct
+define auction suc_2c2d_rot = (2C) P (2D)   when lho.hcp.min >= their_strong_2c_min, rho.last_artificial, bal is rotated
+define auction suc_2n_dir = (2N)
+  (2N) P (P)   when bal is direct
+define auction suc_2n_rot = (2N) P (P)   when bal is rotated
+
+# ── X of a weak 1NT as a penalty double (treatment weak_nt_double) ───
+# The clubs-and-hearts hand then passes; the double needs at least the bottom
+# of THEIR announced range in HCP (Rick 2026-12-13 "the equivalent of their
+# range or better"; our reading, read from the range, not a literal 15).
+after (1N) when suc_pen
+  X   "Penalty: their range's bottom or better"
+      shows hcp>=rho.hcp.min
+      sets  ask=nt_penalty
+after (1N) P (P) when suc_pen
+  X   "Penalty: their range's bottom or better"
+      shows hcp>=lho.hcp.min
+      sets  ask=nt_penalty
+
+# ── Calls over their 1NT ────────────────────────────────────────
+
+after suc_nt_dir when suc_nt_on
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two(C, H), suc_hcp_vs_nt
       sets  ask=suc_pick(C, H)
-  2C  "Suction: diamonds, or hearts and spades"         alert
-      shows suction_one(D) | (H>=4, S>=4, H+S>=9), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+      when  !suc_pen
+  2C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one(D) | suc_two(H, S)), suc_hcp_vs_nt
       sets  ask=suc_relay(D)
       artificial
-  2D  "Suction: hearts, or spades and clubs"            alert
-      shows suction_one(H) | (S>=4, C>=4, S+C>=9), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+  2D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one(H) | suc_two(S, C)), suc_hcp_vs_nt
       sets  ask=suc_relay(H)
       artificial
-  2H  "Suction: spades, or clubs and diamonds"          alert
-      shows suction_one(S) | (C>=5, D>=5), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+  2H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one(S) | suc_two_long(C, D)), suc_hcp_vs_nt
       sets  ask=suc_relay(S)
       artificial
-  2S  "Suction: clubs, or diamonds and hearts"          alert
-      shows suction_one(C) | (D>=5, H>=5), hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+  2S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one_long(C) | suc_two_long(D, H)), suc_hcp_vs_nt
       sets  ask=suc_relay(C)
       artificial
-  2N  "Suction: diamonds and spades"                    alert
-      shows D>=5, S>=5, hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
+  2N  "Suction: diamonds and spades"   alert
+      shows suc_two_long(D, S), suc_hcp_vs_nt
       sets  ask=suc_pick(D, S)
+
+after suc_nt_rot when suc_nt_on
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two(C, H), suc_hcp_vs_nt
+      sets  ask=suc_pick(C, H)
+      when  !suc_pen
+  2C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+      shows (suc_two(D, H) | suc_one(S)), suc_hcp_vs_nt
+      sets  ask=suc_rot(D, H, S)
+      artificial
+  2D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+      shows (suc_two(H, S) | suc_one_long(C)), suc_hcp_vs_nt
+      sets  ask=suc_rot(H, S, C)
+      artificial
+  2H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+      shows (suc_two_long(S, C) | suc_one_long(D)), suc_hcp_vs_nt
+      sets  ask=suc_rot(S, C, D)
+      artificial
+  2S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+      shows (suc_two_long(C, D) | suc_one_long(H)), suc_hcp_vs_nt
+      sets  ask=suc_rot(C, D, H)
+      artificial
+  2N  "Suction: diamonds and spades"   alert
+      shows suc_two_long(D, S), suc_hcp_vs_nt
+      sets  ask=suc_pick(D, S)
+
+# ── Calls over their strong 1♣ ──────────────────────────────────
+
+after suc_vs_1c when s1c is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two_light(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  1D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one_light(H) | suc_two_light(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+  1H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one_light(S) | suc_two(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+  1S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one(C) | suc_two(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+  2C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one(D) | suc_two(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+  2D  "Suction (jump): ♥, or ♠ and ♣"   alert
+      shows (suc_one_long(H) | suc_two_long(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+      priority 1
+  2H  "Suction (jump): ♠, or ♣ and ♦"   alert
+      shows (suc_one_long(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+      priority 1
+  2S  "Suction (jump): ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+      priority 1
+  3C  "Suction (jump): ♦, or ♥ and ♠"   alert
+      shows (suc_one_freak(D) | suc_two_freak(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+      priority 1
+  3D  "Suction (double jump): ♥, or ♠ and ♣"   alert
+      shows (suc_one_freak(H) | suc_two_freak(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+      priority 2
+  3H  "Suction (double jump): ♠, or ♣ and ♦"   alert
+      shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+      priority 2
+  3S  "Suction (double jump): ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+      priority 2
+  1N  "Suction: diamonds and spades"   alert
+      shows suc_two(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+# ── Calls over 1♣ P 1♦ (fourth seat) ────────────────────────────
+
+after suc_1c1d_dir when s1c1d is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two_light(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  2D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one(H) | suc_two(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+  1H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one_light(S) | suc_two(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+  2H  "Suction (jump): ♠, or ♣ and ♦"   alert
+      shows (suc_one_long(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+      priority 1
+  1S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one(C) | suc_two(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+  2S  "Suction (jump): ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+      priority 1
+  2C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one(D) | suc_two(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+  3C  "Suction (jump): ♦, or ♥ and ♠"   alert
+      shows (suc_one_freak(D) | suc_two_freak(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+      priority 1
+  1N  "Suction: diamonds and spades"   alert
+      shows suc_two(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+after suc_1c1d_rot when s1c1d is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two_light(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  2D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+      shows (suc_two(H, S) | suc_one_long(C)), suc_hcp_vs_strong
+      sets  ask=suc_rot(H, S, C)
+      artificial
+  1H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+      shows (suc_two(S, C) | suc_one(D)), suc_hcp_vs_strong
+      sets  ask=suc_rot(S, C, D)
+      artificial
+  2H  "Suction, rotated (jump): ♠ and ♣, or ♦"   alert
+      shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
+      sets  ask=suc_rot(S, C, D)
+      artificial
+      priority 1
+  1S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+      shows (suc_two(C, D) | suc_one(H)), suc_hcp_vs_strong
+      sets  ask=suc_rot(C, D, H)
+      artificial
+  2S  "Suction, rotated (jump): ♣ and ♦, or ♥"   alert
+      shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
+      sets  ask=suc_rot(C, D, H)
+      artificial
+      priority 1
+  2C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+      shows (suc_two(D, H) | suc_one(S)), suc_hcp_vs_strong
+      sets  ask=suc_rot(D, H, S)
+      artificial
+  3C  "Suction, rotated (jump): ♦ and ♥, or ♠"   alert
+      shows (suc_two_freak(D, H) | suc_one_freak(S)), suc_hcp_vs_strong
+      sets  ask=suc_rot(D, H, S)
+      artificial
+      priority 1
+  1N  "Suction: diamonds and spades"   alert
+      shows suc_two(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+# ── Calls over their strong 2♣ ──────────────────────────────────
+
+after suc_vs_2c when s2c is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  2D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one(H) | suc_two(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+  3D  "Suction (jump): ♥, or ♠ and ♣"   alert
+      shows (suc_one_freak(H) | suc_two_freak(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+      priority 1
+  2H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one(S) | suc_two_long(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+  3H  "Suction (jump): ♠, or ♣ and ♦"   alert
+      shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+      priority 1
+  2S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one_long(C) | suc_two_long(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+  3S  "Suction (jump): ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+      priority 1
+  3C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one_long(D) | suc_two_long(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+  2N  "Suction: diamonds and spades"   alert
+      shows suc_two_long(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+# ── Calls over 2♣ P 2♦ (fourth seat) ────────────────────────────
+
+after suc_2c2d_dir when s2c2d is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  3D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one_long(H) | suc_two_long(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+  2H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one(S) | suc_two_long(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+  3H  "Suction (jump): ♠, or ♣ and ♦"   alert
+      shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+      priority 1
+  2S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one_long(C) | suc_two_long(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+  3S  "Suction (jump): ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+      priority 1
+  3C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one_long(D) | suc_two_long(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+  2N  "Suction: diamonds and spades"   alert
+      shows suc_two_long(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+after suc_2c2d_rot when s2c2d is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  3D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+      shows (suc_two_long(H, S) | suc_one_freak(C)), suc_hcp_vs_strong
+      sets  ask=suc_rot(H, S, C)
+      artificial
+  2H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+      shows (suc_two_long(S, C) | suc_one_long(D)), suc_hcp_vs_strong
+      sets  ask=suc_rot(S, C, D)
+      artificial
+  3H  "Suction, rotated (jump): ♠ and ♣, or ♦"   alert
+      shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
+      sets  ask=suc_rot(S, C, D)
+      artificial
+      priority 1
+  2S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+      shows (suc_two_long(C, D) | suc_one_long(H)), suc_hcp_vs_strong
+      sets  ask=suc_rot(C, D, H)
+      artificial
+  3S  "Suction, rotated (jump): ♣ and ♦, or ♥"   alert
+      shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
+      sets  ask=suc_rot(C, D, H)
+      artificial
+      priority 1
+  3C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+      shows (suc_two_long(D, H) | suc_one_long(S)), suc_hcp_vs_strong
+      sets  ask=suc_rot(D, H, S)
+      artificial
+  2N  "Suction: diamonds and spades"   alert
+      shows suc_two_long(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+# ── Calls over their 2NT ────────────────────────────────────────
+
+after suc_2n_dir when s2n is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two_long(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  3C  "Suction: ♦, or ♥ and ♠"   alert
+      shows (suc_one_long(D) | suc_two_long(H, S)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(D)
+      artificial
+  3D  "Suction: ♥, or ♠ and ♣"   alert
+      shows (suc_one_long(H) | suc_two_long(S, C)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(H)
+      artificial
+  3H  "Suction: ♠, or ♣ and ♦"   alert
+      shows (suc_one_long(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(S)
+      artificial
+  3S  "Suction: ♣, or ♦ and ♥"   alert
+      shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
+      sets  ask=suc_relay_g(C)
+      artificial
+  3N  "Suction: diamonds and spades"   alert
+      shows suc_two_freak(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
+after suc_2n_rot when s2n is competitive_bidding/suction
+  X   "Suction: clubs and hearts"   alert
+      shows suc_two_long(C, H), suc_hcp_vs_strong
+      sets  ask=suc_pick(C, H)
+  3C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+      shows (suc_two_long(D, H) | suc_one_long(S)), suc_hcp_vs_strong
+      sets  ask=suc_rot(D, H, S)
+      artificial
+  3D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+      shows (suc_two_long(H, S) | suc_one_freak(C)), suc_hcp_vs_strong
+      sets  ask=suc_rot(H, S, C)
+      artificial
+  3H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+      shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
+      sets  ask=suc_rot(S, C, D)
+      artificial
+  3S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+      shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
+      sets  ask=suc_rot(C, D, H)
+      artificial
+  3N  "Suction: diamonds and spades"   alert
+      shows suc_two_freak(D, S), suc_hcp_vs_strong
+      sets  ask=suc_pick(D, S)
+
 
 # ── Advancer ─────────────────────────────────────────────────────────
 # Assume the one-suiter: bid it, the overcaller passes or shows the rest.
+# Over their double or redouble too: passing would leave our artificial bid
+# in a suit we may not hold (2026-10-05 self A/B).
 when asked suc_relay(x), rho.last=P | rho.last=X | rho.last=XX
   cheapest(x)  "Suction relay: pass or correct"   alert
       sets  ask=suc_correct(x)
+when asked suc_relay_g(x), rho.last=P | rho.last=X | rho.last=XX
+  cheapest(x)  "Suction relay: pass or correct"   alert
+      sets  ask=suc_correct_g(x)
+
+# Their bid over our call: pass, or the relay suit naturally with three cards
+# at the two level at most (written minimally; the overcaller's return is a gap).
+when asked suc_relay(x), !(rho.last=P), !(rho.last=X), !(rho.last=XX)
+  cheapest(x)  "Natural: three or more {x} over their bid"   shows x>=3
+      when  cheapest_rank(x)<=suc_natural_ceiling
+      priority -2
+when asked suc_relay_g(x), !(rho.last=P), !(rho.last=X), !(rho.last=XX)
+  cheapest(x)  "Natural: three or more {x} over their bid"   shows x>=3
+      when  cheapest_rank(x)<=suc_natural_ceiling
+      priority -2
+define suc_natural_ceiling = 13     # the two level (level x 5 + the suit's place)
 
 # A two-suiter shown directly: preference, the longer (the higher when equal).
 when asked suc_pick(a, b), rho.last=P | rho.last=X | rho.last=XX
   cheapest(a)  "Preference: {a}"                      shows a>b
   cheapest(b)  "Preference: {b}"                      shows b>=a
 
+# Rotated: the pair or the suit above it. Advancer names the better of the
+# pair; the overcaller passes with the pair, or bids the suit he declares.
+when asked suc_rot(a, b, o), rho.last=P | rho.last=X | rho.last=XX
+  cheapest(a)  "Preference: {a}"                      shows a>=b
+      sets  ask=suc_fix(a, b, o)
+  cheapest(b)  "Preference: {b}"                      shows b>a
+      sets  ask=suc_fix(a, b, o)
+when asked suc_fix(a, b, o), rho.last=P | rho.last=X
+  P            "The pair: partner's choice"           shows a>=4, b>=4
+  cheapest(o)  "My suit is {o}"                       shows o>=5
+      priority 1
+
 # ── The overcaller after the relay ───────────────────────────────────
-# Over their double too, and advancer over their redouble (2026-10-05,
-# the self A/B: 1NT 2D X 2H X left in with spades and clubs, -1400; 1NT
-# X XX passed out).
+# Over their double too, and advancer over their redouble (2026-10-05, the
+# self A/B: 1NT 2D X 2H X left in with spades and clubs, -1400; 1NT X XX
+# passed out). Over 1NT the two cheaper shortcuts into vs-1nt's answers:
 when asked suc_correct(x), rho.last=P | rho.last=X
   P   "My suit is {x}"                                shows x>=5
       priority 1
@@ -87,7 +511,44 @@ when asked suc_correct(C), rho.last=P | rho.last=X
   3D  "Diamonds and hearts"                           shows D>=5, H>=5
       sets  ask=suc_keep(D, H)
 
+# The other contexts: the pair is shown by the cheapest bid of its first suit.
+when asked suc_correct_g(x), rho.last=P | rho.last=X
+  P   "My suit is {x}"                                shows x>=5
+      priority 1
+when asked suc_correct_g(D), rho.last=P | rho.last=X
+  cheapest(H)  "Hearts and spades"                    shows H>=4, S>=4
+      sets  ask=suc_keep(H, S)
+when asked suc_correct_g(H), rho.last=P | rho.last=X
+  cheapest(S)  "Spades and clubs"                     shows S>=4, C>=4
+      sets  ask=suc_keep(S, C)
+when asked suc_correct_g(S), rho.last=P | rho.last=X
+  cheapest(C)  "Clubs and diamonds"                   shows C>=4, D>=4
+      sets  ask=suc_keep(C, D)
+when asked suc_correct_g(C), rho.last=P | rho.last=X
+  cheapest(D)  "Diamonds and hearts"                  shows D>=4, H>=4
+      sets  ask=suc_keep(D, H)
+
 # Advancer: keep the first suit, or correct to the second.
 when asked suc_keep(a, b), rho.last=P | rho.last=X
   P            "Keeps {a}"                            shows a>=b
   cheapest(b)  "Prefers {b}"                          shows b>a
+
+# ── Backstop: never pass out our own artificial bid ──────────────────
+# base.bid's `passes_out_artificial` (our artificial bid, passed by RHO) keeps
+# the generic passes off; this names the way out for a Suction call no rule above
+# answers: the longest suit, up to the four level.
+define suc_any = suc_nt_on | s1c is competitive_bidding/suction | s1c1d is competitive_bidding/suction | s2c is competitive_bidding/suction | s2c2d is competitive_bidding/suction | s2n is competitive_bidding/suction
+define suc_backstop_ceiling = 23     # four spades: the highest suit bid the backstop makes
+when passes_out_artificial, lho.opened | rho.opened, suc_any
+  cheapest(S)  "Backstop: our artificial bid is not left to play"   shows S>=H, S>=D, S>=C
+      when  cheapest_rank(S)<=suc_backstop_ceiling
+      priority -30
+  cheapest(H)  "Backstop: our artificial bid is not left to play"   shows H>S, H>=D, H>=C
+      when  cheapest_rank(H)<=suc_backstop_ceiling
+      priority -30
+  cheapest(D)  "Backstop: our artificial bid is not left to play"   shows D>S, D>H, D>=C
+      when  cheapest_rank(D)<=suc_backstop_ceiling
+      priority -30
+  cheapest(C)  "Backstop: our artificial bid is not left to play"   shows C>S, C>H, C>D
+      when  cheapest_rank(C)<=suc_backstop_ceiling
+      priority -30

@@ -34,3 +34,129 @@ dealer  E
 S 5.KQJ75.4.AQ8762      | 1NT                  | X      | their weak 1NT: Suction, clubs and hearts
 ew-card 21GF-DEFAULT
 S 5.KQJ75.4.AQ8762      | 1NT                  | 2H     | their strong 1NT: Cappelletti, five hearts and a minor
+
+# ── Over their strong 1♣ (defence_to_strong_openings.strong_1c) ──────
+# NS: the default card with Suction for the part; EW: Standard-Modern-Precision.
+# The level shows shape, not strength: five cards at the one level, six a jump,
+# seven a double jump.
+card    21GF-DEFAULT defence_to_strong_openings.strong_1c=competitive_bidding/suction defence_to_strong_openings.1c_1d=competitive_bidding/suction
+ew-card Standard-Modern-Precision
+dealer  E
+vul     None
+
+# seat hand                | auction | expect | why
+S 5.KQJ75.4.AQ8762         | 1C      | X      | hearts and clubs
+S 52.AJ975.Q74.Q87         | 1C      | 1D     | five hearts: the light tier
+S 5.AKJ975.Q74.872         | 1C      | 2D     | six hearts: the jump shows the longer suit
+S 5.AKJ9754.Q4.872         | 1C      | 3D     | seven hearts: the double jump
+S KQJ75.5.Q4.AJ987         | 1C      | 2D     | spades and clubs 5-5: the jump shows the longer pair
+S 52.5.KQ974.AJ983         | 1C      | 1H     | clubs and diamonds, 5-5
+S 5.5.KQ974.AJ9873         | 1C      | 3H     | clubs and diamonds, 6-5: the double jump
+S KQ974.5.AJ987.73         | 1C      | 1N     | spades and diamonds
+
+# 4-4 in the light tier needs favourable vulnerability; 5-4 does not.
+S KQ52.AJ97.432.62         | 1C      | P      | 4-4 in hearts and ... spades: not hearts and clubs; no call
+S 52.AJ97.432.KQ62         | 1C      | P      | hearts and clubs 4-4, not favourable: pass
+vul     EW
+S 52.AJ97.432.KQ62         | 1C      | X      | hearts and clubs 4-4 at favourable vulnerability
+vul     None
+# Advancer relays to the one-suiter, over their double and their bid too.
+N 9843.875.K32.J94         | 1C 1D P | 1H     | relay: assume hearts
+N 9843.875.K32.J94         | 1C 1D X | 1H     | their double of our artificial 1D: still relay (4.4, 1)
+N 9843.875.K32.J94         | 1C 2D P | 2H     | a jump shows more shape; the relay is the same suit
+N 98.A875.K32.J943         | 1C 1D 1S | 2H    | their bid: four hearts, bid them naturally
+N 98.75.AK632.J943         | 1C 1D 1S | P     | their bid: no hearts, pass
+N 98.8754.K32.J943         | 1C X XX | 1H     | their redouble of our X: pick hearts (4.4, 2)
+N 98.8754.K32.J943         | 1C X P  | 1H     | pick hearts over clubs when equal
+# The overcaller: pass with the one-suiter, or show the pair.
+S AKJ975.5.Q74.872         | 1C 1D P 1H P | P  | my suit is hearts
+S KQ975.4.Q42.AJ98         | 1C 1D P 1H P | 1S | spades and clubs
+S KQ975.4.Q42.AJ98         | 1C 1D X 1H X | 1S | spades and clubs over their double of the relay (4.4, 3)
+N 98.A875.K32.J943         | 1C 1D P 1H P 1S P | 2C | clubs, not spades (4.4, 4)
+N 98.A875.K32.J943         | 1C 1D P 1H P 1S X | 2C | after their double of the correction too
+N 9843.A75.K32.J94         | 1C 1D P 1H P 1S P | P  | keeps spades
+
+# ── Over 1♣ P 1♦ (the fourth seat): the 1♦ response is artificial on SMP ──
+dealer  E
+N 5.KQJ75.4.AQ8762         | 1C P 1D | X      | hearts and clubs, over their artificial 1D
+N 52.KQJ75.Q74.A87         | 1C P 1D | P      | five hearts is not enough for the cue of 1D (the sound tier is six)
+N 5.AKJ975.Q74.872         | 1C P 1D | 2D     | six hearts
+
+# ── Over their strong 2♣ (strong_2c), 21GF-DEFAULT East-West ─────────
+card    21GF-DEFAULT defence_to_strong_openings.strong_2c=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+dealer  E
+S 5.AKJ975.Q74.872         | 2C      | 2D     | six hearts: the natural defence (vs-preempts) steps aside for Suction
+S 5.AKJ9754.Q4.872         | 2C      | 3D     | seven hearts: the jump
+S 5.AKJ9754.Q4.872         | 2C      | 3D     | seven hearts: the jump
+# A 2♣ that is not strong does not trigger strong_2c: SMP's natural 2♣ is kept off by the strength floor
+# (the Precision/Benjamin override is a separate pack PR; see suction.notes.md).
+ew-card Standard-Modern-Precision
+S 5.AKJ975.Q74.872         | 2C      | P      | SMP's natural 2C is not strong: not Suction (which would bid 2D); nothing else is written for it
+# NS with a natural 2C of its own (SMP) still plays Suction over their strong 2C (the ede5520 shape).
+card    Standard-Modern-Precision defence_to_strong_openings.strong_2c=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+S 5.AKJ975.Q74.872         | 2C      | 2D     | our own natural 2C does not matter: their 2C is strong
+# Over their strong 1♣ only when their card says so: no strong club, no Suction.
+card    21GF-DEFAULT defence_to_strong_openings.strong_1c=competitive_bidding/suction defence_to_strong_openings.1c_1d=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+S 5.AKJ975.Q74.872         | 1C      | 2H     | a natural 1C: the weak jump overcall, not Suction's 2D (strong_1c does not fire)
+# The 1D response is natural (Precision with responses=natural): not artificial, so 1c_1d does not fire.
+ew-card Standard-Modern-Precision bidding_conventions/precision_1c:responses=natural
+dealer  E
+N 5.KQJ75.4.AQ8762         | 1C P 1D | X      | a natural 1D: the ordinary double, not Suction's
+
+# ── Over 2♣ P 2♦ and over 2NT ────────────────────────────────────────
+card    21GF-DEFAULT defence_to_strong_openings.strong_2c=competitive_bidding/suction defence_to_strong_openings.2c_2d=competitive_bidding/suction defence_to_strong_openings.2nt=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+dealer  E
+S 5.KQJ75.4.AQ8762         | 2C      | X      | hearts and clubs
+S 5.AKJ975.Q74.872         | 2C      | 2D     | six hearts
+N 5.AKJ975.Q74.872         | 2C P 2D | 3D     | the cue of their waiting 2D: six hearts, relay 3H
+N 5.KQJ75.4.AQ8762         | 2C P 2D | X      | hearts and clubs, over their artificial 2D
+N 9843.875.K32.J94         | 2C 2D P | 2H     | relay over a strong 2C
+S 5.AKJ975.Q74.872         | 2N      | 3D     | over their 2NT: the level is three; six hearts
+S 5.KQJ75.4.AQ8762         | 2N      | X      | hearts and clubs
+N 9843.875.K32.J94         | 2N 3D P | 3H     | relay at the three level
+S KQ975.4.Q42.AJ98         | 2N 3D P 3H P | 3S | spades and clubs: the pair, one level higher
+
+# ── The balancing rotation ───────────────────────────────────────────
+# (1NT) P (P): the opener is on our left. A suit bid shows the next two suits
+# up, or the suit above them; X and 2NT keep their direct meanings.
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction competitive_bidding/suction:balancing=rotated
+ew-card 21GF-DEFAULT
+dealer  W
+S 3.AJ974.KQ98.J32         | 1NT P P | 2C     | rotated: diamonds and hearts, or spades
+S KJ9754.5.Q74.A87         | 1NT P P | 2C     | rotated: the one-suiter in spades also bids 2C
+S 5.KQJ75.4.J87632         | 1NT P P | X      | X keeps its meaning: hearts and clubs
+N 9843.875.K32.J94         | 1NT P P 2C P | 2D | advancer names the better of diamonds and hearts
+S KJ9754.5.Q74.A87         | 1NT P P 2C P 2D P | 2S | the overcaller bids and plays his one-suiter
+S 3.AJ974.KQ98.J32         | 1NT P P 2C P 2D P | P  | with the pair he passes
+dealer  E
+S KJ9754.5.Q74.A87         | 1NT    | 2H     | the direct seat keeps the direct meaning
+# 1C P 1D: the fourth seat rotates too.
+card    21GF-DEFAULT defence_to_strong_openings.1c_1d=competitive_bidding/suction competitive_bidding/suction:balancing=rotated
+ew-card Standard-Modern-Precision
+dealer  E
+N 5.KQJ975.Q74.A87         | 1C P 1D | 1S     | rotated: spades (1S) shows clubs and diamonds, or hearts
+
+# ── Over a weak 1NT: Suction as the weak part, the penalty double ────
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defence_to_1nt.weak=competitive_bidding/suction competitive_bidding/suction:weak_nt_double=penalty
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+dealer  E
+S AKJ5.KQJ6.Q4.K32         | 1NT     | X      | penalty: 19 HCP, at least the bottom of their 12-14
+S 5.KQJ75.4.J87632         | 1NT     | P      | clubs and hearts have no call: 7 HCP is below 12 (their bottom)
+S 5.AKJ75.4.AQ8762         | 1NT     | X      | 14 HCP: at least the bottom of their range, the penalty double
+S 5.AKJ975.Q74.Q87         | 1NT     | 2D     | the other Suction calls are unchanged
+N 9843.875.K32.J94         | 1NT X P | P      | advancer leaves the penalty double in (nt_penalty)
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/cappelletti defence_to_1nt.weak=competitive_bidding/suction
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+dealer  E
+S 5.KQJ75.4.J87632         | 1NT     | X      | the default weak_nt_double: Suction's X, clubs and hearts
+
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+dealer  E
+S 52.KQJ75.Q74.A87         | 1NT     | P      | a good five alone is not enough over 1NT (measured: -56 IMPs, suction.notes.md)
+S 5.K32.Q74.AKJ987         | 1NT     | 2S     | six clubs: the clubs one-suiter is a long-tier call
+S 5.K32.QJ74.AKJ98         | 1NT     | P      | five clubs: pass (Rick 2026-12-13, answer 7; self A/B +72 IMPs)
