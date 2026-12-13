@@ -234,11 +234,10 @@ boards, so the loss shrinks in total (-1,350, -651, -359) without ever
 turning. Both halves agree at every floor, on every contract-error and
 doubling figure. The DD IMPs fall toward nothing (+1,181, +180, +34) and the
 halves stop agreeing at 9-14 and 10-17 (+269 / -89, +148 / -114): the DD
-gain at 6-14 was the weak hands' sacrifices, and it does not survive the
-floor.
+gain at 6-14 does not survive the floor (a guess: it came from the weak hands).
 
 **Recommendation.** Do not raise the floor as a cure: 9-14 and 10+ lose
-as much per board as 6-14 (both halves agree, z far beyond any noise), so the
+as much per board as 6-14 (both halves agree), so the
 strength band is not what loses here. The loss is the level: every call is
 a three-level or four-level bid, and the downside is the contract itself
 (NS contract errors of about -3.5 an IMP a board taken as doubled, the
