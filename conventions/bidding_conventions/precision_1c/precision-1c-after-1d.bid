@@ -42,7 +42,7 @@ define o_c = no_major, C>=4, C>D
 define o_d = no_major, D>=4, D>=C
 define gf_open = hcp>=21
 
-after 1C:strong_club (P) 1D (P)
+after 1C:strong_club (P) 1D (P) | 1C:strong_club (P) 1D (X)
   1S  "Four or more spades, forcing for one round"
       shows o_s, !balanced
       sets  forcing=round
@@ -76,19 +76,19 @@ after 1C:strong_club (P) 1D (P)
 # ── Kokish (precision_1c:kokish; Neill p. 15, optional) ────────────────
 # 1C-1D-2H is five or more hearts with a game force, or a balanced 25-26 that
 # the 2S relay brings out as 2NT; the 3NT rebid then stops at 27 and over.
-after 1C:strong_club (P) 1D (P)
+after 1C:strong_club (P) 1D (P) | 1C:strong_club (P) 1D (X)
   2H  "Kokish: five or more hearts and a game force, or balanced 25-26"  alert
       shows (H>=5, gf_open, o_h, !balanced) | (balanced, hcp=25..26)
       when  kokish
       artificial
       sets  forcing=game
       priority 2
-after 1C:strong_club (P) 1D (P) 2H (P)
+after 1C:strong_club (P) 1D (P) 2H (P) | 1C:strong_club (P) 1D (X) 2H (P)
   2S  "Relay: asks opener to show which"  alert
       when  kokish
       artificial
       priority 1
-after 1C:strong_club (P) 1D (P) 2H (P) 2S (P)
+after 1C:strong_club (P) 1D (P) 2H (P) 2S (P) | 1C:strong_club (P) 1D (X) 2H (P) 2S (P)
   2N  "Balanced, 25-26 HCP"          shows balanced, hcp=25..26
       when  kokish
       priority 1
@@ -99,7 +99,7 @@ after 1C:strong_club (P) 1D (P) 2H (P) 2S (P)
 define r_fit4 = M>=4
 define r_nofit = M<=2
 
-after 1C:strong_club (P) 1D (P) 1M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
   2M  "Raise: four or five trumps, 0-4 HCP, not forcing"
       shows M>=4, hcp<=4
   3M  "Invitational raise: four or more trumps, balanced, 5-7 HCP"
@@ -130,13 +130,13 @@ after 1C:strong_club (P) 1D (P) 1M (P)
       sets  forcing=round
       priority -1
 
-after 1C:strong_club (P) 1D (P) 1H (P)
+after 1C:strong_club (P) 1D (P) 1H (P) | 1C:strong_club (P) 1D (X) 1H (P)
   1S  "Four or more spades, denies four hearts: forcing"
       shows S>=4, H<=3, hcp<=7
       sets  forcing=round
       priority 1
 
-after 1C:strong_club (P) 1D (P) 1S (P)
+after 1C:strong_club (P) 1D (P) 1S (P) | 1C:strong_club (P) 1D (X) 1S (P)
   2H  "Five or more hearts, 6-7 HCP, denies three spades"
       shows H>=5, hcp=6..7, S<=2
       priority 1
@@ -152,7 +152,7 @@ after 1C:strong_club (P) 1D (P) 1S (P)
 # ── Opener answers (after 1M, the major M) ─────────────────────────────
 # After 1H-1S (opener has three or four spades, Neill p. 19): the raise, the
 # six-card suit, a second suit.
-after 1C:strong_club (P) 1D (P) 1H (P) 1S (P)
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P)
   2S  "Raise: three spades and 16-19, or four spades and 16-17"
       shows S>=3, hcp<=19, S=3 | hcp<=17
       priority 1
@@ -176,12 +176,12 @@ after 1C:strong_club (P) 1D (P) 1H (P) 1S (P)
       priority -1
 
 # After the raise: pass; 0-4 opposite 16-21 is no game.
-after 1C:strong_club (P) 1D (P) 1M (P) 2M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2M (P)
   P   "Raise passed"
       priority -3
 
 # After the double negative (0-5, no four-card support): Neill p. 19.
-after 1C:strong_club (P) 1D (P) 1M (P) 1N (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) | 1C:strong_club (P) 1D (X) 1M (P) 1N (P)
   P   "Four-card suit, typically 4-4-1-4: pass"   shows M=4, !balanced
       priority -2
   P   "Nothing more to say: pass"
@@ -201,7 +201,7 @@ after 1C:strong_club (P) 1D (P) 1M (P) 1N (P)
 
 # After 2C ("good hand, no fit", 6-7 HCP): the artificial 2D is the minimum, a
 # natural rebid of the major six cards, 2NT the game-forcing wait (Neill p. 20).
-after 1C:strong_club (P) 1D (P) 1M (P) 2C (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P)
   2D  "Minimum: asks for doubleton support or the other major"  alert
       shows hcp<=19
       artificial
@@ -219,7 +219,7 @@ after 1C:strong_club (P) 1D (P) 1M (P) 2C (P)
 
 # After 2D (three-card support, 5-7 HCP): sign off in the major with four,
 # invite with five, raise to game with a maximum (Neill p. 20).
-after 1C:strong_club (P) 1D (P) 1M (P) 2D (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2D (P) | 1C:strong_club (P) 1D (X) 1M (P) 2D (P)
   2M  "Sign-off: usually four cards"      shows M>=4, hcp<=19
   3M  "Invitation: five or more cards"    shows M>=5, hcp<=21
   4M  "Game"                              shows M>=4, hcp>=20
@@ -231,10 +231,10 @@ after 1C:strong_club (P) 1D (P) 1M (P) 2D (P)
 
 # After the mini-splinter (2NT) and the invitational raise (3M): game with
 # a fit and extras; otherwise 4M or pass (Neill p. 21).
-after 1C:strong_club (P) 1D (P) 1M (P) 3M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 3M (P) | 1C:strong_club (P) 1D (X) 1M (P) 3M (P)
   4M  "Game"                              shows hcp>=17
   P   "Declines the invitation"           shows hcp<=16
-after 1C:strong_club (P) 1D (P) 1M (P) 2N (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2N (P) | 1C:strong_club (P) 1D (X) 1M (P) 2N (P)
   4M  "Game: signs off"                   shows hcp<=19
   3C  "Game forcing: asks for the singleton"  alert  shows hcp>=20
       artificial
@@ -245,7 +245,7 @@ after 1C:strong_club (P) 1D (P) 1M (P) 2N (P)
 
 # Responder's second call after opener's minor suit rebid (Neill p. 28):
 # pass with 0-5, bid 6-7 hands again; opener has no four-card major.
-after 1C:strong_club (P) 1D (P) 2m (P)
+after 1C:strong_club (P) 1D (P) 2m (P) | 1C:strong_club (P) 1D (X) 2m (P)
   P   "0-5 HCP: nothing to say"           shows hcp<=5
       priority -1
   2H  "Five or more hearts, 6-7 HCP: not forcing"  shows H>=5, hcp=6..7
@@ -256,46 +256,46 @@ after 1C:strong_club (P) 1D (P) 2m (P)
 
 # ── The auction ends or goes on quietly (Neill pp. 19-29) ───────────────
 # Responder passes opener's rebids that are not forcing.
-after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 2M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 1N (P) 2M (P)
   P   "Opener's six-card suit: pass"        priority -3
-after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 2m (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 2m (P) | 1C:strong_club (P) 1D (X) 1M (P) 1N (P) 2m (P)
   P   "Opener's minor: pass"                priority -3
-after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P) 2M (P)
   P   "Opener's six-card suit: pass"        priority -3
-after 1C:strong_club (P) 1D (P) 1M (P) 2D (P) 2M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2D (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2D (P) 2M (P)
   P   "Sign-off: pass"                      priority -3
-after 1C:strong_club (P) 1D (P) 1M (P) 2D (P) 3M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2D (P) 3M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2D (P) 3M (P)
   4M  "Accepts the invitation: six or seven HCP"  shows hcp>=6
   P   "Declines"                            priority -1
 
 # 1M-2C-2D: opener's minimum asks for the doubleton support or the other major.
-after 1C:strong_club (P) 1D (P) 1H (P) 2C (P) 2D (P)
+after 1C:strong_club (P) 1D (P) 1H (P) 2C (P) 2D (P) | 1C:strong_club (P) 1D (X) 1H (P) 2C (P) 2D (P)
   2H  "Doubleton heart support"            shows H=2
       priority 1
   2N  "No doubleton support"               shows H<=1
-after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P)
+after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) | 1C:strong_club (P) 1D (X) 1S (P) 2C (P) 2D (P)
   2S  "Doubleton spade support"            shows S=2
       priority 1
   2H  "Four hearts"                        shows H=4, S<=1
       priority 1
   2N  "No doubleton support, no heart suit"  shows S<=1
-after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2D (P) 2M (P)
+after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2D (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P) 2D (P) 2M (P)
   P   "Settles in the major"  priority -3
-after 1C:strong_club (P) 1D (P) 2m (P) 2N (P)
+after 1C:strong_club (P) 1D (P) 2m (P) 2N (P) | 1C:strong_club (P) 1D (X) 2m (P) 2N (P)
   3N  "Maximum: 19+ HCP"                   shows hcp>=19
   P   "Declines the invitation"            priority -1
 
 # ── More quiet endings (the compare "no rule" list) ─────────────────────
 # After 1H-1S opener raises, bids a second suit, or rebids: responder (0-7)
 # passes unless the book gives a continuation.
-after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2S (P)
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 2S (P)
   P   "Raise passed"                       priority -3
-after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2m (P)
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2m (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 2m (P)
   P   "Opener's second suit or rebid: pass"  priority -3
-after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3S (P)
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3S (P)
   P   "Game forcing or invitation: nothing more"  priority -4
 # After 1S-2H (5+ hearts, 6-7, under three spades) opener passes with tolerance.
-after 1C:strong_club (P) 1D (P) 1S (P) 2H (P)
+after 1C:strong_club (P) 1D (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (X) 1S (P) 2H (P)
   P   "Tolerance: pass"                    shows H>=2, hcp<=19
       priority -1
   3H  "Raise: four hearts, 20+ HCP"        shows H>=4, hcp>=20
@@ -306,5 +306,5 @@ after 1C:strong_club (P) 1D (P) 1S (P) 2H (P)
       sets  forcing=game
   3D  "Four or more diamonds, game forcing"  shows D>=5, hcp>=20
       sets  forcing=game
-after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) 2H (P) | 1C:strong_club (P) 1D (X) 1S (P) 2C (P) 2D (P) 2H (P)
   P   "Four hearts: pass"                  priority -3

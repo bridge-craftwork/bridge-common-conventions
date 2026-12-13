@@ -239,12 +239,132 @@ over 1D (P3).
   its own), so an overcall over it is the generic advance until a defence names
   `2C:natural_clubs`. The call grid of 2026-12-13: AKQJ75.K3.A4.Q75 over (2C)
   overcalls 2S ("extra values") by the generic rule; a 17-count balanced passes.
+- **Rick, 2026-12-13:** the 2C puppet 2NT (four clubs, 0-5 HCP) and the 4C
+  preemptive raise (6-9 HCP) are accepted as our reading of the book (p. 77 is
+  loose). A BBA probe can check it later.
 - `precision-2d.bid`: Bridge Bum's answers stay on a card without the strong
   club; **a Precision card answers the 2NT inquiry as Neill does** (p. 83): 3C
   every minimum (10-12), 3D a maximum 4-4 in the majors (game forcing), 3H
   maximum 4315, 3S maximum 3415, then 3D asks a three-card major after 3C; with
   exactly 4315 opener takes a 2H sign-off to 2S. The 4C/4D/RKC puppets after the
   relays and the mixed raises 3M (p. 83-84) are not written.
+
+## P3: competition (2026-12-13)
+
+Files: `precision-1c-interference.bid` (responder), `precision-1c-interference-opener.bid`
+(opener), `precision-1d-competition.bid`, `.test` for each, and
+`rules/competitive/vs-natural-2c.bid`. All under `vs_interference = smp` (the
+default; `pass_double` (Dubois) and `transfer` (Lambie-Hanson) are field values
+nothing reads yet, so nothing is built for them).
+
+**The 1C opening forces one round, not the game.** `precision-1c-opening.bid` set
+`forcing=game`, which the engine reads as "neither partner may pass, whatever the
+opponents do"; the book's 0-5 pass over their overcall (pp. 46-47) could not be
+made. It is now `forcing=round`: responder still cannot pass an uncontested 1C,
+and every positive response and the 1D negative set their own force.
+
+**Over 1C (Neill pp. 46-54).** The 0-7 negative range is split, 0-5 and 6-7;
+8+ shows shape at once and forces to game.
+- After their double: pass 0-5, XX 6-7 (promises another call), a non-jump
+  suit 8+ and five cards, 1NT 8+ balanced, a jump shift 5-7 with a good six-card
+  suit (our reading of "all the strength in the suit": quality good).
+- After a one- or two-level overcall: pass 0-5, or the trap pass (five cards, three
+  of the top five, 6+ HCP; opener reopens with a takeout double, p. 53), X 6-7 any
+  shape (at the two level also a balanced game force with no stopper), a new
+  suit 8+ five cards game forcing, notrump game forcing with a stopper, the
+  cheap cue bid (one level only) a balanced game force without a stopper, the
+  three-level cue bid a three-suited game force, jump shifts 5-7 (six cards over a
+  one-level overcall, seven over a two-level one).
+- After a three-level overcall: pass 0-6, X game values with no primary suit
+  (7 is enough), a suit game forcing, 3NT with a stopper. Four-level overcalls are
+  not written: the book says only "guessing"; the generic rules act.
+- **Two-suited and conventional overcalls are ignored** (Part 2, p. 147): the rules
+  read every overcall as natural, so a cue bid is natural and nothing special is
+  done for CRASH, Mathe or transfer overcalls. A footnote there (p. 147) says a
+  transfer overcall makes the double always 6-7: the same rules.
+- Opener after the semipositive double (pp. 137-139): a stack passes, 1S/1H four
+  or more at the one level (five at two), 2x five or more forcing one round,
+  1NT 17-18 with a stopper, 2NT 19+ game forcing over a one-level overcall (17-18
+  over a two-level one), the cue bid a general game force, a jump a good six-card
+  suit. Responder's second call (raise with 3+, 4 trumps to game over a two-level
+  overcall, 2NT/1NT with a stopper, a primary suit, the cue bid) is ours,
+  from the book's list at p. 137 and the 2NT/3m list at p. 139.
+- Opener over the redouble is the same natural list without a stopper to heed
+  (the book gives none): ours.
+- Opener's reopening after 1C (O) P (P): a takeout double with 16+ and the takeout
+  shape, a natural suit, 1NT/2NT 17-19 with a stopper. A stack passes only over the
+  semipositive double, since a pass after (O) P would end the auction.
+
+**The catch-alls.** A game-forcing hand over their suit with no five-card
+suit, no stopper to bid notrump on and no balanced shape (a 4-4-4-1, say) has no
+call in the book: the cue bid (the double at the two level) is the only
+game-forcing call left, and is written so (priority -2). The compare at
+2026-12-13 showed 8-10 HCP hands of this kind passing where BBA doubles. A notrump
+overcall (1NT, 2NT) is read as natural too: pass 0-5, X 6-7, a suit game forcing,
+notrump with a balanced hand and no five-card suit.
+
+**After 1C-1D (pp. 29-34).** Their double of the 1D is ignored (the book's
+footnote): the opener's rebids and responder's second calls of precision-1c-after-1d.bid
+and -rebids.bid now also read `1C (P) 1D (X)`. Their overcall: opener pretends
+they opened it. X is takeout (shape and 16+) or any hand of 21+; 1NT 17-19 with a
+stopper (22-23 over a two-level overcall); a natural suit 16-20 not forcing;
+the cue bid Michaels, 2NT Unusual over a one-level overcall; a jump a long good
+suit invitational on tricks (the reverse of a weak jump); pass with a balanced
+17-19 and no stopper, or the trap. Responder: over opener's takeout double a suit
+(jump with 5-7, simple with 0-4), over a natural overcall pass 0-4, raise with 5-7
+(ours; the book gives "invite with 5-7 HCP", p. 32). The Michaels hand needs
+5+ in the other major and a minor over a major overcall (the book: "5 hearts and a
+5-card minor"); the 3-level cue bid over a two-level overcall is not written.
+**After a positive** (1C-1H and the 12+ suit responses) the book gives no
+interference structure: the auction is already forced to game and the generic
+game-force rules act (penalty doubles, bids as natural). Nothing is written here.
+
+**Over 1D (pp. 66-68, 143-153).** The natural competitive structure is the
+pack's generic one (negative double, free bids). Written: 3C both minors and 3D six
+diamonds, both less than invitational, over a one-level major overcall (p. 67-68,
+143). **Transfers after 1D-(2C) and 1D-(3C)** (p. 153) are the card field
+`precision_1c:transfers_over_clubs`, **off by default** (the stock SMP card sets
+it; BBA's Precision cards do not play it): 2D hearts, 2H spades, 2S diamonds
+(invitational), 2NT an invitation, 3C a balanced hand asking for a stopper; over
+3C, 3D/3H transfers, 3S game-forcing diamonds. The completion is
+automatic; after it a cue bid is a game force (the book's example). Not
+written: the "negative free bids" option (p. 150, "not a part of SMP"), the
+1D opener's second call table (p. 141-142), responder's later calls in
+competition (p. 145-146), the support double.
+**A limited opener's licence to compete** (p. 140) is the generic competition
+(compete-fit, total-tricks): the generic rules already compete 3-over-2 with a
+known fit; nothing SMP-specific is written.
+
+**A defence to a natural 2C** (`rules/competitive/vs-natural-2c.bid`, ours, the
+weak-two defence a level higher). The opening declares `opening 2C =
+natural_clubs`, so neither the weak-two nor the strong-2C defence read it. The
+module is in `rules/competitive`, so the 2/1 cards carry it too, but only an
+opening that declares `natural_clubs` reaches it: the tripwire (the 2/1 cards play
+themselves) is unchanged. Takeout double 12+ with short clubs, a natural suit 12-16,
+2NT 15-17, 3-level jumps. The advancer is minimal.
+
+**Over our own 2C opening** (`precision-2c-competition.bid`, Neill p. 80): the
+responses of precision-2c.bid are on over their double (they now read `2C (X)`
+too; systems on); the redouble is 10+ with two or fewer clubs (ours: the book's
+"defensive hand" needs a reading; a club-short hand cannot want to play 3C);
+over an overcall X is negative (a four-card unbid major, 8+), 3C a competitive
+raise, a two-level new suit five cards and 10+ forcing one round, the cue bid a
+good club raise, 3NT to play. The quiz's three-level suit as game forcing is not
+written. 2D is the Bridge Bum structure and already reads `2D (X)`; over an
+overcall it keeps the generic rules (p. 87's redouble for the better major is
+not written).
+
+**Open questions for Rick.**
+0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
+   set `transfers_over_clubs` until the pack snapshot that declares it is
+   synced: the card loader refuses an unknown field. Set it to true in that
+   release.
+1. `transfers_over_clubs` default: off on every card but the stock SMP card (which
+   sets it), so BBA's Precision profiles stay faithful. Right?
+2. Their four-level overcall of our 1C has no structure in the book; left generic.
+3. A 4-4 Michaels cue bid and 5-4 minors for opener after 1C-1D-(O) are ours.
+4. `upgrade7` in precision-1c-responses.bid still joins its parts with `|`
+   (P6's finding, section "Practice deals"); not touched here.
 
 ## Practice deals (P6, 2026-12-13)
 
@@ -255,35 +375,34 @@ balanced, 1NT, 2NT, 1D, 1H, 1S, 2C, 2D short) and per first response
 2H, 1NT, 2S for 4441, and a passed hand's positive). The impossible negative has
 no script: there is no rule for it yet (see Open questions).
 
-Hit rate: 100 deals each (seed 7), bid with `bid-pbn --json` on
-Standard-Modern-Precision (both sides) against the pack at this commit; a hit
-is the target call at the target seat.
+Hit rate: 100 deals each (seed 7), bid with `bid-pbn --json` on the
+Standard-Modern-Precision card JSON with `general.min_hcp_open = 11` (engine
+card change, Rick 2026-12-13), pack at origin/precision 87cac61; a hit is the
+target call at the target seat.
 
 | script | hits |
 |---|---|
-| opening 1C unbalanced, 1C balanced, 1NT, 2NT, 1D, 1H, 1S, 2D short | 100 |
-| opening 2C natural | 98 (two Gambling 3NT hands) |
-| 1C-1H (8-11), 1H upgraded seven, 1H with 4441, 1S, 2H | 100 |
-| 1C-1NT, 1C-2D, 1C-2S (4441) | 87, 86, 87 |
-| 1C-2C | 85 |
+| every opening, every 12+ response, 1H (8-11, upgraded seven, 4441) | 100 |
+| opening 2C natural | 99 (a Gambling 3NT hand) |
+| passed-hand positive | 96 (opponents' weak twos) |
 | 1C-1D | 85 |
-| passed-hand positive | 96 |
 
-Where the rest go (engine findings, not script faults; the scripts state the
-system):
+Before the card change (min_hcp_open 12, ranges 12-14) the same scripts hit
+the same except the 12+ responses (85-87, a direct 6NT from the slam-entry
+rule, since fixed) and 1S/1H/2D short on the 10-15 ranges (74-84, because the
+card passed the lighter hands).
 
-- **A direct 6NT (or 7NT) after 1C** from a 12+ responder: the rule is
-  `slam-entry.bid:396`, which bids the slam over the strong club without the
-  positive response first (12 to 15 of every 100 deals in the 12+ scripts).
-- **A 1H step response from a hand with 6 HCP or fewer**: the `upgrade7`
-  define in `precision-1c-responses.bid` joins its parts with `|`, so
-  `longest>=6`, a void and 5-5 each stand alone and upgrade any strength
-  (the intent is a seven with one of them). Shows up as 15 of the 100
-  negative-1D hands answered 1H.
-- The natural opening scripts keep to 12-14 HCP (2D: 11-14): the card opens
-  12+ (`general.min_hcp_open`), a 15 may upgrade to 1C or be a 1NT, and "good
-  10" waits on Rick's Q6. Five-card 5332 hands with 14 are 1NT, so the major
-  scripts leave them out.
+Open: **1C-1D** is 85 because of the `upgrade7` define in
+`precision-1c-responses.bid`, which joins its parts with `|`, so `longest>=6`,
+a void and 5-5 each stand alone and upgrade any strength (the intent is a
+seven with one of them): a 6-HCP six-card hand answers 1H.
+
+Ranges: the natural opening scripts deal 11-14 HCP (2D 11-14). SMP opens every
+11-count and a 10 by the Rule of 19 (Neill p. 128); the card does the 11 now
+(`min_hcp_open`), not the 10s, which wait on a shared rule-of-N card setting.
+A 15 may upgrade to 1C or be a 1NT, and 5332 hands with 14 are 1NT, so the
+major scripts leave them out. Third-seat lighter openings (p. 131) are not
+dealt here.
 
 ## Open questions
 
@@ -294,3 +413,15 @@ fields exist so they can be answered by a card setting.
 
 Cited above: Neill (SMP), Lambie-Hanson and Slusky, Dubois,
 McCallum and Woolsey, BBA corpus (black box), Bridge Bum.
+
+P3 (competition): Neill, Standard Modern Precision 2nd ed.: Part 1,
+"Handling interference over 1C" (pp. 29-34 after 1C-1D, pp. 46-54), "Handling
+interference over 1D" (pp. 66-68), "Handling interference over 2C" (p. 80),
+"Handling interference over 2D" (p. 87); Part 2, "Continuations after a
+semipositive (6-7) double" (pp. 137-139), "A limited opener has license to
+compete" (p. 140), "1D opener's second call in competition" and "Responding to
+1D in competition" (pp. 141-146), "Handling 2-suited or random interference over
+our 1C opening" (pp. 147-149), "Negative free bids at the 2-level" (pp. 150-152),
+"Transfers after 1D-(2C) and 1D-(3C)" (p. 153). Everything read from the
+private copy, cited by chapter and page, no text or example hand taken. The
+natural-2C defence is our own judgment (the book has no defender's side).

@@ -1,5 +1,11 @@
 # Precision 1♣: asking bids after a 12+ positive (P4)
 
+**INCOMPLETE (Rick 2026-12-13).** `tab_cab` and `beta` stay as card options,
+default `none`, and are **not recommended: they lose to the natural base until
+trick counting judges the grand** (self A/B on the merged branch: `tab_cab`
+-543 IMPs, z -2.6; `beta` -260, z -1.7; table under Judgment). No stock card
+sets either. Re-measure once trick counting exists.
+
 Modules: `precision-1c-asking-lh.bid` (`asking_bids = tab_cab`, and the
 placement rules both systems share) and `precision-1c-beta.bid`
 (`asking_bids = beta`). Cases: `precision-1c-asking-lh.test`,

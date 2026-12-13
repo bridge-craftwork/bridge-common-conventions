@@ -1,0 +1,92 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Defence against a natural 2C opening: the Precision 2C (6+ clubs, a good
+# 10-15; Standard Modern Precision, Neill p. 74) and any other card whose
+# 2C opening declares `opening 2C = natural_clubs`. The opening's meaning
+# overrides the standard strong 2C, so neither vs-preempts' weak-two patterns
+# (`(2x)`) nor the strong-2C defence reads it; this is the simple natural
+# defence, the one-level structure a level higher, as vs-preempts plays over a
+# weak two (our own; the book says nothing of the defender's side):
+#
+# - a takeout double: 12+ total points, two or fewer clubs and three or more
+#   in each unbid suit, or 17+ HCP with three or fewer clubs;
+# - a new suit: five or more, 12-16 HCP, a suit worth bidding (two of the top
+#   three, three of the top five, or six cards);
+# - 2NT: 15-17 balanced, a club stopper, no five-card major;
+# - a jump to three of a major: six or more, 15-16;
+# - four of a major: seven or more, game;
+# - otherwise pass.
+# The advancer then bids a suit of four or more (the longest, a major first),
+# a jump with 9-11, notrump with a club stopper and no fit; a raise of
+# partner's overcall with three trumps.
+#
+# Only a card on which an opponent plays a natural 2C reaches these rules: the
+# 2/1 cards play against themselves unchanged (the Precision tripwire).
+
+module vs-natural-2c "Defence against a natural 2C"
+  kind   defence
+  needs  base
+  skill  competitive_bidding/defense_vs_preempts
+  skill  competitive_bidding/takeout_doubles
+
+define n2c_min = 12              # points for a takeout double or an overcall at the two level (the text says 12)
+
+# ── Direct seat over their natural 2C ─────────────────────────────────
+after (2C:natural_clubs)
+  X   "Takeout: the unbid suits and 12+ points, or any 17+ HCP"
+      shows (hcp+length_points>=n2c_min, S>=3, H>=3, D>=3, C<=2) | (hcp>=17, C<=3)
+  2D  "Natural: five or more diamonds, a suit worth bidding, 12-16"
+      shows D>=5, D>S, D>H, hcp+length_points>=n2c_min, hcp<=16
+      when  quality(D)>=good | top5(D)>=3 | D>=6
+  2H  "Natural: five or more hearts, a suit worth bidding, 12-16"
+      shows H>=5, H>S, H>=D, hcp+length_points>=n2c_min, hcp<=16
+      when  quality(H)>=good | top5(H)>=3 | H>=6
+  2S  "Natural: five or more spades, a suit worth bidding, 12-16"
+      shows S>=5, S>=H, S>=D, hcp+length_points>=n2c_min, hcp<=16
+      when  quality(S)>=good | top5(S)>=3 | S>=6
+  2N  "15-17 HCP, balanced, a club stopper, no five-card major"
+      shows hcp=15..17, balanced, stop(C), S<=4, H<=4
+  3H  "Jump: six or more hearts, 15-16 HCP"
+      shows H>=6, hcp=15..16, quality(H)>=good
+  3S  "Jump: six or more spades, 15-16 HCP"
+      shows S>=6, hcp=15..16, quality(S)>=good
+  4H  "Seven or more hearts, game values"   shows H>=7, hcp>=12
+  4S  "Seven or more spades, game values"   shows S>=7, hcp>=12
+  3D  "Seven or more diamonds: preempt"     shows D>=7, hcp<=14
+      priority -1
+
+# ── The advancer ──────────────────────────────────────────────────────
+after (2C:natural_clubs) X (P)
+  cheapest(S) "Four or more spades"
+      shows S>=4, S>=H, S>=D, hcp<=8
+  cheapest(H) "Four or more hearts"
+      shows H>=4, H>S, H>=D, hcp<=8
+  cheapest(D) "Four or more diamonds"
+      shows D>=4, D>S, D>H, hcp<=8
+  jump(S) "Jump: four or more spades, 9-11 HCP"
+      shows S>=4, S>=H, S>=D, hcp=9..11
+  jump(H) "Jump: four or more hearts, 9-11 HCP"
+      shows H>=4, H>S, H>=D, hcp=9..11
+  jump(D) "Jump: four or more diamonds, 9-11 HCP"
+      shows D>=4, D>S, D>H, hcp=9..11
+  2N  "A club stopper, no fit: 9-11 HCP"
+      shows hcp=9..11, stop(C)
+      priority -1
+  3N  "A club stopper, game values, no fit"
+      shows hcp>=12, stop(C)
+      priority -1
+  P   "Penalty: five or more good clubs"
+      shows C>=5, top5(C)>=3
+      priority 1
+
+after (2C:natural_clubs) 2y (P) when y is D | y is H | y is S
+  cheapest(y) "Raise: three or more trumps"
+      shows y>=3, hcp=6..9
+      sets  trump=y
+  jump(y) "Raise: four or more trumps, 10-11 HCP, invitational"
+      shows y>=4, hcp=10..11
+      sets  trump=y
+      priority 1
+  cheapest(N) "A club stopper, 10+ HCP, no fit"
+      shows hcp>=10, stop(C), y<=2
+      priority -1
