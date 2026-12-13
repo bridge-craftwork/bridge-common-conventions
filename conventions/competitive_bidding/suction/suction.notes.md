@@ -264,6 +264,47 @@ stay off by default, as Rick ruled, and not be recommended; what to try next
 is the shape side (a stricter three-level one-suiter, the pair shown only at
 5-5) rather than strength. Not done here.
 
+### The 2NT shape study (2026-12-13, Rick's follow-up)
+
+Same 2,000 deals, same unfilled base, same method and column meanings as
+the floor study above; HCP stays 6-14. The variants are scratch copies of the
+pack with the 2NT calls (lines of `after suc_2n_dir` and `suc_2n_rot` only)
+edited; nothing in the pack changes and 2NT stays off by default. Baseline
+(6-14, current rules): 590 boards, VERDICT -1,350 (-439 / -911), net -1,036,
+NS minus EW -2,974, DD +1,181 (+905 / +276).
+
+Over 2NT the current rules already show two-suiters only at 5-5 or longer
+(`suc_two_long`: X clubs-hearts, 3C hearts-spades, 3D spades-clubs) or 6-5
+(`suc_two_freak`: 3H minors, 3S diamonds-hearts, 3N diamonds-spades), and
+one-suiters at 6+ (3C/3D/3H) or 7+ (3S clubs). So Rick's variant A is read
+two ways, both run:
+
+- **A** relaxes the 6-5 calls to 5-5 (every two-suiter call is 5-5 or longer);
+- **A2** drops the 6-5 two-suiters (3H minors, 3S diamonds-hearts, 3N
+  diamonds-spades) and leaves those hands to pass;
+- **B** is A plus 7+ for every one-suiter bid over 2NT (they are all bid at
+  the three level, the relay answer at the four);
+- **B2** is A2 plus the same 7+.
+
+| Variant | boards changed | VERDICT (NS contract errors, p default; halves) | EW contract errors | net, both sides | NS minus EW | NS doubling errors | EW doubling errors | DD IMPs to NS |
+|---|--:|---|---|---|---|---|---|---|
+| A: 5-5 at every two-suiter call | 657 | -1693 (-609 / -1084, agree) | +1184 (+467 / +717) | -1250 (-396 / -854) | -3618 (-1330 / -2288) | +578 (+272 / +306) | -4149 (-1852 / -2297) | +968 (+815 / +153) |
+| B: A + 7+ one-suiters | 304 | -814 (-278 / -536, agree) | +460 (+169 / +291) | -632 (-213 / -419) | -1552 (-551 / -1001) | +291 (+140 / +151) | -1579 (-723 / -856) | +267 (+328 / -61) |
+| A2: no 6-5 two-suiters | 567 | -1312 (-422 / -890, agree) | +971 (+352 / +619) | -981 (-278 / -703) | -2923 (-982 / -1941) | +471 (+207 / +264) | -3640 (-1597 / -2043) | +1060 (+821 / +239) |
+| B2: A2 + 7+ one-suiters | 210 | -415 (-94 / -321, agree) | +209 (+45 / +164) | -368 (-104 / -264) | -786 (-194 / -592) | +154 (+64 / +90) | -1019 (-457 / -562) | +349 (+323 / +26) |
+
+Read: **nothing turns positive**. Every variant has its halves agreeing in the
+wrong direction on the NS verdict, the whole-table net and NS minus EW, and
+the opponents' doubling errors stay the largest figure. A (looser) is worse
+than the baseline per board; A2 is about the same (-2.31 an IMP a board
+against -2.29); requiring 7+ for the one-suiters (B2) is the best of the
+four per board (-1.97) and cuts the total loss to -415 on 210 boards, with
+the DD IMPs still positive (+349, +323 / +26, halves do not quite agree),
+but it is still a loss on the verdict (both halves) and on the net. As with
+the floor, restricting the convention shrinks the loss by acting less, not
+by turning it. The 2NT context stays off and the pack is unchanged. Next, if
+wanted: B2 with the 10+ floor (the two best together, about 100 boards).
+
 ## Self A/B (2026-10-05)
 
 BBA does not play it, so it is judged against ourselves (CLAUDE.md,
