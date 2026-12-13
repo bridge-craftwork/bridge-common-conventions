@@ -162,6 +162,92 @@ double dummy to the Suction side.) Read:
   passed back to the doubled suit (`suc_keep` passes with a>=b even after
   their double): a runout rule after X would pay.
 
+## Whole-table nets and the 2NT floor (2026-12-13, Rick's instructions)
+
+Same deals, same runs as "Measurements (2026-12-13)" above (the JSONs were
+kept and re-read, nothing re-run for the first table); errors_diff.py,
+`--p-model default`. Every figure is "total (even / odd)", positive = fewer
+errors, or IMPs gained, for the side the column names. The VERDICT is NS's
+contract errors with the p-weighting; the other columns are the tool's
+`p = 1` lines (a failing contract above par taken as doubled; the tool gives
+no p-weighted figure for the other side), so **net, both sides** is NS plus EW
+contract errors at p = 1 (the whole table's contract error change; negative =
+more errors at the table) and **NS minus EW** is NS's change less EW's (who
+gains on whom; negative = the opponents gain more than we do). Doubling
+errors are reported apart, each side, never added to the contract errors.
+
+| Context | boards changed | VERDICT (NS contract errors, p default; halves) | EW contract errors | net, both sides | NS minus EW | NS doubling errors | EW doubling errors | DD IMPs to NS |
+|---|--:|---|---|---|---|---|---|---|
+| strong 1C | 1,763 | +146 (+92 / +54, agree) | -1123 (-558 / -565) | -1030 (-497 / -533) | +1216 (+619 / +597) | -187 (-99 / -88) | -15 (+0 / -15) | +1252 (+618 / +634) |
+| 1C-1D | 1,510 | +153 (+106 / +47, agree) | -739 (-348 / -391) | -623 (-253 / -370) | +855 (+443 / +412) | -195 (-64 / -131) | -10 (-10 / +0) | +766 (+406 / +360) |
+| strong 2C | 371 | +46 (+57 / -11, differ) | -107 (-101 / -6) | -61 (-44 / -17) | +153 (+158 / -5) | +9 (+7 / +2) | +15 (+18 / -3) | +103 (+116 / -13) |
+| 2C-2D | 258 | +1 (+0 / +1, agree) | -331 (-176 / -155) | -331 (-177 / -154) | +331 (+175 / +156) | +17 (+5 / +12) | +0 (+0 / +0) | +397 (+211 / +186) |
+| 2NT (6-14) | 590 | -1350 (-439 / -911, agree) | +969 (+351 / +618) | -1036 (-300 / -736) | -2974 (-1002 / -1972) | +483 (+214 / +269) | -3818 (-1684 / -2134) | +1181 (+905 / +276) |
+| strong NT (vs natural) | 1,092 | -61 (-12 / -50, agree) | -33 (-7 / -26) | -360 (-104 / -256) | -294 (-90 / -204) | +212 (+114 / +98) | -657 (-280 / -377) | +474 (+262 / +212) |
+| weak NT (vs natural) | 983 | -284 (-125 / -159, agree) | +234 (+116 / +118) | -151 (-44 / -107) | -619 (-276 / -343) | +219 (+176 / +43) | -487 (-219 / -268) | +28 (+61 / -33) |
+
+Read:
+
+- **Over 1C and 1C-1D** the Suction side gains on its own contract errors
+  with both halves agreeing, and on the whole table it is ahead of the
+  opponents (NS minus EW +1,216 and +855, both halves positive), but the
+  table as a whole makes more contract errors (net -1,030 and -623, both
+  halves) because the opponents are pushed into worse contracts: that is
+  the convention working as an obstruction, and the DD IMPs agree (+1,252,
+  +766, both halves). NS's own doubling errors rise (-187, -195): the
+  runout after their double still wants a rule.
+- **Strong 2C**: NS +46, halves +57 / -11, differ: neutral on the verdict,
+  and NS minus EW +153 is carried by the even half (+158 / -5). **2C-2D**:
+  neutral on the verdict (+1); the opponents' contract errors (-331) are what
+  moves the DD IMPs (+397, halves agree). Neither is touched (Rick: both
+  keep 6-14).
+- **2NT** is a clear loss on every figure but the DD IMPs (below).
+- **Over 1NT** both are a loss on NS contract errors (halves agree) and on
+  NS minus EW; the strong 1NT is a gain only at DD (+474, both halves), the
+  weak 1NT a wash at DD (+28; +61 / -33).
+- **The opponents' doubling errors** are the large figure everywhere Suction
+  is a loss: -3,818 over 2NT, -657 and -487 over 1NT. They are the missing
+  doubles of our weak, artificial overcalls (their failure to double us, as
+  the earlier table noted), not a statement about the call; they are
+  reported, not judged here.
+
+### The 2NT floor: 6-14 against 9-14 and 10+
+
+Local variants only (a temporary `suc_hcp_vs_2n` define used by the 2NT
+calls in a scratch copy of the pack; nothing is proposed for the pack and
+the 2NT context stays off by default). Same 2,000 deals and the same
+unfilled base. The 6-14 run was repeated and reproduces the table above to
+the IMP. The deal set has South at 6-14 HCP, so "10+" can only be tested at
+10-14 on these deals; I used **10-17** (the top the NT contexts use,
+`t_suction_hcp_max`), and 15-17 never occurs here, so it is 10-14 in
+effect.
+
+| Context | boards changed | VERDICT (NS contract errors, p default; halves) | EW contract errors | net, both sides | NS minus EW | NS doubling errors | EW doubling errors | DD IMPs to NS |
+|---|--:|---|---|---|---|---|---|---|
+| 2NT floor 6-14 | 590 | -1350 (-439 / -911, agree) | +969 (+351 / +618) | -1036 (-300 / -736) | -2974 (-1002 / -1972) | +483 (+214 / +269) | -3818 (-1684 / -2134) | +1181 (+905 / +276) |
+| 2NT floor 9-14 | 259 | -651 (-218 / -433, agree) | +535 (+170 / +365) | -454 (-163 / -291) | -1524 (-503 / -1021) | +274 (+139 / +135) | -1548 (-672 / -876) | +180 (+269 / -89) |
+| 2NT floor 10-17 | 161 | -359 (-103 / -256, agree) | +339 (+105 / +234) | -241 (-67 / -174) | -919 (-277 / -642) | +189 (+91 / +98) | -869 (-380 / -489) | +34 (+148 / -114) |
+
+Per changed board the verdict is the same at every floor (-2.29, -2.51,
+-2.23 an IMP a board): a higher floor only makes the convention act on fewer
+boards, so the loss shrinks in total (-1,350, -651, -359) without ever
+turning. Both halves agree at every floor, on every contract-error and
+doubling figure. The DD IMPs fall toward nothing (+1,181, +180, +34) and the
+halves stop agreeing at 9-14 and 10-17 (+269 / -89, +148 / -114): the DD
+gain at 6-14 does not survive the floor (a guess: it came from the weak hands).
+
+**Recommendation.** Do not raise the floor as a cure: 9-14 and 10+ lose
+as much per board as 6-14 (both halves agree), so the
+strength band is not what loses here. The loss is the level: every call is
+a three-level or four-level bid, and the downside is the contract itself
+(NS contract errors of about -3.5 an IMP a board taken as doubled, the
+opponents' unmade doubles besides). If a floor is wanted for 2NT, 10+ costs
+least in total (-359) and is the only one where the DD IMPs are near zero,
+but it is a smaller version of the same loss, not a gain. The context should
+stay off by default, as Rick ruled, and not be recommended; what to try next
+is the shape side (a stricter three-level one-suiter, the pair shown only at
+5-5) rather than strength. Not done here.
+
 ## Self A/B (2026-10-05)
 
 BBA does not play it, so it is judged against ourselves (CLAUDE.md,
