@@ -1,8 +1,9 @@
 # 2D: short diamonds 4414 4405 4315 3415, good 10-15.
 # Auction: 2D. Source: SMP p. 12, 81.
+# Practice range 11-14: the card's 2D takes 11-15 (tuning.openings.precision_2d.open_2d), a 15 may upgrade to 1C.
 # Our own script for practice deals (docs/CONTRACT.md, "Deals"); South is
 # the opener (dealer south); both opponents are kept quiet.
 dealer south
 produce 100
-condition hcp(south)>=10 and hcp(south)<=15 and shape(south, 4414+4405+4315+3415) and hcp(east)<10 and hcp(west)<10
+condition hcp(south)>=11 and hcp(south)<=14 and shape(south, 4414+4405+4315+3415) and hcp(east)<10 and hcp(west)<10
 action printpbn
