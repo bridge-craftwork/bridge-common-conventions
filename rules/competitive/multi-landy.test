@@ -20,3 +20,11 @@ card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/landy
 dealer  E
 S AQ652.QJ82.3.AJ2          | 1NT                  | 2C     | both majors
 S KQJ852.A4.K52.J4          | 1NT                  | 2S     | natural: six spades, 14
+
+# Their weak 1NT (12-14): Multi-Landy as the weak part only.
+card    21GF-DEFAULT defence_to_1nt.strong=none defence_to_1nt.weak=competitive_bidding/multi_landy
+ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
+dealer  E
+S AQ652.QJ82.3.AJ2          | 1NT                  | 2C     | their weak 1NT: Multi-Landy, both majors
+ew-card 21GF-DEFAULT
+S AQ652.QJ82.3.AJ2          | 1NT                  | 2S     | their strong 1NT: natural

@@ -25,13 +25,14 @@ module suction "Suction over their 1NT"
   skill  competitive_bidding/suction
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  param  defw = defence_to_1nt.weak
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_suction_hcp_max = tuning.competitive.suction.direct.suction.hcp_max   # 17
   param  t_suction_points_min = tuning.competitive.suction.direct.suction.points_min   # 10
 
 define suction_one(x) = x>=6, second_longest<=4 | (x=5, quality(x)>=good, second_longest<=3)
 
-after (1N) | (1N) P (P) when def is competitive_bidding/suction
+after (1N) | (1N) P (P) when (def is competitive_bidding/suction, !nt_weak_part) | (defw is competitive_bidding/suction, nt_weak_part)
   X   "Suction: clubs and hearts"                       alert
       shows C>=4, H>=4, C+H>=9, hcp+length_points>=t_suction_points_min, hcp<=t_suction_hcp_max
       sets  ask=suc_pick(C, H)

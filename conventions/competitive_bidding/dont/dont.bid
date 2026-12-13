@@ -26,6 +26,7 @@ module dont "DONT over their 1NT"
   skill  competitive_bidding/dont
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  param  defw = defence_to_1nt.weak
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_dont_points_min = tuning.competitive.dont.direct.dont.points_min   # 10
 
@@ -36,7 +37,7 @@ module dont "DONT over their 1NT"
 # still passes.
 define dont_strength = hcp<=15 | (hcp<=19, longest+second_longest>=10 | longest>=7)
 
-after (1N) | (1N) P (P) when def is competitive_bidding/dont
+after (1N) | (1N) P (P) when (def is competitive_bidding/dont, !nt_weak_part) | (defw is competitive_bidding/dont, nt_weak_part)
   X   "DONT: one long suit, not spades"   alert
       shows (C>=6 | D>=6 | H>=6), second_longest<=3, hcp+length_points>=t_dont_points_min, dont_strength
       sets  ask=dont_one
