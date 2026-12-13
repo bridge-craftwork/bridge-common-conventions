@@ -176,3 +176,5 @@ after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3C (P)
       priority 1
   P   "Medium: no game"                   shows hcp<=10
       priority -1
+after 2C:natural_clubs (P) 2H (P) 2N (P) | 2C:natural_clubs (P) 2S (P) 2N (P) | 2C:natural_clubs (P) 2H (P) 3C (P) | 2C:natural_clubs (P) 2S (P) 3C (P)
+  P   "To play"  priority -3
