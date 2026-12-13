@@ -22,6 +22,13 @@ floor of 9 HCP is that result's fix. The 3-card tripwire against `precision`: 0 
 6,885 boards each for 21GF-DEFAULT, 21GF-GIB and Brill (scripts/precision_tripwire.py).
 The result is small; the opponents' side is our own Precision, which does not compete back.
 
+## Function (2026-12-13)
+
+Declares `implements = ["defence_to_strong_openings.strong_1c"]`, the part Suction
+fills over a strong 1C: a card that plays it with Suction (or the other of Mathe and
+CRASH) for that part is reported as a conflict by the card reader. Over 1C only;
+the other parts of the function are free (suction.notes.md).
+
 ## Open
 
 - Advancer's levels are this module's; the pages give none. Opponent interference after
