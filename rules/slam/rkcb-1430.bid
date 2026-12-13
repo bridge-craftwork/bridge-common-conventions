@@ -91,6 +91,7 @@ define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keyc
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
+      when  keycards(trump) >= 1   # none: a 0-or-3 answer cannot be told from 3 (rkc-correct, 2026-12-12)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       sets  ask=keycards(trump)
@@ -107,6 +108,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   # passed with 33 between us where BBA asked and made slam (vsbba).
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
+      when  keycards(trump) >= 1   # as above
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       sets  ask=keycards(trump)

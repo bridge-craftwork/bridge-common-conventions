@@ -211,3 +211,10 @@ S K2.KQ43.AKQ5.A32      | 3S P 4NT P 5H P                               | 6S    
 card    21GF-DEFAULT bidding_conventions/roman_keycard:queen_ask=false
 dealer  N
 S K832.AQ3.A5.AKT8      | 1S P 2NT P 3C P 4NT P 5C P                    | 6S     | no queen ask on the card
+
+# No keycard, no ask: a 0-or-3 answer could not be told from 3, and the
+# sign-off that follows would be corrected to six with two keycards missing.
+card    21GF-DEFAULT
+dealer  N
+S T965.J.KJT83.KQT      | 1D P 1S P 4S P                                | P      | no keycard: 4NT would leave a 0-or-3 answer unreadable
+S T965.J.KJT83.AQT      | 1D P 1S P 4S P                                | 4NT    | the same with a keycard (the ♣A): asks
