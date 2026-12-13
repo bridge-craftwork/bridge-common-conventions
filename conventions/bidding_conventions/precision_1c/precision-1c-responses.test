@@ -1,0 +1,32 @@
+# Responses to the strong 1C: strength-first (Neill pp. 15, 36, 45; App. D
+# p. 202). Hands are our own. The card as in precision-1c-opening.test.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand             | auction | expect | why
+S 8542.J73.Q64.T92      | 1C P    | 1D     | 3 HCP: negative
+S 8542.K73.Q64.T92      | 1C P    | 1D     | 5 HCP: negative
+S A542.987.K64.T92      | 1C P    | 1H     | 7 HCP with an ace-king: upgrades to the step response
+S 85.Q73.K64.AJT92      | 1C P    | 1H     | 9 HCP any shape: 1H
+S KQ854.J7.Q64.T92      | 1C P    | 1H     | 8 HCP and a five-card suit still bids the step 1H
+S AQ54.K73.Q64.T92      | 1C P    | 1H     | 11 HCP balanced: 1H, not 1NT
+S AQ854.K7.Q64.JT2      | 1C P    | 1S     | 12 HCP, five spades
+S 85.KQ3.AQ6.J9742      | 1C P    | 2C     | 12 HCP, five clubs
+S 8.Q3.AK754.KJ974      | 1C P    | 2D     | 12 HCP, five-five minors: the higher, diamonds
+S 85.AQ732.K64.AJ7      | 1C P    | 2H     | 12 HCP, five hearts
+S AQ4.K73.Q64.JT92      | 1C P    | 1NT    | 12 HCP balanced, no five-card suit
+S KQ54.AJ72.Q643.9      | 1C P    | 2S     | 12 HCP 4-4-4-1: 2S, any singleton
+# A passed hand: at most 10 and game forcing.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  S
+S KQ854.J73.64.AT9      | P P 1C P | 1S     | passed hand: five spades, 8-10
+S Q54.K73.J64.AT92      | P P 1C P | 1NT    | passed hand: balanced 8-10
+S 85.K732.Q64.JT92      | P P 1C P | 1D     | passed hand: 5 HCP: negative
+
+# The natural treatment (classic positives).
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:responses=natural general.forcing_opening_1c=true general.forcing_opening_2c=false
+dealer  N
+S KQ854.J73.64.AT9      | 1C P    | 1S     | five spades, natural
+S AQ4.K73.Q64.JT92      | 1C P    | 2NT    | 12 balanced: natural 2NT
+S 85.K7.AQJ974.Q92     | 1C P    | 2D     | six diamonds, natural

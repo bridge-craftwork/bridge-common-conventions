@@ -1,0 +1,66 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Precision openings, Standard Modern Precision (SMP): Neill, Part 1,
+# "Standard Modern Precision Opening Bids" (p. 12) and the cheat sheet,
+# "How to decide what to open" (App. D, p. 201); our own thresholds where
+# the book says "good" (precision-1c.notes.md).
+#
+#   1C   16+ HCP, artificial, any shape, forcing; 17+ when balanced
+#        (the 1NT opening takes 14-16, 2NT 20-21)
+#   1D   good 10-15, 2+ diamonds (may be short), or balanced 11-13
+#   1H 1S  5+ cards, 10-15
+#   1NT  14-16 balanced (the card's range)    2C  6+ clubs, 10-15
+#   2D   short diamonds (precision-2d.bid)    2H 2S  weak (preempts.bid)
+#   2NT  20-21                                3NT  Gambling, 4+ preempts
+#
+# The opening 1C is the override the language provides (LANGUAGE.md,
+# "Opening meanings"), so a natural pattern never reads it as clubs, on
+# either side of the table. The natural 1C, 1D and 2C(stand-in) rules in
+# base.bid and strong-openings.bid step aside while this module is on.
+
+module precision-1c-opening "Precision 1♣: the opening and its meaning"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  standard-openings
+  param  nt_max     = notrump.one_nt.range_max default 16
+  param  two_nt_min = notrump.two_nt.range_min default 20
+  param  two_nt_max = notrump.two_nt.range_max default 21
+  param  c_min      = bidding_conventions/precision_1c:min_hcp default 16
+  param  c_min_bal  = bidding_conventions/precision_1c:min_hcp_balanced default 17
+  param  min_open   = general.min_hcp_open default 12
+  param  tno        = bidding_conventions/precision_1c:two_nt_opening default smp
+
+opening 1C = strong_club
+
+# 16+ unbalanced; balanced above the card's 1NT range (17+ when it is 14-16,
+# 16+ when it is 13-15: `min_hcp_balanced` is informational, the 1NT range
+# decides) and below 2NT, or above 2NT (22+). A 15 with the playing strength of a strong hand upgrades
+# (Neill p. 13: "wants to be in game opposite a random 8 HCP"); our
+# test: six or more losers fewer than a minimum, five losers or fewer
+# and 17 points counting length.
+define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is smp, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1, tno is smp) | (balanced, hcp>=nt_max+1, tno is smp_19_20, hcp<=18) | (balanced, hcp>=21, tno is smp_19_20) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is bba) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
+
+define four441 = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
+
+when opening
+  # smp_19_20 (Neill p. 124): 2NT shows 19-20 when the 1NT is 14-16; the
+  # card's 2NT range is not read, and 1NT 15-17 seats are the card's.
+  2N  "19-20 HCP, balanced"
+      shows hcp=19..20, balanced
+      when  tno is smp_19_20
+  1C  "Strong, artificial: {c_min}+ HCP (balanced above the 1NT range)"  alert
+      shows strong_club
+      artificial
+      sets  forcing=game
+      priority 1
+  # The catch-all one-level opening: 2+ diamonds, which may be a doubleton
+  # in a balanced or 4-4-3-2 hand; no five-card major (opened as a major,
+  # base.bid) and no six-card club suit (2C).
+  1D  "Natural, 2+ diamonds: good 10-15, or balanced 11-13"  announce "Could be short"
+      shows hcp=10..15, D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
+  1D  "Natural: good 10-15, 0-1 diamonds, a shape no other opening takes"
+      shows hcp=10..15, D<=1, S<=4, H<=4, C<=5
+      priority -1
+  2C  "Natural: 6+ clubs, good 10-15, may have a four- or five-card side suit"
+      shows hcp=10..15, C>=6
+      priority 1

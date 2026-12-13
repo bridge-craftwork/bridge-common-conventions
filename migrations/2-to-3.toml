@@ -381,6 +381,7 @@ order = [
   "slam.rkcb.style",
   "slam.rkcb.minor_0314",
   "slam.rkcb.queen_ask",
+  "slam.rkcb.self_correct",
   "slam.king_ask.style",
   "slam.king_ask.specific",
   "slam.quantitative_4nt.play",
@@ -800,10 +801,29 @@ order = [
 "two_level.parrish_bust.play" = "bidding_conventions/two_heart_bust"
 "two_level.polish_two_suiters.play" = "bidding_conventions/polish_two_suiters"
 "two_level.precision_2d.play" = "bidding_conventions/precision_2d"
+"minor_openings.precision_1c.play" = "bidding_conventions/precision_1c"
 "two_level.reverse_flannery.play" = "bidding_conventions/reverse_flannery"
 "two_level.wilkosz.play" = "bidding_conventions/wilkosz"
 
 [treatment]
+"notrump.stayman.slam_tries" = "bidding_conventions/stayman:slam_tries"
+"minor_openings.precision_1c.responses" = "bidding_conventions/precision_1c:responses"
+"minor_openings.precision_1c.min_hcp" = "bidding_conventions/precision_1c:min_hcp"
+"minor_openings.precision_1c.min_hcp_balanced" = "bidding_conventions/precision_1c:min_hcp_balanced"
+"minor_openings.precision_1c.impossible_negative" = "bidding_conventions/precision_1c:impossible_negative"
+"minor_openings.precision_1c.three_suited" = "bidding_conventions/precision_1c:three_suited"
+"minor_openings.precision_1c.passed_hand" = "bidding_conventions/precision_1c:passed_hand"
+"minor_openings.precision_1c.rebid_ladder" = "bidding_conventions/precision_1c:rebid_ladder"
+"minor_openings.precision_1c.kokish" = "bidding_conventions/precision_1c:kokish"
+"minor_openings.precision_1c.vs_interference" = "bidding_conventions/precision_1c:vs_interference"
+"minor_openings.precision_1c.tab" = "bidding_conventions/precision_1c:tab"
+"minor_openings.precision_1c.tab4" = "bidding_conventions/precision_1c:tab4"
+"minor_openings.precision_1c.sab" = "bidding_conventions/precision_1c:sab"
+"minor_openings.precision_1c.scab" = "bidding_conventions/precision_1c:scab"
+"minor_openings.precision_1c.cab" = "bidding_conventions/precision_1c:cab"
+"minor_openings.precision_1c.beta" = "bidding_conventions/precision_1c:beta"
+"minor_openings.precision_1c.two_nt_opening" = "bidding_conventions/precision_1c:two_nt_opening"
+"two_level.precision_2d.shapes" = "bidding_conventions/precision_2d:shapes"
 "other_conventions.two_way_nmf_by_passed_hand" = "bidding_conventions/two_way_nmf:by_passed_hand"
 "carding.smith_echo_nt" = "defense/smith_echo:vs_nt"
 "carding.smith_echo_suits" = "defense/smith_echo:vs_suits"
@@ -883,6 +903,7 @@ order = [
 "slam.kickback.rkcb_1430" = "bidding_conventions/kickback:rkcb_1430"
 "slam.rkcb.minor_0314" = "bidding_conventions/roman_keycard:minor_0314"
 "slam.rkcb.queen_ask" = "bidding_conventions/roman_keycard:queen_ask"
+"slam.rkcb.self_correct" = "bidding_conventions/roman_keycard:self_correct"
 "slam.rkcb.style" = "bidding_conventions/roman_keycard:style"
 "two_level.mini_roman.maxi" = "bidding_conventions/mini_roman_2d:maxi"
 "two_level.multi.strong_option" = "bidding_conventions/multi_2d:strong_option"
@@ -897,7 +918,11 @@ order = [
 
 [[place]]
 convention = "competitive_bidding/lebensohl"
-switches = { "notrump.lebensohl.play" = "over_1nt_interference", "competitive.lebensohl_weak_twos.play" = "after_weak_two_double" }
+switches = { "notrump.lebensohl.play" = "over_1nt_interference", "competitive.lebensohl_weak_twos.play" = "after_weak_two_double", "competitive.lebensohl_after_1m.play" = "after_1m" }
+
+[[place]]
+convention = "competitive_bidding/takeout_doubles"
+switches = { "doubles.two_suit_takeout.play" = "two_suit" }
 
 [[place]]
 convention = "competitive_bidding/rubensohl"

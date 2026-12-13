@@ -1,0 +1,33 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The defenders' competition to the four level with a known nine-card fit
+# (bba-gap study, 2026-12-11, style-spec.md "Brief for the other agent").
+# We are defending, partner has named the suit, they have bid on at the
+# three level or higher, and our trumps are nine or more: BBA bids the
+# fourth level on these hands where we passed at advances.bid's "No
+# further bid" (-129 IMPs on 39 random boards at equal vulnerability, -94
+# on 37 at favourable, -54 on 14 triangle boards). The decision is
+# `we.compete`'s (rbb docs/phase-b/we-compete.md): act or stop from the
+# trick model's split of the power at the board's vulnerability and
+# scoring. The rules hold no numbers: the call, the fit, and the model.
+# Total-tricks.bid's fourth-level rule needs ten trumps; with nine the
+# Law bids the third level, which their bid has taken.
+
+module compete-fit "The defenders' fourth level with a known fit"
+  kind   judgement
+  needs  base
+
+# Partner named the suit himself, and with it the fit is known: nine
+# trumps between us (we.fit is what partner has shown).
+define known_fit(x) = defending_named(x), we.fit(x).min >= 9
+
+# The fourth level is the cheapest bid in the suit (4C is rank 20): their
+# bid has taken the third, so this is the competitive call, not a jump.
+define at_four(x) = cheapest_rank(x) >= 20
+
+when lho.opened | rho.opened, they.bid, they.still_bidding, !game_reached, !they.game_reached
+  4x  "Competes: the known fit to the four level"
+      shows x>=3
+      when  known_fit(x), at_four(x), we.compete(x) is act
+      sets  ask=signoff
+      priority -5

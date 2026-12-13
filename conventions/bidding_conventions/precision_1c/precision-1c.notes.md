@@ -1,0 +1,128 @@
+# Precision 1♣: notes
+
+Plan: `rusty-bidding-bot/docs/precision-plan.md` (Standard Modern Precision,
+SMP, is the default system; other Precision styles are card options).
+Branch `precision` of this pack; every merge into it passes the tripwire
+(`scripts/precision_tripwire.py`): the 2/1 cards bid identically to
+`bottom-review`.
+
+## Source register
+
+Systems are not copyrightable; text and example hands are. Everything here is
+written in our own words with our own hands, and cites chapter and page.
+**No PDF text, extract or example deal from any source below is committed.**
+
+| Source | Covers | Licence | Use |
+|---|---|---|---|
+| Daniel Neill, *Standard Modern Precision*, 2nd ed., Master Point Press (2017) | The default system: openings, 1♣ responses and continuations, competition, Kickback, Serious 3NT, Part 3 options | All rights reserved. Rick's private copy (bought 2026-12-09): cited by printed page, never quoted or copied | The spec. Cite "Neill, p. P" (printed page numbers). Rules below the openings come from the book; where a rule came from another source first, a later pass re-checks it against the book |
+| Master Point Press free sample of the same book | Contents, opening table (pp. 12-15) | Same | Cite "SMP sample" |
+| Chris Lambie-Hanson and Marla Slusky, *Precision Notes* (2014) | Transfer positives, NT ladder, TAB, TAB4, SAB, SCAB, CAB, interference over 1♣ | No licence stated: all rights reserved | Reference for the `transfer` responses and the asking bids; cite section numbers |
+| Paul F. Dubois, *Imprecise Precision*, release 10.3 (2022) | Strength-first responses, 2♠ three-suited, heart relay, Beta control steps, TAB, CAB | No licence stated: all rights reserved | Second source; the `pass_double` interference scheme, Beta; cite section numbers |
+| Karen McCallum and Kit Woolsey, *KK Relay* (Bridge Winners Press, 2021) | Shape relays over 1♣ positives, Control Ask, denial cue bids; ch. 20: Two-to-Go and Grammy | All rights reserved | Scope only; rules in our words, citing chapter |
+| BBA `Precision.bbsa`, `Precision-14-16.bbsa` and the PBS corpus | The yardstick (1NT 13-15 and 14-16) | Black box only | `compare` against BBA's auctions; never model BBA's code (clean room) |
+| Bridge Bum pages (Precision 2♦, impossible negative, Mathe, CRASH) | Short descriptions | Copyrighted web text | Cite, never copy |
+
+## Card fields (P0)
+
+All off or at the SMP default; nothing bids differently on a 2/1 card.
+
+- `precision_1c` (the module switch): `responses` (`strength` default, `natural`), `min_hcp` (16), `min_hcp_balanced` (17), `impossible_negative`,
+  `three_suited` (`two_s` | `by_shortness`), `passed_hand`, `rebid_ladder`
+  (`smp` | `heart_relay` | `gf_relay`), `kokish`, `vs_interference`
+  (`smp` | `pass_double` | `transfer`; the last two are not built), and the asking bids `tab`, `tab4`,
+  `sab`, `scab`, `cab`, `beta` (each its own switch, all off).
+- `precision_2d:shapes` (`4414_4405` | `with_4315`).
+- Own definitions, off: `kk_relay` (with `control_ask` and
+  `denial_cuebids`), `grammy`, `two_to_go`.
+- The `.bbsa` map (convention-card): a Precision card (`System type` 3) turns
+  `precision_1c` on with the defaults. BBA has no key for any other field here.
+
+## P1: openings and the first response (rules, `.test`)
+
+`precision-1c-opening.bid`, `precision-1c-responses.bid`, and the gates in
+`base.bid` / `strong-openings.bid` (all on the `bidding_conventions/precision_1c`
+switch: a card that does not play it bids exactly as before).
+
+- **Openings** (Neill p. 12, App. D p. 201): 1♣ 16+ unbalanced, balanced
+  from 17 above the card's 1NT range (14-16) and below 2NT, and 22+; 1♦ the
+  catch-all with 2+ diamonds ("could be short"), 1M five-card, 2♣ six clubs
+  10-15 (p. 74), 2♦ short diamonds. Weak twos, preempts, Gambling 3NT, 1NT and
+  2NT are the existing modules. The one-level suit openings stop at 15 HCP
+  while the strong club is played. The natural 1♣/1♦ rules and the strong 2♣ are
+  off. **Our own definition, not the book's:** the 15-point upgrade
+  (p. 13: "wants to be in game opposite a random 8 HCP") is 15 HCP, an unbalanced
+  hand, at most five losers and 17 points counting length. "Good 10" (Rick's Q6)
+  is not defined: a ten-count opens when base.bid's 12 total points say so.
+- **1♣ responses, `strength`** (Neill pp. 15, 36, 45; App. D p. 202): 1♦ 0-7;
+  1♥ 8-11 any shape; 12+ natural (1♠, 2♣, 2♦, 2♥ five or more, 1NT balanced
+  without a five-card suit, 2♠ any 4441). Passed hand: 8-10, game forcing, the
+  suits natural. The 7-point upgrade (ace-king, two aces, void, five-five or six
+  cards) follows p. 36; the 11-point upgrade to 12+ is not written. The book's
+  1♣-1♥ continuations (pp. 36-44) belong to P2.
+- **`natural`** (our reading, SMP does not play it): 8+ game forcing, the suit
+  or notrump. A transfer-positive value (Lambie-Hanson and Slusky, section 2) is
+  a later, separate task; so are the relay options.
+- **Balanced bands** (Neill p. 12 and p. 90; p. 124 for the option): 1NT 14-16,
+  1♣ 17-19, 2NT 20-21, 1♣ 22+ (rebids 1NT 17-19, 2NT 22-24, 3NT 25-27, p. 15).
+  BBA's Precision cards open 1♣ on 20-21 balanced, where SMP says 2NT: BBA's
+  card is only a reference, we follow Neill. Neill p. 124 offers 2NT 19-20 with
+  a 14-16 1NT and 1NT 15-17 in third seat vulnerable and fourth seat as
+  partnership choices: `notrump.two_nt.range_*` and `notrump.one_nt.seat_vul`
+  carry them and the 1♣ bands follow the card's ranges (test cases with the
+  19-20 option).
+- **`two_nt_opening`** (Rick, 2026-12-12; one field, several values).
+  `smp` (default): 2NT 20-21 balanced, five-card suit allowed (Neill pp. 12,
+  90); rebids 1NT 17-19, 2NT 22-24, 3NT 25-27 (p. 15). `smp_19_20`: 2NT
+  19-20 with a 14-16 1NT, rebids 1NT 17-18 and 2NT 21-23 (p. 124; the 3NT
+  edge and 24 balanced are ours). `bba`: no 2NT opening; balanced hands above
+  the card's 1NT range open 1C and rebid 1NT 16-19, 2NT 20-22, 3NT 23+.
+  The `bba` value is BBA's Precision and Precision-14-16 cards read as a black
+  box: grid specs `probes/bba-2nt-{Precision,Precision-14-16}-{open,rebid}.toml`
+  (rusty-bidding-bot, `rbb grid`, 2026-12-12): 1NT with 16 on the 14-16 card, 1C
+  with every balanced 17-26 (and 16 on the 13-15 card); after 1C P 1D P: 1NT
+  16-19 ("16 to 19 total points"), 2NT 20-22, 3NT 23-26. `minors` (5-5 minors
+  2NT, Dubois 3.5 p. 9, with the heart relay) waits for the heart-relay ladder.
+  Interaction with 2♦ and 1♦: none (2♦ and the 1♦ range do not read it).
+  Rules: `precision-1c-opening.bid` (bands, the 19-20 opening),
+  `precision-1c-rebids.bid` (the notrump rebids after 1♦; the other rebids are
+  P2), the `!prec | tno is smp` gate on the 2NT rule in `strong-openings.bid`.
+  The `.bbsa` map sets `bba` on a Precision card (convention-card branch).
+- **2NT may hold a five-card major** (and any five-card suit): Rick, 2026-12-12,
+  Neill p. 12 and p. 90. The opening rule takes every balanced 20-21 (5332
+  included); test cases cover a five-card suit in each of the four suits, and
+  `deals-opening-2nt-20-21.dlr` deals any balanced shape.
+- **Impossible negative**: the SMP cheat sheet (App. D) has no such response:
+  8-11 hands with 4441 bid 1♥ and 12+ bid 2♠. The field stays off by default;
+  the rule (BBA's SCS_Impossible_Negative, a 1♦ with an 8-10 4441) is not
+  written yet.
+- **Precision 2♦** shapes (`precision_2d:shapes = with_4315`: Neill p. 12 lists
+  4414, 4405, 4315 and 3415 in 2♦): the field is set on the stock card; the
+  module still reads the Bridge Bum shapes with its weak-clubs clause until the
+  next batch.
+- **Answered from the book** (were "needs the book"): positive structure
+  (1♥ 8-11, 12+ extras, 2♠ 4441), passed-hand positives, the upgrade
+  principle, the impossible negative (not played), 1♣ rebids over 1♦ (1NT 17-19,
+  2NT 22-24, 3NT 25-27; p. 15).
+
+## P1-B: re-check against the book (2026-12-12)
+
+Re-read Neill pp. 12-15, 36, 45, 55, 56, 69, 70, 74, 90, 124, App. D 201-204
+against P1. Confirmed as written: 1♣ 16+/17+ balanced and the bands; 1♦ 0-7;
+1♥ 8-11 any shape; the 12+ responses and 2♠ 4441; passed-hand positives
+8-10; 1♦ "could be short" only when balanced 11-13, long or six diamonds
+with a five-card major also open 1♦, 4135/1435 open 1♦ (p. 55, test cases);
+a six-card suit is opened before a five-card major (App. D, p. 201: the base
+rule's `S>=C` already does it, test cases); 2♣ six clubs, any side suit (p. 74).
+Not in the book's Part 1, kept as ours: the 1♣ 15-point upgrade test, the
+7-point step-response upgrade (p. 36 gives the principle, not a count).
+Open for P2: the 2♥-response structure after 2♣ (p. 75) and the 1♦ rebids.
+
+## Open questions
+
+Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
+fields exist so they can be answered by a card setting.
+
+## Sources
+
+Cited above: Neill (SMP), Lambie-Hanson and Slusky, Dubois,
+McCallum and Woolsey, BBA corpus (black box), Bridge Bum.
