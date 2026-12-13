@@ -291,6 +291,14 @@ and every positive response and the 1D negative set their own force.
   shape, a natural suit, 1NT/2NT 17-19 with a stopper. A stack passes only over the
   semipositive double, since a pass after (O) P would end the auction.
 
+**The catch-alls.** A game-forcing hand over their suit with no five-card
+suit, no stopper to bid notrump on and no balanced shape (a 4-4-4-1, say) has no
+call in the book: the cue bid (the double at the two level) is the only
+game-forcing call left, and is written so (priority -2). The compare at
+2026-12-13 showed 8-10 HCP hands of this kind passing where BBA doubles. A notrump
+overcall (1NT, 2NT) is read as natural too: pass 0-5, X 6-7, a suit game forcing,
+notrump with a balanced hand and no five-card suit.
+
 **After 1C-1D (pp. 29-34).** Their double of the 1D is ignored (the book's
 footnote): the opener's rebids and responder's second calls of precision-1c-after-1d.bid
 and -rebids.bid now also read `1C (P) 1D (X)`. Their overcall: opener pretends
@@ -329,11 +337,24 @@ natural_clubs`, so neither the weak-two nor the strong-2C defence read it. The
 module is in `rules/competitive`, so the 2/1 cards carry it too, but only an
 opening that declares `natural_clubs` reaches it: the tripwire (the 2/1 cards play
 themselves) is unchanged. Takeout double 12+ with short clubs, a natural suit 12-16,
-2NT 15-17, 3-level jumps. The advancer is minimal. Over our own 2C opening
-(competition, p. 80: negative doubles, a new suit at the two level forcing one
-round, redouble 10+ after a double) the generic rules act.
+2NT 15-17, 3-level jumps. The advancer is minimal.
+
+**Over our own 2C opening** (`precision-2c-competition.bid`, Neill p. 80): the
+responses of precision-2c.bid are on over their double (they now read `2C (X)`
+too; systems on); the redouble is 10+ with two or fewer clubs (ours: the book's
+"defensive hand" needs a reading; a club-short hand cannot want to play 3C);
+over an overcall X is negative (a four-card unbid major, 8+), 3C a competitive
+raise, a two-level new suit five cards and 10+ forcing one round, the cue bid a
+good club raise, 3NT to play. The quiz's three-level suit as game forcing is not
+written. 2D is the Bridge Bum structure and already reads `2D (X)`; over an
+overcall it keeps the generic rules (p. 87's redouble for the better major is
+not written).
 
 **Open questions for Rick.**
+0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
+   set `transfers_over_clubs` until the pack snapshot that declares it is
+   synced: the card loader refuses an unknown field. Set it to true in that
+   release.
 1. `transfers_over_clubs` default: off on every card but the stock SMP card (which
    sets it), so BBA's Precision profiles stay faithful. Right?
 2. Their four-level overcall of our 1C has no structure in the book; left generic.
