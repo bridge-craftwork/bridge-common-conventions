@@ -1,0 +1,181 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The natural 2C opening: six or more clubs, good 10-15, any side suit
+# (Neill pp. 74-80). It is the one two-level opening that is not weak, so its
+# responses are Precision's own: 2D asks, 2M is a natural non-forcing 5+ suit,
+# 2NT is a puppet to 3C, the jumps to 3C 3D 3H show six in the next suit.
+#
+# Responder:
+#   2D      game interest, asks (10+)
+#   2H 2S   five or more, 8-11, not forcing
+#   2NT     puppet to 3C: the preemptive raise (the 5-5 game force is not written)
+#   3C 3D 3H  six or more in the next suit (D, H, S), invitational or better
+#   3S      six spades and four hearts, game forcing
+#   4C      preemptive raise
+# Opener after 2D:
+#   2H      a four-card major (2S asks which)
+#   2S      no four-card major, medium (12-13)
+#   2NT     no four-card major, maximum (14-15), both majors stopped
+#   3C      the pits: no four-card major, very minimum
+#   3D 3H 3S   a side five-card suit, game forcing
+# Opener after 2D 2H 2S: 2NT hearts and 3C spades with 10-13, 3D hearts and
+# 3H spades with 14-15 (game forcing).
+
+module precision-2c "Precision natural 2♣"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-opening
+
+# 2C is natural: the strong 2C of the standard table does not apply (the
+# responses of strong-openings.bid, 2D waiting and the rest, stand aside).
+opening 2C = natural_clubs
+
+after 2C:natural_clubs (P)
+  2D  "Asks: game interest, 10+ HCP"  alert
+      shows hcp>=10
+      artificial
+      sets  forcing=round
+  2H  "Five or more hearts, 8-11 HCP: not forcing"  alert   shows H>=5, hcp=8..11
+  2S  "Five or more spades, 8-11 HCP: not forcing"  alert   shows S>=5, hcp=8..11
+  2N  "Puppet to 3C: preemptive raise, four clubs"  alert
+      shows C>=4, hcp<=5
+      artificial
+  3C  "Six or more diamonds, invitational or better"  alert   shows D>=6, hcp>=9
+  3D  "Six or more hearts, invitational or better"    alert   shows H>=6, hcp>=9
+  3H  "Six or more spades, invitational or better"    alert   shows S>=6, hcp>=9
+  3S  "Six spades and four hearts: game forcing"  alert
+      shows S>=6, H>=4, hcp>=12
+      sets  forcing=game
+  4C  "Preemptive raise"  alert   shows C>=4, hcp=6..9
+  3N  "To play"           shows hcp>=13
+      priority -1
+
+  P   "Weak, nothing to say"  shows hcp<=9
+      priority -5
+
+# Opener answers the puppet; responder passes the 3C.
+after 2C:natural_clubs (P) 2N (P)
+  3C  "Completes the puppet"  artificial   priority 1
+after 2C:natural_clubs (P) 2N (P) 3C (P)
+  P   "Preemptive raise: to play in clubs"  shows hcp<=9
+      priority 1
+
+# After a natural 2H or 2S (8-11, five or more): opener passes with tolerance,
+# raises with a fit and a maximum, else runs to 2NT or 3C (Neill p. 76).
+after 2C:natural_clubs (P) 2H (P)
+  P   "Tolerance for hearts"      shows H>=2
+  3H  "Raise: three or more hearts, a maximum"  shows H>=3, hcp>=13
+      priority 1
+  2S  "No tolerance: five or more spades"    shows S>=5, H<=1
+  2N  "No tolerance"     shows H<=1
+      priority -1
+  3C  "Seven or more clubs, no tolerance"    shows C>=7, H<=1
+after 2C:natural_clubs (P) 2S (P)
+  P   "Tolerance for spades"      shows S>=2
+  3S  "Raise: three or more spades, a maximum"  shows S>=3, hcp>=13
+      priority 1
+  2N  "No tolerance"     shows S<=1
+      priority -1
+  3C  "Seven or more clubs, no tolerance"    shows C>=7, S<=1
+
+# After the pits (3C) responder stops or bids game.
+after 2C:natural_clubs (P) 2D (P) 3C (P)
+  P   "Stops: the brakes"        shows hcp<=12
+  3N  "Game"                     shows hcp>=13
+
+# ── Opener answers 2D ────────────────────────────────────────────────
+after 2C:natural_clubs (P) 2D (P)
+  3S  "Side five-card spade suit: game forcing"  shows S>=5, C>=6
+      sets  forcing=game
+      priority 1
+  3H  "Side five-card heart suit: game forcing"  shows H>=5, C>=6
+      sets  forcing=game
+      priority 1
+  3D  "Side five-card diamond suit: game forcing"  shows D>=5, C>=6
+      sets  forcing=game
+      priority 1
+  2H  "A four-card major"  alert  shows H=4 | S=4
+      artificial
+  2S  "No four-card major: medium or maximum, 12-15"  alert  shows S<=3, H<=3, hcp=12..15
+      artificial
+  2N  "No four-card major: maximum, both majors stopped"  shows S<=3, H<=3, hcp=14..15, stop(S), stop(H)
+      priority 1
+  3C  "The pits: no four-card major, very minimum"  shows S<=3, H<=3, hcp<=11
+      priority -1
+
+# Responder asks medium or maximum after 2S; asks the major after 2H.
+after 2C:natural_clubs (P) 2D (P) 2S (P)
+  2N  "Asks: medium or maximum"  alert
+      shows hcp>=10
+      artificial
+      sets  forcing=round
+  3C  "The brakes: no longer interested in game"  alert
+      shows hcp<=11
+      artificial
+      priority -1
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P)
+  3C  "Medium: 12-13"  alert  shows hcp=12..13
+      artificial
+  3D  "Maximum: a singleton or void in diamonds"  alert  shows hcp>=14, D<=1
+      artificial
+  3H  "Maximum: a singleton or void in hearts"    alert  shows hcp>=14, H<=1
+      artificial
+  3S  "Maximum: a singleton or void in spades"    alert  shows hcp>=14, S<=1
+      artificial
+  3N  "Maximum"  shows hcp>=14
+      priority -1
+after 2C:natural_clubs (P) 2D (P) 2H (P)
+  2S  "Asks which four-card major"  alert
+      artificial
+      sets  forcing=round
+      priority 1
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P)
+  2N  "Hearts, 10-13"   alert  shows H=4, hcp<=13
+      artificial
+  3C  "Spades, 10-13"   alert  shows S=4, hcp<=13, H<=3
+      artificial
+  3D  "Hearts, 14-15: game forcing"  alert  shows H=4, hcp>=14
+      artificial
+      sets  forcing=game
+  3H  "Spades, 14-15: game forcing"  alert  shows S=4, hcp>=14, H<=3
+      artificial
+      sets  forcing=game
+
+# 3C 3D 3H are transfers to the next suit (invitational or better; Neill p. 77):
+# opener declines by completing, accepts by bidding higher or game.
+after 2C:natural_clubs (P) 3C (P)
+  3D  "Completes the transfer: declines"  alert
+      artificial
+      priority 1
+  4D  "Accepts: three or more diamonds, a maximum"   shows D>=3, hcp>=13
+      priority 2
+  3N  "Accepts: a maximum, diamonds stopped"        shows hcp>=14, stop(D), D<=2
+      priority 2
+after 2C:natural_clubs (P) 3D (P)
+  3H  "Completes the transfer: declines"  alert
+      artificial
+      priority 1
+  4H  "Accepts: three or more hearts, a maximum"    shows H>=3, hcp>=13
+      priority 2
+  3N  "Accepts: a maximum, hearts stopped"          shows hcp>=14, stop(H), H<=2
+      priority 2
+after 2C:natural_clubs (P) 3H (P)
+  3S  "Completes the transfer: declines"  alert
+      artificial
+      priority 1
+  4S  "Accepts: three or more spades, a maximum"    shows S>=3, hcp>=13
+      priority 2
+  3N  "Accepts: a maximum, spades stopped"          shows hcp>=14, stop(S), S<=2
+      priority 2
+after 2C:natural_clubs (P) 3C (P) 3D (P) | 2C:natural_clubs (P) 3D (P) 3H (P) | 2C:natural_clubs (P) 3H (P) 3S (P)
+  P   "Declined: pass"                    priority -3
+after 2C:natural_clubs (P) 4C (P)
+  P   "Preemptive raise: pass"            priority -3
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3C (P)
+  3N  "Medium: game"                      shows hcp>=11
+      priority 1
+  P   "Medium: no game"                   shows hcp<=10
+      priority -1
+after 2C:natural_clubs (P) 2H (P) 2N (P) | 2C:natural_clubs (P) 2S (P) 2N (P) | 2C:natural_clubs (P) 2H (P) 3C (P) | 2C:natural_clubs (P) 2S (P) 3C (P)
+  P   "To play"  priority -3
