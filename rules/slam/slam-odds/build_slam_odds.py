@@ -12,7 +12,7 @@ RBB is an `rbb` with `select` (the index at ../rpdd-library/rpdd.zrd).
 Cell key: the role count is the combined points of the two hands (24..40, clipped; the slam zone only, Rick 2026-12-12), the hand
 with the fewer trumps (either, when equal) counting support points (HCP plus shortness in the
 side suits, void 5, singleton 3, doubleton 1, capped by its trumps) and the longer hand
-declarer points (HCP plus one for every card beyond four in a suit). fit = 8, 9 or 10+;
+declarer points (HCP plus one for every card beyond four in a suit). fit = 8, 9 or 10+ (with equal trump length the count is both hands' HCP plus the larger shortness);
 shortness = the best of void / singleton / none in the short-trump hand; q = the trump queen
 in either hand; keycards missing from the pair (the four aces and the trump king): none, one,
 two or more, or unknown (every deal). Suits are pooled as majors (spades, hearts) and minors
@@ -23,6 +23,7 @@ import sys
 from collections import defaultdict
 
 RBB, OUT = sys.argv[1], sys.argv[2]
+WORKERS = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 SUITS = ["clubs", "diamonds", "hearts", "spades"]
 KING = {"clubs": "KC", "diamonds": "KD", "hearts": "KH", "spades": "KS"}
 QUEEN = {"clubs": "QC", "diamonds": "QD", "hearts": "QH", "spades": "QS"}
@@ -41,7 +42,16 @@ def expr(x):
     def val(h, o):
         return f"(hcp({h})+({x}({h})<={x}({o})?{sp(h)}:{lp(h)}))"
 
-    count = f"({val('north', 'south')}+{val('south', 'north')})"
+    # Equal trump length: either hand may ruff, but the ruffing is done once: the pair counts
+    # both hands' HCP and the shortness of ONE hand, the one with more (support points capped
+    # by the trumps). Counting both overstated the HCP-light, shortness-heavy pairs (the held-out
+    # log loss on 4-4 fits: both 0.1481, the larger 0.1458, HCP alone 0.1658).
+    shn, shs = sp("north"), sp("south")
+    both = f"(hcp(north)+hcp(south))"
+    one = f"(({shn})>({shs})?({shn}):({shs}))"
+    lp_n, lp_s = lp("north"), lp("south")
+    unequal = f"({x}(north)<{x}(south)?({shn}+{lp_s}):({shs}+{lp_n}))"
+    count = f"({both}+({x}(north)=={x}(south)?{one}:{unequal}))"
     clipped = f"({count}>40?40:{count})"
 
     def cls(h, o):
@@ -81,16 +91,22 @@ def run(source, x, kcsel, thr):
 
 def build(sources, name):
     cells = defaultdict(lambda: [0, 0, 0, 0])
-    for src in sources:
-        for x in SUITS:
-            cls_ = "M" if x in ("spades", "hearts") else "m"
-            for kcsel in ("unknown", "m0", "m1", "m2"):
-                for thr in (11, 12, 13):
-                    for key, (n, k) in run(src, x, kcsel, thr).items():
-                        c = cells[(cls_, kcsel, key)]
-                        if thr == 11:
-                            c[0] += n
-                        c[1 + (thr - 11)] += k
+    from concurrent.futures import ThreadPoolExecutor
+
+    jobs = []
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for src in sources:
+            for x in SUITS:
+                cls_ = "M" if x in ("spades", "hearts") else "m"
+                for kcsel in ("unknown", "m0", "m1", "m2"):
+                    for thr in (11, 12, 13):
+                        jobs.append((cls_, kcsel, thr, ex.submit(run, src, x, kcsel, thr)))
+    for cls_, kcsel, thr, fut in jobs:
+        for key, (n, k) in fut.result().items():
+            c = cells[(cls_, kcsel, key)]
+            if thr == 11:
+                c[0] += n
+            c[1 + (thr - 11)] += k
     with open(f"{OUT}/{name}", "w") as f:
         f.write("# trump class (M major, m minor), keycards missing from the pair, role count, fit (0:8 1:9 2:10+), "
                 "shortness (0 none 1 singleton 2 void), queen (0/1), deals, deals with 11+, 12+ and 13 tricks.\n")

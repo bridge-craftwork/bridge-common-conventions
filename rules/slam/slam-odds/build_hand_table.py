@@ -45,3 +45,28 @@ with open(OUT, "w") as f:
             "random solved deals (c) 2007, rpbridge.net; noncommercial use, deals not republished.\n")
     for k, n in sorted(cells.items()):
         f.write(f"{k[0]} {k[1]} {k[2]} {k[3]} {n}\n")
+
+# The joint of HCP and support points for ONE hand, by trump length: what an equal-length pair
+# needs (its count is both hands' HCP plus the larger shortness; partner's HCP and his shortness
+# are asked of this table). Rows: class, trump length, HCP, shortness points (capped by the
+# trumps), hands. A second file, next to OUT_FILE.
+joint = defaultdict(int)
+for x in SUITS:
+    cls = "M" if x in ("spades", "hearts") else "m"
+    side = [s for s in SUITS if s != x]
+    raw = "+".join(f"({s}(north)==0?5:({s}(north)==1?3:({s}(north)==2?1:0)))" for s in side)
+    sp = f"(({raw})>{x}(north)?{x}(north):({raw}))"
+    out = subprocess.run(
+        [RBB, "select", "--from", "pavlicek", "--where", "1", "--rate", "1", "--by",
+         f"{x}(north)*10000+hcp(north)*100+{sp}"],
+        capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        p = line.split()
+        if len(p) == 7 and p[0].isdigit():
+            key = int(p[0])
+            joint[(cls, key // 10000, key // 100 % 100, key % 100)] += int(p[1])
+with open(OUT.replace(".txt", "-joint.txt"), "w") as f:
+    f.write("# class, trump length, HCP, shortness points, hands. Aggregates of Richard Pavlicek's 10,485,760 "
+            "random solved deals (c) 2007, rpbridge.net; noncommercial use, deals not republished.\n")
+    for k, n in sorted(joint.items()):
+        f.write(f"{k[0]} {k[1]} {k[2]} {k[3]} {n}\n")

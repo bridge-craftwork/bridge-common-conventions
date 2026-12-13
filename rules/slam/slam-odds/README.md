@@ -19,3 +19,11 @@ line may be committed; no bridge_deals_db data, ever.
 
 The engine embeds the file (rusty-bidding-bot, `scripts/slam_table_from_pack.py`, a test checks the
 embedded table equals it). `rbb slam-check` checks the two layers on any state or deal set.
+
+**Equal trump length (2026-12-13).** With equal trump length (4-4, 5-5) the pair counts both hands'
+HCP and the shortness of ONE hand, the larger (the ruffing is done once). Counting both hands'
+shortness overstated the shortness-heavy pairs; on held-out 4-4 deals the log loss is 0.1481
+(both) against 0.1458 (the larger) and 0.1658 (HCP alone); at exact states on the held-out slam
+zone the equal-length overprediction of 5-14 points is gone. `slam-odds-hand-joint.txt` gives a
+single hand's HCP and shortness together by trump length, which the engine needs to read
+partner's HCP and shortness apart.
