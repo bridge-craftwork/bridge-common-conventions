@@ -112,13 +112,12 @@ What the setting adds, after 2D P 2NT P 3x (x the short suit):
    could not show), else pass. Doubles of 2NT are not handled (the basic
    answers apply).
 
-Decisions taken (Rick gave no numbers; collected for his check-in):
+Decisions (Rick confirmed the first two 2026-12-14):
 
-- HCP bands: invite 11-12, relay 4D 13-15, relay 4C 16-17, keycard ask 18+ (first cut was 13-14 / 15-16 / 17+, which lost 307 IMPs on the scenario, see the measurement);
-  keycard suit needs three cards. Ours, to be set by a study or by Rick.
-- "Rebidding the short suit shows slam interest": every 4-level bid that
-  could rebid x (4C, 4D, 4H, 4S) is already one of the slam bids above, so no
-  separate rule; the 4C relay when x is clubs is that rebid.
+- Rick 2026-12-14: the HCP bands stand (invite 11-12, 4D relay 13-15, 4C relay 16-17, keycard ask 18+). The first cut was 13-14 / 15-16 / 17+, which lost 307 IMPs on the scenario, see the measurement;
+  keycard suit needs three cards.
+- Rick 2026-12-14: "rebidding the short suit shows slam interest" is deliberately NOT built; leave it off. Every 4-level bid that
+  could rebid x (4C, 4D, 4H, 4S) is already one of the slam bids above; the 4C relay when x is clubs is that rebid, and no separate rule is added.
 - 16-17 hands without a four-card suit other than x bid the basic 3NT;
   13-15 hands with no major bid the basic 3NT / five of a minor.
 - Not written: 3D invitational first response, the spade-shortness caution.
@@ -176,4 +175,7 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
   reading "suit 1, 2 or 3 = opener's long suits, lowest to highest, skipping
   the short suit" is his confirmation the same day). The HCP bands, the
   five-of-a-minor game and six, and the correction rules after
-  4D-4H are ours, standard practice not yet cited.
+  4D-4H are ours, standard practice not yet cited. Rick 2026-12-14
+  confirmed the HCP bands (invite 11-12, 4D relay 13-15, 4C relay 16-17,
+  keycard ask 18+) and that "rebidding the short suit shows slam interest"
+  is deliberately not built.
