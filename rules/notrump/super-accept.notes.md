@@ -44,6 +44,11 @@ Brill "4+ hearts, min": `hearts > 3 and not max`; "4+ spades, min": `spades >
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): see jacoby-transfers.notes.md.
 
+## Rick's doubleton scheme (2026-12-14)
+
+The jump to 3M ("4+ trumps, a maximum") is the old scheme's call. With the default `super_accept_style = doubleton` it is not bid: 3H over 2D and 3S over 2H name the transfer suit's own doubleton, 2NT is 4-3-3-3. GIB's card (no doubleton bids) and `extended` keep the jump. Design, responder's retransfer, measurement and questions: superaccept-doubleton.notes.md, "Rick's doubleton scheme".
+
+
 ## GIB gap scan, 2026-12-14
 
 Rick, 2026-12-14: superaccepts follow GIB's tree on the GIB card. GIB's doubleton superaccepts (1N-P-2D-P 2S/3C "Superaccept; doubleton; support") are the existing `jacoby_transfers.super_accept_doubleton`, now on in `cards/json/21GF-GIB.json` (rusty-bidding-bot); the default card keeps it off. GIB's 2NT ("max, 4333") has no field and is not written.

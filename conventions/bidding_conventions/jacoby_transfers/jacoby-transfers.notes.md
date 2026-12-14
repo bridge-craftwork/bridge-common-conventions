@@ -432,6 +432,10 @@ to show opener passes.
 
 After 1NT-2♦-2♥, 3♠/4♣/4♦, and after 1NT-2♥-2♠, 4♣/4♦ (4♥ there is grid-unc's splinter, on every card): six or more of the major, 0-1 in the bid suit, slam interest (11+ HCP and the 4M slam try's 14+ suit points). Brill: "Splinter", `hearts > 5 and slaminvite and S <= 1`; GIB's tree "Splinter -- 1- ♥; 6+ ♠; 14-15 total points". Opener's continuations are the slam rules' (a notrump opener does not ask for keycards: Rick, 2026-11-28).
 
+## After a super-accept: retransfer (Rick, 2026-12-14)
+
+Over Rick's doubleton scheme (default) responder signs off or goes to game by the retransfer (3D over hearts, 3H over spades), then passes or bids 4M; there is no direct 4M or 2NT invitation below the jump, and a direct 3M is a slam try. The 4M "game, in the fit, opposite a super-accept" rule read as the 4M slam try (inv chip, engine `is_invitation` counts `slam_try`): off there. Rules, bands and the measurement are in rules/notrump/superaccept-doubleton.notes.md. The 3D second-suit game force is the retransfer there.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

@@ -31,6 +31,16 @@ desc = "With 4+ trumps and a maximum, bid the doubleton suit (or 2NT when it can
 level = 7
 skill = "bidding_conventions/super_accept"
 
+[treatments.super_accept_style]
+kind = "enum"
+label = "Super-accept style (with the doubleton bids on)"
+desc = "What the maximum super-accepts say when the card bids a doubleton. doubleton (Rick's writeup 2026-12-14): 2NT shows 4-3-3-3 and every other bid names the doubleton, 3M (the jump) naming the transfer suit's own doubleton (1NT-2D-3H diamonds, 1NT-2H-3S hearts); responder signs off by retransferring at the three level, or passes opener's 3M. extended (BBA's Extended acceptance): the cheapest doubleton is named below 2NT, 2NT is a doubleton that cannot be named below it, and 3M is a maximum with 4-3-3-3; responder signs off in 3M. Has no effect when the doubleton bids are off (GIB's tree) or on the Brill card"
+options = ["extended", "doubleton"]
+option_labels = { extended = "Extended acceptance (BBA): cheapest doubleton, 2NT another, 3M 4333", doubleton = "Doubleton scheme: 2NT 4333, bids name the doubleton, retransfer to sign off" }
+default = "doubleton"
+level = 7
+skill = "bidding_conventions/super_accept"
+
 [treatments.vs_double]
 kind = "bool"
 label = "Transfers on if RHO doubles"
