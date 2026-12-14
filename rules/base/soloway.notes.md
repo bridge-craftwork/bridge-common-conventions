@@ -88,11 +88,12 @@ rulings on 1M-2S-2NT: 4NT stays keycard, no solid-suit 4C/4D splinters,
    its suit and the balanced type bids 3NT, by soloway.bid (the generic
    blocks were outranking them). The one-suiter's rebid has priority 2,
    ahead of the keycard ask counted from opener's six-card rebid.
-5. **Type (a) has no side four-card suit** (`responses.bid`,
-   `second_longest<=3`; GIB type 1, Walker). A 6-4 or 6-5 two-suiter such
-   as AKJ5.AKQ952.42.3 bids its one-level suit: decision of the audit
-   follow-up, the second suit shown later; only a fit with opener (type
-   b) still jumps with six and a side suit.
+5. **Type (a) with no side four-card suit: measured and reverted pending
+   Rick.** GIB type 1 and Walker want it (`second_longest<=3` on the
+   six-card branch, so AKJ5.AKQ952.42.3 would bid 1H), but it cost -113.0
+   IMPs on the unbiased set (96 boards, halves agree) and -180.0 on S-SJS
+   (104 boards, halves agree). 6-4 and 6-5 hands jump, as before; the tests
+   assert that.
 6. **Responder's jump to 4M**, solid suit (AKQJ, six cards) and 18 HCP at
    most, after opener's 2NT or 3m: GIB "jumping to game with a minimum and
    solid suit"; ACBL Mike's Advice "a solid suit without any useful side
@@ -130,7 +131,7 @@ bottom-review (C0 -> C): -268.6 on 231 changed boards (-1.16/bd; S-SJS
 boards (-1.73/bd, all halves agree); the five-card major 2NT (item 2) is
 0.0 contract errors. Without item 4 the pooled follow-ups are about -89.
 Item 4 was ordered by the audit (GIB type 1, Walker); the measurement
-says jumping with the 6-4 was better here. Left in, flagged for Rick.
+says jumping with the 6-4 was better here. Reverted (see item 5); these tables are for the branch with item 4.
 Note: A here differs from the earlier A (e466c2d), so -0.27 is not
 comparable with the earlier -0.123.
 
