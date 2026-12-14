@@ -84,37 +84,37 @@ when opening
   # and hcp<= 27 and H<= 4 and S <= 4`.
   # Three ways in, written apart because one condition for all of them
   # cannot be read. Any of them is a 2♣ opening.
-  2C  "Strong 2♣: {c_min}+ HCP"    alert
+  2C  "Strong 2♣: {c_min}+ HCP, forcing one round"  alert
       shows hcp>=c_min, !balanced | (!nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1) | (nf5, hcp>=two_nt_max+1, hcp<=three_nt_min-1 | S>=5 | H>=5) | hcp>=three_nt_max+1 | gambling   # the 3NT opening's range opens 3NT, unless 3NT is Gambling (brill: without a five-card major)
       when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max
-      sets  forcing=game, ask=strong_2c
+      sets  forcing=round, ask=strong_2c
       artificial
       priority 1                       # ahead of a one-level opening
-  2C  "Strong 2♣: nine tricks with a major"  alert
+  2C  "Strong 2♣: nine tricks with a major, forcing one round"  alert
       shows hcp>=t_open_2c_hcp_min, losers<=4, hcp+length_points>=cut_dp
       shows (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | (H>=5, S>=5)
       when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
-      sets  forcing=game, ask=strong_2c
+      sets  forcing=round, ask=strong_2c
       artificial
       priority 1
-  2C  "Strong 2♣: ten tricks with a long suit"  alert
+  2C  "Strong 2♣: ten tricks with a long suit, forcing one round"  alert
       shows hcp>=t_open_2c_hcp_min, losers<=3, hcp+length_points>=cut_dp
       shows (C>=6, quality(C)>=good) | (D>=6, quality(D)>=good) | (H>=6, quality(H)>=good) | (S>=6, quality(S)>=good) | shape 5-5-x-x
       when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
-      sets  forcing=game, ask=strong_2c
+      sets  forcing=round, ask=strong_2c
       artificial
       priority 1
   # The one-level openings top out at 22 declarer points (base.bid):
   # an unbalanced 19-21 with 23 or more opens 2♣ even without the
   # tricks above (Rick 2026-11-25).
-  2C  "Strong 2♣: {cut_dp}+ declarer points"  alert
+  2C  "Strong 2♣: {cut_dp}+ declarer points, forcing one round"  alert
       shows hcp>=cut_hcp, hcp+length_points>=cut_dp, !balanced
       when  two_c is strong | two_c is very_strong, (forcing_2c | forcing_1c), !prec, !benjamin   # Benjamin: openings/benjamin.bid
       shows !french | hcp<=t_open_2c_hcp_max_2
-      sets  forcing=game, ask=strong_2c
+      sets  forcing=round, ask=strong_2c
       artificial
       priority 1
 
@@ -124,23 +124,34 @@ when opening
 # 2026-11-28; GIB and Brill both answer as over a pass).
 after 2C (P) | 2C (X)
   2D  "Waiting"                        artificial
-      when  two_d_resp is waiting | two_d_resp is negative
+      when  two_d_resp is waiting | two_d_resp is negative, !bust_2h
+      priority -1
+  # With the 2♥ bust the 2♦ has 3+ HCP, so 2♣-2♦ is the game force the
+  # opening no longer is (the bust, not the opening, spent the weak hands).
+  2D  "Waiting, 3+ HCP, game forcing"  artificial
+      when  two_d_resp is waiting | two_d_resp is negative, bust_2h
+      sets  forcing=game
       priority -1
   2H  "positive, five or more hearts, {t_positive_hcp_min}+"
       shows H>=5, hcp>=t_positive_hcp_min
       when  !bust_2h, (H>=6, top5(H)>=3) | quality(H)>=good
+      sets  forcing=game
   2S  "positive, five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min
       when  (S>=6, top5(S)>=3) | quality(S)>=good
+      sets  forcing=game
   3C  "positive, five or more clubs, {t_positive_hcp_min}+"
       shows C>=5, hcp>=t_positive_hcp_min
       when  (C>=6, top5(C)>=3) | quality(C)>=good
+      sets  forcing=game
       priority -1                      # balanced hands bid 2NT
   3D  "positive, five or more diamonds, {t_positive_hcp_min}+"
       shows D>=5, hcp>=t_positive_hcp_min
       when  (D>=6, top5(D)>=3) | quality(D)>=good
+      sets  forcing=game
       priority -1
   2N  "positive, balanced, {t_positive_hcp_min}+"         shows balanced, hcp>=t_positive_hcp_min
+      sets  forcing=game
   2H  "bust, fewer than 3 HCP"         shows hcp<=t_bust_fewer_hcp_max
       when  bust_2h
       sets  forcing=none                # opener may stop below game
@@ -163,10 +174,22 @@ after 2C (P) 2D (P) | 2C (X) 2D (P)
   3N  "26-{three_nt_max} HCP, balanced"   shows balanced, hcp>=t_kokish_rebid_hcp_max+1, hcp<=three_nt_max
       when  kokish
   4N  "Balanced, above the {three_nt_min}-{three_nt_max} 3NT opening"   shows hcp>=three_nt_max+1, balanced
-  2H  "5+ hearts"                      shows H>=5
-  2S  "5+ spades"                      shows S>=5
-  3C  "5+ clubs"                       shows C>=5
-  3D  "5+ diamonds"                    shows D>=5
+  # A new suit at the two level is forcing one round (2C-2D-2M: the
+  # opening's force is spent on the 2D, so the suit says so itself);
+  # at the three level it is a game force (Rick, 2026-12-14). 2NT and
+  # 3NT carry no force: responder may pass.
+  2H  "5+ hearts, forcing one round"   shows H>=5
+      sets  forcing=round
+  2S  "5+ spades, forcing one round"   shows S>=5
+      sets  forcing=round
+  3C  "5+ clubs, game forcing"         shows C>=5
+      sets  forcing=game
+  3D  "5+ diamonds, game forcing"      shows D>=5
+      sets  forcing=game
+  # No suit and no balanced range: the hand still has a game. Before the
+  # opening was a one-round force this was base.bid's game-force
+  # fallback (11 boards in Game_Forcing_2C), and it must not pass 2D.
+  3N  "game in notrump, no better call"   priority -45
 
 # ── Responder after their overcall of 2♣ (call grid, 2026-11-28) ─────
 # Before, responder had no call over 2♣ (2y) but pass, and opener then
@@ -185,19 +208,24 @@ after 2C (2x) | 2C (3x) when x is not N
   cheapest(S) "positive, five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min, quality(S)>=good | S>=6
       when  x is not S, cheapest_rank(S)<=18
+      sets  forcing=game
   cheapest(H) "positive, five or more hearts, {t_positive_hcp_min}+"
       shows H>=5, hcp>=t_positive_hcp_min, quality(H)>=good | H>=6
       when  x is not H, cheapest_rank(H)<=17
+      sets  forcing=game
   cheapest(D) "positive, five or more diamonds, {t_positive_hcp_min}+"
       shows D>=5, hcp>=t_positive_hcp_min, quality(D)>=good | D>=6
       when  x is not D, cheapest_rank(D)<=16
+      sets  forcing=game
       priority -1
   cheapest(C) "positive, five or more clubs, {t_positive_hcp_min}+"
       shows C>=5, hcp>=t_positive_hcp_min, quality(C)>=good | C>=6
       when  x is not C, cheapest_rank(C)<=15
+      sets  forcing=game
       priority -1
   2N  "positive, balanced, {t_positive_hcp_min}+, a stopper in {x}"
       shows balanced, hcp>=t_positive_hcp_min, stop(x)
+      sets  forcing=game
   # The cue bid of their two-level major: a positive with shortness
   # there and no five-card suit to bid (GIB's tree at 2C-2H-3H:
   # "Shortness in ♥, 1- ♥, 8+ total points"; call grid, 2026-12-02).
@@ -205,6 +233,7 @@ after 2C (2x) | 2C (3x) when x is not N
       alert  artificial
       shows x<=1, hcp>=t_positive_hcp_min, (S<=4 | x is S), (H<=4 | x is H)
       when  x is H | x is S, cheapest_rank(x)<=18
+      sets  forcing=game
       priority -2
   # A pass in the game force, read as waiting: allowed in the force.
   P   "waiting, under 8, or no positive to show"
@@ -216,9 +245,13 @@ after 2C (2x) | 2C (3x) when x is not N
 # length in theirs.
 after 2C (2x) P (P) | 2C (3x) P (P) when x is not N
   cheapest(S) "Five or more spades"    shows S>=5   when x is not S, cheapest_rank(S)<=23
+      sets  forcing=game
   cheapest(H) "Five or more hearts"    shows H>=5   when x is not H, cheapest_rank(H)<=22
+      sets  forcing=game
   cheapest(D) "Five or more diamonds"  shows D>=5   when x is not D, cheapest_rank(D)<=21
+      sets  forcing=game
   cheapest(C) "Five or more clubs"     shows C>=5   when x is not C, cheapest_rank(C)<=20
+      sets  forcing=game
   X   "no five-card suit to show, not balanced with a stopper, cooperative"
       shows x<=3
       sets  forcing=round
@@ -228,12 +261,17 @@ after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
       artificial
       priority 1
   cheapest(S) "Four or more spades"    shows S>=4   when x is not S
+      sets  forcing=game
   cheapest(H) "Four or more hearts"    shows H>=4, H>=S | x is S   when x is not H
+      sets  forcing=game
   cheapest(N) "A stopper in {x}"       shows stop(x)
+      sets  forcing=game
       priority -1
   cheapest(D) "Four or more diamonds"  shows D>=4   when x is not D
+      sets  forcing=game
       priority -2
   cheapest(C) "Four or more clubs"     shows C>=4   when x is not C
+      sets  forcing=game
       priority -2
   P   "No further bid"                   priority -20
 
@@ -342,15 +380,24 @@ after 2C (P) 2N (P)
 
 # ── Responder's second call: the second negative ─────────────────────
 # Having waited, responder shows a bust by bidding the cheapest minor;
-# anything else is a positive and the auction is already game forcing.
+# anything else is a positive and the second call sets the game force
+# (the 2♣ opening itself is forcing one round, Rick 2026-12-14). The second
+# negative sets no force: it is a bust.
 # With the 2♥ bust (`parrish_bust`) the bust was shown at once: 2♦ has
 # 3+ HCP and there is no second negative.
-after 2C (P) 2D (P) 2H (P)
+after 2C (P) 2D (P) 2H (P) | 2C (X) 2D (P) 2H (P)
   3C  "second negative, fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
-after 2C (P) 2D (P) 2S (P)
+after 2C (P) 2D (P) 2S (P) | 2C (X) 2D (P) 2S (P)
   3C  "second negative, fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
-after 2C (P) 2D (P) 3C (P)
+after 2C (P) 2D (P) 3C (P) | 2C (X) 2D (P) 3C (P)
   3D  "second negative, fewer than 3 HCP"  shows hcp<=t_band_hcp_min-1  when !bust_2h  artificial  priority 1
+
+# Over opener's 2NT (22-23, not forcing): a bust passes; 3+ HCP bids
+# the game that the old game force bid for it (systems on, one-nt.bid,
+# answer first).
+after 2C (P) 2D (P) 2N (P) | 2C (X) 2D (P) 2N (P)
+  3N  "game, 3+ HCP, no better call"   shows hcp>=t_band_hcp_min
+      priority -30
 
 # ── Responder's second call over opener's major (2026-11-07) ─────────
 # Rick, bridge-classroom-bug-artifacts #92: 2♣–2♦–2♥ (natural, Kokish
@@ -363,13 +410,21 @@ after 2C (P) 2D (P) 3C (P)
 # waits with no fit and nothing to show, leaving room below 3NT for
 # opener's second suit or six-card major. With Kokish on, 2♥ is the
 # relay (kokish.bid) and these are off.
-after 2C (P) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
+after 2C (P) 2D (P) 2y (P) | 2C (X) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
   2S  "Five or more spades"               shows S>=5, hcp>=t_band_hcp_min, quality(S)>=fair, H<=2
       when  y is H
+      sets  forcing=game
       priority 1
   3D  "Five or more diamonds"             shows D>=5, hcp>=t_band_hcp_min, quality(D)>=fair, y<=2
+      sets  forcing=game
   2N  "no fit, nothing to show, waiting"  shows y<=2, hcp>=t_band_hcp_min
+      sets  forcing=game
       priority -1
+  # Three or more of opener's major: game in the fit. Before the 2♣ was
+  # a one-round force this was base.bid's game-force fallback; the
+  # opener's 2♥ or 2♠ is forcing one round only, so the call is written.
+  4y  "game in the fit, three or more {y}"  shows y>=3, hcp>=t_band_hcp_min
+      priority -2
 
 # ── Responder's second call over opener's minor (2026-12-03) ─────────
 # 2C-2D-3m had no responder rules but the second negative, so every
@@ -380,10 +435,12 @@ after 2C (P) 2D (P) 2y (P) when y is S | !kokish, y is H | y is S, !bust_2h
 # four of the minor with support was tried and lost (-314 IMPs on 67
 # boards of 100k: it gave up 3NT on a weak hand); with values the slam-entry
 # agreement (4m, slam count) still raises.
-after 2C (P) 2D (P) 3y (P) when y is C | y is D, !bust_2h
+after 2C (P) 2D (P) 3y (P) | 2C (X) 2D (P) 3y (P) when y is C | y is D, !bust_2h
   3H  "Five or more hearts"               shows H>=5, hcp>=t_band_hcp_min, quality(H)>=fair | H>=6
+      sets  forcing=game
       priority 1
   3S  "Five or more spades"               shows S>=5, hcp>=t_band_hcp_min, quality(S)>=fair | S>=6
+      sets  forcing=game
       priority 1
   3N  "No major to show"                  shows hcp>=3
       priority -1
@@ -391,7 +448,7 @@ after 2C (P) 2D (P) 3y (P) when y is C | y is D, !bust_2h
 # Opener after the waiting 2NT: a six-card major rebids, a second suit
 # is shown, 3NT with a five-card major and nothing more to say. Natural
 # and forcing (the 2♣ game force).
-after 2C (P) 2D (P) 2y (P) 2N (P) when y is S | !kokish, y is H | y is S, !bust_2h
+after 2C (P) 2D (P) 2y (P) 2N (P) | 2C (X) 2D (P) 2y (P) 2N (P) when y is S | !kokish, y is H | y is S, !bust_2h
   3y  "Six or more {y}"                     shows y>=6
       priority 1
   3S  "Four or more spades"                 shows S>=4
