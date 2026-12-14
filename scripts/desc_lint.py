@@ -37,11 +37,7 @@ EXTRA_NAMES = [
 
 # Files whose descriptions are being reworked on other branches; they are
 # reported, not failed, until that work lands. Empty this list afterwards.
-DEFERRED = {
-    "rules/base/responses.bid",
-    "rules/base/responder-rebids.bid",
-    "rules/base/fourth-suit-forcing.bid",
-}
+DEFERRED = set()
 
 # Names that would be misread as a lead word when followed by a qualifier.
 NO_QUALIFIER = {"balancing", "reverse", "multi", "forcing pass"}

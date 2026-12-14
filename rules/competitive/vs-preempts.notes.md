@@ -337,6 +337,13 @@ suit stopped, else a major of four, else 3NT anyway. BBA does it with
 random / 115 corpus boards, -30 / -20 IMPs with 3C. Not changed by default;
 the advancer's answers are ours (BBA's were not probed).
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14: over their weak 2S, 4S shows both minors, five-five, 20+ total points, forcing (GIB's tree at 2S: "Minors -- 5+ C; 5+ D; 20+ total points; forcing to 5C"; 4NT says 18+, not written). Partner takes the longer minor, clubs when equal. Tuning `competitive.vs_preempts.direct.minors_cue.points_min`. Only over 2S: GIB's 3S over 2S is a two-suiter in the other major and a minor, and the cue over 2H is not in the scan.
+
+**Defence to their 2NT (Rick, 2026-12-14): natural for now.** GIB's tree gives 3C/3H preempts over a 2NT opening ("Preempt, 7+, 5-9 HCP"); the defence to 2NT stays as written (natural), nothing added.
+
+**No power cue (Rick, 2026-12-14):** GIB's "25+ HCP forcing" cue of their suit over a one-level opening (3S over 1S, 2H over 1H-1S) is not written; the scan read it as an opener-side meaning at a defender seat.
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).

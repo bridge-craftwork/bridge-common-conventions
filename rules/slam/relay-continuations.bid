@@ -96,14 +96,16 @@ when answered nmf | answered nmf_gf | answered xy_gf
 #
 # 15+ HCP opposite opener's top makes slam possible (`slam_possible_nt`,
 # slam-entry.bid), so the 3NT that would end the auction is replaced by
-# the quantitative 4NT; one-nt.bid answers it. 6NT when opener's floor
-# is enough.
+# the fourth suit; after opener's notrump answer 17+ bids the quantitative
+# 4NT (one-nt.bid answers it), 15-16 bid 3NT: a declined 4NT is played
+# there (2026-12-14: floor 16 / 17 against none, S-SOL-BAL +60 / +70, S-FSF
+# +127 / +184, halves agree). 6NT when opener's floor is enough.
 when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
   6N  "small slam, 33 HCP on opener's floor"
       shows slam_sure_nt, balanced
       priority 3
   4N  "quantitative, slam possible opposite opener's top"
-      shows slam_possible_nt, !slam_sure_nt, balanced
+      shows slam_possible_nt, !slam_sure_nt, balanced, hcp>=17
       sets  ask=quant
       priority 2
 

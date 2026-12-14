@@ -53,6 +53,7 @@ description = "BBA (EPBot) as probed; for A/B tests against BBA"
 "slam.gerber.ask_values" = "hcp"                        # gerber.bid, was `style is bba`
 
 [card]
+"bidding_conventions/jacoby_transfers:super_accept_style" = "extended"   # BBA's Extended acceptance after NT (Rick, 2026-12-14: the doubleton scheme is the default elsewhere)
 "bidding_conventions/stayman:slam_tries" = "bba"              # stayman.bid, was `style is bba` (Rick, 2026-12-08)
 "bidding_conventions/stayman:invite_five_major" = "none"       # stayman.bid, was `style is not bba`; was tuning notrump.stayman.invite_five_major_without_transfers = false
 

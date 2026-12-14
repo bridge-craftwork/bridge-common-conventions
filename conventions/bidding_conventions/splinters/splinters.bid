@@ -31,6 +31,7 @@ module splinters "Splinters over 1♥ / 1♠"
   param  cue     = bidding_conventions/control_bids default false
   param  style   = bidding_conventions/control_bids:style default first_or_second_round
   param  rkcb   = bidding_conventions/roman_keycard default false
+  param  o3     = bidding_conventions/splinters:opener_three_level default false   # opener's jump to the three level after 1m-1M is a splinter (GIB), not a natural jump shift
   # Under Transfer Walsh 1C-1D/1H are transfers: opener's splinters
   # read them as natural and agreed the wrong major (self A/B, 2026-10-05).
   param  twalsh  = bidding_conventions/transfer_walsh default false
@@ -588,4 +589,72 @@ after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
   3N  "to play, {x} stopped"   shows stop(x)
       priority 13
   5m  "Game in {m}"
+      priority 12
+
+# ── Double-jump splinters over minors (gap scan, Rick 2026-12-14) ─────
+# GIB's tree has two more minor splinters than the ones above. Responder's
+# 4♣ over 1♦ (a triple jump, the 3♣ jump being invitational) is the same
+# splinter as 1♦-3♥/3♠, short in clubs ("Splinter -- 1- C; 5+ D; 3- H;
+# 3- S; 14+ total points"). Opener's double jump over responder's 1♦ after
+# 1♣ (1♣-1♦-3♥/3♠) agrees diamonds with four, short in the suit bid
+# ("Splinter -- 4+ C; 4+ D; 1- H; 21- HCP; 19-22 total points"), opener's
+# strength as in the major splinters. Under Transfer Walsh 1♣-1♦ is a
+# transfer, so not there.
+after 1D (P) when by_resp, !passed_hand
+  4C  "Splinter: 5+ diamonds, game values, at most one club"  alert
+      shows D>=5, C<=1, !has(A,C), !has(K,C), !has(Q,C), !has(J,C), H<=3, S<=3
+      shows hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max, tp(D)>=t_splinter_values_most_14_support_points_min
+      sets  trump=D, forcing=game
+      artificial
+      priority 2
+after 1D (P) 4C (P) when by_resp
+  5D  "Game in diamonds"
+      priority 12
+after 1C (P) 1D (P) when by_open, !twalsh
+  3x  "Splinter: 4 diamonds, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {x}"  alert
+      shows D>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), tp(D)>=t_splinter_most_spade_support_points_min
+      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, x=0)
+      when  x is H | x is S
+      sets  trump=D, forcing=game
+      artificial
+      priority 2
+after 1C (P) 1D (P) 3x (P) when by_open, !twalsh, x is H | x is S
+  3N  "to play, {x} stopped"   shows stop(x)
+      priority 13
+  5D  "Game in diamonds"
+      priority 12
+
+# ── Opener's three-level splinters after 1m-1M (GIB's card; Rick 2026-12-14) ──
+# With `opener_three_level`, opener's jump shift to the three level below
+# responder's major agrees it: 1♣-1♥-3♦, 1♣-1♠-3♦/3♥, 1♦-1♠-3♥ (the 3♠
+# over 1♥ is above, and 1♦-1♥-3♠ too). GIB's tree: "Splinter -- 3+ C; 1- D; 4+ H; 21- HCP;
+# 19-22 total points", the same strength as opener's four-level splinters.
+# A jump shift denies four of responder's major (rebids.bid), so the two
+# never compete; without the treatment these jumps are the natural jump
+# shifts. Responder signs off in game or asks for keycards; the control
+# bids of the four-level answers are not written for these.
+after 1x (P) 1M (P) when by_open, o3, !(twalsh, x is C)
+  3D  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one diamond"  alert
+      shows M>=4, D<=1, !has(A,D), !has(K,D), !has(Q,D), !has(J,D), tp(M)>=t_splinter_most_spade_support_points_min
+      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, D=0)
+      when  x is C
+      sets  trump=M, forcing=game
+      artificial
+      priority 3                       # ahead of the four-level splinter with the same hand
+  3H  "Splinter: 4 spades, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one heart"  alert
+      shows S>=4, H<=1, !has(A,H), !has(K,H), !has(Q,H), !has(J,H), tp(S)>=t_splinter_most_spade_support_points_min
+      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, H=0)
+      when  M is S
+      sets  trump=S, forcing=game
+      artificial
+      priority 3
+after 1x (P) 1M (P) 3y (P) when by_open, o3, !(twalsh, x is C), (y is D, x is C) | (y is H, M is S)
+  4M  "game, no slam interest"
+      shows !(tp(M) - wasted_hcp >= 11)
+      priority 13
+  4N  "Keycard ask in {trump}"
+      shows tp(M) - wasted_hcp>=t_slam_try_control_tp_wasted_hcp_min
+      when  rkcb
+      sets  ask=keycards(trump)
+      artificial
       priority 12

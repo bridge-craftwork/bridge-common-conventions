@@ -99,3 +99,23 @@ card    21GF-DEFAULT
 dealer  N
 S 74.5.AK863.AKJ42      | 1S P 2D P 3C P   | 4H     | five clubs, a small singleton heart, slam interest: the splinter
 S K74.5.AK863.AKJ4      | 1S P 2D P 3C P   | 4C     | three spades: no splinter (4C agrees clubs, as before)
+
+# Double-jump splinters over minors (GIB gap scan, Rick 2026-12-14).
+card    21GF-DEFAULT
+dealer  N
+vul     None
+S AJ2.QJ4.KJ8542.3          | 1D P       | 4C     | five diamonds, a singleton club, 11 HCP: the 4C splinter
+N K72.QJ4.AQ854.32          | 1D P 4C P  | 5D     | opener with no slam interest bids game
+N 7.AQ4.KQJ8.AK732        | 1C P 1D P  | 3S     | opener: four diamonds, a singleton spade, 19 HCP: splinter
+S K83.KJ6.A9852.J4          | 1C P 1D P 3S P | 3N | responder with spades stopped: 3NT
+
+# Opener's three-level splinters after 1m-1M, GIB's card (opener_three_level;
+# GIB gap scan, Rick 2026-12-14). Off, the jump is a natural jump shift.
+card    21GF-DEFAULT bidding_conventions/splinters:opener_three_level=true
+dealer  N
+vul     None
+N A52.KQ95.7.AKJ83          | 1C P 1H P  | 3D     | four hearts, a singleton diamond, 18 HCP: the three-level splinter
+N KQ52.A82.7.AKJ83          | 1C P 1S P  | 3D     | four spades, a singleton diamond
+N KQ52.7.A84.AKJ83          | 1C P 1S P  | 3H     | four spades, a singleton heart
+N KQ52.7.A84.AKJ83          | 1D P 1S P  | 3H     | the same over 1D
+S Q872.K95.8.J8432          | 1C P 1H P 3D P | 4H | responder without slam interest: game
