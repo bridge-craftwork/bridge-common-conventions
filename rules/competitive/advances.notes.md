@@ -590,6 +590,47 @@ New fallbacks at priority -6: six cards of an unbid suit, or four of
 partner's natural suit, with 16+ HCP bid again, up to the four level;
 not when partner doubled or made an artificial call.
 
+## The overcaller's rebids: after 1NT, in the pass-out seat, after the balancing raise (rr-2026-12, 2026-12-14)
+
+Thorvald's December robot round-robin (Rusty 21st of 25), board 1 and
+theme C of the report: the overcaller's second call was read as
+responder's.
+
+- **Bug.** `(1C) 1S (P) 1NT (P) ?` had no rule of its own, and
+  responder-rebids.bid's catch-all after partner's notrump rebid
+  (`when partner.last=1N | partner.last=2N, ...`) took it: its only
+  public gate against contested auctions was `!they.bid | lho.last=P`,
+  and a passing LHO satisfies that. It bid an "invitational" 2NT on 5-1-3-4
+  with 13 HCP. That catch-all now needs `me.opened | partner.opened`; the
+  block after it already had `partner.opened`. Positions that fell
+  through to it and are not ours (the advancer's own notrump calls,
+  say) now fall to the defending-side fallbacks.
+- **After advancer's 1NT** (direct 8-11, balancing 11-13, their suit
+  stopped, no fit; also over their double or one-level bid): pass with a
+  minimum, 2NT invitational with a stopper, 3NT or four of a six-card
+  major on the game band, three of a six-card suit as the invitation,
+  two of a six-card suit with 10 HCP to play. The bands are
+  `strength(hcp+length_points, points)` against advancer's shown floor,
+  so the balancing seat reads its higher floor with no second copy of
+  the numbers. No second suit: advancer's reply to one is unwritten.
+- **Pass-out seat.** After they stop at the two level with partner and
+  RHO passing, the overcaller rebids his suit: six cards from 10 HCP, or
+  five cards with 12 total points and two or fewer in their suit. The
+  board: `P 1C 1S X P 1NT P 2H P P` with AKT97.3.KQ5.J542; the field bid
+  2S at 5 of 5 tables. Not for a suit they named; hearts and spades at
+  the two level, minors only with six.
+- **After the balancing raise** (`(1x) P (P) 1y (P) 2y (P)`): game on
+  the band (14 total points against the 11 floor), otherwise pass; no
+  try, because advancer's answer would need the balancing ranges again.
+  The balancing new suit shares the direct seat's rebids (raise with
+  four, six-card rebid, 1NT with a held suit).
+- **Not done:** the support cue bid answer and advancer's continuations
+  after the overcaller's second suit; a second suit after the 1NT
+  advance.
+
+Measured (2k deals, errors_diff.py, see the PR description for the
+VERDICT lines).
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -631,3 +672,10 @@ not when partner doubled or made an artificial call.
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.
+- The overcaller's rebids (2026-12-14): standard practice (25 total
+  points for game, 23 to invite, the second call of the overcaller after
+  advancer's limited response), not yet cited to a book or article;
+  motive and boards: Thorvald's December round-robin, rusty-bidding-bot
+  `.rbb-cache/rr-2026-12/report.md` section 6 item 4 and worst25.md
+  (boards 1 and 4); the field's calls at board 1 (2S at 5 of 5 tables in
+  the pass-out seat).
