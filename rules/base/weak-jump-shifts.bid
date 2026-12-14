@@ -14,6 +14,12 @@ module weak-jump-shifts "Weak jump shifts"
   param  weak2 = bidding_conventions/weak_jump_shifts:two_level default false
   param  weak2_nc = bidding_conventions/weak_jump_shifts:not_in_comp default false
   param  weak3 = bidding_conventions/weak_jump_shifts:three_level default false
+  # 21GF-DEFAULT plays weak jump shifts where the card is a 2/1 card, ticks
+  # the strong box and does not play Soloway (Rick 2026-12-14; weak-jump-shifts.notes.md).
+  param  strong2 = bidding_conventions/strong_jump_shifts:two_level default true
+  param  sol_card = bidding_conventions/soloway default false
+  param  gf21 = bidding_conventions/two_over_one default false
+  param  wjs_default = tuning.responses.weak_jump_shift.default   # true; the gib, bba, brill, ben profiles false: they play their own
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_maximum_feature_hcp_min = tuning.responses.weak_jump_shift.later.maximum_feature.hcp_min   # 4
   param  t_new_suit_hcp_min = tuning.responses.weak_jump_shift.rebid.new_suit.hcp_min   # 17
@@ -23,7 +29,7 @@ module weak-jump-shifts "Weak jump shifts"
 # Weak jump shifts with no interference: the two-level box, or the
 # "not in competition" box other card formats have (#74). The modules
 # that give way to a weak jump shift read this too.
-define wjs_on = weak2 | weak2_nc
+define wjs_on = weak2 | weak2_nc | (wjs_default, strong2, !sol_card, gf21)
 
 # A response of 2x to 1y is a jump when x ranks above y (else a two over
 # one). responder-rebids.bid reads it to keep its 2/1 continuations away
@@ -34,6 +40,13 @@ define two_level_jump(x, y) = y is C | (y is D, x is H | x is S) | (y is H, x is
 after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumped
   P   "to play, two of {y}"          priority -5
   4y  "game, 18+ with two or more {y}"           shows y>=2, hcp>=18
+      when  y is H | y is S
+  # Preemptive raises (Rick 2026-12-14; Bridge Bum: opener "may raise, not
+  # forcing"): a nine-card fit and a minimum raise to the three level to take
+  # the opponents' room; ten cards to game.
+  3y  "preemptive raise, four {y}, 11-15"       shows y=4, hcp=11..t_raise_invitational_hcp_min-1
+      when  y is H | y is S
+  4y  "to play, five or more {y}, 11-17"       shows y>=5, hcp=11..t_rebids_hcp_min-1
       when  y is H | y is S
   3y  "raise, 3+ {y}, {t_raise_invitational_hcp_min}-17, invitational"       shows y>=3, hcp=t_raise_invitational_hcp_min..t_rebids_hcp_min-1
   2N  "forcing game try, asks for a feature"     alert
