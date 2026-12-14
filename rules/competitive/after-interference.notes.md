@@ -923,6 +923,15 @@ above; its "Not done" list is what this section does.
   structure: redouble / pass / 3NT, the cue bidder's game after the pass,
   the redouble and the natural bid. Second suits and rebids exist only
   where the level stays below four.
+- **Measured** (forced prefix, `bid-pbn --auction-prefix`, DD-score IMPs
+  for the opener's side; Rusty never doubles the cue itself, so the
+  position does not arise in self-play: 0 of 51 boards that reached the
+  cue in the pool): `1C 1S 2S X`, 2,000 deals (N 12-16 with 3+ clubs, E 5+
+  spades 8-12, S 3+ clubs 11-13 with at most two spades): +719 IMPs on
+  663 changed boards, halves +423 / +296, +1.08 per changed board,
+  +0.359 per board. `1C 2S 3S X`, 124 deals: +145 on 85, halves
+  +109 / +36, +1.71 per changed board. (Not the errors yardstick, which
+  needs the BBA table; no doubling model.)
 - A test hand with four hearts and five clubs under "1H" ("15 HCP, five
   hearts: accepts") became a real five-card heart opener: the five-card
   club suit is now a second suit worth naming.

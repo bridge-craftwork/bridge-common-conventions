@@ -195,22 +195,18 @@ after (1x) 1y (1z) | (1x) P (P) 1y (1z)
       when  x is not H, y is not H, z is not H
   P   "Not enough to advance"  priority -10
 
-# The strong raises of a balancing overcall once RHO has acted (Brill
+# The 12-13 raise of a balancing overcall once RHO has acted (Brill
 # round robin 2026-12, board 5: 1D P P 1H X and 1D P P 1H 1S, 13 HCP
-# and three hearts, bid the Law's compete 2H, announced "0-11"; nothing
-# raised a reopening with 12+). The weak raises above stand; this is the
-# balancing seat's own ladder from `after (1x) P (P) 1y (P)`: the raise
-# 12-13 here (11-13 uncontested; the raise above keeps the 11), the cue
-# bid of their suit from 14. The overcaller answers the cue by the
-# `asked cue_raise` rules below. Standard practice, not yet cited
-# (advances.notes.md, Sources).
+# and three hearts bid the Law's compete 2H, announced "0-11"). The weak
+# raises above stand; this is the balancing seat's raise from
+# `after (1x) P (P) 1y (P)` (11-13 there; the raise above keeps the 11).
+# The call is the Law's 2H already; what changes is what partner reads.
+# Hands the Law's three- and four-level competes fit keep them. No cue
+# bid: it lost (advances.notes.md). Standard practice, not yet cited.
 after (1x) P (P) 1y (X) | (1x) P (P) 1y (1z)
   2{y} "raise, {t_band_12_points_min}-13 total points, three-card support"
       shows y>=3, hcp+length_points>=t_band_12_points_min, hcp+length_points<=t_cue_bid_limit_points_min-1
-  2{x} "cue bid, limit raise or better in {y}"
-      alert  artificial
-      shows  y>=3, hcp+length_points>=t_cue_bid_limit_points_min
-      sets   forcing=round, ask=cue_raise(y)
+      when  lott_trumps(y)<=8           # the Law's three- and four-level competes (total-tricks.bid) keep the hands they fit
 
 # Advancing a balancing two-level overcall (rr-2026-12, board 5: 1S P P
 # 2H P, 13 HCP with three hearts passed by the catch-all). The overcall

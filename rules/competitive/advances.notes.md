@@ -661,9 +661,13 @@ Thorvald's round robin, board 5 (East, 13 HCP, KQJ2.A72.6542.QJ).
   12+, so the Law's compete (total-tricks.bid) bid 2H, announced "0-11".
   Now `after (1x) P (P) 1y (X) | (1x) P (P) 1y (1z)`: 2y shows 12-13 with
   three trumps (the uncontested balancing raise is 11-13; the weak raise
-  there keeps its 11), the cue bid of their suit from 14
-  (`t_cue_bid_limit_points_min`), answered by the existing `asked
-  cue_raise` rules. No floor or range moved.
+  there keeps its 11), only where the Law would not compete higher
+  (`lott_trumps(y)<=8`): the first version took the Law's 3H and 4H
+  hands too and lost. The call is the Law's 2H already, so this changes
+  what partner reads, not the bidding. **The cue bid of their suit from
+  14 was tried and dropped:** with the raise it lost -167 and -69 IMPs
+  (X / 1S, 70 changed boards each, halves agree), without it the raise
+  alone is -13 / -3 on 5 boards. No floor or range moved.
 - **`1S P P 2H P`**: the catch-all pass ("Not enough to advance", read
   0-10) was all there was. Now, for a simple two-level balancing overcall
   (over a pass or a double): 4M on the game band, 3M on the invite band,
@@ -675,6 +679,22 @@ Thorvald's round robin, board 5 (East, 13 HCP, KQJ2.A72.6542.QJ).
 - Not done: the direct seat's 12+ raise over their double (the
   redouble/cue question), the overcaller's rebid after the balancing
   raise over their double.
+
+Measured (pack branch `competitive-gaps` against its merge base
+ced4226, GIB card both sides, 2,000-deal pools from `rbb select`
+on the 10.5M index, dealer set to North; the bidding side's contract
+errors, `errors_diff.py`, p default):
+
+| item | pool | changed | VERDICT | halves | per changed | per board |
+|---|---|---|---|---|---|---|
+| `1S P P 2H P`: N 5+ spades 12-16, S 0-5, W 5+ hearts 8-14, E 3+ hearts 10-15 | 2,000 | 130 | +315.8 IMPs (p=1 +279) | +176.1 / +139.7, agree | +2.43 | +0.158 |
+| the same, N 12-14 with at most 3 hearts, E 11-14 | 2,000 | 116 | +268.9 (p=1 +230) | +137.9 / +131.0, agree | +2.32 | +0.134 |
+
+(first differing calls: 3H +217 on 112 boards and 4H +98 on 18 in the first pool; 3H +247 on 110 and 4H +22 on 6 in the second). The `1D P P 1H X` auctions do not
+arise in Rusty against Rusty (0 of 20,000 random deals; the opener
+never doubles or overcalls 1S there), so the raise was measured with a
+forced prefix (`bid-pbn --auction-prefix`, DD score IMPs for East's
+side, no errors model): see above.
 
 Sources: standard practice for the balancing seat (the advancer
 discounts the borrowed king, `after (1x) P (P) 1y (P)` above), not yet
