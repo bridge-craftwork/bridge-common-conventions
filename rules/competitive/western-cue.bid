@@ -58,22 +58,22 @@ when western, they.bid, !asked, !answered western, me.bids >= 1, partner.bids >=
 # asker's partner only).
 
 when western, asked western(y)
-  3N  "A stopper in {y}: 3NT"
+  3N  "a stopper in {y}, 3NT"
       shows stop(y)
       priority 2
-  cheapest(C)  "No stopper in {y}: clubs"
+  cheapest(C)  "no stopper in {y}, clubs"
       when  y is not C, C>=5 | we.fit(C).min>=7
       prefer C + partner.C.min
-  cheapest(D)  "No stopper in {y}: diamonds"
+  cheapest(D)  "no stopper in {y}, diamonds"
       when  y is not D, D>=5 | we.fit(D).min>=7
       prefer D + partner.D.min
-  cheapest(H)  "No stopper in {y}: hearts"
+  cheapest(H)  "no stopper in {y}, hearts"
       when  y is not H, H>=5 | we.fit(H).min>=7
       prefer H + partner.H.min
-  cheapest(S)  "No stopper in {y}: spades"
+  cheapest(S)  "no stopper in {y}, spades"
       when  y is not S, S>=5 | we.fit(S).min>=7
       prefer S + partner.S.min
-  3N  "3NT: no stopper, no suit to show"
+  3N  "3NT, no stopper, no suit to show"
       priority -5
 
 # ── The asker places the contract ─────────────────────────────────────
@@ -89,10 +89,10 @@ when western, answered western(y)
       when  we.fit(H).min >= 8
   4S  "Game in the spade fit"
       when  we.fit(S).min >= 8
-  5C  "Game in clubs: no stopper"
+  5C  "game in clubs, no stopper"
       when  we.fit(C).min >= 8
       prefer we.fit(C).min
-  5D  "Game in diamonds: no stopper"
+  5D  "game in diamonds, no stopper"
       when  we.fit(D).min >= 8
       prefer we.fit(D).min
   P   "Plays partner's game"

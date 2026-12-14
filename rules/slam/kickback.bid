@@ -140,7 +140,7 @@ when kickback_on, answered kickback(t)
         when  we.keycards(t)=5, has(Q,t) | partner.last = 5{t} | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   # The king ask, as after 4NT (rkcb-1430.bid answers it); the self A/B
   # (2026-10-05) lost the grands that 4NT-5NT found.
-  5N    "King ask: all keycards and the {t} queen held"
+  5N    "king ask, all keycards and the {t} queen held"
         when  kstyle is five_nt, we.keycards(t)=5, has(Q,t) | partner.last = 5{t} | q10(t)
         sets  ask=kings(t)
         artificial
@@ -150,7 +150,7 @@ when kickback_on, answered kickback(t)
   # us the low count of an open answer is impossible.
   7{t}  "Grand slam"
         when  kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5{t} | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
-  5N    "King ask: all keycards and the {t} queen held"
+  5N    "king ask, all keycards and the {t} queen held"
         when  kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5{t} | q10(t)
         sets  ask=kings(t)
         artificial
@@ -203,5 +203,5 @@ when kickback_on, qask, answered kickback(t), rho.last = P
       priority 11
 
 when kickback_on, asked kb_correct(t)
-  6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5
+  6{t}  "corrects to six, the higher count"   shows keycards(t) in 3|4|5
   P     "Accepts the sign-off"

@@ -34,7 +34,7 @@ module range-stayman "Range Stayman: 2♠ asks opener's range"
 define range_ask_free = !mtp | minors is two_nt_three_c, !(mss, mss1)
 
 after nt1_undoubled when !they.bid, range_ask_free
-  2S  "Range ask: a balanced invitation, no four-card major unless 4-3-3-3"  alert
+  2S  "range ask, a balanced invitation, no four-card major unless 4-3-3-3"  alert
       shows strength=invite, nt_invites, (H<=3, S<=3) | shape 4333, C<=5, D<=5   # Stayman takes the other majors
       sets  forcing=round, ask=range_ask
       artificial
@@ -45,5 +45,5 @@ when asked range_ask
   2N  "Minimum"   alert  shows !nt_accepts  artificial
 
 when answered range_ask
-  P   "Opener is minimum: play 2NT"           when partner.last=2N
-  3N  "Opener is maximum: game"               when partner.last=3C
+  P   "opener is minimum, play 2NT"           when partner.last=2N
+  3N  "opener is maximum, game"               when partner.last=3C

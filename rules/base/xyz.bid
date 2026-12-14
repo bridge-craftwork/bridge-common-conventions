@@ -41,13 +41,13 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
 # ── After the 2♦ relay: weak with diamonds passes, every other call invites
 after 1x (P) 1y (P) 1z (P) 2C (P) 2D (P) when !tw(x)
   P   "To play in 2♦"                      shows points<=10
-  2y  "Invitational: five {y}"             shows y=5, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1   sets ask=invite(y)
+  2y  "invitational, five {y}"             shows y=5, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1   sets ask=invite(y)
       when  y is H | y is S
-  3y  "Invitational: six {y}"              shows y>=6, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1   sets ask=invite(y)
-  3z  "Invitational raise: four {z}"       shows z>=4, tp(z)=t_invitational_raise_support_points_min..t_invitational_raise_support_points_max   sets ask=invite(z)
+  3y  "invitational, six {y}"              shows y>=6, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1   sets ask=invite(y)
+  3z  "invitational raise, four {z}"       shows z>=4, tp(z)=t_invitational_raise_support_points_min..t_invitational_raise_support_points_max   sets ask=invite(z)
   2N  "Invitational, balanced"             shows points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1, z<=3   sets ask=nt_invite
       priority -1
-  3x  "Invitational: four {x}"             shows x>=4, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1, z<=3   sets ask=invite(x)
+  3x  "invitational, four {x}"             shows x>=4, points=t_invitational_total_points_min..t_xyz_artificial_force_total_points_min-1, z<=3   sets ask=invite(x)
       when  x is C | x is D
       priority -2
 after 1x (P) 1y (P) 1z (P) 2N (P) 3C (P) when !tw(x)

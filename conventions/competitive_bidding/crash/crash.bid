@@ -28,21 +28,21 @@ define crash_hcp = hcp=6..14
 define crash_two(a,b) = a>=4, b>=4, (a+b>=9 | favourable)
 
 after (1C:strong_club)
-  X   "Strength: 15+ HCP, no five-card suit"   alert
+  X   "strength, 15+ HCP, no five-card suit"   alert
       shows hcp>=15, longest<=4
       artificial
       priority 1
-  1D  "Same colour: clubs and spades, or diamonds and hearts"   alert
+  1D  "same colour, clubs and spades, or diamonds and hearts"   alert
       shows crash_hcp, crash_two(C,S) | crash_two(D,H)
       artificial
       priority 2
-  1H  "Same rank: both minors, or both majors"   alert
+  1H  "same rank, both minors, or both majors"   alert
       shows crash_hcp, crash_two(C,D) | crash_two(H,S)
       artificial
       priority 2
-  1S  "Natural: five or more spades"   shows S>=5, crash_hcp
+  1S  "natural, five or more spades"   shows S>=5, crash_hcp
       priority 1
-  1N  "Same shape: clubs and hearts, or diamonds and spades"   alert
+  1N  "same shape, clubs and hearts, or diamonds and spades"   alert
       shows crash_hcp, crash_two(C,H) | crash_two(D,S)
       artificial
       priority 2
@@ -51,31 +51,31 @@ after (1C:strong_club)
 
 # Advancer: the longest of the possible suits.
 after (1C:strong_club) 1D (P) | (1C:strong_club) 1D (X) | (1C:strong_club) 1D (XX)
-  1H  "Hearts: diamonds and hearts"   shows H>=D, H>=3, H>=S, H>=C
+  1H  "hearts, diamonds and hearts"   shows H>=D, H>=3, H>=S, H>=C
       priority 1
-  1S  "Spades: clubs and spades"      shows S>H, S>=3
+  1S  "spades, clubs and spades"      shows S>H, S>=3
       priority 1
-  2C  "Clubs: clubs and spades"       shows C>=4, C>H, C>S
+  2C  "clubs, clubs and spades"       shows C>=4, C>H, C>S
       priority 1
-  2D  "Diamonds: diamonds and hearts" shows D>=4, D>H, D>S
+  2D  "diamonds, diamonds and hearts" shows D>=4, D>H, D>S
       priority 1
 after (1C:strong_club) 1H (P) | (1C:strong_club) 1H (X) | (1C:strong_club) 1H (XX)
-  1S  "Spades: the majors"   shows S>=H, S>=3
+  1S  "spades, the majors"   shows S>=H, S>=3
       priority 1
-  2H  "Hearts: the majors"   shows H>S, H>=3
+  2H  "hearts, the majors"   shows H>S, H>=3
       priority 1
-  2C  "Clubs: the minors"    shows C>=D, C>=4
+  2C  "clubs, the minors"    shows C>=D, C>=4
       priority 1
-  2D  "Diamonds: the minors" shows D>C, D>=4
+  2D  "diamonds, the minors" shows D>C, D>=4
       priority 1
 after (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
-  2C  "Clubs: clubs and hearts"       shows C>=4, C>=H, C>=S, C>=D
+  2C  "clubs, clubs and hearts"       shows C>=4, C>=H, C>=S, C>=D
       priority 1
-  2H  "Hearts: clubs and hearts"      shows H>=4, H>C
+  2H  "hearts, clubs and hearts"      shows H>=4, H>C
       priority 1
-  2S  "Spades: diamonds and spades"   shows S>=4, S>D, S>=C
+  2S  "spades, diamonds and spades"   shows S>=4, S>D, S>=C
       priority 1
-  2D  "Diamonds: diamonds and spades" shows D>=4, D>S
+  2D  "diamonds, diamonds and spades" shows D>=4, D>S
       priority 1
 
 # ── The overcaller corrects (the header: "the overcaller corrects when it is the
@@ -87,64 +87,64 @@ define auction crash_h = (1C:strong_club) 1H (P) | (1C:strong_club) 1H (X) | (1C
 define auction crash_n = (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
 
 after crash_d 1y (P) | crash_d 2y (P)
-  P   "Advancer found the pair: pass"
+  P   "advancer found the pair, pass"
       shows (crash_two(C,S), y is C | y is S) | (crash_two(D,H), y is D | y is H)
       priority 2
-  cheapest(S) "Corrects to spades: clubs and spades"
+  cheapest(S) "corrects to spades, clubs and spades"
       shows crash_two(C,S), S>=C
       when  y is D | y is H
       priority 1
-  cheapest(C) "Corrects to clubs: clubs and spades"
+  cheapest(C) "corrects to clubs, clubs and spades"
       shows crash_two(C,S), C>S
       when  y is D | y is H
       priority 1
-  cheapest(H) "Corrects to hearts: diamonds and hearts"
+  cheapest(H) "corrects to hearts, diamonds and hearts"
       shows crash_two(D,H), H>=D
       when  y is C | y is S
       priority 1
-  cheapest(D) "Corrects to diamonds: diamonds and hearts"
+  cheapest(D) "corrects to diamonds, diamonds and hearts"
       shows crash_two(D,H), D>H
       when  y is C | y is S
       priority 1
 
 after crash_h 1y (P) | crash_h 2y (P)
-  P   "Advancer found the pair: pass"
+  P   "advancer found the pair, pass"
       shows (crash_two(H,S), y is H | y is S) | (crash_two(C,D), y is C | y is D)
       priority 2
-  cheapest(S) "Corrects to spades: the majors"
+  cheapest(S) "corrects to spades, the majors"
       shows crash_two(H,S), S>=H
       when  y is C | y is D
       priority 1
-  cheapest(H) "Corrects to hearts: the majors"
+  cheapest(H) "corrects to hearts, the majors"
       shows crash_two(H,S), H>S
       when  y is C | y is D
       priority 1
-  cheapest(C) "Corrects to clubs: the minors"
+  cheapest(C) "corrects to clubs, the minors"
       shows crash_two(C,D), C>=D
       when  y is H | y is S
       priority 1
-  cheapest(D) "Corrects to diamonds: the minors"
+  cheapest(D) "corrects to diamonds, the minors"
       shows crash_two(C,D), D>C
       when  y is H | y is S
       priority 1
 
 after crash_n 1y (P) | crash_n 2y (P)
-  P   "Advancer found the pair: pass"
+  P   "advancer found the pair, pass"
       shows (crash_two(C,H), y is C | y is H) | (crash_two(D,S), y is D | y is S)
       priority 2
-  cheapest(C) "Corrects to clubs: clubs and hearts"
+  cheapest(C) "corrects to clubs, clubs and hearts"
       shows crash_two(C,H), C>=H
       when  y is D | y is S
       priority 1
-  cheapest(H) "Corrects to hearts: clubs and hearts"
+  cheapest(H) "corrects to hearts, clubs and hearts"
       shows crash_two(C,H), H>C
       when  y is D | y is S
       priority 1
-  cheapest(S) "Corrects to spades: diamonds and spades"
+  cheapest(S) "corrects to spades, diamonds and spades"
       shows crash_two(D,S), S>=D
       when  y is C | y is H
       priority 1
-  cheapest(D) "Corrects to diamonds: diamonds and spades"
+  cheapest(D) "corrects to diamonds, diamonds and spades"
       shows crash_two(D,S), D>S
       when  y is C | y is H
       priority 1

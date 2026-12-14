@@ -206,64 +206,64 @@ define we_competed = me.has_bid | partner.has_bid
 define e_spot(x) = natural_theirs(x), !partner_nt
 
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.game_reached, they.strain is not N, !our_game_bid
-  X   "Penalty: their game, the balance is ours"
+  X   "penalty, their game, the balance is ours"
       shows e1(S)
       when  e_spot(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, the balance is ours"
+  X   "penalty, their game, the balance is ours"
       shows e1(H)
       when  e_spot(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, the balance is ours"
+  X   "penalty, their game, the balance is ours"
       shows e1(D)
       when  e_spot(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, the balance is ours"
+  X   "penalty, their game, the balance is ours"
       shows e1(C)
       when  e_spot(C)
       sets  ask=penalty
       priority -6
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.game_reached, they.strain is not N, !our_game_bid, we_competed
-  X   "Penalty: their game pushed over ours, defence in spades"
+  X   "penalty, their game pushed over ours, defence in spades"
       shows e4(S)
       when  e_spot(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game pushed over ours, defence in hearts"
+  X   "penalty, their game pushed over ours, defence in hearts"
       shows e4(H)
       when  e_spot(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game pushed over ours, defence in diamonds"
+  X   "penalty, their game pushed over ours, defence in diamonds"
       shows e4(D)
       when  e_spot(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game pushed over ours, defence in clubs"
+  X   "penalty, their game pushed over ours, defence in clubs"
       shows e4(C)
       when  e_spot(C)
       sets  ask=penalty
       priority -6
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=3, they.strain is not N
-  X   "Penalty: their three-level part score, the balance is ours"
+  X   "penalty, their three-level part score, the balance is ours"
       shows e2(S)
       when  e_spot(S), settled(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their three-level part score, the balance is ours"
+  X   "penalty, their three-level part score, the balance is ours"
       shows e2(H)
       when  e_spot(H), settled(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their three-level part score, the balance is ours"
+  X   "penalty, their three-level part score, the balance is ours"
       shows e2(D)
       when  e_spot(D), settled(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their three-level part score, the balance is ours"
+  X   "penalty, their three-level part score, the balance is ours"
       shows e2(C)
       when  e_spot(C), settled(C)
       sets  ask=penalty
@@ -272,22 +272,22 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
 # their trumps with an honour, two quick tricks.
 define e2b(x) = we.hcp.min>=balance_known, x>=3, quality(x)>=fair, quick_tricks>=qt_for_double
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, they.strain is not N
-  X   "Penalty: their two-level part score, the balance is ours"
+  X   "penalty, their two-level part score, the balance is ours"
       shows e2b(S)
       when  e_spot(S), settled(S), natural_last(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their two-level part score, the balance is ours"
+  X   "penalty, their two-level part score, the balance is ours"
       shows e2b(H)
       when  e_spot(H), settled(H), natural_last(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their two-level part score, the balance is ours"
+  X   "penalty, their two-level part score, the balance is ours"
       shows e2b(D)
       when  e_spot(D), settled(D), natural_last(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their two-level part score, the balance is ours"
+  X   "penalty, their two-level part score, the balance is ours"
       shows e2b(C)
       when  e_spot(C), settled(C), natural_last(C)
       sets  ask=penalty
@@ -298,22 +298,22 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
 # level (at the three level it lost: 3C, 3H, 3S passed round, -50).
 define stack(x) = x>=5, quality(x)>=fair, hcp>=stack_hcp_min
 when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they.level=2, partner.has_bid
-  X   "Penalty: a trump stack in their suit"
+  X   "penalty, a trump stack in their suit"
       shows stack(S)
       when  pen_spot(S), natural_last(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: a trump stack in their suit"
+  X   "penalty, a trump stack in their suit"
       shows stack(H)
       when  pen_spot(H), natural_last(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: a trump stack in their suit"
+  X   "penalty, a trump stack in their suit"
       shows stack(D)
       when  pen_spot(D), natural_last(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: a trump stack in their suit"
+  X   "penalty, a trump stack in their suit"
       shows stack(C)
       when  pen_spot(C), natural_last(C)
       sets  ask=penalty
@@ -323,22 +323,22 @@ when they.bid, direct | passed_round, !asked, !responder_first, expert_dbl, they
 # three of the top five or five with two.
 define trump_tricks(x) = (x>=4, top5(x)>=3) | (x>=5, top5(x)>=2)
 when they.bid, direct | passed_round, !asked, expert_dbl, they.game_reached, me.bids=0, partner.bids=0, !partner.last=X, !me.last=X
-  X   "Penalty: their game, trump tricks"
+  X   "penalty, their game, trump tricks"
       shows trump_tricks(S)
       when  natural_theirs(S), natural_last(S)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, trump tricks"
+  X   "penalty, their game, trump tricks"
       shows trump_tricks(H)
       when  natural_theirs(H), natural_last(H)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, trump tricks"
+  X   "penalty, their game, trump tricks"
       shows trump_tricks(D)
       when  natural_theirs(D), natural_last(D)
       sets  ask=penalty
       priority -6
-  X   "Penalty: their game, trump tricks"
+  X   "penalty, their game, trump tricks"
       shows trump_tricks(C)
       when  natural_theirs(C), natural_last(C)
       sets  ask=penalty
@@ -401,16 +401,16 @@ define sac_defence = (they.strain>=2, quality(they.strain)>=fair) | two_aces, (h
 # showed, which leaves the other side short there.
 define sac_pull_defence = quick_tricks>=sound_defence_qt | (they.strain>=2, quality(they.strain)>=good) | (they.strain>=3, quality(they.strain)>=fair)
 when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
-  X   "Their sacrifice: values, partner may bid on"
+  X   "their sacrifice, values, partner may bid on"
       shows (hcp>=sac_values_min | sac_defence, quick_tricks>=qt_for_double) | sac_trumps | sac_balance
       shows !offence_hand
       sets  ask=dsi
       priority -5
-  5H  "Bids on: an all-offence two-suiter"
+  5H  "bids on, an all-offence two-suiter"
       shows offence_hand
       when  me.last=4H
       priority -5
-  5S  "Bids on: an all-offence two-suiter"
+  5S  "bids on, an all-offence two-suiter"
       shows offence_hand
       when  me.last=4S
       priority -5
@@ -421,10 +421,10 @@ when they.bid, !asked | asked signoff, sacrifice_round, they.strain is not N
 # their suit outweighs aces (the coordinator's default, not yet ruled by
 # Rick: Brill daily 2026-10-12 IMP board 5, AKJT42.AK52..T73, 5S makes).
 when asked dsi, rho.last=P, partner.last=X
-  5S  "Bids on: an extra trump, little defence"
+  5S  "bids on, an extra trump, little defence"
       shows S>=4, S>shown.S.min, partner.S.min>=5, !sac_pull_defence | they.strain<=1
       when  they.strain is not S
-  5H  "Bids on: an extra trump, little defence"
+  5H  "bids on, an extra trump, little defence"
       shows H>=4, H>shown.H.min, partner.H.min>=5, !sac_pull_defence | they.strain<=1
       when  they.strain is not H
 when asked dsi, rho.last=P
@@ -457,22 +457,22 @@ define ran_to(x) = !(asked penalty) | (direct, !lho.named(x)) | (passed_round, !
 define ran_into(x) = x>=4 | (x>=3, me.last=X, hcp>=nt_double_min) | (x>=3, partner.last=X, hcp>=nt_doubler_partner_min)
 
 when they.bid, direct | passed_round, they_ran
-  X   "Penalty: four or more spades"
+  X   "penalty, four or more spades"
       shows ran_into(S)
       when  natural_theirs(S), ran_to(S)
       sets  ask=penalty
       priority 0
-  X   "Penalty: four or more hearts"
+  X   "penalty, four or more hearts"
       shows ran_into(H)
       when  natural_theirs(H), ran_to(H)
       sets  ask=penalty
       priority 0
-  X   "Penalty: four or more diamonds"
+  X   "penalty, four or more diamonds"
       shows ran_into(D)
       when  natural_theirs(D), ran_to(D)
       sets  ask=penalty
       priority 0
-  X   "Penalty: four or more clubs"
+  X   "penalty, four or more clubs"
       shows ran_into(C)
       when  natural_theirs(C), ran_to(C)
       sets  ask=penalty
@@ -484,7 +484,7 @@ when they.bid, direct | passed_round, they_ran
 # penalty ask has lapsed with partner's pass, so the doubler's own
 # double is written out). Three of their suit: partner sits.
 after (1N) X (2x) P (P)
-  X   "Penalty: three or more of their runout suit"
+  X   "penalty, three or more of their runout suit"
       shows x>=4 | (x>=3, quality(x)>=good), hcp>=nt_double_min
       sets  ask=penalty
       priority 0
@@ -569,12 +569,12 @@ when they.bid, passed_round, !asked, they.level=1, me.has_bid, partner.has_bid
 # leaving it in. Partner sits (below).
 define two_sure_tricks = keycards(N)>=2 | (keycards(N)>=1, they.strain>=3, quality(they.strain)>=good)
 when they.bid, direct | passed_round, !asked, they.level>=6, !our_game_bid
-  X   "Penalty double of their slam: two sure tricks"
+  X   "penalty double of their slam, two sure tricks"
       shows two_sure_tricks
       when  they.strain is not N
       sets  ask=penalty
       priority -6
-  X   "Penalty double of their notrump slam: two aces"
+  X   "penalty double of their notrump slam, two aces"
       shows keycards(N)>=2
       when  they.strain is N
       sets  ask=penalty

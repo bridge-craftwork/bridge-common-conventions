@@ -28,32 +28,32 @@ define mathe_minors = C>=4, D>=4, (C+D>=9 | favourable)
 
 # ── Direct seat ──────────────────────────────────────────────────────
 after (1C:strong_club)
-  X   "Both majors: at least 4-4"   alert
+  X   "both majors, at least 4-4"   alert
       shows mathe_majors, mathe_hcp
       artificial
       priority 2
-  1N  "Both minors: at least 4-4"   alert
+  1N  "both minors, at least 4-4"   alert
       shows mathe_minors, mathe_hcp, hcp>=9
       artificial
       priority 2
-  1D  "Natural: five or more diamonds"   shows D>=5, mathe_hcp
+  1D  "natural, five or more diamonds"   shows D>=5, mathe_hcp
       priority 1
-  1H  "Natural: five or more hearts"     shows H>=5, mathe_hcp
+  1H  "natural, five or more hearts"     shows H>=5, mathe_hcp
       priority 1
-  1S  "Natural: five or more spades"     shows S>=5, mathe_hcp
+  1S  "natural, five or more spades"     shows S>=5, mathe_hcp
       priority 1
   P   "No overcall"
       priority 0
 
 # ── Advancer: the majors ─────────────────────────────────────────────
 after (1C:strong_club) X (P) | (1C:strong_club) X (XX)
-  4S  "To play: four or more spades, game values"   shows S>=4, S>=H, hcp>=13
+  4S  "to play, four or more spades, game values"   shows S>=4, S>=H, hcp>=13
       priority 3
-  4H  "To play: four or more hearts, game values"   shows H>=4, H>S, hcp>=13
+  4H  "to play, four or more hearts, game values"   shows H>=4, H>S, hcp>=13
       priority 3
-  3S  "Invitational: four or more spades"   shows S>=4, S>=H, hcp=10..12
+  3S  "invitational, four or more spades"   shows S>=4, S>=H, hcp=10..12
       priority 2
-  3H  "Invitational: four or more hearts"   shows H>=4, H>S, hcp=10..12
+  3H  "invitational, four or more hearts"   shows H>=4, H>S, hcp=10..12
       priority 2
   1S  "Prefers spades"   shows S>=H, hcp<=9
       priority 1
@@ -62,13 +62,13 @@ after (1C:strong_club) X (P) | (1C:strong_club) X (XX)
 
 # ── Advancer: the minors ─────────────────────────────────────────────
 after (1C:strong_club) 1N (P) | (1C:strong_club) 1N (X) | (1C:strong_club) 1N (XX)
-  5D  "To play: four or more diamonds, game values"   shows D>=4, D>=C, hcp>=13
+  5D  "to play, four or more diamonds, game values"   shows D>=4, D>=C, hcp>=13
       priority 3
-  5C  "To play: four or more clubs, game values"      shows C>=4, C>D, hcp>=13
+  5C  "to play, four or more clubs, game values"      shows C>=4, C>D, hcp>=13
       priority 3
-  3D  "Invitational: four or more diamonds"   shows D>=4, D>=C, hcp=10..12
+  3D  "invitational, four or more diamonds"   shows D>=4, D>=C, hcp=10..12
       priority 2
-  3C  "Invitational: four or more clubs"      shows C>=4, C>D, hcp=10..12
+  3C  "invitational, four or more clubs"      shows C>=4, C>D, hcp=10..12
       priority 2
   2D  "Prefers diamonds"   shows D>=C, hcp<=9
       priority 1

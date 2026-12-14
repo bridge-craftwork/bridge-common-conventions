@@ -105,7 +105,7 @@ define they_compete = !rho.last=P | (partner.last=P, !lho.last=P)
 # is not clearly ours (we.hcp.min): 12 HCP opposite an opening, 20
 # opposite a weak two.
 when they.bid, they.still_bidding, !game_reached   # not once we have bid game (ticket b100)
-  2x  "Competes: to play"
+  2x  "competes, to play"
       shows lott_trumps(x) = 8
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)   # known either way: not while the double may be the strong one; not counted once partner has bid the suit (defending)
       when  partner.x>=3
@@ -113,7 +113,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       when  they_compete                             # the weak raise to two only against a bid (2026-10-02)
       sets  ask=signoff
       priority -4
-  3x  "Competes: to play"
+  3x  "competes, to play"
       shows lott_trumps(x) = 9
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
@@ -125,7 +125,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
   # (weight 1) competes (Rick, 2026-11-28; the Brill MP daily, 1♦ 1♠
   # 2♦ 2♠ 3♦ with AQJ974.A3.T.J632, the field bid 3♠ 10 tables, 4♠ 6).
   # Only when two of the suit is gone: the two level keeps its hedge.
-  3x  "Competes: to play"
+  3x  "competes, to play"
       shows lott_trumps(x) = 8
       when  unfavourable, hedge_weight < 2, x is H | x is S, cheapest_rank(x) >= 15   # two of the suit gone: 3C is 15
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
@@ -133,7 +133,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
       sets  ask=signoff
       priority -4
-  4x  "Competes: to play"
+  4x  "competes, to play"
       shows lott_trumps(x) >= 10
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3

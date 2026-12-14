@@ -30,19 +30,19 @@ module lebensohl "Lebensohl after they overcall our 1NT"
 after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
   # Game values with four of an unbid major: Stayman, fast without a
   # stopper, slow (through 2NT) with one. Ahead of the negative double.
-  3y  "Stayman, no stopper in {y}: a four-card major"  alert
+  3y  "Stayman: no stopper in {y}, a four-card major"  alert
       shows strength(hcp, hcp, nt_min)>=game, !stop(y), H=4 | S=4, H<=4, S<=4
       when  y is D
       sets  forcing=game
       artificial
       priority 2
-  3y  "Stayman, no stopper in {y}: four spades"  alert
+  3y  "Stayman: no stopper in {y}, four spades"  alert
       shows strength(hcp, hcp, nt_min)>=game, !stop(y), S=4
       when  y is H
       sets  forcing=game
       artificial
       priority 2
-  3y  "Stayman, no stopper in {y}: four hearts"  alert
+  3y  "Stayman: no stopper in {y}, four hearts"  alert
       shows strength(hcp, hcp, nt_min)>=game, !stop(y), H=4
       when  y is S
       sets  forcing=game
@@ -67,7 +67,7 @@ after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !r
       artificial
       priority 2
   # Game in notrump: fast denies a stopper, slow shows one.
-  3N  "Game: 10+ HCP, no stopper in {y}"        shows strength(hcp, hcp, nt_min)>=game, !stop(y)
+  3N  "game, 10+ HCP, no stopper in {y}"        shows strength(hcp, hcp, nt_min)>=game, !stop(y)
   2N  "Lebensohl: relays to 3♣, then 3NT with a stopper in {y}"  alert
       shows strength(hcp, hcp, nt_min)>=game, stop(y)
       sets  ask=leb_relay
@@ -106,10 +106,10 @@ after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !r
       priority 1
   # A jump to three of a major is natural and forcing to game (the
   # non-jump new suits are in nt-interference.bid).
-  3S  "Natural, forcing to game: five or more spades"   shows S>=5, S>=H, strength(points, hcp, nt_min)>=game
+  3S  "natural, forcing to game, five or more spades"   shows S>=5, S>=H, strength(points, hcp, nt_min)>=game
       when  y is D | y is H
       sets  forcing=game
-  3H  "Natural, forcing to game: five or more hearts"   shows H>=5, H>S, strength(points, hcp, nt_min)>=game
+  3H  "natural, forcing to game, five or more hearts"   shows H>=5, H>S, strength(points, hcp, nt_min)>=game
       when  y is D
       sets  forcing=game
 
@@ -120,30 +120,30 @@ after 1N (2y) 2N (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<
 
 # Responder after the relay.
 after 1N (2y) 2N (P) 3C (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
-  P   "To play: clubs"                           shows C>=6, strength(points, hcp, nt_min)<=invite
-  3D  "To play: diamonds"                        shows D>=6, strength(points, hcp, nt_min)<=invite
+  P   "to play, clubs"                           shows C>=6, strength(points, hcp, nt_min)<=invite
+  3D  "to play, diamonds"                        shows D>=6, strength(points, hcp, nt_min)<=invite
       when  y is not D
-  3H  "To play: hearts"                          shows H>=5, strength(points, hcp, nt_min)<=invite
+  3H  "to play, hearts"                          shows H>=5, strength(points, hcp, nt_min)<=invite
       when  y is S
-  3H  "Invitational: five or more hearts"        shows H>=5, strength(hcp, hcp, nt_min)=invite
+  3H  "invitational, five or more hearts"        shows H>=5, strength(hcp, hcp, nt_min)=invite
       when  y is D
       sets  ask=leb_invite(H)
-  3S  "Invitational: five or more spades"        shows S>=5, strength(hcp, hcp, nt_min)=invite
+  3S  "invitational, five or more spades"        shows S>=5, strength(hcp, hcp, nt_min)=invite
       when  y is D | y is H
       sets  ask=leb_invite(S)
-  3y  "Stayman, a stopper in {y}: a four-card major"  alert
+  3y  "Stayman: a stopper in {y}, a four-card major"  alert
       shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4 | S=4, H<=4, S<=4
       when  y is D
       sets  forcing=game
       artificial
       priority 1                                 # ahead of 3NT with the major
-  3y  "Stayman, a stopper in {y}: four spades"  alert
+  3y  "Stayman: a stopper in {y}, four spades"  alert
       shows strength(hcp, hcp, nt_min)>=game, stop(y), S=4
       when  y is H
       sets  forcing=game
       artificial
       priority 1
-  3y  "Stayman, a stopper in {y}: four hearts"  alert
+  3y  "Stayman: a stopper in {y}, four hearts"  alert
       shows strength(hcp, hcp, nt_min)>=game, stop(y), H=4
       when  y is S
       sets  forcing=game
@@ -153,9 +153,9 @@ after 1N (2y) 2N (P) 3C (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe
 
 # Opener after the invitation: game with a maximum.
 when asked leb_invite(M)
-  4M  "Accepts: a maximum and three or more {M}"   shows M>=3, maximum
-  3N  "Accepts: a maximum, two {M}"                shows M<=2, maximum
-  P   "Declines: a minimum"                        shows minimum
+  4M  "accepts, a maximum and three or more {M}"   shows M>=3, maximum
+  3N  "accepts, a maximum, two {M}"                shows M<=2, maximum
+  P   "declines, a minimum"                        shows minimum
 
 # Opener answers Stayman: a four-card unbid major, else 3NT with their
 # suit stopped (partner's slow cue-bid has one already), else four of
@@ -168,13 +168,13 @@ after 1N (2y) 3y (P) | 1N (2y) 2N (P) 3C (P) 3y (P) when y is not C, lho.y>=4, (
   4H  "Four hearts"                              shows H>=4
       when  y is S
 after 1N (2y) 2N (P) 3C (P) 3y (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3), !rub
-  3N  "No four-card major: game in notrump"
+  3N  "no four-card major, game in notrump"
       priority -1
 after 1N (2y) 3y (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3), !rub
   3N  "No four-card major, a stopper in {y}"     shows stop(y)
-  4C  "No four-card major, no stopper in {y}: clubs"     shows C>=D, !stop(y)
+  4C  "no four-card major, no stopper in {y}, clubs"     shows C>=D, !stop(y)
       priority -2
-  4D  "No four-card major, no stopper in {y}: diamonds"  shows D>C, !stop(y)
+  4D  "no four-card major, no stopper in {y}, diamonds"  shows D>C, !stop(y)
       when  y is not D
       priority -2
 after 1N (2y) 3y (P) 4m (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3), !rub
@@ -214,19 +214,19 @@ after 1N (2y) 2N (P) when y is not C, lho.H>=4, lho.S>=4, !rub
       artificial
 
 after 1N (2y) 2N (P) 3C (P) when y is not C, rho.H>=4, rho.S>=4, !rub
-  P   "To play: clubs"                           shows C>=6
-  3D  "To play: diamonds"                        shows D>=6
+  P   "to play, clubs"                           shows C>=6
+  3D  "to play, diamonds"                        shows D>=6
 
 # Opener after the cue-bid: 3NT with the other major stopped, else the
 # longer minor at the four level; responder then places it.
 after 1N (2y) 3z (P) when y is not C, lho.H>=4, lho.S>=4, z is H | z is S, !rub
-  3N  "A stopper in hearts: game in notrump"     shows stop(H)
+  3N  "a stopper in hearts, game in notrump"     shows stop(H)
       when  z is S
-  3N  "A stopper in spades: game in notrump"     shows stop(S)
+  3N  "a stopper in spades, game in notrump"     shows stop(S)
       when  z is H
-  4C  "No stopper in the other major: clubs"     shows C>=D
+  4C  "no stopper in the other major, clubs"     shows C>=D
       priority -2
-  4D  "No stopper in the other major: diamonds"  shows D>C
+  4D  "no stopper in the other major, diamonds"  shows D>C
       priority -2
 after 1N (2y) 3z (P) 4m (P) when y is not C, rho.H>=4, rho.S>=4, z is H | z is S, !rub
   5m  "Game in {m}"                              shows m>=3

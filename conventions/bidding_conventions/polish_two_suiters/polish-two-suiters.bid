@@ -40,26 +40,26 @@ when opening, seat<=3
 
 # ── Responder to 2♥ ──────────────────────────────────────────────────
 after 2H (P) | 2H (X)
-  P   "Hearts: to play"                        shows H>=3, hcp<=14
-  2S  "Pass or correct: no heart fit"   alert  shows H<=2, hcp<=t_band_hcp_min-1
+  P   "hearts, to play"                        shows H>=3, hcp<=14
+  2S  "pass or correct, no heart fit"   alert  shows H<=2, hcp<=t_band_hcp_min-1
       artificial
-  3H  "Preemptive raise: four or more hearts"  shows H>=4, hcp<=t_preemptive_raise_hcp_max
+  3H  "preemptive raise, four or more hearts"  shows H>=4, hcp<=t_preemptive_raise_hcp_max
   4H  "Game in hearts"                         shows H>=3, hcp>=t_band_hcp_min
       priority 1
-  2N  "Asks for the second suit: game interest"   alert
+  2N  "asks for the second suit, game interest"   alert
       shows hcp>=t_band_hcp_min
       sets  forcing=round, ask=polish(H)
       artificial
 
 # ── Responder to 2♠ ──────────────────────────────────────────────────
 after 2S (P) | 2S (X)
-  P   "Spades: to play"                        shows S>=2, hcp<=14
-  3C  "Pass or correct: no spade fit"   alert  shows S<=1, hcp<=t_band_hcp_min-1
+  P   "spades, to play"                        shows S>=2, hcp<=14
+  3C  "pass or correct, no spade fit"   alert  shows S<=1, hcp<=t_band_hcp_min-1
       artificial
-  3S  "Preemptive raise: four or more spades"  shows S>=4, hcp<=t_preemptive_raise_hcp_max
+  3S  "preemptive raise, four or more spades"  shows S>=4, hcp<=t_preemptive_raise_hcp_max
   4S  "Game in spades"                         shows S>=3, hcp>=t_band_hcp_min
       priority 1
-  2N  "Asks for the minor: game interest"   alert
+  2N  "asks for the minor, game interest"   alert
       shows hcp>=t_band_hcp_min
       sets  forcing=round, ask=polish(S)
       artificial
@@ -77,7 +77,7 @@ after 2H (P) 3H (P) | 2S (P) 3S (P) | 2H (P) 4H (P) | 2S (P) 4S (P)
 
 # Responder after the correction to a minor: pass.
 after 2H (P) 2S (P) 3x (P) | 2S (P) 3C (P) 3D (P)
-  P   "Partner's suit: to play"
+  P   "partner's suit, to play"
 
 # ── Opener answers 2NT ───────────────────────────────────────────────
 when asked polish(t)
@@ -91,7 +91,7 @@ when asked polish(t)
 when answered polish(t)
   4{t}  "Game in the major"                     shows t>=3
         priority 1
-  4S    "Game in spades: opener's second suit"  shows S>=3
+  4S    "game in spades, opener's second suit"  shows S>=3
         when  t is H, partner.last=3H
         priority 2
   3N    "Game in notrump"                        shows hcp>=t_notrump_hcp_min

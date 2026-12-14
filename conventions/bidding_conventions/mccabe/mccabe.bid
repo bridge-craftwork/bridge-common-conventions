@@ -29,7 +29,7 @@ after 2x (X) when weak_two_suit(x), x is D | x is H | x is S
       when  y is not x, y is C | (y is D, x is not D) | (y is H, x is S)
       artificial
       priority 1
-  2N  "Asks: how good is the weak two?"   alert
+  2N  "asks, how good is the weak two?"   alert
       shows hcp>=t_asks_how_good_hcp_min, x>=2
       sets  forcing=round, ask=weak_two(x)
       artificial
@@ -51,16 +51,16 @@ after 2H (X) XX (P)
 after 2S (X) XX (P)
   2N  "Next step, as asked"   artificial   priority 1
 after 2D (X) XX (P) 2H (P) | 2H (X) XX (P) 2S (P) | 2S (X) XX (P) 2N (P)
-  P   "My suit: to play"           shows H>=6
+  P   "my suit, to play"           shows H>=6
       when  partner.last=2H
       priority 1
-  P   "My suit: to play"           shows S>=6
+  P   "my suit, to play"           shows S>=6
       when  partner.last=2S
       priority 1
-  2S  "My suit: to play"           shows S>=6
-  3C  "My suit: to play"           shows C>=6
-  3D  "My suit: to play"           shows D>=6
-  3H  "My suit: to play"           shows H>=6
+  2S  "my suit, to play"           shows S>=6
+  3C  "my suit, to play"           shows C>=6
+  3D  "my suit, to play"           shows D>=6
+  3H  "my suit, to play"           shows H>=6
 # They bid over the redouble: opener has nothing more to say.
 after 2D (X) XX (*) | 2H (X) XX (*) | 2S (X) XX (*)
   P   "No further bid"

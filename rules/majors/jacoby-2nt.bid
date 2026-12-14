@@ -36,7 +36,7 @@ after 1M (P) 2N (P) when jacoby, !modified, seat<=2   # a passed hand's 2NT is n
 # modules decide (control bids, game), since opener's strength is still
 # open: an explicit 4M sign-off here lost opener's extras (notes).
 after 1M (P) 2N (P) 3x (P) when jacoby, !modified, x is not M
-  4N  "Keycard ask in {M}: opener's shortness fits"
+  4N  "Keycard: ask in {M}, opener's shortness fits"
       when  rkcb
       shows working_slam(M)
       sets  ask=keycards(M)
@@ -62,26 +62,26 @@ after 1M (P) 2N (P) 3x (P) when jacoby, !modified, x is not M
 define jac_on_short = points + controls >= 22
 define jac_on_3m = points >= 19
 after 1M (P) 2N (P) 3x (P) 4M (P) when jacoby, !modified, x is not M
-  P   "Responder signed off: no extras for slam"
+  P   "responder signed off, no extras for slam"
       shows !jac_on_short
       priority 16
-  4N  "Keycard ask in {M}: extras opposite the sign-off"
+  4N  "Keycard: ask in {M}, extras opposite the sign-off"
       when  rkcb
       shows jac_on_short
       sets  ask=keycards(M)
       artificial
       priority -10                     # the fallback: the slam modules' own calls first (exclusion, control bids)
 after 1M (P) 2N (P) 3M (P) 4M (P) when jacoby, !modified
-  P   "Responder signed off: no extras for slam"
+  P   "responder signed off, no extras for slam"
       shows !jac_on_3m
       priority 16
-  4N  "Keycard ask in {M}: extras opposite the sign-off"
+  4N  "Keycard: ask in {M}, extras opposite the sign-off"
       when  rkcb
       shows jac_on_3m
       sets  ask=keycards(M)
       artificial
       priority -10                     # the fallback: the slam modules' own calls first (exclusion, control bids)
 after 1M (P) 2N (P) 3N (P) 4M (P) when jacoby, !modified
-  P   "Responder signed off: 15-17 has no extras"
+  P   "responder signed off, 15-17 has no extras"
       shows !jac_on_short
       priority 16

@@ -54,22 +54,22 @@ when answered majors, partner.H<=3, partner.S<=3
 # with three, 3NT with two, whatever the strength; after 3♥, 3♠ with
 # three spades and a maximum (17 opposite 15-17, every time).
 when asked smolen(M)
-  3S    "Three spades and a maximum: slam interest"
+  3S    "three spades and a maximum, slam interest"
         shows S>=3, hcp>=shown.hcp.max
         when  M is S
         sets  trump=S
         priority 1                        # ahead of 4S
-  4{M}  "Three {M}: game in the five-three fit"
+  4{M}  "three {M}, game in the five-three fit"
         shows M>=3
         sets  trump=M
-  3N    "Two {M}: no fit, play 3NT"
+  3N    "two {M}, no fit, play 3NT"
         shows M<=2
 
 # Responder after 3NT: no fit. The slam counts after Stayman apply
 # (stayman.bid): 6NT with 32 between us, else pass.
 when answered smolen(M), partner.last=3N
   6N  "No fit, but slam values"           shows points>=32-partner.hcp.min
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
       priority -5
 # After a fit (4M, or opener's 3♠) the agreed suit is enough: keycard
 # (rkcb-1430.bid, blackwood.bid) and control bids (control-bids.bid) read

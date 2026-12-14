@@ -42,10 +42,10 @@ after nt1 2H (P)
 # `spades < 4 or (not max and ExplicitShape == '4=3=3=3')`). The other
 # four-trump hands super-accept: super-accept.bid, superaccept-doubleton.bid.
 after nt1 2D (P) when deny4
-  2H  "Completes transfer: 2-3 ♥, or a minimum 3=4=3=3"
+  2H  "completes transfer, 2-3 ♥, or a minimum 3=4=3=3"
       shows H<=3 | (H=4, shortest=3, hcp<=t_completes_transfer_minimum_hcp_max)
 after nt1 2H (P) when deny4
-  2S  "Completes transfer: 2-3 ♠, or a minimum 4=3=3=3"
+  2S  "completes transfer, 2-3 ♠, or a minimum 4=3=3=3"
       shows S<=3 | (S=4, shortest=3, hcp<=t_completes_transfer_minimum_hcp_max)
 
 # Responder's second call, once opener has answered. There is no auction
@@ -80,14 +80,14 @@ when answered transfer(M), tspl, partner.last=2{M}
 when answered transfer(M)
   3M  "Sign off in the known fit"              shows suit_strength=signoff
       when partner.M>=4, !(partner.last=2{M})  # after a 2S or 2NT super-accept, not Brill's plain 4-card completion
-  4M  "Game: in the fit, opposite a super-accept"  shows suit_strength=invite
+  4M  "game, in the fit, opposite a super-accept"  shows suit_strength=invite
       when partner.M>=4                        # the super-accept is for thin games
-  P   "Weak: to play, {signoff} total points"  shows strength=signoff
+  P   "weak, to play, {signoff} total points"  shows strength=signoff
       when maybe partner.M<=3 | partner.last=3{M}   # never pass an artificial super-accept (2S, 2NT)
       when !passes_out_artificial                   # nor my own transfer, doubled and passed back (base.bid)
-  2N  "Invitational: {invite} total points, exactly 5 {M}"  shows M=5, balanced | shortest>=2, strength=invite
+  2N  "invitational, {invite} total points, exactly 5 {M}"  shows M=5, balanced | shortest>=2, strength=invite
       sets ask=invite(M)
-  3M  "Invitational: {invite} total points, 6+ {M}"  shows M>=6, suit_strength=invite
+  3M  "invitational, {invite} total points, 6+ {M}"  shows M>=6, suit_strength=invite
       when partner.last=2{M}                   # after a super-accept 3M is the sign-off
       sets ask=invite(M)
   # Six cards and a count between the two measures: too much to pass in
@@ -96,26 +96,26 @@ when answered transfer(M)
   # (convention score, 2026-10-07: 6 no-rule boards with Texas, 26
   # without; 13 without super-accepts, whose plain completion is then
   # the whole 1NT range). HCP decide, as for the five-card hands below.
-  3M  "Invitational: 6+ {M}"                   shows M>=6, strength>=invite, suit_strength=signoff, strength(hcp, hcp, top)>=game
+  3M  "invitational, 6+ {M}"                   shows M>=6, strength>=invite, suit_strength=signoff, strength(hcp, hcp, top)>=game
       when partner.last=2{M}
       sets ask=invite(M)
       priority -1
-  P   "Weak in HCP: play here"                 shows M>=6, strength>=invite, suit_strength=signoff, strength(hcp, hcp, top)<=invite
+  P   "weak in HCP, play here"                 shows M>=6, strength>=invite, suit_strength=signoff, strength(hcp, hcp, top)<=invite
       when partner.last=2{M}
       priority -1
-  3N  "Choice of games: 5 {M}, {game} total points"  shows M=5, balanced, strength=game
+  3N  "choice of games, 5 {M}, {game} total points"  shows M=5, balanced, strength=game
       when maybe partner.M<=2                  # only while the fit is unknown
       sets ask=choice                          # opener corrects with 3+ {M}
-  4M  "Game: {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
+  4M  "game, {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
       when !texas_1nt                              # with Texas, game-only hands use it
-  4M  "Game: 6+ {M}, mild slam interest"             shows M>=6, strength(suit_points, points, top)>=slam_invite, suit_points<=32-partner.points.min
+  4M  "game, 6+ {M}, mild slam interest"             shows M>=6, strength(suit_points, points, top)>=slam_invite, suit_points<=32-partner.points.min
       when texas_1nt                               # 14-17 opposite 15-17: slam if opener has
                                                # the right hand; Texas is for 18+
       sets ask=slam_try(M)
-  4M  "Game: {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
+  4M  "game, {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
       when texas_1nt                               # game-only hands normally use Texas
       priority -1                              # a fallback: 4M still reads as the slam try
-  4M  "Game: in the known fit"                  shows suit_strength=game
+  4M  "game, in the known fit"                  shows suit_strength=game
       when partner.M>=3                        # known, e.g. after a super-accept
   # Without Texas the slam hands with six come through the transfer too
   # (convention score, 2026-10-07: 39 had no rule). Five of the major
@@ -132,20 +132,20 @@ when answered transfer(M)
       sets trump=S, forcing=round
       artificial
       priority 1
-  5M  "Slam invitation: 6+ {M}"                shows M>=6, suit_strength=slam_invite
+  5M  "slam invitation, 6+ {M}"                shows M>=6, suit_strength=slam_invite
       when !texas_1nt, partner.last=2{M}
       sets ask=major_slam_invite(M)
-  6M  "Slam: 6+ {M}"                           shows M>=6, suit_strength>=slam
+  6M  "slam, 6+ {M}"                           shows M>=6, suit_strength>=slam
       when !texas_1nt, partner.last=2{M}
   3m  "Second suit, game forcing"              shows m>=4, strength>=game
       sets forcing=game, ask=new_suit(M)
   4N  "Quantitative, 5 {M}"                    shows M=5, balanced, strength=slam_invite
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets ask=quant_major(M)
-  6N  "Slam: {slam} total points, 5 {M}"       shows M=5, balanced, strength=slam
+  6N  "slam, {slam} total points, 5 {M}"       shows M=5, balanced, strength=slam
   # Invitational in total points only through length (5-5 with a
   # singleton, 6 HCP): no natural invitation fits. BBA passes.
-  P   "Weak in HCP: play here"                 shows M=5, strength=invite, strength(hcp, hcp, top)<=invite
+  P   "weak in HCP, play here"                 shows M=5, strength=invite, strength(hcp, hcp, top)<=invite
       when maybe partner.M<=3 | partner.last=3{M}
       priority -1
   # With a singleton and a real invitation in HCP, BBA bids 2NT anyway
@@ -167,13 +167,13 @@ when answered transfer(M)
 # four trumps, or three below a maximum; 6NT otherwise and at matchpoints.
 # 5M (to play, a minimum) never beat the better of pass and slam.
 when asked quant_major(M)
-  6M  "Accepts in {M}: four trumps, a doubleton"
+  6M  "accepts in {M}, four trumps, a doubleton"
       shows M>=4, shortest=2, points>=32-partner.points.min
       when  imps
-  6M  "Accepts in {M}: three trumps, a doubleton, not a maximum"
+  6M  "accepts in {M}, three trumps, a doubleton, not a maximum"
       shows M=3, shortest=2, points>=32-partner.points.min, !maximum
       when  imps
-  6M  "Accepts in {M}: a fit and a doubleton"
+  6M  "accepts in {M}, a fit and a doubleton"
       shows M>=3, shortest=2, points<=31-partner.points.min, tp(M)>=32-partner.points.min
   6N  "Accepts the slam invitation"     shows points>=32-partner.points.min
   P   "Declines"                        shows points<=31-partner.points.min
@@ -182,8 +182,8 @@ when asked quant_major(M)
 # three-card support, which agrees it below game so that responder can look
 # for slam; otherwise 3NT.
 when asked new_suit(M)
-  3M  "3+ {M}: support"             shows M>=3   sets trump=M
-  3N  "No fit: 2 {M}"               shows M<=2
+  3M  "3+ {M}, support"             shows M>=3   sets trump=M
+  3N  "no fit, 2 {M}"               shows M<=2
 
 # Responder over opener's 3NT, with the 5-4 shown (Rick, 2026-11-06,
 # bridge-classroom #85: AKT76.A95.9.AJ94 passed 3NT opposite 17 and
@@ -197,18 +197,18 @@ when asked new_suit(M)
 # or a fifth card accepts, a flat 15 declines), in the minor with four
 # of it (a 4-4 fit takes a ruff), else 6NT.
 when answered new_suit(M), partner.last=3N, !they.bid
-  6N  "Small slam: 5-4 shown, {slam} total points"
+  6N  "small slam, 5-4 shown, {slam} total points"
       shows points + partner.hcp.min >= 34
-  4N  "Quantitative: invites 6NT, 5-4 shown"
+  4N  "quantitative, invites 6NT, 5-4 shown"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows points + partner.hcp.min >= 32, points + partner.hcp.min <= 33
       sets  ask=quant_two_suits
 
 when asked quant_two_suits
-  6C  "Accepts, in clubs: four clubs"     shows C>=4, points>=33-partner.points.min
+  6C  "accepts, in clubs, four clubs"     shows C>=4, points>=33-partner.points.min
       when  partner.C>=4
       priority 1
-  6D  "Accepts, in diamonds: four diamonds"  shows D>=4, points>=33-partner.points.min
+  6D  "accepts, in diamonds, four diamonds"  shows D>=4, points>=33-partner.points.min
       when  partner.D>=4
       priority 1
   6N  "Accepts the slam invitation"       shows points>=33-partner.points.min
@@ -223,29 +223,29 @@ when asked quant_two_suits
 define jt_ctrl(x) = has(A,x) | has(K,x) | x<=1
 define jt_accept(M) = M>=3, points>=31-partner.suit_points.min
 when asked slam_try(M)
-  4S  "Accepts the slam try: a control in ♠"   alert
+  4S  "accepts the slam try, a control in ♠"   alert
       shows jt_accept(M), jt_ctrl(S)
       when  M is H
       sets  trump=M
       artificial
       priority 1
-  5C  "Accepts the slam try: a control in ♣"   alert
+  5C  "accepts the slam try, a control in ♣"   alert
       shows jt_accept(M), jt_ctrl(C), M is S | !jt_ctrl(S)
       sets  trump=M
       artificial
       priority 1
-  5D  "Accepts the slam try: a control in ♦, none in ♣"   alert
+  5D  "accepts the slam try, a control in ♦, none in ♣"   alert
       shows jt_accept(M), jt_ctrl(D), !jt_ctrl(C), M is S | !jt_ctrl(S)
       sets  trump=M
       artificial
       priority 1
-  5H  "Accepts the slam try: a control in ♥, none in the minors"   alert
+  5H  "accepts the slam try, a control in ♥, none in the minors"   alert
       shows jt_accept(M), jt_ctrl(H), !jt_ctrl(C), !jt_ctrl(D)
       when  M is S
       sets  trump=M
       artificial
       priority 1
-  P   "No slam: plays game"
+  P   "no slam, plays game"
 
 # Responder over the acceptance: 4NT asks for keycards when it is still
 # below five of the major's room (over 4♠); over a five-level control
@@ -258,19 +258,19 @@ when answered slam_try(M), partner.last=4S
   6{M}  "Slam"
 when answered slam_try(M), partner.last=5C
   6{M}  "Slam"   shows M is S | jt_ctrl(S)
-  5{M}  "Signs off: no ♠ control"   shows !jt_ctrl(S)
+  5{M}  "signs off, no ♠ control"   shows !jt_ctrl(S)
       when  M is H
 when answered slam_try(M), partner.last=5D
   6{M}  "Slam"   shows jt_ctrl(C), M is S | jt_ctrl(S)
-  5{M}  "Signs off: a black suit uncontrolled"   shows !jt_ctrl(C) | (M is H, !jt_ctrl(S))
+  5{M}  "signs off, a black suit uncontrolled"   shows !jt_ctrl(C) | (M is H, !jt_ctrl(S))
 when answered slam_try(M), partner.last=5H
   6{M}  "Slam"   shows jt_ctrl(C), jt_ctrl(D)
-  5{M}  "Signs off: a minor uncontrolled"   shows !jt_ctrl(C) | !jt_ctrl(D)
+  5{M}  "signs off, a minor uncontrolled"   shows !jt_ctrl(C) | !jt_ctrl(D)
 
 # Opener answers five of the major: six unless minimum.
 when asked major_slam_invite(M)
-  6M  "Accepts the slam invitation: not a minimum"   shows maximum
-  P   "Declines: a minimum"           shows !maximum
+  6M  "accepts the slam invitation, not a minimum"   shows maximum
+  P   "declines, a minimum"           shows !maximum
 
 # BBA's treatment (probed 2026-09-24, jacoby-transfers.notes.md), our
 # default since Rick's ruling the same day: with five hearts, four spades
@@ -286,15 +286,15 @@ after 1N (P) 2D (P) 2H (P) 2S (P)
   3H  "Declines, in the heart fit"     shows H=3, points<=23-partner.hcp.min
   4S  "Accepts, in the spade fit"      shows S>=4, H<=2, strength(points, hcp)>=invite
   3S  "Declines, in the spade fit"     shows S>=4, H<=2, strength(points, hcp)<=signoff
-  P   "No eight-card fit: play 2S"     shows H<=2, S<=3
+  P   "no eight-card fit, play 2S"     shows H<=2, S<=3
 
 # Responder bids game over the decline with the top of the range.
 after 1N (P) 2D (P) 2H (P) 2S (P) 3H (P)
-  4H  "Game: the top of the invitation"  shows strength(hcp, hcp, top)>=game
-  P   "Minimum: play 3H"                 shows strength(hcp, hcp, top)<=invite
+  4H  "game, the top of the invitation"  shows strength(hcp, hcp, top)>=game
+  P   "minimum, play 3H"                 shows strength(hcp, hcp, top)<=invite
 after 1N (P) 2D (P) 2H (P) 2S (P) 3S (P)
-  4S  "Game: the top of the invitation"  shows strength(hcp, hcp, top)>=game
-  P   "Minimum: play 3S"                 shows strength(hcp, hcp, top)<=invite
+  4S  "game, the top of the invitation"  shows strength(hcp, hcp, top)>=game
+  P   "minimum, play 3S"                 shows strength(hcp, hcp, top)<=invite
 
 # ── Under interference ───────────────────────────────────────────────
 # `transfers.vs_double` and `transfers.vs_2c` say the transfers survive
@@ -332,4 +332,4 @@ after 1N (2C) 2H (P) when vs_2c
 # the notrump opener does not take control (Rick, 2026-11-28: he does not
 # ask for keycards); responder goes on with the slam hand.
 after nt1 2H (P) 2S (P) 4H (P)
-  4S  "Signs off: no extra interest"   sets trump=S
+  4S  "signs off, no extra interest"   sets trump=S

@@ -52,10 +52,10 @@ when spiral, asked spiral(M), rho.last = P
 when spiral, answered spiral(M)
   4M  "To play"
       when  partner.last = 3D | partner.last = 3S | partner.last = 3N
-  3N  "To play: balanced"
+  3N  "to play, balanced"
       when  partner.last = 3D, M=4, balanced
       priority 1
-  P   "To play: balanced"
+  P   "to play, balanced"
       when  partner.last = 3N, M=4, balanced   # with five, the 9-card fit
       priority 1
   3M  "Signoff"

@@ -44,45 +44,45 @@ when opening
 # The weak calls: the cheapest four-card suit, which opener holds unless
 # it is his short suit; a diamond pass needs five.
 after 2D (P) | 2D (X)
-  2N  "Asks for the short suit: {t_band_hcp_min}+, game forcing"   alert
+  2N  "asks for the short suit, {t_band_hcp_min}+, game forcing"   alert
       shows hcp>=t_band_hcp_min
       sets  forcing=game, ask=mini_roman
       artificial
   4H  "To play"                         shows H>=6, hcp=8..14
   4S  "To play"                         shows S>=6, hcp=8..14
-  3H  "Invitational: five or more hearts"   shows H>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
-  3S  "Invitational: five or more spades"   shows S>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
-  P   "Five or more diamonds: to play"    shows D>=5, hcp<=10
+  3H  "invitational, five or more hearts"   shows H>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
+  3S  "invitational, five or more spades"   shows S>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
+  P   "five or more diamonds, to play"    shows D>=5, hcp<=10
       priority 1
-  2H  "To play: four or more hearts"     shows H>=4, hcp<=10
-  2S  "To play: four or more spades"     shows S>=4, hcp<=10, H<=3
-  3C  "To play: five or more clubs"      shows C>=5, hcp<=10, H<=3, S<=3
-  2H  "Weak: pass or correct"            shows hcp<=t_band_hcp_min-1
+  2H  "to play, four or more hearts"     shows H>=4, hcp<=10
+  2S  "to play, four or more spades"     shows S>=4, hcp<=10, H<=3
+  3C  "to play, five or more clubs"      shows C>=5, hcp<=10, H<=3, S<=3
+  2H  "weak, pass or correct"            shows hcp<=t_band_hcp_min-1
       priority -2
 
 # ── Opener: pass, or correct from the short suit ─────────────────────
 after 2D (P) 2H (P) | 2D (X) 2H (P)
   P   "Four or more hearts"              shows H>=4
-  2S  "Short in hearts: four spades"     shows H<=1, S>=4
-  3C  "Short in hearts, no four spades: clubs"   shows H<=1, C>=4
+  2S  "short in hearts, four spades"     shows H<=1, S>=4
+  3C  "short in hearts, no four spades, clubs"   shows H<=1, C>=4
 after 2D (P) 2S (P) | 2D (X) 2S (P)
   P   "Four or more spades"              shows S>=4
-  3C  "Short in spades: clubs"           shows S<=1, C>=4
+  3C  "short in spades, clubs"           shows S<=1, C>=4
 after 2D (P) 3C (P) | 2D (X) 3C (P)
   P   "Four or more clubs"               shows C>=4
-  3D  "Short in clubs: diamonds"         shows C<=1, D>=4
+  3D  "short in clubs, diamonds"         shows C<=1, D>=4
 # Responder accepts the correction.
 after 2D (P) 2H (P) 2S (P) | 2D (P) 2H (P) 3C (P) | 2D (P) 2S (P) 3C (P) | 2D (P) 3C (P) 3D (P)
-  P   "Partner's suit: to play"
+  P   "partner's suit, to play"
       priority -1
 
 # Opener over the invitation: game with a maximum and support.
 after 2D (P) 3H (P)
-  4H  "Accepts: 14-15 with four hearts"  shows H>=4, hcp>=14
+  4H  "accepts, 14-15 with four hearts"  shows H>=4, hcp>=14
   P   "Declines"
       priority -1
 after 2D (P) 3S (P)
-  4S  "Accepts: 14-15 with four spades"  shows S>=4, hcp>=14
+  4S  "accepts, 14-15 with four spades"  shows S>=4, hcp>=14
   P   "Declines"
       priority -1
 
@@ -101,7 +101,7 @@ after 2D (P) 2N (P) 3x (P)
       priority 2
   4H  "Game in hearts"     shows H>=4    when x is not H
       priority 1
-  3N  "Game in notrump: the short suit held"   shows x>=4 | stop(x)
+  3N  "game in notrump, the short suit held"   shows x>=4 | stop(x)
   5C  "Game in clubs"      shows C>=4    when x is not C
       priority -1
   5D  "Game in diamonds"   shows D>=4    when x is not D
@@ -118,27 +118,27 @@ after 2D (P) 2N (P) 3x (P)
 # or for opener to describe. Weaker hands pass. Standard practice for a
 # three-suited opening, not yet cited.
 after 2D (2y) | 2D (3y) when y is not D
-  4S  "Game: {t_band_hcp_min}+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=t_band_hcp_min
+  4S  "game, {t_band_hcp_min}+ and spades"           shows S>=5 | (S>=4, y is H), hcp>=t_band_hcp_min
       when  y is not S
       priority 2
-  4H  "Game: {t_band_hcp_min}+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=t_band_hcp_min
+  4H  "game, {t_band_hcp_min}+ and hearts"           shows H>=5 | (H>=4, y is S), hcp>=t_band_hcp_min
       when  y is not H
       priority 2
-  3N  "Game: {t_band_hcp_min}+, {y} stopped"         shows hcp>=t_band_hcp_min, stop(y)
+  3N  "game, {t_band_hcp_min}+, {y} stopped"         shows hcp>=t_band_hcp_min, stop(y)
       priority 1
-  X   "{t_band_hcp_min}+: values, defence or a game for opener to choose"   shows hcp>=t_band_hcp_min
+  X   "{t_band_hcp_min}+, values, defence or a game for opener to choose"   shows hcp>=t_band_hcp_min
   P   "Not enough to act"
       priority -3
 
 # Opener after the double: defend with three or more of their suit;
 # short there, bid the cheapest four-card suit, a major first.
 after 2D (2y) X (P) | 2D (3y) X (P)
-  P   "Defend: three or more {y}"      shows y>=3
+  P   "defend, three or more {y}"      shows y>=3
       priority 1
-  cheapest(S) "Short in {y}: four spades"    shows S>=4, y<=1   when y is not S   priority 3
-  cheapest(H) "Short in {y}: four hearts"    shows H>=4, y<=1   when y is not H   priority 2
-  cheapest(C) "Short in {y}: four clubs"     shows C>=4, y<=1   when y is not C   priority 1
-  cheapest(D) "Short in {y}: four diamonds"  shows D>=4, y<=1   when y is not D
+  cheapest(S) "short in {y}, four spades"    shows S>=4, y<=1   when y is not S   priority 3
+  cheapest(H) "short in {y}, four hearts"    shows H>=4, y<=1   when y is not H   priority 2
+  cheapest(C) "short in {y}, four clubs"     shows C>=4, y<=1   when y is not C   priority 1
+  cheapest(D) "short in {y}, four diamonds"  shows D>=4, y<=1   when y is not D
 
 # Responder places the game: four of opener's major with four, 3NT with
 # their suit stopped, else five of opener's minor.
@@ -146,11 +146,11 @@ after 2D (2y) X (P) 2z (P) | 2D (2y) X (P) 3z (P) | 2D (3y) X (P) 3z (P) | 2D (3
   4{z} "Game in {z}"                    shows z>=4
       when  z is H | z is S
       priority 2
-  3N  "Game in notrump: {y} stopped"   shows stop(y)
+  3N  "game in notrump, {y} stopped"   shows stop(y)
       priority 1
   5{z} "Game in {z}"                    shows z>=3
       when  z is C | z is D
-  P   "Partner's suit: to play"
+  P   "partner's suit, to play"
       priority -2
 
 # They come in over the weak response: opener passes (responder may act).

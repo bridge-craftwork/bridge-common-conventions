@@ -47,12 +47,12 @@ after 1M (P) 1N (P)
       sets  forcing=round, ask=gazzilli(M)
       artificial
       priority 2                       # ahead of the natural rebids (rebids.bid)
-  3x  "Five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}: {M} and {x}"
+  3x  "five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}, {M} and {x}"
       shows M>=5, x>=5, hcp=t_band_hcp_min..t_gazzilli_hcp_max
       when  x is not M, M is S | x is not S
       priority 3                       # the jump in a new suit (PBS Gazzilli; Todd)
 after 1H (P) 1S (P)
-  3x  "Five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}: hearts and {x}"
+  3x  "five-five, {t_band_hcp_min}-{t_gazzilli_hcp_max}, hearts and {x}"
       shows H>=5, x>=5, hcp=t_band_hcp_min..t_gazzilli_hcp_max, S<=3
       when  x is C | x is D
       priority 3
@@ -64,7 +64,7 @@ after 1H (P) 1S (P)
 
 # Responder after the 5-5 jump (13-15, not forcing).
 after 1M (P) 1N (P) 3x (P) when x is not M, M is S | x is not S
-  4M  "Game in {M}: two or more and {t_band_total_points_min}+"
+  4M  "game in {M}, two or more and {t_band_total_points_min}+"
       shows M>=2, points>=t_band_total_points_min
       priority 3
   3M  "Preference for {M}"
@@ -73,10 +73,10 @@ after 1M (P) 1N (P) 3x (P) when x is not M, M is S | x is not S
   3N  "No fit for {M}, {t_fit_total_points_min}+"
       shows points>=t_fit_total_points_min
       priority 2
-  P   "Weak: plays {x}"
+  P   "weak, plays {x}"
       priority 1
 after 1H (P) 1S (P) 3x (P) when x is C | x is D
-  4H  "Game in hearts: two or more and {t_band_total_points_min}+"
+  4H  "game in hearts, two or more and {t_band_total_points_min}+"
       shows H>=2, points>=t_band_total_points_min
       priority 3
   3H  "Preference for hearts"
@@ -85,7 +85,7 @@ after 1H (P) 1S (P) 3x (P) when x is C | x is D
   3N  "No fit for hearts, {t_fit_total_points_min}+"
       shows points>=t_fit_total_points_min
       priority 2
-  P   "Weak: plays {x}"
+  P   "weak, plays {x}"
       priority 1
 
 after 1M (P) 1N (P) 3x (P) 3M (P) | 1M (P) 1N (P) 3x (P) 3N (P) when x is not M
@@ -169,10 +169,10 @@ after 1H (P) 1S (P) 2C (P) 2D (P)
 
 # ── Responder after opener's minimum (2M, not forcing) ───────────────
 after 1M (P) 1N (P) 2C (P) 2D (P) 2M (P)
-  4M  "Game opposite a minimum: {t_opposite_minimum_total_points_min}+ with two or more {M}"
+  4M  "game opposite a minimum, {t_opposite_minimum_total_points_min}+ with two or more {M}"
       shows points>=t_opposite_minimum_total_points_min, M>=2
       priority 3
-  3M  "Invites opposite a minimum: {t_fit_total_points_min}-11"
+  3M  "invites opposite a minimum, {t_fit_total_points_min}-11"
       shows points=t_fit_total_points_min..t_opposite_minimum_total_points_min-1, M>=2
       priority 3
   2N  "No fit for {M}, 8-10"
@@ -184,7 +184,7 @@ after 1M (P) 1N (P) 2C (P) 2D (P) 2M (P)
   P   "No game opposite a minimum"
       priority 2
 after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
-  2S  "Five or more spades, no heart fit: to play"
+  2S  "five or more spades, no heart fit, to play"
       shows S>=5, H<=1, points<=10
       priority 3
   2N  "No fit for hearts, 8-10"
@@ -193,10 +193,10 @@ after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
   3N  "No fit for hearts, {t_fit_11_total_points_min}+"
       shows H<=1, points>=t_fit_11_total_points_min
       priority 3
-  4H  "Game opposite a minimum: {t_opposite_minimum_total_points_min}+ with two or more hearts"
+  4H  "game opposite a minimum, {t_opposite_minimum_total_points_min}+ with two or more hearts"
       shows points>=t_opposite_minimum_total_points_min, H>=2
       priority 3
-  3H  "Invites opposite a minimum: {t_fit_total_points_min}-11"
+  3H  "invites opposite a minimum, {t_fit_total_points_min}-11"
       shows points=t_fit_total_points_min..t_opposite_minimum_total_points_min-1, H>=2
       priority 3
   P   "No game opposite a minimum"
@@ -204,7 +204,7 @@ after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
 
 # ── Responder after opener's strong rebids ───────────────────────────
 after 1M (P) 1N (P) 2C (P) 2D (P) 2N (P)
-  3N  "Game opposite 16-17: {t_band_total_points_min}+"
+  3N  "game opposite 16-17, {t_band_total_points_min}+"
       shows points>=t_band_total_points_min
       priority 3
   P   "No game opposite 16-17"
@@ -213,13 +213,13 @@ after 1M (P) 1N (P) 2C (P) 2D (P) 3M (P)
   4M  "Game in the six-card major"
       priority 3
 after 1M (P) 1N (P) 2C (P) 2D (P) 3x (P) | 1M (P) 1N (P) 2C (P) 2D (P) 2x (P) when x is not M, we.forcing = game
-  4M  "Game in the major: three of them"
+  4M  "game in the major, three of them"
       shows M>=3
       priority 3
-  3N  "Game: no fit for {M}"
+  3N  "game, no fit for {M}"
       priority 2
 after 1H (P) 1S (P) 2C (P) 2D (P) 2N (P)
-  3N  "Game opposite 16-17: {t_band_total_points_min}+"
+  3N  "game opposite 16-17, {t_band_total_points_min}+"
       shows points>=t_band_total_points_min
       priority 3
   P   "No game opposite 16-17"
@@ -231,30 +231,30 @@ after 1H (P) 1S (P) 2C (P) 2D (P) 2S (P)
   4S  "Game in the 4-3 or better spade fit"
       priority 3
 after 1H (P) 1S (P) 2C (P) 2D (P) 3x (P) when x is C | x is D
-  4H  "Game in hearts: three of them"
+  4H  "game in hearts, three of them"
       shows H>=3
       priority 3
-  3N  "Game: no fit for hearts"
+  3N  "game, no fit for hearts"
       priority 2
 
 # Opener after responder's no-fit 2NT or 2♠: the minimum stops.
 after 1M (P) 1N (P) 2C (P) 2D (P) 2M (P) 2N (P) | 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2N (P)
-  3C  "Five or more clubs: to play"
+  3C  "five or more clubs, to play"
       shows C>=5
       priority 3
-  P   "Minimum: no game"
+  P   "minimum, no game"
       priority 2
 after 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
-  P   "Minimum: partner's spades"
+  P   "minimum, partner's spades"
       priority 2
 
 # Opener after responder's 3NT: a six-card major plays there.
 after 1M (P) 1N (P) 2C (P) 2D (P) 3x (P) 3N (P) when x is not M
-  4M  "Six or more {M}: game in the major"
+  4M  "six or more {M}, game in the major"
       shows M>=6
       priority 3
 after 1H (P) 1S (P) 2C (P) 2D (P) 3x (P) 3N (P) when x is C | x is D
-  4H  "Six or more hearts: game in the major"
+  4H  "six or more hearts, game in the major"
       shows H>=6
       priority 3
 
@@ -264,19 +264,19 @@ when answered gazzilli(M), rho.last=P
       shows hcp<=18
       when  !partner.last=2D
       priority 2
-  3M  "Invites with six or more {M}: {t_invites_hcp_min}-20"
+  3M  "invites with six or more {M}, {t_invites_hcp_min}-20"
       shows hcp=t_invites_hcp_min..t_band_hcp_min_2-1, M>=6
       when  !partner.last=2D
       priority 3
-  4M  "Game: {t_band_hcp_min_2}+ with six or more {M}"
+  4M  "game, {t_band_hcp_min_2}+ with six or more {M}"
       shows hcp>=t_band_hcp_min_2, M>=6
       when  !partner.last=2D
       priority 3
-  3N  "Game: {t_invites_hcp_min}+, no six-card {M}"
+  3N  "game, {t_invites_hcp_min}+, no six-card {M}"
       shows hcp>=t_invites_hcp_min, M<=5
       when  !partner.last=2D
       priority 3
-  3C  "Natural clubs, minimum: to play"
+  3C  "natural clubs, minimum, to play"
       shows hcp<=15, C>=5
       when  partner.last=2N
       priority 3

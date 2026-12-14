@@ -68,7 +68,7 @@ define wasted(x) = has(K,x) | has(Q,x) | has(J,x)
 # A control bid there needs 23+ (33 opposite a raise to 10), which the
 # tries' 16-17 never reach.
 after 1H (P) 2H (P) | 1H (P) 2H (X) when two_way
-  2S  "Short-suit game try: a singleton or void somewhere, 16-17"  alert
+  2S  "short-suit game try, a singleton or void somewhere, 16-17"  alert
       shows try_values(H), short_side(H), H>=5
       sets  ask=short_try(H), forcing=round
       artificial
@@ -76,13 +76,13 @@ after 1H (P) 2H (P) | 1H (P) 2H (X) when two_way
   # Four spades with the ace or KQ: BBA tries 2NT ahead of the
   # short-suit try (Two-Way_Game_Try: every 2NT holds four such spades,
   # singleton or not; QJ86 and KT32 make the short-suit try).
-  2N  "Long-suit game try in spades: four good spades, 16-17"  alert
+  2N  "long-suit game try in spades, four good spades, 16-17"  alert
       shows try_values(H), S>=4, has(A,S) | (has(K,S), has(Q,S))
       sets  ask=help_try(S), forcing=round
       artificial
       priority 15                      # ahead of the short-suit try
 after 1S (P) 2S (P) | 1S (P) 2S (X) when two_way
-  2N  "Short-suit game try: a singleton or void somewhere, 16-17"  alert
+  2N  "short-suit game try, a singleton or void somewhere, 16-17"  alert
       shows try_values(S), short_side(S), S>=5
       sets  ask=short_try(S), forcing=round
       artificial
@@ -93,7 +93,7 @@ after 1H (P) 2H (P) | 1H (P) 2H (X) when help, !two_way
       sets  ask=help_try(S), forcing=round
       priority 13
 after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
-  3x  "Long-suit game try: 3+ {x} with honours, 16-17"
+  3x  "long-suit game try, 3+ {x} with honours, 16-17"
       shows try_values(M), long_try(x), first_long(x)
       when  x is not M, M is S | x is not S
       sets  ask=help_try(x), forcing=round
@@ -113,10 +113,10 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
 # Accept from 9 support points (10 before), or 7 with help in the try
 # suit (8 before): rebalance step 2, 2026-12-02, game-tries.notes.md.
 when asked short_try(M), rho.last=P
-  4M  "Accepts the short-suit try: the top of the raise"
+  4M  "accepts the short-suit try, the top of the raise"
       shows tp(M)>=game_points-16
       priority 3                       # ahead of responder's natural rebids
-  3M  "Declines the short-suit try: the bottom of the raise"
+  3M  "declines the short-suit try, the bottom of the raise"
       shows tp(M)<=game_points-19
       priority 3
   2N  "Where is the shortness?"  alert
@@ -139,7 +139,7 @@ when asked where_short(M), rho.last=P
       when  x is not M, M is S | x is not S, M is H | x is not C
       artificial
       priority 3
-  3M  "Shortness: ♠ over 1♥, ♣ over 1♠"  alert
+  3M  "shortness, ♠ over 1♥, ♣ over 1♠"  alert
       shows S<=1 | M is S
       shows C<=1 | M is H
       artificial
@@ -147,18 +147,18 @@ when asked where_short(M), rho.last=P
 
 # Responder: game without wasted honours opposite the shortness.
 when answered where_short(M), rho.last=P
-  4M  "No wasted honours opposite the shortness: game"
+  4M  "no wasted honours opposite the shortness, game"
       when  !partner.last=3{M}
       shows !wasted(C) | !partner.last=3C, !wasted(D) | !partner.last=3D, !wasted(H) | !partner.last=3H
       priority 3
-  4M  "No wasted honours in either step suit: game"
+  4M  "no wasted honours in either step suit, game"
       when  partner.last=3{M}
       shows !wasted(S) | M is S, !wasted(C) | M is H
       priority 3
-  P   "Wasted honours opposite the shortness: no game"
+  P   "wasted honours opposite the shortness, no game"
       when  partner.last=3{M}
       priority 2
-  3M  "Wasted honours opposite the shortness: no game"
+  3M  "wasted honours opposite the shortness, no game"
       when  !partner.last=3{M}
       priority 2
 
@@ -173,7 +173,7 @@ when asked help_try(x), rho.last=P
   # No help in the try suit but help in a higher one below 3M, and the
   # middle of the raise (Rick, 2026-11-26): show it. Opener tried in his
   # cheapest suit that needs help, so he may need it here too.
-  3y  "No help in {x}, help in {y}: game if that is the suit"
+  3y  "no help in {x}, help in {y}, game if that is the suit"
       shows tp(trump)=t_help_help_if_support_points_min..t_help_help_if_support_points_max, !helps(x), !has(A,x), !has(K,x), x>=3, helps(y)
       when  y is not trump, y is not x, y is not S           # below 3M
       sets  ask=help_shown(y), forcing=round
@@ -183,10 +183,10 @@ when asked help_try(x), rho.last=P
 # Opener after responder's help in a higher suit: game when that suit
 # needed help too, or at the top of the try.
 when asked help_shown(y), rho.last=P
-  4{trump} "Partner's help in {y} is what I need: game"
+  4{trump} "partner's help in {y} is what I need, game"
       shows needs_help(y) | hcp+length_points>=t_partner_s_help_points_min
       priority 3
-  3{trump} "No help where I need it: sign off"
+  3{trump} "no help where I need it, sign off"
       priority 2
 
 # Opener after a sign-off: the try was all opener had. Priority above

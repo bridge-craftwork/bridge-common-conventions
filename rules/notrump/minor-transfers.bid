@@ -27,15 +27,15 @@ module minor-transfers "Minor-suit responses to 1NT"
 
 # ── relay (the default): 2S relays to 3C; pass with clubs, 3D with diamonds.
 after nt1 when (!they.bid | systems_on), mtp, style is relay
-  2S  "Relay to 3♣: a weak hand with a long minor"  alert
+  2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
       sets forcing=round, ask=relay
       artificial
 after nt1 2S (P) when mtp, style is relay
   3C  "Completes the relay"  artificial
 when answered relay
-  P   "Clubs: play here"       shows C>=6
-  3D  "Diamonds: play here"    shows D>=6
+  P   "clubs, play here"       shows C>=6
+  3D  "diamonds, play here"    shows D>=6
 
 # ── four-way: 2S transfers to clubs, 2NT to diamonds. Opener shows good
 # support (Kxx or better) by bidding the step below the suit (four_way) or the
@@ -45,17 +45,17 @@ after nt1 when (!they.bid | systems_on), mtp, style is four_way | style is four_
   2N  "Transfer to diamonds"   alert  shows D>=6, H<=4, S<=4, strength<=invite  sets forcing=round, ask=transfer(D)  artificial
 
 after nt1 2S (P) when mtp, style is four_way
-  2N  "Good club support: Kxx or better"   alert  shows C>=3, has(A,C) | has(K,C)  artificial
+  2N  "good club support, Kxx or better"   alert  shows C>=3, has(A,C) | has(K,C)  artificial
   3C  "No good club support"
 after nt1 2N (P) when mtp, style is four_way
-  3C  "Good diamond support: Kxx or better"   alert  shows D>=3, has(A,D) | has(K,D)  artificial
+  3C  "good diamond support, Kxx or better"   alert  shows D>=3, has(A,D) | has(K,D)  artificial
   3D  "No good diamond support"
 
 after nt1 2S (P) when mtp, style is four_way_reversed
-  3C  "Good club support: Kxx or better"   shows C>=3, has(A,C) | has(K,C)
+  3C  "good club support, Kxx or better"   shows C>=3, has(A,C) | has(K,C)
   2N  "No good club support"                alert  artificial
 after nt1 2N (P) when mtp, style is four_way_reversed
-  3D  "Good diamond support: Kxx or better"   shows D>=3, has(A,D) | has(K,D)
+  3D  "good diamond support, Kxx or better"   shows D>=3, has(A,D) | has(K,D)
   3C  "No good diamond support"                alert  artificial
 
 # ── two_s_three_c (was `bba`): 2S transfers to clubs, 3C to diamonds; opener always completes.
@@ -76,12 +76,12 @@ after nt1 3C (P) when mtp, style is two_s_three_c
 # completes. 2S stays free for Minor Suit Stayman (21GF-MSTandMSS). Any
 # strength: with game values responder goes on after the completion.
 after nt1_undoubled when (!they.bid | systems_on), mtp, style is two_nt_three_c
-  2N  "Transfer to clubs: six or more clubs"  alert
+  2N  "transfer to clubs, six or more clubs"  alert
       shows C>=6, D<=3, H<=3, S<=3
       sets  forcing=round, ask=transfer(C)
       artificial
       priority 1
-  3C  "Transfer to diamonds: six or more diamonds"  alert
+  3C  "transfer to diamonds, six or more diamonds"  alert
       shows D>=6, C<=3, H<=3, S<=3
       sets  forcing=round, ask=transfer(D)
       artificial
@@ -113,12 +113,12 @@ when answered transfer(m), style is two_nt_three_c, partner.last=3{m}
       sets  trump=D, forcing=game, ask=mt_splinter(C)
       artificial
       priority 2
-  4{m} "Slam try: 6+ {m}, {t_slam_try_hcp_min}+"
+  4{m} "slam try, 6+ {m}, {t_slam_try_hcp_min}+"
       shows m>=6, hcp>=t_slam_try_hcp_min
       sets  trump=m, forcing=game
       priority 2
 when asked mt_splinter(z)
-  3N  "The splinter suit stopped: 3NT"   shows stop(z)
+  3N  "the splinter suit stopped, 3NT"   shows stop(z)
       when  z is not C | trump is C
       priority 2
   4{trump} "No stopper in the splinter suit"
@@ -134,8 +134,8 @@ when answered mt_splinter(z), partner.last=4{trump}
 when answered transfer(m)
   P   "Play here"                          shows strength<=invite   when partner.last=3{m}
   3m  "Sign off in {m}"                    shows strength<=invite
-  3N  "To play: {game} total points"       shows strength>=game
-  3N  "To play: invitational values, a long {m}"   shows strength=invite    when partner.m>=3
+  3N  "to play, {game} total points"       shows strength>=game
+  3N  "to play, invitational values, a long {m}"   shows strength=invite    when partner.m>=3
 
 # Splinters after the three-level completion (Rick, 2026-12-02 grid round;
 # call grid 2026-11-27: GIB's tree "Splinter: 6+ D, 0-1 in the major, 9+
@@ -144,7 +144,7 @@ when answered transfer(m)
 # named, game values: opener chooses 3NT with that suit held, else the
 # minor game, or moves toward slam with a fit and the top of the range.
 when answered transfer(m), partner.last=3{m}
-  4{m} "Slam try: 6+ {m}, {t_slam_try_hcp_min}+"
+  4{m} "slam try, 6+ {m}, {t_slam_try_hcp_min}+"
       shows m>=6, hcp>=t_slam_try_hcp_min, H>=2, S>=2
       when  style is not two_nt_three_c     # that style has its own, above
       sets  trump=m, forcing=game
@@ -158,25 +158,25 @@ when answered transfer(m), partner.last=3{m}
       sets  forcing=round
       artificial
 after nt1_undoubled 3C (P) 3D (P) 3H (P) when mtp, style is two_nt_three_c
-  3N  "Values in hearts: to play"   shows stop(H)
+  3N  "values in hearts, to play"   shows stop(H)
   4D  "Fit, slam interest, nothing wasted in hearts"   shows D>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(H)
       sets  trump=D
   5D  "To play"   sets trump=D
       priority -1
 after nt1_undoubled 3C (P) 3D (P) 3S (P) when mtp, style is two_nt_three_c
-  3N  "Values in spades: to play"   shows stop(S)
+  3N  "values in spades, to play"   shows stop(S)
   4D  "Fit, slam interest, nothing wasted in spades"   shows D>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(S)
       sets  trump=D
   5D  "To play"   sets trump=D
       priority -1
 after nt1_undoubled 2N (P) 3C (P) 3H (P) when mtp, style is two_nt_three_c
-  3N  "Values in hearts: to play"   shows stop(H)
+  3N  "values in hearts, to play"   shows stop(H)
   4C  "Fit, slam interest, nothing wasted in hearts"   shows C>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(H)
       sets  trump=C
   5C  "To play"   sets trump=C
       priority -1
 after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
-  3N  "Values in spades: to play"   shows stop(S)
+  3N  "values in spades, to play"   shows stop(S)
   4C  "Fit, slam interest, nothing wasted in spades"   shows C>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(S)
       sets  trump=C
   5C  "To play"   sets trump=C
@@ -188,12 +188,12 @@ after nt1_undoubled 2N (P) 3C (P) 3S (P) when mtp, style is two_nt_three_c
 # ask (Rick, 2026-11-28): a control bid accepts (a fit and 16-17, or
 # 15 with an honour in the minor), five of the minor declines.
 after nt1_undoubled 3C (P) 3D (P) 3H (P) | nt1_undoubled 2S (P) 3C (P) 3H (P) when mtp, style is two_s_three_c
-  3N  "Values in hearts: to play"   shows stop(H)
+  3N  "values in hearts, to play"   shows stop(H)
   4{trump}  "Fit, slam interest, nothing wasted in hearts"   shows trump>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(H)
   5{trump}  "To play"
       priority -1
 after nt1_undoubled 3C (P) 3D (P) 3S (P) | nt1_undoubled 2S (P) 3C (P) 3S (P) when mtp, style is two_s_three_c
-  3N  "Values in spades: to play"   shows stop(S)
+  3N  "values in spades, to play"   shows stop(S)
   4{trump}  "Fit, slam interest, nothing wasted in spades"   shows trump>=3, hcp>=t_fit_slam_interest_hcp_min, !stop(S)
   5{trump}  "To play"
       priority -1
@@ -201,12 +201,12 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M
   P   "Partner's choice"
       priority -5
 after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is two_s_three_c
-  cheapest(H)  "Accepts the slam try: control in ♥"
+  cheapest(H)  "accepts the slam try, control in ♥"
       shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(H)
       sets  ask=control(H), ladder=control
       artificial
       priority 2
-  cheapest(S)  "Accepts the slam try: control in ♠"
+  cheapest(S)  "accepts the slam try, control in ♠"
       shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(S)
       sets  ask=control(S), ladder=control
       artificial
@@ -225,7 +225,7 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 5D (P) | nt1_undoubled 2N (P) 3C (P) 3M
 # moves. The minor transfer picks up the same five-HCP floor as the
 # major ones: below that BBA leaves their 2♣ alone.
 after 1N (2C) when vs_2c, mtp, style is relay
-  2S  "Relay to 3♣: a weak hand with a long minor"  alert
+  2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, hcp>=t_transfer_5_hcp_min, strength=signoff
       sets forcing=round, ask=relay
       artificial
@@ -240,7 +240,7 @@ after 1N (2C) when vs_2c, mtp, style is four_way | style is four_way_reversed
 # 1N-2C-3C: "Minor transfer, 6+ ♦"; Brill's MinorTransfer; call grid,
 # 2026-12-02). 2NT stays natural there, as GIB plays it.
 after 1N (2C) when vs_2c, mtp, style is two_nt_three_c
-  3C  "Transfer to diamonds: six or more diamonds"  alert
+  3C  "transfer to diamonds, six or more diamonds"  alert
       shows D>=6, C<=3, H<=3, S<=3, hcp>=t_transfer_5_hcp_min
       sets  forcing=round, ask=transfer(D)
       artificial
@@ -265,13 +265,13 @@ after 1N (2C) 3C (P) when vs_2c, mtp, style is two_s_three_c
 # without the floor: running is the point (the major transfers' rule over
 # the double too). Four-way has no answers written here and stays off.
 after 1N (X) when mt_x, vs_double, mtp, style is relay
-  2S  "Relay to 3♣: a weak hand with a long minor"  alert
+  2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
       sets forcing=round, ask=relay
       artificial
       priority 1
 after 1N (X) when mt_x, vs_double, mtp, style is two_nt_three_c
-  3C  "Transfer to diamonds: six or more diamonds"  alert
+  3C  "transfer to diamonds, six or more diamonds"  alert
       shows D>=6, C<=3, H<=3, S<=3
       sets  forcing=round, ask=transfer(D)
       artificial

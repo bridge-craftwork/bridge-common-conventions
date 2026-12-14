@@ -34,7 +34,7 @@ module jump-raises "Weak and mixed jump raises of a major"
   param  t_mixed_raise_support_support_points_min = tuning.majors.jump_raises.second_call.mixed_raise_support.support_points_min   # 7
 
 after 1M (P) when !bergen, !reverse, !inv
-  3M  "Weak jump raise: four {M}, about 3-{t_weak_jump_raise_6_hcp_max}"
+  3M  "weak jump raise, four {M}, about 3-{t_weak_jump_raise_6_hcp_max}"
       shows M>=4, tp(M)<=t_weak_jump_raise_support_points_max, hcp<=t_weak_jump_raise_6_hcp_max, hcp>=t_weak_jump_raise_hcp_min
       when  weak
       when  M=4 | hcp<=3               # five trumps and a weak hand: 4M (responses.bid)
@@ -51,7 +51,7 @@ after 1M (P) when !bergen, !reverse, !inv
 # same either way, a shapelier one no longer adds its shortness).
 # Opposite a mixed raise (7-10, nine trumps): game from 16.
 when asked mixed_raise(M), rho.last=P, partner.last=3{M}
-  4M  "Game opposite a mixed raise: 16+"
+  4M  "game opposite a mixed raise, 16+"
       shows hcp+length_points>=16
       priority 3                       # ahead of opener's natural rebids
   P   "No game opposite a mixed raise"
@@ -59,7 +59,7 @@ when asked mixed_raise(M), rho.last=P, partner.last=3{M}
 
 # Opener after a preemptive 3M, the weak jump raise or Bergen's (bergen.bid).
 when asked preemptive_raise(M), rho.last=P, partner.last=3{M}
-  4M  "Game opposite a preemptive raise: 19+"
+  4M  "game opposite a preemptive raise, 19+"
       shows hcp+length_points>=19
       priority 3
   P   "No game opposite a preemptive raise"
