@@ -296,6 +296,16 @@ Rick, 2026-12-14 ("yes to all"), on the follow-ups of ruling 5 above (pack #264)
 - **The balancing seat** after the same completions: five cards at 10+ total points at the two level, six at the three (GIB: "2S 4+ S, 10-20 total points"). Tuning `competitive.vs_1nt.completed_transfer_balancing.points_min`.
 - Not written: jump cues over the transfer or Stayman (GIB's "25+ HCP forcing to 3N": no usable meaning) and the five-level calls over it; both stay on the gap list. A 2NT over the completed transfer ("20+ HCP, stop") is not written either.
 Tests in `vs-1nt.test`.
+
+## A strong balanced hand passes and waits (Rick, 2026-12-14)
+
+Rick, 2026-12-14: responder's transfer or Stayman is forcing, so a strong hand (19+, the natural 2NT's floor, which he accepted) normally passes and waits. If responder then passes or signs off, the balancing seat shows the strength; if he invites or forces to game, stay out (no hope of a contract, and a call gives them a roadmap).
+- **No direct 2NT** over 2C/2D/2H (the 2NT of the 2026-12-13 batch is gone). No narrow case is kept: with 19+ opposite a 15-17 notrump the opponents cannot hold the values to invite or force, so the wait costs nothing, and the balancing seat has both calls below.
+- **Balancing seat after the weak completion or Stayman answer** (1N P 2D P 2H P P, 1N P 2H P 2S P P, 1N P 2C P 2D/2H/2S P P): 2NT natural, balanced, 19+, the suit they showed stopped, ahead of the double (priority 2 over 1). **The double stays takeout** (3+ in each other suit, 2- in theirs, 14+ total points, ruling 4 above): it is also the call of a strong unbalanced hand and of a strong balanced one without a stopper; a strong double shows itself by bidding again. No separate "strong" double.
+- **After their invitation or game call** (1N P 2D P 2H P 2N/3H/3N/4H and the Stayman and spade-transfer analogues) a balanced 19+ hand passes, by a rule ahead of the general penalty doubles (`vs-1nt.bid`, "stay out"). Without it the generic penalty doubles fired (X of 3NT, of 4M). **Observation:** 19+ opposite 15-17 leaves responder under 5 HCP, so an inviting or forcing responder cannot exist on a real deal; these auctions come from the engine's own bidding on inconsistent deals and the rule only keeps the strong hand quiet. The `.test` cases use the 20-HCP hand.
+
+**Measured** (2026-12-14, 797 deals, `rbb select` from the 10M index, all rotations: north 15-17 balanced, south a transfer or Stayman hand, east balanced 19+ in the direct seat; BBA's auctions on 21GF-DEFAULT both sides as the reference; base `origin/bottom-review` aed3a13, variant this branch, `--rules-at`; `errors_diff.py`, p default). Only 5 boards changed (the sample is all the index holds). **Verdict: the acting side's contract errors +16.1 IMPs (+3.2/bd), halves +16.1 / +0.0, differ: not settled**; p = 1 +19, distance from par +1. The changes are first calls at the balancing seat (2N for 3C/3D/3S) and the 2N of the 2026-12-13 batch becoming a pass or a later call. Too few boards to say more; the rulings stand on Rick's judgment, not on this measure.
+
 ## Sources
 
 - Rick, 2026-12-13: a weak 1NT is a range whose top is 14 or less (the Suction design, pack #242, answer 4). Our own reading of "weak" from their announced range, not a card integer.
