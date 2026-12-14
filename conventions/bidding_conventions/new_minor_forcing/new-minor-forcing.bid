@@ -16,6 +16,7 @@ module new-minor-forcing "New Minor Forcing"
   param  twoway = bidding_conventions/two_way_nmf default false
   param  xyz = bidding_conventions/xyz default false
   param  mr0 = bidding_conventions/new_minor_forcing:after_minor_rebid default false
+  param  t_nt_rebid_floor = tuning.rebids.opener.rebid.band.hcp_min   # 12: opener's minimum 1NT rebid as responder's cuts read it
   param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid   # false; brill true: Brill plays 1C-1S-2C-2D natural (/explain)
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_maximum_invites_hcp_min = tuning.rebids.new_minor_forcing.later.maximum_invites.hcp_min   # 14
@@ -73,16 +74,20 @@ when asked nmf
 
 # Responder places the contract: with a fit, invite (3M) or bid game (4M);
 # without one, 2NT invites and 3NT is game.
+# Responder's cuts read opener's minimum 1NT at the nominal floor for the
+# call (12), never below his honest one: the 1NT rebid now reads from the
+# card's opening floor, 11-14 (rebids.bid, Rick 2026-12-14, option c), as
+# responder-rebids.bid's cuts do.
 when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
-  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H) | partner.H>=3   # with opener's three, 3H invites: slam hands bid 4H (or keycard); six and slam interest: 3H below
-  3H  "Invitational, heart fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S) | partner.S>=3   # with opener's three, 3S invites: slam hands bid 4S (or keycard); six and slam interest: 3S below
-  3S  "Invitational, spade fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
-  3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
-  2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
+  4H  "Game in the heart fit"              shows strength(points, hcp, t_nt_rebid_floor)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H) | partner.H>=3   # with opener's three, 3H invites: slam hands bid 4H (or keycard); six and slam interest: 3H below
+  3H  "Invitational, heart fit"            shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
+  4S  "Game in the spade fit"              shows strength(points, hcp, t_nt_rebid_floor)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S) | partner.S>=3   # with opener's three, 3S invites: slam hands bid 4S (or keycard); six and slam interest: 3S below
+  3S  "Invitational, spade fit"            shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
+  3N  "Game, no fit"                       shows strength(points, hcp, t_nt_rebid_floor)>=game, H+partner.H.min<=7, S+partner.S.min<=7
+  2N  "Invitational, no fit"               shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N
-  P   "no game, opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
+  P   "no game, opener is minimum"         shows strength(points, hcp, t_nt_rebid_floor)<=invite   when partner.last=2N
 
 # After opener's 2D (a minimum, no fit): two of responder's major is
 # invitational with six (Rick, 2026-12-14: weak hands with six sign off
