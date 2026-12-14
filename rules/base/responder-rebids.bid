@@ -170,6 +170,11 @@ after 1C (P) 1D (P) 2D (P) when !tw(C)
 # is natural and not covered. Cards without fourth suit forcing keep 3NT.
 define fourth_suit_covered(a, b, c) = ((a is C | b is C | c is C | stop(C)), (a is D | b is D | c is D | stop(D)), (a is H | b is H | c is H | stop(H)), (a is S | b is S | c is S | stop(S))) | (a is C, b is D, c is H)
 
+# Slam interest opposite a reverse: the count, and 31 HCP on his floor. The
+# reverse's 17 points include its length, so with a six-card suit the count
+# alone (29) takes a 12-count (strong-one-level-path.md, test line 14).
+define reverse_slam(t) = relay_interest(t), hcp + partner.hcp.min >= 31
+
 # ── Opener bid a new suit at the one level (not forcing) ─────────────
 # The fourth suit at the one level stays natural whatever the card says
 # about fourth suit forcing: 1♠ here is a real suit (rebids.bid answers it).
@@ -187,11 +192,19 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
       when  !xyz | y is H | y is S         # XYZ: weak diamonds go through 2C
   3y  "Invitational: 6+ {y}, {t_invitational_total_points_min}-12"        shows y>=6, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(y)
       when  !xyz                           # XYZ: invitations start with 2C
+  # The invitational jump preference to opener's minor (design
+  # strong-one-level-path.md 3.4): 4+ with a singleton or 5+ in the suit,
+  # opposite opener's one-level new suit. It stands ahead of the 2NT
+  # invitation, which z<=3 lets a singleton in opener's second suit take.
+  3x  "invitational jump preference, 4+ {x}, {t_invitational_total_points_min}-12"  shows x>=4, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=1 | x>=5, z<=3   sets ask=invite(x)
+      when  !xyz, x is C | x is D          # XYZ: 3C and 3D belong to its relays
+      priority 1
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !xyz                           # XYZ: 2NT relays to 3C
       when  y<=5 | y is C | y is D                          # six of a major: 3y below (BIDDING-MODEL 3.12)
   3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game, z<=3
       when  y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on
+      when  !fsf_on | !slam_possible_nt      # 15+ with slam possible opposite his top: the fourth suit first (relay-continuations.bid)
   # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
   # game values and no fourth suit forcing, game in it.
   4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, hcp, min_open)>=game
@@ -243,8 +256,16 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   # six-card major had no rule there and passed the force (passed-force
   # scan of the 100k random deals, 2026-12-08: 6 boards).
   4y  "Game: 6+ {y}, 11+ opposite the reverse"   shows y>=6, points>=t_invitational_total_points_min
+      when  we.forcing = round, y is H | y is S, !reverse_slam(y)
+      priority 1                         # ahead of the fourth suit: the six-card major is placed (strong-one-level-path.md 3.1)
+  # Slam interest opposite the reverse (design strong-one-level-path.md
+  # 3.1): the six-card major is named below game, a good suit, and sets
+  # the trump suit; the reverse is forcing, so there is no relay to wait
+  # for. 4y above is the minimum.
+  3y  "game forcing, slam interest, 6+ good {y}"   shows y>=6, quality(y)>=good, reverse_slam(y)
       when  we.forcing = round, y is H | y is S
-      priority -1
+      sets  trump=y, forcing=game
+      priority 2
   # After a reverse (17+, forcing) 2NT is the forced minimum, not an
   # invitation, and 11-12 opposite 17+ is game (2026-10-09: the forced
   # 2NT read as 11-12).
@@ -252,6 +273,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
       when  !(we.forcing = round), y<=5 | y is C | y is D
   3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
       when  y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on
+      when  !fsf_on | !slam_possible_nt | we.forcing = round      # as after 1x-1y-1z; not after a reverse, whose top is 21 and makes every game hand a slam possibility
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
       when  we.forcing = round, y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on | (points<=12, partner.hcp.min<=15)   # FSF needs 13, or 10 opposite 16+
   2N  "Minimum, no fit"     shows points<=t_invitational_total_points_min-1
@@ -262,6 +284,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
 # a nine-card heart fit; BBA plays 4H).
 after 1M (P) 1y (P) 2z (P) when z is not M, z is not y
   4M  "Game in opener's major: 3+ {M}, 13+ support points"  shows M>=3, strength(tp(M), hcp, min_open)>=game
+      when  !fit_slam_room(M)              # slam interest: the fourth suit, then the raise below game (relay-continuations.bid)
       sets  trump=M
       priority 1
 

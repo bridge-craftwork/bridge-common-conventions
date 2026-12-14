@@ -72,6 +72,19 @@ denial is a disjunction the knowledge does not narrow (design item K).
 Measurement and sources: responder-rebids.notes.md, "3NT needs a
 fourth-suit stopper".
 
+## After the relay: slow calls, the opener's major raise (2026-12-13)
+
+`when answered fsf` is now the minimum branch. Slam interest goes the slow
+way (`rules/slam/relay-continuations.bid`): 3y with six or more of
+responder's suit (4y "Game: 6+" and "Game in the y fit" gain
+`!relay_interest(y) | !under_game(y)`), 3m on a known minor fit, 4NT/6NT
+after opener's notrump answer. New here: 4x, game in opener's own major
+raised with three cards (`we.fit(x).min>=8`, `!fit_slam_values(x)`), ahead
+of 3NT: 1H-1S-2D-3C-3H-3NT used to drop a known 5-3 heart fit. 3NT after
+1x-1y-1z and 1x-1y-2z gains `!slam_possible_nt` in responder-rebids.bid, so
+balanced 15+ hands ask first (measured in relay-continuations.notes.md:
+S-SOL-BAL +71.9, halves differ; S-FSF -28.8, halves differ).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -81,3 +94,4 @@ fourth-suit stopper".
   21GF-GIB).
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
 - P2, P3 (2026-12-13): responder-rebids.notes.md, "3NT needs a fourth-suit stopper".
+- **After the relay (2026-12-13):** `docs/strong-one-level-path.md`, `rules/slam/relay-continuations.notes.md` (Cohen, "1-level Wrap-up (Part 1)"; ACBL, "Fourth-suit Forcing"; Bridge World Standard; principle of fast arrival).

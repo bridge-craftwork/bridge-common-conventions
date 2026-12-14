@@ -272,6 +272,18 @@ define grand_odds(t) = maybe we.keycards(t) = 5, we.keycards_high(t) >= 50, hcp 
 # Slam interest: the count on partner's floor, 31 (29 for the long hand).
 define slam_interest(x) = slam_count_interest(x)
 
+# The gate of the calls after a game-forcing relay (relay-continuations.bid)
+# and of the reverse's 3y (responder-rebids.bid): one name, so that the
+# measurement's other arm (`we.worth_try`) changes one line.
+define relay_interest(x) = slam_interest(x)
+
+# Slam in notrump by HCP: possible opposite partner's top (the balanced
+# responder's 4NT quantitative after a game-forcing relay,
+# relay-continuations.bid), certain on his floor (6NT; the count of
+# over-3nt.bid).
+define slam_possible_nt = hcp + partner.hcp.max >= 33
+define slam_sure_nt = hcp + partner.hcp.min >= 33
+
 when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.systems_on
   cheapest(S)  "agrees ♠, slam interest"
       shows we.fit(S).min >= 8, slam_interest(S)
