@@ -33,21 +33,12 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 #   ♦: 5♥ and 5♠ (two) pass 5♦: two keycards of mine at least.
 #   ♣: 5♥ and 5♠ (two) pass 5♣, and so does the second step (1430: 5♦,
 #      "0 or 3"; 0314: 5♦, "1 or 4"): that one too must leave four.
-#   ♥: 5♠ (two and the queen) passes 5♥ too: two keycards of mine, or
-#      the 30 HCP on our floor (2026-12-14: with one keycard the answer
-#      leaves three, two missing, and the asker cannot stop).
-#   ♠: no test, every answer leaves five of it.
+#   The majors: no test (a hearts test measured as noise,
+#   rkcb-1430.notes.md).
 define kc_floor30 = hcp + partner.hcp.min >= 30
 define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
 define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
-define kc_safe(t) = t is S | (t is H, keycards(H) >= 2 | kc_floor30) | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
-
-# The fit the ask needs, spades (2026-12-14): after partner's own 4S (his
-# sign-off, a game raise on four) an ask with no eight-card fit between us
-# is a slam try nobody has agreed. Ask then only with seven spades myself
-# or eight shown. Hearts are left alone: the same gate lost on 4H
-# sign-offs (rkcb-1430.notes.md, "Keycard hygiene").
-define kc_fit(t) = t is not S | !partner.last = 4S | t>=7 | we.fit(t).min >= 8
+define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -122,7 +113,6 @@ after 1x (P) 1M (P) 4M (P) when rkcb, we.trump is suit, !asked, !minor_given_way
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  kc_fit(trump)   # an eight-card fit shown, or seven of mine (2026-12-14)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       sets  ask=keycards(trump)
@@ -139,7 +129,6 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   # passed with 33 between us where BBA asked and made slam (vsbba).
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  kc_fit(trump)   # an eight-card fit shown, or seven of mine (2026-12-14)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       sets  ask=keycards(trump)
@@ -154,7 +143,6 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  kc_fit(trump)   # an eight-card fit shown, or seven of mine (2026-12-14)
       when  slam_values  # 33 on partner's floor, or 18 of my own
       sets  ask=keycards(trump)
       artificial
@@ -174,7 +162,6 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontest
       artificial
       priority 1
   4N  "Keycard ask in ♥"
-      when  kc_safe(H)   # 5♠ would pass five of hearts (2026-12-14)
       when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
@@ -193,7 +180,6 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
       artificial
       priority -1
   4N  "Keycard ask in ♥"
-      when  kc_safe(H)   # 5♠ would pass five of hearts (2026-12-14)
       when  kc_open(H), !shown_fit(S), !shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
@@ -280,7 +266,6 @@ when rkcb, minor_given_way, !asked
       artificial
       priority 1
   4N  "Keycard ask in ♥"
-      when  kc_safe(H)   # 5♠ would pass five of hearts (2026-12-14)
       when  major_over_minor(H), !major_over_minor(S), fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
@@ -300,7 +285,6 @@ when rkcb, minor_given_way, !asked
 when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trump)
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  kc_fit(trump)   # an eight-card fit shown, or seven of mine (2026-12-14)
       when  all_covered
       sets  ask=keycards(trump)
       artificial
@@ -320,7 +304,6 @@ when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trum
 when rkcb, we.trump is suit, answered control(t), partner.last = 4{trump}, !nt_opener_limited, !kb_asks(trump)
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  kc_fit(trump)   # an eight-card fit shown, or seven of mine (2026-12-14)
       when  all_covered_by_us
       sets  ask=keycards(trump)
       artificial
