@@ -198,6 +198,9 @@ the transfer outranking the weak escape. BBA keeps 2S (clubs) and 3C
 (diamonds) there: 9 random / 119 corpus boards, -22 / -294 IMPs on our
 contract errors with us passing. By default the double ends the transfers.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14: the minor-suit structure over 1NT follows GIB's tree on the GIB card only: 2S Minor Stayman, 2NT a transfer to clubs, 3C a transfer to diamonds (GIB: `1N-P` 2N "Minor transfer -- 6+ C", 2S "Minor Stayman -- 4+ C; 4+ D; 10+ total points"). That is the existing `style = two_nt_three_c` with `bidding_conventions/minor_suit_stayman` on; no new rule. The default card keeps `two_s_three_c`. The GIB card's setting is in `cards/json/21GF-GIB.json` (rusty-bidding-bot).
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick

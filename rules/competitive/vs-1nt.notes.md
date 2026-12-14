@@ -288,6 +288,14 @@ handful of one-board changes from the advances guard (`3N P 4C`, `1S 3C P`,
 5. Not written, on the GIB gap-scan queue for later: 2NT and jump cues, the
    five level, natural overcalls after the completed transfer.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14 ("yes to all"), on the follow-ups of ruling 5 above (pack #264):
+- **2NT over their transfer or Stayman:** natural, balanced, 19+ HCP, their transfer's anchor suit (clubs over Stayman) stopped. GIB's tree says "Invitational to 3NT game, 24 HCP, stop in H", which a defender cannot hold behind a 15-17 notrump and a pass from partner; 19 is our own floor for a strong balanced hand, to confirm. Tuning `competitive.vs_1nt.transfer_2nt.hcp_min`.
+- **Natural overcalls once the transfer is completed or Stayman answered** (1N P 2D P 2H: 2S five cards, 3C/3D six, 3m/3S seven-card preempts; 1N P 2H P 2S: 3C/3D/3H; 1N P 2C P 2D/2H/2S: the suits above): the natural defence's values (12+ total points at the two level, 14+ HCP with six at the three level).
+- **The balancing seat** after the same completions: five cards at 10+ total points at the two level, six at the three (GIB: "2S 4+ S, 10-20 total points"). Tuning `competitive.vs_1nt.completed_transfer_balancing.points_min`.
+- Not written: jump cues over the transfer or Stayman (GIB's "25+ HCP forcing to 3N": no usable meaning) and the five-level calls over it; both stay on the gap list. A 2NT over the completed transfer ("20+ HCP, stop") is not written either.
+Tests in `vs-1nt.test`.
 ## Sources
 
 - Rick, 2026-12-13: a weak 1NT is a range whose top is 14 or less (the Suction design, pack #242, answer 4). Our own reading of "weak" from their announced range, not a card integer.

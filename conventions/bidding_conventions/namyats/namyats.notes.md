@@ -34,6 +34,9 @@
   openings with a solid seven-card suit and 12-15 HCP. Which does Rick
   want?
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14: keep Namyats. GIB's tree shows 4C/4D as natural preempts, so the scan lists a "different kind" at every opening position (171,633 PBS boards); the GIB card plays Namyats (`Namyats = 1` in 21GF-GIB.bbsa), so it is a system choice, not a gap.
 ## Sources
 
 - Bridge Bum, "Namyats", https://www.bridgebum.com/namyats.php: the
