@@ -773,9 +773,9 @@ after 1S (P) 2H (P)
   # slam interest, the raise below game shows extra values and is the
   # slam try (responder's mirror: responder-rebids.bid). Support points:
   # opener is the short-trump hand (Rick 2026-12-12). The cut is the
-  # primitive `minimum(tp(H))`: the bottom third of the likely range his
-  # calls have shown, 14 or less for a 1S opener (Rick 2026-12-14; it
-  # replaced a tuning value of 16).
+  # primitive `minimum(tp(H))`: the bottom 40% of the likely range his
+  # calls have shown, 15 or less for a 1S opener (Rick 2026-12-14; it
+  # replaced a tuning value of 16, call for call).
   3H  "raise, 3+ hearts, slam interest"   shows H>=3, !minimum(tp(H))
       when  we.gf
       sets  trump=H
