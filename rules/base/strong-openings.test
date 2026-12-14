@@ -117,10 +117,11 @@ S A4.AKQJ5.AKJ3.K2      | 2C P 2D P 2H P 2NT P       | 3D   | a second suit
 card    Basic-Bridge
 dealer  S
 vul     None
-N 852.AJ93.94.K852          | 2C 2H   | X      | four good hearts and 8: penalty
+N 852.73.9542.J864          | 2C 2H   | X      | a bust: double (Rick 2026-12-14)
+N 852.AJ93.94.K852          | 2C 2H   | 2NT    | 8 balanced with a heart stopper: positive, not a penalty double now
 N KQJ84.73.Q52.J64          | 2C 2H   | 2S     | a good five spades and 9: positive
 N K52.Q73.QJ94.J64          | 2C 2H   | 2NT    | balanced 9 with a heart stopper: positive
-N 852.73.9542.J864          | 2C 2H   | P      | a bust: waiting pass
+N 852.73.9542.AJ64          | 2C 2H   | P      | 5 HCP, no positive: the waiting pass (game forcing)
 S AKQJ84.AK3.AQ5.4          | 2C 2H P P | 2S   | opener rebids his suit
 S AKQ4.3.AKQ5.KQ94          | 2C 3H P P | X    | 25, short hearts, no five-card suit: the cooperative double
 N 852.KJ94.Q54.J64          | 2C 3H P P X P | P | four hearts: pass for penalty
@@ -175,6 +176,22 @@ N 8632.J54.973.T62      | 2C P 2D P 3C P            | 3D     | 2C-2D-3C is game 
 N K632.J54.Q973.T6      | 2C P 2D P 3C P            | 3NT    | game forcing: 3NT, not a pass
 N J632.QJ954.97.T6     | 2C P 2H P 3H P            | !P     | a positive response is game forcing: responder does not pass opener's 3H
 S AKQ642.K8.AKJ9.6      | 2C P 2D P 2H P 2S P       | !P     | the second call over opener's suit is game forcing: opener goes on
+
+# ── 2C (overcall): double = bust, pass = waiting, GF (Rick 2026-12-14)
+card    21GF-GIB
+dealer  S
+vul     None
+# Opener over the bust double: game in hand, a bid to play, 2NT, the cue.
+S AKQJ84.A.AQ53.AK          | 2C 2H X P | 4S     | game in hand: six spades, three losers
+S AKQ.KQ7.AKJ4.Q76          | 2C 2H X P | 3NT    | balanced 24, a heart stopper: game in hand
+S AKQ.KQ7.AKJ4.876          | 2C 2H X P | 2NT    | balanced 22, a heart stopper: 2NT to play
+S AKQ.43.AKJ4.KQ76          | 2C 2H X P | 3H     | balanced, no heart stopper: the cue asks for one
+S KQJ74.4.AKQ5.K76          | 2C 2H X P | 2S     | a bid to play: five spades, passable
+N K52.K73.9542.J86          | 2C 2H X P 3H P | 3NT | the cue asked: a heart stopper, 3NT
+S AKQ.43.AKJ4.KQ76          | 2C 2H P P | 3H     | over the waiting pass too: the cue asks for a stopper
+N K52.K73.9542.J86          | 2C 2H P P 3H P | 3NT | a heart stopper: 3NT
+S AKQ.KQ7.AKJ4.Q76          | 2C 3H X P | 3NT    | the same over a three-level overcall: game in hand
+N 852.73.9542.J864          | 2C 3H     | X      | a bust over 3H: double
 
 # ── A natural Precision 2C is not the strong 2C (the strong-2C response blocks stay off)
 card    Precision
