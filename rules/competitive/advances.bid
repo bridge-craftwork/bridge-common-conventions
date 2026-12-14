@@ -195,6 +195,51 @@ after (1x) 1y (1z) | (1x) P (P) 1y (1z)
       when  x is not H, y is not H, z is not H
   P   "Not enough to advance"  priority -10
 
+# The strong raises of a balancing overcall once RHO has acted (Brill
+# round robin 2026-12, board 5: 1D P P 1H X and 1D P P 1H 1S, 13 HCP
+# and three hearts, bid the Law's compete 2H, announced "0-11"; nothing
+# raised a reopening with 12+). The weak raises above stand; this is the
+# balancing seat's own ladder from `after (1x) P (P) 1y (P)`: the raise
+# 12-13 here (11-13 uncontested; the raise above keeps the 11), the cue
+# bid of their suit from 14. The overcaller answers the cue by the
+# `asked cue_raise` rules below. Standard practice, not yet cited
+# (advances.notes.md, Sources).
+after (1x) P (P) 1y (X) | (1x) P (P) 1y (1z)
+  2{y} "raise, {t_band_12_points_min}-13 total points, three-card support"
+      shows y>=3, hcp+length_points>=t_band_12_points_min, hcp+length_points<=t_cue_bid_limit_points_min-1
+  2{x} "cue bid, limit raise or better in {y}"
+      alert  artificial
+      shows  y>=3, hcp+length_points>=t_cue_bid_limit_points_min
+      sets   forcing=round, ask=cue_raise(y)
+
+# Advancing a balancing two-level overcall (rr-2026-12, board 5: 1S P P
+# 2H P, 13 HCP with three hearts passed by the catch-all). The overcall
+# is lighter than the direct one (10-15 total points on the card), so
+# advancer reads his strength against that floor: `strength` does, from
+# the overcall's shown range. Raise to three with the invitation, to
+# game with the game band; 3NT with their suit stopped and no fit. The
+# cue bid is not written (the raise to three or four says the same
+# without the extra level). Only a simple two-level overcall, as below.
+# Standard practice, not yet cited (advances.notes.md, Sources).
+after (1x) P (P) 2y (P) | (1x) P (P) 2y (X) when y is not x, x is S | (x is H, y is not S) | (x is D, y is C)
+  4{y} "game, three-card support or better"
+      shows y>=3, strength(hcp+length_points, points)>=game
+      when  y is H | y is S
+  3{y} "invitation, three-card support or better"
+      shows y>=3, strength(hcp+length_points, points)=invite
+      when  y is H | y is S
+  3{y} "raise, three-card support, a minor, invitation or better"
+      shows y>=3, strength(hcp+length_points, points)>=invite
+      when  y is C | y is D
+  3N  "game, balanced, a stopper in {x}"
+      shows balanced, strength(hcp+length_points, points)>=game
+      when  stop(x), y<=2
+# The overcaller after the invitation: game with the top of the range.
+after (1x) P (P) 2y (P) 3y (P) | (1x) P (P) 2y (X) 3y (P) when y is not x, y is H | y is S
+  4{y} "accepts, game in {y}"
+      shows strength(hcp+length_points, points)>=game
+  P   "Declines"                                 priority -5
+
 # The mixed raise holds over RHO's double or one-level bid too (BBA's
 # `Mixed raise` switch plays it there and only there: advances.notes.md,
 # "Mixed raise"). Over RHO's 1NT too (Brill gaps F3, 2026-11-25 MP b2:

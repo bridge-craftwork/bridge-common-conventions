@@ -908,6 +908,29 @@ Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5 and
 standard practice for support cue bids and redoubles, not yet cited to a
 text.
 
+## Doubled cue: opener's natural bids and the two-level cue (round robin leftovers, 2026-12-14)
+
+Follows "The cue raise yields to a five-card major; the doubled cue"
+above; its "Not done" list is what this section does.
+
+- **Opener's natural bids over the doubled cue** (`1x (1y) 2y (X)`, priority
+  1, sharing the redouble's 14+): a five-card second suit at the cheapest
+  level (up to three hearts), a rebid of a six-card suit, and in a minor
+  3NT with their suit stopped. The cue bidder holds 11+ and the bid
+  shows 14+, so he bids the game (the calls after the redouble). The pass
+  keeps "minimum, nothing extra".
+- **The two-level cue** (`1x (2y) 3y (X)`) mirrors the one-level
+  structure: redouble / pass / 3NT, the cue bidder's game after the pass,
+  the redouble and the natural bid. Second suits and rebids exist only
+  where the level stays below four.
+- A test hand with four hearts and five clubs under "1H" ("15 HCP, five
+  hearts: accepts") became a real five-card heart opener: the five-card
+  club suit is now a second suit worth naming.
+
+Sources: standard practice for doubled support cue bids (opener names a
+second suit or rebids with extras, redoubles to accept); not yet cited
+to a text.
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,

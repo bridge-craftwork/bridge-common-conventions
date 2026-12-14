@@ -653,6 +653,33 @@ the two fixes above came from reading that run. The sequences are rare:
 nine changed boards in 2,000 is a small sample, so read the sign, not
 the size.
 
+## The balancing seat over their call, and a balancing two-level overcall (rr-2026-12 leftovers, 2026-12-14)
+
+Thorvald's round robin, board 5 (East, 13 HCP, KQJ2.A72.6542.QJ).
+
+- **`1D P P 1H X` and `1D P P 1H 1S`**: no rule raised a reopening with
+  12+, so the Law's compete (total-tricks.bid) bid 2H, announced "0-11".
+  Now `after (1x) P (P) 1y (X) | (1x) P (P) 1y (1z)`: 2y shows 12-13 with
+  three trumps (the uncontested balancing raise is 11-13; the weak raise
+  there keeps its 11), the cue bid of their suit from 14
+  (`t_cue_bid_limit_points_min`), answered by the existing `asked
+  cue_raise` rules. No floor or range moved.
+- **`1S P P 2H P`**: the catch-all pass ("Not enough to advance", read
+  0-10) was all there was. Now, for a simple two-level balancing overcall
+  (over a pass or a double): 4M on the game band, 3M on the invite band,
+  3m with either in a minor, 3NT balanced with their suit stopped; bands
+  by `strength(hcp+length_points, points)`, against the overcall's shown
+  10-15. The overcaller accepts the invitation with the game band.
+  No cue bid (the raise to three or four says the same) and no 2NT
+  invitation (its answer is unwritten).
+- Not done: the direct seat's 12+ raise over their double (the
+  redouble/cue question), the overcaller's rebid after the balancing
+  raise over their double.
+
+Sources: standard practice for the balancing seat (the advancer
+discounts the borrowed king, `after (1x) P (P) 1y (P)` above), not yet
+cited; the real hands are in advances.test.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,

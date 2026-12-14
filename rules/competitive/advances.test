@@ -234,3 +234,20 @@ S KQT972.3.K5.AJ54       | 1C 1S P 1N P                   | 3S | six spades, the
 S AKT97.32.Q54.KJ4       | 1C 1S P 1N P                   | P  | 14 total points: pass
 N AKT97.32.Q54.K42       | 1C P P 1S P 2S P               | P  | balancing raise 11-13, 10 HCP: no game
 N AKT97.32.KQ5.A54       | 1C P P 1S P 2S P               | 4S | balancing raise, 17 total points: game
+
+# Round robin 2026-12, board 5 (Brill): the strong raises of a balancing
+# overcall once RHO has acted, and advancing a balancing two-level one.
+card    Basic-Bridge
+dealer  N
+vul     NS
+# seat hand                 | auction            | expect | why
+E  KQJ2.A72.6542.QJ         | 1D P P 1H X        | 2H     | board 5: 13 HCP, three hearts: the 12-13 raise, not the Law's 0-11 compete
+E  KQJ2.A72.6542.QJ         | 1D P P 1H 1S       | 2H     | board 5, over their 1S: the same raise
+E  AQJ2.K72.Q542.QJ         | 1D P P 1H X        | 2D     | 14 HCP, three hearts: the cue bid of their suit
+E  AQJ2.K72.Q542.QJ         | 1D P P 1H 1S       | 2D     | the cue over their 1S too
+W  5.AQJ72.K54.A642         | 1D P P 1H X 2D P   | 4H     | partner's cue: the overcaller bids game with 16 total points
+E  KQJ2.A72.6542.QJ         | 1S P P 2H P        | 3H     | board 5: 13 HCP, three hearts, partner balanced: the invitation
+E  AQJ2.K72.Q542.QJ         | 1S P P 2H P        | 4H     | 14 HCP, three hearts: game
+E  KQJ2.A72.6542.QJ         | 1S P P 2H X        | 3H     | over their double too
+W  5.AKJ72.K54.A642         | 1S P P 2H P 3H P   | 4H     | the balancer with the top of his range accepts
+W  5.KJ972.Q54.K642         | 1S P P 2H P 3H P   | P      | a minimum declines

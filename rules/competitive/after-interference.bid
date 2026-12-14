@@ -925,17 +925,62 @@ after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their
 # asks partner to bid again, redouble accepts. Opener's pass is not a
 # sign-off: the cue bidder never passes it (below, and base.bid's
 # `passes_out_artificial` for every other catch-all).
-after 1x (1y) 2y (X) when y is not x
+after 1x (1y) 2y (X) | 1x (2y) 3y (X) when y is not x
   XX  "redouble, accepts, {t_band_support_points_min}+ total points"
       shows hcp+length_points>=t_band_support_points_min
   P   "minimum, nothing extra"
       shows hcp+length_points<=t_band_support_points_min-1
       priority -2
+  # Opener's natural bids (round robin 2026-12 leftovers): the same
+  # {t_band_support_points_min}+ as the redouble, naming what he has: a five-card
+  # second suit, a six-card rebid, or in a minor 3NT with their suit
+  # stopped. At the two-level cue only 3NT and what stays below four
+  # exist. The cue bidder, who holds 11+, then bids the game (below).
+  # Standard practice, not yet cited (after-interference.notes.md).
+  cheapest(S) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows S>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not S, y is not S, cheapest_rank(S)<=18
+      priority 1
+  cheapest(H) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows H>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not H, y is not H, cheapest_rank(H)<=18
+      priority 1
+  cheapest(D) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows D>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not D, y is not D, cheapest_rank(D)<=18
+      priority 1
+  cheapest(C) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows C>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not C, y is not C, cheapest_rank(C)<=18
+      priority 1
+  cheapest(x) "natural, rebids six or more {x}, {t_band_support_points_min}+ total points"
+      shows x>=6, hcp+length_points>=t_band_support_points_min
+      when  cheapest_rank(x)<=18
+      priority 1
+  3N  "natural, balanced, a stopper in {y}, {t_band_support_points_min}+ total points"
+      shows balanced, stop(y), hcp+length_points>=t_band_support_points_min
+      when  x is C | x is D
+      priority 1
+
+# The cue bidder after opener's natural bid over the doubled cue: he
+# showed extras on top of 11+, so game (the same calls as after the
+# redouble).
+after 1x (1y) 2y (X) 2z (P) | 1x (1y) 2y (X) 3z (P) | 1x (2y) 3y (X) 3z (P) when y is not x, z is not y
+  4{x} "game, accepted"   when  x is H | x is S
+  3N   "game, accepted, a stopper in {y}"     shows stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, accepted"
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "to play in {x}"
+       priority -5
+after 1x (1y) 2y (X) 3N (P) | 1x (2y) 3y (X) 3N (P) when y is not x
+  P   "Game reached"
 
 # The cue bidder after opener's pass of the doubled cue: the pass showed
 # a minimum, the cue 11+ with no upper limit. Never pass: game with 13+,
 # else the limit raise in the suit.
-after 1x (1y) 2y (X) P (P) when y is not x
+after 1x (1y) 2y (X) P (P) | 1x (2y) 3y (X) P (P) when y is not x
   4{x} "game, 13+"   shows strength(hcp+length_points, hcp, min_open)>=game
        when  x is H | x is S
   3N   "game, 13+ with a stopper in {y}"       shows strength(hcp+length_points, hcp, min_open)>=game, stop(y)
@@ -947,7 +992,7 @@ after 1x (1y) 2y (X) P (P) when y is not x
        shows x>=3
        priority -5
 # And after the redouble: 25+ between the hands, so game.
-after 1x (1y) 2y (X) XX (P) when y is not x
+after 1x (1y) 2y (X) XX (P) | 1x (2y) 3y (X) XX (P) when y is not x
   4{x} "game, accepted"   when  x is H | x is S
   3N   "game, accepted, a stopper in {y}"     shows stop(y)
        when  x is C | x is D
