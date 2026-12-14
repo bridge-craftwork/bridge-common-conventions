@@ -44,7 +44,7 @@ when opening
 # The strong two: about nine tricks.
   2C  "Benjamin 2♣: {t_open_2c_22_hcp_min}-{t_open_2c_hcp_max}, or a strong two"   alert
       shows hcp=t_open_2c_22_hcp_min..t_open_2c_hcp_max | (!balanced, hcp=t_open_2c_hcp_min..t_open_2c_hcp_max, losers<=4, (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | shape 5-5-x-x | shape 6-5-x-x)
-      sets  forcing=game, ask=strong_2c
+      sets  forcing=game
       artificial
       priority 1
   2D  "Benjamin 2♦: game forcing, {t_open_2d_24_hcp_min}+"   alert
