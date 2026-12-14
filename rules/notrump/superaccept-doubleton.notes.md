@@ -150,6 +150,58 @@ source I know. Retransfers after a super-accept may exist in print; I have no ci
 5. Should the retransfer also work after a plain completion when responder
    has changed his mind? (Not built.)
 
+## Rulings, 2026-12-14 (Rick, second round), and the 4-4-4-1 note
+
+- 2NT after the super-accept 1NT-2D-2S is responder's slam interest: opener
+  cue bids, cheapest first (3C, 3D, 3S; 3H with no control), responder stays
+  captain (control-bids.bid takes over) and opener makes no slam decision.
+  Over the other super-accepts 2NT is not available (opener's own call over
+  2H), so slam hands there go on with the existing machinery (4NT keycard in
+  the agreed suit). A direct 3M is unassigned; nothing needs it.
+- A 4-4-4-1 maximum completes the transfer: Rick says it is rare and needs a
+  singleton A, K or Q (a 1NT opener with a singleton king or queen is not a
+  maximum shape).
+- With two doubletons the cheaper call: Rick has not answered; default,
+  unconfirmed.
+- The earlier draft's direct-3M slam try, the opener answer rules for it and
+  the 4M-no-slam edit were removed.
+
+## Measurement (2026-12-14, rbb 0.25.0, rules = this branch)
+
+Scratch files are in the session scratchpad (`ab/`); commands: `rbb compare
+Jacoby_Super-Accept Jacoby_Transfer 1N_5M_and_6m 1N --pbs ... --rules <pack>
+--par --ns-set bidding_conventions/jacoby_transfers:super_accept_style=extended|doubleton`
+(2000 corpus boards, NS plays the variant alone), scored with
+`probes/tools/errors_diff.py base variant` (p default).
+
+- **Self A/B, extended -> doubleton, the 1NT side (2000 boards, 349
+  changed): VERDICT +56.6 IMPs of the actor's contract errors p-weighted
+  (+0.16/board), halves +32.5 / +24.2, agree.** Taken as doubled (p = 1):
+  +43 (halves +27 / +16). Distance from par +46, side IMPs +70; doubling
+  errors of the other side -34 (not the verdict). By first differing call:
+  1NT-2D-2NT -> 3C (club doubleton) +29, 2NT -> 3H (diamond doubleton) +12,
+  1NT-2H-2NT -> 3C +12, 2NT -> 3D +6; 1NT-2H-2NT -> 3S (heart doubleton)
+  -30 (36 boards) is the one group that loses and is worth a look.
+  Caveat: an early run (jump 3M reached by a slam hand, responder bid 4M
+  directly) lost -42; I fixed that rule (4M after the jump excludes slam
+  strength, `strength<slam_invite`) and re-measured on the same boards, so
+  the +56.6 is in-sample for that one fix. Read it as "no loss", not as a
+  tuned estimate.
+- **Setting off tripwire (style = extended against origin/bottom-review,
+  runout fix only): 0 boards changed**, on the four transfer scenarios (2000
+  boards) and on all scenarios `--limit 50` (17205 boards). The bug moved
+  readings, not calls, on this corpus. (An earlier variant of the fix,
+  `!asked` for any question, changed one board outside transfers,
+  Slam_After_Major_Fit 24, 1NT-2S-3C-4C-4H where responder passed opener's
+  cue bid instead of 5C; the shipped fix names transfers only.)
+- **Default-on (doubleton) against origin/bottom-review, all scenarios
+  `--limit 50`: 59 of 17205 boards changed** (27 Jacoby_Super-Accept, the
+  rest transfer scenarios); all are first differences at the super-accept:
+  2NT -> 3C 21, 2NT -> 3S/3D/3H 23, 3M -> 2NT 5, and a few responder
+  calls. Scored: -29.0 IMPs p-weighted (halves -40 / +11, differ), a
+  59-board sample dominated by the loss group above; the 2000-board A/B is
+  the verdict, this is the tripwire.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
