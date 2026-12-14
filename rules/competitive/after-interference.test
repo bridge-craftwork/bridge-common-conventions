@@ -307,3 +307,31 @@ card    21GF-DEFAULT
 S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive on every card
 S 85.KT842.Q732.85          | 1H 1S      | 3H | five hearts, 4 HCP
 N K94.AQ854.K93.72          | 1H 1S 3H P | P  | a minimum opposite four trumps and 2-8: no game
+
+# ── Brill round robin 2026-12 (Thorvald's event, boards 14 and 10) ───
+# Board 14: 1C (1S) with five hearts and a limit raise in clubs bid the
+# cue (2SX down three at 10 tables); the natural major comes first, the
+# cue stays for game values. Opener's answers to the doubled cue, and the
+# cue bidder never passes it out.
+card    Brill
+dealer  N
+vul     None
+# seat hand                 | auction            | expect | why
+S KT.T9863.Q8.AQ97          | 1C 1S              | 2H     | board 14: five hearts and 11 HCP: the free bid, not the 2S cue
+S KT.QJ863.98.AQ97          | 1C 1S              | 2H     | 12 HCP, five hearts: still the free bid
+S K7.AQ863.8.AQ974          | 1C 1S              | 2S     | 13 HCP, five hearts, four clubs: game values, the cue shows hearts later
+S K874.Q86.Q8.AQ97          | 1C 1S              | 2S     | four spades are theirs, no five-card major: the cue raise (3+ clubs, 11 HCP)
+N 865.K4.A97.KJ852          | 1C 1S 2S X         | P      | the cue doubled: a minimum passes, partner bids again
+N 865.K4.AK7.KJ852          | 1C 1S 2S X         | XX     | board 14 opener, 12 HCP and a fifth club: 14 total points, redouble
+S KT.T9863.Q8.AQ97          | 1C 1S 2S X P P    | 3C     | 11 HCP: the cue bidder takes the limit raise out of the double, never passes it
+S AK.T9863.Q8.AQ97          | 1C 1S 2S X P P    | 3N     | 14 HCP with spades stopped: game
+S KT.T9863.Q8.AQ97          | 1C 1S 2S X XX P   | 3N     | after the redouble: game, stopper in spades
+N K9.K874.Q7.AQJ85          | 1H 1S 2S X         | XX     | 15 HCP, five hearts: accepts
+S J8.QJ6.KJ74.K983          | 1H 1S 2S X P P    | 3H     | cue bidder with three hearts: limit raise
+
+# Board 10: the opener's rule over their redouble of partner's negative
+# double (1S redoubled, +2, with no rule).
+dealer  E
+S 975.76.KQJ8.AK85          | P 1D 1S X XX       | P      | board 10: nothing to add, partner decides
+S 975.KQ76.KQJ8.A8         | P 1D 1S X XX       | 2H     | four hearts for partner's double: escapes the redouble
+S 975.76.AKQJ98.85          | P 1D 1S X XX       | 2D     | six diamonds: rebids them

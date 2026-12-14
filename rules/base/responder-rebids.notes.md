@@ -1431,6 +1431,21 @@ the sign-off), the spades-first boards -3 on 2, opener's sign-off over
 50): 21 boards changed, **+37.0** (halves +6 / +31, agree), the 6NT
 calls +50 on 7 boards.
 
+## Their redouble of our negative double; the catch-all passes (Brill round robin, 2026-12-14)
+
+- `after 1x (*) X (XX) P (P)`: the negative doubler with a five-card unbid
+  major and 10 or fewer total points runs to it (board 10, 1D (1S) X (XX)
+  P (P): K6.JT842.53.QJT2 passed, 1S redoubled +2). With 11+ the rule
+  below competes as before; four cards do not run (the double promised
+  four, partner passed: no fit known).
+- The 17 catch-all `P "No further bid"` rules of this file and rebids.bid
+  now carry `when !passes_out_artificial` (base.bid): our artificial call
+  doubled and passed back is not passed out (board 14, the cue bidder's
+  own 2S doubled). See after-interference.notes.md for the whole case.
+
+Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` section 6
+(fixes 2 and 3); no outside source (standard practice).
+
 ## Sources
 
 - **Fast arrival** (2026-12-14): Grant and Rodwell, "Two Over One Game
