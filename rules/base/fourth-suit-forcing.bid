@@ -108,3 +108,45 @@ when answered fsf(x, y, z, w)
   P   "no game, invitational values"   shows points<=12
       when  !we.gf
       priority -5
+
+# ── The slow calls and slam (moved from relay-continuations.bid,
+# 2026-12-14: a convention's follow-ups outrank generic rules, Rick's
+# principle; the priority sweep found them above this module's game
+# calls). Fast arrival (Rick, 2026-12-14): 4y above is the minimum.
+#
+# The one-suiter: opener has not shown three of responder's suit. 3y is
+# the slow call, slam interest on the count (`relay_interest`,
+# slam-entry.bid).
+when answered fsf(x, y, z, w), maybe partner.y<=2
+  3y  "game forcing, slam interest, 6+ {y}"
+      shows y>=6, relay_interest(y)
+      sets  trump=y, forcing=game
+      priority 2
+
+# A minor fit with opener: a known eight-card fit (his one-level opening
+# shows three, so 4-3 is no fit), slam interest. The jump to four of the
+# minor is a splinter or Gerber here, so the fit goes through the relay.
+when answered fsf(x, y, z, w)
+  3x  "game forcing, slam interest, {x} fit"
+      shows we.fit(x).min>=8, relay_interest(x)
+      when  x is C | x is D
+      sets  trump=x, forcing=game
+      priority 1
+  3z  "game forcing, slam interest, {z} fit"
+      shows we.fit(z).min>=8, relay_interest(z)
+      when  z is C | z is D
+      sets  trump=z, forcing=game
+      priority 1
+
+# Balanced, after opener's notrump answer: 15+ opposite his top makes slam
+# possible (`slam_possible_nt`), 17+ bids the quantitative 4NT (one-nt.bid
+# answers it), 15-16 bid 3NT; 6NT when his floor is enough (2026-12-14:
+# floor 16 / 17 against none, S-SOL-BAL +60 / +70, S-FSF +127 / +184).
+when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
+  6N  "small slam, 33 HCP on opener's floor"
+      shows slam_sure_nt, balanced
+      priority 3
+  4N  "quantitative, slam possible opposite opener's top"
+      shows slam_possible_nt, !slam_sure_nt, balanced, hcp>=17
+      sets  ask=quant
+      priority 2

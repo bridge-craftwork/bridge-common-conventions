@@ -273,6 +273,32 @@ eight-card fit) is another branch's, in rkcb-1430.bid.
 Opener over the slow 3m with a notrump bid behind him now bids 3NT
 without slam values (it went to 5m): over all five sets of fourth-suit-forcing.notes.md (2026-12-14) 5D -> 3NT +174 and 5C -> 3NT -76.
 
+## Moved to the convention modules (2026-12-14)
+
+The priority sweep (rbb `probes/tools/conv_priority_sweep.py --only
+new-minor-forcing,fourth-suit-forcing`, rbb main 46d5824, corpus positions
+from all50.json) found these rules ranked above the conventions' own
+follow-ups (Rick's principle: a convention's follow-ups outrank the
+generic rules). Real conflicts:
+
+- After NMF and opener's three-card support, 3M was two calls: NMF's
+  invitation and this module's "game forcing, slam interest, fit", read
+  first (1D-1S-1NT-2C-2H-3H, 1C-1S-1NT-2D-2S-3S). The slam-interest fit 3M
+  is gone; the invitation is 3M, a slam-interest fit bids 4M (NMF's 4M,
+  no longer gated off) or keycard with the values (responses.test line
+  222 moved from 3H to 4H).
+- fit.bid's private-fit 4M (priority 1) placed the games after NMF and
+  after the fourth suit's notrump answer, over the conventions' own 4M:
+  fit.bid now stands aside there (`!answered nmf, !answered fsf`).
+
+The rest are the deliberate slow calls (3M six with slam interest, 3m
+fit, 4NT/6NT): no shared call, no overlapping hands with the minimum
+4M/3NT (gated by `relay_interest`). They moved into fourth-suit-forcing.bid
+and new-minor-forcing.bid unchanged, so the convention owns them; the
+XYZ copies stay here. Accepted (generic, a different call, a more
+specific hand): slam-entry's 6NT/7NT on the count and its "agrees, slam
+interest" raises, rkcb-1430's keycard ask with a known fit.
+
 ## Open
 
 - The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
