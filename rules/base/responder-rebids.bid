@@ -20,6 +20,7 @@ module responder-rebids "Responder's second call"
   skill  partnership_bidding/responders_rebid
   skill  bidding_conventions/fourth_suit_forcing
   param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts below read (strength(..., min_open))
+  param  t_nt_rebid_floor = tuning.rebids.opener.rebid.band.hcp_min   # 12: opener's minimum 1NT rebid as responder's cuts read it
   param  nmf = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid: 1m-1M-2m
   param  nt1718 = tuning.rebids.after_1m_1nt.two_nt_17_18     # false; brill true (as rebids.bid)
@@ -83,10 +84,17 @@ module responder-rebids "Responder's second call"
 # the weak-notrump card's 1NT, a good 14 to 17 (rebids.bid, Rick
 # 2026-11-07), 8 or less, 9-10, 11+.
 # (25 is `game_points` and `invite_points`: tuning valuation.*_points.*.)
-define nt_rebid_signoff = points + partner.hcp.min <= invite_points - 3
-define nt_rebid_invite = points + partner.hcp.min >= invite_points - 2, points + partner.hcp.min <= game_points - 1
-define nt_rebid_game = points + partner.hcp.min >= game_points
-define nt_rebid_no_game = points + partner.hcp.min <= game_points - 1
+# Opener's minimum 1NT rebid reads from the card's opening floor (11-14
+# with an 11-count 5-3-3-2; rebids.bid, Rick 2026-12-14), but responder's
+# cuts read it at the nominal minimum for the call, `t_nt_rebid_floor`
+# (12), never below his honest floor: opener with 11 is rare, and reading
+# him from 11 turned games into invitations (-110.9 IMPs on 2,000 deals,
+# rebids.notes.md). Each cut is points + max(partner.hcp.min, floor),
+# written out: >= is either sum, <= is both.
+define nt_rebid_signoff = points + partner.hcp.min <= invite_points - 3, points + t_nt_rebid_floor <= invite_points - 3
+define nt_rebid_invite = points + partner.hcp.min >= invite_points - 2 | points + t_nt_rebid_floor >= invite_points - 2, points + partner.hcp.min <= game_points - 1, points + t_nt_rebid_floor <= game_points - 1
+define nt_rebid_game = points + partner.hcp.min >= game_points | points + t_nt_rebid_floor >= game_points
+define nt_rebid_no_game = points + partner.hcp.min <= game_points - 1, points + t_nt_rebid_floor <= game_points - 1
 after 1x (P) 1y (P) 1N (P) when !tw(x)
   P   "weak, no game"                      shows nt_rebid_signoff
       priority -5
@@ -105,11 +113,11 @@ after 1M (P) 1y (P) 1N (P)
   # The raise itself agrees opener's major (five facing three): trump is
   # set (Rick, 2026-10-03: "1H-1S-1NT-3H, where the bid itself makes the
   # agreement").
-  3M  "invitational, 3 {M}"  shows M=3, strength(tp(M), hcp)>=invite, strength(tp(M), hcp)<=invite   sets trump=M, ask=invite(M)
+  3M  "invitational, 3 {M}"  shows M=3, strength(tp(M), hcp, t_nt_rebid_floor)>=invite, strength(tp(M), hcp, t_nt_rebid_floor)<=invite   sets trump=M, ask=invite(M)
   # Opener's major is five: three cards make the fit, and a major fit plays
   # better than notrump (Rick, ticket b400, 2026-10-02). Support points,
   # as the support hand counts.
-  4M  "game in opener's major, 3+ {M}"  shows M>=3, strength(tp(M), hcp)>=game
+  4M  "game in opener's major, 3+ {M}"  shows M>=3, strength(tp(M), hcp, t_nt_rebid_floor)>=game
       sets  trump=M
       priority 1
 

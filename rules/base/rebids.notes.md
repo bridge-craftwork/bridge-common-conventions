@@ -2183,6 +2183,30 @@ Below Rick's -0.1 line: held. Options: responder's game cuts read the
 1NT rebid's likely range rather than its floor; or the floor change on
 the light-opening cards only.
 
+**Second round (Rick, 2026-12-14: option a, responder's cuts must not
+lose).** responder-rebids.bid's 1NT-rebid cuts (`nt_rebid_*`, the 3M/4M
+raises) read opener at the nominal floor for the call,
+`t_nt_rebid_floor` (12), never below his honest floor: points +
+max(partner.hcp.min, 12), written out with released terms. #183's
+`minimum(tp(x))` / `maximum(tp(x))` do not fit here: they place the
+caller's own hand in its own range, not partner's. Four of the five
+responder tests pass again. Measured with rbb main 46d5824, merge base
+4b6ec07, 2,000 deals a pool:
+
+| Pool | Card | Changed | VERDICT | per changed | per board | halves |
+|---|---|---|---|---|---|---|
+| N 10-11 5-3-3-2 | 21GF-GIB | 50 | +6.5 | +0.13 | +0.003 | -1.6 / +8.1 differ |
+| N 10-11 5-3-3-2 | 21GF-DEFAULT | 49 | +12.5 | +0.26 | +0.006 | +4.4 / +8.1 agree |
+| N 11-14 bal., S 9-13 | 21GF-GIB | 120 | -27.6 | -0.23 | -0.014 | +27.8 / -55.4 differ |
+| N 11-14 bal., S 9-13 | 21GF-DEFAULT | 118 | -29.6 | -0.25 | -0.015 | +27.8 / -57.4 differ |
+
+The `3N -> 2N` loss is gone. What remains runs through `strength(...)`'s
+*likely* floor, which the engine put at 13 for the 12-14 reading and puts
+at 12 for 11-14 (a nominal 12 cannot restore a 13): new-minor-forcing.bid's
+game cuts after 1x-1S-1NT-2m-2S (`P 2S P: 4S -> 3S`, -60 on 19 boards)
+and fit.bid's `fit_game_values` (responder-rebids.test:114 still
+invites, left failing). No halves-agreeing loss.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
