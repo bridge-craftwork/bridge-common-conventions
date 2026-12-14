@@ -153,6 +153,83 @@ Minor_Game_Or_Slam 8, New_Minor_Forcing 8, Two-Way_NMF 8, ...), all at
 responder's rebid after the fourth suit or the relay and after; VERDICT
 +49.9 IMPs (+0.46/bd; halves +7.8 / +42.1, agree), distance from par +46.
 
+## Follow-up measurement (2026-12-14, Rick: go on part (d))
+
+Same binary (rbb 3ef4844), `compare --par-all`, p default, VERDICT with halves.
+Sets: S-SJS (2,000) and S-SJS2 (1,681 boards of the same `--where`, selected
+`--from pavlicek:1M@3`, the deals of S-SJS removed), S-SOL-BAL, S-FSF. Arms:
+A = e466c2d (before #260), C17 = d3ba6ed (this module as merged, Soloway floor
+17), F1 = C17 + a cap on opener's sign-off, F16 / F17 = + quantitative 4NT
+floor 16 / 17 HCP, G = F17 + pass the sign-off unless 33 HCP on opener's top,
+E = F17 + the 2y rule below (the branch), the same at floor 15
+(`--set tuning.responses.second_call.strong_jump_shift.hcp_min=15`) as C15,
+F15, E15, and D = C17 + `--set bidding_conventions/xyz=true`.
+
+**Sign-off (item 1): no effect, not kept.** "Game, no extras over the slow
+call" (`shows hcp<=shown.hcp.min+3`) changed 0 boards (F1 = C17 on all four
+sets): the ask is decided on opener's floor, which the cap does not move.
+Using the cap, passing unless `hcp + partner.hcp.max >= 33` (G) is worse: -100
+on S-SJS and -119 on S-SJS2 against F17, halves agree. The asks over a
+sign-off win more than they lose; the worst boards stay as the PR #266 listed.
+The F1 rule is not on the branch.
+
+**Quantitative 4NT floor (item 2): 17 kept** (F1 -> F16 / F17, IMPs, halves in
+brackets): S-SOL-BAL +60.0 (+26/+34) / +70.0 (+13/+57); S-FSF +127.1
+(+38/+89) / +184.1 (+51/+133); S-SJS +22.0 (+11/+11) / +13.0 (+15/-2);
+S-SJS2 +33.0 (+9/+24) / +37.0 (+13/+24). 15-16 HCP bid 3NT after the fourth
+suit and opener's notrump answer.
+
+**Soloway floor 17 against 15, each against A** (VERDICT, IMPs, per board in
+brackets; halves even/odd):
+
+| arm | S-SJS (2,000) | S-SJS2 (1,681) | pooled (3,681) |
+|---|---|---|---|
+| C17 (as merged) | -201.2 (-0.19) -120.6/-80.6 agree | -121.7 (-0.13) -100.9/-20.8 agree | -322.9 (-0.088) |
+| C15 | -158.7 (-0.15) -150.9/-7.7 agree | -286.8 (-0.31) -167.1/-119.8 agree | -445.5 (-0.121) |
+| **E17 (floor 17, 4NT 17)** | -188.2 (-0.17) -105.6/-82.6 agree | -84.7 (-0.09) -87.9/+3.2 differ | **-272.9 (-0.074)**, halves -193.5/-79.4 agree |
+| **E15 (floor 15, 4NT 17)** | -145.7 (-0.14) -135.9/-9.7 agree | -249.8 (-0.27) -154.1/-95.7 agree | **-395.5 (-0.107)**, halves -290.0/-105.4 agree |
+
+S-SOL-BAL (balanced 15-18, floor irrelevant) +142.0 (+0.99/bd; +97/+45) and
+S-FSF A -> E17 -60.5 (-0.10/bd; -153/+93, differ), A -> E15 +51.7 (+0.09/bd;
+-92/+144, differ). The two sets of the Soloway population disagree about
+which floor is better (S-SJS prefers 15 by 43, S-SJS2 prefers 17 by 165), so each
+number alone is within the noise of the set choice; pooled, floor 17 is within
+Rick's -0.1/bd line with the halves agreeing, floor 15 is not.
+
+**S-FSF -245 (item 4).** C17 vs A on S-FSF (616 boards): -244.6 = #260's -215.8
+(A -> B, 375 boards) + the follow-up's -28.8 (B -> C, 474 boards, halves
+differ). Of the -245: the two-level jump shift that no longer exists, 1D P
+2H -> 1H 159 boards -126 and 1C P 2H -> 1H 114 boards -79, plus 1C P 2D ->
+1H / 1D 43 boards -45 and the follow-up calls 2H P 2S -> 3C 10 -36, 1S P 3NT
+-> 2C 94 -32. Gains in the same table: 1S P 3NT -> 2D 49 +44 and -> 2H 37
++34 (the balanced 15+ hands asking before 3NT). S-FSF holds 12-19 responders
+with four hearts, so the 15-19 hands that used to jump are in it: it is
+#260's population, not a tripwire for the follow-up. After the 4NT floor
+(E17) S-FSF is -60.5 against A.
+
+**XYZ (item 5, arm D, `--set bidding_conventions/xyz=true`, stock card
+unchanged), D vs C17:** S-SJS -136.0 (-0.30/bd; -33/-103 agree), S-SJS2 -163.8
+(-0.47; -60.8/-103.0 agree), S-SOL-BAL +37.0 (+0.13; +5/+32 agree), S-FSF
++118.2 (+0.11; +102/+16 agree). It loses on the jump-shift population
+(1NT-rebid hands: 2C -> 2D 137 boards -11, 2C P 2D -> 3NT 41 -77) and wins on
+S-FSF's 1x-1H-1S hands (1S P 2C -> 2D 347 boards +116, 3NT -> 2D 270 +70). Not
+adopted.
+
+**Responder's weak rebid 2y (item 6, responder-rebids.bid): measured, not
+adopted.** GIB's cached tree (`.rbb-cache/gib-tree/xml/1C-1H-2D.xml`,
+`1D-1S-2H.xml`, `1H-1S-2C.xml`, `1C-1S-2H.xml`, no new fetches): "2y: 3+ y;
+6-10 total points", no six-card requirement (3+ is below the four that the
+response showed). The pack reads "Weak: 6+" (6-10 points). Written as GIB
+has it (five or more, 6-10 points; four was rejected at once, it took three
+existing tests) it changes 0 boards of S-SJS, S-SJS2, S-SOL-BAL and S-FSF, and on
+the whole corpus at `--limit 50` (17,205 boards, E vs the merged pack
+d3ba6ed) 36 boards: **-38.0 IMPs (-1.05/bd; halves -8.9 / -29.0, agree)**,
+no gains: 2NT -> 2S after a reverse (10 boards -18; the forced 2NT is
+better), pass -> 2S (9 boards -11), 2NT -> 2H (2, -10). Par decides: reverted
+(commit c417d45 and its revert on the branch), the rule stays "Weak: 6+".
+GIB differs from us here and the corpus says we are right; open for Rick
+(question 3 of the PR).
+
 ## Open
 
 - The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
@@ -162,8 +239,7 @@ responder's rebid after the fourth suit or the relay and after; VERDICT
   against A (-242 of -364 on S-SJS); C barely moves it. Only a one-call
   description (the jump shift of a balanced hand, "type (c)") or the 15-HCP
   floor (the recorded alternative) buys it back.
-- A declined quantitative 4NT costs (67 boards -71 on S-SOL-BAL); a stricter
-  gate (16-17 HCP) is untried.
+- A declined quantitative 4NT cost (67 boards -71 on S-SOL-BAL): fixed by the 17 HCP floor (above).
 
 ## Sources
 
