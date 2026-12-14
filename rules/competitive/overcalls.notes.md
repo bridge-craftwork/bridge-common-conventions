@@ -600,6 +600,9 @@ vulnerable game at 24 is?). On the same deals scored as IMPs
 IMPs either way, so 24 does not win at IMPs. The cut stays 25 at both
 scorings; it is not scoring-dependent.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14 ("yes to all" on the position-weighted GIB gap scan, rusty-bidding-bot #177): the preemptive jump overcalls past the three level were missing (GIB's tree: `1C` 4D/4H/4S "Aggressive weak jump overcall, 7+, 11- HCP", 4C/5C/5D "Preempt, 8+"; about 32,000 PBS boards reach the 1x position). Written: four of a major with eight cards and five of a minor with eight, at the weak-two range (4-10 HCP) and the three level's vulnerable quality test. **Decided, to confirm:** Rick's wording was "a 4-level jump with 7 cards"; seven cards already bid three (3C-3S above), so a seven-card four-level jump has no hand left, and the four level takes eight (GIB says 7+ with 11- HCP, a range that overlaps the three level). Four of a minor over a major is not written (five takes eight; GIB's 4m is a cue or a splinter there). Tests in `overcalls.test`; tuning `competitive.overcalls.direct.level_4_8` and `level_5_8`.
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
