@@ -448,7 +448,9 @@
 "overcalls.direct.level_3.length_min" = { value = 6, kind = "agreement", desc = "3S: Weak jump over their raise: six spades, 4-10" }
 "overcalls.direct.level_3_4.hcp_min" = { value = 4, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
 "overcalls.direct.level_3_7.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
-"overcalls.direct.level_4_8.length_min" = { value = 8, kind = "agreement", desc = "4S: Preemptive jump overcall: eight spades, 4-10 (GIB tree: 7+, 11- HCP)" }
+"overcalls.direct.level_4_7.length_min" = { value = 7, kind = "agreement", desc = "4S: Preemptive jump overcall: seven spades with a side four-card suit or more playing strength, 4-11 (GIB tree: 7+, 11- HCP)" }
+"overcalls.direct.level_4.hcp_max" = { value = 11, kind = "agreement", desc = "4S: Preemptive jump overcall: seven spades with extra shape or strength, 4-11 (GIB tree: 11- HCP)" }
+"overcalls.direct.level_4.losers_max" = { value = 5, kind = "agreement", desc = "4S: Preemptive jump overcall: the extra playing strength of a plain seven-card suit, at most this many losers" }
 "overcalls.direct.level_5_8.length_min" = { value = 8, kind = "agreement", desc = "5C: Preemptive jump overcall: eight clubs, 4-10 (GIB tree: 8+, 11- HCP)" }
 "overcalls.direct.takeout.hcp_min" = { value = 12, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
 "overcalls.direct.takeout_15.hcp_min" = { value = 15, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
