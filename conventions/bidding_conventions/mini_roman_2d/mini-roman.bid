@@ -29,6 +29,7 @@ module mini-roman "Mini-Roman 2♦"
   param  t_invitational_hcp_min = tuning.openings.mini_roman_2d.second_call.invitational.hcp_min   # 9
   param  t_open_2d_hcp_max = tuning.openings.mini_roman_2d.open_2d.hcp_max   # 15
   param  t_open_2d_hcp_min = tuning.openings.mini_roman_2d.open_2d.hcp_min   # 11
+  param  rw = bidding_conventions/mini_roman_2d:rowberg default false   # Rick's partnership slam structure (Rick 2026-12-14); off: the basic system above
 
 define three_suiter = (longest=4, shortest=1) | (longest=5, second_longest=4, shortest=0, S<=4, H<=4)
 
@@ -48,6 +49,14 @@ after 2D (P) | 2D (X)
       shows hcp>=t_band_hcp_min
       sets  forcing=game, ask=mini_roman
       artificial
+      when  !rw
+  # Rowberg: the ask is not game forcing; responder's next bid below
+  # game is an invitation.
+  2N  "asks for the short suit, {t_band_hcp_min}+, invitational or better"   alert
+      shows hcp>=t_band_hcp_min
+      sets  forcing=round, ask=mini_roman
+      artificial
+      when  rw
   4H  "To play"                         shows H>=6, hcp=8..14
   4S  "To play"                         shows S>=6, hcp=8..14
   3H  "invitational, five or more hearts"   shows H>=5, hcp=t_invitational_hcp_min..t_band_hcp_min-1
@@ -97,9 +106,9 @@ when asked mini_roman
 # Game in a major with four (opener holds four of it unless short there),
 # 3NT with the short suit stopped, else five of a minor.
 after 2D (P) 2N (P) 3x (P)
-  4S  "Game in spades"     shows S>=4    when x is not S
+  4S  "Game in spades"     shows S>=4    when x is not S, !rw | hcp>=13
       priority 2
-  4H  "Game in hearts"     shows H>=4    when x is not H
+  4H  "Game in hearts"     shows H>=4    when x is not H, !rw | hcp>=13
       priority 1
   3N  "game in notrump, the short suit held"   shows x>=4 | stop(x)
   5C  "Game in clubs"      shows C>=4    when x is not C
@@ -108,6 +117,227 @@ after 2D (P) 2N (P) 3x (P)
       priority -1
   3N  "Game in notrump"
       priority -2
+
+# ── Rowberg treatment (card setting, default off; Rick 2026-12-14) ───
+#
+# Rick's partnership structure after 2♦ P 2NT P 3x (x the short suit),
+# on top of the basic structure above (mini-roman.notes.md has his
+# wording). The ask is not game forcing; 11-12 invites, 13-15 bids game
+# (the basic placement above), 16-17 shows mild slam interest, 18+ asks
+# for keycards. The bands are ours (Rick gave none), see the notes.
+#
+#   3H / 3S      invitational, four or more (opener holds four of any
+#                suit but x); opener raises to game with 12-15
+#   4C           relay to 4D (mild slam interest): responder's next bid
+#                is game (4M with a 1430 ask, else five of a minor);
+#                opener passes or answers 1430 / bids six
+#   4D           relay to 4H (no slam interest): responder passes or
+#                corrects
+#   4H 4S 4NT    keycard ask (1430) in opener's three long suits, 1st,
+#                2nd, 3rd counting from the lowest and skipping x
+#
+# Rebidding the short suit as a slam try is these same bids (4C, 4D,
+# 4H, 4S are 4x for some x).
+
+# Invitations: a major above the short suit (3NT, 4M and the rest are
+# game: the basic placement).
+after 2D (P) 2N (P) 3C (P) | 2D (P) 2N (P) 3D (P)
+  3H  "invitational, four or more hearts"   shows H>=4, hcp=t_band_hcp_min..12
+      when  rw
+      priority 3
+after 2D (P) 2N (P) 3C (P) | 2D (P) 2N (P) 3D (P) | 2D (P) 2N (P) 3H (P)
+  3S  "invitational, four or more spades"   shows S>=4, hcp=t_band_hcp_min..12
+      when  rw
+      priority 3
+after 2D (P) 2N (P) 3x (P) 3H (P)
+  4H  "accepts the invitation, 12-15"   shows hcp>=12
+      when  rw
+      priority 3
+after 2D (P) 2N (P) 3x (P) 3S (P)
+  4S  "accepts the invitation, 12-15"   shows hcp>=12
+      when  rw
+      priority 3
+
+# Slam structure.
+after 2D (P) 2N (P) 3x (P)
+  4C  "relay to 4D, mild slam interest"    shows hcp=16..17, (H>=4, x is not H) | (S>=4, x is not S) | (C>=4, x is not C) | (D>=4, x is not D)
+      artificial
+      when  rw
+      priority 4
+  4D  "relay to 4H, game, no slam interest"   shows hcp=13..15, (H>=4, x is not H) | S>=4
+      artificial
+      when  rw
+      priority 5
+# 1430 in opener's long suits: 4H the lowest, 4S the middle, 4NT the highest
+# (Rick 2026-12-14), the short suit x skipped.
+after 2D (P) 2N (P) 3C (P)
+  4H  "Keycard ask in diamonds (opener's first long suit)"   shows D>=3, hcp>=18
+      sets  trump=D, ask=keycards(D)
+      artificial
+      when  rw
+      priority 4
+  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=18
+      sets  trump=H, ask=keycards(H)
+      artificial
+      when  rw
+      priority 4
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
+      sets  trump=S, ask=keycards(S)
+      artificial
+      when  rw
+      priority 4
+after 2D (P) 2N (P) 3D (P)
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
+      sets  trump=C, ask=keycards(C)
+      artificial
+      when  rw
+      priority 4
+  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=18
+      sets  trump=H, ask=keycards(H)
+      artificial
+      when  rw
+      priority 4
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
+      sets  trump=S, ask=keycards(S)
+      artificial
+      when  rw
+      priority 4
+after 2D (P) 2N (P) 3H (P)
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
+      sets  trump=C, ask=keycards(C)
+      artificial
+      when  rw
+      priority 4
+  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=18
+      sets  trump=D, ask=keycards(D)
+      artificial
+      when  rw
+      priority 4
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
+      sets  trump=S, ask=keycards(S)
+      artificial
+      when  rw
+      priority 4
+after 2D (P) 2N (P) 3S (P)
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
+      sets  trump=C, ask=keycards(C)
+      artificial
+      when  rw
+      priority 4
+  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=18
+      sets  trump=D, ask=keycards(D)
+      artificial
+      when  rw
+      priority 4
+  4N  "Keycard ask in hearts (opener's third long suit)"     shows H>=3, hcp>=18
+      sets  trump=H, ask=keycards(H)
+      artificial
+      when  rw
+      priority 4
+
+# Opener completes the relays.
+after 2D (P) 2N (P) 3x (P) 4C (P)
+  4D  "relay completed"
+      artificial
+      when  rw
+      priority 5
+after 2D (P) 2N (P) 3x (P) 4D (P)
+  4H  "relay completed"
+      artificial
+      when  rw
+      priority 5
+# 4D-4H: responder passes with hearts, else corrects to the suit he holds.
+after 2D (P) 2N (P) 3x (P) 4D (P) 4H (P)
+  P   "hearts"                        shows H>=4
+      when  rw, x is not H
+      priority 5
+  4S  "correction to spades"          shows S>=4
+      when  rw
+      priority 4
+  5C  "correction to clubs"           shows C>=4, S<=3
+      when  rw
+      priority 3
+  5D  "correction to diamonds"        shows D>=4, S<=3
+      when  rw
+      priority 3
+# 4C-4D: responder's game with mild slam interest; opener passes (11-13) or
+# answers 1430 (14-15) in the major.
+after 2D (P) 2N (P) 3x (P) 4C (P) 4D (P)
+  4H  "game in hearts, mild slam interest, keycard ask"   shows H>=4, hcp=16..17
+      sets  trump=H, ask=keycards(H)
+      artificial
+      when  rw, x is not H
+      priority 5
+  4S  "game in spades, mild slam interest, keycard ask"   shows S>=4, hcp=16..17
+      sets  trump=S, ask=keycards(S)
+      artificial
+      when  rw, x is not S
+      priority 4
+  5C  "game in clubs, mild slam interest"   shows C>=4, hcp=16..17
+      when  rw, x is not C
+      priority 2
+  5D  "game in diamonds, mild slam interest"   shows D>=4, hcp=16..17
+      when  rw, x is not D
+      priority 1
+# Opener's minimum passes the keycard ask (above the 1430 answers).
+after 2D (P) 2N (P) 3x (P) 4C (P) 4D (P) 4H (P) | 2D (P) 2N (P) 3x (P) 4C (P) 4D (P) 4S (P)
+  P   "minimum, passes game"   shows hcp<=13
+      when  rw
+      priority 30
+after 2D (P) 2N (P) 3x (P) 4C (P) 4D (P) 5C (P)
+  6C  "accepts the minor-suit game try, 14-15"   shows hcp>=14
+      when  rw
+      priority 5
+  P   "declines"
+      when  rw
+      priority -1
+after 2D (P) 2N (P) 3x (P) 4C (P) 4D (P) 5D (P)
+  6D  "accepts the minor-suit game try, 14-15"   shows hcp>=14
+      when  rw
+      priority 5
+  P   "declines"
+      when  rw
+      priority -1
+
+# After a double of the 2D the ask and the answer are the same, but the
+# basic placement above has no patterns for it (the generic game-forcing
+# fallback bid game; the Rowberg ask is not forcing). Game directly.
+after 2D (X) 2N (P) 3x (P)
+  4S  "Game in spades"     shows S>=4    when rw, x is not S
+      priority 2
+  4H  "Game in hearts"     shows H>=4    when rw, x is not H
+      priority 1
+  3N  "game in notrump, the short suit held"   shows x>=4 | stop(x)   when rw
+  5C  "Game in clubs"      shows C>=4    when rw, x is not C
+      priority -1
+  5D  "Game in diamonds"   shows D>=4    when rw, x is not D
+      priority -1
+  3N  "Game in notrump"    when rw
+      priority -2
+
+# Interference over the 2NT ask: opener's 3-level bid shows shortness in
+# that suit (as the answer would), X shortness in their suit, 3NT a
+# stopper at the top of the range with shortness below their suit; else
+# pass.
+after 2D (P) 2N (3y)
+  3D  "short diamonds"   shows D<=1
+      when  rw, y is C
+      priority 4
+  3H  "short hearts"     shows H<=1
+      when  rw, y is C | y is D
+      priority 4
+  3S  "short spades"     shows S<=1
+      when  rw, y is C | y is D | y is H
+      priority 4
+  X   "short in {y}"     shows y<=1
+      when  rw
+      priority 4
+  3N  "{y} stopped, 14-15, short below {y}"   shows hcp>=14, stop(y), (y is H, C<=1 | D<=1) | (y is S, C<=1 | D<=1 | H<=1) | (y is D, C<=1)
+      when  rw
+      priority 3
+  P   "no shortness to show"
+      when  rw
+      priority -1
 
 # ── They overcall the 2♦ (2026-10-05) ───────────────────────────────
 # The self A/B against the weak 2♦ found responder passing every
