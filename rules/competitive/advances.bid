@@ -350,13 +350,13 @@ after (1x) 1y (P) 3x (P) | (1x) 1y (X) 3x (P) | (1x) 1y (1z) 3x (P) | (1x) 1y (1
 # Advancer's new suit is not forcing. No rules existed (~90 corpus
 # boards where BBA bid). BBA: raise with four, rebid a six-card suit,
 # 1NT with 11-14 balanced and their suit held; otherwise pass.
-after (1x) 1y (P) 1z (P)
+after (1x) 1y (P) 1z (P) | (1x) P (P) 1y (P) 1z (P)
   2{z} "Four-card support"                   shows z>=4
   2{y} "Six or more {y}"                     shows y>=6, z<=3
       priority -1
   1N  "{t_held_hcp_min}-{t_held_hcp_max} balanced, {x} held"             shows balanced, hcp>=t_held_hcp_min, hcp<=t_held_hcp_max, stop(x), z<=3
   P   "No further bid"                  priority -5
-after (1x) 1y (P) 2z (P) when z is not y, z is not x   # a raise or the cue bid is answered below / at the cue-bid answers
+after (1x) 1y (P) 2z (P) | (1x) P (P) 1y (P) 2z (P) when z is not y, z is not x   # a raise or the cue bid is answered below / at the cue-bid answers
   3{z} "Four-card support"                   shows z>=4, hcp>=t_held_hcp_min
   2{y} "Six or more {y}"                     shows y>=6, z<=3
       when  y is not C
@@ -380,6 +380,66 @@ after (1x) 2y (P) 3z (P) | (1x) 2y (X) 3z (P) | (1x) 2y (2x) 3z (P) when y is no
 # Advancer over the overcaller's four of his minor: game in it.
 after (1x) 2y (P) 3z (P) 4y (P) | (1x) 2y (X) 3z (P) 4y (P) | (1x) 2y (2x) 3z (P) 4y (P) when y is not x, z is not x, z is not y, y is C | y is D, z is H | z is S
   5{y} "game, two or more {y}"               shows y>=2
+# ── The overcaller after advancer's 1NT (rr-2026-12, board 1) ─────────
+# Advancer's 1NT shows 8-11 total points, balanced, their suit stopped, no
+# fit (direct seat) or 11-13 (balancing seat, partner gives the king
+# back). It is not forcing, and this auction is the overcaller's, not
+# responder's: until now no rule read it, and responder-rebids.bid's
+# catch-all bid an "invitational" 2NT on 5-1-3-4 with 13 HCP. The overcall
+# showed 7-16 HCP, so the overcaller passes with a minimum, invites 2NT
+# or three of a six-card suit with the band's invite, and bids game from
+# the game band; the bands are `strength` against advancer's shown
+# floor, which is why the balancing seat needs no second copy of the
+# numbers. A six-card suit may be rebid to play at the two level
+# (BBA: rebid a six-card suit; the same as after advancer's new suit
+# above). Standard practice, not yet cited (advances.notes.md, Sources).
+after (1x) 1y (P) 1N (P) | (1x) 1y (X) 1N (P) | (1x) 1y (1z) 1N (P) | (1x) P (P) 1y (P) 1N (P)
+  3N  "game in notrump"                          shows strength(hcp+length_points, points)>=game, y<=5 | y is C | y is D
+  4{y} "game, six or more {y}"                   shows y>=6, strength(hcp+length_points, points)>=game
+      when  y is H | y is S
+  2N  "invitational, a stopper in {x}"           shows strength(hcp+length_points, points)=invite, y<=5, stop(x)
+      sets  ask=nt_invite
+  3{y} "invitational, six or more {y}"           shows y>=6, strength(hcp+length_points, points)=invite
+      sets  ask=invite(y)
+  2{y} "competes, six or more {y}"               shows y>=6, hcp>=10
+      priority -1
+  P   "No further bid"                           priority -5
+
+# ── The overcaller in the pass-out seat (rr-2026-12, board 1) ──────────
+# They opened and found a fit, stopped at the two level, and two passes
+# follow: the overcaller's pass would end it. Partner passed twice or
+# had no call, so the cards the opponents hold in their suit are partner's
+# (the board: 1C 1S X P 1NT P 2H P P, five spades, a singleton heart,
+# 13 HCP; the field bid 2S and went plus). A rebid of the overcall suit
+# is the balancing call: six cards from 10 HCP, or five with shortness in
+# their suit (two or fewer) and an opening hand's worth. Which hands pay
+# is measured on the targeted deals in advances.notes.md, not by eye.
+when !me.opened, !partner.opened, me.has_bid, lho.opened | rho.opened, partner.last=P, rho.last=P, !lho.last=P, !(they.strain is notrump), they.level<=2, !they.game_reached
+  cheapest(S) "competes, six or more spades"
+      shows S>=6, hcp>=10
+      when  me.named(S), !lho.named(S), !rho.named(S), cheapest_rank(S)<=13
+      priority -4
+  cheapest(H) "competes, six or more hearts"
+      shows H>=6, hcp>=10
+      when  me.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=12
+      priority -4
+  cheapest(S) "competes, five spades, short in their suit"
+      shows S>=5, hcp+length_points>=12, they.strain<=2
+      when  me.named(S), !lho.named(S), !rho.named(S), cheapest_rank(S)<=13
+      priority -4
+  cheapest(H) "competes, five hearts, short in their suit"
+      shows H>=5, hcp+length_points>=12, they.strain<=2
+      when  me.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=12
+      priority -4
+  cheapest(D) "competes, six or more diamonds"
+      shows D>=6, hcp>=10
+      when  me.named(D), !lho.named(D), !rho.named(D), cheapest_rank(D)<=11
+      priority -4
+  cheapest(C) "competes, six or more clubs"
+      shows C>=6, hcp>=10
+      when  me.named(C), !lho.named(C), !rho.named(C), cheapest_rank(C)<=10
+      priority -4
+
 # ── The overcaller after advancer's raise (competitive round, 2026-11-28)
 # Nothing was written: the overcaller passed every raise, game or not
 # (the Brill dailies' regret queue: P (1S) 2H (P) 3H (P) with
@@ -401,6 +461,16 @@ after (1x) 1y (P) 2y (P) | (1x) 1y (1z) 2y (P)
       when  y is H | y is S
       sets  ask=invite(y)
   P   "Minimum overcall"                         shows strength(hcp+length_points, hcp, one_raise_min)<=signoff
+      priority -5
+  P   "No further bid"                           priority -6
+# The balancing seat's raise is 11-13, three points above the direct
+# one's: the overcaller needs only the game band against that floor, and
+# an invitation is not written (advancer's answer would need the
+# balancing ranges again).
+after (1x) P (P) 1y (P) 2y (P)
+  4{y} "game, 14+ total points"                  shows strength(hcp+length_points, points)>=game
+      when  y is H | y is S
+  P   "Minimum overcall"                         shows strength(hcp+length_points, points)<=invite
       priority -5
   P   "No further bid"                           priority -6
 after (1x) 1y (P) 2y (P) 3y (P) | (1x) 1y (1z) 2y (P) 3y (P)
