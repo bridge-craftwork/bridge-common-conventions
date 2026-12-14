@@ -405,14 +405,26 @@ after (1x) 1y (P) 1N (P) | (1x) 1y (X) 1N (P) | (1x) 1y (1z) 1N (P) | (1x) P (P)
       priority -1
   P   "No further bid"                           priority -5
 
+# Advancer's 2NT (direct 12-15 balanced, balancing 14-16, their suit
+# stopped): the overcaller bids the game the bands allow and otherwise
+# passes. Before this the responder catch-all did it (it bid 3NT and four
+# of the major from the same bands: the targeted test lost 10 IMPs when
+# the catch-all was cut off without these).
+after (1x) 1y (P) 2N (P) | (1x) 1y (X) 2N (P) | (1x) 1y (1z) 2N (P) | (1x) P (P) 1y (P) 2N (P)
+  3N  "game in notrump"                          shows strength(hcp+length_points, points)>=game, y<=5 | y is C | y is D
+  4{y} "game, six or more {y}"                   shows y>=6, strength(hcp+length_points, points)>=game
+      when  y is H | y is S
+  P   "No further bid"                           priority -5
+
 # ── The overcaller in the pass-out seat (rr-2026-12, board 1) ──────────
 # They opened and found a fit, stopped at the two level, and two passes
 # follow: the overcaller's pass would end it. Partner passed twice or
 # had no call, so the cards the opponents hold in their suit are partner's
 # (the board: 1C 1S X P 1NT P 2H P P, five spades, a singleton heart,
 # 13 HCP; the field bid 2S and went plus). A rebid of the overcall suit
-# is the balancing call: six cards from 10 HCP, or five with shortness in
-# their suit (two or fewer) and an opening hand's worth. Which hands pay
+# is the balancing call: six cards from 10 HCP, or five with a singleton or
+# void in their suit and an opening hand's worth (a doubleton lost on the
+# targeted test: 13 boards, notes). Which hands pay
 # is measured on the targeted deals in advances.notes.md, not by eye.
 when !me.opened, !partner.opened, me.has_bid, lho.opened | rho.opened, partner.last=P, rho.last=P, !lho.last=P, !(they.strain is notrump), they.level<=2, !they.game_reached
   cheapest(S) "competes, six or more spades"
@@ -424,11 +436,11 @@ when !me.opened, !partner.opened, me.has_bid, lho.opened | rho.opened, partner.l
       when  me.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=12
       priority -4
   cheapest(S) "competes, five spades, short in their suit"
-      shows S>=5, hcp+length_points>=12, they.strain<=2
+      shows S>=5, hcp+length_points>=12, they.strain<=1
       when  me.named(S), !lho.named(S), !rho.named(S), cheapest_rank(S)<=13
       priority -4
   cheapest(H) "competes, five hearts, short in their suit"
-      shows H>=5, hcp+length_points>=12, they.strain<=2
+      shows H>=5, hcp+length_points>=12, they.strain<=1
       when  me.named(H), !lho.named(H), !rho.named(H), cheapest_rank(H)<=12
       priority -4
   cheapest(D) "competes, six or more diamonds"
