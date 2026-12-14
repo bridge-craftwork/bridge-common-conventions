@@ -263,7 +263,7 @@ after 2C (2x) P (P) 2y (P) | 2C (2x) P (P) 3y (P) | 2C (3x) P (P) 3y (P) | 2C (3
   4y  "game in opener's suit, three or more {y}"   shows y>=3
       when  y is H | y is S
       priority -2
-  cheapest(N) "no fit, notrump"                    priority -3
+  3N  "no fit, game in notrump"                    priority -3
 after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N, !prec
   P   "penalty, four or more {x}"        shows x>=4
       artificial

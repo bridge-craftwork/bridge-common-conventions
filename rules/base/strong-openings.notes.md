@@ -478,6 +478,8 @@ Open questions for Rick: (1) after an overcall, opener's suit over responder's w
 
 Rulings (Rick, 2026-12-14, answering the open questions): after an overcall and a waiting pass, opener's new suit is forcing one round, not a game force (responder's reply: support to game, else notrump); `ask=strong_2c` is dropped from the 2C openings (no rule or engine code read it; it only showed an ASK chip and "answered strong_2c"), and from Benjamin's 2D, where it was equally display-only. The meaning line of a round force reads "forcing" until the engine words it "forcing one round" (rusty-bidding-bot PR); then ", forcing one round" comes out of the four 2C rule texts.
 
+Tripwire for the one-round force after an overcall (We_Overcall_Their_2C, Opps_Bid_Over_GF_2C, Game_Forcing_2C, Kokish_Relay, Bust_Over_Strong_2C, `--limit 100`): 36 boards changed, the actor's contract errors -34 IMPs (halves -20 / -15, agree). It is the cost of the ruling: where the pass was a zero count, opener's 4C/3m is now passable; the first try without a 3NT reply rule was -66.
+
 Precision's natural 2C (10-15, 6+ clubs) was read by the strong-2C response blocks: partner answered it with the strong waiting 2D, positives and so on. Cause, pack side: every `after 2C ...` block in this module applied to any 2C opening; the opening's own `when` (!prec) never reached its responses. Each block now carries `!prec`. Over a Precision 2C there is no response rule yet (a pass; natural responses to the 2C are a gap). Measured on the Precision boards (SCS*, SCS16*, the strong-2C scenarios, `--limit 100`, 2,805 boards; 116 changed): the actor's contract errors +117 IMPs at p default (halves +127 / -10, differ), +340 at p = 1 (halves +237 / +103, agree).
 
 ## Sources
