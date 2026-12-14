@@ -884,3 +884,7 @@
 "leave_to_partner" = { value = 0, min = 0, max = 500, kind = "judgment", desc = "Engine: we.compete, added to stop in the direct seat when partner still has a call (0 until fitted with the band, decision 5)" }
 "p_partscore" = { value = 30, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours below the five level, percent" }
 "p_high" = { value = 50, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours at the five level or higher, percent" }
+
+# Forcing asks and top slices (rbb docs/JUDGMENT-LAYER.md section 4; Rick 2026-12-13).
+[reading]
+"ask_top_slices" = { value = "deny", options = ["deny", "skip"], kind = "switch", desc = "Engine: whether an artificial call that sets forcing=round|game and has no strength top of its own (NMF, fourth suit forcing, Stayman, a transfer) takes the denials of outranking rules that only cap it, top slices such as Gerber or 6NT: deny (every denial, as before), skip (shape and band denials only). An engine that reads rule language 6 acts on it; an older one ignores it" }
