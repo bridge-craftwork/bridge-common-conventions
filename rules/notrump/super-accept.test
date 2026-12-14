@@ -2,7 +2,10 @@ card    21GF-DEFAULT
 dealer  S
 
 # seat hand             | auction    | expect | why
-S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 3H     | four hearts, 17
+S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 2NT    | four hearts, 17, 3-4-3-3 (Rick's doubleton scheme: 2NT is 4-3-3-3)
+card    21GF-GIB
+S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 3H     | GIB: four hearts, 17, the jump
+card    21GF-DEFAULT
 
 # ── The Brill card's treatments (general.system = brill; notes, "Brill").
 # Each Brill line has a 21GF-GIB line beside it: the default is unchanged.

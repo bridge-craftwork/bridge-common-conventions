@@ -6,6 +6,8 @@ module super-accept "Super-accepting a Jacoby transfer"
   needs  jacoby-transfers
   skill  bidding_conventions/super_accept
   param  jmin = tuning.notrump.super_accept.jump_minimum   # false; brill true: the jump is a minimum, maximums name a doubleton
+  param  sad = bidding_conventions/jacoby_transfers:super_accept_doubleton default false
+  param  sstyle = bidding_conventions/jacoby_transfers:super_accept_style default doubleton
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_minimum_hcp_max = tuning.notrump.super_accept.rebid.minimum.hcp_max   # 15
 
@@ -14,9 +16,12 @@ module super-accept "Super-accepting a Jacoby transfer"
 # the major. With superaccept-doubleton on as well,
 # maximums with a doubleton choose the more descriptive doubleton bids, so
 # this is left for maximums without one (4-3-3-3).
-after nt1 2D (P) when !jmin
+# Rick's doubleton scheme (superaccept-doubleton.bid) takes the jump for
+# the transfer suit's own doubleton, and 2NT for 4-3-3-3: no 3M here.
+define sa_rick = sad, sstyle is doubleton
+after nt1 2D (P) when !jmin, !sa_rick
   3H  "Super-accept: 4+ hearts, a maximum"   shows H>=4, maximum
-after nt1 2H (P) when !jmin
+after nt1 2H (P) when !jmin, !sa_rick
   3S  "Super-accept: 4+ spades, a maximum"   shows S>=4, maximum
 
 # brill (the Brill card): the jump is the minimum with four trumps (a

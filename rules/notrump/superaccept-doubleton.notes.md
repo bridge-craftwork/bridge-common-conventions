@@ -66,6 +66,90 @@ Measured with `probes/tools/brill_probe.py report --card Brill` over the top 200
 
 Brill's "Superaccept, doubleton" names the doubleton at the cheapest level: over 2♦ 2♠, 3♣ or 3♦; over 2♥ 3♣, 3♦ or 3♥ (`max and C <= 2 and hearts > 3` at 3♣), after a 1NT overcall too (partner's 3♣ super-accept in the Brill problem boards was passed). 2NT stays the 3=4=3=3 / 4=3=3=3 maximum and 3M the minimum with four. The generic 2♠/2NT doubleton forms are off on the Brill card.
 
+## Rick's doubleton scheme (writeup 2026-12-14), the default
+
+The setting is `bidding_conventions/jacoby_transfers:super_accept_style`
+(`doubleton`, the default, or `extended`, BBA's scheme as before). It acts only when
+the card bids doubletons (`super_accept_doubleton`, "Extended acceptance after NT" in
+the .bbsa; off on 21GF-GIB, which keeps GIB's tree: the jump to 3M) and not on the
+Brill card (`jump_minimum`, which keeps its own scheme). The `bba` tuning
+profile sets `extended`. No .bbsa key: BBA has no such choice, so the map is untouched.
+
+**Opener** (all show 4+ trumps and a maximum, the existing floor: 17+ or a good 16):
+
+| 1NT-2D (hearts) | 1NT-2H (spades) |
+|---|---|
+| 2S spade doubleton | (2S is the plain completion) |
+| 2NT 4-3-3-3 | 2NT 4-3-3-3 |
+| 3C club doubleton | 3C club doubleton |
+| 3D not bid | 3D diamond doubleton |
+| 3H diamond doubleton (the jump) | 3H not bid |
+| (2H plain completion) | 3S heart doubleton (the jump) |
+
+With two doubletons the cheaper call. A 4-4-4-1 maximum has neither a
+doubleton nor 4-3-3-3 and completes. BBA's queen-in-a-doubleton exception does not apply.
+
+**Responder** after any super-accept below the jump (2S, 2NT, 3C over
+2D; 2NT, 3C, 3D over 2H):
+
+- the retransfer, 3D over hearts and 3H over spades, with every hand that
+  wants to play the major or bid game: opener bids 3M, then responder passes
+  (sign-off, about 0-6 HCP, 0-7 total points: `strength is signoff`) or bids 4M
+  (game: `strength >= invite`, which after a maximum opener is 8+ total, 7+ HCP with
+  a fifth card). Opener is declarer both ways.
+- no direct 4M: the direct 4M rules, the 2NT invitations ("invitational, 8
+  total, exactly 5") and the 4M slam try are off after a super-accept, because
+  responder would become declarer, and with the maximum shown there is nothing left to
+  invite with. No named threshold was added: the bands are the existing
+  `strength` primitives (`signoff`, `invite`), which already measure against the
+  opener shown.
+- a direct 3M is a slam try with the fit agreed (`ask=slam_try`, shows 5+ trumps and
+  `strength(suit_points, points, top) >= slam_invite`); opener cue-bids as after
+  the 4M slam try, or bids 4M. Never 4NT keycard until the suit is agreed;
+  4NT after 3M/4M is the existing keycard machinery.
+- 3D over 2D-2S/2NT/3C was "second suit, game forcing, 4+ diamonds"; it is the
+  retransfer now. A game-forcing 5-4 hand bids the retransfer and then 4H, or the 3H slam
+  try: with 4+ trumps found, the second suit adds nothing. Clubs stay natural
+  where they are not opener's call.
+- after the jump (3H over 2D, 3S over 2H) opener has named the major: responder
+  passes (sign-off) or bids 4M with `strength >= invite`.
+
+**Meanings and flags.** The doubleton bids are `alert`, `artificial` as BBA's
+module; the retransfer is `alert`, `artificial`, `forcing=round`, `ask=retransfer`
+(opener's completion is its answer). The old 4M after a super-accept was
+read through the slam-try rule (`ask=slam_try`, which the engine counts as
+an invitation), so a plain game bid carried an `inv` chip: the game reading
+lost the tie on descriptiveness (jacoby-transfers.bid `4M ... opposite a
+super-accept`, "not how partner reads it"). Pack side, the 4M rules are gone after a
+super-accept so the chip cannot appear; the chip itself is the engine's
+(`rbb` review.rs `is_invitation` counts `slam_try`): a slam try is an
+invitation to slam, so the flag stays correct where the slam try is meant. Not changed.
+
+**Bug (2026-12-14).** base.bid's "never pass out our own artificial bid"
+fallback (`passes_out_artificial`: our side's last bid artificial, RHO
+passed) fired for opener after `1NT P 2D P`, because the transfer is the
+artificial last bid of our side. It offered 3C/3D (and 2S, 2H) at priority -60, "runout, our best known fit" with NAT meaning, and
+partner read opener's calls that no rule made (3C/3D when not a super-accept) by it.
+Fix at source: the context adds `!asked`: a question partner asked and I
+have not answered is not a contract nobody chose. Doubled and contested cases keep
+the runout (1NT P 2D X P P: 2H; tests in jacoby-transfers.test).
+
+**Is it a published scheme?** Not that I can cite. It resembles BBA's
+"Extended acceptance after NT" (a super-accept naming the doubleton) (and the Brill card's
+doubleton bids, below); the jump naming the transfer suit's own doubleton,
+2NT as 4-3-3-3 and the retransfer sign-off I cannot match to a published
+source I know. Retransfers after a super-accept may exist in print; I have no citation. Cited as Rick's writeup 2026-12-14, no outside source.
+
+**Questions for Rick.**
+1. 2NT after 1NT-2D-2S (a super-accept) is unassigned now: choice of games with 5M332
+   (3NT or 4M by opener) or a slam relay? Not built.
+2. The direct 3M slam try: opener answers with cue bids written for a 4M jump
+   (4S, 5C, 5D, 5H) or 4M. Cheaper cue bids at 3S/4C/4D are not used. Wanted?
+3. 4-4-4-1 maximum completes. Better to super-accept by naming the singleton?
+4. With two doubletons, the cheaper call: right? (5-4-2-2 hands.)
+5. Should the retransfer also work after a plain completion when responder
+   has changed his mind? (Not built.)
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -83,3 +167,4 @@ Brill's "Superaccept, doubleton" names the doubleton at the cheapest level: over
 - **Where we differ:** no cue bids after the super-accept; we bid game or
   sign off (Gaps).
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- **Rick's writeup 2026-12-14** (the doubleton scheme, retransfer sign-off, strength rulings): his own words, no outside source; where it differs from BBA's Extended acceptance: 2NT is 4-3-3-3 only, the jump names a doubleton, no spade-queen exception.

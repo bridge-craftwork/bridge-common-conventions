@@ -11,11 +11,28 @@ module jacoby-transfers "Jacoby Transfers"
   param  sp55 = tuning.notrump.transfers.spades_first_55        # false; bba true
   param  deny4 = tuning.notrump.transfers.completion_denies_four  # false; brill true
   param  tspl = tuning.notrump.transfers.splinters               # false; brill true
+  param  jt_jmin = tuning.notrump.super_accept.jump_minimum      # false; brill true (the Brill card keeps its own super-accepts)
+  param  sad = bidding_conventions/jacoby_transfers:super_accept_doubleton default false
+  param  sstyle = bidding_conventions/jacoby_transfers:super_accept_style default doubleton
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_completes_transfer_minimum_hcp_max = tuning.notrump.jacoby_transfers.rebid.completes_transfer_minimum.hcp_max   # 15
   param  t_splinter_slam_interest_hcp_min = tuning.notrump.jacoby_transfers.splinter_slam_interest.hcp_min   # 11
   param  t_splinter_slam_interest_suit_points_min = tuning.notrump.jacoby_transfers.splinter_slam_interest.suit_points_min   # 14
   param  t_transfer_hcp_min = tuning.notrump.jacoby_transfers.second_call.transfer.hcp_min   # 5
+
+# Rick's doubleton scheme (superaccept-doubleton.bid; writeup 2026-12-14)
+# is on: the card bids doubletons, in his style, and not on the Brill card.
+# Over it every super-accept (2S, 2NT, 3C, or 3D/3H/3S as the call goes: any
+# bid between the completion and the jump) agrees the major, and
+# responder's sign-off is the retransfer.
+define jt_rick = sad, sstyle is doubleton, !jt_jmin
+# Opener super-accepted the transfer to m below the jump (2S 2NT 3C over
+# 2D; 2NT 3C 3D over 2H), uncontested: the major is agreed, opener has
+# not bid it, so a direct 4M by responder would make responder the
+# declarer. Responder retransfers (below) or tries for slam with 3M. When
+# opener's call is 3M itself (the diamond or heart doubleton) opener
+# already named the suit and responder passes or bids game.
+define jt_sup(m) = jt_rick, !they.bid, partner.last>2{m}, partner.last<3{m}
 
 # The transfer is a question: "bid my suit". Opener's next call answers it,
 # whether a plain completion or a super-accept.
@@ -77,15 +94,58 @@ when answered transfer(M), tspl, partner.last=2{M}
       artificial
       priority 2
 
+# Rick's scheme (writeup 2026-12-14): after any super-accept responder
+# signs off by retransferring at the three level, the call below the major
+# (3D over hearts, 3H over spades), and opener bids the major; or passes
+# when opener already bid it (3H over 2D, 3S over 2H, read by the pass
+# rule below). A direct 3M is a slam try with the fit agreed (the 4M
+# slam try of the plain completion, below, is not read here: 4M is game).
+when answered transfer(M), jt_sup(M)
+  3D  "Retransfer to hearts, after the super-accept: to play or game"  alert
+      shows M>=5
+      when  M is H
+      sets  forcing=round, ask=retransfer(M)
+      artificial
+  3H  "Retransfer to spades, after the super-accept: to play or game"  alert
+      shows M>=5
+      when  M is S
+      sets  forcing=round, ask=retransfer(M)
+      artificial
+  3M  "Slam try, the super-accepted fit agreed"
+      shows M>=5, strength(suit_points, points, top)>=slam_invite, suit_points<=32-partner.points.min
+      sets  trump=M, ask=slam_try(M)
+      priority 1
+
+# Opener's super-accept was the jump to 3M (a doubleton in the transfer
+# suit): he named the major, so responder may bid game himself, on the
+# same total-points measure as after the retransfer.
+when answered transfer(M), jt_rick, !they.bid, partner.last=3{M}, partner.last_artificial
+  4M  "game, opener named the major"           shows strength>=invite
+      priority 1
+
+when asked retransfer(M)
+  3{M}  "Completes the retransfer"
+
+# Responder after the retransfer is completed: pass with the sign-off
+# (total points up to the invitational band: the maximum opener has
+# shown makes every hand that would have invited a game hand), 4M with
+# game values. Opener is the declarer in both.
+when answered retransfer(M), !they.bid
+  4M  "game, after the retransfer"             shows strength>=invite
+  P   "to play, after the retransfer"          shows strength=signoff
+
 when answered transfer(M)
   3M  "Sign off in the known fit"              shows suit_strength=signoff
       when partner.M>=4, !(partner.last=2{M})  # after a 2S or 2NT super-accept, not Brill's plain 4-card completion
+      when !jt_rick                            # Rick's scheme retransfers or passes
   4M  "game, in the fit, opposite a super-accept"  shows suit_strength=invite
       when partner.M>=4                        # the super-accept is for thin games
+      when !jt_sup(M)                          # Rick's scheme: retransfer, then 4M
   P   "weak, to play, {signoff} total points"  shows strength=signoff
       when maybe partner.M<=3 | partner.last=3{M}   # never pass an artificial super-accept (2S, 2NT)
       when !passes_out_artificial                   # nor my own transfer, doubled and passed back (base.bid)
   2N  "invitational, {invite} total points, exactly 5 {M}"  shows M=5, balanced | shortest>=2, strength=invite
+      when !jt_sup(M)                          # after a maximum super-accept 8 points is a game hand (Rick, 2026-12-14); 2NT unassigned there
       sets ask=invite(M)
   3M  "invitational, {invite} total points, 6+ {M}"  shows M>=6, suit_strength=invite
       when partner.last=2{M}                   # after a super-accept 3M is the sign-off
@@ -108,15 +168,19 @@ when answered transfer(M)
       sets ask=choice                          # opener corrects with 3+ {M}
   4M  "game, {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
       when !texas_1nt                              # with Texas, game-only hands use it
+      when !jt_sup(M)
   4M  "game, 6+ {M}, mild slam interest"             shows M>=6, strength(suit_points, points, top)>=slam_invite, suit_points<=32-partner.points.min
       when texas_1nt                               # 14-17 opposite 15-17: slam if opener has
+      when !jt_sup(M)                          # after a super-accept: 3M is the slam try
                                                # the right hand; Texas is for 18+
       sets ask=slam_try(M)
   4M  "game, {game} total points, 6+ {M}"      shows M>=6, suit_strength=game
       when texas_1nt                               # game-only hands normally use Texas
+      when !jt_sup(M)
       priority -1                              # a fallback: 4M still reads as the slam try
   4M  "game, in the known fit"                  shows suit_strength=game
       when partner.M>=3                        # known, e.g. after a super-accept
+      when !jt_sup(M)                          # Rick's scheme: retransfer, then 4M
   # Without Texas the slam hands with six come through the transfer too
   # (convention score, 2026-10-07: 39 had no rule). Five of the major
   # invites six; six bids it.
@@ -138,6 +202,7 @@ when answered transfer(M)
   6M  "slam, 6+ {M}"                           shows M>=6, suit_strength>=slam
       when !texas_1nt, partner.last=2{M}
   3m  "Second suit, game forcing"              shows m>=4, strength>=game
+      when !(jt_sup(M), M is H, m is D)        # 3D is the retransfer there: retransfer or the 3M slam try
       sets forcing=game, ask=new_suit(M)
   4N  "Quantitative, 5 {M}"                    shows M=5, balanced, strength=slam_invite
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
@@ -151,6 +216,7 @@ when answered transfer(M)
   # With a singleton and a real invitation in HCP, BBA bids 2NT anyway
   # (Basic_Openers_Rebid 172, KT432.Q32.2.QJ93).
   2N  "Invitational, exactly 5 {M}, a singleton"   shows M=5, strength=invite, strength(hcp, hcp, top)>=game
+      when !jt_sup(M)
       sets ask=invite(M)
       priority -1
 
@@ -245,7 +311,10 @@ when asked slam_try(M)
       sets  trump=M
       artificial
       priority 1
+  4M  "no slam, plays game"
+      when  partner.last=3{M}
   P   "no slam, plays game"
+      when  !(partner.last=3{M})
 
 # Responder over the acceptance: 4NT asks for keycards when it is still
 # below five of the major's room (over 4♠); over a five-level control

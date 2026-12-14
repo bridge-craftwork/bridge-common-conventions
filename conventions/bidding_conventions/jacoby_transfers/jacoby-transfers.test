@@ -27,10 +27,10 @@ N QJ973.82.K94.J83      | 1NT P 2H P 2S P      | 2NT    | 7 HCP + 1 length: invi
 N Q65.AK653.AT.AQ5      | 1NT P                | 2D     | 19 with five hearts: transfer first, not 6NT
 N Q65.AK653.AT.AQ5      | 1NT P 2D P 2H P      | 6NT    | then slam
 N Q65.AK653.J3.KQ5      | 1NT P 2D P 2H P      | 4NT    | 15 HCP + 1 length = 16: quantitative
-N 82.KJ973.K94.Q83      | 1NT P 2D P 2NT P     | 4H     | after a maximum super-accept, 9 is a game hand
-N AT984.KT.954.874      | 1NT P 2H P 2NT P     | 3S     | 7½ suit points: sign off; never pass the artificial 2NT
-N J82.Q8652.J4.A83      | 1NT P 2D P 2NT P     | 4H     | 8½ suit points opposite a maximum: game
-N Q8542.T86.43.A65      | 1NT P 2H P 2NT P     | 3S     | 6 HCP: sign off in the fit, never pass the artificial 2NT (1N board 284)
+N 82.KJ973.K94.Q83      | 1NT P 2D P 2NT P     | 3D     | after a maximum super-accept, 9 is a game hand: retransfer, then 4H (no direct 4H)
+N AT984.KT.954.874      | 1NT P 2H P 2NT P     | 3H     | 7½ suit points: sign off by retransfer (Rick, 2026-12-14); never pass the artificial 2NT
+N J82.Q8652.J4.A83      | 1NT P 2D P 2NT P     | 3D     | 8½ suit points opposite a maximum: game, by the retransfer
+N Q8542.T86.43.A65      | 1NT P 2H P 2NT P     | 3H     | 6 HCP: sign off by retransfer, never pass the artificial 2NT (1N board 284)
 
 # Opener answers an invitation: the fit decides the strain.
 S KQ5.KJ7.AK53.J52      | 1NT P 2D P 2H P 2NT P | 4H    | 17, three hearts
@@ -149,3 +149,69 @@ dealer  N
 S K5.AQJ8642.5.K53      | 1NT P 2D P 2H P       | 4D     | six hearts, a singleton diamond, slam interest
 S 5.AQJ8642.K5.K53      | 1NT P 2D P 2H P       | 3S     | a singleton spade
 S AQJ864.5.K53.K52      | 1NT P 2H P 2S P       | 4H     | six spades, a singleton heart
+
+# ── Rick's doubleton scheme (writeup 2026-12-14), the default ─────────
+# Opener: 2NT is 4-3-3-3; the other bids name the doubleton; the jump to
+# 3M names the transfer suit's own doubleton.
+dealer  S
+card    21GF-DEFAULT
+# seat hand             | auction              | expect | why
+S K2.KQ96.KJ4.AJ73      | 1NT P 2D P           | 2S     | hearts: spade doubleton
+S AQJ.KQ96.K64.Q83      | 1NT P 2D P           | 2NT    | hearts: 4-3-3-3
+S AQ4.KQ96.KJ43.Q2      | 1NT P 2D P           | 3C     | hearts: club doubleton
+S AQ4.KQ96.K2.QJ43      | 1NT P 2D P           | 3H     | hearts: diamond doubleton, by the jump
+S KQ96.AQ4.K64.QJ3      | 1NT P 2H P           | 2NT    | spades: 4-3-3-3
+S KQ96.AQ4.KJ43.Q2      | 1NT P 2H P           | 3C     | spades: club doubleton
+S KQ96.AQ4.K2.QJ43      | 1NT P 2H P           | 3D     | spades: diamond doubleton
+S KQ96.A2.AJ4.QJ43      | 1NT P 2H P           | 3S     | spades: heart doubleton, by the jump
+S KQ96.AQ4.K64.J83      | 1NT P 2H P           | 2S     | a minimum completes
+# Responder signs off by retransferring at the three level.
+N 82.QJ973.J94.J83      | 1NT P 2D P 2S P      | 3D     | retransfer after the spade doubleton
+N 82.QJ973.J94.J83      | 1NT P 2D P 2NT P    | 3D     | retransfer after 4-3-3-3
+N 82.QJ973.J94.J83      | 1NT P 2D P 3C P      | 3D     | retransfer after the club doubleton
+N 82.QJ973.J94.J83      | 1NT P 2D P 3H P      | P      | opener is already in hearts: pass
+N QJ973.82.J94.J83      | 1NT P 2H P 2NT P    | 3H     | spades: retransfer after 4-3-3-3
+N QJ973.82.J94.J83      | 1NT P 2H P 3C P      | 3H     | spades: retransfer after the club doubleton
+N QJ973.82.J94.J83      | 1NT P 2H P 3D P      | 3H     | spades: retransfer after the diamond doubleton
+N QJ973.82.J94.J83      | 1NT P 2H P 3S P      | P      | opener is already in spades: pass
+# Opener completes the retransfer and responder passes it.
+S K2.KQ96.KJ4.AJ73      | 1NT P 2D P 2S P 3D P | 3H     | opener completes the retransfer
+S KQ96.AQ4.K64.QJ3      | 1NT P 2H P 2NT P 3H P | 3S    | opener completes the retransfer
+N 82.QJ973.J94.J83      | 1NT P 2D P 2S P 3D P 3H P | P | the weak responder passes: opener is declarer
+# Direct 3M is a slam try; 4M is plain game.
+N 82.KQ9732.A94.KQ      | 1NT P 2D P 2S P      | 3H     | slam try, fit agreed
+N 82.KJ973.K94.Q83      | 1NT P 2D P 2S P      | 3D     | game hand: retransfer first, no direct 4H
+N 82.KJ973.K94.Q83      | 1NT P 2D P 3C P      | 3D     | game hand after the club doubleton: retransfer first
+N 82.KJ973.K94.Q83      | 1NT P 2D P 3H P      | 4H     | game after the diamond doubleton: opener already named hearts
+# Opener answers the slam try.
+S K2.KQ96.KJ4.AJ73      | 1NT P 2D P 2S P 3H P | 4S     | a control in spades (the king of the doubleton): cue bid
+# BBA's Extended acceptance on request: the old calls.
+card    21GF-DEFAULT bidding_conventions/jacoby_transfers:super_accept_style=extended
+S AQJ.KQ96.K64.Q83      | 1NT P 2D P           | 3H     | extended: 4-3-3-3 jumps
+S AQ4.KQ96.KJ43.Q2      | 1NT P 2D P           | 2NT    | extended: a doubleton below 2NT cannot be named: 2NT
+N 82.QJ973.J94.J83      | 1NT P 2D P 2S P     | 3H     | extended: 3M signs off
+# GIB's tree plays no doubleton bids.
+card    21GF-GIB
+S AQJ.KQ96.K64.Q83      | 1NT P 2D P           | 3H     | GIB: the jump
+
+# The runout fallback (base.bid, "never pass out our own artificial bid")
+# still works where the transfer is doubled and passed back; it no longer
+# reads opener's 3C/3D after an uncontested transfer (2026-12-14).
+card    21GF-DEFAULT
+N 82.QJ973.J94.J83      | 1NT P 2D X P P       | 2H     | doubled transfer passed back: run to the best known fit
+
+# Strength after a super-accept (Rick, 2026-12-14): sign-off 0-6 HCP
+# (0-7 total), game from 8 total (7+ HCP with a fifth card); the
+# retransfer is the same call for both, 3M or pass/4M after opener
+# completes it. Never a direct 4M, never 2NT.
+N 82.QJ973.Q94.J83      | 1NT P 2D P 2S P            | 3D     | 6 HCP, 7 total: retransfer to sign off
+N 82.QJ973.Q94.J83      | 1NT P 2D P 2S P 3D P 3H P  | P      | 6 HCP: pass
+N 94.J8732.832.J84      | 1NT P 2D P 2S P 3D P 3H P  | P      | 1 HCP, pass
+N 82.QJ973.K94.J83      | 1NT P 2D P 2S P            | 3D     | 7 HCP, 8 total: the retransfer again
+N 82.QJ973.K94.J83      | 1NT P 2D P 2S P 3D P 3H P  | 4H     | 7 HCP, 8 total: game, opener declares
+N 82.KJ973.K94.Q83      | 1NT P 2D P 2S P 3D P 3H P  | 4H     | 9 HCP: game
+N QJ973.82.K94.J83      | 1NT P 2H P 2NT P 3H P 3S P | 4S     | spades: 7 HCP, 8 total: game after the retransfer
+N QJ973.82.Q94.J83      | 1NT P 2H P 2NT P 3H P 3S P | P      | spades: 6 HCP: pass
+N QJ973.82.K94.J83      | 1NT P 2H P 3D P            | 3H     | spades: game hand after the diamond doubleton: retransfer, not 4S
+N QJ973.82.K94.J83      | 1NT P 2H P 3S P            | 4S     | opener already named spades: game
+N QJ973.82.Q94.J83      | 1NT P 2H P 3S P            | P      | opener already named spades: pass
