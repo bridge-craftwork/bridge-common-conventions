@@ -42,12 +42,12 @@ define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, k
 define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
 define kc_safe(t) = t is S | (t is H, keycards(H) >= 2 | kc_floor30) | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
 
-# The fit the ask needs (2026-12-14): after partner's own bid of game in the
-# suit (his sign-off, a game raise on four, a control bid's "no further
-# control") an ask with no eight-card fit between us is a slam try nobody
-# has agreed. Ask then only with seven of the suit myself or eight shown.
-# Before game he has agreed the suit and may hold more than he shows.
-define kc_fit(t) = !partner.last = 4{t} | t>=7 | we.fit(t).min >= 8
+# The fit the ask needs, spades (2026-12-14): after partner's own 4S (his
+# sign-off, a game raise on four) an ask with no eight-card fit between us
+# is a slam try nobody has agreed. Ask then only with seven spades myself
+# or eight shown. Hearts are left alone: the same gate lost on 4H
+# sign-offs (rkcb-1430.notes.md, "Keycard hygiene").
+define kc_fit(t) = t is not S | !partner.last = 4S | t>=7 | we.fit(t).min >= 8
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -364,7 +364,6 @@ when rkcb, asked keycards(t)
 # (my HCP and partner's floor) the average 6M does not pay even opposite
 # the higher count unless the asker's shape helps (rkcb-1430.notes.md,
 # calibration): a singleton or void, six trumps, or a ten-card fit.
-define kc_queen(t) = has(Q,t) | partner.last = 5S | q10(t)   # not partner.has: unknown is not known
 define kc_shape(t) = hcp + partner.hcp.min >= 29 | C<=1 | D<=1 | H<=1 | S<=1 | t>=6 | we.fit(t).min >= 10
 
 when rkcb, answered keycards(t)
@@ -376,20 +375,8 @@ when rkcb, answered keycards(t)
         when kstyle is five_nt, we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
-  # Four keycards without the trump queen stop at five (Rick, 2026-12-14;
-  # Kantar, Roman Keycard Blackwood: The Final Word): the slam wants all
-  # five keycards, or four and the queen (`kc_queen`, ten trumps count).
-  # The answerer's 5{t} is already the stop in hearts after 5H and in
-  # spades after 5S, so the asker passes there.
   6{t}  "Small slam"
-        when we.keycards(t)>=4, kc_queen(t) | we.keycards(t)=5
-  P     "To play, four keycards and no {t} queen"
-        when partner.last=5{t}, we.keycards(t)>=4, we.keycards(t).max<=4, !kc_queen(t)
-  5{t}  "Signoff, four keycards and no {t} queen"
-        when kself is not never, we.keycards(t)>=4, we.keycards(t).max<=4, !kc_queen(t)
-        sets ask=keycard_correct(t)   # my count is exact, so the answerer holds the lower count and passes
-  5{t}  "Signoff, four keycards and no {t} queen"
-        when kself is never, we.keycards(t)>=4, we.keycards(t).max<=4, !kc_queen(t)
+        when we.keycards(t)>=4
   # The count that fits (2026-10-07): with 30 HCP between us the low
   # count of an open answer is impossible (`kc_high`, slam-entry.bid),
   # so no sign-off: on with all five and the queen, else six.
