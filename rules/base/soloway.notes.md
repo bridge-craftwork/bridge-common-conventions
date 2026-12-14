@@ -88,8 +88,9 @@ rulings on 1M-2S-2NT: 4NT stays keycard, no solid-suit 4C/4D splinters,
    its suit and the balanced type bids 3NT, by soloway.bid (the generic
    blocks were outranking them). The one-suiter's rebid has priority 2,
    ahead of the keycard ask counted from opener's six-card rebid.
-5. **Type (a) with no side four-card suit: measured and reverted pending
-   Rick.** GIB type 1 and Walker want it (`second_longest<=3` on the
+5. **Type (a) with no side four-card suit: reverted.** Reverted by Rick's
+   ruling, 2026-12-14: 6-4 and 6-5 one-suiters still jump (measured −113
+   unbiased, −180 on S-SJS, halves agree). GIB type 1 and Walker want it (`second_longest<=3` on the
    six-card branch, so AKJ5.AKQ952.42.3 would bid 1H), but it cost -113.0
    IMPs on the unbiased set (96 boards, halves agree) and -180.0 on S-SJS
    (104 boards, halves agree). 6-4 and 6-5 hands jump, as before; the tests
@@ -184,6 +185,7 @@ against off.
   (https://www.bridgebase.com/doc/gib_system_notes.php#Soloway_Jump_Shift):
   the four types and both players' rebids. convention-card
   `spec/conventions/bidding_conventions/soloway.toml` cites the same page.
+- Rick's ruling, 2026-12-14: item 4 (type (a) with no side four-card suit, `second_longest<=3`) stays reverted. Reverted by Rick's ruling, 2026-12-14: 6-4 and 6-5 one-suiters still jump (measured −113 unbiased, −180 on S-SJS, halves agree).
 - **BBA evidence:** the Soloway_Jump_Shift* corpus (2,500 boards): the
   BBA-style differences above; opener's raise needs an honour with three.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
