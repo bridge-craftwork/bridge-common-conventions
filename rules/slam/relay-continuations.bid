@@ -67,30 +67,28 @@ when answered nmf, partner.S>=3
 
 # ── (b) A minor fit with opener ───────────────────────────────────────
 #
-# Natural: four or more in opener's minor, game forcing (the relay has
-# forced), slam interest. Opener's minor is the one his calls showed three
-# of; the jump to four of the minor is a splinter or Gerber here, so the
-# fit goes through the relay and then 3m.
+# Natural: a known eight-card fit in opener's minor (`we.fit`: his one-level
+# opening shows three, so 4-3 is no fit), game forcing (the relay has
+# forced), slam interest. The jump to four of the minor is a splinter or
+# Gerber here, so the fit goes through the relay and then 3m.
 when answered fsf(x, y, z, w)
-  3x  "game forcing, slam interest, 4+ {x}"
-      shows x>=4, relay_interest(x)
-      when  x is C | x is D, partner.x.min>=3
+  3x  "game forcing, slam interest, {x} fit"
+      shows we.fit(x).min>=8, relay_interest(x)
+      when  x is C | x is D
       sets  trump=x, forcing=game
       priority 1
-  3z  "game forcing, slam interest, 4+ {z}"
-      shows z>=4, relay_interest(z)
-      when  z is C | z is D, partner.z.min>=3
+  3z  "game forcing, slam interest, {z} fit"
+      shows we.fit(z).min>=8, relay_interest(z)
+      when  z is C | z is D
       sets  trump=z, forcing=game
       priority 1
 when answered nmf | answered nmf_gf | answered xy_gf
-  3C  "game forcing, slam interest, 4+ ♣"
-      shows C>=4, relay_interest(C)
-      when  partner.C.min>=3
+  3C  "game forcing, slam interest, ♣ fit"
+      shows we.fit(C).min>=8, relay_interest(C)
       sets  trump=C, forcing=game
       priority 1
-  3D  "game forcing, slam interest, 4+ ♦"
-      shows D>=4, relay_interest(D)
-      when  partner.D.min>=3
+  3D  "game forcing, slam interest, ♦ fit"
+      shows we.fit(D).min>=8, relay_interest(D)
       sets  trump=D, forcing=game
       priority 1
 
@@ -108,3 +106,16 @@ when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
       shows slam_possible_nt, !slam_sure_nt, balanced
       sets  ask=quant
       priority 2
+
+# ── After the slow call, opener's sign-off is passed ──────────────────
+#
+# 3y shows slam interest, not slam values. When opener answers it with the
+# game bid in the suit (slam-catch.bid "Signoff": he has no control to show
+# and no extras), responder passes unless the count on his floor reaches
+# the slam values on its own. Without it, the "18 of my own" clause of
+# `slam_values` sent him to 4NT and 5M with two keycards missing (first
+# measurement, 2026-12-13: 4S to 5S, 15 boards of S-SJS, -38).
+when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=3{trump}, partner.last=4{trump}, trump is H | trump is S
+  P   "to play, opener signed off"
+      when  !slam_count(trump)
+      priority 5
