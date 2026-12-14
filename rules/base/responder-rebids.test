@@ -570,3 +570,11 @@ S AQ2.KQ943.Q32.32      | 1D P 1H P 1S P   | 2C     | no club stopper: fourth su
 S A2.KQ943.AQ2.Q32      | 1D P 1H P 1S P   | 3NT    | club stopper, game values: 3NT
 S KQ54.AK43.A2.K32      | 1D P 1H P 1S P   | 2C     | four spades, slam interest (19): fourth suit, not 4S
 S KJ54.AQ43.32.K32      | 1D P 1H P 1S P   | 4S     | four spades, 13, no slam: game raise
+
+# 3NT after a two-level new suit needs a stopper in the unbid suit too
+# (1x-1y-2z, as 1x-1y-1z above; Soloway jump shifts PR, Rick 2026-12-13).
+card    21GF-DEFAULT
+dealer  N
+S AQ853.KJ2.Q43.J7      | 1D P 1S P 2H P | 3C  | 13 after the reverse, no club stopper: the fourth suit, not 3NT
+S AQ853.KJ2.43.J74      | 1D P 1S P 2H P | 3NT | 12 after the reverse: the fourth suit is out of reach (needs 13, or 10 opposite 16+), 3NT is all there is
+S AQ853.KJ2.43.K74      | 1D P 1S P 2H P | 3NT | 12 with a club stopper: 3NT
