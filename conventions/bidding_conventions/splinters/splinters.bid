@@ -397,6 +397,19 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       artificial
       priority 12
 
+# Responder over opener's new minor at the three level in a game force
+# (1♠–2♦–3♣–4♥, 1♠–2♣–3♦–4♥): the jump in the fourth suit agrees
+# opener's minor with four or more, a singleton or void in hearts and
+# slam interest (GIB's tree: "Splinter -- 4+ C; 1- H; 17+ total
+# points"; Rick 2026-12-14). With three spades responder raises spades
+# first (fast arrival, responder-rebids.bid), so it shows two or fewer.
+# Opener goes on by the slam rules, clubs agreed.
+after 1S (P) 2x (P) 3z (P) when by_resp, we.gf, x is C | x is D, z is C | z is D, z is not x
+  4H  "Splinter: 4+ {z}, at most one heart, slam interest"  alert
+      shows z>=4, spl_short(H), S<=2, slam_interest(z)
+      sets  trump=z
+      artificial
+
 # Responder over opener's single raise: a jump in a new suit (1m–1♥–2♥–
 # 3♠) or a double jump below game (1x–1M–2M–4y) is a splinter with slam
 # interest, 18+ support points: opposite the raise's 12-15 the plain

@@ -687,3 +687,15 @@ N K72.Q843.AJ85.43      | P P 1D P 1H P | 2H | four hearts: raise, not pass
 N K2.Q83.AJ8542.J7      | P P 1D P 1H P | 2D | six-card suit rebids
 dealer  N
 N K72.J83.AQ852.J7      | 1D P 1H P | 1NT | unpassed response is forcing: opener bids
+
+# Fast arrival over a game-forcing 2H (Grant and Rodwell, "Two Over One
+# Game Force"; Rick 2026-12-14): opener's jump to 4H is the minimum, 3H
+# the raise with extra values (16+ support points), the slam try.
+card    21GF-DEFAULT
+dealer  N
+N AQ874.K74.Q5.Q42      | 1S P 2H P | 4H | 13 HCP, 14 support points: the minimum, fast arrival
+N AQJ74.K74.Q5.K42      | 1S P 2H P | 3H | 15 HCP, 16 support points: extra values, the slam try
+card    21GF-GIB
+dealer  N
+N AQ874.K74.Q5.Q42      | 1S P 2H P | 4H | the minimum
+N AQJ74.K74.Q5.K42      | 1S P 2H P | 3H | extra values

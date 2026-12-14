@@ -2111,8 +2111,25 @@ not game still passes by the fallback (an open question: whether that
 pass should be read as "not game" instead). The reading of 3♠ after a
 takeout double is fixed separately (takeout-double.notes.md).
 
+## Fast arrival over a game-forcing 2♥ (Rick, 2026-12-14)
+
+1♠-2♥ in a game force: 4♥ is the minimum with no slam interest, 3♥ the
+raise with extra values, the slam try (Grant and Rodwell, "Two Over One
+Game Force"; Rick 2026-12-14). Before, 3♥ was any raise and 4♥ "game
+raise, 14-17 suit points", the opposite. The cut is 16 support points
+(`tuning.rebids.two_over_one.raise_slam_interest.support_points_min`):
+opener is the short-trump hand. The generic "raise, 4+" 3x is off there
+(`!(we.gf, x is H)`), so 3♥ reads one way. Opener's splinters (4♣/4♦,
+splinters.bid) and the six-card 2♠/3♠ rebids still come first. A 2♥
+that forces one round keeps the old pair. GIB's tree: 4♥ "balanced
+minimum, no minor control", 12-15 total; 3♥ 12-22. responder-rebids.notes.md
+has the whole design and the measurements.
+
 ## Sources
 
+- **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
+  Over One Game Force"; Rick, 2026-12-14. The cut is ours (16 support
+  points).
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above; 6-4 over 1NT shows
   the lower four-card suit first, 2026-11-09.
