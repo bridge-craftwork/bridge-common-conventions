@@ -158,6 +158,16 @@ when answered retransfer(M), !they.bid
   4M  "game, after the retransfer"             shows strength>=invite
   P   "to play, after the retransfer"          shows strength=signoff
 
+# Their double of my transfer, and my partner passed it (Brill round
+# robin 2026-12, board 4: 1C (1NT) X 2D (X) P (P), Q43.T9542.95.T63 had
+# no rule and the generic runout bid 2H, which partner read as "extra
+# values, six or more hearts, 16+"). The transfer's suit, to play: the
+# one call the pass leaves, and the text says so.
+when answered transfer(M), partner.last=P, rho.last=P
+  cheapest(M) "to play in my transfer suit, partner passed the double"
+      shows M>=5
+      priority -2
+
 when answered transfer(M)
   3M  "Sign off in the known fit"              shows suit_strength=signoff
       when partner.M>=4, !(partner.last=2{M})  # after a 2S or 2NT super-accept, not Brill's plain 4-card completion

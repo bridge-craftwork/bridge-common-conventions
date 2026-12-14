@@ -1107,8 +1107,12 @@ after 1x (*) 1z (*) when they.bid, z is not x
   # Read as a minimum, the minimum rebids' 15 (GIB: 12-14 total points
   # after 1♣ P 1♦ 1♠ and 1♦ P 1♥ 1N; Rick 2026-11-25). A stronger hand
   # with nothing to say still passes, by the fallback, which is not read.
-  P   "No further bid"  shows hcp+length_points<=15  priority -10
-  P   "No further bid"  priority -20
+  P   "No further bid"  shows hcp+length_points<=15
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -20
 # Their pass leaves partner's free bid unanswered, and it is not a call
 # opener may leave: with nothing else, he repeats his own suit.
 after 1x (*) 1z (P) when they.bid, z is not x
@@ -1341,7 +1345,9 @@ after 1x (*) 2z (*) | 1x (*) 3z (*) | 1x (*) 4z (*) when they.bid, z is not x, p
   cheapest(x) "Rebids {x}"
       when  we.forcing = round, partner.z>=5   # a free bid, not a cue bid of their suit
       priority -8
-  P   "No further bid"  priority -10
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
 after 1x (1y) 2z (P) | 1x (2y) 2z (P) | 1x (2y) 3z (P) | 1x (3y) 3z (P) when y is not x, z is not x, z is not y
   cheapest(N) "Balanced with a stopper in {y}, minimum"
       shows balanced | shape 5-4-2-2, hcp<=t_invitation_try_hcp_min-1, z<=3
@@ -1401,7 +1407,9 @@ after 1x (*) 2x (*) when they.bid
       shows balanced, hcp>=19
       when  x is C | x is D
       when  they.strain is none | they.strain is N
-  P   "No further bid"  priority -10
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
 # A jump raise over their call is preemptive, so opener bids the game or
 # lets it alone.
 # In a major, opener's own points (Rick, 2026-11-25): 18 HCP plus length
@@ -1416,7 +1424,9 @@ after 1x (*) 3x (*) when they.bid
       shows tp(x)>=19
       when  x is C | x is D
       sets  trump=x
-  P   "No further bid"  priority -10
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
 # Over a two-level overcall three of opener's suit is often the cheapest
 # raise, 7-10, not a jump; it was read as preemptive, so 16-21 passed
 # (2026-09-26: 51 corpus boards with 25+ HCP and game on).
@@ -1480,7 +1490,9 @@ after 1x (*) 1N (*) when they.bid
       shows hcp>=18, x>=6
       when  lho.last=X, x is C | x is D
       priority -2
-  P   "No further bid"  priority -10
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
 
 # ── Partner redoubled ────────────────────────────────────────────────
 # The redouble is 10+ and says we own the hand, so opener has nothing to
@@ -1516,7 +1528,9 @@ after 1x (X) XX (*)
       when  maybe lho.C<=4, maybe rho.C<=4
       sets  ask=signoff
       priority -2
-  P   "No further bid"  priority -5
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -5
 
 # ── Partner passed and they kept bidding ─────────────────────────────
 # Partner has nothing (0-5 over a double, or nothing to say over an
@@ -1584,9 +1598,13 @@ after 1x (*) P (*) when they.bid
   # below, which partner does not read (BIDDING-MODEL 3.6). Not over a
   # double (1x P P (X) P): opener passes it with any strength, waiting for
   # partner's answer (GIB 12-22).
-  P   "No further bid"  shows hcp+length_points<=17  priority -10
+  P   "No further bid"  shows hcp+length_points<=17
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -10
       when  !rho.last=X
-  P   "No further bid"  priority -11
+  P   "No further bid"
+      when  !passes_out_artificial   # never pass out our own artificial bid (base.bid)
+      priority -11
 
 # ── They bought it and partner passed: opener reopens ────────────────
 # `1x (1y) P (P)` and `1x (2y) P (P)` were 2,725 dead boards in the
