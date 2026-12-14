@@ -84,16 +84,14 @@ bids a feature or 3NT with a maximum (unchanged).
 
 **Per card** (what each stock card plays on 1C-2H, 2-level jumps):
 
-| card | jump shift |
+| card | jump shift (1C-2H over 1C, 17+ hand over 1H) |
 |---|---|
-| 21GF-DEFAULT and the other 21GF BBA cards that tick the strong box (Flannery, Multi, Puppet, ...) | weak (new default) |
+| 21GF-DEFAULT and the other 21GF BBA cards that tick the strong box and play 2/1 (Flannery, Gazzilli, MSS, Multi, NoInvertedMinor, Ogust, PolishTwoSuiters, Puppet, SPECIALS, GIB-Bergen) | weak (new default) |
 | 21GF-WJS-MSS | weak (its own box, as before) |
-| 21GF-GIB, 21GF-GIB-Bergen | weak in the pack today: they cannot be told from DEFAULT by any card field; see the follow-up below |
-| Brill | Soloway (card field; the brill profile) |
-| Basic-Bridge, SAYC, Natural | strong (Soloway types at 17, 18 balanced): SAYC/Acol cards, "own system" |
-| Natural-4CM | strong (Acol card) |
-| BEN-GIB-BBO | neither (strong box off, as before) |
-| 21GF-SPECIALS2 | neither (strong box off) |
+| 21GF-GIB | weak in the pack today: no card field tells it from DEFAULT; see the follow-up below |
+| 21GF-SPECIALS2, BEN-GIB-BBO, Brill | Soloway (their `soloway` field; GIB's types, `soloway.bid`); no weak jump |
+| 21GF-MSTandMSS | strong, Soloway types at 17 (its card does not play 2/1) |
+| Basic-Bridge, SAYC, Natural, Natural-4CM | strong, Soloway types at 17 (SAYC and Acol cards: their own system) |
 | Precision cards | their own 1C; no change |
 
 **Follow-up for rusty-bidding-bot (not in this pull request).** Rick wants
