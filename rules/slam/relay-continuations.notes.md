@@ -227,8 +227,31 @@ d3ba6ed) 36 boards: **-38.0 IMPs (-1.05/bd; halves -8.9 / -29.0, agree)**,
 no gains: 2NT -> 2S after a reverse (10 boards -18; the forced 2NT is
 better), pass -> 2S (9 boards -11), 2NT -> 2H (2, -10). Par decides: reverted
 (commit c417d45 and its revert on the branch), the rule stays "Weak: 6+".
-GIB differs from us here and the corpus says we are right; open for Rick
-(question 3 of the PR).
+GIB differs from us here and the corpus says we are right. **Rick,
+2026-12-14: keep "6+".**
+
+## Third set and the pooled line (2026-12-14, Rick: the -0.1/bd line is pooled)
+
+S-SJS3: the same `--where` as S-SJS and S-SJS2, `--from pavlicek:1M@5`, the
+deals of both removed (1,690 boards, BBA reference bid once). One binary (rbb
+3ef4844), `compare --par-all`, p default. C = f4e23d9 (the merged pack at
+d3ba6ed plus the 4NT floor of #272: the Soloway commits #260, #266, #272, and
+nothing of #267/#268/#269/#271, which would pollute the comparison); A =
+e466c2d. Cross-check T = the bottom-review tip 4314e43 (everything merged)
+on the three sets.
+
+| set | boards | A -> C | halves | A -> T (tip) |
+|---|---:|---|---|---|
+| S-SJS | 2,000 | -188.2 (-0.17/bd) | -105.6 / -82.6 agree | -173.2 (-0.16) |
+| S-SJS2 | 1,681 | -84.7 (-0.09/bd) | -87.9 / +3.2 differ | -54.7 (-0.06) |
+| S-SJS3 | 1,690 | -387.7 (-0.42/bd) | -4.6 / -383.0 agree (lopsided) | -383.7 (-0.41) |
+| **pooled** | **5,371** | **-660.6 (-0.123/bd)** | **-198.1 / -462.4 agree** | **-611.6 (-0.114/bd)** |
+
+The third set decides the line against floor 17: pooled -0.123/bd (the tip
+-0.114), outside Rick's -0.1/bd, halves agreeing. S-SJS3's loss is the
+one-level responses that no longer jump: 1C P 2D -> 1D 125 boards -93, 1D P 2S
+-> 1S 121 -91, 1C P 2H -> 1H 128 -79, 1D P 2H -> 1H 152 -71, 1C P 2S -> 1S 116
+-63.
 
 ## Open
 
