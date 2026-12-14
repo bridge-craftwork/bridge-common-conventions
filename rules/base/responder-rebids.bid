@@ -707,10 +707,25 @@ after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, !(wjs_on, tw
   # of the one-round force (points<=12) contradicted the 2/1's 12+ HCP,
   # so its support was never recorded. Support points: the short-trump
   # hand counts shortness (Rick 2026-12-12).
+  # Priority 1 (Rick 2026-12-14): with three spades and four clubs the
+  # spade raise comes first, ahead of slam-entry's 4m.
   3M  "support for {M}, slam interest, forcing"  shows M>=3, tp(M)>=t_support_slam_interest_support_points_min
       when  we.gf
       sets  trump=M
+      priority 1                           # ahead of slam-entry's 4m (Rick 2026-12-14)
   4M  "game with support, no slam interest"  shows M>=3, tp(M)<=t_support_slam_interest_support_points_min-1
+      when  we.gf
+      priority 1
+  # No fit and slam values (Rick 2026-12-14): a quantitative 4NT with
+  # 19-20 opposite opener's likely floor, 6NT with more. Below the
+  # slam machinery: with four of opener's minor, slam-entry's 4m agrees
+  # it and the keycard ask follows. A direct 4NT is this one.
+  4N  "quantitative, no fit, slam invitation"
+      shows M<=2, z<=3, strength(points, points) >= slam_invite, strength(points, points) < slam, C>=2, D>=2, H>=2, S>=2
+      when  we.gf
+      sets  ask=quant
+  6N  "slam in notrump, no fit"
+      shows M<=2, z<=3, strength(points, points) >= slam, C>=2, D>=2, H>=2, S>=2
       when  we.gf
   # The jump in the fourth suit below 4M is a splinter for opener's
   # minor (splinters.bid); 3NT the game without slam interest, 4m
@@ -733,11 +748,16 @@ after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, !(wjs_on, tw
 # game is there. The 2NT is 15-17 balanced where the 2/1 forces one
 # round; in a game force it is the style's (above): with a major fit
 # fit.bid plays 4M or agrees it below game first, and otherwise 3NT.
-# Over opener's 2NT in a game force fast arrival is not played yet
-# (Rick 2026-12-14 asked for it): the 3M slam try with 16+ support
-# points lost on 2,000 selected deals (-99 IMPs on 74 boards, opener's
-# slam count over the 16 floor overbid), so fit.bid's 4M and
-# slam-entry's 31-count 3M stay (responder-rebids.notes.md).
+# Fast arrival over opener's 2NT in a game force (Rick 2026-12-14): with
+# three of his major the raise below game shows extra values and is the
+# slam try, the jump to game the minimum. Ahead of fit.bid's game in the
+# fit (priority 1).
+after 1M (P) 2x (P) 2N (P) when x is not M, we.gf, !(wjs_on, two_level_jump(x, M))
+  3M  "support for {M}, slam interest, forcing"  shows M>=3, tp(M)>=t_support_slam_interest_support_points_min
+      sets  trump=M
+      priority 2                           # fast arrival: ahead of fit.bid's 4M (priority 1)
+  4M  "game with support, no slam interest"  shows M>=3, tp(M)<=t_support_slam_interest_support_points_min-1
+      priority 2
 after 1y (P) 2x (P) 2N (P) when x is not y, !(wjs_on, two_level_jump(x, y))
   # Not with a known eight-card major fit, in opener's major or my own
   # long one: fit.bid plays 4M (2026-12-06).
