@@ -717,6 +717,9 @@ What stays lost against A is the balanced 15-17 hand with a five-card suit
 
 **Sources** are at the end of this file.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14: the passed-hand two-over-one (GIB `P-P-1D-P 2C`, "Non-game-forcing two-over-one, 5+ C, 3- D, 9-11 HCP") follows GIB on the GIB card. **Not built:** it needs a field and a rule, two clusters and 495 PBS boards in the scan; left on the gap list.
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

@@ -258,6 +258,11 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 16 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14 ("yes to all"):
+- **Double-jump splinters over minors** (batch b): responder's 1D-4C (short clubs, five diamonds, 11-15 HCP, 14+ support points, no four-card major: GIB "Splinter -- 1- C; 5+ D; 3- H; 3- S; 14+ total points"; 177 call-clusters, 16,117 PBS boards at 1D-P) and opener's 1C-1D-3H/3S (four diamonds, short in the suit bid, 17-21 HCP, 19+ support points: GIB "Splinter -- 4+ C; 4+ D; 1- H"; not under Transfer Walsh). Answers: 3NT with the short suit stopped, else five of the minor; the slam machinery carries on. Not written: the 4D double-jump raise (GIB 1C-1D-4D, four clusters).
+- **1m-1M-3x** (batch c): GIB's card makes opener's jump below responder's major a splinter (1C-1H-3D, 1C-1S-3D/3H, 1D-1S-3H), the default card keeps it the natural jump shift. New treatment `opener_three_level` (default false, the default card); the GIB card sets it in `cards/json/21GF-GIB.json` (rusty-bidding-bot). A jump shift denies four of the major, so a hand that splinters never jump-shifts. Responder signs off in game or asks for keycards; the control bids of the four-level answers are not written for these. Ahead of the same hand's four-level splinter (priority 3).
 ## Sources
 
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in

@@ -52,7 +52,7 @@ after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z
   # grid 2026-11-28: GIB "Fourth suit forcing, 13+ total points" at
   # 1H-1S-2D-3C, 8+ HCP after a reverse; Brill's 4SF rule set reads it
   # too). Standard practice.
-  cheapest(w)  "Fourth suit forcing at the three level: game values"  alert
+  cheapest(w)  "Fourth suit forcing: at the three level, game values"  alert
       shows points>=t_fourth_suit_values_total_points_min | (points>=t_fourth_suit_level_total_points_min, partner.hcp.min>=16)
       when  fsf_on, w is not x, w is not y, w is not z, cheapest_rank(w) >= 15, cheapest_rank(w) <= 17, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=game
@@ -87,10 +87,10 @@ when answered fsf(x, y, z, w)
   # A six-card major plays game opposite opener's doubleton or less rather
   # than 3NT (BIDDING-MODEL 3.12: the six-card major is shown before
   # notrump; responder-rebids.bid sends those hands through here).
-  4y  "Game: 6+ {y}"                              shows y>=6, points>=12
+  4y  "game, 6+ {y}"                              shows y>=6, points>=12
       when  y is H | y is S, !relay_interest(y) | !under_game(y)   # with slam interest, 3y (relay-continuations.bid)
   3N  "Game in notrump"                           shows points>=12
       priority -1
-  P   "No game: invitational values"   shows points<=12
+  P   "no game, invitational values"   shows points<=12
       when  !we.gf
       priority -5

@@ -160,3 +160,18 @@ card    21GF-DEFAULT bidding_conventions/gambling_3nt=false
 N AK3.AQ4.KQ32.KJ3      |         | 2C     | balanced 22, no Gambling 3NT: 2C
 card    21GF-DEFAULT bidding_conventions/gambling_3nt=false notrump.two_nt.range_min=21 notrump.two_nt.range_max=22
 N AK3.AQ4.KQ32.KJ3      |         | 2N     | balanced 22: the card's 2NT range
+
+# ── Strong 2C is forcing one round, not game forcing (Rick, 2026-12-14)
+card    21GF-DEFAULT
+dealer  S
+# 2C-2D-2NT / 3NT show no force: a bust responder may pass.
+N 8632.J54.973.T62      | 2C P 2D P 2NT P           | P      | 2C-2D-2NT is not forcing: pass with a bust
+N 8632.J54.973.T62      | 2C P 2D P 3NT P           | P      | 2C-2D-3NT is not forcing: pass with a bust
+# A new suit at the two level is forcing one round: the bust bids the second negative.
+N 8632.J54.973.T62      | 2C P 2D P 2H P            | 3C     | 2C-2D-2M is forcing one round: the second negative, not a pass
+N 8632.J54.973.T62      | 2C P 2D P 2S P            | 3C     | 2C-2D-2S is forcing one round
+# The three-level new suit and a positive response are game forcing.
+N 8632.J54.973.T62      | 2C P 2D P 3C P            | 3D     | 2C-2D-3C is game forcing: the second negative, not a pass
+N K632.J54.Q973.T6      | 2C P 2D P 3C P            | 3NT    | game forcing: 3NT, not a pass
+N J632.QJ954.97.T6     | 2C P 2H P 3H P            | !P     | a positive response is game forcing: responder does not pass opener's 3H
+S AKQ642.K8.AKJ9.6      | 2C P 2D P 2H P 2S P       | !P     | the second call over opener's suit is game forcing: opener goes on

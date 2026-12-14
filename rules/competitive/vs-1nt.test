@@ -120,3 +120,15 @@ ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
 S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | weak 1NT: Cappelletti
 ew-card 21GF-DEFAULT
 S AQ652.QJ82.3.AJ2          | 1NT       | 2S     | strong 1NT: natural five spades
+
+# After pack #264: 2NT, naturals once the transfer or Stayman is answered,
+# and the balancing seat (GIB gap scan, Rick 2026-12-14).
+card    21GF-DEFAULT
+dealer  E
+vul     None
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D   | 2NT    | 20 HCP balanced, hearts stopped
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C   | 2NT    | 20 HCP balanced, clubs stopped
+S KQJ98.52.AQ4.J72          | 1NT P 2D P 2H | X   | takeout double beats the natural spade bid
+N KQJ98.52.Q74.J72          | 1NT P 2D P 2H P P | 2S | five spades, balancing
+N 52.A2.KQJ876.K72          | 1NT P 2H P 2S P P | 3D | six diamonds, balancing
+S 52.KJ982.A7.AQJ7          | 1NT P 2C P 2D | 2H | five hearts over Stayman's 2D

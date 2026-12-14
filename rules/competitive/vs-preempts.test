@@ -156,3 +156,11 @@ S KQJ953.A4.K82.Q5   | 2D | P  | Benjamin 2D: no jump overcall
 card    21GF-DEFAULT
 ew-card 21GF-DEFAULT
 S KQJ953.A4.K82.Q5   | 2D | 3S | a weak 2D: a good six-card suit still jumps
+
+# 4S over a weak 2S: both minors (GIB gap scan, Rick 2026-12-14).
+card    21GF-DEFAULT
+dealer  E
+vul     None
+S A.32.AKJ72.AKQJ9          | 2S         | 4S     | five-five minors, 20+: the cue shows both
+N A3.2.KQ872.KQJ93         | 2S 4S P    | 5C     | partner's minors: clubs on equal length
+N A3.2.KQJ872.Q873        | 2S 4S P    | 5D     | partner's minors: the longer minor, diamonds

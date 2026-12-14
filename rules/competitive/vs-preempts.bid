@@ -64,6 +64,7 @@ module vs-preempts "Defence against preempts"
   param  t_stopped_hcp_max = tuning.competitive.vs_preempts.direct.stopped.hcp_max   # 18
   param  t_stopped_hcp_min = tuning.competitive.vs_preempts.direct.stopped.hcp_min   # 16
   param  t_strong_jump_overcall_hcp_min = tuning.competitive.vs_preempts.direct.strong_jump_overcall.hcp_min   # 15
+  param  t_minors_cue_points_min = tuning.competitive.vs_preempts.direct.minors_cue.points_min   # 20
   param  s2c = defence_to_strong_openings.strong_2c
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
 
@@ -152,6 +153,14 @@ after (2x) when x is not N, rho.hcp.max <= their_preempt_max
   4H  "seven or more hearts, game"
       shows H>=7, H>S, hcp+length_points>=t_overcall_13_points_min
       when  x is not H
+  # Over a weak two in spades, 4S is the cue of their suit and shows both
+  # minors, five-five, forcing to five clubs (GIB's tree at 2S: "Minors --
+  # 5+ C; 5+ D; 20+ total points; forcing to 5C"; gap scan, Rick 2026-12-14).
+  4S  "both minors, five-five, {t_minors_cue_points_min}+ total points, forcing"  alert
+      shows C>=5, D>=5, H<=3, hcp+length_points>=t_minors_cue_points_min
+      when  x is S
+      artificial
+      priority 1
   # GIB: 18- total points over a weak two (Rick 2026-11-25). Partner
   # reads the top; a stronger hand with no call passes by the fallback,
   # which is not read (BIDDING-MODEL 3.6).
@@ -159,6 +168,11 @@ after (2x) when x is not N, rho.hcp.max <= their_preempt_max
       priority -10
   P   "No overcall"
       priority -20
+
+# Partner's 4S over their weak two spades: the minor to play, clubs when equal.
+after (2S) 4S (P) when lho.hcp.max <= their_preempt_max
+  5C  "Preference, clubs"             shows C>=D
+  5D  "Preference, diamonds"          shows D>C
 
 # ── Balancing over their weak two: (2x) P (P) ───────────────────────
 # BBA (probes/vs-w2-2H-bal.toml): lighter than direct. A reopening double
