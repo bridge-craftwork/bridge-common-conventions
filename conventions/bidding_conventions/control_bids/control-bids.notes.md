@@ -397,6 +397,48 @@ Tripwire: `compare --limit 50` of every scenario changed 6 boards (+1);
 - Extend the try to opener after 1M-2M / 1M-3M (the generic limited
   context)? Not measured here.
 
+## Follow-ups to the try (Rick, 2026-12-14)
+
+Rick's rulings on #288: (1) let `we.worth_try` read partner's likely
+range, as `minimum`/`maximum(tp(x))` do (the 40% rule, rbb #183), and
+replace `losers <= 5` with it if that is no worse; (2) give opener the
+same try after 1M-2M and 1M-3M.
+
+**(1) The slam layer read at partner's likely top: not adopted.** Engine
+branch `worth-try-likely` (rbb, off main 31debb2): `worth_try`'s "partner
+at his top" becomes the top 40% (rounded up, at least two points) of his
+likely range instead of the honest end. Measured with that one binary on
+the 1x-1M-2M/3M set above, base the bottom-review tip (d96517b, with
+`losers <= 5`):
+
+| gate | changed | verdict (halves) | slams on changed boards, bid / made |
+|---|---|---|---|
+| `!no` (try, ask or yes) and the count, replacing the loser count | 256 | -172.1 (-117.7 / -54.4) | 21 / 14 -> 124 / 59 |
+| try or yes only | 254 | -172.1 (-106.7 / -65.4) | 21 / 14 -> 122 / 58 |
+| the loser count and `!no` together | 54 | -55.0 (-35.0 / -20.0) | 17 / 10 -> 5 / 2 |
+
+Still too willing (a slam made half the time), and as an extra filter it
+removes winning tries. The loser count stays.
+
+**(2) Opener's try: adopted over 1M-2M, not over 1M-3M.** The same three
+rules (the try, partner's minimum sign-off, the pass of it) reached by
+`1M (P) 2M (P)`. Targeted set: 2,000 Pavlicek deals (dealer North, IMPs,
+no restriction on East-West: North 15-21 HCP with five of a major, South
+6-12 with three) kept where the base bids 1M-2M or 1M-3M with North 15+.
+
+| arm | changed | verdict (halves) |
+|---|---|---|
+| after 1M-2M and 1M-3M | 121 | -66.4 (-95.4 / +28.9) |
+| of which 1M-2M | 45 | +71.9 |
+| of which 1M-3M | 76 | -138.3 |
+| **adopted: after 1M-2M only** | 45 | **+71.9 (+20.0 / +52.0)** |
+
+Adopted: +1.60 IMPs a changed board, +0.036 a board of the 2,000; slams
+on the changed boards 5 bid, 2 made -> 16 bid, 11 made (whole set
+199 / 129 -> 210 / 138). Over the limit raise (11-12 support points) the
+try lost mostly as 1H-3H-3S (31 boards, -82): not diagnosed; a question
+for later.
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game
@@ -423,3 +465,6 @@ Tripwire: `compare --limit 50` of every scenario changed 6 boards (+1);
   signing off with a minimum), not yet cited to a book; Rick's rulings
   of 2026-12-12 (captaincy, the slam primitive) as the basis; the
   targeted measurement above.
+- **Opener's try after 1M-2M (2026-12-14):** Rick's ruling of that day
+  (follow-up 2 to #288) and the targeted measurement above; standard
+  practice, not yet cited.
