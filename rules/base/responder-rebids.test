@@ -579,3 +579,28 @@ dealer  N
 S AQ853.KJ2.Q43.J7      | 1D P 1S P 2H P | 3C  | 13 after the reverse, no club stopper: the fourth suit, not 3NT
 S AQ853.KJ2.43.J74      | 1D P 1S P 2H P | 3NT | 12 after the reverse: the fourth suit is out of reach (needs 13, or 10 opposite 16+), 3NT is all there is
 S AQ853.KJ2.43.K74      | 1D P 1S P 2H P | 3NT | 12 with a club stopper: 3NT
+
+# Fast arrival in a game-forcing 2/1 (Grant and Rodwell, "Two Over One
+# Game Force"; Rick 2026-12-14): the jump to game is the minimum, the
+# raise below game shows extra values (16+ support points) and is the
+# slam try. Before, 1S-2D-3C-3S took every hand with three spades and
+# 13+ and 4S ("points<=12") was read as nothing.
+card    21GF-DEFAULT
+dealer  N
+S K74.J5.AQ863.Q42      | 1S P 2D P 3C P   | 4S     | 12 HCP, 13 support points: the minimum, fast arrival
+S K74.A5.AQ863.Q42      | 1S P 2D P 3C P   | 3S     | 15 HCP, 16 support points: extra values, the slam try below game
+S Q7.KJ5.AQ863.Q42      | 1S P 2D P 3C P   | 3NT    | 14, two spades: game, no slam interest
+S 7.874.AKJ863.KQ4      | 1S P 2D P 3C P   | 3D     | six diamonds, no heart stopper: 3D, opener may hold hearts for 3NT (5D is read, not bid)
+S K74.J5.AQ863.Q42      | 1S P 2D P 2S P   | 4S     | the minimum over opener's 2S
+S K74.A5.AQ863.Q42      | 1S P 2D P 2S P   | 3S     | extra values over opener's 2S
+S K74.J5.AQ863.Q42      | 1S P 2D P 2H P   | 4S     | the minimum over opener's 2H
+S K74.A5.AQ863.Q42      | 1S P 2D P 2H P   | 3S     | extra values over opener's 2H
+S J7.K54.A63.AQ863      | 1H P 2C P 2H P   | 4H     | 14 HCP, 15 support points: the minimum
+S A7.K54.A63.AQ863      | 1H P 2C P 2H P   | 3H     | 17: the slam try
+
+# GIB's tree is fast arrival too (4S "3+ S; 14-16 total points", 3S
+# "Raise; forcing"; 4H a splinter for clubs): 21GF-GIB plays the same.
+card    21GF-GIB
+dealer  N
+S K74.J5.AQ863.Q42      | 1S P 2D P 3C P   | 4S     | the minimum
+S K74.A5.AQ863.Q42      | 1S P 2D P 3C P   | 3S     | extra values: the slam try

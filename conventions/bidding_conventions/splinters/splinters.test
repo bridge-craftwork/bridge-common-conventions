@@ -92,6 +92,14 @@ dealer  N
 vul     None
 S 4.KQ84.AJ93.K962          | 1H 1S   | 3S | the jump cue bid is the splinter
 
+# Responder's splinter for opener's new minor in a game force
+# (1S-2D-3C-4H; GIB's tree "Splinter -- 4+ C; 1- H; 17+ total points";
+# Rick 2026-12-14). Three spades raise spades first (fast arrival).
+card    21GF-DEFAULT
+dealer  N
+S 74.5.AK863.AKJ42      | 1S P 2D P 3C P   | 4H     | five clubs, a small singleton heart, slam interest: the splinter
+S K74.5.AK863.AKJ4      | 1S P 2D P 3C P   | 4C     | three spades: no splinter (4C agrees clubs, as before)
+
 # Double-jump splinters over minors (GIB gap scan, Rick 2026-12-14).
 card    21GF-DEFAULT
 dealer  N

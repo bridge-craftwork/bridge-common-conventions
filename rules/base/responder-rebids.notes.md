@@ -1286,8 +1286,127 @@ points; the 11+ raise was minors only). On the 100k random deals 28
 boards where we passed and BBA bid 4H or 3H cost -114 on our contract
 errors. A 4H rule now takes four hearts and 11+ points.
 
+## Fast arrival in every 2/1 game force (Rick, 2026-12-14)
+
+Explorer feedback on 21GF-DEFAULT after 1♠-2♦-3♣: 3♠ read "3+ ♠, 12+
+HCP" (every hand with three spades and 13 or more), and 4♠ "a minimum"
+showed no support at all: its `points<=12` contradicted the 2/1's 12+
+HCP, so the engine dropped what it showed ("4♠ contradicts what South
+showed before"). Rick: once a 2/1 game force is set, the jump to game in
+the major is a minimum with no slam interest; the raise below game shows
+three-card support and extra values, the slam try (Grant and Rodwell,
+"Two Over One Game Force"). The default treatment; the pack has no
+alternative to it in these positions (no picture jumps), so no card
+setting (card fields are forever, Rick 2026-12-10).
+
+Where (responder's support of opener's major, `we.gf` only; a 2/1 that
+forces one round keeps its rules):
+
+| after | 3M (slam try) | 4M (minimum) | before |
+|---|---|---|---|
+| 1M-2x-2M, 1M-2x-2z | 16+ support points | 11-15 | unchanged (2026-09-30) |
+| 1M-2x-3z | 16+ support points | 15 or less | 3M 13+ points, 4M "points<=12" (dropped) |
+| 1M-2x-2NT | not yet: slam-entry's 31-count 3M | fit.bid's 4M (no top) | tried, lost (below) |
+| 1♠-2♥ (opener, rebids.bid) | 16+ | 15 or less | 3♥ any, 4♥ "14-17 suit points" |
+
+The cut is the 2026-09-30 one (`tuning.rebids.responder.later.
+support_slam_interest.support_points_min`, 16; opener's
+`tuning.rebids.two_over_one.raise_slam_interest.support_points_min`):
+support points, as the short-trump hand counts them (Rick 2026-12-12).
+Rick's "usually 15+" is HCP; 16 support points is 15 HCP with a
+doubleton. No primitive fits yet: `strength` counts the sum on
+partner's floor (31 for a slam try is 18-19 support points here, which
+is slam-entry's own raise), and `minimum` reads only HCP, points or
+suit points, and opener's honest 10-21 range makes its bottom two
+points 12-13. A `minimum(tp(M))`, or the minimum of a nominal range, is
+the primitive to replace the number (question for Rick).
+
+**GIB (21GF-GIB, ruling c).** GIB's tree is fast arrival too, from the
+archived positions only (`gib_tree.py`, no new fetches): after
+1♠-2♦-3♣, 3♠ "Raise -- 3+ ♠; 13+ HCP; 14+ total points; forcing" and
+4♠ "3+ ♠; 13+ HCP; 14-16 total points" (opener then passes with 16-17);
+after 1♠-2♦-2♠ / 2NT / 3♦ and 1♥-2♣-2♥ the same 4M 14-16 against an
+open 3M; after 1♠-2♦-2♥ GIB's 2♠ is the raise and 3♠ 17+; after 1♠-2♥
+opener's 4♥ is "balanced minimum, no minor control", 12-15 total, and
+3♥ any 12-22. Our 4M tops at 15 support points, a point under GIB's 16
+(one-point ranges stay, Rick 2026-11-28), so 21GF-GIB plays the same
+rules; it picks no tuning profile, so a GIB cut would need one.
+
+**The rest of the list after 1♠-2♦-3♣** (Rick's explorer):
+
+- **4♥** read "Game in the heart fit; 12-18 HCP, 3+ spades": base.bid's
+  fallback, hearts never bid. Now a splinter for opener's clubs
+  (splinters.bid, GIB's tree the same): 4+ clubs, a singleton or void
+  in hearts, two or fewer spades, slam interest.
+- **4NT, 6♣** read "3+ spades": the keycard rules (rkcb-1430.bid,
+  priority -1) show nothing of their own, so the reading was the denial
+  of every priority-0 call, and denying 3NT ("no fit": points>=10,
+  spades<=2) left three spades. 4NT asks in clubs (`kc_open`: the last
+  suit we bid, no major shown; GIB's tree: "Blackwood (C)"). The fix is
+  3NT's top in a game force: "no slam interest", `strength(points,
+  points) < slam_invite`, 18 or less opposite opener's likely 12 (GIB
+  13-18 HCP). Denying it no longer settles the spades.
+- **5♦** read "12-15 HCP, unbalanced, 3+ spades, 8+ diamonds" (Rick's
+  explorer: "Total 16"): rule-side, and the arithmetic holds. base.bid's
+  "Game in the diamond fit" shows `D + partner.D.min >= 8` and opener
+  showed no diamonds, so 8+; the 2♦ response's 4-8 made it exactly
+  eight; the denial of 3NT made it three spades, the denials of the
+  rest 12-15 HCP. Eight diamonds are four length points, so total and
+  declarer points 16-19 (16-21 with tens), and the engine's reading
+  carried no likely range (no sampled hand fits it), which may be where
+  the explorer's single 16 comes from; nothing to change in the engine.
+  Now 5♦ has a rule read as six or more diamonds, two or fewer spades,
+  no heart stopper for 3NT, no slam interest (12-16 HCP as read). It is
+  never chosen (`bare(C), !bare(C)`, the read-only device of
+  rkcb-1430.bid): bid, it cost on the selected deals by bypassing 3NT
+  opposite opener's heart stopper; 3♦ finds it.
+
+Left alone: a hand with three spades, four clubs and slam values agrees
+clubs with slam-entry's 4♣ (it outranks the 3♠ raise on
+descriptiveness), as before. A 19+ hand with no fit has no call of its
+own after 1♠-2♦-3♣ and bids base.bid's 3NT, now read as 18 or less (it
+was read as 10+ before). 1M-2m-3m (opener raised responder's minor):
+3M is the stopper ladder's "no stopper to show", so fast arrival does
+not apply there yet; 4M keeps "Game with support", no top.
+
+**Measurements** (2026-12-14, rbb v0.25.0, 21GF-DEFAULT both sides; base
+the merge base d3ba6ed; errors_diff, the actor's contract errors,
+p-weighted; positive = fewer errors):
+
+- **Selected deals**: 2,000 from the Pavlicek index (`rbb select
+  --rotate`, North 12-18 with five of a major, South 12-19 with three
+  of it or a five-card heart 2/1 with three hearts opposite, East and
+  West 8 HCP or less; BBA's 21GF-DEFAULT auctions as the reference).
+  First version, with the 2NT position: 313 boards changed, **-42.8**
+  (halves -58.9 / +16.1, differ); the 2NT tries alone -99 on 74 boards
+  (1M-2x-2NT-3M then opener's control bids and keycard over the 16
+  floor, slams one trick short). Without them (the PR): 228 boards
+  changed, **+59.4** (halves +24.3 / +35.1, agree), distance from par
+  and the doubling side unchanged in sign. By first differing call:
+  1S-2D-3C 3S→4S +39 (46 boards), 1H-2x-3C 3H→4H +35 (34), 1S-2H
+  opener 3H→4H +24 (61), 4H→3C/3D +27 (15), 3H→3S +18 (11); against,
+  the opener's continuations over the stronger 3M (4C/4D/4NT instead of
+  4M) -44 on 10 boards and 1S-2H 4H→3H -12 (27).
+- **2/1 scenarios** (Two_Over_One, Reverse_After_Two_Over_One,
+  Splinters, Splinters_By_Opener; 2,000 boards): 22 changed, +5.0
+  (halves -11 / +16, differ: noise).
+- **Tripwire** (every scenario, --limit 50): 32 changed, +18.0 (halves
+  +8 / +10). Calls outside these positions that changed are the
+  readings' knock-on (opener over 3NT, now topped; over the 3M try).
+- **After merging bottom-review** (#267-#272; base 4314e43), the same
+  2,000 deals: 227 boards changed, **+71.4** (halves +36.3 / +35.1,
+  agree); distance from par +59.
+- The first version's 5♦ (chosen) cost -10 on 2 boards (1♠-2♦-3♣-5♦
+  with opener's hearts stopped, 3NT cold): now read only.
+
 ## Sources
 
+- **Fast arrival** (2026-12-14): Grant and Rodwell, "Two Over One Game
+  Force" (the jump to game in an agreed major after a 2/1 is the
+  minimum, the raise below game the stronger hand); Rick, 2026-12-14
+  (the default treatment, opener's and responder's support, 21GF-GIB by
+  GIB's tree); GIB's bidding tree for the positions quoted, archived
+  answers only. The cuts are ours (16 support points, 2026-09-30).
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
 - **Rick's rulings**, dated in the sections above (ticket b400, 2026-10-02: a major fit before 3NT) (the ranges and
   invitations 2026-09-22, the ladder catch-all 2026-09-27, the minor-fit
