@@ -605,23 +605,23 @@ lost 155 X-IMPs at DD (about 0.31 a board). Today's calls:
 
 | Auction | Doubler's call (new) |
 |---|---|
-| 1D X P 1S P, no fit, no five-card suit of his own | cue bid of their suit, 2D: 18+, any shape, artificial, forcing for a round |
-| the same with a five-card suit | the suit, forcing for a round (before, non-forcing and passed with a singleton: #16) |
-| the same with a six-card suit and 19+ | the jump in the suit, forcing for a round |
-| 1D X P 2S P (a jump advance) | the cue bid a level higher (3D) |
-| semi-balanced 19-21, their suit stopped | 1NT / 2NT, as before, but any shape with no singleton or void and no six-card suit (`semibalanced, longest<=5`; it was only 4-3-3-3, 4-4-3-2, 5-3-3-2) |
+| 1D X P 1S P, no fit, no five-card suit of his own | cue bid of their suit, 2D: 18+, any shape, artificial, forcing for a round (lowest priority: every natural rebid outranks it) |
+| the same with a five-card major | the suit, now forcing for a round (before, non-forcing) |
+| the same with a five-card minor | the suit, not forcing, at most 20 HCP (21+ cues: board 12 over 1C) |
+| the same with a six-card major and 19+ | the jump in the suit, forcing for a round |
+| balanced 19-21, their suit stopped | 1NT / 2NT, unchanged (a semi-balanced version, any shape with no singleton, lost the advancer's game bid: responder-rebids.bid:1750 needs `partner.balanced`; first A/B -152 IMPs; not adopted) |
 | 1C X 2C P P, 1D X 3D P P with 18+ | the second double (extras, still takeout), whatever the length of their suit |
 
 Advancer answers a cue bid (`td_cue`) with a new suit of four or more, notrump
 with their suit stopped, a five-card rebid of his own suit, or the least lie
 (a pass is ruled out by the force). He answers the strong new suit
-(`td_new`) with a raise on three, a new four-card suit, notrump with a
+(`td_new`, a major only) with a raise on three, a new four-card suit, notrump with a
 stopper, or his own suit again. The doubler then bids the major game with
 four trumps and 22+ total points, jumps with 19-21, raises once below that,
 bids 3NT with 22+ and their suit stopped, else passes.
 
 Board 12, replayed: 1D X P 1S P 2D P 2H P 4H (par 4H+1; the field's 4H);
-1C X P 1S P 2D P 2H P 4H; 1C X 2C P P X P 2H; 1D X 3D P P X P 3S.
+1C X P 1S P 2C P 2H P 4H; 1C X 2C P P X P 2H; 1D X 3D P P X P 3S.
 
 **Read as 18+:** the cue bid and the strong new suit `converts X`, so partner
 reads the hand by the call (18+ points), not by the takeout shape; the
@@ -630,12 +630,32 @@ the three). The never-chosen reading rule of the opening double
 now says "Takeout: the unbid suits and 12+, or any 18+", the text a robot
 (`explain`, announce) sees; the chosen rule above it already had it.
 
+**Measurement** (rbb-strongx-runs: 2,000 Pavlicek deals where North holds
+17+ HCP and West opens a one-level suit, 21GF-DEFAULT, all of which North
+doubles; `compare` merge base 1466384 against the branch,
+`errors_diff.py`, judged on the doubler side's contract errors, p default):
+353 boards changed (180 even / 173 odd); **VERDICT +113.9 IMPs, +0.32 per
+changed board, +0.057 per population board; halves +78.1 / +35.8, agree**.
+Context at p = 1 (a down contract taken as doubled): contract -36 (halves
+-3 / -33), distance from par +121, side IMPs +136; the opponents' doubling
+errors -285 (the engine, defending, doubles the new overbids less than it
+did the old passes). Two earlier arms were worse and changed the design: the
+semi-balanced notrump (-152 on the whole, the lost 3NT of
+responder-rebids.bid:1750) and the forcing minor new suits, minor jumps and
+the cue bid over a jump advance (their answers reached the three level
+and lost). Hands: by first differing call the gainers are the majors
+raised after the strong major new suit (+142 over 107 boards) and the
+second double; the losers are the cue bid over 1C (-18, 36 boards, an
+18-20 count with a weak advancer reaching 3NT) and advancer's diamond
+answers (-29, 19 boards).
+
 **Decisions made here, Rick to confirm:**
 
-- A new suit by the strong doubler is forcing for a round. Standard
-  practice varies (Cohen: "doubling and then bidding shows 18+", not
-  necessarily forcing). Forcing is what the board needs: advancer must
-  name his four hearts.
+- A new major by the strong doubler is forcing for a round (a minor is not,
+  and shows at most 20 HCP). Standard practice varies (Cohen: "doubling
+  and then bidding shows 18+", not necessarily forcing). The forcing major
+  is what the measurement favours (+142 on the raises); the forcing minors
+  lost.
 - Notrump stays 19-21 (not 18-19 / 20-21): our 1NT overcall covers through
   18 HCP (`nt_max`), so 18 balanced never doubles. Deviation from the
   usual 18-19.
@@ -645,7 +665,9 @@ now says "Takeout: the unbid suits and 12+, or any 18+", the text a robot
   not here: that double is the penalty-double family
   (`penalty-doubles.bid:487`), whose follow-ups are another branch.
 
-**Open:** after the cue bid the doubler's calls past the first answer (a
+**Open:** the cue bid over 1C and advancer's diamond answers lose a little
+(above); the cue over a jump advance (3x) is not written (it lost);
+after the cue bid the doubler's calls past the first answer (a
 fit raised, 3NT) are a short list; slam tries and the cue bid's own
 continuations (advancer's jump answers, the double of an intervening bid)
 are not written.

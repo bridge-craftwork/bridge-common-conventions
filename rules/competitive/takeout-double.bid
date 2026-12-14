@@ -193,9 +193,9 @@ after (1x) X (P) 1y (P)
   4{y} "game, four-card support for partner's major, above {t_support_points_max} total points"
       shows y>=4, hcp+length_points>=t_support_points_max+1
       when  y is H | y is S
-  1N  "Power double: semi-balanced, above a 1NT overcall, a stopper in {x}"
+  1N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
       converts X
-      shows semibalanced, longest<=5, hcp>nt_max, hcp<=nt_max+3
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(x)
   cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit"
       converts X
@@ -207,15 +207,17 @@ after (1x) X (P) 1y (P)
       sets   forcing=round
       shows H>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  x is not H, y is not H
+  # A minor suit is not forcing, so it shows at most 20 HCP: 21+ cue bids
+  # (board 12 over 1C: 21 HCP, 2D was passed, the cue bid finds 4H).
   cheapest(D) "{t_spade_suit_points_min}+ total points and a five-card diamond suit"
       converts X
-      sets   forcing=round
-      shows D>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      shows D>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
       when  x is not D, y is not D
+  # A minor suit is not forcing, so it shows at most 20 HCP: 21+ cue bids
+  # (board 12 over 1C: 21 HCP, 2D was passed, the cue bid finds 4H).
   cheapest(C) "{t_spade_suit_points_min}+ total points and a five-card club suit"
       converts X
-      sets   forcing=round
-      shows C>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      shows C>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
       when  x is not C, y is not C
   # A strong one-suiter jumps (Robson/Segal, Partnership Bidding, the
   # strong double's second call; Bergen, Points Schmoints): six cards
@@ -231,18 +233,6 @@ after (1x) X (P) 1y (P)
       sets   forcing=round
       shows H>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3
       when  x is not H, y is not H
-      priority 1
-  jump(D) "{t_forced_jump_raise_points_min}+ total points and a six-card diamond suit, a jump"
-      converts X
-      sets   forcing=round
-      shows D>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3
-      when  x is not D, y is not D
-      priority 1
-  jump(C) "{t_forced_jump_raise_points_min}+ total points and a six-card club suit, a jump"
-      converts X
-      sets   forcing=round
-      shows C>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3
-      when  x is not C, y is not C
       priority 1
   # The strong double with no suit of its own and no fit: the cue bid of
   # their suit, any shape, forcing for a round (the "any 18+" of the
@@ -306,38 +296,26 @@ after (1x) X (P) 2y (P)
       when  x is not H, y is not H
   cheapest(D) "{t_spade_suit_points_min}+ total points and a five-card diamond suit"
       converts X
-      sets   forcing=round
       shows D>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  x is not D, y is not D
   cheapest(C) "{t_spade_suit_points_min}+ total points and a five-card club suit"
       converts X
-      sets   forcing=round
       shows C>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  x is not C, y is not C
-  2N  "Power double: semi-balanced, above a 1NT overcall, a stopper in {x}"
+  2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
       converts X
-      shows semibalanced, longest<=5, hcp>nt_max, hcp<=nt_max+3
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(x)
-  # The cue bid again, a level higher (see the one-level advance).
-  cheapest(x) "Power double: cue bid of their {x}, any shape, {t_spade_suit_points_min}+ total points, forcing"
-      alert  artificial
-      converts X
-      shows  hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
-      sets   forcing=round
-      when   y is not x
-      priority -3
 
 # The strong double's rebid and advancer's reply, named for the answers
 # and the doubler's next call below: the cue bid of their suit, and a new
-# suit of the doubler's own (a jump too).
+# major of the doubler's own (a jump too).
 define auction td_cue = (1x) X (P) 1y (P) 2x (P) when y is not x
-  (1x) X (P) 2y (P) 2x (P) when y is not x
-  (1x) X (P) 2y (P) 3x (P) when y is not x
-define auction td_new = (1x) X (P) 1y (P) 1z (P) when y is not x, z is not x, z is not y
-  (1x) X (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y
-  (1x) X (P) 1y (P) 3z (P) when y is not x, z is not x, z is not y
-  (1x) X (P) 2y (P) 2z (P) when y is not x, z is not x, z is not y
-  (1x) X (P) 2y (P) 3z (P) when y is not x, z is not x, z is not y
+define auction td_new = (1x) X (P) 1y (P) 1z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 1y (P) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 2y (P) 2z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 2y (P) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
 
 # ── Advancer answers the doubler's cue bid ───────────────────────────
 # The doubler showed 18+ and any shape, and the cue is forcing for a
@@ -556,7 +534,7 @@ after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
       when  x is not D, y is not D
   # The strong balanced double, as without their bid (2026-10-05, the
   # Raptor self A/B: 1♣ X P 1♥ 2♣ passed with 18 HCP; BBA bids 2NT).
-  2N  "Power double: semi-balanced, above a 1NT overcall, a stopper in {x}"       shows semibalanced, longest<=5, hcp>nt_max, hcp<=nt_max+3
+  2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"       shows balanced, hcp>nt_max, hcp<=nt_max+3
       converts X
       when  stop(x)
   P   "No further bid"                                priority -5
@@ -624,9 +602,9 @@ after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
       converts X
       shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=t_band_points_min | hcp>=oc_max+1
       when  x is not C, y is not C
-  cheapest(N) "Power double: semi-balanced, above a 1NT overcall, a stopper in {y}"
+  cheapest(N) "Power double: balanced, above a 1NT overcall, a stopper in {y}"
       converts X
-      shows semibalanced, longest<=5, hcp>nt_max, hcp<=nt_max+3
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(y)
       priority 2                       # balanced with their suit stopped: notrump, not the double
   P   "no extras, 17 or less"
@@ -657,9 +635,9 @@ after (1x) X (3y) P (P) when y is not x
       converts X
       shows C>=5, D<=4, S<=4, H<=4, hcp+length_points>=t_band_20_points_min | (hcp+length_points>=t_band_points_min, C>=6)
       when  x is not C, y is not C
-  cheapest(N) "Power double: semi-balanced, above a 1NT overcall, a stopper in {y}"
+  cheapest(N) "Power double: balanced, above a 1NT overcall, a stopper in {y}"
       converts X
-      shows semibalanced, longest<=5, hcp>nt_max, hcp<=nt_max+3
+      shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(y)
       priority 2                       # balanced with their suit stopped: notrump, not the double
   P   "no extras, 19 or less"
