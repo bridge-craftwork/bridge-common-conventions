@@ -139,6 +139,60 @@ chose them".
 
 Over their 1NT overcall of our major, three of the other major is preemptive (seven cards, 5-9), as the minors were. GIB: 7+, 8- HCP. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## After our penalty double: the runout (2026-12-14, rr-2026-12 board 4)
+
+Thorvald's board 4 ("wait, then double"): `1C 1NT X 2H`, West with
+KQJ6 of hearts had no double, East then pulled to 3C by
+responder-rebids, and at the tables that played it 2H doubled never got
+doubled. Now:
+
+- **Opener doubles the runout with four trumps** (`after 1x (1N) X (2z)`),
+  for penalty: both of us own the balance (their 1NT is 15-18, partner
+  has 10+, we have an opening hand).
+- **The doubler**, once opener passed the runout and it comes back
+  (`after 1x (1N) X (2z) P (P)`), doubles with his own four trumps and
+  otherwise passes: the double said no long suit of his own, so a pull
+  has no hand.
+- **No forcing pass.** A pass by opener over the runout is simply "no
+  four trumps"; the double-dummy study below does not support a
+  distinction by honours, and a forcing pass would need answers in both
+  directions. Open question for Rick, with the 3-trump hands (62% down
+  at DD).
+- **Transfers.** The runner may play transfers over the penalty double
+  (jacoby-transfers.bid:41 reads 2D and 2H as such on the Brill card, and
+  a runout with no announced meaning is read that way too); the double is
+  of the suit named, not of the transfer's target. The rule does not ask
+  whether the call is artificial, because that would lose board 4 itself
+  (an unannounced 2H reads as a transfer to spades here). To revisit
+  with the announced-meanings reading.
+
+Threshold study (Rick 2026-12-05: thresholds from DD studies, not by
+eye). `rbb select --rotate` on the 10.5M index: West 11-17 HCP with 3+
+clubs, East 10+, North 15-18 balanced, South up to 7 HCP with five or
+six hearts and at most five spades; 5,788 boards. Hearts in the
+opener's hand against `tricks(south, hearts) <= 7` (2H down at DD):
+
+| opener's hearts | boards | down 1+ | even / odd half | down 2+ |
+|---|---|---|---|---|
+| 0 | 218 | 62% | .63 / .61 | 35% |
+| 1 | 1,166 | 56% | .55 / .56 | 27% |
+| 2 | 2,023 | 51% | .50 / .53 | 23% |
+| 3 | 1,615 | 62% | .65 / .59 | 28% |
+| 4 | 660 | 85% | .83 / .87 | 53% |
+| 5 | 102 | 96% | .96 / .96 | 81% |
+
+With four trumps the contract goes down 85% of the time (halves agree);
+with three it is 62%. The honours in the suit move it less than the
+length does (with four or more hearts, 71% down holding no heart
+honour and 81-96% holding some; with three hearts, 56-73%, rising with
+the honours), so the threshold is length: four trumps. Commands:
+`rbb select --rotate --where '<W>' --rate 'tricks(south, hearts) <= 7'
+--by 'hearts(west)'` with W as above (and `--by 'hcp(west, hearts)'` with
+`hearts(west)>=4` or `==3`).
+
+Measured (2k deals, errors_diff.py --judge doubling): see the PR
+description.
+
 ## Sources
 
 - **The approach:** penalty double with 10+ once they overcall 1NT over
@@ -156,3 +210,10 @@ Over their 1NT overcall of our major, three of the other major is preemptive (se
   floor it actually bids; no preemptive jump raise ("Accepted differences
   from BBA").
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- The double of the runout (2026-12-14): standard practice (a penalty
+  double of the opponents' runout with trump length, partner's penalty
+  double of 1NT making it ours), not yet cited to a book or article;
+  Thorvald's board 4 and the report's theme D (rusty-bidding-bot
+  `.rbb-cache/rr-2026-12/report.md` section 6 item 5); the four-trump
+  threshold from the DD study above (rbb select, 10.5M index, even and
+  odd halves).
