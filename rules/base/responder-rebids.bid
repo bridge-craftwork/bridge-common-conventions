@@ -240,7 +240,13 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   P   "Weak: to play"                   shows points<=10, z>=4 | z>x
       priority -5
   2x  "Preference: weak"                   shows x>=2, points<=t_invitational_total_points_min-1, x>=z | (z<=3, x is H) | (z<=3, x is S)   sets ask=signoff
-  2y  "Weak: 6+ {y}"                       shows y>=6, points<=t_invitational_total_points_min-1   sets ask=signoff
+  # GIB's tree (cached, .rbb-cache/gib-tree/xml/1C-1H-2D.xml, 1D-1S-2H.xml,
+  # 1H-1S-2C.xml, 1C-1S-2H.xml): the rebid of responder's suit, "2h: 3+ H;
+  # 6-10 total points", asks for no six-card suit, only the weak range
+  # (3+ is below the four his response showed). Five is kept: with four
+  # the pass, the preference and the forced 2NT below are the calls (four
+  # of the 315 cases of this file's tests took the rebid). 2026-12-14.
+  2y  "weak, rebid {y}"                    shows y>=5, points=6..t_invitational_total_points_min-1   sets ask=signoff
   3z  "Invitational raise: 4+ {z}"         shows z>=4, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(z)
   3x  "Invitational: 3+ {x}"               shows x>=3, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1   sets ask=invite(x)
   # A six-card major is shown before notrump (BIDDING-MODEL 3.12; GIB's
