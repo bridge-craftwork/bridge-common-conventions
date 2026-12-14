@@ -108,7 +108,31 @@ Left as is: item 7 of the audit, balanced 20+ (Rick's ruling); item 9, the
 five-card minor rebid follows BBA; item 10, the minor's jump to 6D skipping
 the cue bids.
 
-MEASUREMENT_PLACEHOLDER
+### Measurement (2026-12-14, rbb of rel025, `compare --par-all`, p default)
+
+VERDICT = the actor's contract errors, IMPs, positive = fewer; "/bd" is
+per changed board (errors_diff); halves = even/odd boards. Sets S-SJS
+(2,000), S-SJS2 (1,681), S-SJS3 (1,690). A = this branch with Soloway off
+(PR 283's tuning: `soloway_types=false`, `plain_hcp_min=15`), C = this branch.
+
+| set | changed | A -> C | halves |
+|---|---|---|---|
+| S-SJS | 980 | -437.1 (-0.45/bd) | -273.1 / -164.1 agree |
+| S-SJS2 | 863 | -319.0 (-0.37/bd) | -105.8 / -213.1 agree |
+| S-SJS3 | 850 | -691.8 (-0.81/bd) | -276.7 / -415.1 agree |
+| pooled | 2,693 | -1,447.9: -0.54 per changed board, -0.27 per population board (5,371) | |
+
+The first differing calls are the jump shifts themselves (2S -> 1S, 2H ->
+1H over 1C/1D), not the follow-ups. The follow-ups against the unmodified
+bottom-review (C0 -> C): -268.6 on 231 changed boards (-1.16/bd; S-SJS
+-142.0, S-SJS2 -51.8 with halves differing, S-SJS3 -74.8), of which item 4
+(no side four-card suit, so 6-4 hands bid one of the suit) is -180.0 on 104
+boards (-1.73/bd, all halves agree); the five-card major 2NT (item 2) is
+0.0 contract errors. Without item 4 the pooled follow-ups are about -89.
+Item 4 was ordered by the audit (GIB type 1, Walker); the measurement
+says jumping with the 6-4 was better here. Left in, flagged for Rick.
+Note: A here differs from the earlier A (e466c2d), so -0.27 is not
+comparable with the earlier -0.123.
 
 ## Sources
 
