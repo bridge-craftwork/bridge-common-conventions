@@ -197,6 +197,11 @@ after 1x (1y)
   cheapest(y) "cue bid, limit raise or better in {x}"
       alert  artificial
       shows  x>=3, hcp+length_points>=t_cue_bid_limit_points_min
+      # The natural five-card major comes first (Brill round robin
+      # 2026-12, board 14: KT.T9863.Q8.AQ97 cued 1C (1S) 2S instead of
+      # 2H, 19 tables, -133): the cue is for the hand that cannot show
+      # its own suit, or has game values and shows it later.
+      shows  (S<=4 | x is S | y is S | hcp>=t_band_hcp_min), (H<=4 | x is H | y is H | hcp>=t_band_hcp_min)
       when   cue_raise, x is H | x is S | x>=4
       sets   forcing=round
       priority 1
@@ -912,6 +917,46 @@ after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their
   cheapest(x) "minimum, signs off"
       priority -3
 
+# ── Opener when the cue bid is doubled ───────────────────────────────
+# Brill round robin 2026-12, board 14 (2SX down three at 10 tables):
+# 1C (1S) 2S (X) had no rule for opener, who passed as "no rule", and
+# the cue bidder then passed his own artificial 2S doubled. Standard
+# practice (support cue bids, doubled): pass shows nothing extra and
+# asks partner to bid again, redouble accepts. Opener's pass is not a
+# sign-off: the cue bidder never passes it (below, and base.bid's
+# `passes_out_artificial` for every other catch-all).
+after 1x (1y) 2y (X) when y is not x
+  XX  "redouble, accepts: {t_band_support_points_min}+ total points"
+      shows hcp+length_points>=t_band_support_points_min
+  P   "minimum, nothing extra"
+      shows hcp+length_points<=t_band_support_points_min-1
+      priority -2
+
+# The cue bidder after opener's pass of the doubled cue: the pass showed
+# a minimum, the cue 11+ with no upper limit. Never pass: game with 13+,
+# else the limit raise in the suit.
+after 1x (1y) 2y (X) P (P) when y is not x
+  4{x} "game, 13+"   shows strength(hcp+length_points, hcp, min_open)>=game
+       when  x is H | x is S
+  3N   "game, 13+ with a stopper in {y}"       shows strength(hcp+length_points, hcp, min_open)>=game, stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, 14+"                shows hcp+length_points>=14
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "limit raise, {t_cue_bid_limit_points_min}-12 total points"
+       shows x>=3
+       priority -5
+# And after the redouble: 25+ between the hands, so game.
+after 1x (1y) 2y (X) XX (P) when y is not x
+  4{x} "game, accepted"   when  x is H | x is S
+  3N   "game, accepted, a stopper in {y}"     shows stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, accepted"
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "to play in {x}"
+       priority -5
+
 # Responder after opener's sign-off: the cue bid was 11+ with no upper
 # limit, so with 13+ responder bids the game himself.
 after 1x (1y) 2y (P) 3x (P) | 1x (2y) 3y (P) 3x (P) | 1x (2y) 3y (P) 4x (P) when x is C | x is D, y is not x
@@ -1010,6 +1055,25 @@ after 1x (2y) X (3z) when y is not x
   cheapest(x) "Six or more {x}, {t_band_hcp_min_2}+"
       shows x>=6, hcp>=t_band_hcp_min_2
   P   "No further bid"  priority -10
+
+# Opener after their redouble of partner's negative double (Brill round
+# robin 2026-12, board 10: 975.76.KQJ8.AK85 over 1D (1S) X (XX) had no
+# rule and passed, 1S redoubled +2). The redouble shows spade strength and
+# promises nothing about us, so opener bids a four-card major for the
+# one partner promised, or a long suit of his own, and otherwise passes:
+# the negative doubler (responder-rebids.bid) runs with a weak hand.
+after 1x (1y) X (XX) | 1x (2y) X (XX) | 1x (3y) X (XX) when y is not x
+  cheapest(S) "Four spades, escapes the redouble"
+      shows S>=4
+      when  x is not S, y is not S
+  cheapest(H) "Four hearts, escapes the redouble"
+      shows H>=4
+      when  x is not H, y is not H
+  cheapest(x) "Six or more {x}"
+      shows x>=6
+      priority -1
+  P   "Nothing to add, partner decides"
+      priority -10
 
 # They jumped over the double. Most of these hands pass in the corpus,
 # so opener only bids on with real extras: a four-card major for the one
