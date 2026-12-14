@@ -120,7 +120,7 @@ when answered transfer(M), jt_sup(M)
 # suit): he named the major, so responder may bid game himself, on the
 # same total-points measure as after the retransfer.
 when answered transfer(M), jt_rick, !they.bid, partner.last=3{M}, partner.last_artificial
-  4M  "game, opener named the major"           shows strength>=invite
+  4M  "game, opener named the major"           shows strength>=invite, strength<slam_invite   # slam hands use the slam machinery
       priority 1
 
 when asked retransfer(M)

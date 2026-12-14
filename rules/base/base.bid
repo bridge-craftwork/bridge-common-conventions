@@ -223,8 +223,8 @@ when answered quant_major(M), partner.unread, partner.last >= 5C, partner.last <
 # doubled Stayman 2C), and partner, the hand that knows what the bid
 # meant, runs at his turn.
 #
-# Not when partner's bid is a question I have not answered (!asked): a
-# transfer's completion is not a runout, and the fallback leaked into
+# Not when partner's bid is a transfer I have not completed: its
+# completion is not a runout, and the fallback leaked into
 # opener's rebid after 1NT P 2D P (3C, 3D read "runout", NAT; Rick,
 # 2026-12-14). The doubled and contested cases keep it.
 #
@@ -232,7 +232,7 @@ when answered quant_major(M), partner.unread, partner.last >= 5C, partner.last <
 # naturally (its own length plus partner's shown length) at the cheapest
 # level, never in a suit they have bid naturally. A fallback below every
 # real rule.
-define passes_out_artificial = artificial_contract, rho.last=P, !asked
+define passes_out_artificial = artificial_contract, rho.last=P, !asked transfer(H), !asked transfer(S), !asked transfer(D), !asked transfer(C)
 when passes_out_artificial
   cheapest(S) "runout, our best known fit"
       prefer we.fit(S).min
