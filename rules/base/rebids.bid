@@ -749,14 +749,16 @@ after 1S (P) 2D (P)
       when  !bergen21
   3C  "4+ clubs, no extras promised"   shows C>=4
       when  bergen21
-# Over responder's fast-arrival slam try in a game force (1M-2x-2y-3M,
-# 1M-2x-2NT-3M, 1M-2x-3z-3M; responder-rebids.bid, Rick 2026-12-14):
-# the try shows 16+ support points, a floor that is close to the truth,
-# so the long-trump count's 30 (slam-entry.bid, set for floors that
-# understate) took every minimum to control bids and the keycard ask.
-# With 31 or less on his floor opener signs off in game, ahead of the
-# control bids (priority 10-12).
-after 1M (P) 2x (P) 2y (P) 3M (P) | 1M (P) 2x (P) 2N (P) 3M (P) | 1M (P) 2x (P) 3y (P) 3M (P) when x is not M, we.gf
+# Over responder's fast-arrival slam try after opener's 2NT in a game
+# force (1M-2x-2NT-3M; responder-rebids.bid, Rick 2026-12-14): the try
+# shows 16+ support points, a floor close to the truth, so the
+# long-trump count's 30 (slam-entry.bid, set for floors that understate)
+# took every minimum 2NT to control bids and the keycard ask (-99 IMPs
+# on 74 selected boards). With 31 or less on his floor opener signs off,
+# ahead of the control bids (priority 10-12). Only here: after opener's
+# suit rebids the same sign-off cost (-286 on 2,000 selected deals, the
+# missed slams after 1H-2x-2y-3H), so they keep the slam machinery.
+after 1M (P) 2x (P) 2N (P) 3M (P) when x is not M, we.gf
   4M  "game, no slam interest"
       shows hcp + length_points + partner.tp(M).min <= 31
       when  partner.tp(M).min >= 16
