@@ -101,12 +101,12 @@ when answered transfer(M), tspl, partner.last=2{M}
 # rule below). A direct 3M is a slam try with the fit agreed (the 4M
 # slam try of the plain completion, below, is not read here: 4M is game).
 when answered transfer(M), jt_sup(M)
-  3D  "Retransfer to hearts, after the super-accept: to play or game"  alert
+  3D  "retransfer to hearts, after the super-accept, to play or game"  alert
       shows M>=5
       when  M is H
       sets  forcing=round, ask=retransfer(M)
       artificial
-  3H  "Retransfer to spades, after the super-accept: to play or game"  alert
+  3H  "retransfer to spades, after the super-accept, to play or game"  alert
       shows M>=5
       when  M is S
       sets  forcing=round, ask=retransfer(M)
@@ -116,7 +116,7 @@ when answered transfer(M), jt_sup(M)
   # super-accepts, and over 2H every super-accept is 2NT or higher).
   # Opener cue bids, cheapest first; responder stays captain. A direct 3M
   # is unassigned.
-  2N  "Slam interest, the super-accepted fit agreed: opener cue bids"  alert
+  2N  "slam interest, the super-accepted fit agreed, opener cue bids"  alert
       shows M>=5, strength(suit_points, points, top)>=slam_invite
       when  partner.last=2S, M is H
       sets  trump=M, forcing=game, ask=slam_cue(M)
