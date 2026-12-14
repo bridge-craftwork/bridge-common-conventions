@@ -32,13 +32,13 @@ module new-minor-forcing "New Minor Forcing"
 # 2NT and 3NT describe: opener's 1NT denies four of responder's major).
 after 1C (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength>=invite
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
   2C  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), nt_rebid_invite | nt_rebid_game
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength>=invite
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
