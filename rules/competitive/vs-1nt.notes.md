@@ -252,8 +252,8 @@ Stayman double of `lead-directing-doubles.test` now holds with the field off
 too. The cue is the one treatment that varies by source:
 `tuning competitive.vs_1nt.cue_transfer_two_suiter` (BBA's style, tuning
 profile `bba`, true: a two-suiter in the other major and a minor, Michaels
-style) against the takeout cue (default, GIB). A card field would need the
-convention card's agreement; see the questions in the pull request.
+style) against the takeout cue (default, GIB). It stays a tuning switch, not a card field (Rick,
+2026-12-13; rulings below).
 
 **Measured** (2026-12-13, 2,000 deals, `rbb select` from the 10M index with
 north 15-17 balanced, south a transfer or Stayman hand, west 8+ HCP or a
@@ -274,6 +274,19 @@ p = 1 +6; the same `1N P 2D` X -6 (59 boards), `1N P 2D` 2S +9 (20), and a
 handful of one-board changes from the advances guard (`3N P 4C`, `1S 3C P`,
 `1H P 2H`: a defender who has not called no longer bids "extra values"; -11,
 -6, -5).
+
+**Rulings (Rick, 2026-12-13, after pack #264).**
+1. Lead-directing doubles of their transfer or Stayman are universal: no card
+   field. The X is the default on every card; a card that plays
+   `competitive_bidding/lead_directing_doubles` may still make it stricter.
+2. The cue's two-suiter (BBA) against takeout (GIB) stays an internal tuning
+   switch, `competitive.vs_1nt.cue_transfer_two_suiter`, not a card field.
+3. Natural overcalls at the natural defence's values (12+ total points at the
+   two level, where GIB has 11+ with a good suit) are accepted.
+4. The takeout X of the completed transfer (direct and balancing, 14+ total
+   points, from GIB's tree) stays.
+5. Not written, on the GIB gap-scan queue for later: 2NT and jump cues, the
+   five level, natural overcalls after the completed transfer.
 
 ## Sources
 
