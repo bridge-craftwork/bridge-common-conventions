@@ -197,13 +197,14 @@ after 2C (P) 2D (P) | 2C (X) 2D (P)
 # their overcall. Standard practice, as GIB's tree and Brill read it
 # (Brill /explain "Responses to 2C-2Ma"): a new suit is a natural
 # positive (five or more, 8+), 2NT a balanced positive with their suit
-# stopped, and the double is for penalty (four or more of theirs with
-# two of the top five, 7+; GIB "5+ !H; 8+ total points", Brill
-# "Penalty"). Pass is the waiting call: under 8, or nothing to say.
-define double_over_2c_min = 7           # responder's penalty double of their overcall of our 2C; primitive: DD doubling study
+# stopped. Rick 2026-12-14 replaced GIB's and Brill's penalty double
+# (GIB "5+ !H; 8+ total points", Brill "Penalty") with double = bust (a
+# double negative, under 3 HCP) and pass = the game-forcing waiting call,
+# which stands where 2D waiting stands over an uncontested 2C.
 after 2C (2x) | 2C (3x) when x is not N
-  X   "penalty, four or more {x}, 7+"
-      shows x>=4, top5(x)>=2, hcp>=double_over_2c_min
+  X   "bust, fewer than {t_band_hcp_min} HCP"
+      shows hcp<=t_band_hcp_min-1
+      artificial
       priority 1
   cheapest(S) "positive, five or more spades, {t_positive_hcp_min}+"
       shows S>=5, hcp>=t_positive_hcp_min, quality(S)>=good | S>=6
@@ -235,8 +236,12 @@ after 2C (2x) | 2C (3x) when x is not N
       when  x is H | x is S, cheapest_rank(x)<=18
       sets  forcing=game
       priority -2
-  # A pass in the game force, read as waiting: allowed in the force.
-  P   "waiting, under 8, or no positive to show"
+  # Pass is the waiting call and sets the game force (Rick 2026-12-14);
+  # the double is the bust.
+  # (A pass cannot set the force itself: the language allows `sets forcing`
+  # on a pass only under `pass_forcing`. Opener's next call sets it.)
+  P   "waiting, game forcing, {t_band_hcp_min}+ HCP, no positive to show"
+      shows hcp>=t_band_hcp_min
       artificial
       priority -5
 
@@ -252,10 +257,54 @@ after 2C (2x) P (P) | 2C (3x) P (P) when x is not N
       sets  forcing=game
   cheapest(C) "Five or more clubs"     shows C>=5   when x is not C, cheapest_rank(C)<=20
       sets  forcing=game
+  # Their suit cued: asks partner for a stopper, to play 3NT.
+  cheapest(x) "cue bid, asks for a stopper in {x}"
+      alert  artificial
+      shows balanced, !stop(x), hcp>=two_nt_max+1
+      sets  ask=stopper(x)
+      priority -1
   X   "no five-card suit to show, not balanced with a stopper, cooperative"
       shows x<=3
       sets  forcing=round
       priority -2
+# Responder's answer to the cue bid, whichever auction it came in: 3NT
+# with the stopper. Without one no rule bids (a gap: left to the runout).
+when asked stopper(z)
+  3N  "stopper in {z}"   shows stop(z)
+      priority 1
+
+# ── Opener over responder's double, the bust (Rick 2026-12-14) ─────────
+# The force is off. Game with game in hand (24+ balanced with their suit
+# stopped, six good hearts or spades with three losers at most); a bid
+# to play otherwise: his suit or 2NT with the stopper, passable; or the
+# cue of their suit, asking for a stopper for 3NT.
+after 2C (2x) X (P) | 2C (3x) X (P) when x is not N
+  3N  "game in hand, balanced, a stopper in {x}"
+      shows balanced, hcp>=t_stopper_hcp_min, stop(x)
+      priority 2
+  4H  "game in hand, six or more hearts"   shows H>=6, losers<=3
+      when  x is not H
+      priority 1
+  4S  "game in hand, six or more spades"   shows S>=6, losers<=3
+      when  x is not S
+      priority 1
+  cheapest(N) "2NT to play, balanced, a stopper in {x}"
+      shows balanced, hcp=two_nt_max+1..t_stopper_hcp_min-1, stop(x)
+      priority 0
+  cheapest(S) "to play, five or more spades"    shows S>=5   when x is not S, cheapest_rank(S)<=23
+      priority -1
+  cheapest(H) "to play, five or more hearts"    shows H>=5   when x is not H, cheapest_rank(H)<=22
+      priority -1
+  cheapest(D) "to play, five or more diamonds"  shows D>=5   when x is not D, cheapest_rank(D)<=21
+      priority -1
+  cheapest(C) "to play, five or more clubs"     shows C>=5   when x is not C, cheapest_rank(C)<=20
+      priority -1
+  cheapest(x) "cue bid, asks for a stopper in {x}"
+      alert  artificial
+      shows balanced, !stop(x), hcp>=two_nt_max+1
+      sets  ask=stopper(x), forcing=round
+      priority -2
+
 after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
   P   "penalty, four or more {x}"        shows x>=4
       artificial
