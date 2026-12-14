@@ -2150,6 +2150,39 @@ three of the major S bids freely over E's overcall and four of a minor.
 | spades | Brill-GIB-BBO | 32 | +65.5 | +2.05 | +0.066 | +29.3 / +36.2 agree |
 | hearts | Brill-GIB-BBO | 18 | +3.5 | +0.20 | +0.004 | -3.2 / +6.7 differ |
 
+## The minimum notrump rebids read the card's opening floor (Rick, 2026-12-14; held for a decision)
+
+Round robin 2026-12, board 16: N's 1NT rebid on J85.K43.AT953.K3 (11
+HCP, a 5-3-3-2 opening on the normal 12-total-point floor) was made by
+the "Minimum, no fit" fallback and read by the 1NT rebid as 12-14. Rick
+chose (option a): the floor follows the card's own opening floor. The
+uncontested minimum notrump rebids (1NT 12-14 and 12-13, the Walsh
+12-17, the 2NT over a two-level response, `hides_sp`) show
+`hcp+length_points>=min_open` (general.min_hcp_open, 12 total points)
+instead of `tuning.rebids.opener.rebid.band.hcp_min` (12 HCP): the
+board's 1NT reads 11-14. Kept: the contested 1NT rebids keep the tuning
+floor (the wider floor made the stopper 1NT less descriptive than a
+one-level suit: rebids.test, 1C 1D 1H P); below the old floor opposite a
+passed hand the 1NT gives way to the pass (Rick 2026-12-11,
+`nt_min_rebid`, a hand condition).
+
+Measured (merge base 99fe8df, `errors_diff.py`, 2,000 deals a pool):
+- N 10-11 HCP 5-3-3-2, S 5-12: 83 changed, +42.0 (+0.51 per changed
+  board, +0.021 per board, halves +33.7 / +8.3 agree), the same on
+  21GF-GIB and Brill-GIB-BBO.
+- N 11-14 balanced, S 9-13 (responder after every 1NT rebid): 21GF-GIB
+  255 changed, -110.9 (-0.44 per changed board, -0.055 per board,
+  halves -1.4 / -109.5 agree); 21GF-DEFAULT 245 changed, -82.0 (-0.33,
+  -0.041, halves +6.6 / -88.5 differ). Opener read from 11, responder
+  invites where he bid game: `P 1N P: 3N -> 2N` -109 on 54 boards,
+  `P 2S P: 4S -> 3S` -60 on 19.
+- Five responder-rebid `.test` cases change the same way (fit.test:15,
+  responder-rebids.test:11, 114, 115, 480) and are left failing here.
+
+Below Rick's -0.1 line: held. Options: responder's game cuts read the
+1NT rebid's likely range rather than its floor; or the floor change on
+the light-opening cards only.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
