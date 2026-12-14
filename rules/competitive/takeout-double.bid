@@ -97,6 +97,11 @@ after (1x)
 # bidding again. Never chosen (`bare(C), !bare(C)` holds for no hand and
 # a reader cannot judge it), it outranks the double above, so the call is
 # read by it alone (docs/LANGUAGE.md section 8; rkcb-1430.bid's idiom).
+# The text carries the power branch too (Brill round robin 2026-12,
+# section 5: the robots get this rule's text and ranges, and the 21-HCP
+# doubler's "3-4 spades, 0-2 diamonds" contradicted his hand at 19 of 23
+# tables). The ranges stay the shape: the power double shows itself by
+# bidding again.
 after (1x)
   X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any 18+"
       shows hcp+length_points>=t_takeout_unbid_suits_points_min

@@ -81,6 +81,14 @@ define slam_values = slam_count(trump) | (tp(trump) >= 18, !(shown.hcp.max - sho
 # a hand of four losers or fewer.
 define slam_values_limited = slam_count_max(trump), losers <= 4
 
+# Worth a slam try facing a limited hand (control-bids.bid, the try
+# after 1x-1M-2M/3M): the count on partner's maximum and one loser more
+# than `slam_values_limited`, since partner signs off with a minimum.
+# The slam layer's verdict (`we.worth_*`) as the gate lost on the
+# targeted set (2026-12-14, control-bids.notes.md): over a wide raise it
+# says "try" on about a fifth of all hands.
+define raise_slam_try = slam_count_max(trump), losers <= 5
+
 # ── Controls ──────────────────────────────────────────────────────────
 
 # A control in x: the ace or a void, or with `first_or_second_round` the

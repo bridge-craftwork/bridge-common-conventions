@@ -672,6 +672,21 @@ fit raised, 3NT) are a short list; slam tries and the cue bid's own
 continuations (advancer's jump answers, the double of an intervening bid)
 are not written.
 
+## The robots' text of the double carries the power branch (Brill round robin, 2026-12-14)
+
+The text the table receives comes from the rule partner reads the double
+by (the shape-only second rule), whose ranges "3-4 spades, ... 0-2
+diamonds" contradicted the 21-HCP power doubler at 19 of 23 tables of
+board 12. Its description now says "or any 18+", as the chosen rule's does
+(the human text). The ranges stay the shape by design (the power double
+shows itself by bidding again; BIDDING-MODEL 3.6). The strong doubler's
+continuations and the fallback pass "Minimum takeout double; 11-16 HCP" on
+21 HCP are the takeout-double rebid work, not this change.
+
+Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5
+and 6 (fix 1, theme A).
+
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
