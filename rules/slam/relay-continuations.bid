@@ -119,22 +119,6 @@ when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
       sets  ask=quant
       priority 2
 
-# ── Opener over the self-set 3M ───────────────────────────────────────
-#
-# Responder's 3y of (a) sets his own six-card suit opposite opener's
-# denial. With a singleton or void opener signs off in game at once, above
-# his control bids and the keycard ask: they need at least a doubleton
-# (the cue or keycard ask on a 6-1 or 6-0 fit lost -285 IMPs on S-SJS2/3,
-# boards 181, 14, 194, 1022; diagnosis 2026-12-14). A minimum signs off
-# the same way (slam-catch.bid "Signoff"), so 4M here reads "short, or a
-# minimum" and responder stops (below).
-define opener_denied(t) = shown.t.max <= 2
-define partner_denied(t) = partner.t.max <= 2
-when we.trump is H | we.trump is S, we.forcing = game, !asked, !answered control, !game_reached, !they.bid, partner.last=3{trump}, opener_denied(trump)
-  4{trump}  "sign-off: a singleton or void in partner's suit, or a minimum"
-      shows trump <= 1 | !fit_slam_values(trump)
-      priority 13
-
 # ── After the slow call, opener's sign-off is passed ──────────────────
 #
 # 3y shows slam interest, not slam values. When opener answers it with the
@@ -144,9 +128,6 @@ when we.trump is H | we.trump is S, we.forcing = game, !asked, !answered control
 # `slam_values` sent him to 4NT and 5M with two keycards missing (first
 # measurement, 2026-12-13: 4S to 5S, 15 boards of S-SJS, -38).
 when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=3{trump}, partner.last=4{trump}, trump is H | trump is S
-  P   "to play, opener declined: short in the suit or a minimum"
-      when  partner_denied(trump)
-      priority 6
   P   "to play, opener signed off"
       when  !slam_count(trump)
       priority 5
