@@ -604,3 +604,13 @@ card    21GF-GIB
 dealer  N
 S K74.J5.AQ863.Q42      | 1S P 2D P 3C P   | 4S     | the minimum
 S K74.A5.AQ863.Q42      | 1S P 2D P 3C P   | 3S     | extra values: the slam try
+
+# Fast-arrival follow-ups (Rick 2026-12-14): the 2NT position, the spade
+# raise ahead of 4C, and a quantitative 4NT / 6NT with no fit.
+card    21GF-DEFAULT
+dealer  N
+S K74.J5.AQ863.Q42      | 1S P 2D P 2N P   | 4S     | the minimum over 2NT: game
+S K74.A5.AQ863.Q42      | 1S P 2D P 2N P   | 3S     | extra values over 2NT: the slam try
+S K74.5.AQ863.AKJ4      | 1S P 2D P 3C P   | 3S     | three spades and four clubs with slam values: spades first, not 4C
+S Q7.KJ5.AKQ63.K94      | 1S P 2D P 3C P   | 4NT    | 18 HCP, 19 points, no fit: quantitative
+S Q7.KJ5.AKQ63.AQ4      | 1S P 2D P 3C P   | 6NT    | 21 HCP, no fit: slam in notrump
