@@ -134,6 +134,49 @@ says jumping with the 6-4 was better here. Left in, flagged for Rick.
 Note: A here differs from the earlier A (e466c2d), so -0.27 is not
 comparable with the earlier -0.123.
 
+### Unbiased set (2026-12-14, after merging bottom-review 56a7abc)
+
+S-SOLU (1,333 deals, responder 17-24 with a 6-card suit with 7+ HCP in it
+or a 5-card suit with 6+ HCP in it) and S-SOLN (667, the same at 15-16),
+Pavlicek `1M@11`, dealer N, opener 12-19, East-West unrestricted
+(`sol-unb/sets.sh`). Arms by `--rules-at`: C0 = bottom-review, C = this
+branch, C4 = C without item 4, A = C with PR 283's tuning (Soloway off).
+Population 2,000; "/changed" is errors_diff's per changed board.
+
+| arm | changed | VERDICT | /changed | per pop | halves (U / N) |
+|---|---|---|---|---|---|
+| C0 -> C | 200 | -101.0 | -0.51 | -0.051 | agree (U); N 1 board |
+| C0 -> C4 | 146 | +12.0 | +0.08 | +0.006 | differ (U) |
+| C4 -> C | 96 | -113.0 | -1.18 | -0.057 | agree |
+| A -> C | 914 | -275.0 (U -131.9, N -143.1) | -0.30 | -0.138 | agree |
+| A -> C0 | 968 | -174.1 (U -31.0, N -143.1) | -0.18 | -0.087 | U differ, N agree |
+
+Reading: the follow-ups other than item 4 are neutral here (+12); item 4
+(a 6-card suit with a side four-card suit no longer jumps) costs -113 on 96
+boards, the same sign as on S-SJS. Soloway at 17+ costs little against the
+plain jump (A -> C0 on S-SOLU -31.0); the 15-16 near-misses carry the
+loss (S-SOLN -143.1), the hands the 17 floor sends to the one level. Top
+first-differing calls, A -> C: 1C P 2D -> 1D (-98), 1D P 2H -> 1H (-70 and
+-96), 1H P 2S -> 1S (-57), 1C P 2H -> 1H (-58), 1C P 2H -> 1S (-51); C4 ->
+C: 1C P 2D -> 1D (-63), 2H -> 1H (-40), 2S -> 1S (-21), 1D P 2H -> 1H
+(-19), 1H P 2S -> 1S gains +41.
+
+### Why A moved (reconciliation)
+
+The earlier -0.123 per population board was bottom-review against
+e466c2d (before #260). A clean #283 arm on the same base (1466384, PR 283
+applied) against 1466384 on S-SJS, S-SJS2, S-SJS3 is -388.4 on 2,676
+changed boards: -0.145 per changed board, -0.072 per population board.
+The jump itself is the same in both A's (5+ suit, 15+, as e466c2d), but
+#283 keeps #260's 3NT stopper fix, #266, #272 and soloway.bid's rebids,
+so the arms differ. My first A (-0.22 against C0, -0.27 against C) was this
+branch with Soloway off, and this branch's follow-ups (the generic rebids
+gated off every jump shift) also improve the plain 15+ jump: that A is
+better than #283's, which inflates the gap. The FSF agent's -230.5 was
+fsf-sol-measure 4bb3248 -> its HEAD: both arms had `soloway_types=false`
+(the merged #283), so it measures their FSF changes, not Soloway on
+against off.
+
 ## Sources
 
 - **GIB system notes, "Soloway Jump Shifts"**
