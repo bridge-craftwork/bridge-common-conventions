@@ -56,3 +56,12 @@ S AQ5.KQ4.QJ82.Q93      | 1NT P                                | 4NT    | quanti
 card    21GF-DEFAULT bidding_conventions/quantitative_4nt=false
 S AQ5.KQ4.QJ82.Q93      | 1NT P                                | 3NT    | no quantitative 4NT on the card
 S AQ5.Q74.QJ82.J93      | 2NT P                                | 3NT    | the same over 2NT
+
+# The unlimited responder's notrump slam after a one-level response (weak
+# jump shifts, 2026-12-14).
+card    21GF-DEFAULT
+dealer  N
+S AQ9.K73.KQJ94.A4      | 1C P 1D P 1NT P                      | 4NT    | 19 facing 11-14: 33 on his top, 4NT safe on his floor
+S AK7.KQ7.AQJ5.K32      | 1C P 1D P 1NT P                      | 6NT    | 22 facing 11-14: 33 on his floor
+S KQ.KT86.AK832.KT      | 1C P 1D P 1S P 2H P 2NT P            | 4NT    | 18 facing the answer to the fourth suit: quantitative
+S 75.AKQ43.AQ9.832      | 1C P 1H P 1S P 2D P 2NT P            | 3NT    | 15: 4NT is not safe on his floor

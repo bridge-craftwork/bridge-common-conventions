@@ -293,6 +293,9 @@ define relay_interest(x) = slam_interest(x)
 # over-3nt.bid).
 define slam_possible_nt = hcp + partner.hcp.max >= 33
 define slam_sure_nt = hcp + partner.hcp.min >= 33
+# Safe at the four level when partner declines: 28 between us on his
+# floor (a named number for the notrump slam primitive to replace).
+define four_nt_safe = hcp + partner.hcp.min >= 28
 
 when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.systems_on
   cheapest(S)  "agrees ♠, slam interest"
@@ -427,3 +430,47 @@ when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - s
       shows strength(hcp, points)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
+
+# ── The unlimited responder's notrump slam (2026-12-14) ───────────────
+#
+# Weak jump shifts on the 2/1 card (Rick 2026-12-14) send every strong
+# responder through the one level. Once opener has limited his hand (a
+# notrump rebid, an answer to the fourth suit or new minor, a jump
+# rebid), responder is captain (BIDDING-MODEL 2), but his notrump calls
+# had no slam route above the game: the quantitative 4NT above is for
+# reading (priority -60), and the 6NT on the count leaves out a partner
+# whose range is narrow, which is exactly the captain's position, and
+# any five-card major. So 1H-1S-1NT-3NT went on with 19-21 HCP, and
+# 1D-1S-2C-2H-2NT-3NT with 17-18 (S-SOLN / S-SOLU, unbiased sets of
+# one-level strong responders: about 90 IMPs of notrump slams with 33
+# HCP and no fit that the strong jump shift bid and we missed). By HCP, as the notrump slam
+# above (`slam_sure_nt`, `slam_possible_nt`): 33 on his floor bids 6NT,
+# 33 on his top invites with 4NT where we have bid notrump (elsewhere
+# 4NT would be keycard), when 4NT is safe if he declines (28 on his
+# floor: opposite the wide answers to the fourth suit, 15-16 invited
+# and went down in 4NT). The strength bands, which cut partner's range
+# to its likely 90%, invited with 20-21 opposite a 1NT rebid. Not
+# opposite a 2C opener, who looks for slam himself, a notrump opener
+# (his systems) or his strong notrump rebid (its own calls, Gerber); not
+# with a fit I can see (a minor fit agrees it, slam-entry above) or a
+# major he may still fit; and the 4NT not over his major, where it is
+# the keycard ask (new minor forcing).
+define responder_named = me.named(C) | me.named(D) | me.named(H) | me.named(S)
+define partner_named_suit = partner.named(C) | partner.named(D) | partner.named(H) | partner.named(S)
+# No eight-card fit I can see (his shown length and mine), and no five-card
+# major of mine he may still fit.
+define no_fit_known = S + partner.S.min <= 7, H + partner.H.min <= 7, D + partner.D.min <= 7, C + partner.C.min <= 7
+define no_major_fit_possible = no_fit_known, S <= 4 | S + partner.S.max <= 7, H <= 4 | H + partner.H.max <= 7
+# His strong notrump rebid (1x-1y-2NT, 18-19) has its own slam calls
+# (responder-rebids.bid, Gerber).
+define partner_strong_nt_rebid = partner.last=2N | partner.last=3N, partner.hcp.max - partner.hcp.min <= 2
+when !me.opened, partner.opened, partner_named_suit, responder_named, partner.hcp.min <= 19, !partner_strong_nt_rebid, !(we.trump is suit), !they.bid, !asked, no_shown_eight, !we.systems_on, !(shown.hcp.max - shown.hcp.min <= 4)
+  6N  "slam in notrump on partner's floor"
+      shows slam_sure_nt, hcp + partner.hcp.min <= 36, semibalanced, no_major_fit_possible
+      priority 2
+  4N  "quantitative, invites 6NT"
+      when  q4n, we.named(N)
+      when  !(partner.last=2H | partner.last=2S | partner.last=3H | partner.last=3S)   # over his major (an answer to new minor showing four, a rebid six), 4NT stays the module's keycard ask
+      shows slam_possible_nt, four_nt_safe, !slam_sure_nt, semibalanced, no_major_fit_possible
+      sets  ask=quant
+      priority 2
