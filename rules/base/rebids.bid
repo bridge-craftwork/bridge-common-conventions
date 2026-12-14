@@ -34,6 +34,7 @@ module rebids "Opener's rebid"
   param  jr_min = tuning.rebids.jump_rebid.suit_points_min        # 16
   param  jr_max = tuning.rebids.jump_rebid.suit_points_max        # 18
   param  ns21 = tuning.rebids.two_over_one.new_suit_extras_min  # 16; brill 14: 1M-2x-3y extras (Lawrence, Schuler)
+  param  fa_min = tuning.rebids.two_over_one.raise_slam_interest.support_points_min  # 16: 1S-2H(GF)-3H, fast arrival (Rick 2026-12-14)
   param  new_suit_forcing = competitive.new_suit_after_overcall_forcing default true
   param  support_x = competitive_bidding/support_doubles default false
   param  support_through = competitive_bidding/support_doubles:through
@@ -731,6 +732,7 @@ after 1M (P) 2x (P) when x is not M, !wjs_on | !partner.jumped   # a weak jump s
   3M  "jump rebid, 6+ {M}, {t_jump_rebid_suit_points_min}-18"          shows M>=6, suit_points=t_jump_rebid_suit_points_min..t_cue_bid_19_suit_points_min-1
       when  !bergen21
   3x  "raise, 4+ {x}"                      shows x>=4
+      when  !(we.gf, x is H)               # 1S-2H in a game force: fast arrival (below)
       sets  trump=x                        # agreed: keycard and the fit follow (ticket b173)
   2N  "{t_band_15_hcp_min}-17 HCP, balanced"                shows balanced, hcp=t_band_15_hcp_min..t_band_18_hcp_min-1
       when  !(gf21, we.gf)
@@ -747,9 +749,36 @@ after 1S (P) 2D (P)
       when  !bergen21
   3C  "4+ clubs, no extras promised"   shows C>=4
       when  bergen21
+# Over responder's fast-arrival slam try after opener's 2NT in a game
+# force (1M-2x-2NT-3M; responder-rebids.bid, Rick 2026-12-14): the try
+# shows 16+ support points, a floor close to the truth, so the
+# long-trump count's 30 (slam-entry.bid, set for floors that understate)
+# took every minimum 2NT to control bids and the keycard ask (-99 IMPs
+# on 74 selected boards). With 31 or less on his floor opener signs off,
+# ahead of the control bids (priority 10-12). Only here: after opener's
+# suit rebids the same sign-off cost (-286 on 2,000 selected deals, the
+# missed slams after 1H-2x-2y-3H), so they keep the slam machinery.
+after 1M (P) 2x (P) 2N (P) 3M (P) when x is not M, we.gf
+  4M  "game, no slam interest"
+      shows hcp + length_points + partner.tp(M).min <= 31
+      when  partner.tp(M).min >= 16
+      priority 13
+
 after 1S (P) 2H (P)
   3H  "raise, 3+ hearts"                   shows H>=3
+      when  !we.gf
   4H  "game raise, 3+ hearts, 14-17"       shows H>=3, suit_points=14..17
+      when  !we.gf
+  # Fast arrival in a game force (Grant and Rodwell, "Two Over One Game
+  # Force"; Rick 2026-12-14): the jump to game is the minimum with no
+  # slam interest, the raise below game shows extra values and is the
+  # slam try (responder's mirror: responder-rebids.bid). Support points:
+  # opener is the short-trump hand (Rick 2026-12-12).
+  3H  "raise, 3+ hearts, slam interest"   shows H>=3, tp(H)>=fa_min
+      when  we.gf
+      sets  trump=H
+  4H  "game raise, 3+ hearts, no slam interest"   shows H>=3, tp(H)<=fa_min-1
+      when  we.gf
   3C  "4+ clubs, extras"                   shows C>=4, suit_points>=ns21
       when  !bergen21
   3D  "4+ diamonds, extras"                shows D>=4, suit_points>=ns21

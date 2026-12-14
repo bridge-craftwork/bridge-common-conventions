@@ -476,14 +476,36 @@ Measured (rbb 0.25.0, rules at origin/bottom-review against this branch, 21GF-DE
 
 Open questions for Rick: (1) after an overcall, opener's suit over responder's waiting pass (2C (2x) P (P) 3m) is still a game force, as before: a pass there can be a zero count; one-round force instead? (2) Precision's natural 2C opening is read by partner with the strong 2C rule's force before and after: the rule's `when` is not applied to the read; separate bug.
 
-Not changed: Benjamin's 2D (conventions/bidding_conventions/benjamin_2d)
-sets `forcing=game, ask=strong_2c`; it is a different opening. The
-`ask=strong_2c` on the 2C openings is read by no rule and no engine code
-(grep, 2026-12-14): it is the "asked strong_2c" marker the explorer shows
-as an ASK chip, and `answered strong_2c` after 2D. The engine's generated
-text for a round force is "forcing" (explain.rs), so the meaning line reads
-"Strong 2C; 19+ HCP, artificial, forcing"; the per-call rule text now says
-"forcing one round".
+Rulings (Rick, 2026-12-14, answering the open questions): `ask=strong_2c` is dropped from the 2C openings (no rule or engine code read it; it only showed an ASK chip and "answered strong_2c"), and from Benjamin's 2D, where it was equally display-only. The meaning line of a round force reads "forcing" until the engine words it "forcing one round" (rusty-bidding-bot PR); then ", forcing one round" comes out of the four 2C rule texts.
+
+Precision's natural 2C (10-15, 6+ clubs) was read by the strong-2C response blocks: partner answered it with the strong waiting 2D, positives and so on. Cause, pack side: every `after 2C ...` block in this module applied to any 2C opening; the opening's own `when` (!prec) never reached its responses. Each block now carries `!prec`. Over a Precision 2C there is no response rule yet (a pass). **Queued gap:** natural responses to Precision's 2C (10-15, 6+ clubs: raises, new suits, 2NT) are not written. Measured on the Precision boards (SCS*, SCS16*, the strong-2C scenarios, `--limit 100`, 2,805 boards; 116 changed): the actor's contract errors +117 IMPs at p default (halves +127 / -10, differ), +340 at p = 1 (halves +237 / +103, agree).
+
+## 2C (overcall): double = bust, pass = waiting (Rick 2026-12-14)
+
+Rick 2026-12-14 ruled the structure over their overcall of our 2C (two-
+and three-level, `2C (2x)` and `2C (3x)`):
+
+- Responder: DOUBLE is the bust, a double negative (under 3 HCP, as the
+  second negative; the 3 is my decision, mirroring the uncontested 2D /
+  second-negative split). PASS is the game-forcing waiting call (3+ HCP,
+  nothing to show) and replaces the 2D waiting. Positives are as before,
+  natural and game forcing. The old penalty double is gone.
+- Opener over the double: game in hand (3NT with 24+ balanced and their
+  suit stopped; 4H or 4S with six and three losers at most), a bid to
+  play (his suit, or 2NT with 22-23 and a stopper), non-forcing, or the
+  cue of their suit asking for a stopper (round force, `ask=stopper`).
+- Opener over the pass: as after 2C-2D, the game force set by his next
+  call; the double stays cooperative (partner may pass for penalties);
+  the cue of their suit asks for a stopper. Responder answers a stopper
+  ask with 3NT and a stopper.
+- The language lets a pass set a force only under `pass_forcing`, so the
+  waiting pass does not set the game force itself.
+
+Gaps left: the answer to the cue without a stopper (no rule: the runout);
+2C (X) (lead-directing, systems on) and overcalls at the four level and
+above are unchanged; opener's balanced 24+ hands without a stopper over
+the double have the cue only. The structure is Rick's ruling; I found no
+named convention to cite for it.
 
 ## Sources
 
@@ -540,3 +562,5 @@ text for a round force is "forcing" (explain.rs), so the meaning line reads
   the usual statement is that 2C is forcing to game unless responder
   has bid the second negative and opener rebids notrump; the pack plays it
   as Rick ruled.
+- **Rick, 2026-12-14:** 2C (overcall): double = bust, pass = game-forcing waiting, positives as before; opener's replies as in the section above. Evidence: `strong-openings.test` (the cases under "2C (overcall): double = bust") and the measurement in the PR.
+- **Rick, 2026-12-14:** `ask=strong_2c` dropped; Precision's natural 2C not answered by the strong-2C blocks (`!prec`). Evidence: `strong-openings.test` (the cases under those headings) and the measurement above.

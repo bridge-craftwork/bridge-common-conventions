@@ -39,7 +39,7 @@ level = 6
 [treatments.singleton]
 kind = "enum"
 label = "Splinter singleton"
-desc = "any: any singleton, the ace included (the most common). no_ace: not a singleton ace. no_ace_king: not a singleton ace or king. A singleton queen or jack is always allowed."
-options = ["any", "no_ace", "no_ace_king"]
-default = "any"
+desc = "no_honour: a singleton holds no honour (the default). any: any singleton, the ace included. no_ace: not a singleton ace. no_ace_king: not a singleton ace or king; a singleton queen or jack is allowed."
+options = ["no_honour", "any", "no_ace", "no_ace_king"]
+default = "no_honour"
 level = 6

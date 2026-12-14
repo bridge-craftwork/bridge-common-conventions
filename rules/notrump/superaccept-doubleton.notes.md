@@ -146,7 +146,7 @@ source I know. Retransfers after a super-accept may exist in print; I have no ci
 2. The direct 3M slam try: opener answers with cue bids written for a 4M jump
    (4S, 5C, 5D, 5H) or 4M. Cheaper cue bids at 3S/4C/4D are not used. Wanted?
 3. 4-4-4-1 maximum completes. Better to super-accept by naming the singleton?
-4. With two doubletons, the cheaper call: right? (5-4-2-2 hands.)
+4. With two doubletons, the cheaper call: confirmed by Rick, 2026-12-14.
 5. Should the retransfer also work after a plain completion when responder
    has changed his mind? (Not built.)
 
@@ -161,8 +161,7 @@ source I know. Retransfers after a super-accept may exist in print; I have no ci
 - A 4-4-4-1 maximum completes the transfer: Rick says it is rare and needs a
   singleton A, K or Q (a 1NT opener with a singleton king or queen is not a
   maximum shape).
-- With two doubletons the cheaper call: Rick has not answered; default,
-  unconfirmed.
+- With two doubletons the cheaper call: confirmed by Rick, 2026-12-14.
 - The earlier draft's direct-3M slam try, the opener answer rules for it and
   the 4M-no-slam edit were removed.
 
@@ -201,6 +200,23 @@ Jacoby_Super-Accept Jacoby_Transfer 1N_5M_and_6m 1N --pbs ... --rules <pack>
   calls. Scored: -29.0 IMPs p-weighted (halves -40 / +11, differ), a
   59-board sample dominated by the loss group above; the 2000-board A/B is
   the verdict, this is the tripwire.
+
+## Follow-up, 2026-12-14: the losing 3S group
+
+The first A/B lost on 1NT-2H-2NT -> 3S (heart doubleton), -30 on 36 boards.
+Cause, a bug: after the jump (3S over 2H, 3H over 2D) my "4M, opener named
+the major" rule (jacoby-transfers.bid) was priority 1, level with the
+keycard ask, and won on descriptiveness, so a 13-HCP five-spade responder
+bid 4S where the base auction (2NT, 4NT) reached 6S (Jacoby_Super-Accept 239,
+34, Jacoby_Transfer 168). Responder read 3S correctly; he stopped in game
+and missed slam. Fixed by dropping that rule to priority 0, so the slam
+rules (priority 1) decide first. Re-measured the same 2000 boards,
+extended -> doubleton, the 1NT side: **360 changed, VERDICT +140.8 IMPs
+(+0.39/bd), halves +68.6 / +72.2, agree** (p = 1: +119, halves +64 / +55);
+the 2H-2NT -> 3S group is +7 now. The earlier figure (+56.6) is superseded.
+Same caveat: the fix was made after seeing these boards. Tests: the 4NT after
+3S and 4H after 3H cases in jacoby-transfers.test.
+Two doubletons: the cheaper call is confirmed (Rick, 2026-12-14).
 
 ## Sources
 

@@ -48,7 +48,7 @@ vul     None
 S A974.KJ85.AQ63.7      | 1H 2C                | 4C     | 14 HCP, four hearts, a small singleton in their clubs
 S KQ74.7.A852.K863      | 1S 2H                | 4H     | 12 HCP, four spades, singleton heart: 4H is the splinter, not to play
 S KQ74.A852.7.K863      | 1S 2D                | 4D     | the splinter in their diamonds
-S KQ74.A852.K863.K      | 1S 2C                | 4C     | a singleton king splinters (any singleton, Rick 2026-11-24)
+S KQ74.A852.K863.K      | 1S 2C                | X      | the singleton is the king: no splinter (the negative double, as before)
 N KQ74.A852.K863.7      | P P 1S 2C            | 3C     | a passed hand does not splinter over the overcall
 N AQ975.KJ4.KQ3.J2      | 1S 2D 4D P           | 4S     | ♦KQ wasted: game
 N AQ975.KJ4.A32.J2      | 1S 2D 4D P           | 4H     | 15 HCP, nothing wasted, ♣J2 bare: a control bid
@@ -92,6 +92,14 @@ dealer  N
 vul     None
 S 4.KQ84.AJ93.K962          | 1H 1S   | 3S | the jump cue bid is the splinter
 
+# Responder's splinter for opener's new minor in a game force
+# (1S-2D-3C-4H; GIB's tree "Splinter -- 4+ C; 1- H; 17+ total points";
+# Rick 2026-12-14). Three spades raise spades first (fast arrival).
+card    21GF-DEFAULT
+dealer  N
+S 74.5.AK863.AKJ42      | 1S P 2D P 3C P   | 4H     | five clubs, a small singleton heart, slam interest: the splinter
+S K74.5.AK863.AKJ4      | 1S P 2D P 3C P   | 3S     | three spades: no splinter; the spade raise comes before 4C (Rick 2026-12-14)
+
 # Double-jump splinters over minors (GIB gap scan, Rick 2026-12-14).
 card    21GF-DEFAULT
 dealer  N
@@ -112,15 +120,19 @@ N KQ52.7.A84.AKJ83          | 1C P 1S P  | 3H     | four spades, a singleton hea
 N KQ52.7.A84.AKJ83          | 1D P 1S P  | 3H     | the same over 1D
 S Q872.K95.8.J8432          | 1C P 1H P 3D P | 4H | responder without slam interest: game
 
-# The splinter singleton (Rick 2026-11-24): any singleton by default; the
-# card's `singleton` treatment bars the ace (no_ace) or ace and king
-# (no_ace_king). A queen or jack is never barred.
+# The splinter singleton (Rick 2026-11-24): by default (no_honour) a
+# singleton holds no honour; the card's `singleton` treatment allows the
+# ace (any), a king (no_ace) or a queen or jack (no_ace_king).
 card    21GF-DEFAULT
 dealer  N
 vul     None
-S KQ74.A852.K863.K      | 1S 2C                | 4C     | singleton king: the splinter
-S KT74.Q852.Q863.A      | 1S P                 | 4C     | singleton ace, 11 HCP: the splinter
-S KT74.A852.Q863.Q      | 1S P                 | 4C     | singleton queen, 11 HCP: the splinter
+S KQ74.A852.K863.K      | 1S 2C                | X      | default: a singleton king does not splinter
+S KT74.Q852.Q863.A      | 1S P                 | 2S     | default: a singleton ace does not
+card    21GF-DEFAULT bidding_conventions/splinters:singleton=any
+dealer  N
+vul     None
+S KQ74.A852.K863.K      | 1S 2C                | 4C     | any: a singleton king splinters
+S KT74.Q852.Q863.A      | 1S P                 | 4C     | any: a singleton ace splinters
 card    21GF-DEFAULT bidding_conventions/splinters:singleton=no_ace
 dealer  N
 vul     None
@@ -129,3 +141,4 @@ card    21GF-DEFAULT bidding_conventions/splinters:singleton=no_ace_king
 dealer  N
 vul     None
 S KQ74.A852.K863.K      | 1S 2C                | X      | no_ace_king: the singleton king does not
+S KT74.A852.Q863.Q      | 1S P                 | 4C     | no_ace_king: a singleton queen splinters

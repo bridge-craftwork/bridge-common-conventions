@@ -46,15 +46,17 @@ module overcalls "Suit and notrump overcalls"
   param  t_level_2_4_hcp_min = tuning.competitive.overcalls.direct.level_2_4.hcp_min   # 4
   param  t_level_2_hcp_max = tuning.competitive.overcalls.direct.level_2.hcp_max   # 10
   param  t_level_2_hcp_min = tuning.competitive.overcalls.direct.level_2.hcp_min   # 16
-  param  t_level_2_length_min = tuning.competitive.overcalls.direct.level_2.length_min   # 6
+  param  t_level_2_length_min = tuning.competitive.overcalls.direct.level_2.length_min   # 5
   param  t_level_2_points_min = tuning.competitive.overcalls.direct.level_2.points_min   # 10
   param  t_level_3_4_hcp_min = tuning.competitive.overcalls.direct.level_3_4.hcp_min   # 4
   param  t_level_3_7_length_min = tuning.competitive.overcalls.direct.level_3_7.length_min   # 7
-  param  t_level_4_8_length_min = tuning.competitive.overcalls.direct.level_4_8.length_min   # 8
+  param  t_level_4_7_length_min = tuning.competitive.overcalls.direct.level_4_7.length_min   # 7
+  param  t_level_4_hcp_max = tuning.competitive.overcalls.direct.level_4.hcp_max   # 11
+  param  t_level_4_losers_max = tuning.competitive.overcalls.direct.level_4.losers_max   # 5
   param  t_level_5_8_length_min = tuning.competitive.overcalls.direct.level_5_8.length_min   # 8
   param  t_level_3_hcp_max = tuning.competitive.overcalls.direct.level_3.hcp_max   # 10
   param  t_level_3_hcp_min = tuning.competitive.overcalls.direct.level_3.hcp_min   # 14
-  param  t_level_3_length_min = tuning.competitive.overcalls.direct.level_3.length_min   # 6
+  param  t_level_3_length_min = tuning.competitive.overcalls.direct.level_3.length_min   # 5
   param  t_takeout_15_hcp_min = tuning.competitive.overcalls.direct.takeout_15.hcp_min   # 15
   param  t_takeout_hcp_min = tuning.competitive.overcalls.direct.takeout.hcp_min   # 12
 
@@ -227,18 +229,23 @@ after (1x) when jump is weak
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
 
-# The four and five level (GIB gap scan, Rick 2026-12-14): a jump past the
-# three level with a longer suit. Seven cards bid three (above), so four of a
-# major needs eight, and five of a minor eight (GIB's tree: "Preempt, 7+ !H,
-# 11- HCP" at 4M, "Preempt, 8+ !C, 11- HCP" at 5m; ours stays at the weak-two
-# top, 10). Same vulnerable quality test as the three level.
+# The four and five level (GIB gap scan, Rick 2026-12-14; GIB's tree: "Preempt,
+# 7+ !H, 11- HCP" at 4M, "Preempt, 8+ !C, 11- HCP" at 5m, the GIB treatment on
+# every card). Four of a major takes seven cards, up to 11 HCP, and something
+# the plain seven-card jump to three does not have: a side four-card suit (a
+# 7-4 hand) or more playing strength (few losers). A flat seven-card hand
+# stays at the three level (above). Five of a minor takes eight cards. Same
+# vulnerable quality test as the three level.
+define oc4_extra = second_longest>=4 | losers<=t_level_4_losers_max
 after (1x) when jump is weak
-  4H  "jump overcall, eight hearts, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows H>=t_level_4_8_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, S<=3
+  4H  "jump overcall, seven hearts and a side suit or extra strength, {t_level_3_4_hcp_min}-{t_level_4_hcp_max}"   shows H>=t_level_4_7_length_min, hcp=t_level_3_4_hcp_min..t_level_4_hcp_max, oc4_extra
       when  x is not H
       when  !vul | quality(H)>=good | top5(H)>=3
-  4S  "jump overcall, eight spades, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"   shows S>=t_level_4_8_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max
+      priority 1                       # ahead of the three-level jump with the same hand
+  4S  "jump overcall, seven spades and a side suit or extra strength, {t_level_3_4_hcp_min}-{t_level_4_hcp_max}"   shows S>=t_level_4_7_length_min, hcp=t_level_3_4_hcp_min..t_level_4_hcp_max, oc4_extra
       when  x is not S
       when  !vul | quality(S)>=good | top5(S)>=3
+      priority 1
   5C  "jump overcall, eight clubs, {t_level_3_4_hcp_min}-{t_level_3_hcp_max}"    shows C>=t_level_5_8_length_min, hcp=t_level_3_4_hcp_min..t_level_3_hcp_max, H<=3, S<=3
       when  x is not C
       when  !vul | quality(C)>=good | top5(C)>=3

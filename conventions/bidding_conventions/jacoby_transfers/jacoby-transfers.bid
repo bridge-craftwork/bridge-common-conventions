@@ -127,8 +127,7 @@ when answered transfer(M), jt_sup(M)
 # suit): he named the major, so responder may bid game himself, on the
 # same total-points measure as after the retransfer.
 when answered transfer(M), jt_rick, !they.bid, partner.last=3{M}, partner.last_artificial
-  4M  "game, opener named the major"           shows strength>=invite, strength<slam_invite   # slam hands use the slam machinery
-      priority 1
+  4M  "game, opener named the major"           shows strength>=invite   # priority 0: keycard asks and the other slam rules (priority 1) outrank it; at priority 1 it hid 4NT (1NT-2H-3S, 13 HCP and five spades, 6S made)
 
 when asked retransfer(M)
   3{M}  "Completes the retransfer"   sets trump=M

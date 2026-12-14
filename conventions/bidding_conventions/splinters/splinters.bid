@@ -28,7 +28,7 @@ module splinters "Splinters over 1♥ / 1♠"
   skill  bidding_conventions/splinters
   param  by_resp = by_responder default true
   param  by_open = by_opener default true
-  param  sstyle  = singleton default any   # any | no_ace | no_ace_king (Rick 2026-11-24)
+  param  sstyle  = singleton default no_honour   # no_honour | any | no_ace | no_ace_king (Rick 2026-11-24)
   param  cue     = bidding_conventions/control_bids default false
   param  style   = bidding_conventions/control_bids:style default first_or_second_round
   param  rkcb   = bidding_conventions/roman_keycard default false
@@ -335,11 +335,13 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
 # `tp(t) - wasted_hcp`, or `hcp + length_points - wasted_hcp` for the hand
 # that holds the long trumps: Rick, 2026-11-25) against a threshold set by
 # what the splinter showed.
-# The short suit (Rick 2026-11-24): any singleton or a void, the ace
-# included, unless the card's `singleton` treatment bars a singleton
-# ace (no_ace) or ace and king (no_ace_king). Nobody bars a queen or
-# jack. Until 2026-12-14 every splinter barred all four honours.
-define spl_short(s) = s<=1, sstyle is any | !has(A,s), sstyle is any | sstyle is no_ace | !has(K,s)
+# The short suit: a void or a singleton. By default (`no_honour`, today's
+# bidding) the singleton holds no honour, A K Q or J (Rick 2026-11-24, ruling
+# 2026-12-14: keep it the default). The treatment `singleton` allows more:
+# `any` the ace too, `no_ace` a king, queen or jack, `no_ace_king` a queen
+# or jack. Allowing a singleton honour loses until the valuation counts it
+# once and discounts opener's wasted values (notes, "The splinter singleton").
+define spl_short(s) = s<=1, sstyle is any | !has(A,s), sstyle is any | sstyle is no_ace | !has(K,s), sstyle is not no_honour | !has(Q,s), sstyle is not no_honour | !has(J,s)
 define spl_bare(t, s) = (t is not C, s is not C, C>=2, !has(A,C), !has(K,C)) | (t is not D, s is not D, D>=2, !has(A,D), !has(K,D)) | (t is not H, s is not H, H>=2, !has(A,H), !has(K,H)) | (t is not S, s is not S, S>=2, !has(A,S), !has(K,S))
 
 # Opener over a two-over-one: a double jump (1♠–2♥–4♣/4♦) agrees
@@ -402,6 +404,19 @@ after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
       sets  ask=keycards(trump)
       artificial
       priority 12
+
+# Responder over opener's new minor at the three level in a game force
+# (1♠–2♦–3♣–4♥, 1♠–2♣–3♦–4♥): the jump in the fourth suit agrees
+# opener's minor with four or more, a singleton or void in hearts and
+# slam interest (GIB's tree: "Splinter -- 4+ C; 1- H; 17+ total
+# points"; Rick 2026-12-14). With three spades responder raises spades
+# first (fast arrival, responder-rebids.bid), so it shows two or fewer.
+# Opener goes on by the slam rules, clubs agreed.
+after 1S (P) 2x (P) 3z (P) when by_resp, we.gf, x is C | x is D, z is C | z is D, z is not x
+  4H  "Splinter: 4+ {z}, at most one heart, slam interest"  alert
+      shows z>=4, spl_short(H), S<=2, slam_interest(z)
+      sets  trump=z
+      artificial
 
 # Responder over opener's single raise: a jump in a new suit (1m–1♥–2♥–
 # 3♠) or a double jump below game (1x–1M–2M–4y) is a splinter with slam

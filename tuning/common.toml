@@ -129,6 +129,7 @@
 "after_1m_1nt.jump_shift_priority" = { value = 0, min = -5, max = 5, kind = "switch", desc = "1M-1NT jump shifts: rank against the other rebids (1: ahead of a two-level rebid)" }
 "after_1s_1nt.majors_55_game" = { value = false, kind = "switch", desc = "1S-1NT-4H: five-five in the majors with 16+ HCP" }
 "two_over_one.new_suit_extras_min" = { value = 16, min = 12, max = 18, kind = "agreement", desc = "1M-2x: a new suit at the three level (1S-2D-3C, 1S-2H-3m) in the styles where it shows extras (Lawrence, Schuler): suit points from" }
+"two_over_one.raise_slam_interest.support_points_min" = { value = 16, min = 14, max = 18, kind = "agreement", desc = "1S-2H in a game force: opener's raise below game (3H, extra values, slam try) from this many support points; the jump to game (4H) is the minimum below it (fast arrival)" }
 "responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
 "responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
 "after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
@@ -448,7 +449,9 @@
 "overcalls.direct.level_3.length_min" = { value = 6, kind = "agreement", desc = "3S: Weak jump over their raise: six spades, 4-10" }
 "overcalls.direct.level_3_4.hcp_min" = { value = 4, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
 "overcalls.direct.level_3_7.length_min" = { value = 7, kind = "agreement", desc = "3S: Preemptive: seven spades, 4-10" }
-"overcalls.direct.level_4_8.length_min" = { value = 8, kind = "agreement", desc = "4S: Preemptive jump overcall: eight spades, 4-10 (GIB tree: 7+, 11- HCP)" }
+"overcalls.direct.level_4_7.length_min" = { value = 7, kind = "agreement", desc = "4S: Preemptive jump overcall: seven spades with a side four-card suit or more playing strength, 4-11 (GIB tree: 7+, 11- HCP)" }
+"overcalls.direct.level_4.hcp_max" = { value = 11, kind = "agreement", desc = "4S: Preemptive jump overcall: seven spades with extra shape or strength, 4-11 (GIB tree: 11- HCP)" }
+"overcalls.direct.level_4.losers_max" = { value = 5, kind = "agreement", desc = "4S: Preemptive jump overcall: the extra playing strength of a plain seven-card suit, at most this many losers" }
 "overcalls.direct.level_5_8.length_min" = { value = 8, kind = "agreement", desc = "5C: Preemptive jump overcall: eight clubs, 4-10 (GIB tree: 8+, 11- HCP)" }
 "overcalls.direct.takeout.hcp_min" = { value = 12, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
 "overcalls.direct.takeout_15.hcp_min" = { value = 15, kind = "agreement", desc = "X: Takeout: hearts and spades, 12+" }
