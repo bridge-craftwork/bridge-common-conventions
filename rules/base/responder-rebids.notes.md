@@ -1393,6 +1393,9 @@ p-weighted; positive = fewer errors):
 - **Tripwire** (every scenario, --limit 50): 32 changed, +18.0 (halves
   +8 / +10). Calls outside these positions that changed are the
   readings' knock-on (opener over 3NT, now topped; over the 3M try).
+- **After merging bottom-review** (#267-#272; base 4314e43), the same
+  2,000 deals: 227 boards changed, **+71.4** (halves +36.3 / +35.1,
+  agree); distance from par +59.
 - The first version's 5♦ (chosen) cost -10 on 2 boards (1♠-2♦-3♣-5♦
   with opener's hearts stopped, 3NT cold): now read only.
 
