@@ -115,14 +115,15 @@ after 1x (1N) X (*) when !rho.last=P
 # double dummy on 62% of the boards where the opener holds three hearts,
 # 85% with four, 96% with five, and down two or more on 28%, 53% and 81%;
 # the honours in the suit move it little (their-1nt-overcall.notes.md).
-# The doubler reopens with his own four trumps when opener passed. The
-# call is read as their suit, natural: against a runner who plays
-# transfers it doubles a transfer (notes).
-after 1x (1N) X (2z) when z is not x
+# The doubler reopens with his own four trumps when opener passed. Only
+# of a runout that reads as natural: an unannounced, unalerted runout is
+# natural (Rick, 2026-12-14; the engine reads it so when it is told the
+# announcements), a transfer that was alerted is not doubled (notes).
+after 1x (1N) X (2z) when z is not x, !rho.last_artificial
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
        priority 1
-after 1x (1N) X (2z) P (P) when z is not x
+after 1x (1N) X (2z) P (P) when z is not x, !lho.last_artificial
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
        priority 1
