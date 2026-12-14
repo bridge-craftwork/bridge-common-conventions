@@ -593,6 +593,63 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 
 - Here (the six-card major after doubling): no board changed on either set.
 
+## The strong takeout double's second call (round robin 2026-12, theme A)
+
+Thorvald's December robot round robin (rusty-bidding-bot
+`.rbb-cache/rr-2026-12/report.md`, section 6 item 1; `worst25.md` #2, 14,
+16, 20, 21; board 12): a 21 HCP 2-4-5-2 hand doubled 1D and never showed
+its strength. 1D X P 1S P, 1C X 2C P P and 1D X 3D P P all ended in a pass
+("Minimum takeout double; 11-16"): every natural rebid failed on shape (five
+hearts, balanced, a six-card suit) and the fallback pass won. 23 tables
+lost 155 X-IMPs at DD (about 0.31 a board). Today's calls:
+
+| Auction | Doubler's call (new) |
+|---|---|
+| 1D X P 1S P, no fit, no five-card suit of his own | cue bid of their suit, 2D: 18+, any shape, artificial, forcing for a round |
+| the same with a five-card suit | the suit, forcing for a round (before, non-forcing and passed with a singleton: #16) |
+| the same with a six-card suit and 19+ | the jump in the suit, forcing for a round |
+| 1D X P 2S P (a jump advance) | the cue bid a level higher (3D) |
+| semi-balanced 19-21, their suit stopped | 1NT / 2NT, as before, but any shape with no singleton or void and no six-card suit (`semibalanced, longest<=5`; it was only 4-3-3-3, 4-4-3-2, 5-3-3-2) |
+| 1C X 2C P P, 1D X 3D P P with 18+ | the second double (extras, still takeout), whatever the length of their suit |
+
+Advancer answers a cue bid (`td_cue`) with a new suit of four or more, notrump
+with their suit stopped, a five-card rebid of his own suit, or the least lie
+(a pass is ruled out by the force). He answers the strong new suit
+(`td_new`) with a raise on three, a new four-card suit, notrump with a
+stopper, or his own suit again. The doubler then bids the major game with
+four trumps and 22+ total points, jumps with 19-21, raises once below that,
+bids 3NT with 22+ and their suit stopped, else passes.
+
+Board 12, replayed: 1D X P 1S P 2D P 2H P 4H (par 4H+1; the field's 4H);
+1C X P 1S P 2D P 2H P 4H; 1C X 2C P P X P 2H; 1D X 3D P P X P 3S.
+
+**Read as 18+:** the cue bid and the strong new suit `converts X`, so partner
+reads the hand by the call (18+ points), not by the takeout shape; the
+second doubles read 18+ total points (or 17 HCP at the two level, 18 at
+the three). The never-chosen reading rule of the opening double
+now says "Takeout: the unbid suits and 12+, or any 18+", the text a robot
+(`explain`, announce) sees; the chosen rule above it already had it.
+
+**Decisions made here, Rick to confirm:**
+
+- A new suit by the strong doubler is forcing for a round. Standard
+  practice varies (Cohen: "doubling and then bidding shows 18+", not
+  necessarily forcing). Forcing is what the board needs: advancer must
+  name his four hearts.
+- Notrump stays 19-21 (not 18-19 / 20-21): our 1NT overcall covers through
+  18 HCP (`nt_max`), so 18 balanced never doubles. Deviation from the
+  usual 18-19.
+- The second double at the three level has no length gate: before, four of
+  their suit passed (the 1D X 3D P P 20 HCP case, a changed test).
+- 1NT X (2C) P P (item 1's fourth auction, penalty double of a weak 1NT) is
+  not here: that double is the penalty-double family
+  (`penalty-doubles.bid:487`), whose follow-ups are another branch.
+
+**Open:** after the cue bid the doubler's calls past the first answer (a
+fit raised, 3NT) are a short list; slam tries and the cue bid's own
+continuations (advancer's jump answers, the double of an intervening bid)
+are not written.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -631,3 +688,13 @@ Rick 2026-12-10 (foundation pass, item 1): the overcaller's game cuts on the car
 - The doubler's raise of the free bid (2026-12-07): Rick's ruling that day; sized to our free-bid ranges; measured on 100,000 random deals, the 342 scenarios and the BEN match. The invitational ranges are standard practice, not yet cited.
 - The doubler at the top (2026-12-08): Rick's ruling that day (Brill daily 2026-12-07 IMP-strong b1 and b4). The ladder: BridgeBum, "Takeout Double" (bridgebum.com/takeout_double.php, fetched 2026-12-08: single raise 16-18, jump raise 19-21, 4+ support, not forcing); Mike Lawrence's bidding quiz, ACBL, 2020-04-02 (acbl.org/?p=19145: about 17 raises once, the jump raise needs 18-19 support points). The second double after their raise, extra values and still takeout: Wikipedia, "Takeout double" (repeated takeout doubles), and Larry Cohen, "Double and Bid" (larryco.com: doubling and then bidding shows 18+). Where we differ: total points rather than support points for the raise (the old ladder's measure); the second double allows three of their suit.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- The strong takeout double's second call (2026-12-14): Thorvald's round
+  robin report (rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` section
+  6; `worst25.md`); Larry Cohen, "Double and Bid" (larryco.com: doubling and
+  then bidding shows 18+); the ACBL SAYC booklet, Robson and Segal,
+  *Partnership Bidding*, and Bergen, *Points Schmoints* on the cue bid and
+  the strong double (named in the brief, not checked against the text
+  here: standard practice, not yet cited to a page). Where we differ:
+  notrump 19-21 rather than 18-19 (our 1NT overcall covers 15-18); the cue
+  bid is forcing for one round only; the answers and the doubler's
+  continuation are ours.
