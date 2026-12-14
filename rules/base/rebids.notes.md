@@ -2125,6 +2125,18 @@ that forces one round keeps the old pair. GIB's tree: 4♥ "balanced
 minimum, no minor control", 12-15 total; 3♥ 12-22. responder-rebids.notes.md
 has the whole design and the measurements.
 
+## The primitive for the 1S-2H cut (Rick 2026-12-14; draft, not adopted)
+
+`minimum(tp(H))` (rusty-bidding-bot #183: support points in the bottom
+third of the likely total-points range shown) in place of the tuning
+value 16. For a 1S opener (likely 12-19) the minimum is 14 or less, one
+point under the old cut. Measured with the #183 binary against
+bottom-review 4b0c704 on the 2,000 fast-arrival deals: 51 boards
+changed, **-65.1** (halves -37.0 / -28.1, agree): the 15-support-point
+openers now try with 3H (-32 on 39 boards), and responder reads the
+narrower 4H and drives on (-47 on 5). Tripwire -8 on 4 boards. Not "no
+worse", so the tuning value stays until the primitive reproduces 15.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
