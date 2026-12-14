@@ -60,6 +60,18 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 4 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+## Fourth suit forcing now sees the stopperless 3NT hands (2026-12-13)
+
+responder-rebids.bid no longer bids 3NT after 1x-1y-1z without a stopper
+in the fourth suit, and the four-card 4M raise with slam interest goes
+through here too, so 1D-1H-1S-2C is asked far more often (2C was 16% of
+responder's next calls on the S-FSF set). Opener's answers are unchanged:
+2NT already needs `stop(w)`. The reading of 2C is still wide: "13+, game
+forcing", with no shape and no "no stopper", because the earlier 3NT
+denial is a disjunction the knowledge does not narrow (design item K).
+Measurement and sources: responder-rebids.notes.md, "3NT needs a
+fourth-suit stopper".
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -68,3 +80,4 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - BBA probe above (`rbb probe --prefix "1D P 1H P 1S P"`, 21GF-DEFAULT and
   21GF-GIB).
 - Rebalance step 1 (placement), 2026-12-02: BEN checkpoint ck-bottom541067b (rusty-bidding-bot .rbb-cache/match/), 100k random deals (Random_Pavlicek_21GF) against pack 2078ae6; GIB's tree (gib_tree.py) for the meanings; rusty-bidding-bot docs/BIDDING-MODEL.md 3.12.
+- P2, P3 (2026-12-13): responder-rebids.notes.md, "3NT needs a fourth-suit stopper".
