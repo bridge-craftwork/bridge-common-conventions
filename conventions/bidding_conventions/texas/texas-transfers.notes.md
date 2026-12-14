@@ -284,3 +284,11 @@ Brill opens 3NT with 25-27 balanced and plays Texas over it ("Texas after 3N-P-4
 - **Rick, 2026-11-30**: the Texas double is DSI; opener's 5H and
   responder's pull weigh length beyond what was shown against defence.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+
+- **Rick, 2026-12-14** (ACBL announcements): Texas 4♦/4♥ stays an
+  announcement, naming the suit: `acbl_text = "Hearts/Spades"`. Rick: it is
+  normally played that way at the table, even if the Alert Procedure
+  technically makes it an alert (not settled from the Feb 2026 PDF, which
+  refused automated fetches; the 2021 summaries by Farebrother and Yeast
+  put no level limit on the suit announcement for "almost all transfers").
+  The 2-under Texas 4♣/4♦ has no `alerts.toml` entry; the rule's flag stands.

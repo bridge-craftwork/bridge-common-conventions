@@ -221,3 +221,15 @@ contract errors with us passing. By default the double ends the transfers.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 4: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
+
+- **Rick, 2026-12-14** (ACBL announcements): the plain minor transfers are
+  announced by the suit shown: "Clubs" and "Diamonds" for four_way,
+  four_way_reversed (2♠/2NT), two_s_three_c (2♠/3♣) and two_nt_three_c
+  (2NT/3♣). `alerts.toml` entries select the style with `only` and word the
+  announcement with `acbl_text` (engine rule language 7, rusty-bidding-bot
+  branch `alert-text`); the EBU and WBF still alert. The relay style (2♠
+  makes partner bid 3♣, pass or correct to 3♦) has no entry and stays an
+  alert: "clubs, or diamonds if partner corrects" is alerted in the ACBL's
+  own examples (Farebrother, "The New ACBL Alert Procedures and You", 1 Jan
+  2021, announcement 3b). The Feb 2026 PDF could not be fetched (403), so
+  section numbers are still to be added.
