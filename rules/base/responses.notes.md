@@ -697,6 +697,24 @@ Tripwires: `bid test` 4,439 of 4,439, `bid check` 0 errors,
 which differ: no signal). `Soloway_Jump_Shift*` (SPECIALS2, GIB's four
 types): 0 boards changed.
 
+**Follow-up: the strong one-level path (2026-12-13).** The one-level route
+had the relay (fourth suit forcing, NMF) but nothing after it: responder had
+only game calls, so the slam machinery had no trump suit and no floor.
+`rules/slam/relay-continuations.bid` adds the slow natural call below game
+(3y one-suiter, 3m and 3M fits, 4NT/6NT balanced; notes in
+`rules/slam/relay-continuations.notes.md`, design `docs/strong-one-level-path.md`),
+and fixes two bugs on the way (the fourth-suit answer rules raised only
+responder's suit; 6NT on the count after a reverse ignored a six-card
+major). Same S-SJS deals, one binary (rbb 3ef4844), p default, halves in
+brackets: **C (the follow-up) vs B (#260 alone) +163.6 IMPs (+10.7 / +152.9,
+agree)**; **C vs A (before #260) -200.5 (-0.19/bd; -119.9 / -80.6, agree)**
+against B vs A -364.1 on the same toolchain, so the follow-up buys back 45%
+of #260's loss; the new S-SOL-BAL set (balanced 15-18) +71.9 (halves differ),
+S-FSF tripwire -28.8 (halves differ: neutral). The gate `we.worth_try`
+(arm C2) is worse than `slam_interest` (-185.9 vs C on S-SJS, halves agree).
+What stays lost against A is the balanced 15-17 hand with a five-card suit
+(-242 of the -364), which no follow-up describes in one call.
+
 **Sources** are at the end of this file.
 
 ## Sources
@@ -762,3 +780,4 @@ types): 0 boards changed.
     Bridge Bulletin article with a Soloway byline; the sources are
     secondary. The suit-quality bar (two of A K Q) is Walker's phrase and
     the nearest numeric reading of "good" in the others.
+- **Strong one-level path (2026-12-13):** `docs/strong-one-level-path.md` (design, sources) and `rules/slam/relay-continuations.notes.md` (decisions, measurement, sources): Cohen, Bridge World Standard, ACBL fourth-suit forcing, Dubois, Walker.

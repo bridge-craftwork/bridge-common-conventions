@@ -1,6 +1,8 @@
 # The strong one-level path for responder (design, 2026-12-13)
 
-Status: **design only**, nothing implemented. Branch `strong-one-level-design`
+Status: **implemented** on branch `strong-one-level-path` (2026-12-13; decisions,
+measurement and the test hands that moved: `rules/slam/relay-continuations.notes.md`).
+Designed on branch `strong-one-level-design`
 off `origin/bottom-review` (7d3d8cc, #260 merged). Follow-up that #260
 (Soloway jump shifts, 17 HCP floor, Rick 2026-12-13) needs before a
 release: Rick ruled to keep the standard and fix the follow-ups (common

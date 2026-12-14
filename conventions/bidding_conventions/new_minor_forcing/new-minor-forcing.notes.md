@@ -124,6 +124,17 @@ Rick 2026-12-10 (foundation pass, item 2): group 1's HCP-form bands here were tr
 - With the vulnerable game (IMPs): offset 1 -35.6 on 108 boards (halves -14.7 / -20.9, agree), offset 2 -27.8 on 136 (-10.2 / -17.6, agree).
 - The slam families (slam-entry, over-3nt, rkcb-1430) gained on total points and moved; the other group 1 families change no random board either way.
 
+## After the answer: the slow calls (2026-12-13)
+
+`when answered nmf` / `nmf_gf` are the minimum branch: 4H/4S gain
+`!relay_interest(M) | !under_game(M)`, so a hand with slam interest does not
+jump to game over the answer. `rules/slam/relay-continuations.bid` has the
+slow call: 3H/3S with six cards when opener denied three (sets trump, game
+forcing), 3M on opener's three cards after NMF (the NMF ask is only
+invitational, so the game force is not set and slam-entry's "agrees" rule
+does not fire), 3m on a known eight-card minor fit. Measurement and
+decisions: `rules/slam/relay-continuations.notes.md`.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -143,3 +154,4 @@ Rick 2026-12-10 (foundation pass, item 2): group 1's HCP-form bands here were tr
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Walsh-style spade answer (2026-12-07): standard practice, not yet cited; measured with the setting in rebids.notes.md.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- **After the answer (2026-12-13):** `docs/strong-one-level-path.md`; Larry Cohen, "Two-Way New Minor Forcing" (2D the game force for game or slam hands), Bridge Bum "New Minor Forcing" (game-forcing hands jump after the answer); relay-continuations.notes.md.
