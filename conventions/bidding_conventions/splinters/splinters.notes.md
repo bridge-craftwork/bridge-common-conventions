@@ -306,6 +306,34 @@ shortness again, and opener's waste count (`wasted_hcp`) does not see the
 honour. Ruled 2026-12-14: keep today's default until the valuation
 discounts a singleton honour.
 
+## Splinters show their floor only (Rick 2026-12-14)
+
+Every splinter's `shows` carries the HCP floor alone (`hcp>=a`, the lowest
+floor of its alternatives, e.g. the void alternative's); the full range
+(`hcp=a..b`, with its void alternative) moved to the rule's selection-only
+`when`. The bids are the same, but partner no longer reads the top of the
+range: the tight "10-12 HCP" reading misled opener's slam tries.
+
+Measured against bottom-review 4b6ec07 with errors_diff (the actor's contract
+errors, p default; probes/tools/errors_diff.py):
+
+| Set | Boards | Changed | VERDICT | per changed | per population board | halves |
+|---|---|---|---|---|---|---|
+| Splinter scenarios + Two_Over_One (SC) | 3,000 | 73 | +137.7 | +1.89 | +0.046 | +45.8 / +91.8, agree |
+| S-SPL (2,000 Pavlicek deals, singleton honour, EW <= 9) | 2,000 | 1 | +0.0 | 0.00 | 0.000 | |
+| S-SPLU (2,000 Pavlicek deals, `rbb select`: North 5+ major 11-20, South 4+ of it 9-16 with a side suit of 0-1; East-West unrestricted) | 2,000 | 10 | -13.0 | -1.30 | -0.0065 | +0.0 / -13.0, differ |
+
+The S-SPLU loss is one board (7H -> 6H), the rest of its changes are
+zero-IMP. The SC changes are opener's calls after the splinter (first
+differing call after "P 3N P", pass to 4N / 6C / 6D).
+
+**Combining with `hcp_in` (pull request "Splinters: a singleton honour counts once")**:
+that branch writes each range as `(sstyle is no_honour, hcp=a..b) | (sstyle is
+not no_honour, hcp - hcp_in(s)=a..b)`. On top of this change the floor is
+`shows (sstyle is no_honour, hcp>=a) | (sstyle is not no_honour, hcp - hcp_in(s)>=a)`,
+and the `when` takes the capped form of the same split. The reader reads
+`hcp - hcp_in(s)>=a` as hcp>=a, so floor-only needs no further engine work.
+
 ## Sources
 
 - **1♠-2♦-3♣-4♥** (2026-12-14): Rick's explorer feedback; GIB's
