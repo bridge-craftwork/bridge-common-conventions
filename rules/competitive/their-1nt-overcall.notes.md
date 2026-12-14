@@ -142,29 +142,32 @@ Over their 1NT overcall of our major, three of the other major is preemptive (se
 ## After our penalty double: the runout (2026-12-14, rr-2026-12 board 4)
 
 Thorvald's board 4 ("wait, then double"): `1C 1NT X 2H`, West with
-KQJ6 of hearts had no double, East then pulled to 3C by
-responder-rebids, and at the tables that played it 2H doubled never got
-doubled. Now:
+KQJ6 of hearts had no double at all, and East then pulled to 3C by
+responder-rebids. Now:
 
 - **Opener doubles the runout with four trumps** (`after 1x (1N) X (2z)`),
   for penalty: both of us own the balance (their 1NT is 15-18, partner
   has 10+, we have an opening hand).
-- **The doubler**, once opener passed the runout and it comes back
-  (`after 1x (1N) X (2z) P (P)`), doubles with his own four trumps and
-  otherwise passes: the double said no long suit of his own, so a pull
-  has no hand.
-- **No forcing pass.** A pass by opener over the runout is simply "no
-  four trumps"; the double-dummy study below does not support a
-  distinction by honours, and a forcing pass would need answers in both
-  directions. Open question for Rick, with the 3-trump hands (62% down
-  at DD).
-- **Transfers.** The runner may play transfers over the penalty double
-  (jacoby-transfers.bid:41 reads 2D and 2H as such on the Brill card, and
-  a runout with no announced meaning is read that way too); the double is
-  of the suit named, not of the transfer's target. The rule does not ask
-  whether the call is artificial, because that would lose board 4 itself
-  (an unannounced 2H reads as a transfer to spades here). To revisit
-  with the announced-meanings reading.
+- **The doubler reopens with four trumps** once opener passed the runout
+  and it comes back (`after 1x (1N) X (2z) P (P)`).
+- **No pass by the doubler, no forcing pass.** A first version also had
+  the doubler pass instead of pulling to three of his suit ("nothing to
+  say"). On the targeted deals it lost clearly (the pull to 3C, 3D,
+  with a doubleton in their suit beat the pass: doubling errors -389
+  over 388 boards, side IMPs and distance from par worse too), so the
+  pull stays as it was and is left to responder-rebids. A forcing pass
+  would need answers both ways; nothing here supports it. Open question
+  for Rick.
+- **Transfers.** Our own engine, as the runner, plays Jacoby transfers over
+  the penalty double on every card (`nt_overcalls.direct.systems_on`), and
+  reads a runout with no announced meaning the same way (`explain-auction`
+  says "Transfer to spades" for an unannounced 2H, and `natural` as the
+  announcement does not change that; a descriptive text such as "to play,
+  5+ hearts" does). The rule does not test for an artificial runout:
+  that would lose board 4 itself and every natural bot's runout.
+  Against a runner who transfers it doubles the transfer (a
+  lead-directing double of a suit the runner does not hold, and a loss,
+  below). Revisit with the announced-meanings reading.
 
 Threshold study (Rick 2026-12-05: thresholds from DD studies, not by
 eye). `rbb select --rotate` on the 10.5M index: West 11-17 HCP with 3+
@@ -190,8 +193,21 @@ the honours), so the threshold is length: four trumps. Commands:
 --by 'hearts(west)'` with W as above (and `--by 'hcp(west, hearts)'` with
 `hearts(west)>=4` or `==3`).
 
-Measured (2k deals, errors_diff.py --judge doubling): see the PR
-description.
+Measured, 2,000 deals from the 10.5M index (`rbb select`, West 11-17
+with 4+ clubs, East 10+, North 15-18 balanced, South up to 7 HCP with a
+five-card major or diamond suit; dealer West), `--rules-at` merge base
+against the branch, `probes/tools/errors_diff.py --judge doubling` (the
+side that made the first differing call, p default):
+
+| runner | boards changed | VERDICT: doubling errors | halves | contract errors (p = 1) | side IMPs |
+|---|---|---|---|---|---|
+| natural runouts (`jacoby_transfers=false` for the runner) | 137 | +94 IMPs (+0.69 a changed board, +0.047 a population board) | +45 / +49, agree | +168 | +390 |
+| Jacoby transfers (the engine's own runner) | 159 | -99 IMPs (-0.62 a changed board) | -30 / -69, agree | +84 | +25 |
+
+The doubling errors of the transfer arm are doubles of a transfer, which
+is all a transfer-playing runner leaves, so the double is for natural
+runners only, and nothing in the engine tells the two apart yet (see
+Transfers above).
 
 ## Sources
 
