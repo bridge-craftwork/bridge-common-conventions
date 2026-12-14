@@ -220,3 +220,11 @@ N QJ973.82.Q94.J83      | 1NT P 2H P 3S P            | P      | opener already n
 # (control-bids.bid); with 2NT/3C/3D a slam hand retransfers and goes on.
 N 82.KQ9732.A94.KQ      | 1NT P 2D P 2S P 2NT P 3C P | 3D     | responder cue bids his ace of diamonds
 N 82.KQ9732.A94.KQ      | 1NT P 2D P 2NT P           | 4NT    | no 2NT available: the slam hand asks for keycards in the agreed suit (existing machinery)
+
+# After the jump 3S/3H (opener named the major, a doubleton in the transfer
+# suit) the slam machinery still applies: a slam hand asks for keycards, it
+# does not stop in game (1NT-2H-3S, Jacoby_Super-Accept 239: 6S made).
+card    21GF-DEFAULT
+dealer  S
+N KJ842.K3.QJ.A862      | 1NT P 2H P 3S P      | 4NT    | 13 HCP, five spades opposite a maximum with a heart doubleton: keycard ask
+N 82.QJ973.K94.J83      | 1NT P 2D P 3H P     | 4H     | the game hand still bids game
