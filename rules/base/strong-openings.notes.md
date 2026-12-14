@@ -446,6 +446,36 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 - 2 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Strong 2C is forcing one round, not game forcing (Rick, 2026-12-14)
+
+Rick 2026-12-14: strong 2C is forcing one round, not GF. The four 2C
+opening rules set `forcing=round` (they set `forcing=game` before), so
+the explorer shows F1, not GF. What the old game force did, now written
+where it belongs:
+
+- 2C-2D-2NT and 2C-2D-3NT carry no force: responder may pass a bust.
+- Opener's new suit after 2C-2D: 2H and 2S set `forcing=round`; 3C and 3D
+  set `forcing=game`.
+- Responder's positives (2H, 2S, 3C, 3D, 2NT over 2C) set `forcing=game`.
+- Responder's second call after 2C-2D-2M or 3m (a five-card suit, 2NT
+  waiting, game in the fit) is not the second negative, so it sets
+  `forcing=game`; the second negative sets nothing. A new rule bids four of
+  opener's major with three-card support (it was base.bid's game-force
+  fallback).
+- With the 2H bust on (`parrish_bust`) 2C-2D shows 3+ HCP, so that 2D sets
+  the game force (a second 2D rule).
+- Kokish: the 2H relay sets `forcing=round`; opener's five answers set
+  `forcing=game` (they relied on the opening's force).
+
+Not changed: Benjamin's 2D (conventions/bidding_conventions/benjamin_2d)
+sets `forcing=game, ask=strong_2c`; it is a different opening. The
+`ask=strong_2c` on the 2C openings is read by no rule and no engine code
+(grep, 2026-12-14): it is the "asked strong_2c" marker the explorer shows
+as an ASK chip, and `answered strong_2c` after 2D. The engine's generated
+text for a round force is "forcing" (explain.rs), so the meaning line reads
+"Strong 2C; 19+ HCP, artificial, forcing"; the per-call rule text now says
+"forcing one round".
+
 ## Sources
 
 - **Rick's rulings (2026-12-07):** the unbalanced strong cut as one tuning pair shared with base.bid's one-level top (not the card's 2♣ floor); 2♣ (their overcall) P then 3NT reads below the 3NT opening, as the uncontested 3NT rebid. Runs in `bcc-worktrees/tfu2-runs/`.
@@ -493,3 +523,11 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
   practice (Kokish_Relay corpus), not cited further.
 - Call grid, competitive round, 2026-11-28 (rusty-bidding-bot branch `undefined-calls`, `docs/reviews/2026-11-27-call-grid/tables.md` section 4, "Competitive holes"): GIB's tree and Brill's `/explain` for the meanings, quoted beside each rule; WBridge5's own auctions (1,199 deals) for frequency only. Standard practice at common floors (Rick, 2026-11-28: common values, follow-ups fixed in the higher-level work; one-point differences from GIB or Brill stay).
 - Rebalance step 4 (2026-12-03): 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
+- **Rick, 2026-12-14:** strong 2C is forcing one round, not game forcing.
+  Evidence: `strong-openings.test` ("forcing one round" cases: 2C-2D-2NT
+  and 3NT passed with a bust, 2C-2D-2M and 3m); `compare` of the strong-2C
+  scenarios and an all-scenario tripwire, before and after (this file, PR
+  against bottom-review). Standard practice, not yet cited to a book:
+  the usual statement is that 2C is forcing to game unless responder
+  has bid the second negative and opener rebids notrump; the pack plays it
+  as Rick ruled.
