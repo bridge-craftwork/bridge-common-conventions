@@ -331,6 +331,10 @@ halves. B0 = 4b6ec07 (bottom-review), the branch = f8a3c9c.
 | S-SJS pooled (5,371) | +6.9 | 151 | +0.05 | +0.001 | |
 | corpus `--limit 50`, all scenarios (17,205) | +91.0 | 18 | +5.06 | +0.005 | +59.0 / +32.0 agree |
 
+Re-measured after merging #307 (base f4e3ac4, branch 7089b11): S-SOLN
++96.8 on 28 (+3.46/changed, +0.145/pop; halves +25.0 / +71.8, agree), S-SOLU
++47.1 on 19 (+2.48/changed, +0.035/pop; halves +9.1 / +38.0, agree).
+
 Gates tried for change 1 (S-SOLN / S-SOLU against B0): `worth_yes` +96.8 /
 -24.9 (alone; with change 2 S-SOLU +18.1); `!strength(hcp, points)>=slam`
 +83.9 / -262.8 (76 boards, halves agree: 17-18 counts stopped making slams);
