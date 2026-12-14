@@ -138,6 +138,19 @@ when answered fsf(x, y, z, w)
       sets  trump=z, forcing=game
       priority 1
 
+# Responder's own minor, raised by opener's three-card answer
+# (1C-1D-1S-2H-3D): the fit is known and 3NT is the minimum; four of the
+# minor, past 3NT in a game force, is the slow call with slam interest
+# (2026-12-14, S-SOLN: the 15-16 responders that no longer jump shift
+# passed 3NT with a nine-card fit). Opener's 5m sign-off is passed
+# (relay-continuations.bid).
+when answered fsf(x, y, z, w), partner.y>=3
+  4y  "game forcing, slam interest, {y} agreed"
+      shows we.fit(y).min>=8, relay_interest(y)
+      when  y is C | y is D
+      sets  trump=y, forcing=game
+      priority 1
+
 # Balanced, after opener's notrump answer: 15+ opposite his top makes slam
 # possible (`slam_possible_nt`), 17+ bids the quantitative 4NT (one-nt.bid
 # answers it), 15-16 bid 3NT; 6NT when his floor is enough (2026-12-14:

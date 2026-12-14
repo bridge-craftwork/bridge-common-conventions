@@ -44,8 +44,8 @@ after 1C:strong_club (P)
       artificial
       priority -1
   1H  "game forcing, 8-11 HCP, any shape"  alert
-      shows hcp=8..11 | upgrade7
-      when  resp is strength, !passed_hand
+      shows hcp>=8 | upgrade7
+      when  resp is strength, !passed_hand, (hcp<=11 | upgrade7)
       artificial
       sets  forcing=game
   1S  "12+ HCP, five or more spades"   shows hcp>=12, prim_s
