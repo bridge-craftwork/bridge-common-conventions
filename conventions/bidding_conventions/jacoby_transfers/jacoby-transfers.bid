@@ -111,9 +111,16 @@ when answered transfer(M), jt_sup(M)
       when  M is S
       sets  forcing=round, ask=retransfer(M)
       artificial
-  3M  "Slam try, the super-accepted fit agreed"
-      shows M>=5, strength(suit_points, points, top)>=slam_invite, suit_points<=32-partner.points.min
-      sets  trump=M, ask=slam_try(M)
+  # Slam interest (Rick, 2026-12-14): 2NT, where it is available, over
+  # 1NT-2D-2S only (2NT is opener's own call over the other
+  # super-accepts, and over 2H every super-accept is 2NT or higher).
+  # Opener cue bids, cheapest first; responder stays captain. A direct 3M
+  # is unassigned.
+  2N  "Slam interest, the super-accepted fit agreed: opener cue bids"  alert
+      shows M>=5, strength(suit_points, points, top)>=slam_invite
+      when  partner.last=2S, M is H
+      sets  trump=M, forcing=game, ask=slam_cue(M)
+      artificial
       priority 1
 
 # Opener's super-accept was the jump to 3M (a doubleton in the transfer
@@ -124,7 +131,25 @@ when answered transfer(M), jt_rick, !they.bid, partner.last=3{M}, partner.last_a
       priority 1
 
 when asked retransfer(M)
-  3{M}  "Completes the retransfer"
+  3{M}  "Completes the retransfer"   sets trump=M
+
+# Opener's cue bids after responder's 2NT slam interest, cheapest first
+# (a control: ace, king, void or singleton); the 1NT opener makes no
+# slam decision and returns to 3M with nothing to show.
+when asked slam_cue(M)
+  3C  "cue bid, a control in clubs"      alert
+      shows jt_ctrl(C)
+      artificial
+  3D  "cue bid, a control in diamonds"   alert
+      shows jt_ctrl(D), !jt_ctrl(C)
+      artificial
+  3S  "cue bid, a control in spades"     alert
+      shows jt_ctrl(S), !jt_ctrl(C), !jt_ctrl(D)
+      when  M is H
+      artificial
+  3H  "no control to show, agreed hearts"
+      shows !jt_ctrl(C), !jt_ctrl(D), !jt_ctrl(S)
+      when  M is H
 
 # Responder after the retransfer is completed: pass with the sign-off
 # (total points up to the invitational band: the maximum opener has
@@ -311,10 +336,7 @@ when asked slam_try(M)
       sets  trump=M
       artificial
       priority 1
-  4M  "no slam, plays game"
-      when  partner.last=3{M}
   P   "no slam, plays game"
-      when  !(partner.last=3{M})
 
 # Responder over the acceptance: 4NT asks for keycards when it is still
 # below five of the major's room (over 4♠); over a five-level control

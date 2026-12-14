@@ -44,6 +44,10 @@ Brill "4+ hearts, min": `hearts > 3 and not max`; "4+ spades, min": `spades >
 
 Measured with `probes/tools/brill_probe.py report --card Brill` over the top 2000 corpus auctions (calls of this group, board-weighted, our reading against Brill's): see jacoby-transfers.notes.md.
 
+## Rick's doubleton scheme (2026-12-14)
+
+The jump to 3M ("4+ trumps, a maximum") is the old scheme's call. With the default `super_accept_style = doubleton` it is not bid: 3H over 2D and 3S over 2H name the transfer suit's own doubleton, 2NT is 4-3-3-3. GIB's card (no doubleton bids) and `extended` keep the jump. Design, responder's retransfer, measurement and questions: superaccept-doubleton.notes.md, "Rick's doubleton scheme".
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
