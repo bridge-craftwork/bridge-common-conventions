@@ -92,6 +92,16 @@ when answered nmf | answered nmf_gf | answered xy_gf
       sets  trump=D, forcing=game
       priority 1
 
+# Opener over the slow 3m, having bid notrump (his stopper answer to the
+# fourth suit, or his 1NT/2NT): without slam values of his own the
+# notrump game, not five of the minor (Rick, 2026-12-14: the 3m slam
+# try sets trumps for exploration; the minimum declines it). Below the
+# keycard ask and the control bids, above the 5m fallback (base.bid).
+when we.trump is C | we.trump is D, we.forcing = game, !asked, !game_reached, !they.bid, partner.last=3{trump}, me.named(N)
+  3N  "declines the slam try, notrump game"
+      when  !fit_slam_values(trump)
+      priority -30
+
 # ── (c) Balanced, after opener's notrump answer to the fourth suit ────
 #
 # 15+ HCP opposite opener's top makes slam possible (`slam_possible_nt`,
