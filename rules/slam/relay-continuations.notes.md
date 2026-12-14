@@ -299,6 +299,18 @@ XYZ copies stay here. Accepted (generic, a different call, a more
 specific hand): slam-entry's 6NT/7NT on the count and its "agrees, slam
 interest" raises, rkcb-1430's keycard ask with a known fit.
 
+After the change the sweep reports no offenders. Measured (rbb main
+46d5824, base 75a7ce1 against c698bea, `errors_diff.py` VERDICT, actor's
+contract errors, p default): S-NMFX 521 boards change, +24.7 IMPs (+0.05
+per changed board, +0.012 per board), halves -35.2 / +59.9, differ;
+S-FSFX 7 boards, +15.0 (+2.14 per changed board, +0.009 per board),
+halves +9.0 / +6.0, agree. On S-NMFX the slam-interest fit hands that bid
+3M now bid 4M (3S -> 4S -93 on 106 boards, 3H -> 4H -71 on 91) or
+keycard (+48 on 212), and opener, reading 3M as the invitation, accepts
+in game rather than cue-bidding (+136 on 66): net positive, halves
+differ. Open: a slow slam-interest call with the fit after NMF that is
+not 3M (a control bid at the four level) might win back the 4M losses.
+
 ## Open
 
 - The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
