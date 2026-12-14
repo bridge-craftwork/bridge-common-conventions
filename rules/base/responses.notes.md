@@ -784,3 +784,18 @@ Rick, 2026-12-14: the passed-hand two-over-one (GIB `P-P-1D-P 2C`, "Non-game-for
     secondary. The suit-quality bar (two of A K Q) is Walker's phrase and
     the nearest numeric reading of "good" in the others.
 - **Strong one-level path (2026-12-13):** `docs/strong-one-level-path.md` (design, sources) and `rules/slam/relay-continuations.notes.md` (decisions, measurement, sources): Cohen, Bridge World Standard, ACBL fourth-suit forcing, Dubois, Walker.
+
+## Release without Soloway: the switch (2026-12-14, draft)
+
+Rick's ruling: the -0.1/bd line is pooled; pooled over S-SJS, S-SJS2 and
+S-SJS3 (5,371 boards) the Soloway commits (#260, #266, #272) are -0.123/bd
+against before #260 (rules/slam/relay-continuations.notes.md), so the
+release goes without Soloway unless Rick says otherwise. The switch is
+`tuning.responses.second_call.strong_jump_shift.soloway_types` (false here):
+the two-level jump shift is any good five-card suit at the plain floor 15
+(`plain_hcp_min`), as before #260; `true` restores the three types at 17.
+Everything else of #260/#266/#272 stays (the 3NT stopper after a two-level
+new suit, the relay continuations, the FSF 4NT floor, which gains on its
+own). Against e466c2d this arm changes 828 / 766 / 725 boards on the three
+sets (other merges since, and soloway.bid's rebids after the jump) and
+scores +31.8, +8.5, -63.4 IMPs: pooled -23.1 (-0.004/bd).
