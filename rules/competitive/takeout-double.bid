@@ -202,15 +202,15 @@ after (1x) X (P) 1y (P)
       converts X
       shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(x)
+  # Not forcing, like the minors: at most 20 HCP, 21+ cues (Rick, 2026-12-14).
   cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit"
       converts X
-      sets   forcing=round
-      shows S>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      shows S>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
       when  x is not S, y is not S
+  # Not forcing, like the minors: at most 20 HCP, 21+ cues (Rick, 2026-12-14).
   cheapest(H) "{t_spade_suit_points_min}+ total points and a five-card heart suit"
       converts X
-      sets   forcing=round
-      shows H>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      shows H>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
       when  x is not H, y is not H
   # A minor suit is not forcing, so it shows at most 20 HCP: 21+ cue bids
   # (board 12 over 1C: 21 HCP, 2D was passed, the cue bid finds 4H).
@@ -291,12 +291,10 @@ after (1x) X (P) 2y (P)
       when  !partner.jumped, y is H | y is S
   cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit"
       converts X
-      sets   forcing=round
       shows S>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  x is not S, y is not S
   cheapest(H) "{t_spade_suit_points_min}+ total points and a five-card heart suit"
       converts X
-      sets   forcing=round
       shows H>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  x is not H, y is not H
   cheapest(D) "{t_spade_suit_points_min}+ total points and a five-card diamond suit"

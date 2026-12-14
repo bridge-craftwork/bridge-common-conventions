@@ -606,7 +606,7 @@ lost 155 X-IMPs at DD (about 0.31 a board). Today's calls:
 | Auction | Doubler's call (new) |
 |---|---|
 | 1D X P 1S P, no fit, no five-card suit of his own | cue bid of their suit, 2D: 18+, any shape, artificial, forcing for a round (lowest priority: every natural rebid outranks it) |
-| the same with a five-card major | the suit, now forcing for a round (before, non-forcing) |
+| the same with a five-card major | the suit, not forcing, at most 20 HCP (21+ cues first; Rick 2026-12-14 reversed the forcing major of #287) |
 | the same with a five-card minor | the suit, not forcing, at most 20 HCP (21+ cues: board 12 over 1C) |
 | the same with a six-card major and 19+ | the jump in the suit, forcing for a round |
 | balanced 19-21, their suit stopped | 1NT / 2NT, unchanged (a semi-balanced version, any shape with no singleton, lost the advancer's game bid: responder-rebids.bid:1750 needs `partner.balanced`; first A/B -152 IMPs; not adopted) |
@@ -651,8 +651,7 @@ answers (-29, 19 boards).
 
 **Decisions made here, Rick to confirm:**
 
-- A new major by the strong doubler is forcing for a round (a minor is not,
-  and shows at most 20 HCP). Standard practice varies (Cohen: "doubling
+- A new major by the strong doubler is strong but not forcing, like a minor: at most 20 HCP, 21+ cues first (Rick 2026-12-14; #287 had made the major forcing, and the six-card major jump stays forcing). Standard practice varies (Cohen: "doubling
   and then bidding shows 18+", not necessarily forcing). The forcing major
   is what the measurement favours (+142 on the raises); the forcing minors
   lost.
@@ -686,6 +685,13 @@ continuations and the fallback pass "Minimum takeout double; 11-16 HCP" on
 Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5
 and 6 (fix 1, theme A).
 
+
+**Non-forcing new major, measured (2026-12-14):** the forcing version
+(origin/bottom-review) against non-forcing on the same 2,000-deal pool:
+only 6 boards changed (advancer's answers still outrank a pass, so a
+non-forcing suit is mostly answered the same); VERDICT -0.6 IMPs (-0.10 per
+changed board, -0.0003 per population board), halves +6.1 / -6.7, which
+differ: no loss, adopted.
 
 ## Sources
 
