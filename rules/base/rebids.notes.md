@@ -2125,6 +2125,31 @@ that forces one round keeps the old pair. GIB's tree: 4♥ "balanced
 minimum, no minor control", 12-15 total; 3♥ 12-22. responder-rebids.notes.md
 has the whole design and the measurements.
 
+## The three-card raise before a least lie; least lies accepted by design (Rick, 2026-12-14)
+
+Thorvald's round robin 2026-12, board 4: W's 2C on J98.KQJ6.J7.KJ98 after
+1C (1D) 1S (P) was the least lie ("Rebids {x}", priority -6), read by the
+5+ rules (-1/-4) and announced as five clubs. Rick chose: raise partner's
+freely bid major with three before a four-card minor rebid. The new rule
+(opener's block after a one-level free bid and their pass) shares the
+four-card raise's priority 0, so partner reads the raise as three or
+more, and needs no five of opener's own suit. The ruling of 2026-10-09
+stands: a minor's rebid shows 5+. **Every other least lie is accepted by
+design** (Rick, 2026-12-14): a call made by a fallback with nothing
+better to say is read by the rule it imitates, as the five-card major
+rebid read as six already is (2026-10-16).
+
+Measured (targeted, `errors_diff.py`, merge base 99fe8df vs this branch,
+`compare --par-all`), 1,000 deals each from `rbb select`: N 11-15 with
+three of the major S bids freely over E's overcall and four of a minor.
+
+| Pool | Card | Changed | VERDICT | per changed board | per population board | halves |
+|---|---|---|---|---|---|---|
+| spades | 21GF-DEFAULT | 29 | +54.3 | +1.87 | +0.054 | +26.2 / +28.1 agree |
+| hearts | 21GF-DEFAULT | 21 | +17.6 | +0.84 | +0.018 | +10.8 / +6.7 agree |
+| spades | Brill-GIB-BBO | 32 | +65.5 | +2.05 | +0.066 | +29.3 / +36.2 agree |
+| hearts | Brill-GIB-BBO | 18 | +3.5 | +0.20 | +0.004 | -3.2 / +6.7 differ |
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
