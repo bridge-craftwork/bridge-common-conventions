@@ -219,9 +219,12 @@ S 2.AKQJ94.A32.K32      | 1C P 2H P 2NT P | 3H  | (a) rebids the suit
 S A3.KQJ98.A5.K932      | 1C P 2H P 2NT P | 3C  | (b) supports clubs
 S A32.AKJ98.KQ3.A2      | 1C P 2H P 2NT P | 3NT | (c) balanced
 S A2.KQ943.AQ2.J32      | 1C P 1H P 1NT P | 2D | 16, five hearts: new minor forcing (no longer capped at 14 by a jump-shift denial)
-S A2.KQ943.AQ2.J32      | 1C P 1H P 1NT P 2D P 2H P | 4H | 16, five hearts, opener has three: game
+S A2.KQ943.AQ2.J32      | 1C P 1H P 1NT P 2D P 2H P | 3H | 16, five hearts, opener has three: game forcing, slam interest (relay-continuations.bid)
+S A2.KQ943.K82.J32      | 1C P 1H P 1NT P 2D P 2H P | 4H | 13, five hearts, opener has three: game
 # The strong hands that no longer jump show their strength at the second
 # call (fourth suit forcing, a game-forcing notrump, a jump to slam).
+# What responder says after the relay (the slow natural call that sets the
+# type below game) is in rules/slam/relay-continuations.test.
 S KQ943.A2.AQ2.J32      | 1D P 1S P 1NT P | 2C  | 16 balanced: the fourth suit, forcing
 S KQ943.A2.AQ2.J32      | 1D P 1S P 2D P | 3C  | 16 balanced: the fourth suit at the three level, game forcing
 S AKQ93.54.4.AK762      | 1H P 1S P 2D P | 3C  | 16, five spades and five clubs: the fourth suit, forcing

@@ -77,12 +77,18 @@ when asked fsf(x, y, z, w)
 # Responder places the contract.
 when answered fsf(x, y, z, w)
   4y  "Game in the {y} fit"                       shows we.fit(y).min >= 8, points>=12
-      when  y is H | y is S
+      when  y is H | y is S, !relay_interest(y) | !under_game(y)   # below game, slam interest agrees it slowly (slam-entry.bid)
+  # Opener's own major, raised with three cards: the answer rules raised
+  # only responder's suit, so 1H-1S-2D-3C-3H went on to 3NT with a known
+  # 5-3 heart fit (design strong-one-level-path.md, 2026-12-13). The
+  # minimum; with slam values the ask (rkcb) goes on instead.
+  4x  "game in opener's {x}, 3+ support"           shows x>=3, we.fit(x).min >= 8, points>=12
+      when  x is H | x is S, !fit_slam_values(x)
   # A six-card major plays game opposite opener's doubleton or less rather
   # than 3NT (BIDDING-MODEL 3.12: the six-card major is shown before
   # notrump; responder-rebids.bid sends those hands through here).
   4y  "Game: 6+ {y}"                              shows y>=6, points>=12
-      when  y is H | y is S
+      when  y is H | y is S, !relay_interest(y) | !under_game(y)   # with slam interest, 3y (relay-continuations.bid)
   3N  "Game in notrump"                           shows points>=12
       priority -1
   P   "No game: invitational values"   shows points<=12

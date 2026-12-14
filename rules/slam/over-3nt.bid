@@ -119,6 +119,7 @@ when answered slam_try(m), partner.last=4N
 after 1x (P) 1y (P) 2z (P) when z is not x, z is not y
   6N  "Small slam"
       shows points + partner.points.min >= 33, !shortest<=1
+      when  !(y>=6)                        # a six-card suit is shown first (relay-continuations.bid)
       priority 1
   4N  "quantitative, invites 6NT"
       when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)
@@ -129,6 +130,7 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y
 after 1x (P) 1y (P) 1z (P)
   6N  "Small slam"
       shows points + partner.points.min >= 33, !shortest<=1
+      when  !(y>=6)                        # a six-card suit is shown first (relay-continuations.bid)
       priority 1
   4N  "quantitative, invites 6NT"
       when  q4n, !opened_3n                # the card plays a quantitative 4NT; none over the 3NT opening (below)

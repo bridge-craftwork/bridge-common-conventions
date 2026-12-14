@@ -62,9 +62,9 @@ when asked nmf
 # without one, 2NT invites and 3NT is game.
 when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
-  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
+  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
   3H  "Invitational, heart fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8
+  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
   3S  "Invitational, spade fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
   3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
   2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
@@ -139,9 +139,9 @@ when asked nmf_gf
 
 # Responder places the game: the major with a fit, else notrump.
 when answered nmf_gf
-  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8
+  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
       sets  trump=H
-  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8
+  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
       sets  trump=S
   3N  "Game in notrump"         shows H+partner.H.min<=7, S+partner.S.min<=7
       priority -1
