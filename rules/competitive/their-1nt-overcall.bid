@@ -121,11 +121,11 @@ after 1x (1N) X (*) when !rho.last=P
 # then doubles with his own four, and otherwise passes: the pull to three
 # of his suit is gone with the double's values (10+) still facing an
 # opening hand.
-after 1x (1N) X (2z) when z is not x
+after 1x (1N) X (2z) when z is not x, !rho.last_artificial
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
        priority 1
-after 1x (1N) X (2z) P (P) when z is not x
+after 1x (1N) X (2z) P (P) when z is not x, !lho.last_artificial
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
        priority 1
