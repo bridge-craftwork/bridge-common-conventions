@@ -926,7 +926,7 @@ after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their
 # sign-off: the cue bidder never passes it (below, and base.bid's
 # `passes_out_artificial` for every other catch-all).
 after 1x (1y) 2y (X) when y is not x
-  XX  "redouble, accepts: {t_band_support_points_min}+ total points"
+  XX  "redouble, accepts, {t_band_support_points_min}+ total points"
       shows hcp+length_points>=t_band_support_points_min
   P   "minimum, nothing extra"
       shows hcp+length_points<=t_band_support_points_min-1
