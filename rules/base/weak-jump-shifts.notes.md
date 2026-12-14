@@ -50,6 +50,75 @@ opener rebids a six-card minor at three with 18+ and a misfit (not
 forcing), and 3NT after the new suit needs 22. About +220 of Rusty's
 gain.
 
+## Default on the 2/1 card (Rick 2026-12-14)
+
+**Ruling (replaces the 2026-12-13 "21GF-DEFAULT plays Soloway").** On the
+2/1 card, 21GF-DEFAULT, responder's uncontested two-level jump shifts
+(1C-2D/2H/2S, 1D-2H/2S, 1H-2S) are **weak**: a six-card suit, 2-5 HCP,
+the module's own. Soloway stays in the pack as a card setting
+(`bidding_conventions/soloway`, and the strong box on the cards that
+play it), not as the default. A strong hand responds at the one level and
+continues with new minor forcing, fourth-suit forcing or a two-over-one
+game force. A negative A/B result does not block it (Rick).
+
+**How.** `wjs_on` now also holds when the card ticks the strong box
+(`strong_jump_shifts:two_level`, every BBA 21GF card does), is a 2/1 card
+(`bidding_conventions/two_over_one` is not off: the SAYC and Acol cards
+write `play = false`), does not play Soloway, and the tuning switch
+`responses.weak_jump_shift.default` is on (`tuning/common.toml`, true).
+The weak jumps, opener's continuations and responder's answers are the
+module's, as before; the strong-jump rules in `responses.bid` and the
+Soloway continuations in `soloway.bid` already read `!wjs_on` (Rick's
+principle: a convention's follow-ups outrank the generic ones; gated off,
+not outranked). The switch is false in the `gib`, `bba` and `brill`
+profiles (they play their own jump shifts). The 2/1 card's three-level
+invitational jump shifts are unchanged (the card ticks them; the weak
+three-level box stays off).
+
+**Opener over the jump.** Pass; the invitational raise 3y (16-17, three
+cards) and the 2NT feature ask (Bridge Bum: a forcing game try implying two
+cards in the suit) were there; new this change: a **preemptive raise** of a
+major (3y with exactly four and 11-15, 4y to play with five or more and
+11-17; Bridge Bum: opener "may raise, not forcing"). Over 2NT responder
+bids a feature or 3NT with a maximum (unchanged).
+
+**Per card** (what each stock card plays on 1C-2H, 2-level jumps):
+
+| card | jump shift |
+|---|---|
+| 21GF-DEFAULT and the other 21GF BBA cards that tick the strong box (Flannery, Multi, Puppet, ...) | weak (new default) |
+| 21GF-WJS-MSS | weak (its own box, as before) |
+| 21GF-GIB, 21GF-GIB-Bergen | weak in the pack today: they cannot be told from DEFAULT by any card field; see the follow-up below |
+| Brill | Soloway (card field; the brill profile) |
+| Basic-Bridge, SAYC, Natural | strong (Soloway types at 17, 18 balanced): SAYC/Acol cards, "own system" |
+| Natural-4CM | strong (Acol card) |
+| BEN-GIB-BBO | neither (strong box off, as before) |
+| 21GF-SPECIALS2 | neither (strong box off) |
+| Precision cards | their own 1C; no change |
+
+**Follow-up for rusty-bidding-bot (not in this pull request).** Rick wants
+21GF-GIB to keep Soloway, "since GIB plays it". The pack cannot tell its
+card from 21GF-DEFAULT: the stock `cards/bbsa/21GF-GIB.bbsa` and its JSON
+differ from DEFAULT only in "Fit showing jumps". The fix is on the card:
+`metadata.tuning = "gib"` in `cards/json/21GF-GIB.json` (the profile sets
+the switch off; it also brings GIB's other tuning values) or
+`Soloway Jump Shifts = 1` in the stock `.bbsa` (GIB's own types,
+`soloway.bid`). The `.test` cases here use `card 21GF-DEFAULT tuning=gib`
+for the cases that played Soloway.
+
+## Sources (default on the 2/1 card)
+
+- Rick 2026-12-14 (ruling above).
+- **Bridge Bum, "Weak Jump Shifts"** (https://www.bridgebum.com/weak_jump_shifts.php):
+  the weak range, the six-card suit, opener's pass, raise, new suit and 2NT.
+- **Robert S. Todd, "Thinking and Responding: Jump Shifts After 1-Level
+  Openings - Weak and Invitational"** (Adventures in Bridge,
+  https://www.advinbridge.com/this-week-in-bridge/512); "25 More Bridge
+  Conventions You Should Know", chapter 12 (the convention's `see`).
+- Not cited: the preemptive raise numbers (11-15 with four, 11-17 with
+  five), ours, from the nine- and ten-card fits they raise; standard
+  practice after a weak two.
+
 ## Open questions
 
 - Weak jump shifts by a passed hand and in competition: the jump is weak
