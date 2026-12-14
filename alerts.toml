@@ -1722,13 +1722,41 @@ rule = "none"
 note = "Natural; the extra strength is standard."
 
 # New minor forcing
+# One entry for each minor, naming the new minor only: the other minor is the
+# natural weak sign-off ("Weak: 5+ clubs" over 1C, "Weak: 5+ diamonds" over
+# 1D), which is not alertable and must not be caught by the NMF entry.
 [[alert]]
 fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
-call = "2♣/2♦ (other minor)"
-after = "1m–1M–1NT"
+call = "2♦"
+after = "1♣–1M–1NT"
 by = "responder"
 rule = "alert"
-note = "Artificial forcing enquiry."
+note = "Artificial forcing enquiry (the new minor; 2♣ is a natural weak sign-off)."
+
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♣"
+after = "1♦–1M–1NT"
+by = "responder"
+rule = "alert"
+note = "Artificial forcing enquiry (the new minor; 2♦ is a natural weak sign-off)."
+
+# Pins: the natural weak sign-offs in the other minor are not alertable.
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♣"
+after = "1♣–1M–1NT"
+by = "responder"
+rule = "none"
+note = "Natural weak sign-off (5+ clubs, 6-9 HCP); only the new minor 2♦ is artificial."
+
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♦"
+after = "1♦–1M–1NT"
+by = "responder"
+rule = "none"
+note = "Natural weak sign-off (5+ diamonds); only the new minor 2♣ is artificial."
 
 [[alert]]
 fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
