@@ -9,14 +9,14 @@ vul     None
 N 32.KQ98.AJ6.Q975      | 2D P 2N P 3C P           | 3H     | 12 HCP, hearts: invitational (basic goes to 4H)
 N Q2.KQ98.AJ6.9752      | 2D P 2N P 3C P           | 3H     | 11 HCP
 N KQ98.32.AJ6.Q975      | 2D P 2N P 3H P           | 3S     | 12 HCP, spades over short hearts
-N KQ98.32.AJ6.Q975      | 2D P 2N P 3S P           | P      | nothing below game above 3S: no invitation
-S AQ54.KJ32.KJ54.4      | 2D P 2N P 3C P 3H P      | 4H     | maximum accepts
-S AQ54.KJ32.J654.4      | 2D P 2N P 3C P 3H P      | P      | minimum declines
+N KQ98.32.AJ6.Q975      | 2D P 2N P 3S P           | 3N     | nothing below game above 3S: no invitation, basic 3NT
+S AQ54.KJ32.KJ54.4      | 2D P 2N P 3C P 3H P      | 4H     | 14 accepts (13+)
+S AQ54.J532.J654.4      | 2D P 2N P 3C P 3H P      | P      | minimum declines
 S AQ54.KJ32.KJ54.4      | 2D P 2N P 3C P 3S P      | 4S     | maximum accepts spades
 # 4C: relay to 4D, mild slam interest; 4D: relay to 4H.
-N AK32.KQJ8.Q65.65      | 2D P 2N P 3D P           | 4C     | 15, mild slam interest: relay
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P           | 4C     | 16, mild slam interest: relay
 S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4C P      | 4D     | opener completes the relay
-N AK32.KQJ8.Q65.65      | 2D P 2N P 3D P 4C P 4D P | 4H     | game with mild slam interest, hearts (keycard ask)
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P 4C P 4D P | 4H     | game with mild slam interest, hearts (keycard ask)
 S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4C P 4D P 4H P | 5H | maximum answers 1430: two keycards, no queen
 S AQ54.KJ32.4.J654      | 2D P 2N P 3D P 4C P 4D P 4H P | P  | minimum passes game
 N AKJ2.82.Q652.K75      | 2D P 2N P 3D P           | 4D     | 13, no slam interest: relay to 4H
@@ -37,10 +37,13 @@ S AQ54.KJ32.4.KJ54      | 2D P 2N 3H               | 3N     | their hearts stopp
 S AQ54.J532.4.KJ54      | 2D P 2N 3H               | P      | 11: top of the range needed
 S 4.AQ54.KJ32.KJ54      | 2D P 2N 3H               | 3S     | short spades: 3S is above their hearts
 
+N AKJ2.82.Q652.K75      | 2D P 2N P 3H P           | 4D     | short H: relay still available with spades
+N AKJ2.82.Q652.K75      | 2D P 2N P 3H P 4D P 4H P | 4S     | opener short hearts: no pass, correct
+
 # The setting off leaves today's bids unchanged: the 2NT ask is game
 # forcing and responder goes to game at once.
 card    21GF-DEFAULT bidding_conventions/mini_roman_2d=true bidding_conventions/mini_roman_2d:rowberg=false
 N 32.KQ98.AJ6.Q975      | 2D P 2N P 3C P           | 4H     | off: game directly (12 HCP, 2NT is forcing)
-N AK32.KQJ8.Q65.65      | 2D P 2N P 3D P           | 4S     | off: game in spades, no relay (prio: spades first)
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P           | 4S     | off: game in spades, no relay (prio: spades first)
 N AKJ2.82.Q652.K75      | 2D P 2N P 3D P           | 4S     | off: no 4D relay
 S AQ54.KJ32.4.KJ54      | 2D P 2N 3H               | 3N     | off: no shortness-showing structure, the basic fallback

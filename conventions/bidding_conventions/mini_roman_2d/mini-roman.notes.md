@@ -95,16 +95,18 @@ Against the basic module (nothing in the basic behaviour changed):
 What the setting adds, after 2D P 2NT P 3x (x the short suit):
 
 1. Invitations 3H / 3S (four or more, 11-12 HCP, the suit above x; 3NT, 4M
-   and the rest are game); opener bids game with 14-15, else passes. The
-   direct game placement of the basic list needs 13+ under the setting.
-2. 4C relay to 4D (15-16, mild slam interest); responder's next bid is 4H/4S
+   and the rest are game); opener bids game with 13-15, else passes. The
+   direct 4M placement of the basic list needs 13+ under the setting; 3NT and
+   five of a minor stay as basic (first measurement: passing 11-12 hands
+   without an invitation lost 33 IMPs on 10 boards).
+2. 4C relay to 4D (16-17, mild slam interest); responder's next bid is 4H/4S
    with four (a keycard ask), 4NT quantitative otherwise; opener passes with
    11-13, answers 1430 (rkcb-1430 answers) with 14-15; 6NT over 4NT with 14+.
-3. 4D relay to 4H (13-14 with a four-card major, no slam interest);
-   responder passes with hearts, corrects to 4S or five of a minor.
+3. 4D relay to 4H (13-15 with a four-card major, no slam interest);
+   responder passes with hearts (not when x is hearts), corrects to 4S or five of a minor.
 4. 4H / 4S / 4NT are RKCB 1430 in opener's three long suits, counted from
    the lowest to the highest and skipping x (Rick 2026-12-14); trump is set to
-   that suit and rkcb-1430 answers. Responder needs three in the suit and 17+.
+   that suit and rkcb-1430 answers. Responder needs three in the suit and 18+.
 5. Interference (3y over 2NT): opener's 3z with z above y shows z short, X
    shows y short, 3NT needs a stopper, 14-15 and shortness below y (a suit he
    could not show), else pass. Doubles of 2NT are not handled (the basic
@@ -112,18 +114,35 @@ What the setting adds, after 2D P 2NT P 3x (x the short suit):
 
 Decisions taken (Rick gave no numbers; collected for his check-in):
 
-- HCP bands: invite 11-12, relay 4D 13-14, relay 4C 15-16, keycard ask 17+;
+- HCP bands: invite 11-12, relay 4D 13-15, relay 4C 16-17, keycard ask 18+ (first cut was 13-14 / 15-16 / 17+, which lost 307 IMPs on the scenario, see the measurement);
   keycard suit needs three cards. Ours, to be set by a study or by Rick.
 - "Rebidding the short suit shows slam interest": every 4-level bid that
   could rebid x (4C, 4D, 4H, 4S) is already one of the slam bids above, so no
   separate rule; the 4C relay when x is clubs is that rebid.
-- Hands without a suit in the 15-16 band use 4C and then 4NT; 13-14 hands
+- Hands without a suit in the 16-17 band use 4C and then 4NT; 13-15 hands
   with no major bid the basic 3NT / five of a minor.
 - Not written: 3D invitational first response, the spade-shortness caution.
 
 Tests: `mini-roman-rowberg.test` (every branch with the setting on, and four
 cases with it off; the off cases were run against the pre-change pack too and
 agree).
+
+## Rowberg self A/B (2026-12-14)
+
+`probes/tools/self_ab.py --name rowberg --scenarios Mini-Maxi_Roman_2D`,
+base `mini_roman_2d=true`, variant plus `mini_roman_2d:rowberg=true`, all 500
+boards, the scenario's three-suiters with a random responder (not a
+strong-responder population: the slam structure is rarely wanted). Verdict
+(actor's contract errors, p default, positive = fewer):
+
+- First cut (invite 11-12, 4D 13-14, 4C 15-16, ask 17+; 4D relay passed
+  hearts opposite a heart singleton): -307 IMPs on 115 changed boards.
+- Fixed that and moved the bands to 13-15 / 16-17 / 18+: -56 IMPs on 65
+  changed boards (-0.86 a changed board, -0.11 a board of the 500; halves
+  -24 / -32, agree). Loses: 3H over 3C instead of 4H (-28 on 5), pass of
+  3H with 11-12 (-14 on 3), the 4C relay at 16-17 over 3NT (-13 on 5, but
+  +14 on 5 for 4C over 3H). The structure is Rick's; the bands are open to
+  tuning on a slam-enriched population.
 
 ## Strength bands: cuts left literal (2026-12-10)
 

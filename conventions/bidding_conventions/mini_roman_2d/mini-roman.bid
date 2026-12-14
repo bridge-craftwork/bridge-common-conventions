@@ -110,24 +110,24 @@ after 2D (P) 2N (P) 3x (P)
       priority 2
   4H  "Game in hearts"     shows H>=4    when x is not H, !rw | hcp>=13
       priority 1
-  3N  "game in notrump, the short suit held"   shows x>=4 | stop(x)   when !rw | hcp>=13
-  5C  "Game in clubs"      shows C>=4    when x is not C, !rw | hcp>=13
+  3N  "game in notrump, the short suit held"   shows x>=4 | stop(x)
+  5C  "Game in clubs"      shows C>=4    when x is not C
       priority -1
-  5D  "Game in diamonds"   shows D>=4    when x is not D, !rw | hcp>=13
+  5D  "Game in diamonds"   shows D>=4    when x is not D
       priority -1
-  3N  "Game in notrump"    when !rw | hcp>=13
+  3N  "Game in notrump"
       priority -2
 
 # ── Rowberg treatment (card setting, default off; Rick 2026-12-14) ───
 #
 # Rick's partnership structure after 2♦ P 2NT P 3x (x the short suit),
 # on top of the basic structure above (mini-roman.notes.md has his
-# wording). The ask is not game forcing; 11-12 invites, 13-14 bids game
-# (the basic placement above), 15-16 shows mild slam interest, 17+ asks
+# wording). The ask is not game forcing; 11-12 invites, 13-15 bids game
+# (the basic placement above), 16-17 shows mild slam interest, 18+ asks
 # for keycards. The bands are ours (Rick gave none), see the notes.
 #
 #   3H / 3S      invitational, four or more (opener holds four of any
-#                suit but x); opener raises to game with 14-15
+#                suit but x); opener raises to game with 13-15
 #   4C           relay to 4D (mild slam interest): responder's next bid
 #                is game, quantitative-like; opener passes or answers 1430
 #   4D           relay to 4H (no slam interest): responder passes or
@@ -149,86 +149,86 @@ after 2D (P) 2N (P) 3C (P) | 2D (P) 2N (P) 3D (P) | 2D (P) 2N (P) 3H (P)
       when  rw
       priority 3
 after 2D (P) 2N (P) 3x (P) 3H (P)
-  4H  "accepts the invitation, 14-15"   shows hcp>=14
+  4H  "accepts the invitation, 13-15"   shows hcp>=13
       when  rw
       priority 3
 after 2D (P) 2N (P) 3x (P) 3S (P)
-  4S  "accepts the invitation, 14-15"   shows hcp>=14
+  4S  "accepts the invitation, 13-15"   shows hcp>=13
       when  rw
       priority 3
 
 # Slam structure.
 after 2D (P) 2N (P) 3x (P)
-  4C  "relay to 4D, mild slam interest"    shows hcp=15..16
+  4C  "relay to 4D, mild slam interest"    shows hcp=16..17
       artificial
       when  rw
       priority 4
-  4D  "relay to 4H, game, no slam interest"   shows hcp=13..14, H>=4 | S>=4
+  4D  "relay to 4H, game, no slam interest"   shows hcp=13..15, (H>=4, x is not H) | S>=4
       artificial
       when  rw
       priority 5
 # 1430 in opener's long suits: 4H the lowest, 4S the middle, 4NT the highest
 # (Rick 2026-12-14), the short suit x skipped.
 after 2D (P) 2N (P) 3C (P)
-  4H  "Keycard ask in diamonds (opener's first long suit)"   shows D>=3, hcp>=17
+  4H  "Keycard ask in diamonds (opener's first long suit)"   shows D>=3, hcp>=18
       sets  trump=D, ask=keycards(D)
       artificial
       when  rw
       priority 4
-  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=17
+  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=18
       sets  trump=H, ask=keycards(H)
       artificial
       when  rw
       priority 4
-  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=17
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
       sets  trump=S, ask=keycards(S)
       artificial
       when  rw
       priority 4
 after 2D (P) 2N (P) 3D (P)
-  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=17
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
       sets  trump=C, ask=keycards(C)
       artificial
       when  rw
       priority 4
-  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=17
+  4S  "Keycard ask in hearts (opener's second long suit)"    shows H>=3, hcp>=18
       sets  trump=H, ask=keycards(H)
       artificial
       when  rw
       priority 4
-  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=17
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
       sets  trump=S, ask=keycards(S)
       artificial
       when  rw
       priority 4
 after 2D (P) 2N (P) 3H (P)
-  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=17
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
       sets  trump=C, ask=keycards(C)
       artificial
       when  rw
       priority 4
-  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=17
+  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=18
       sets  trump=D, ask=keycards(D)
       artificial
       when  rw
       priority 4
-  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=17
+  4N  "Keycard ask in spades (opener's third long suit)"     shows S>=3, hcp>=18
       sets  trump=S, ask=keycards(S)
       artificial
       when  rw
       priority 4
 after 2D (P) 2N (P) 3S (P)
-  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=17
+  4H  "Keycard ask in clubs (opener's first long suit)"      shows C>=3, hcp>=18
       sets  trump=C, ask=keycards(C)
       artificial
       when  rw
       priority 4
-  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=17
+  4S  "Keycard ask in diamonds (opener's second long suit)"  shows D>=3, hcp>=18
       sets  trump=D, ask=keycards(D)
       artificial
       when  rw
       priority 4
-  4N  "Keycard ask in hearts (opener's third long suit)"     shows H>=3, hcp>=17
+  4N  "Keycard ask in hearts (opener's third long suit)"     shows H>=3, hcp>=18
       sets  trump=H, ask=keycards(H)
       artificial
       when  rw
@@ -248,31 +248,31 @@ after 2D (P) 2N (P) 3x (P) 4D (P)
 # 4D-4H: responder passes with hearts, else corrects to the suit he holds.
 after 2D (P) 2N (P) 3x (P) 4D (P) 4H (P)
   P   "hearts"                        shows H>=4
-      when  rw
+      when  rw, x is not H
       priority 5
-  4S  "correction to spades"          shows S>=4, H<=3
-      when  rw
-      priority 5
-  5C  "correction to clubs"           shows C>=4, H<=3, S<=3
+  4S  "correction to spades"          shows S>=4
       when  rw
       priority 4
-  5D  "correction to diamonds"        shows D>=4, H<=3, S<=3
+  5C  "correction to clubs"           shows C>=4, S<=3
       when  rw
-      priority 4
+      priority 3
+  5D  "correction to diamonds"        shows D>=4, S<=3
+      when  rw
+      priority 3
 # 4C-4D: responder's game with mild slam interest; opener passes (11-13) or
 # answers 1430 (14-15) in the major.
 after 2D (P) 2N (P) 3x (P) 4C (P) 4D (P)
-  4H  "game in hearts, mild slam interest, keycard ask"   shows H>=4, hcp=15..16
+  4H  "game in hearts, mild slam interest, keycard ask"   shows H>=4, hcp=16..17
       sets  trump=H, ask=keycards(H)
       artificial
       when  rw, x is not H
       priority 5
-  4S  "game in spades, mild slam interest, keycard ask"   shows S>=4, hcp=15..16
+  4S  "game in spades, mild slam interest, keycard ask"   shows S>=4, hcp=16..17
       sets  trump=S, ask=keycards(S)
       artificial
       when  rw, x is not S
       priority 4
-  4N  "quantitative, mild slam interest"   shows hcp=15..16
+  4N  "quantitative, mild slam interest"   shows hcp=16..17
       when  rw
       priority 1
 # Opener's minimum passes the keycard ask (above the 1430 answers).
