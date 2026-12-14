@@ -245,17 +245,25 @@ after 2C (2x) | 2C (3x) when x is not N
 # length in theirs.
 after 2C (2x) P (P) | 2C (3x) P (P) when x is not N
   cheapest(S) "Five or more spades"    shows S>=5   when x is not S, cheapest_rank(S)<=23
-      sets  forcing=game
+      sets  forcing=round
   cheapest(H) "Five or more hearts"    shows H>=5   when x is not H, cheapest_rank(H)<=22
-      sets  forcing=game
+      sets  forcing=round
   cheapest(D) "Five or more diamonds"  shows D>=5   when x is not D, cheapest_rank(D)<=21
-      sets  forcing=game
+      sets  forcing=round
   cheapest(C) "Five or more clubs"     shows C>=5   when x is not C, cheapest_rank(C)<=20
-      sets  forcing=game
+      sets  forcing=round
   X   "no five-card suit to show, not balanced with a stopper, cooperative"
       shows x<=3
       sets  forcing=round
       priority -2
+# Responder after opener's new suit (forcing one round, Rick 2026-12-14):
+# the waiting pass said little, so support goes to game and otherwise
+# notrump. Before, the 2C's game force bid this through base.bid's fallback.
+after 2C (2x) P (P) 2y (P) | 2C (2x) P (P) 3y (P) | 2C (3x) P (P) 3y (P) | 2C (3x) P (P) 4y (P) when x is not N, y is not N, y is not x
+  4y  "game in opener's suit, three or more {y}"   shows y>=3
+      when  y is H | y is S
+      priority -2
+  3N  "no fit, game in notrump"                    priority -3
 after 2C (2x) P (P) X (P) | 2C (3x) P (P) X (P) when x is not N
   P   "penalty, four or more {x}"        shows x>=4
       artificial
