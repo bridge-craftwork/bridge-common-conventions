@@ -865,7 +865,17 @@ after 1x (*) X (*) 1z (*) | 1x (*) X (*) 2z (*) | 1x (*) X (*) 3z (*) when they.
       sets  trump=z, ask=invite(z)
   4{z} "game in {z}, 13+ with an eight-card fit"
       shows z>=8-partner.z.min, hcp+length_points>=13
-      when  partner.z>=3, z is H | z is S
+      when  partner.z>=3, z is H | z is S, rho.last=P
+      sets  trump=z
+  # Once RHO has come in again the jump to game is also the competitive
+  # one, ten trumps by the Law (total-tricks.bid), and partner must read
+  # it so: Thorvald's round robin 2026-12, board 1, W's 4H on
+  # QJ5.KT9762.T32.3 after P (1C) 1S X (P) 2H (X) was made by the LOTT
+  # rule and announced "game, 13+" (pack #285). One rule for both hands,
+  # the LOTT floor (5 HCP) kept.
+  4{z} "game in {z}, 13+ with an eight-card fit, or ten trumps after their bid"
+      shows z>=8-partner.z.min, hcp+length_points>=13 | (z>=10-partner.z.min, hcp>=5)
+      when  partner.z>=3, z is H | z is S, !(rho.last=P)
       sets  trump=z
   # Opener jumped (16-18 support points): game with 8+ (2026-09-25; we
   # stopped in 2M/3M on hands that reached game uncontested).
