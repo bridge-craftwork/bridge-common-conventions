@@ -467,6 +467,15 @@ where it belongs:
 - Kokish: the 2H relay sets `forcing=round`; opener's five answers set
   `forcing=game` (they relied on the opening's force).
 
+Measured (rbb 0.25.0, rules at origin/bottom-review against this branch, 21GF-DEFAULT and the scenarios' own cards, `errors_diff.py`, p default):
+
+- Strong-2C scenarios (Game_Forcing_2C, Bust_Over_Strong_2C, Opps_Bid_Over_GF_2C, Kokish_Relay, Vics_2C_Relay, SCS16_1or2C, We_Overcall_Their_2C, Benjamin_2D; 3,505 boards): 431 changed. Without the SCS16 boards played by the Precision card (274 changed, where a *natural* 2C reads as the strong 2C and its force; verdict +11.5, halves differ): 157 changed, the actor's contract errors +184 IMPs (+1.17/board, halves +57 / +127, agree), p = 1 +299, distance from par +181.
+- First try (only the opening flag and the obvious follow-ups): -1,068 IMPs on 1,027 boards, all of it calls the old game force made for free through base.bid's fallback ("Game in notrump", "Game in the heart fit"): positives over an overcall, opener's suit after the waiting pass, 2C-X-2D second calls, opener's rebid with no better call. Each is a rule now.
+- Tripwire, all scenarios, `--limit 50` (17,205 boards): 58 changed, all in 2C scenarios (SCS16_1or2C 30, SCS_Two_Clubs 10, Game_Forcing_2C 4, Opps_Bid_Over_GF_2C 4, We_Overcall_Their_2C 3, ...); the actor's contract errors +43 IMPs (halves +2 / +41, agree), p = 1 -10.
+- Left as Rick's ruling: after 2C-2D-2NT a responder below game values passes (`responder-rebids.bid` "No game"); 13 boards of 3,505 lose a 3NT that way.
+
+Open questions for Rick: (1) after an overcall, opener's suit over responder's waiting pass (2C (2x) P (P) 3m) is still a game force, as before: a pass there can be a zero count; one-round force instead? (2) Precision's natural 2C opening is read by partner with the strong 2C rule's force before and after: the rule's `when` is not applied to the read; separate bug.
+
 Not changed: Benjamin's 2D (conventions/bidding_conventions/benjamin_2d)
 sets `forcing=game, ask=strong_2c`; it is a different opening. The
 `ask=strong_2c` on the 2C openings is read by no rule and no engine code
