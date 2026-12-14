@@ -314,6 +314,8 @@ after the relay, not in it.
    suit (1C-1D-1S-2H-3D): 4m, past 3NT, is the slow call with slam interest
    (`relay_interest`); 3NT stays the minimum, and opener's 5m sign-off is
    passed as in 1. Standard practice, not yet cited.
+   (After #307 the rule lives in `fourth-suit-forcing.bid` with the other
+   slow calls; the pass of the sign-off stays here, read by state.)
 
 **Measurement.** rbb 0.25.0 (rel025), `compare --par-all`, `--rules-at`,
 `errors_diff.py` VERDICT (actor's contract errors, p default), even/odd
@@ -352,6 +354,44 @@ and the stronger gate tried (`!strength(hcp, points)>=slam`) cost S-SOLU
 -263. The rest of S-SOLN's loss is the missed slams with a fit (above), with
 no dominant decision point; option (a), a plain 15-16 jump below Soloway's
 floor, is the remaining lever.
+
+## Moved to the convention modules (2026-12-14)
+
+The priority sweep (rbb `probes/tools/conv_priority_sweep.py --only
+new-minor-forcing,fourth-suit-forcing`, rbb main 46d5824, corpus positions
+from all50.json) found these rules ranked above the conventions' own
+follow-ups (Rick's principle: a convention's follow-ups outrank the
+generic rules). Real conflicts:
+
+- After NMF and opener's three-card support, 3M was two calls: NMF's
+  invitation and this module's "game forcing, slam interest, fit", read
+  first (1D-1S-1NT-2C-2H-3H, 1C-1S-1NT-2D-2S-3S). The slam-interest fit 3M
+  is gone; the invitation is 3M, a slam-interest fit bids 4M (NMF's 4M,
+  no longer gated off) or keycard with the values (responses.test line
+  222 moved from 3H to 4H).
+- fit.bid's private-fit 4M (priority 1) placed the games after NMF and
+  after the fourth suit's notrump answer, over the conventions' own 4M:
+  fit.bid now stands aside there (`!answered nmf, !answered fsf`).
+
+The rest are the deliberate slow calls (3M six with slam interest, 3m
+fit, 4NT/6NT): no shared call, no overlapping hands with the minimum
+4M/3NT (gated by `relay_interest`). They moved into fourth-suit-forcing.bid
+and new-minor-forcing.bid unchanged, so the convention owns them; the
+XYZ copies stay here. Accepted (generic, a different call, a more
+specific hand): slam-entry's 6NT/7NT on the count and its "agrees, slam
+interest" raises, rkcb-1430's keycard ask with a known fit.
+
+After the change the sweep reports no offenders. Measured (rbb main
+46d5824, base 75a7ce1 against c698bea, `errors_diff.py` VERDICT, actor's
+contract errors, p default): S-NMFX 521 boards change, +24.7 IMPs (+0.05
+per changed board, +0.012 per board), halves -35.2 / +59.9, differ;
+S-FSFX 7 boards, +15.0 (+2.14 per changed board, +0.009 per board),
+halves +9.0 / +6.0, agree. On S-NMFX the slam-interest fit hands that bid
+3M now bid 4M (3S -> 4S -93 on 106 boards, 3H -> 4H -71 on 91) or
+keycard (+48 on 212), and opener, reading 3M as the invitation, accepts
+in game rather than cue-bidding (+136 on 66): net positive, halves
+differ. Open: a slow slam-interest call with the fit after NMF that is
+not 3M (a control bid at the four level) might win back the 4M losses.
 
 ## Open
 

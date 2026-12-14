@@ -80,3 +80,15 @@ N 97.T54.AKT2.KQ87      | 1D P 1S P 1NT P 2C P 2NT P 3C P  | 4C    | four clubs:
 N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 3C P   | 3NT   | three clubs: notrump
 S AK852.K9.9.AJT64      | 1D P 1S P 1NT P 2C P 2NT P 3C P 4C P | 6C | 5-5, 16 opposite the club fit: the slam
 S AK852.Q9.9.QJT64      | 1D P 1S P 1NT P 2C P 2NT P 3C P 4C P | 5C | 11: game
+
+# ── NMF's own follow-ups outrank the generic slam calls (2026-12-14, the
+# priority sweep): 3M with opener's support is the invitation, a slam
+# hand with the fit bids game or asks.
+card    21GF-DEFAULT
+dealer  N
+S AQ32.KJ32.32.Q32      | 1D P 1S P 1NT P 2C P 2H P        | 3H    | four hearts opposite four, 10: the invitation (not "slam interest")
+N K32.Q432.AJ54.K2      | 1D P 1S P 1NT P 2C P 2H P 3H P   | 4H    | opener reads 3H as the invitation and accepts with 13
+S AQ32.AKJ2.32.K32      | 1D P 1S P 1NT P 2C P 2H P        | 4H    | 15 with the heart fit: game
+S KJ432.K32.Q2.J32      | 1D P 1S P 1NT P 2C P 2S P        | 3S    | five spades opposite three, 10: the invitation
+S KQ32.KJ32.Q2.K32      | 1D P 1S P 1NT P 2C P 2S P        | 3NT   | four spades only: no fit, game in notrump
+S AKJ32.K32.A2.K32      | 1D P 1S P 1NT P 2C P 2S P        | 4NT   | 18 with the spade fit: keycard
