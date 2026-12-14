@@ -13,6 +13,7 @@ put its rules.
 |---|---|---|
 | `slam_values` | facing a game force: the count on partner's floor (`slam_count`: declarer points for the long-trump hand, support points for the other; 32 with equal length, 31 for the short hand, 30 for the long; 2026-10-01), or 18 of my own | keycard asks (rkcb, blackwood), opening control bids |
 | `slam_values_limited` | facing a limited hand: the count on partner's maximum (`slam_count_max`: 33 / 32 / 31), four losers or fewer | the asks and control bids over a limit raise |
+| `raise_slam_try` | facing a raise after 1x-1M: the count on partner's maximum, five losers or fewer (2026-12-14, control-bids.notes.md) | responder's slam try after 1x-1M-2M/3M |
 | `direct_slam_values`, `direct_count(t)` | no ask on the card: the count 28 on partner's floor, 35 with my controls | the direct six, agreed or not |
 | `controlled(x)` | ace or void; with `first_or_second_round`, also king or singleton; shortness only when partner has not shown four of x | control bids, the ask in a control dialogue |
 | `first_round(x)` | ace or void (past game) | control bids past game |
