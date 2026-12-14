@@ -695,6 +695,11 @@ when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.str
 # With six cards of a suit nobody else has bid I bid it; with four of
 # partner's suit I raise; up to the four level. Standard practice: a
 # strong hand bids again when partner may hold nothing.
+# Only a defender who has called: `has_bid | me.last=X`. Without it the
+# rules read the second defender over their transfer or Stayman, who has not
+# called yet (1N P 2D, partner passed), as one who is bidding again, and gave
+# him "extra values, six or more hearts, 16+" over the transfer to hearts
+# (Rick 2026-12-13; vs-1nt.bid has that position now).
 when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(partner.last=X), !(partner.last=XX), !(me.last=P), (has_bid | me.last=X), !partner.last_artificial
   cheapest(S) "extra values, six or more spades, 16+"
       shows S>=6, hcp>=16
