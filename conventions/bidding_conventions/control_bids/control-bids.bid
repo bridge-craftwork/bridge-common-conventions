@@ -137,8 +137,12 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
 # minimum for the raise (below) and cooperates otherwise. Not with the
 # values to ask on partner's floor (rkcb-1430.bid asks directly).
 # Measured on targeted deals (control-bids.notes.md, 2026-12-14).
+#
+# Opener tries the same way over the single raise 1M-2M (2026-12-14,
+# measured on its own targeted set); not over the limit raise 1M-3M,
+# where the try lost (control-bids.notes.md).
 
-after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 3M (P) when !asked, !answered control
+after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 3M (P) | 1M (P) 2M (P) when !asked, !answered control
   cheapest(C)  "Control bid in ♣, slam try"  alert
       when  M is not C, !partner.cued(C), !me.cued(C), under_game(C)
       when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(C), denials_promised
@@ -170,7 +174,7 @@ after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 3M (P) when !asked, !answered control
 
 # Partner's slam try over my raise: with a minimum for the raise I sign
 # off in game; otherwise I cooperate with the control bids below.
-after 1x (P) 1M (P) 2M (P) 2y (P) | 1x (P) 1M (P) 2M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 4y (P) when asked control(t)
+after 1x (P) 1M (P) 2M (P) 2y (P) | 1x (P) 1M (P) 2M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 4y (P) | 1M (P) 2M (P) 2y (P) | 1M (P) 2M (P) 3y (P) when asked control(t)
   4M  "signoff, minimum for the raise"
       when  minimum
       sets  ladder=control
@@ -179,7 +183,7 @@ after 1x (P) 1M (P) 2M (P) 2y (P) | 1x (P) 1M (P) 2M (P) 3y (P) | 1x (P) 1M (P) 
 # Partner's sign-off over my try: a try is not an ask, so I pass. Only
 # for the try (`!slam_values_limited`); with slam values of my own the
 # keycard ask over the sign-off stands (rkcb-1430.bid).
-after 1x (P) 1M (P) 2M (P) 2y (P) 4M (P) | 1x (P) 1M (P) 2M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 4y (P) 4M (P) when answered control(t)
+after 1x (P) 1M (P) 2M (P) 2y (P) 4M (P) | 1x (P) 1M (P) 2M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 4y (P) 4M (P) | 1M (P) 2M (P) 2y (P) 4M (P) | 1M (P) 2M (P) 3y (P) 4M (P) when answered control(t)
   P   "no further bid, partner has a minimum"
       when  !slam_values_limited
       priority 16
