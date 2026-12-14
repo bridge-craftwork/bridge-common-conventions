@@ -95,5 +95,11 @@ when we.trump is C | we.trump is D, we.forcing = game, !asked, !game_reached, !t
 # measurement, 2026-12-13: 4S to 5S, 15 boards of S-SJS, -38).
 when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=3{trump}, partner.last=4{trump}, trump is H | trump is S
   P   "to play, opener signed off"
-      when  !slam_count(trump)
+      when  !we.worth_yes(6, trump, 0)
+      priority 5
+
+# The same after the slow four of a minor and opener's five.
+when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=4{trump}, partner.last=5{trump}, trump is C | trump is D
+  P   "to play, opener signed off"
+      when  !we.worth_yes(6, trump, 0)
       priority 5
