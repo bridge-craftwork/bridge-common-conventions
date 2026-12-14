@@ -6,6 +6,7 @@ module jacoby-transfers "Jacoby Transfers"
   needs  notrump-base
   skill  bidding_conventions/jacoby_transfers
   param  systems_on = nt_overcalls.direct.systems_on default true
+  param  runout = nt_overcalls.direct.runout_after_double default transfers   # over their double of our 1NT overcall
   param  vs_double = vs_double default false
   param  vs_2c = vs_2c default false
   param  sp55 = tuning.notrump.transfers.spades_first_55        # false; bba true
@@ -36,7 +37,7 @@ define jt_sup(m) = jt_rick, !they.bid, partner.last>2{m}, partner.last<3{m}
 
 # The transfer is a question: "bid my suit". Opener's next call answers it,
 # whether a plain completion or a super-accept.
-after nt1 when !they.bid | systems_on
+after nt1 when !they.bid | systems_on, !(rho.last=X) | partner.opened | runout is transfers
   2D  "Transfer to hearts"  announce "Transfer"  shows H>=5  sets forcing=round, ask=transfer(H)  artificial
   2H  "Transfer to spades"  announce "Transfer"  shows S>=5  sets forcing=round, ask=transfer(S)  artificial
   2H  "Transfer to spades, 5-5 in the majors"  announce "Transfer"  shows S>=5, H>=5

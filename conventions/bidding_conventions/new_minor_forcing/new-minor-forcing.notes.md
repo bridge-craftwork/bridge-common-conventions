@@ -148,11 +148,12 @@ support, 4M fast arrival (the minimum), then control bids or keycard.
   fit, after Todd ("New Minor Forcing Fundamentals", Adventures in
   Bridge #227: "2D 5-card D, minimum values"; "2NT 2-3-4-4 minimum";
   jumps to the three level show the maximum). The support answers rank
-  above it, so it denies them. Four diamonds bid 2NT; the maximum stays
-  3NT (Todd's 3D, five diamonds and a maximum, is not written: a gap).
-- **2M after the 2D is to play** with six (Todd: a weak hand rebids the
-  major at once, and opener's 2D has declined any invitation). Not in
-  the notes before; derived from the 2D's minimum. Opener passes.
+  above it, so it denies them. Four diamonds bid 2NT.
+- **2M after the 2D is invitational** with six (Rick, 2026-12-14: weak
+  hands with six sign off in 2M directly over 1NT, so after the ask 2M
+  invites). Opener accepts with the top of his minimum (13: 4M on the
+  six-two fit), else passes. (The first version, #290, made it a
+  sign-off, derived from Todd's minimum 2D; Rick ruled otherwise.)
 - **3C natural, game forcing** (five clubs beside the major) after 2D or
   2NT; 3D the same after 1C-1M-1NT-2D-2NT. Read ahead of
   relay-continuations' 3C (six clubs, slam interest). Opener bids 3NT.
@@ -172,6 +173,33 @@ the method): 164 boards change, +32.0 IMPs (+0.19 per changed board,
 +0.016 per board), halves -34.1 / +66.0, differ. Opener's 2D +23 (121
 boards), opener's 3NT over the slow 3D +44 (12), over 3C -68 (9: after
 the natural 3C, responder's 5-5 slam hands pass 3NT; open).
+
+## Opener's 3D, and the raise of the natural 3m (Rick, 2026-12-14)
+
+- **Opener's 3D** after 1D-1M-1NT-2C: five diamonds, a maximum (14), no
+  fit (Todd: "3D 5-card D, usually 2-3-5-3, maximum values"). Opposite
+  an invitation or better it is game, so it sets the game force; 3NT is
+  now the maximum without five diamonds. Responder: 4M with six (the
+  minimum, fast arrival), 3M with six and slam interest
+  (relay-continuations.bid), 4D with three or more diamonds and slam
+  interest (it sets the suit: control bids or keycard follow), 5D with
+  four and shape and no interest, else 3NT. Responder's continuations
+  are our structure, mirroring the fourth suit's; Todd lists only the
+  answer.
+- **Opener raises the natural 3C/3D** with four of the minor (4m, sets
+  the suit) instead of bidding 3NT: after #290 the 5-5 slam hands passed
+  3NT (S-NMFX -68 on 9 boards; 1D-1S-1NT-2C-2NT-3C, AK852.K9.9.AJT64
+  opposite 97.T54.AKT2.KQ87, 6C cold). Responder then goes on with
+  slam values, else 5m.
+
+**Measured (2026-12-14)**, S-NMFX (2,000 Pavlicek deals reaching the ask;
+fourth-suit-forcing.notes.md for the method), base d96517b against this
+change, `errors_diff.py` VERDICT (actor's contract errors, p default):
+101 boards change, +69.0 IMPs, +0.68 per changed board, +0.035 per
+board, halves +41.0 / +28.0, agree. Opener's 3D +40 (76 boards), the
+raise of the natural 3C +24 (17), 5 boards +5 after opener's 3NT. The
+invitational 2M changed no board of the set. Losses remain where the
+slam reached is not par (6C on 3NT+2 deals, 13 IMPs each).
 
 ## Sources
 
@@ -193,4 +221,4 @@ the natural 3C, responder's 5-5 slam hands pass 3NT; open).
 - Walsh-style spade answer (2026-12-07): standard practice, not yet cited; measured with the setting in rebids.notes.md.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - **After the answer (2026-12-13):** `docs/strong-one-level-path.md`; Larry Cohen, "Two-Way New Minor Forcing" (2D the game force for game or slam hands), Bridge Bum "New Minor Forcing" (game-forcing hands jump after the answer); relay-continuations.notes.md.
-- **Opener's 2D and the continuations (2026-12-14):** Rick's ruling relayed by the controller; Robert S. Todd, "New Minor Forcing Fundamentals", Adventures in Bridge, This Week in Bridge #227, https://www.advinbridge.com/this-week-in-bridge/227 (opener's answers by shape and strength; NMF then a minor raise as a slam try). The 2M sign-off after 2D is our derivation from Todd's minimum 2D, not stated by him.
+- **Opener's 2D and the continuations (2026-12-14):** Rick's ruling relayed by the controller; Robert S. Todd, "New Minor Forcing Fundamentals", Adventures in Bridge, This Week in Bridge #227, https://www.advinbridge.com/this-week-in-bridge/227 (opener's answers by shape and strength; NMF then a minor raise as a slam try). Opener's 2D and 3D (five diamonds, minimum / maximum) are Todd's. Rick, 2026-12-14 (relayed): responder's 2M after opener's 2D is invitational; weak hands with six sign off directly over 1NT. Responder's continuations after opener's 3D and opener's raise of the natural 3m are our structure, not cited.

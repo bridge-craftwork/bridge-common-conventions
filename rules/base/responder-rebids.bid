@@ -865,7 +865,17 @@ after 1x (*) X (*) 1z (*) | 1x (*) X (*) 2z (*) | 1x (*) X (*) 3z (*) when they.
       sets  trump=z, ask=invite(z)
   4{z} "game in {z}, 13+ with an eight-card fit"
       shows z>=8-partner.z.min, hcp+length_points>=13
-      when  partner.z>=3, z is H | z is S
+      when  partner.z>=3, z is H | z is S, rho.last=P
+      sets  trump=z
+  # Once RHO has come in again the jump to game is also the competitive
+  # one, ten trumps by the Law (total-tricks.bid), and partner must read
+  # it so: Thorvald's round robin 2026-12, board 1, W's 4H on
+  # QJ5.KT9762.T32.3 after P (1C) 1S X (P) 2H (X) was made by the LOTT
+  # rule and announced "game, 13+" (pack #285). One rule for both hands,
+  # the LOTT floor (5 HCP) kept.
+  4{z} "game in {z}, 13+ with an eight-card fit, or ten trumps after their bid"
+      shows z>=8-partner.z.min, hcp+length_points>=13 | (z>=10-partner.z.min, hcp>=5)
+      when  partner.z>=3, z is H | z is S, !(rho.last=P)
       sets  trump=z
   # Opener jumped (16-18 support points): game with 8+ (2026-09-25; we
   # stopped in 2M/3M on hands that reached game uncontested).
@@ -1770,11 +1780,18 @@ after 1x (X) XX (1y) 2x (P) | 1x (X) XX (2y) 2x (P) | 1x (X) XX (1y) 3x (P) | 1x
 # maximum reaches it. Below the specific rules (ticket b6: 1C X 1D P
 # 2NT P, where 7 passed 18-19).
 #
+# Not for the overcaller: his second call after advancer's notrump (partner
+# bid once, I bid once, neither of us opened) is advances.bid's, not
+# responder's (rr-2026-12, board 1: (1C) 1S (P) 1NT (P) 2NT on 5-1-3-4
+# and 13 HCP was read as an uncontested invitation). The advancer after
+# the overcaller's notrump rebid, who has bid once to partner's twice,
+# still comes here.
+#
 # Not in notrump when partner's shown length and mine make eight cards in
 # a major (2026-09-28, NT_Ladder 426: 2C P 2S P 2NT P, where 2NT showed
 # two spades and six-card spades bid 3NT): game, or an invitation, in
 # the major instead.
-when partner.last=1N | partner.last=2N, me.has_bid | !nt_own_bid, partner.balanced, !they.bid | lho.last=P, we.trump is none, !asked
+when partner.last=1N | partner.last=2N, me.opened | partner.opened | partner.bids>me.bids, me.has_bid | !nt_own_bid, partner.balanced, !they.bid | lho.last=P, we.trump is none, !asked
   3N  "Game in notrump"
       shows strength(points, points)>=game, we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -8

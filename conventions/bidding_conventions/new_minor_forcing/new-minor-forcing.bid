@@ -62,6 +62,12 @@ when asked nmf
       priority -1
   2N  "No fit, minimum"            shows hcp<=shown.hcp.max-1
       priority -1
+  # Todd: "3D 5-card D, usually 2-3-5-3, maximum values". After 1D only.
+  # Opposite an invitation or better it is game: the game force is set.
+  3D  "No fit, five diamonds, maximum"     shows D>=5, hcp>=shown.hcp.max
+      when  partner.last=2C
+      sets  forcing=game
+      priority -1
   3N  "No fit, maximum"               shows hcp>=shown.hcp.max
       priority -1
 
@@ -78,22 +84,43 @@ when answered nmf
   P   "Accepts the notrump game"           when partner.last=3N
   P   "no game, opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
 
-# After opener's 2D (a minimum, no fit): two of responder's major is to
-# play with six of it, as opener has declined (Todd: the 2D answer is a
-# minimum; a weak hand would have rebid the major at once). Six cards and
+# After opener's 2D (a minimum, no fit): two of responder's major is
+# invitational with six (Rick, 2026-12-14: weak hands with six sign off
+# in 2M directly over 1NT, so after the ask 2M invites). Six cards and
 # game values bid 4M (fast arrival, the minimum: fit.bid's "game in the
 # fit") or 3M with slam interest (relay-continuations.bid). Responder's
 # own clubs are natural and game forcing, five beside the major.
 after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) when !checkback, !roudi, !twoway, !xyz
-  cheapest(M)  "to play, 6+ {M}, opener is minimum"   shows M>=6, strength(points, hcp)<=invite
+  cheapest(M)  "invitational, 6+ {M}"   shows M>=6, strength(points, hcp)>=invite, strength(points, hcp)<=invite
+      sets  ask=invite(M)
       priority 1
   3C  "natural, 5+ clubs, game forcing"   shows C>=5, M>=5, strength(points, hcp)>=game
       sets  forcing=game
       priority 2                       # read before relay-continuations' 3C (six clubs, slam interest)
 
+# Opener over the invitation: game with the top of his minimum (two
+# cards opposite six is the eight-card fit), else pass.
 after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) 2M (P) when !checkback, !roudi, !twoway, !xyz
-  P   "accepts the sign-off"
+  4M  "accepts the invitation, top of the minimum"   shows hcp>=shown.hcp.max
+      priority 2
+  P   "declines the invitation"
       priority 1
+
+# After opener's 3D (five diamonds, a maximum, game forcing): 4M with six
+# is the minimum (fast arrival), 3M six with slam interest
+# (relay-continuations.bid), 3NT without a fit; 4D raises diamonds with
+# three or more and slam interest (it sets the suit; control bids or
+# keycard follow), 5D is the game with four and shape, no interest.
+after 1D (P) 1M (P) 1N (P) 2C (P) 3D (P) when !checkback, !roudi, !twoway, !xyz
+  4D  "diamond fit, slam interest"   shows D>=3, relay_interest(D)
+      sets  trump=D, forcing=game
+      priority 2
+  5D  "game in the diamond fit, unbalanced"   shows D>=4, !balanced
+      priority 1
+  4M  "game, 6+ {M}"   shows M>=6, !relay_interest(M)
+      priority 1
+  3N  "notrump game, no fit"
+      priority 0
 
 # The same natural new suit after the notrump answers: five of the minor
 # beside five of the major, game forcing.
@@ -105,6 +132,25 @@ when answered nmf, me.last=2D, partner.last=2N
   3D  "natural, 5+ diamonds, game forcing"   shows D>=5, H>=5 | S>=5, strength(points, hcp)>=game
       sets  forcing=game
       priority 2
+
+# Opener over the natural 3C/3D with four of the minor: raise it below
+# game (it sets the suit; responder goes on to control bids or keycard
+# with slam values, else 5m). The 3NT that went before was passed by 5-5
+# hands with a slam on (S-NMFX: -68 on 9 boards, 1D-1S-1NT-2C-2NT-3C-3NT
+# with AK852.K9.9.AJT64 opposite 97.T54.AKT2.KQ87, 6C cold). Without four
+# opener bids 3NT (base.bid's game-force fallback).
+after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) 3C (P) when !checkback, !roudi, !twoway, !xyz
+  4C  "four clubs, a fit for the natural 3C"   shows C>=4
+      sets  trump=C, forcing=game
+      priority 1
+after 1D (P) 1M (P) 1N (P) 2C (P) 2N (P) 3C (P) when !checkback, !roudi, !twoway, !xyz
+  4C  "four clubs, a fit for the natural 3C"   shows C>=4
+      sets  trump=C, forcing=game
+      priority 1
+after 1C (P) 1M (P) 1N (P) 2D (P) 2N (P) 3D (P) when !checkback, !roudi, !twoway, !xyz
+  4D  "four diamonds, a fit for the natural 3D"   shows D>=4
+      sets  trump=D, forcing=game
+      priority 1
 
 # ── After a minor rebid: 1m-1M-2m (`after_minor_rebid`) ──────────────
 #

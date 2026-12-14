@@ -622,3 +622,11 @@ dealer  E
 vul     None
 N K6.JT842.53.QJT2      | P 1D 1S X XX P P | 2H     | board 10: 6 HCP, five hearts: runs, not 1S redoubled +2
 N K6.QJT2.53.JT842      | P 1D 1S X XX P P | P      | four hearts only: stays (the double promised four)
+
+# After opener answered the negative double and RHO competed, the jump
+# to game also covers ten trumps (round robin 2026-12, board 1). Opener's
+# 2H reads three or more, so six hearts are nine trumps: no jump.
+card    Brill
+dealer  N
+W QJ5.KT9762.T32.3          | P 1C 1S X P 2H X | P  | six hearts opposite three or more: nine trumps, not ten
+W QJ.KT97632.T32.3          | P 1C 1S X P 2H X | 4H | seven hearts: ten trumps, compete to game
