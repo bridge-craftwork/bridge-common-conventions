@@ -1,0 +1,573 @@
+{
+ "note": "Accepted offenders of probes/tools/conv_priority_sweep.py (rusty-bidding-bot): keyed by owner|generic module|call|explanation|convention module|explanation. Fill `why` when you accept a new one.",
+ "accepted": {
+  "fourth-suit-forcing|fit|4H|Game in the heart fit|fourth-suit-forcing|Game in the \u2660 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2NT P",
+   "generic": "rules/base/fit.bid:100",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|3C|game forcing, slam interest, \u2663 fit|fourth-suit-forcing|Game in the \u2660 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:80",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 4,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|3C|game forcing, slam interest, \u2663 fit|fourth-suit-forcing|game in opener's \u2665, 3+ support": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:80",
+   "convention": "rules/base/fourth-suit-forcing.bid:99",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|3D|game forcing, slam interest, \u2666 fit|fourth-suit-forcing|Game in the \u2665 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1S P 2C P 2D P",
+   "generic": "rules/slam/relay-continuations.bid:75",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|3H|game forcing, slam interest, 6+ \u2665|fourth-suit-forcing|Game in the \u2665 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1S P 2C P 2D P",
+   "generic": "rules/slam/relay-continuations.bid:34",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|fourth-suit-forcing|Game in the \u2660 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:34",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 10,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|4NT|quantitative, slam possible opposite opener's top|fourth-suit-forcing|Game in the \u2660 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2NT P",
+   "generic": "rules/slam/relay-continuations.bid:117",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|relay-continuations|6NT|small slam, 33 HCP on opener's floor|fourth-suit-forcing|Game in the \u2660 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2NT P",
+   "generic": "rules/slam/relay-continuations.bid:114",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|slam-entry|3H|agrees \u2665, slam interest|fourth-suit-forcing|game in opener's \u2665, 3+ support": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1H P 1S P 2C P 2D P 2S P",
+   "generic": "rules/slam/slam-entry.bid:300",
+   "convention": "rules/base/fourth-suit-forcing.bid:99",
+   "positions": 1,
+   "why": ""
+  },
+  "fourth-suit-forcing|slam-entry|6NT|small slam in notrump, 33 between us|fourth-suit-forcing|Game in the \u2665 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1S P 2C P 2D P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "fourth-suit-forcing|slam-entry|7NT|grand slam in notrump, 37 between us|fourth-suit-forcing|Game in the \u2665 fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1S P 2C P 2D P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "rules/base/fourth-suit-forcing.bid:93",
+   "positions": 2,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|6NT|small slam in notrump, 33 between us|gambling-3nt|My minor is clubs": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P 4C P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:49",
+   "positions": 3,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|6NT|small slam in notrump, 33 between us|gambling-3nt|To play in opener's diamonds": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P 6C P 6D P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:57",
+   "positions": 2,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|6NT|small slam in notrump, 33 between us|gambling-3nt|to play, a long spade suit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:46",
+   "positions": 1,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|7NT|grand slam in notrump, 37 between us|gambling-3nt|My minor is clubs": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P 4C P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:49",
+   "positions": 3,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|7NT|grand slam in notrump, 37 between us|gambling-3nt|To play in opener's diamonds": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P 6C P 6D P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:57",
+   "positions": 2,
+   "why": ""
+  },
+  "gambling-3nt|slam-entry|7NT|grand slam in notrump, 37 between us|gambling-3nt|to play, a long spade suit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 3NT P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "conventions/bidding_conventions/gambling_3nt/gambling-3nt.bid:46",
+   "positions": 1,
+   "why": ""
+  },
+  "inverted-minors|over-3nt|6NT|Small slam|inverted-minors|10-12, balanced": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C P 2C P 2H P",
+   "generic": "rules/slam/over-3nt.bid:142",
+   "convention": "conventions/bidding_conventions/inverted_minors/inverted-minors.bid:90",
+   "positions": 6,
+   "why": ""
+  },
+  "new-minor-forcing|fit|4H|Game in the heart fit|new-minor-forcing|Game in the heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 3D P",
+   "generic": "rules/base/fit.bid:100",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:72",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|fit|4H|Game in the heart fit|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 3D P",
+   "generic": "rules/base/fit.bid:100",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 4,
+   "why": ""
+  },
+  "new-minor-forcing|fit|4H|Game in the heart fit|new-minor-forcing|Invitational, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2S P",
+   "generic": "rules/base/fit.bid:100",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:77",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|fit|4S|Game in the spade fit|new-minor-forcing|Game in the heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 3D P",
+   "generic": "rules/base/fit.bid:94",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:72",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|fit|4S|Game in the spade fit|new-minor-forcing|Invitational, heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2H P",
+   "generic": "rules/base/fit.bid:94",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:73",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3C|game forcing, slam interest, \u2663 fit|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:86",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 4,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3C|game forcing, slam interest, \u2663 fit|new-minor-forcing|Invitational, heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:86",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:73",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3C|game forcing, slam interest, \u2663 fit|new-minor-forcing|Invitational, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:86",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:77",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3D|game forcing, slam interest, \u2666 fit|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:90",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 4,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3D|game forcing, slam interest, \u2666 fit|new-minor-forcing|Invitational, heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:90",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:73",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3D|game forcing, slam interest, \u2666 fit|new-minor-forcing|Invitational, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:90",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:77",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, 6+ \u2665|new-minor-forcing|Game in the heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 3D P",
+   "generic": "rules/slam/relay-continuations.bid:42",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:72",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, 6+ \u2665|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 3D P",
+   "generic": "rules/slam/relay-continuations.bid:42",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 4,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, 6+ \u2665|new-minor-forcing|Invitational, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:42",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:77",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, 6+ \u2665|new-minor-forcing|natural, 5+ clubs, game forcing": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2D P",
+   "generic": "rules/slam/relay-continuations.bid:42",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:90",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, \u2665 fit|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:58",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, \u2665 fit|new-minor-forcing|Invitational, heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:58",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:73",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3H|game forcing, slam interest, \u2665 fit|new-minor-forcing|natural, 5+ clubs, game forcing": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2NT P",
+   "generic": "rules/slam/relay-continuations.bid:58",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:101",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|new-minor-forcing|Game in the heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 3D P",
+   "generic": "rules/slam/relay-continuations.bid:47",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:72",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:47",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 4,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|new-minor-forcing|Invitational, heart fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2H P",
+   "generic": "rules/slam/relay-continuations.bid:47",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:73",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|new-minor-forcing|Invitational, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:47",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:77",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, 6+ \u2660|new-minor-forcing|natural, 5+ clubs, game forcing": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2D P",
+   "generic": "rules/slam/relay-continuations.bid:47",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:90",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, \u2660 fit|new-minor-forcing|Game, no fit": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D P 1S P 1NT P 2C P 2S P",
+   "generic": "rules/slam/relay-continuations.bid:63",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:76",
+   "positions": 2,
+   "why": ""
+  },
+  "new-minor-forcing|relay-continuations|3S|game forcing, slam interest, \u2660 fit|new-minor-forcing|natural, 5+ clubs, game forcing": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 1H P 1NT P 2C P 2NT P",
+   "generic": "rules/slam/relay-continuations.bid:63",
+   "convention": "conventions/bidding_conventions/new_minor_forcing/new-minor-forcing.bid:101",
+   "positions": 2,
+   "why": ""
+  },
+  "soloway|over-3nt|6NT|Small slam|soloway|the fit type, support for \u2663": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1C P 2D P 2S P",
+   "generic": "rules/slam/over-3nt.bid:142",
+   "convention": "rules/base/soloway.bid:74",
+   "positions": 6,
+   "why": ""
+  },
+  "soloway|over-3nt|6NT|Small slam|soloway|the fit type, support for \u2666": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 2H P 2S P",
+   "generic": "rules/slam/over-3nt.bid:142",
+   "convention": "rules/base/soloway.bid:74",
+   "positions": 2,
+   "why": ""
+  },
+  "soloway|responder-rebids|3H|support for \u2665, slam interest, forcing|soloway|the fit type, support for \u2665": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 2S P 2NT P",
+   "generic": "rules/base/responder-rebids.bid:756",
+   "convention": "rules/base/soloway.bid:38",
+   "positions": 2,
+   "why": ""
+  },
+  "soloway|responder-rebids|4H|game with support, no slam interest|soloway|the fit type, support for \u2665": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1H P 2S P 3D P",
+   "generic": "rules/base/responder-rebids.bid:716",
+   "convention": "rules/base/soloway.bid:74",
+   "positions": 6,
+   "why": ""
+  },
+  "soloway|slam-entry|6NT|small slam in notrump, 33 between us|soloway|the fit type, support for \u2663": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1C P 2D P 2S P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "rules/base/soloway.bid:74",
+   "positions": 18,
+   "why": ""
+  },
+  "soloway|slam-entry|6NT|small slam in notrump, 33 between us|soloway|the fit type, support for \u2666": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 2H P 3D P",
+   "generic": "rules/slam/slam-entry.bid:424",
+   "convention": "rules/base/soloway.bid:38",
+   "positions": 12,
+   "why": ""
+  },
+  "soloway|slam-entry|7NT|grand slam in notrump, 37 between us|soloway|the fit type, support for \u2663": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1C P 2D P 2S P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "rules/base/soloway.bid:74",
+   "positions": 18,
+   "why": ""
+  },
+  "soloway|slam-entry|7NT|grand slam in notrump, 37 between us|soloway|the fit type, support for \u2666": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 2H P 3D P",
+   "generic": "rules/slam/slam-entry.bid:420",
+   "convention": "rules/base/soloway.bid:38",
+   "positions": 12,
+   "why": ""
+  },
+  "stayman|fit|4H|Game in the heart fit|stayman|Five spades, four hearts, invitational": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1NT P 2C P 2D P",
+   "generic": "rules/base/fit.bid:100",
+   "convention": "conventions/bidding_conventions/stayman/stayman.bid:118",
+   "positions": 2,
+   "why": ""
+  },
+  "stayman|fit|4S|Game in the spade fit|stayman|Five spades, four hearts, invitational": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1NT P 2C P 2D P",
+   "generic": "rules/base/fit.bid:94",
+   "convention": "conventions/bidding_conventions/stayman/stayman.bid:118",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|compete-fit|4C|competes, the known fit to the four level|two-suited-overcalls|minimum, no further bid": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1D P 1S 2NT X 3C X",
+   "generic": "rules/competitive/compete-fit.bid:29",
+   "convention": "rules/competitive/two-suited-overcalls.bid:464",
+   "positions": 54,
+   "why": ""
+  },
+  "two-suited-overcalls|compete-fit|4D|competes, the known fit to the four level|two-suited-overcalls|minimum, no further bid": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1C P 1H 2NT X 3D X",
+   "generic": "rules/competitive/compete-fit.bid:29",
+   "convention": "rules/competitive/two-suited-overcalls.bid:464",
+   "positions": 54,
+   "why": ""
+  },
+  "two-suited-overcalls|compete-fit|4S|competes, the known fit to the four level|two-suited-overcalls|minimum, no further bid": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1C P 2C 2NT X 3S X",
+   "generic": "rules/competitive/compete-fit.bid:29",
+   "convention": "rules/competitive/two-suited-overcalls.bid:368",
+   "positions": 18,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|4H|game, 18+, or to play on ten trumps|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H 2H 3H X",
+   "generic": "rules/base/rebids.bid:1419",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 4,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|4H|game, 18+, or to play on ten trumps|two-suited-overcalls|game, 17+ opposite the competitive raise": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1H 2NT 3H P",
+   "generic": "rules/base/rebids.bid:1419",
+   "convention": "rules/competitive/two-suited-overcalls.bid:995",
+   "positions": 4,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|4S|game, 18+, or to play on ten trumps|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1S 2NT 3S X",
+   "generic": "rules/base/rebids.bid:1419",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 4,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|4S|game, 18+, or to play on ten trumps|two-suited-overcalls|game, 17+ opposite the competitive raise": {
+   "tier": "descr",
+   "example": "21GF-DEFAULT: 1S 2NT 3S P",
+   "generic": "rules/base/rebids.bid:1419",
+   "convention": "rules/competitive/two-suited-overcalls.bid:995",
+   "positions": 4,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|5C|game, 19+|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C 2NT 3C P",
+   "generic": "rules/base/rebids.bid:1423",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 6,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|5C|game, 19+|two-suited-overcalls|No game": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C 2C 3C P",
+   "generic": "rules/base/rebids.bid:1423",
+   "convention": "rules/competitive/two-suited-overcalls.bid:996",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|5D|game, 19+|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D 2NT 3D P",
+   "generic": "rules/base/rebids.bid:1423",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 6,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|5D|game, 19+|two-suited-overcalls|No game": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D 2D 3D P",
+   "generic": "rules/base/rebids.bid:1423",
+   "convention": "rules/competitive/two-suited-overcalls.bid:996",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|rebids|Pass|No further bid|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D 2NT 3D P",
+   "generic": "rules/base/rebids.bid:1427",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 20,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4C|competes, to play|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C 2NT 3C P",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 6,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4C|competes, to play|two-suited-overcalls|No game": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C 2C 3C P",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:996",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4C|competes, to play|two-suited-overcalls|minimum, no further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1H P 2H 2NT P 3S X",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:368",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4D|competes, to play|two-suited-overcalls|No further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D 2NT 3D P",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:1011",
+   "positions": 6,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4D|competes, to play|two-suited-overcalls|No game": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1D 2D 3D P",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:996",
+   "positions": 2,
+   "why": ""
+  },
+  "two-suited-overcalls|total-tricks|4S|competes, to play|two-suited-overcalls|minimum, no further bid": {
+   "tier": "prio",
+   "example": "21GF-DEFAULT: 1C P 2C 2NT X 3S X",
+   "generic": "rules/competitive/total-tricks.bid:136",
+   "convention": "rules/competitive/two-suited-overcalls.bid:368",
+   "positions": 16,
+   "why": ""
+  }
+ }
+}
