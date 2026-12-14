@@ -89,6 +89,7 @@ module responses "Responses to one-level suit openings"
   param  t_raise_support_points_min = tuning.responses.second_call.raise.support_points_min   # 6
   param  t_raise_tp_m_max = tuning.responses.second_call.raise.tp_m_max   # 14
   param  t_strong_jump_shift_hcp_min = tuning.responses.second_call.strong_jump_shift.hcp_min   # 15
+  param  t_strong_jump_shift_balanced_hcp_min = tuning.responses.second_call.strong_jump_shift.balanced_hcp_min   # 18
   param  t_weak_jump_shift_hcp_max = tuning.responses.second_call.weak_jump_shift.hcp_max   # 6
   param  t_weak_jump_shift_hcp_min = tuning.responses.second_call.weak_jump_shift.hcp_min   # 2
   param  t_weak_jump_shift_length_min = tuning.responses.second_call.weak_jump_shift.length_min   # 7
@@ -142,10 +143,20 @@ after 1C (P) when over_1c is walsh, !twalsh
   1S  "4+ spades, {resp_min}+ HCP"           shows S>=4, hcp>=resp_min, S>H | S>=5, S>=H, hcp<=t_over_hcp_min-1 | S>D
       when  passed_hand
 
+# Strong (Soloway) jump shifts, 21GF-DEFAULT: the jump to y over x shows
+# one of three types (responses.notes.md, "Soloway jump shifts"; Sources
+# there): (a) a one-suiter, six or more cards with two of the top three
+# honours; (b) a fit with opener, a good five-card suit and four cards in
+# a minor opening or three in a major, the floor 15; (c) a
+# balanced hand, 18+, a good five-card suit and the unbid suits a, b
+# stopped. Every other 15+ hand responds at the one level.
+define strong_jump_shift_minor(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=4, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
+define strong_jump_shift_major(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=3, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
+
 after 1C (P)
   1N  "{c1n_min}-{c1n_max} HCP, balanced, no 4-card major or diamonds"   shows hcp=c1n_min..c1n_max, H<=3, S<=3, D<=3
       when  !inverted | C<=4           # with inverted minors five clubs raise, weak or strong
-  2D  "Strong jump shift: {t_strong_jump_shift_hcp_min}+, 5+ diamonds"  shows D>=5, hcp>=t_strong_jump_shift_hcp_min  when strong_js, !wjs_on, !soloway, !passed_hand
+  2D  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_minor(D, C, H, S)  when strong_js, !wjs_on, !soloway, !passed_hand
       sets forcing=game
 
 after 1D (P)
@@ -200,9 +211,13 @@ after 1m (P)
   3N  "{t_major_total_points_min}-{t_major_total_points_max}, balanced, no 4-card major"        shows balanced, (m is C, points=c3n_gf_min..c3n_gf_max) | (m is D, points=t_major_total_points_min..t_major_total_points_max), H<=3, S<=3
       when  nt2 is game_forcing
       priority -1
-  2H  "Strong jump shift: {t_strong_jump_shift_hcp_min}+, 5+ hearts"       shows H>=5, hcp>=t_strong_jump_shift_hcp_min  when strong_js, !wjs_on, !soloway, !passed_hand, !rf_2h_on
+  2H  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_minor(H, C, S, D)  when m is C, strong_js, !wjs_on, !soloway, !passed_hand, !rf_2h_on
       sets forcing=game
-  2S  "Strong jump shift: {t_strong_jump_shift_hcp_min}+, 5+ spades"       shows S>=5, hcp>=t_strong_jump_shift_hcp_min  when strong_js, !wjs_on, !soloway, !passed_hand, !rf_2s_on
+  2H  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_minor(H, D, S, C)  when m is D, strong_js, !wjs_on, !soloway, !passed_hand, !rf_2h_on
+      sets forcing=game
+  2S  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_minor(S, C, H, D)  when m is C, strong_js, !wjs_on, !soloway, !passed_hand, !rf_2s_on
+      sets forcing=game
+  2S  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_minor(S, D, H, C)  when m is D, strong_js, !wjs_on, !soloway, !passed_hand, !rf_2s_on
       sets forcing=game
 
 # 2/1 cards: 2C over 1D is game forcing (13+), so 11-12 with clubs and
@@ -281,7 +296,8 @@ after 1H (P)
       when  gf21, !f1n, semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
-  2S  "Strong jump shift: {t_strong_jump_shift_hcp_min}+, 5+ spades"  shows S>=5, hcp>=t_strong_jump_shift_hcp_min  when strong_js, !wjs_on, !soloway, !passed_hand
+  2S  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_major(S, H, D, C)  when strong_js, !wjs_on, !soloway, !passed_hand
+      sets forcing=game
       sets forcing=game
   2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>=D, S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
       when  !gf21

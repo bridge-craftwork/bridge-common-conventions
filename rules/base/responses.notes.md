@@ -565,6 +565,116 @@ passed (`when passed_hand`, no `sets`). Opener's pass is in rebids.bid
 at 11 HCP); it ranks below a four-card raise and any suit of opener's own.
 Tests: responses.test, rebids.test. Judged by `rbb adopt` (see the PR).
 
+## Soloway jump shifts (Rick, 2026-12-13)
+
+**Ruling.** 21GF-DEFAULT plays Soloway jump shifts. The strong jump shift
+(1C-2D/2H/2S, 1D-2H/2S, 1H-2S: a two-level jump into a higher-ranking
+suit, game forcing) shows one of three hands: (a) a strong one-suiter
+with a good suit; (b) a fit with opener; (c) a strong balanced hand. Other
+15+ hands respond at the one level, or with whatever natural response fits,
+and show their strength later. Until now the rule took any five-card suit
+with 15+ (the stand-in the forcing-ask-denials draft, item P1, found
+behind the NMF "6-14" and FSF "7-14" readings).
+
+**Numbers, from the published definition** (Sources below; no invented
+numbers):
+
+| | rule | source |
+|---|---|---|
+| floor, types (a) and (b) | 15 HCP (`tuning responses.second_call.strong_jump_shift.hcp_min`, unchanged) | Bridge Bum: "good 15-18" for one- and two-suiters |
+| floor, type (c) balanced | 18 HCP (new key `...strong_jump_shift.balanced_hcp_min`), the unbid suits stopped, a good suit | ACBL "Mike's Advice" and Bridge Bum: 18-19 |
+| suit, type (a) | six or more cards, two of A K Q (`quality(y)>=good`) | Bridge Bum "good long suit"; K. Walker "two of the top three honours" |
+| suit, types (b), (c) | five or more cards, two of A K Q | ACBL: "a suit of its own"; Walker: "good" |
+| fit, type (b) | four cards in opener's minor, three in opener's major | Bridge Bum: 5-4 over a minor, 5-3 over a major |
+
+No upper limit on any type (floors, not widths; sources give 15-18 and
+18-19 as the usual ranges, and Bridge Bum leaves 19+ hands to the
+partnership). Two-level jumps only, as the ACBL article says ("jumps to the
+three level show other kinds of hands"); there is no 1D-3C strong jump
+shift, and the card's invitational and weak jump shifts are unchanged.
+
+**What changed.**
+- `responses.bid`: `strong_jump_shift_minor/major` define the three types;
+  the five two-level jump rules read them (1C-2D, 1m-2H, 1m-2S, 1H-2S).
+  The rule text is "good six-card suit, a fit, or balanced 18+".
+- Opener's rebids (`soloway.bid`): the continuations GIB publishes for
+  Soloway (raise with support, rebid with length, a side suit with two
+  top honours, else 2NT) now answer the default card's jump too; they
+  replace the minimal rebids in `rebids.bid` (new four-card suit, 6-card
+  minor, 2NT, 3NT) that answered a 15+ five-card-suit jump. Responder's
+  second call: rebid the suit (a), support opener (b: four cards, or three
+  in a major when the suit is only five long), 3NT (c). A rebid of the
+  one-suiter's suit stays ahead of three-card support.
+- The splinter rule's `when` read `soloway, ..., x is C | x is D`, which
+  parses as `(soloway, ...) | x is D`; it is now parenthesised.
+- `convention.toml`: the definition says the three types.
+- 15+ hands that no longer jump: 1C-1D/1H/1S, 1D-1H/1S, 1H-1S, a natural
+  one-level response, then their strength. NMF after 1C-1H-1NT-2D now
+  reads `6-28 HCP, hearts 5-8`: no 14 top, as the draft predicted (the
+  jump-shift denial `!(H>=5, hcp>=15)` no longer exists on the 1H call).
+- `.test`: `responses.test` (the three types, the hands that no longer
+  jump, opener's rebids, responder's second calls, NMF), `soloway.test`.
+  Two Basic-Bridge lines that expected a jump from five-card suits now
+  expect the one-level call.
+
+**Where the sources disagree** (the most authoritative is the ACBL's own
+page, which gives no general floor; Bridge Bum's 15 stands for the rest).
+Root and Pavlicek, quoted by Bridge Bum, suggest 17+. Karen Walker credits
+Soloway with four types (a one-suiter 17+, a 13-16 solid major, a 17-19
+balanced slam try, a fit with 16+), BBA's English-convention site (sites.google.com/view/bbaenglish) four
+types with a 14+ fit, and P. F. Dubois's online text four types too. GIB's own four
+types are in `soloway.bid` for the cards that play GIB's version. We
+follow the three types of the ACBL article. Opener's relay (the next suit
+up) of Bridge Bum is another published follow-up; we keep GIB's.
+
+**Measurement** (convention, not judgment: CLAUDE.md "Pace"). The S-SJS set
+of the design (docs/drafts/forcing-ask-denials.md on rbb branch
+`forcing-ask-denials`), 2,000 deals by `rbb select --rotate`, `[Dealer]`
+set to N, bid by bba-cli on 21GF-DEFAULT for the reference, then ours with
+the base rules (`--rules-at a06e3f2`, the merge base) against the new
+rules, one binary (rbb 0.25.0), `compare --par-all`; `errors_diff.py`
+VERDICT, p default, the side that made the first differing call:
+
+| first differing call (base -> new) | boards | actor contract errors (p default) | distance from par |
+|---|---:|---:|---:|
+| 1C P: 2D -> 1D | 121 | -223 | -212 |
+| 1D P: 2S -> 1S | 143 | -146 | -146 |
+| 1C P: 2H -> 1H | 103 | -110 | -104 |
+| 1H P: 2S -> 1S | 74 | -72 | -72 |
+| 1C P: 2S -> 1S | 88 | -62 | -62 |
+| 1D P: 2H -> 1H | 115 | -15 | -21 |
+| all later calls (opener's rebids, responder's second calls) | 390 | +251 | about +230 |
+| **all changed boards** | **1,034** | **-377 (-0.36/bd)** | **-372** |
+
+VERDICT: -377.4 IMPs (p default; halves -232.8 / -144.6, which agree;
+taken as doubled -357). The convention **loses** on the set that makes a
+jump shift today: the hands that stop jumping lose about 620 IMPs at
+the response and about 250 are won back by the new follow-ups.
+Where the loss sits (boards of the response row, by the responder's hand):
+balanced 15-17 with a five-card suit 202 boards -261; unbalanced 18+ with
+five cards 96 boards -168; six-card suits short of two top honours 67
+boards -71; other unbalanced 15-17 five-card hands 308 boards -57. The
+worst boards: 1H P 2S (base) reached 7H on 5-5 two-suiters (boards 1263
+and 153), the new auction 1H P 1S P 2D P 3C P 3H P 3NT P 4H; 1C P 2D
+(board 800: six diamonds with only the ace) became 1C P 1D P 3D P 3NT; board
+374 and 42 the same pattern. The common cause is the unlimited one-level
+response: responder's second call does not yet show 15+ or 17+ (3NT is
+chosen without a stopper in the fourth suit, P2 of the draft, and the 3NT
+sign-off after opener's minimum rebid). This is
+the **adoption rule's** signal that the follow-up path, not the
+definition, is what to work on next; the ruling stands as Rick made it.
+
+Tripwires: `bid test` 4,425 of 4,425, `bid check` 0 errors. The whole
+corpus at `--limit 50` (17,205 boards, 342 scenarios): 151 boards changed,
+all at the jump and its follow-ups, VERDICT +120 IMPs (+0.79/bd, halves
++49 / +71, agree), led by Minor_Game_Or_Slam +51 and Reverse_By_Responder
++27: the corpus's own deals have fewer 15-17 five-card jumpers than the S-SJS
+set, which is selected for them. `Soloway_Jump_Shift*` (SPECIALS2,
+GIB's four types): 0 boards changed. No PBS scenario plays the default
+card's jump shift alone.
+
+**Sources** are at the end of this file.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -604,3 +714,27 @@ Tests: responses.test, rebids.test. Judged by `rbb adopt` (see the PR).
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- **Soloway jump shifts (2026-12-13)**, web pages read that day:
+  - ACBL, "Mike's Advice" column (ACBL staff), posted 2018-08-10, updated
+    2020-10-23, https://www.acbl.org/?p=4058 (rebrandedacbl.acbl.org/?p=4058
+    in the search results): Paul Soloway's strong jump shifts, three kinds
+    of hand (a terrific suit; a big hand with a suit of its own and
+    support; a big balanced hand with a good suit, about 18-19 HCP, the
+    unbid suits stopped), two-level jumps only. The most authoritative
+    page found; it states no general floor.
+  - Bridge Bum, "Soloway Jump Shifts",
+    https://www.bridgebum.com/soloway_jump_shifts.php: about 15 or more
+    points; one-suiter good 15-18 with a good long suit; two-suiter 5-4
+    over a minor, 5-3 over a major; balanced 18-19; Root and Pavlicek
+    suggest 17+. Relay follow-ups. The floor of 15 and the fit lengths
+    come from here.
+  - Karen Walker, "Strong Jump Shifts by Responder (Soloway Style)",
+    https://kwbridge.com/js.htm: four types, two of the top three honours
+    for the one-suiter, opener's raise and rebid conventions (compared,
+    not followed).
+  - GIB system notes, "Soloway Jump Shifts" (GIB's four types, soloway.bid
+    and above): opener's continuations reused.
+  - Paraphrased; no text copied. Not found: Soloway's own writing or a
+    Bridge Bulletin article with a Soloway byline; the sources are
+    secondary. The suit-quality bar (two of A K Q) is Walker's phrase and
+    the nearest numeric reading of "good" in the others.
