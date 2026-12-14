@@ -52,16 +52,16 @@ when opening
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
-  2N  "Asks for shape and strength: {t_asks_shape_strength_hcp_min}+, game forcing"   alert
+  2N  "asks for shape and strength, {t_asks_shape_strength_hcp_min}+, game forcing"   alert
       shows hcp>=t_asks_shape_strength_hcp_min
       sets  forcing=game, ask=precision_2d
       artificial
-  P   "Six or more diamonds: to play"     shows D>=6, hcp<=10
+  P   "six or more diamonds, to play"     shows D>=6, hcp<=10
       priority 1
-  3D  "Six or more diamonds: invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
+  3D  "six or more diamonds, invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
       priority 1
-  3H  "Preemptive: six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
-  3S  "Preemptive: six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+  3H  "preemptive, six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+  3S  "preemptive, six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
   2S  "Sign-off"                          shows S>=3, S>H, hcp<=10
   2H  "Sign-off"                          shows H>=3, hcp<=10
   3C  "Sign-off"                          shows C>=4, hcp<=10, S<=2, H<=2
@@ -74,7 +74,7 @@ after 2D (P) 2H (P) | 2D (P) 2S (P) | 2D (P) 3C (P) | 2D (P) 3H (P) | 2D (P) 3S 
   P   "No further bid"
 # The invitation: 3NT with a maximum and the diamond singleton an honour.
 after 2D (P) 3D (P)
-  3N  "Accepts: 14-15"     shows hcp>=14
+  3N  "accepts, 14-15"     shows hcp>=14
   P   "Declines"
       priority -1
 
@@ -99,7 +99,7 @@ after 2D (P) 2N (P) 3x (P) | 2D (P) 2N (P) 4x (P) | 2D (P) 2N (P) 3N (P)
   4H  "Game in hearts"    shows H>=4 | (H>=5, partner.H>=3)
       when  partner.H>=4 | (partner.H>=3, H>=5)
       priority 1
-  3N  "Game in notrump: diamonds held"   shows stop(D), D>=3
+  3N  "game in notrump, diamonds held"   shows stop(D), D>=3
   5C  "Game in clubs"     shows C>=3
       priority -1
   P   "Partner's 3NT"

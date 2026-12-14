@@ -54,7 +54,7 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/multi_landy, !nt_weak_p
 
 # Advancer over the double bids 2♣, pass or correct to the minor.
 when asked ml_x, rho.last=P | rho.last=X | rho.last=XX
-  2C  "Pass or correct: bid your minor"            alert
+  2C  "pass or correct, bid your minor"            alert
       sets  ask=ml_minor
 when asked ml_minor, rho.last=P | rho.last=X
   P   "My minor is clubs"                          shows C>=5
@@ -62,7 +62,7 @@ when asked ml_minor, rho.last=P | rho.last=X
 
 # Advancer over the multi 2♦ bids 2♥, pass or correct.
 when asked ml_multi, rho.last=P | rho.last=X
-  2H  "Pass or correct: bid your major"            alert
+  2H  "pass or correct, bid your major"            alert
       sets  ask=ml_major
 when asked ml_major, rho.last=P | rho.last=X
   P   "My major is hearts"                         shows H>=6

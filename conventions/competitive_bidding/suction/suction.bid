@@ -92,11 +92,11 @@ define auction suc_2n_rot = (2N) P (P)   when bal is rotated
 # of THEIR announced range in HCP (Rick 2026-12-13 "the equivalent of their
 # range or better"; our reading, read from the range, not a literal 15).
 after (1N) when suc_pen
-  X   "Penalty: their range's bottom or better"
+  X   "penalty, their range's bottom or better"
       shows hcp>=rho.hcp.min
       sets  ask=nt_penalty
 after (1N) P (P) when suc_pen
-  X   "Penalty: their range's bottom or better"
+  X   "penalty, their range's bottom or better"
       shows hcp>=lho.hcp.min
       sets  ask=nt_penalty
 
@@ -132,19 +132,19 @@ after suc_nt_rot when suc_nt_on
       shows suc_two(C, H), suc_hcp_vs_nt
       sets  ask=suc_pick(C, H)
       when  !suc_pen
-  2C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+  2C  "Suction: rotated, ♦ and ♥, or ♠"   alert
       shows (suc_two(D, H) | suc_one(S)), suc_hcp_vs_nt
       sets  ask=suc_rot(D, H, S)
       artificial
-  2D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+  2D  "Suction: rotated, ♥ and ♠, or ♣"   alert
       shows (suc_two(H, S) | suc_one_long(C)), suc_hcp_vs_nt
       sets  ask=suc_rot(H, S, C)
       artificial
-  2H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+  2H  "Suction: rotated, ♠ and ♣, or ♦"   alert
       shows (suc_two_long(S, C) | suc_one_long(D)), suc_hcp_vs_nt
       sets  ask=suc_rot(S, C, D)
       artificial
-  2S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+  2S  "Suction: rotated, ♣ and ♦, or ♥"   alert
       shows (suc_two_long(C, D) | suc_one_long(H)), suc_hcp_vs_nt
       sets  ask=suc_rot(C, D, H)
       artificial
@@ -174,37 +174,37 @@ after suc_vs_1c when s1c is competitive_bidding/suction
       shows (suc_one(D) | suc_two(H, S)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(D)
       artificial
-  2D  "Suction (jump): ♥, or ♠ and ♣"   alert
+  2D  "Suction: jump, ♥, or ♠ and ♣"   alert
       shows (suc_one_long(H) | suc_two_long(S, C)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(H)
       artificial
       priority 1
-  2H  "Suction (jump): ♠, or ♣ and ♦"   alert
+  2H  "Suction: jump, ♠, or ♣ and ♦"   alert
       shows (suc_one_long(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
       priority 1
-  2S  "Suction (jump): ♣, or ♦ and ♥"   alert
+  2S  "Suction: jump, ♣, or ♦ and ♥"   alert
       shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
       priority 1
-  3C  "Suction (jump): ♦, or ♥ and ♠"   alert
+  3C  "Suction: jump, ♦, or ♥ and ♠"   alert
       shows (suc_one_freak(D) | suc_two_freak(H, S)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(D)
       artificial
       priority 1
-  3D  "Suction (double jump): ♥, or ♠ and ♣"   alert
+  3D  "Suction: double jump, ♥, or ♠ and ♣"   alert
       shows (suc_one_freak(H) | suc_two_freak(S, C)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(H)
       artificial
       priority 2
-  3H  "Suction (double jump): ♠, or ♣ and ♦"   alert
+  3H  "Suction: double jump, ♠, or ♣ and ♦"   alert
       shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
       priority 2
-  3S  "Suction (double jump): ♣, or ♦ and ♥"   alert
+  3S  "Suction: double jump, ♣, or ♦ and ♥"   alert
       shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
@@ -227,7 +227,7 @@ after suc_1c1d_dir when s1c1d is competitive_bidding/suction
       shows (suc_one_light(S) | suc_two(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
-  2H  "Suction (jump): ♠, or ♣ and ♦"   alert
+  2H  "Suction: jump, ♠, or ♣ and ♦"   alert
       shows (suc_one_long(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
@@ -236,7 +236,7 @@ after suc_1c1d_dir when s1c1d is competitive_bidding/suction
       shows (suc_one(C) | suc_two(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
-  2S  "Suction (jump): ♣, or ♦ and ♥"   alert
+  2S  "Suction: jump, ♣, or ♦ and ♥"   alert
       shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
@@ -245,7 +245,7 @@ after suc_1c1d_dir when s1c1d is competitive_bidding/suction
       shows (suc_one(D) | suc_two(H, S)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(D)
       artificial
-  3C  "Suction (jump): ♦, or ♥ and ♠"   alert
+  3C  "Suction: jump, ♦, or ♥ and ♠"   alert
       shows (suc_one_freak(D) | suc_two_freak(H, S)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(D)
       artificial
@@ -258,33 +258,33 @@ after suc_1c1d_rot when s1c1d is competitive_bidding/suction
   X   "Suction: clubs and hearts"   alert
       shows suc_two_light(C, H), suc_hcp_vs_strong
       sets  ask=suc_pick(C, H)
-  2D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+  2D  "Suction: rotated, ♥ and ♠, or ♣"   alert
       shows (suc_two(H, S) | suc_one_long(C)), suc_hcp_vs_strong
       sets  ask=suc_rot(H, S, C)
       artificial
-  1H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+  1H  "Suction: rotated, ♠ and ♣, or ♦"   alert
       shows (suc_two(S, C) | suc_one(D)), suc_hcp_vs_strong
       sets  ask=suc_rot(S, C, D)
       artificial
-  2H  "Suction, rotated (jump): ♠ and ♣, or ♦"   alert
+  2H  "Suction: rotated (jump), ♠ and ♣, or ♦"   alert
       shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
       sets  ask=suc_rot(S, C, D)
       artificial
       priority 1
-  1S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+  1S  "Suction: rotated, ♣ and ♦, or ♥"   alert
       shows (suc_two(C, D) | suc_one(H)), suc_hcp_vs_strong
       sets  ask=suc_rot(C, D, H)
       artificial
-  2S  "Suction, rotated (jump): ♣ and ♦, or ♥"   alert
+  2S  "Suction: rotated (jump), ♣ and ♦, or ♥"   alert
       shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
       sets  ask=suc_rot(C, D, H)
       artificial
       priority 1
-  2C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+  2C  "Suction: rotated, ♦ and ♥, or ♠"   alert
       shows (suc_two(D, H) | suc_one(S)), suc_hcp_vs_strong
       sets  ask=suc_rot(D, H, S)
       artificial
-  3C  "Suction, rotated (jump): ♦ and ♥, or ♠"   alert
+  3C  "Suction: rotated (jump), ♦ and ♥, or ♠"   alert
       shows (suc_two_freak(D, H) | suc_one_freak(S)), suc_hcp_vs_strong
       sets  ask=suc_rot(D, H, S)
       artificial
@@ -303,7 +303,7 @@ after suc_vs_2c when s2c is competitive_bidding/suction
       shows (suc_one(H) | suc_two(S, C)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(H)
       artificial
-  3D  "Suction (jump): ♥, or ♠ and ♣"   alert
+  3D  "Suction: jump, ♥, or ♠ and ♣"   alert
       shows (suc_one_freak(H) | suc_two_freak(S, C)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(H)
       artificial
@@ -312,7 +312,7 @@ after suc_vs_2c when s2c is competitive_bidding/suction
       shows (suc_one(S) | suc_two_long(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
-  3H  "Suction (jump): ♠, or ♣ and ♦"   alert
+  3H  "Suction: jump, ♠, or ♣ and ♦"   alert
       shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
@@ -321,7 +321,7 @@ after suc_vs_2c when s2c is competitive_bidding/suction
       shows (suc_one_long(C) | suc_two_long(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
-  3S  "Suction (jump): ♣, or ♦ and ♥"   alert
+  3S  "Suction: jump, ♣, or ♦ and ♥"   alert
       shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
@@ -348,7 +348,7 @@ after suc_2c2d_dir when s2c2d is competitive_bidding/suction
       shows (suc_one(S) | suc_two_long(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
-  3H  "Suction (jump): ♠, or ♣ and ♦"   alert
+  3H  "Suction: jump, ♠, or ♣ and ♦"   alert
       shows (suc_one_freak(S) | suc_two_freak(C, D)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(S)
       artificial
@@ -357,7 +357,7 @@ after suc_2c2d_dir when s2c2d is competitive_bidding/suction
       shows (suc_one_long(C) | suc_two_long(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
-  3S  "Suction (jump): ♣, or ♦ and ♥"   alert
+  3S  "Suction: jump, ♣, or ♦ and ♥"   alert
       shows (suc_one_freak(C) | suc_two_freak(D, H)), suc_hcp_vs_strong
       sets  ask=suc_relay_g(C)
       artificial
@@ -374,29 +374,29 @@ after suc_2c2d_rot when s2c2d is competitive_bidding/suction
   X   "Suction: clubs and hearts"   alert
       shows suc_two(C, H), suc_hcp_vs_strong
       sets  ask=suc_pick(C, H)
-  3D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+  3D  "Suction: rotated, ♥ and ♠, or ♣"   alert
       shows (suc_two_long(H, S) | suc_one_freak(C)), suc_hcp_vs_strong
       sets  ask=suc_rot(H, S, C)
       artificial
-  2H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+  2H  "Suction: rotated, ♠ and ♣, or ♦"   alert
       shows (suc_two_long(S, C) | suc_one_long(D)), suc_hcp_vs_strong
       sets  ask=suc_rot(S, C, D)
       artificial
-  3H  "Suction, rotated (jump): ♠ and ♣, or ♦"   alert
+  3H  "Suction: rotated (jump), ♠ and ♣, or ♦"   alert
       shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
       sets  ask=suc_rot(S, C, D)
       artificial
       priority 1
-  2S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+  2S  "Suction: rotated, ♣ and ♦, or ♥"   alert
       shows (suc_two_long(C, D) | suc_one_long(H)), suc_hcp_vs_strong
       sets  ask=suc_rot(C, D, H)
       artificial
-  3S  "Suction, rotated (jump): ♣ and ♦, or ♥"   alert
+  3S  "Suction: rotated (jump), ♣ and ♦, or ♥"   alert
       shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
       sets  ask=suc_rot(C, D, H)
       artificial
       priority 1
-  3C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+  3C  "Suction: rotated, ♦ and ♥, or ♠"   alert
       shows (suc_two_long(D, H) | suc_one_long(S)), suc_hcp_vs_strong
       sets  ask=suc_rot(D, H, S)
       artificial
@@ -434,19 +434,19 @@ after suc_2n_rot when s2n is competitive_bidding/suction
   X   "Suction: clubs and hearts"   alert
       shows suc_two_long(C, H), suc_hcp_vs_strong
       sets  ask=suc_pick(C, H)
-  3C  "Suction, rotated: ♦ and ♥, or ♠"   alert
+  3C  "Suction: rotated, ♦ and ♥, or ♠"   alert
       shows (suc_two_long(D, H) | suc_one_long(S)), suc_hcp_vs_strong
       sets  ask=suc_rot(D, H, S)
       artificial
-  3D  "Suction, rotated: ♥ and ♠, or ♣"   alert
+  3D  "Suction: rotated, ♥ and ♠, or ♣"   alert
       shows (suc_two_long(H, S) | suc_one_freak(C)), suc_hcp_vs_strong
       sets  ask=suc_rot(H, S, C)
       artificial
-  3H  "Suction, rotated: ♠ and ♣, or ♦"   alert
+  3H  "Suction: rotated, ♠ and ♣, or ♦"   alert
       shows (suc_two_freak(S, C) | suc_one_freak(D)), suc_hcp_vs_strong
       sets  ask=suc_rot(S, C, D)
       artificial
-  3S  "Suction, rotated: ♣ and ♦, or ♥"   alert
+  3S  "Suction: rotated, ♣ and ♦, or ♥"   alert
       shows (suc_two_freak(C, D) | suc_one_freak(H)), suc_hcp_vs_strong
       sets  ask=suc_rot(C, D, H)
       artificial
@@ -460,38 +460,38 @@ after suc_2n_rot when s2n is competitive_bidding/suction
 # Over their double or redouble too: passing would leave our artificial bid
 # in a suit we may not hold (2026-10-05 self A/B).
 when asked suc_relay(x), rho.last=P | rho.last=X | rho.last=XX
-  cheapest(x)  "Suction relay: pass or correct"   alert
+  cheapest(x)  "Suction: relay, pass or correct"   alert
       sets  ask=suc_correct(x)
 when asked suc_relay_g(x), rho.last=P | rho.last=X | rho.last=XX
-  cheapest(x)  "Suction relay: pass or correct"   alert
+  cheapest(x)  "Suction: relay, pass or correct"   alert
       sets  ask=suc_correct_g(x)
 
 # Their bid over our call: pass, or the relay suit naturally with three cards
 # at the two level at most (written minimally; the overcaller's return is a gap).
 when asked suc_relay(x), !(rho.last=P), !(rho.last=X), !(rho.last=XX)
-  cheapest(x)  "Natural: three or more {x} over their bid"   shows x>=3
+  cheapest(x)  "natural, three or more {x} over their bid"   shows x>=3
       when  cheapest_rank(x)<=suc_natural_ceiling
       priority -2
 when asked suc_relay_g(x), !(rho.last=P), !(rho.last=X), !(rho.last=XX)
-  cheapest(x)  "Natural: three or more {x} over their bid"   shows x>=3
+  cheapest(x)  "natural, three or more {x} over their bid"   shows x>=3
       when  cheapest_rank(x)<=suc_natural_ceiling
       priority -2
 define suc_natural_ceiling = 13     # the two level (level x 5 + the suit's place)
 
 # A two-suiter shown directly: preference, the longer (the higher when equal).
 when asked suc_pick(a, b), rho.last=P | rho.last=X | rho.last=XX
-  cheapest(a)  "Preference: {a}"                      shows a>b
-  cheapest(b)  "Preference: {b}"                      shows b>=a
+  cheapest(a)  "preference, {a}"                      shows a>b
+  cheapest(b)  "preference, {b}"                      shows b>=a
 
 # Rotated: the pair or the suit above it. Advancer names the better of the
 # pair; the overcaller passes with the pair, or bids the suit he declares.
 when asked suc_rot(a, b, o), rho.last=P | rho.last=X | rho.last=XX
-  cheapest(a)  "Preference: {a}"                      shows a>=b
+  cheapest(a)  "preference, {a}"                      shows a>=b
       sets  ask=suc_fix(a, b, o)
-  cheapest(b)  "Preference: {b}"                      shows b>a
+  cheapest(b)  "preference, {b}"                      shows b>a
       sets  ask=suc_fix(a, b, o)
 when asked suc_fix(a, b, o), rho.last=P | rho.last=X
-  P            "The pair: partner's choice"           shows a>=4, b>=4
+  P            "the pair, partner's choice"           shows a>=4, b>=4
   cheapest(o)  "My suit is {o}"                       shows o>=5
       priority 1
 
@@ -544,15 +544,15 @@ when asked suc_keep(a, b), rho.last=P | rho.last=X
 define suc_any = suc_nt_on | s1c is competitive_bidding/suction | s1c1d is competitive_bidding/suction | s2c is competitive_bidding/suction | s2c2d is competitive_bidding/suction | s2n is competitive_bidding/suction
 define suc_backstop_ceiling = 23     # four spades: the highest suit bid the backstop makes
 when passes_out_artificial, lho.opened | rho.opened, suc_any
-  cheapest(S)  "Backstop: our artificial bid is not left to play"   shows S>=H, S>=D, S>=C
+  cheapest(S)  "backstop, our artificial bid is not left to play"   shows S>=H, S>=D, S>=C
       when  cheapest_rank(S)<=suc_backstop_ceiling
       priority -30
-  cheapest(H)  "Backstop: our artificial bid is not left to play"   shows H>S, H>=D, H>=C
+  cheapest(H)  "backstop, our artificial bid is not left to play"   shows H>S, H>=D, H>=C
       when  cheapest_rank(H)<=suc_backstop_ceiling
       priority -30
-  cheapest(D)  "Backstop: our artificial bid is not left to play"   shows D>S, D>H, D>=C
+  cheapest(D)  "backstop, our artificial bid is not left to play"   shows D>S, D>H, D>=C
       when  cheapest_rank(D)<=suc_backstop_ceiling
       priority -30
-  cheapest(C)  "Backstop: our artificial bid is not left to play"   shows C>S, C>H, C>D
+  cheapest(C)  "backstop, our artificial bid is not left to play"   shows C>S, C>H, C>D
       when  cheapest_rank(C)<=suc_backstop_ceiling
       priority -30

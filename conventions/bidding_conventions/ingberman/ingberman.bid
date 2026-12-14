@@ -32,39 +32,39 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, we.forcing = round, !tw(
       shows y>=5, points>=t_round_total_points_min
       sets  forcing=round, ask=ing_suit
       priority 3
-  3x  "Three or more {x}: game forcing"
+  3x  "three or more {x}, game forcing"
       shows x>=3, points>=t_band_9_total_points_min
       sets  forcing=game
       priority 2
-  3z  "Four or more {z}: game forcing"
+  3z  "four or more {z}, game forcing"
       shows z>=4, points>=t_band_9_total_points_min
       sets  forcing=game, trump=z
       priority 3
-  3y  "Six or more {y}: game forcing"
+  3y  "six or more {y}, game forcing"
       shows y>=6, points>=t_band_9_total_points_min
       sets  forcing=game
       priority 2
-  3N  "Game: no fit, {t_band_9_total_points_min}+"
+  3N  "game, no fit, {t_band_9_total_points_min}+"
       shows points>=t_band_9_total_points_min, z<=3
       priority 1
 
 when asked ingberman
-  3C  "Forced: 3♣ as asked"   alert
+  3C  "forced, 3♣ as asked"   alert
       artificial
 
 # Responder signs off: pass with clubs, else three of a suit.
 after 1x (P) 1y (P) 2z (P) 2N (P) 3C (P) when answered ingberman
-  3z  "Weak, four or more {z}: invitational"   shows z>=4   sets trump=z, ask=invite(z)
+  3z  "weak, four or more {z}, invitational"   shows z>=4   sets trump=z, ask=invite(z)
       priority 3
-  3y  "Weak, six or more {y}: to play"         shows y>=6   sets ask=signoff
+  3y  "weak, six or more {y}, to play"         shows y>=6   sets ask=signoff
       priority 2
-  P   "Weak: to play in clubs"                 shows C>=2
+  P   "weak, to play in clubs"                 shows C>=2
       when  x is C
       priority 1
-  3x  "Weak: to play in {x}"                   shows x>=2   sets ask=signoff
+  3x  "weak, to play in {x}"                   shows x>=2   sets ask=signoff
       when  x is not C
       priority 1
-  P   "Weak: to play in clubs"                 shows C>=5
+  P   "weak, to play in clubs"                 shows C>=5
       when  x is not C
       priority 2
 
@@ -81,18 +81,18 @@ after 1x (P) 1y (P) 2z (P) 2y (P) when asked ing_suit
   2N  "No fit for {y}"       shows y<=2
       priority -1
 after 1x (P) 1y (P) 2z (P) 2y (P) 2N (P) when answered ing_suit
-  P   "Weak: no game"                      shows points<=8
+  P   "weak, no game"                      shows points<=8
       priority -5
-  3y  "Six or more {y}: to play"           shows y>=6, points<=8   sets ask=signoff
-  3N  "Game: {t_band_9_total_points_min}+"                           shows points>=t_band_9_total_points_min
+  3y  "six or more {y}, to play"           shows y>=6, points<=8   sets ask=signoff
+  3N  "game, {t_band_9_total_points_min}+"                           shows points>=t_band_9_total_points_min
 after 1x (P) 1y (P) 2z (P) 2y (P) 3y (P) when answered ing_suit
-  P   "Weak: no game"                      shows points<=7
+  P   "weak, no game"                      shows points<=7
       priority -5
   4y  "Game"                               shows points>=t_band_total_points_min
       when  y is H | y is S
   3N  "Game"                               shows points>=t_band_total_points_min
       when  y is C | y is D
 after 1x (P) 1y (P) 2z (P) 2y (P) 3x (P) | 1x (P) 1y (P) 2z (P) 2y (P) 3z (P) when answered ing_suit
-  P   "Weak: no game"                      shows points<=7
+  P   "weak, no game"                      shows points<=7
       priority -5
   3N  "Game"                               shows points>=t_band_total_points_min

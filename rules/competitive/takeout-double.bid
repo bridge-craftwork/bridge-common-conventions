@@ -149,24 +149,24 @@ after (1x) X (P)
 # and no four-card unbid major bids 3NT; with no four-card suit to name,
 # the cheapest three-card suit.
 after (1x) X (P)
-  3N  "Game: 12+, a stopper in {x}"  shows hcp>=12, stop(x), (H<=3 | x is H), (S<=3 | x is S)
+  3N  "game, 12+, a stopper in {x}"  shows hcp>=12, stop(x), (H<=3 | x is H), (S<=3 | x is S)
       priority 2
-  1D  "0-{t_suit_show_hcp_max}, no four-card suit to show: three diamonds"  shows D>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
+  1D  "0-{t_suit_show_hcp_max}, no four-card suit to show, three diamonds"  shows D>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
       when  x is C
       priority -2
-  1H  "0-{t_suit_show_hcp_max}, no four-card suit to show: three hearts"   shows H>=3, S<=3, hcp<=t_suit_show_hcp_max
+  1H  "0-{t_suit_show_hcp_max}, no four-card suit to show, three hearts"   shows H>=3, S<=3, hcp<=t_suit_show_hcp_max
       when  x is not H, x is not S
       priority -3
-  2C  "0-{t_suit_show_hcp_max}, no four-card suit to show: three clubs"    shows C>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
+  2C  "0-{t_suit_show_hcp_max}, no four-card suit to show, three clubs"    shows C>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
       when  x is not C
       priority -2
-  2D  "0-{t_suit_show_hcp_max}, no four-card suit to show: three diamonds" shows D>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
+  2D  "0-{t_suit_show_hcp_max}, no four-card suit to show, three diamonds" shows D>=3, H<=3, S<=3, hcp<=t_suit_show_hcp_max
       when  x is not D, x is not C
       priority -3
 
 # The cue bid is the only game force: 12+ with no clear suit to jump in.
 after (1x) X (P)
-  2{x} "Cue bid: {t_cue_bid_asks_points_min}+ total points, asks for a description"
+  2{x} "cue bid, {t_cue_bid_asks_points_min}+ total points, asks for a description"
       alert  artificial
       shows  hcp+length_points>=t_cue_bid_asks_points_min
       sets   forcing=game
@@ -186,11 +186,11 @@ after (1x) X (P) 1y (P)
   P   "Minimum takeout double"
       shows hcp<=oc_max
       priority -5
-  2{y} "Raise: four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
+  2{y} "raise, four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
       shows y>=4, hcp+length_points=t_forced_raise_points_min..t_forced_jump_raise_points_min-1
-  3{y} "Jump raise: four-card support, {t_forced_jump_raise_points_min}-{t_support_points_max} total points"
+  3{y} "jump raise, four-card support, {t_forced_jump_raise_points_min}-{t_support_points_max} total points"
       shows y>=4, hcp+length_points=t_forced_jump_raise_points_min..t_support_points_max
-  4{y} "Game: four-card support for partner's major, above {t_support_points_max} total points"
+  4{y} "game, four-card support for partner's major, above {t_support_points_max} total points"
       shows y>=4, hcp+length_points>=t_support_points_max+1
       when  y is H | y is S
   1N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"
@@ -221,31 +221,31 @@ after (1x) X (P) 2y (P)
   # Opposite the jump advance (9-11), a six-card major and 18+ total
   # points is game (Brill gaps F4, 2026-11-20 MP-strong b5: 1♣ X P 2♦ P
   # with nine hearts and 17 bid 2♥; field 4♥).
-  4H  "Game: six or more hearts opposite the jump advance"
+  4H  "game, six or more hearts opposite the jump advance"
       converts X
       shows H>=6, strength(hcp+length_points, hcp, adv_min)>=game
       when  partner.jumped, x is not H, y is not H
       priority 1
-  4S  "Game: six or more spades opposite the jump advance"
+  4S  "game, six or more spades opposite the jump advance"
       converts X
       shows S>=6, strength(hcp+length_points, hcp, adv_min)>=game
       when  partner.jumped, x is not S, y is not S
       priority 1
-  3{y} "Strong raise: four-card support, {t_spade_suit_points_min}+"
+  3{y} "strong raise, four-card support, {t_spade_suit_points_min}+"
       shows y>=4, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
       when  partner.jumped
-  3{y} "Strong raise: three-card support, {t_strong_raise_support_hcp_min}+"
+  3{y} "strong raise, three-card support, {t_strong_raise_support_hcp_min}+"
       shows y=3, hcp>=t_strong_raise_support_hcp_min
   # The forced two-level advance (0-8) is raised as the one-level one
   # (Rick, 2026-12-08): 16-18 one level up, 19+ a jump to game in a
   # major.
-  3{y} "Raise: four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
+  3{y} "raise, four-card support, {t_forced_raise_points_min}+ total points, below the jump raise"
       shows y>=4, hcp+length_points=t_forced_raise_points_min..t_forced_jump_raise_points_min-1
       when  !partner.jumped
-  3{y} "Raise: four-card support for partner's minor, {t_forced_jump_raise_points_min}+ total points"
+  3{y} "raise, four-card support for partner's minor, {t_forced_jump_raise_points_min}+ total points"
       shows y>=4, hcp+length_points>=t_forced_jump_raise_points_min
       when  !partner.jumped, y is C | y is D
-  4{y} "Jump raise to game: four-card support, {t_forced_jump_raise_points_min}+ total points"
+  4{y} "jump raise to game, four-card support, {t_forced_jump_raise_points_min}+ total points"
       shows y>=4, hcp+length_points>=t_forced_jump_raise_points_min
       when  !partner.jumped, y is H | y is S
   cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit"
@@ -296,7 +296,7 @@ after (1x) X (2x) P (P)
       shows C>=5, D<C, S<=3 | x is S, H<=3 | x is H, hcp>=t_band_17_hcp_min | (C>=6, hcp>=t_band_16_hcp_min)
       converts X
       when  x is not C
-  X   "Takeout again: short in {x}"                 shows x<=1, hcp>=t_takeout_again_short_hcp_min
+  X   "Takeout: again, short in {x}"                 shows x<=1, hcp>=t_takeout_again_short_hcp_min
   P   "No further bid"                                priority -5
 
 # Advancer after the second double: it is still for takeout. Bid the
@@ -313,7 +313,7 @@ after (1x) X (2x) P (P) X (P)
   cheapest(C) "Takeout: my longest, clubs"          shows C>=3
       when  x is not C
       priority -1
-  P   "Penalty: five of their suit"                 shows x>=5, hcp>=5
+  P   "penalty, five of their suit"                 shows x>=5, hcp>=5
       priority 2
 
 # The doubler when they jump-raise over the double and partner passes,
@@ -341,7 +341,7 @@ after (1x) X (3x) P (P)
       converts X
       shows C>=6, D<C, S<=3 | x is S, H<=3 | x is H, hcp+length_points>=t_re_entry_points_min
       when  x is not C
-  X   "Takeout again: {t_re_entry_points_min}+ total points, extra values"
+  X   "Takeout: again, {t_re_entry_points_min}+ total points, extra values"
       shows x<=3, hcp+length_points>=t_re_entry_points_min
       priority -1
   P   "No further bid"                                priority -5
@@ -350,9 +350,9 @@ after (1x) X (3x) P (P)
 # their suit; 3NT with it stopped and some values; else the longest
 # unbid suit, a major first.
 after (1x) X (3x) P (P) X (P)
-  P   "Penalty: length in their suit"               shows x>=4 | (x>=3, hcp>=5)
+  P   "penalty, length in their suit"               shows x>=4 | (x>=3, hcp>=5)
       priority 2
-  3N  "To play: a stopper in {x}, 6+"               shows stop(x), hcp>=6, x<=3
+  3N  "to play, a stopper in {x}, 6+"               shows stop(x), hcp>=6, x<=3
       when  cheapest_rank(N)<=19
       priority 1
   cheapest(S) "Takeout: four or more spades"        shows S>=4, S>=H
@@ -425,7 +425,7 @@ after (1x) X (1y) P (*) | (1x) X (2y) P (*) when y is not x, !rho.last=P
 # its suit; a cue would need answers we have not written.
 define unbid_four(x, y) = S>=4 | x is S | y is S, H>=4 | x is H | y is H, D>=4 | x is D | y is D, C>=4 | x is C | y is C
 after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
-  X   "Takeout again: four or more in both unbid suits, {t_takeout_again_both_17_points_min}+ total points"
+  X   "Takeout: again, four or more in both unbid suits, {t_takeout_again_both_17_points_min}+ total points"
       shows unbid_four(x, y), y<=3
       shows hcp+length_points>=t_takeout_again_both_17_points_min | (hcp+length_points>=t_takeout_again_both_points_min, y<=1)
       priority 1
@@ -450,7 +450,7 @@ after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
       shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(y)
       priority 2                       # balanced with their suit stopped: notrump, not the double
-  P   "No extras: 17 or less"
+  P   "no extras, 17 or less"
       shows hcp+length_points<=17
       priority -5
 
@@ -458,7 +458,7 @@ after (1x) X (1y) P (P) | (1x) X (2y) P (P) when y is not x
 # level opposite a partner who may hold nothing: two points more (the
 # random-deal check, 2026-11-27: at 17/18 the three-level actions lost).
 after (1x) X (3y) P (P) when y is not x
-  X   "Takeout again: four or more in both unbid suits, {t_takeout_again_both_19_points_min}+ total points"
+  X   "Takeout: again, four or more in both unbid suits, {t_takeout_again_both_19_points_min}+ total points"
       shows unbid_four(x, y), y<=3
       shows hcp+length_points>=t_takeout_again_both_19_points_min | (hcp+length_points>=t_takeout_again_both_17_points_min, y<=1)
       priority 1
@@ -483,7 +483,7 @@ after (1x) X (3y) P (P) when y is not x
       shows balanced, hcp>nt_max, hcp<=nt_max+3
       when  stop(y)
       priority 2                       # balanced with their suit stopped: notrump, not the double
-  P   "No extras: 19 or less"
+  P   "no extras, 19 or less"
       shows hcp+length_points<=19
       priority -5
 
@@ -493,7 +493,7 @@ after (1x) X (3y) P (P) when y is not x
 # values he could not show), and passes only with five or more of
 # responder's suit.
 after (1x) X (1y) P (P) X (P) | (1x) X (2y) P (P) X (P) | (1x) X (3y) P (P) X (P) when y is not x
-  P   "Penalty: five or more of their {y}"
+  P   "penalty, five or more of their {y}"
       shows y>=5, hcp>=5
       priority 3
   jump(S) "Takeout: four or more spades, {t_takeout_points_min}+ total points"
@@ -533,7 +533,7 @@ after (1x) X (P) 2x (*) when !rho.last=P
   X   "Power double: 17+ HCP"
       shows hcp>=oc_max+1
       priority 1
-  P   "No extras: {oc_max} or less"                   shows hcp<=oc_max
+  P   "no extras, {oc_max} or less"                   shows hcp<=oc_max
       priority -5
   # Below the pass: where the game force rules the pass out, the
   # minimum describes itself; a pass (BBA's forcing pass) denies only
@@ -559,22 +559,22 @@ after (1x) X (P) 2x (*) when !rho.last=P
 # his own suit freely. Over a one-level bid a four-card major is enough;
 # higher up he needs five cards and more values.
 after (1x) X (1y) | (1x) P (P) X (1y)
-  1S  "Free bid: {t_free_bid_points_min}+ total points, four or more spades"
+  1S  "free bid, {t_free_bid_points_min}+ total points, four or more spades"
       shows S>=4, hcp+length_points>=t_free_bid_points_min
       when  x is not S, y is not S
-  cheapest(H) "Free bid: {t_free_bid_points_min}+ total points, five or more hearts"
+  cheapest(H) "free bid, {t_free_bid_points_min}+ total points, five or more hearts"
       shows H>=5, hcp+length_points>=t_free_bid_points_min
       when  x is not H, y is not H
-  cheapest(D) "Free bid: {t_free_bid_points_min}+ total points, five or more diamonds"
+  cheapest(D) "free bid, {t_free_bid_points_min}+ total points, five or more diamonds"
       shows D>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min
       when  x is not D, y is not D
-  cheapest(C) "Free bid: {t_free_bid_points_min}+ total points, five or more clubs"
+  cheapest(C) "free bid, {t_free_bid_points_min}+ total points, five or more clubs"
       shows C>=5, S<=3, H<=4, hcp+length_points>=t_free_bid_points_min
       when  x is not C, y is not C
   1N  "{t_free_bid_8_points_min}-11 total points, balanced, a stopper in both their suits"
       shows balanced, hcp+length_points>=t_free_bid_8_points_min, hcp+length_points<=t_cue_bid_asks_points_min-1
       when  stop(x), stop(y)
-  2{x} "Cue bid: {t_cue_bid_asks_points_min}+ total points"
+  2{x} "cue bid, {t_cue_bid_asks_points_min}+ total points"
       alert  artificial
       shows  hcp+length_points>=t_cue_bid_asks_points_min
       sets   forcing=game
@@ -582,16 +582,16 @@ after (1x) X (1y) | (1x) P (P) X (1y)
   P   "No free bid"  priority -10
 
 after (1x) X (2y) | (1x) P (P) X (2y)
-  cheapest(S) "Free bid: {t_free_bid_8_points_min}+ total points, five or more spades"
+  cheapest(S) "free bid, {t_free_bid_8_points_min}+ total points, five or more spades"
       shows S>=5, hcp+length_points>=t_free_bid_8_points_min
       when  x is not S, y is not S
-  cheapest(H) "Free bid: {t_free_bid_8_points_min}+ total points, five or more hearts"
+  cheapest(H) "free bid, {t_free_bid_8_points_min}+ total points, five or more hearts"
       shows H>=5, S<=4, hcp+length_points>=t_free_bid_8_points_min
       when  x is not H, y is not H
-  cheapest(D) "Free bid: {t_free_bid_8_points_min}+ total points, five or more diamonds"
+  cheapest(D) "free bid, {t_free_bid_8_points_min}+ total points, five or more diamonds"
       shows D>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min
       when  x is not D, y is not D
-  cheapest(C) "Free bid: {t_free_bid_8_points_min}+ total points, five or more clubs"
+  cheapest(C) "free bid, {t_free_bid_8_points_min}+ total points, five or more clubs"
       shows C>=5, S<=4, H<=4, hcp+length_points>=t_free_bid_8_points_min
       when  x is not C, y is not C
   2N  "{t_stopper_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {x}"
@@ -618,16 +618,16 @@ after (1x) X (2y) | (1x) P (P) X (2y)
 # is lighter (balancing.bid). The majors only: a minor free bid raised
 # is a question for Rick.
 after (1x) X (1y) 1z (P) | (1x) X (1y) 2z (P) when !partner.jumped, z is not x, z is not y
-  cheapest(z) "Raise: four or more {z}, {t_free_raise_points_min}-{t_free_raise_points_max} total points, invitational"
+  cheapest(z) "raise, four or more {z}, {t_free_raise_points_min}-{t_free_raise_points_max} total points, invitational"
       shows z>=4, tp(z)=t_free_raise_points_min..t_free_raise_points_max
       when  z is H | z is S
 after (1x) X (1y) 1z (P) | (1x) X (1y) 2z (P) | (1x) X (2y) 2z (P) | (1x) X (2y) 3z (P) when !partner.jumped, z is not x, z is not y
-  4{z} "Game: four or more {z}, above {t_free_raise_points_max} total points, or the Law's compete"
+  4{z} "game, four or more {z}, above {t_free_raise_points_max} total points, or the Law's compete"
       shows (z>=4, tp(z)>=t_free_raise_points_max+1) | lott_four(z)
       when  z is H | z is S
       when  cheapest_rank(z) <= 19
   # 1S X 2S 3H: the raise is the game.
-  4{z} "Game: four or more {z}, {t_free_raise_points_min}+ total points, or the Law's compete"
+  4{z} "game, four or more {z}, {t_free_raise_points_min}+ total points, or the Law's compete"
       shows (z>=4, tp(z)>=t_free_raise_points_min) | lott_four(z)
       when  z is H | z is S
       when  cheapest_rank(z) >= 20
@@ -635,9 +635,9 @@ after (1x) X (1y) 1z (P) | (1x) X (1y) 2z (P) | (1x) X (2y) 2z (P) | (1x) X (2y)
 # Advancer over the doubler's invitational raise: the top of the free
 # bid accepts, the rest passes.
 after (1x) X (1y) 1z (P) 2z (P) | (1x) X (1y) 2z (P) 3z (P) when z is H | z is S, z is not x, z is not y
-  4{z} "Accepts: the top of the free bid, {t_free_raise_accept_points_min}+ total points"
+  4{z} "accepts, the top of the free bid, {t_free_raise_accept_points_min}+ total points"
       shows hcp+length_points>=t_free_raise_accept_points_min
-  P   "Declines: the bottom of the free bid"
+  P   "declines, the bottom of the free bid"
       shows hcp+length_points<=t_free_raise_accept_points_min-1
       priority -5
 
@@ -659,19 +659,19 @@ after (1x) X (XX) | (1x) P (P) X (XX)
 # doubler runs to his cheapest four-card suit and advancer corrects;
 # leaving it in needs four of their suit.
 after (1x) X (XX) P (P)
-  cheapest(C) "Rescue: four or more clubs, the cheapest"     shows C>=4
+  cheapest(C) "rescue, four or more clubs, the cheapest"     shows C>=4
       when  x is not C
       priority 1
-  cheapest(D) "Rescue: four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C
+  cheapest(D) "rescue, four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C
       when  x is not D
       priority 1
-  cheapest(H) "Rescue: four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C, D<=3 | x is D
+  cheapest(H) "rescue, four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C, D<=3 | x is D
       when  x is not H
       priority 1
-  cheapest(S) "Rescue: four or more spades"                  shows S>=4, C<=3 | x is C, D<=3 | x is D, H<=3 | x is H
+  cheapest(S) "rescue, four or more spades"                  shows S>=4, C<=3 | x is C, D<=3 | x is D, H<=3 | x is H
       when  x is not S
       priority 1
-  P   "Leaves it in: four or more of their suit"             shows x>=4
+  P   "leaves it in, four or more of their suit"             shows x>=4
       priority 2
 
 # After their two suits and our takeout double, a redouble (a support
@@ -698,19 +698,19 @@ after (1x) P (1y) X (XX) when y is not x
   P   "No four-card suit to name"  priority -10
 
 after (1x) P (1y) X (XX) P (P) when y is not x
-  cheapest(C) "Rescue: four or more clubs, the cheapest"     shows C>=4
+  cheapest(C) "rescue, four or more clubs, the cheapest"     shows C>=4
       when  x is not C, y is not C
       priority 1
-  cheapest(D) "Rescue: four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C | y is C
+  cheapest(D) "rescue, four or more diamonds, the cheapest"  shows D>=4, C<=3 | x is C | y is C
       when  x is not D, y is not D
       priority 1
-  cheapest(H) "Rescue: four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D
+  cheapest(H) "rescue, four or more hearts, the cheapest"    shows H>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D
       when  x is not H, y is not H
       priority 1
-  cheapest(S) "Rescue: four or more spades"                  shows S>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D, H<=3 | x is H | y is H
+  cheapest(S) "rescue, four or more spades"                  shows S>=4, C<=3 | x is C | y is C, D<=3 | x is D | y is D, H<=3 | x is H | y is H
       when  x is not S, y is not S
       priority 1
-  P   "Leaves it in: four or more of their suit"             shows y>=4
+  P   "leaves it in, four or more of their suit"             shows y>=4
       priority 2
 
 
@@ -724,7 +724,7 @@ after (1x) P (1y) X (XX) P (P) when y is not x
 # scenario starts here (PBS btn/Scrambling_2NT.btn: 13+, 4-4-4-1 or
 # 5-4-4-0 short in their major).
 after (1x) P (2x)
-  X   "Takeout of their raise: short in {x}, the unbid suits, {t_takeout_raise_short_hcp_min}+ HCP"
+  X   "Takeout: of their raise, short in {x}, the unbid suits, {t_takeout_raise_short_hcp_min}+ HCP"
       shows hcp>=t_takeout_raise_short_hcp_min, x<=1
       shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)
 
@@ -739,25 +739,25 @@ after (1x) P (2x)
 # 21GF set; at 16 with shortness +17 on 5 boards (brill-conv, 2026-12-02).
 # The rule is there to read partner's double as takeout, not penalty.
 after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
-  X   "Takeout of their limit raise: the other major, the minors, 13+ HCP"
+  X   "Takeout: of their limit raise, the other major, the minors, 13+ HCP"
       shows hcp>=t_takeout_limit_raise_hcp_min, x<=1, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
 
 # Advancer must bid (they have a fit; partner is short there): his
 # longest unbid suit, majors first; four of a major or 3NT with game
 # values opposite the double; a pass only with their suit stacked.
 after (1x) P (2x) X (P) | (1x) P (3x) X (P) | (1x) P (3x) P (P) X (P) when they.level <= 2 | x is H | x is S
-  4S  "Game: four or more spades, 11+"
+  4S  "game, four or more spades, 11+"
       shows S>=4, S>=H | x is H, hcp+length_points>=11
       when  x is not S
       priority 1
-  4H  "Game: four or more hearts, 11+"
+  4H  "game, four or more hearts, 11+"
       shows H>=4, H>S | x is S, hcp+length_points>=11
       when  x is not H
       priority 1
-  3N  "Game: 11+ with {x} stopped"
+  3N  "game, 11+ with {x} stopped"
       shows hcp>=11, stop(x), S<=3 | x is S, H<=3 | x is H
       priority 1
-  P   "Penalty: five or more {x} with two top honours"
+  P   "penalty, five or more {x} with two top honours"
       shows x>=5, quality(x)>=good
       priority 1
   cheapest(S) "Four or more spades"     shows S>=4, S>=H | x is H
@@ -769,11 +769,11 @@ after (1x) P (2x) X (P) | (1x) P (3x) X (P) | (1x) P (3x) P (P) X (P) when they.
   cheapest(C) "Four or more clubs"      shows C>=4, C>=D, S<=3 | x is S, H<=3 | x is H
       when  x is not C
   # No four-card suit: the longest unbid suit, cheapest first.
-  cheapest(C) "No four-card suit: clubs"    when x is not C, C>=D | x is D
+  cheapest(C) "no four-card suit, clubs"    when x is not C, C>=D | x is D
       priority -5
-  cheapest(D) "No four-card suit: diamonds" when x is not D, D>C | x is C
+  cheapest(D) "no four-card suit, diamonds" when x is not D, D>C | x is C
       priority -5
-  cheapest(H) "No four-card suit: hearts"   when x is not H
+  cheapest(H) "no four-card suit, hearts"   when x is not H
       priority -6
-  cheapest(S) "No four-card suit: spades"   when x is not S
+  cheapest(S) "no four-card suit, spades"   when x is not S
       priority -7

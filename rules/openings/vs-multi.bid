@@ -35,47 +35,47 @@ after (2D) when maybe rho.H>=6, maybe rho.S>=6, maybe rho.D<=3
   X   "{t_natural_good_overcall_hcp_min}-15 balanced, or {t_shape_hcp_min}+ any shape"
       shows (balanced, hcp=t_natural_good_overcall_hcp_min..t_shape_hcp_min-1) | hcp>=t_shape_hcp_min
       priority 2
-  2H  "Natural: five or more hearts, not forcing"   shows H>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  2H  "natural, five or more hearts, not forcing"   shows H>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  2S  "Natural: five or more spades, not forcing"   shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  2S  "natural, five or more spades, not forcing"   shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
   2N  "{t_shape_hcp_min}-{t_band_hcp_max} balanced"                              shows balanced, hcp=t_shape_hcp_min..t_band_hcp_max
       priority 3
-  3C  "Natural: six or more clubs"                  shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3C  "natural, six or more clubs"                  shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  3D  "Natural: six or more diamonds"               shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3D  "natural, six or more diamonds"               shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  3H  "Natural: six or more hearts, a good overcall"   shows H>=6, hcp=t_natural_good_overcall_hcp_min..t_natural_good_overcall_hcp_max
+  3H  "natural, six or more hearts, a good overcall"   shows H>=6, hcp=t_natural_good_overcall_hcp_min..t_natural_good_overcall_hcp_max
       priority 3
-  3S  "Natural: six or more spades, a good overcall"   shows S>=6, hcp=t_natural_good_overcall_hcp_min..t_natural_good_overcall_hcp_max
+  3S  "natural, six or more spades, a good overcall"   shows S>=6, hcp=t_natural_good_overcall_hcp_min..t_natural_good_overcall_hcp_max
       priority 3
   P   "No overcall"
       priority 1
 
 # ── Fourth seat, after their pass-or-correct response ────────────────
 after (2D) P (2H) when maybe lho.H>=6, maybe lho.S>=6, maybe lho.D<=3
-  X   "Takeout of hearts: {t_natural_good_overcall_hcp_min}+"                       shows H<=2, S>=3, hcp>=t_natural_good_overcall_hcp_min
+  X   "Takeout: of hearts, {t_natural_good_overcall_hcp_min}+"                       shows H<=2, S>=3, hcp>=t_natural_good_overcall_hcp_min
       priority 2
-  2S  "Natural: five or more spades"                 shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  2S  "natural, five or more spades"                 shows S>=5, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
   2N  "{t_band_hcp_min}-{t_band_hcp_max} balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
       priority 3
-  3C  "Natural: six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3C  "natural, six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  3D  "Natural: six or more diamonds"                shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3D  "natural, six or more diamonds"                shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
   P   "No overcall"
       priority 1
 after (2D) P (2S) when maybe lho.H>=6, maybe lho.S>=6, maybe lho.D<=3
-  X   "Takeout of spades: {t_natural_good_overcall_hcp_min}+"                       shows S<=2, H>=3, hcp>=t_natural_good_overcall_hcp_min
+  X   "Takeout: of spades, {t_natural_good_overcall_hcp_min}+"                       shows S<=2, H>=3, hcp>=t_natural_good_overcall_hcp_min
       priority 2
   2N  "{t_band_hcp_min}-{t_band_hcp_max} balanced"                               shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
       priority 3
-  3C  "Natural: six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3C  "natural, six or more clubs"                   shows C>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  3D  "Natural: six or more diamonds"                shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
+  3D  "natural, six or more diamonds"                shows D>=6, hcp=t_natural_hcp_min..t_shape_hcp_min-1
       priority 2
-  3H  "Natural: five or more hearts"                 shows H>=5, hcp=t_natural_11_hcp_min..t_shape_hcp_min-1
+  3H  "natural, five or more hearts"                 shows H>=5, hcp=t_natural_11_hcp_min..t_shape_hcp_min-1
       priority 2
   P   "No overcall"
       priority 1

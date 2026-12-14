@@ -61,5 +61,5 @@ after (1x) 1y (1z) X (P) | (1x) 1y (2z) X (P) | (1x) 2y (2z) X (P) | (1x) 2y (3z
   cheapest(S) "Three or more spades"     shows S>=3                          when partner.S>=5   priority 2
   cheapest(y) "Six or more {y}"          shows y>=6                                              priority 1
   cheapest(N) "{z} stopped, no fit"      shows stop(z), hcp+length_points<=t_fit_points_min-1
-  cheapest(y) "Back to {y}: no fit"
+  cheapest(y) "back to {y}, no fit"
       priority -2

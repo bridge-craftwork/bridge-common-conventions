@@ -26,7 +26,7 @@ module two-nt-minors "Minor-suit transfers and Minor Suit Stayman over 2NT"
 
 # ── Minor-suit transfer: 3♠ relays to 4♣ ────────────────────────────
 after nt2 when mst, !mss
-  3S  "Relay to 4♣: six or more of a minor, weak"  alert
+  3S  "relay to 4♣, six or more of a minor, weak"  alert
       shows C>=6 | D>=6, H<=3, S<=3, strength(hcp, hcp, top)<=invite
       when  !(we.forcing = game)
       sets  forcing=round, ask=minor_relay
@@ -36,11 +36,11 @@ after nt2 3S (P) when mst, !mss
   4C  "Completes the relay"  alert
       artificial
 after nt2 3S (P) 4C (P) when mst, !mss
-  P   "To play: clubs"                     shows C>=6, strength(hcp, hcp, top)<=invite
-  4D  "To play: diamonds"                  shows D>=6, D>C, strength(hcp, hcp, top)<=invite
-  5C  "Game: clubs"                        shows C>=6, C>=D, strength(hcp, hcp, top)>=game
+  P   "to play, clubs"                     shows C>=6, strength(hcp, hcp, top)<=invite
+  4D  "to play, diamonds"                  shows D>=6, D>C, strength(hcp, hcp, top)<=invite
+  5C  "game, clubs"                        shows C>=6, C>=D, strength(hcp, hcp, top)>=game
       priority -1
-  5D  "Game: diamonds"                     shows D>=6, D>C, strength(hcp, hcp, top)>=game
+  5D  "game, diamonds"                     shows D>=6, D>C, strength(hcp, hcp, top)>=game
       priority -1
 after nt2 3S (P) 4C (P) 4D (P) when mst, !mss
   P   "Partner's diamonds, to play"
@@ -82,10 +82,10 @@ after nt2 3S (P) 3N (P) when mss
       sets  ask=gerber
       artificial
       priority 1
-  6N  "No fit: slam values"                shows points>=32-partner.hcp.min
+  6N  "no fit, slam values"                shows points>=32-partner.hcp.min
   6C  "Slam in my long clubs"              shows C>=6, points>=32-partner.hcp.min
   6D  "Slam in my long diamonds"           shows D>=6, points>=32-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"    shows strength=slam_invite, points<=31-partner.hcp.min
+  4N  "no fit, quantitative, invites 6NT"    shows strength=slam_invite, points<=31-partner.hcp.min
       sets  ask=quant
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
       priority -5

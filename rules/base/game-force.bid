@@ -54,17 +54,17 @@ when we.gf, !game_reached, !they.bid
       priority -71
   5D  "Game in the diamond fit"            shows we.fit(D).min >= 8, we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -71
-  4S  "Game: five or more spades"          shows S>=5
+  4S  "game, five or more spades"          shows S>=5
       priority -72
-  4H  "Game: five or more hearts"          shows H>=5
+  4H  "game, five or more hearts"          shows H>=5
       priority -72
-  5C  "Game: five or more clubs"           shows C>=5
+  5C  "game, five or more clubs"           shows C>=5
       priority -73
-  5D  "Game: five or more diamonds"        shows D>=5
+  5D  "game, five or more diamonds"        shows D>=5
       priority -73
-  4S  "Game: four spades"                  shows S>=4
+  4S  "game, four spades"                  shows S>=4
       priority -74
-  4H  "Game: four hearts"                  shows H>=4
+  4H  "game, four hearts"                  shows H>=4
       priority -74
   3N  "Game"                               priority -75
   4H  "Game"                               priority -76

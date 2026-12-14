@@ -35,7 +35,7 @@ module nt-interference "Our 1NT when RHO acts"
 # Everything else with values redoubles: partner has 15-17 and they have
 # opened their mouth on the rest, so the hand is ours.
 after 1N (X) when vs_double
-  XX  "Values: {t_values_suit_show_hcp_min}+ HCP, no suit to show"
+  XX  "values, {t_values_suit_show_hcp_min}+ HCP, no suit to show"
       shows hcp>=t_values_suit_show_hcp_min
       priority -1
   P   "Not enough to act over the double"
@@ -51,13 +51,13 @@ after 1N (X) when vs_double
 # redouble here for the same reason — BBA redoubles only about one hand
 # in twenty-five, and no condition we can write picks those out.
 after 1N (X) when !vs_double
-  2H  "Weak: five or more hearts, running from the double"
+  2H  "weak, five or more hearts, running from the double"
       shows H>=5, H>=S, hcp<=t_negative_double_hcp_min-1
-  2S  "Weak: five or more spades, running from the double"
+  2S  "weak, five or more spades, running from the double"
       shows S>=5, hcp<=t_negative_double_hcp_min-1
-  2C  "Weak: six or more clubs, running from the double"
+  2C  "weak, six or more clubs, running from the double"
       shows C>=t_weak_running_double_length_min, H<=4, S<=4, hcp<=t_negative_double_hcp_min-1
-  2D  "Weak: six or more diamonds, running from the double"
+  2D  "weak, six or more diamonds, running from the double"
       shows D>=t_weak_running_double_length_min, H<=4, S<=4, hcp<=t_negative_double_hcp_min-1
   P   "Sitting for the double"
       priority -10
@@ -66,7 +66,7 @@ after 1N (X) when !vs_double
 # where we play (2026-09-28: 179 no-rule boards once the opponents'
 # Cappelletti doubled for penalties).
 after 1N (X) 2y (P) when !vs_double, y is not N
-  P   "Partner's escape: to play"
+  P   "partner's escape, to play"
 
 after 1N (X) XX (P)
   P   "Playing 1NT redoubled"
@@ -75,7 +75,7 @@ define after_redouble_double_min = 9    # responder's penalty double after our r
 # Our redouble, and they run: opener passes, leaving it to responder,
 # who doubles for penalties with four of their suit or 9+ HCP.
 after 1N (X) XX (*) when !rho.last=P
-  P   "Partner redoubled: his decision"
+  P   "partner redoubled, his decision"
 after 1N (X) XX (2y) P (P)
   X   "Penalty"                                  shows y>=4 | hcp>=after_redouble_double_min
   P   "No further bid"                             priority -5
@@ -113,28 +113,28 @@ after 1N (2y) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
       shows  hcp>=t_negative_double_hcp_min, S=4
       when   y is H
       priority 1
-  2H  "Natural, to play: five or more hearts"   shows H>=5, hcp>=4, points<=9
+  2H  "natural, to play, five or more hearts"   shows H>=5, hcp>=4, points<=9
       when  y is D
-  2S  "Natural, to play: five or more spades"   shows S>=5, hcp>=4, points<=9
+  2S  "natural, to play, five or more spades"   shows S>=5, hcp>=4, points<=9
       when  y is D | y is H
-  cheapest(C) "Natural, forcing to game: five or more clubs"      shows C>=5, points>=t_natural_total_points_min
+  cheapest(C) "natural, forcing to game, five or more clubs"      shows C>=5, points>=t_natural_total_points_min
       sets  forcing=game
-  cheapest(D) "Natural, forcing to game: five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
+  cheapest(D) "natural, forcing to game, five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
       when  y is not D
       sets  forcing=game
-  3H  "Natural, forcing to game: five or more hearts"   shows H>=5, points>=t_natural_total_points_min
+  3H  "natural, forcing to game, five or more hearts"   shows H>=5, points>=t_natural_total_points_min
       when  y is S
       sets  forcing=game
-  4H  "Game: six or more hearts"   shows H>=6, strength(hcp, hcp)>=game
+  4H  "game, six or more hearts"   shows H>=6, strength(hcp, hcp)>=game
       when  y is not H, !texas_1nt
       priority 1
-  4S  "Game: six or more spades"   shows S>=6, strength(hcp, hcp)>=game
+  4S  "game, six or more spades"   shows S>=6, strength(hcp, hcp)>=game
       when  y is not S, !texas_1nt
       priority 1
-  2N  "Invitational: {t_values_hcp_min}-9 HCP, a stopper in {y}"   shows hcp=t_values_hcp_min..t_stayman_cue_bid_hcp_min-1, stop(y)
+  2N  "invitational, {t_values_hcp_min}-9 HCP, a stopper in {y}"   shows hcp=t_values_hcp_min..t_stayman_cue_bid_hcp_min-1, stop(y)
       when  !leb, !rub                  # 2NT is a relay or a transfer
       sets  ask=nt_invite
-  3N  "Game: 10+ HCP"                           shows strength(hcp, hcp)>=game
+  3N  "game, 10+ HCP"                           shows strength(hcp, hcp)>=game
       when  !leb
   P   "No bid over their overcall"
       priority -10
@@ -147,11 +147,11 @@ after 1N (2y) X (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=
   cheapest(S) "Four spades for partner's double"   shows S>=4   when y is not S
   2N  "No four-card major, a stopper in {y}"       shows stop(y)
       priority -1
-  P   "Four of their suit: defends"                shows y>=4
+  P   "four of their suit, defends"                shows y>=4
       priority -2
-  cheapest(C) "No major, no stopper: four clubs"   shows C>=4
+  cheapest(C) "no major, no stopper, four clubs"   shows C>=4
       priority -3
-  cheapest(D) "No major, no stopper: four diamonds"   shows D>=4
+  cheapest(D) "no major, no stopper, four diamonds"   shows D>=4
       when  y is not D
       priority -3
   cheapest(N) "No four-card major"
@@ -160,32 +160,32 @@ after 1N (2y) X (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=
 # Responder after opener's answer: game with 10+, an invitation in the
 # major with 8-9, else pass.
 after 1N (2y) X (P) 2M (P) | 1N (2y) X (P) 3M (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
-  4M  "Game in the fit: 10+"          shows M>=4, strength(points, hcp)>=game
-  3M  "Invitational in the fit: {t_invitational_fit_total_points_min}-{t_invitational_fit_total_points_max}"  shows M>=4, points=t_invitational_fit_total_points_min..t_invitational_fit_total_points_max
+  4M  "game in the fit, 10+"          shows M>=4, strength(points, hcp)>=game
+  3M  "invitational in the fit, {t_invitational_fit_total_points_min}-{t_invitational_fit_total_points_max}"  shows M>=4, points=t_invitational_fit_total_points_min..t_invitational_fit_total_points_max
       when  partner.last=2M
-  3N  "Game, no fit: 10+"             shows M<=3, strength(points, hcp)>=game
+  3N  "game, no fit, 10+"             shows M<=3, strength(points, hcp)>=game
   P   "No game"                       shows strength(points, hcp)<=invite
       priority -5
 after 1N (2y) X (P) 2M (P) 3M (P) when y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
-  4M  "Accepts the invitation: a maximum"        shows maximum
-  P   "Declines: a minimum"                      shows minimum
+  4M  "accepts the invitation, a maximum"        shows maximum
+  P   "declines, a minimum"                      shows minimum
 after 1N (2y) X (P) 2N (P) | 1N (2y) X (P) 3C (P) | 1N (2y) X (P) 3D (P) when y is not C, rho.y>=4, (maybe rho.H<=3) | (maybe rho.S<=3)
-  3N  "Game: 10+"                     shows strength(points, hcp)>=game
+  3N  "game, 10+"                     shows strength(points, hcp)>=game
   P   "No game"                       shows strength(points, hcp)<=invite
       priority -5
 
 # Opener after responder's other calls.
 after 1N (2y) 3z (P) when y is not C, z is not y, z is not N, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
-  4{z}  "Three-card support: game in the major"   shows z>=3
+  4{z}  "three-card support, game in the major"   shows z>=3
         when  z is H | z is S
   3N    "Game in notrump"
         priority -1
 after 1N (2y) 2z (P) when y is not C, z is not N, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
   P   "Partner's suit, to play"
 after 1N (2y) 2N (P) when !leb, !rub, y is not C, lho.y>=4, (maybe lho.H<=3) | (maybe lho.S<=3)
-  3N  "Accepts: a maximum"             shows maximum
+  3N  "accepts, a maximum"             shows maximum
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows minimum
+  P   "declines, a minimum"            shows minimum
       priority 1
 
 # ── Their natural 2♣, transfers off (2026-09-30) ─────────────────────
@@ -200,45 +200,45 @@ after 1N (2y) 2N (P) when !leb, !rub, y is not C, lho.y>=4, (maybe lho.H<=3) | (
 # five-card suit at the three level forces to game, and the cue-bid is
 # Stayman forcing to game, with a four-card major or no club stopper.
 after 1N (2C) when !vs_2c, rho.C>=5
-  2S  "Natural, to play: five or more spades"     shows S>=5, S>=H, hcp>=4, points<=9
-  2H  "Natural, to play: five or more hearts"     shows H>=5, H>S, hcp>=4, points<=9
-  2D  "Natural, to play: five or more diamonds"   shows D>=5, H<=4, S<=4, hcp>=4, points<=9
-  2N  "Invitational: {t_values_hcp_min}-9 HCP, a club stopper"     shows hcp=t_values_hcp_min..t_stayman_cue_bid_hcp_min-1, stop(C), H<=4, S<=4
+  2S  "natural, to play, five or more spades"     shows S>=5, S>=H, hcp>=4, points<=9
+  2H  "natural, to play, five or more hearts"     shows H>=5, H>S, hcp>=4, points<=9
+  2D  "natural, to play, five or more diamonds"   shows D>=5, H<=4, S<=4, hcp>=4, points<=9
+  2N  "invitational, {t_values_hcp_min}-9 HCP, a club stopper"     shows hcp=t_values_hcp_min..t_stayman_cue_bid_hcp_min-1, stop(C), H<=4, S<=4
       sets  ask=nt_invite
-  3N  "Game: 10+ HCP, a club stopper"             shows hcp>=10, stop(C), H<=3, S<=3
-  3C  "Stayman cue-bid: a four-card major or no club stopper"
+  3N  "game, 10+ HCP, a club stopper"             shows hcp>=10, stop(C), H<=3, S<=3
+  3C  "Stayman: cue-bid, a four-card major or no club stopper"
       alert  artificial
       shows  hcp>=t_stayman_cue_bid_hcp_min, H<=4, S<=4, H=4 | S=4 | !stop(C)
       sets   forcing=game
       priority 1
-  3D  "Natural, forcing to game: five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
+  3D  "natural, forcing to game, five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
       sets  forcing=game
       priority 2
-  3H  "Natural, forcing to game: five or more hearts"     shows H>=5, H>S, points>=t_natural_total_points_min
+  3H  "natural, forcing to game, five or more hearts"     shows H>=5, H>S, points>=t_natural_total_points_min
       sets  forcing=game
       priority 2
-  3S  "Natural, forcing to game: five or more spades"     shows S>=5, S>=H, points>=t_natural_total_points_min
+  3S  "natural, forcing to game, five or more spades"     shows S>=5, S>=H, points>=t_natural_total_points_min
       sets  forcing=game
       priority 2
-  4H  "Game: six or more hearts"   shows H>=6, H>S, points>=9
+  4H  "game, six or more hearts"   shows H>=6, H>S, points>=9
       when  !texas_1nt
       priority 3
-  4S  "Game: six or more spades"   shows S>=6, S>=H, points>=9
+  4S  "game, six or more spades"   shows S>=6, S>=H, points>=9
       when  !texas_1nt
       priority 3
-  P   "No bid over their 2♣: weak, or length in clubs"
+  P   "no bid over their 2♣, weak, or length in clubs"
       priority -10
 
 # Opener after responder's call.
 after 1N (2C) 2z (P) when !vs_2c, lho.C>=5, z is not N
   P   "Partner's suit, to play"
 after 1N (2C) 2N (P) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows maximum
+  3N  "accepts, a maximum"             shows maximum
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows minimum
+  P   "declines, a minimum"            shows minimum
       priority 1
 after 1N (2C) 3z (P) when !vs_2c, lho.C>=5, z is not C
-  4{z}  "Three-card support: game in the major"   shows z>=3
+  4{z}  "three-card support, game in the major"   shows z>=3
         when  z is H | z is S
   3N    "Game in notrump"
         priority -1
@@ -253,10 +253,10 @@ after 1N (2C) 3C (P) 3M (P) when !vs_2c, rho.C>=5
   4M  "Game in the fit"                     shows M>=4
   3S  "Four spades, not four hearts"        shows S>=4
       when  M is H
-  3N  "No fit: game in notrump"
+  3N  "no fit, game in notrump"
       priority -1
 after 1N (2C) 3C (P) 3H (P) 3S (P) when !vs_2c, lho.C>=5
-  4S  "Four spades too: game in the fit"    shows S>=4
+  4S  "four spades too, game in the fit"    shows S>=4
   3N  "Game in notrump"                     priority -1
 after 1N (2C) 3C (P) 3D (P) when !vs_2c, rho.C>=5
   3N  "Game in notrump"
@@ -266,11 +266,11 @@ after 1N (2C) 3C (P) 3N (P) | 1N (2C) 3C (P) 3H (P) 3N (P) | 1N (2C) 3C (P) 3S (
 # They raised their clubs: compete in partner's major with four, accept
 # the invitation with a maximum, otherwise pass.
 after 1N (2C) 2M (3C) when !vs_2c, lho.C>=5
-  3M  "Four-card support: competing"   shows M>=4
+  3M  "four-card support, competing"   shows M>=4
   P   "No further bid"            priority -5
 after 1N (2C) 2N (3C) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows maximum
-  P   "Declines: a minimum"            priority -5
+  3N  "accepts, a maximum"             shows maximum
+  P   "declines, a minimum"            priority -5
 # Any other raise of their clubs over partner's two-level call, and
 # their next club bid after we compete: we have said what we have.
 after 1N (2C) 2z (3C) | 1N (2C) 2z (4C) when !vs_2c, lho.C>=5
@@ -282,10 +282,10 @@ after 1N (2C) 2M (3C) 3M (4C) when !vs_2c, rho.C>=5
 # 32 of 32 two-club openers in the vanilla corpus; none with three).
 # Responder passes for penalties with four clubs, else names a suit.
 after 1N (2C) P (P) when !vs_2c, lho.C>=5
-  X   "Reopening double: two clubs or fewer"   shows C<=2
+  X   "reopening double, two clubs or fewer"   shows C<=2
       priority 1
 after 1N (2C) P (P) X (P) when !vs_2c, rho.C>=5
-  P   "Four or more clubs: defends"             shows C>=4
+  P   "four or more clubs, defends"             shows C>=4
       priority 1
   2N  "{t_club_stopper_hcp_min}-9 HCP, a club stopper"                 shows hcp>=t_club_stopper_hcp_min, stop(C), H<=3, S<=3
   2H  "Four or more hearts"                     shows H>=4, H>=S
@@ -296,9 +296,9 @@ after 1N (2C) P (P) X (P) when !vs_2c, rho.C>=5
 after 1N (2C) P (P) X (P) 2z (P) when !vs_2c, lho.C>=5, z is not N
   P   "Partner's suit, to play"
 after 1N (2C) P (P) X (P) 2N (P) when !vs_2c, lho.C>=5
-  3N  "Accepts: a maximum"             shows maximum
+  3N  "accepts, a maximum"             shows maximum
       priority 1                       # ahead of one-nt.bid's answer to the invitation
-  P   "Declines: a minimum"            shows minimum
+  P   "declines, a minimum"            shows minimum
       priority 1
 
 # ── Their conventional overcalls (2026-09-28, vs-1nt.notes.md) ───────
@@ -315,17 +315,17 @@ after 1N (2C) P (P) X (P) 2N (P) when !vs_2c, lho.C>=5
 # - their 2♣ is left to the systems-on rules (Stayman by double), and
 #   their double to the rules at the top.
 after 1N (2y) when y is not C, rho.H>=4, rho.S>=4
-  X   "Values: {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
-  3C  "Natural, forcing to game: five or more clubs"      shows C>=5, points>=t_natural_total_points_min
+  X   "values, {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
+  3C  "natural, forcing to game, five or more clubs"      shows C>=5, points>=t_natural_total_points_min
       sets  forcing=game
-  3D  "Natural, forcing to game: five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
+  3D  "natural, forcing to game, five or more diamonds"   shows D>=5, points>=t_natural_total_points_min
       sets  forcing=game
-  3N  "Game: 10+, both majors held"                   shows strength(hcp, hcp)>=game, stop(H), stop(S)
+  3N  "game, 10+, both majors held"                   shows strength(hcp, hcp)>=game, stop(H), stop(S)
   P   "No bid over their overcall"
       priority -10
 after 1N (2y) when y is not C, (maybe rho.y<=3), (maybe rho.H<=3) | (maybe rho.S<=3)
-  X   "Values: {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
-  3N  "Game: 10+ HCP"                                shows strength(hcp, hcp)>=game
+  X   "values, {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
+  3N  "game, 10+ HCP"                                shows strength(hcp, hcp)>=game
   P   "No bid over their overcall"
       priority -10
 
@@ -342,7 +342,7 @@ when answered transfer(M), they.bid
 after 1N (2C) X (2D) when vs_2c
   2H  "4+ hearts"                                shows H>=4
   2S  "4 spades, not 4 hearts"                   shows S>=4, H<=3
-  X   "Penalty: four or more diamonds, no major"  shows D>=4, H<=3, S<=3
+  X   "penalty, four or more diamonds, no major"  shows D>=4, H<=3, S<=3
   P   "No 4-card major"                          shows H<=3, S<=3
       priority -1
 
@@ -363,33 +363,33 @@ after 1N (2y) X (P) when y is not C, (lho.H>=4, lho.S>=4) | ((maybe lho.y<=3), (
 after 1N (2y) X (*) when !rho.last=P, !rho.last=X
   P   "No further bid"                          priority -10
 after 1N (2y) X (2z) when y is not C, (lho.H>=4, lho.S>=4) | ((maybe lho.y<=3), (maybe lho.H<=3) | (maybe lho.S<=3))
-  X   "Penalty: four or more {z}"                    shows z>=4
+  X   "penalty, four or more {z}"                    shows z>=4
   P   "No further bid"                          priority -5
 after 1N (2y) X (2z) X (P) when y is not C, (rho.H>=4, rho.S>=4) | ((maybe rho.y<=3), (maybe rho.H<=3) | (maybe rho.S<=3))
-  P   "Partner doubled for penalties: defend"
+  P   "partner doubled for penalties, defend"
 after 1N (2y) X (2z) P (P) when y is not C, (rho.H>=4, rho.S>=4) | ((maybe rho.y<=3), (maybe rho.H<=3) | (maybe rho.S<=3))
-  X   "Penalty: four or more {z}"                    shows z>=4
-  3N  "Game: 10+, {z} held"                          shows strength(hcp, hcp)>=game, stop(z)
+  X   "penalty, four or more {z}"                    shows z>=4
+  3N  "game, 10+, {z} held"                          shows strength(hcp, hcp)>=game, stop(z)
   P   "No further bid"                          priority -5
 
 # ── Their 2NT: both minors (Cappelletti, Meckwell, Multi-Landy) ─────
 after 1N (2N)
-  X   "Values: {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
-  3H  "Natural, forcing to game: five or more hearts"     shows H>=5, points>=t_natural_total_points_min
+  X   "values, {t_values_hcp_min}+ HCP"                shows hcp>=t_values_hcp_min
+  3H  "natural, forcing to game, five or more hearts"     shows H>=5, points>=t_natural_total_points_min
       sets  forcing=game
-  3S  "Natural, forcing to game: five or more spades"     shows S>=5, points>=t_natural_total_points_min
+  3S  "natural, forcing to game, five or more spades"     shows S>=5, points>=t_natural_total_points_min
       sets  forcing=game
-  4H  "Game: six or more hearts"                     shows H>=6, strength(hcp, hcp)>=game
+  4H  "game, six or more hearts"                     shows H>=6, strength(hcp, hcp)>=game
       when  !texas_1nt
       priority 1
-  4S  "Game: six or more spades"                     shows S>=6, strength(hcp, hcp)>=game
+  4S  "game, six or more spades"                     shows S>=6, strength(hcp, hcp)>=game
       when  !texas_1nt
       priority 1
-  3N  "Game: 10+ HCP"                                shows strength(hcp, hcp)>=game
+  3N  "game, 10+ HCP"                                shows strength(hcp, hcp)>=game
   P   "No bid over their 2NT"
       priority -10
 after 1N (2N) 3z (P) when z is H | z is S
-  4{z}  "Three-card support: game in the major"      shows z>=3
+  4{z}  "three-card support, game in the major"      shows z>=3
   3N    "Game in notrump"
         priority -1
 
@@ -403,17 +403,17 @@ after 1N (2y) P (P)
 # double with game values and no stopper, short in their suit (opener
 # passes it with four of theirs); otherwise pass.
 after 1N (3y) when y is not N
-  3N  "Game: 9+, a stopper in {y}"         shows hcp>=9, stop(y)
-  4H  "Game: five or more hearts, 9+"      shows H>=5, hcp>=9
+  3N  "game, 9+, a stopper in {y}"         shows hcp>=9, stop(y)
+  4H  "game, five or more hearts, 9+"      shows H>=5, hcp>=9
       when  y is not H, !texas_1nt | y is S   # over 3♣/3♦ 4♥ is Texas
-  4S  "Game: five or more spades, 9+"      shows S>=5, hcp>=9
+  4S  "game, five or more spades, 9+"      shows S>=5, hcp>=9
       when  y is not S
   X   "Takeout: {t_takeout_stopper_hcp_min}+, no stopper in {y}"     shows hcp>=t_takeout_stopper_hcp_min, y<=2
       priority -1
   P   "No bid over their preempt"
       priority -10
 after 1N (3y) X (P) when y is not N
-  P   "Four of their suit: defends"        shows y>=4
+  P   "four of their suit, defends"        shows y>=4
       priority 1
   3N  "A stopper in {y}"                   shows stop(y)
   cheapest(S) "Four or more spades"        shows S>=4   when y is not S

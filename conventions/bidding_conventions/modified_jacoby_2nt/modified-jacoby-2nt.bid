@@ -37,13 +37,13 @@ after 1M (P) 2N (P) when seat<=2   # a passed hand's 2NT is natural (responses.b
   4M  "Minimum, 5-3-3-2, nothing extra"
       shows hcp<=t_minimum_nothing_extra_hcp_max, shape 5-3-3-2, M=5
       priority 1                       # ahead of 3♣, which these hands also fit
-  3C  "Minimum, 14 HCP or less: 3♦ asks"  alert
+  3C  "minimum, 14 HCP or less, 3♦ asks"  alert
       shows hcp<=t_step_hcp_min-1
       artificial
-  3D  "{t_step_hcp_min}+, a singleton or void: 3♥ asks where"  alert
+  3D  "{t_step_hcp_min}+, a singleton or void, 3♥ asks where"  alert
       shows hcp>=t_step_hcp_min, shortest<=1
       artificial
-  3H  "{t_step_hcp_min}+, 5-4-2-2: 3♠ asks for the four-card suit"  alert
+  3H  "{t_step_hcp_min}+, 5-4-2-2, 3♠ asks for the four-card suit"  alert
       shows hcp>=t_step_hcp_min, shape 5-4-2-2, M=5
       artificial
   3S  "{t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
@@ -63,7 +63,7 @@ after 1M (P) 2N (P) when seat<=2   # a passed hand's 2NT is natural (responses.b
 # on. It is marked artificial because the engine otherwise drops a pass
 # below game in a game force.
 after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M, seat<=2
-  X   "Short in {x}: a singleton or void"  alert
+  X   "short in {x}, a singleton or void"  alert
       shows x<=1
       artificial
       priority 16                      # ahead of everything else here, as the shortness is the news
@@ -90,10 +90,10 @@ after 1M (P) 2N (2x) | 1M (P) 2N (3x) when x is not M, seat<=2
 # 5-3-3-2, so with their suit held responder doubles them, whatever his
 # strength. Else game; with slam interest the slam modules act.
 after 1M (P) 2N (2x) P (P) | 1M (P) 2N (3x) P (P) when x is not M, !passed_hand
-  X   "Penalty: {x} held"
+  X   "penalty, {x} held"
       shows x>=4 | (x>=3, has(A,x) | has(K,x))
       priority 15
-  4M  "Game: no slam interest"
+  4M  "game, no slam interest"
       shows !slam_interest(M)
       priority 14
 
@@ -111,134 +111,134 @@ define mj_business(a) = a>=4, has(A,a) | has(K,a)
 define mj_business_min = 15             # opener's business redouble of their double of 2NT; primitive: stays a constant (the agreement)
 
 after 1M (P) 2N (X) when seat<=2
-  XX  "Business: 15+, balanced, to play 2NT redoubled"
+  XX  "business, 15+, balanced, to play 2NT redoubled"
       shows hcp>=mj_business_min, balanced
       priority 16
-  P   "Step 1: a minimum, 14 or less"  alert
+  P   "step 1, a minimum, 14 or less"  alert
       shows hcp<=14
       artificial
       priority 15
-  step(1)  "Step 2: {t_step_hcp_min}+, a singleton or void"  alert
+  step(1)  "step 2, {t_step_hcp_min}+, a singleton or void"  alert
       shows hcp>=t_step_hcp_min, shortest<=1
       artificial
       priority 15
-  step(2)  "Step 3: {t_step_hcp_min}+, 5-4-2-2"  alert
+  step(2)  "step 3, {t_step_hcp_min}+, 5-4-2-2"  alert
       shows hcp>=t_step_hcp_min, shape 5-4-2-2, M=5
       artificial
       priority 15
-  step(3)  "Step 4: {t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
+  step(3)  "step 4, {t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
       shows hcp>=t_step_hcp_min, M>=6, shortest>=2
       artificial
       priority 15
-  step(4)  "Step 5: {t_step_hcp_min}+, 5-3-3-2"  alert
+  step(4)  "step 5, {t_step_hcp_min}+, 5-3-3-2"  alert
       shows hcp>=t_step_hcp_min, shape 5-3-3-2, M=5
       artificial
       priority 15
 
 # The 3♦ ask after a minimum.
 after 1M (P) 2N (P) 3C (P) 3D (X)
-  XX  "Business: good diamonds"
+  XX  "business, good diamonds"
       shows mj_business(D)
       priority 16
 after 1M (P) 2N (P) 3C (P) 3D (3z) | 1M (P) 2N (P) 3C (P) 3D (4z)
-  X   "Penalty: good {z}"
+  X   "penalty, good {z}"
       shows mj_business(z)
       priority 16
 after 1M (P) 2N (P) 3C (P) 3D (*) when !rho.last=P
-  P   "Step 1: a singleton or void"  alert
+  P   "step 1, a singleton or void"  alert
       shows shortest<=1
       artificial
       priority 15
-  step(1)  "Step 2: 5-4-2-2"  alert
+  step(1)  "step 2, 5-4-2-2"  alert
       shows shape 5-4-2-2, M=5
       artificial
       priority 15
-  step(2)  "Step 3: six or more trumps, no singleton or void"  alert
+  step(2)  "step 3, six or more trumps, no singleton or void"  alert
       shows M>=6, shortest>=2
       artificial
       priority 15
-  step(3)  "Step 4: 5-3-3-2"  alert
+  step(3)  "step 4, 5-3-3-2"  alert
       shows shape 5-3-3-2, M=5
       artificial
       priority 15
 
 # The 3♥ ask after shortness.
 after 1M (P) 2N (P) 3D (P) 3H (X)
-  XX  "Business: good hearts"
+  XX  "business, good hearts"
       shows mj_business(H)
       when  M is S
       priority 16
 after 1M (P) 2N (P) 3D (P) 3H (3z) | 1M (P) 2N (P) 3D (P) 3H (4z)
-  X   "Penalty: good {z}"
+  X   "penalty, good {z}"
       shows mj_business(z)
       priority 16
 after 1S (P) 2N (P) 3D (P) 3H (*) when !rho.last=P
-  P   "Step 1: a void"  alert
+  P   "step 1, a void"  alert
       shows C=0 | D=0 | H=0
       artificial
       priority 15
-  step(1)  "Step 2: a singleton club"  alert
+  step(1)  "step 2, a singleton club"  alert
       shows C=1, D>=1, H>=1
       artificial
       priority 15
-  step(2)  "Step 3: a singleton diamond"  alert
+  step(2)  "step 3, a singleton diamond"  alert
       shows D=1, C>=2, H>=1
       artificial
       priority 15
-  step(3)  "Step 4: a singleton heart"  alert
+  step(3)  "step 4, a singleton heart"  alert
       shows H=1, C>=2, D>=2
       artificial
       priority 15
 after 1H (P) 2N (P) 3D (P) 3H (*) when !rho.last=P
-  P   "Step 1: a void"  alert
+  P   "step 1, a void"  alert
       shows C=0 | D=0 | S=0
       artificial
       priority 15
-  step(1)  "Step 2: a singleton club"  alert
+  step(1)  "step 2, a singleton club"  alert
       shows C=1, D>=1, S>=1
       artificial
       priority 15
-  step(2)  "Step 3: a singleton diamond"  alert
+  step(2)  "step 3, a singleton diamond"  alert
       shows D=1, C>=2, S>=1
       artificial
       priority 15
-  step(3)  "Step 4: a singleton spade"  alert
+  step(3)  "step 4, a singleton spade"  alert
       shows S=1, C>=2, D>=2
       artificial
       priority 15
 
 # The 3♠ ask after 5-4-2-2.
 after 1M (P) 2N (P) 3H (P) 3S (X)
-  XX  "Business: good spades"
+  XX  "business, good spades"
       shows mj_business(S)
       when  M is H
       priority 16
 after 1M (P) 2N (P) 3H (P) 3S (3z) | 1M (P) 2N (P) 3H (P) 3S (4z)
-  X   "Penalty: good {z}"
+  X   "penalty, good {z}"
       shows mj_business(z)
       priority 16
 after 1S (P) 2N (P) 3H (P) 3S (*) when !rho.last=P
-  P        "Step 1: four clubs"     alert  shows C=4  artificial  priority 15
-  step(1)  "Step 2: four diamonds"  alert  shows D=4  artificial  priority 15
-  step(2)  "Step 3: four hearts"    alert  shows H=4  artificial  priority 15
+  P        "step 1, four clubs"     alert  shows C=4  artificial  priority 15
+  step(1)  "step 2, four diamonds"  alert  shows D=4  artificial  priority 15
+  step(2)  "step 3, four hearts"    alert  shows H=4  artificial  priority 15
 after 1H (P) 2N (P) 3H (P) 3S (*) when !rho.last=P
-  P        "Step 1: four clubs"     alert  shows C=4  artificial  priority 15
-  step(1)  "Step 2: four diamonds"  alert  shows D=4  artificial  priority 15
-  step(2)  "Step 3: four spades"    alert  shows S=4  artificial  priority 15
+  P        "step 1, four clubs"     alert  shows C=4  artificial  priority 15
+  step(1)  "step 2, four diamonds"  alert  shows D=4  artificial  priority 15
+  step(2)  "step 3, four spades"    alert  shows S=4  artificial  priority 15
 
 # The 3NT re-ask: where is the void?
 after 1M (P) 2N (P) 3D (P) 3H (P) 3S (P) 3N (4z)
-  X   "Penalty: good {z}"
+  X   "penalty, good {z}"
       shows mj_business(z)
       priority 16
 after 1S (P) 2N (P) 3D (P) 3H (P) 3S (P) 3N (*) when !rho.last=P
-  P        "Step 1: club void"     alert  shows C=0  artificial  priority 15
-  step(1)  "Step 2: diamond void"  alert  shows D=0  artificial  priority 15
-  step(2)  "Step 3: heart void"    alert  shows H=0  artificial  priority 15
+  P        "step 1, club void"     alert  shows C=0  artificial  priority 15
+  step(1)  "step 2, diamond void"  alert  shows D=0  artificial  priority 15
+  step(2)  "step 3, heart void"    alert  shows H=0  artificial  priority 15
 after 1H (P) 2N (P) 3D (P) 3H (P) 3S (P) 3N (*) when !rho.last=P
-  P        "Step 1: club void"     alert  shows C=0  artificial  priority 15
-  step(1)  "Step 2: diamond void"  alert  shows D=0  artificial  priority 15
-  step(2)  "Step 3: spade void"    alert  shows S=0  artificial  priority 15
+  P        "step 1, club void"     alert  shows C=0  artificial  priority 15
+  step(1)  "step 2, diamond void"  alert  shows D=0  artificial  priority 15
+  step(2)  "step 3, spade void"    alert  shows S=0  artificial  priority 15
 
 # ── Responder: the relays ────────────────────────────────────────────
 # Over the minimum (Rick, 2026-11-07): "modified jacoby 2nt is mostly
@@ -264,7 +264,7 @@ after 1M (P) 2N (P) 3C (P)
       sets  ask=mj_relay
       artificial
       priority 15                      # the relay, ahead of the control bids (12-14)
-  4M  "Game: no slam interest opposite a minimum"
+  4M  "game, no slam interest opposite a minimum"
       shows hcp<=t_asks_opener_describe_hcp_min-1
       priority 15                      # Rick 2026-11-07: tell the defenders nothing
 
@@ -322,12 +322,12 @@ after 1M (P) 2N (P) 3C (P) 3D (P) 3H (P)
 # four-card suit, and relaying cost 53 IMPs on 34 boards against going
 # on at once (notes). Opener still answers a partner who asks.
 after 1S (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P)
-  3N  "A void: 4♣ asks where"  alert   shows C=0 | D=0 | H=0     artificial  priority 15
+  3N  "a void, 4♣ asks where"  alert   shows C=0 | D=0 | H=0     artificial  priority 15
   4C  "A singleton club"  alert        shows C=1, D>=1, H>=1     artificial  priority 15
   4D  "A singleton diamond"  alert     shows D=1, C>=2, H>=1     artificial  priority 15
   4H  "A singleton heart"  alert       shows H=1, C>=2, D>=2     artificial  priority 15
 after 1H (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P)
-  3N  "A void: 4♣ asks where"  alert   shows C=0 | D=0 | S=0     artificial  priority 15
+  3N  "a void, 4♣ asks where"  alert   shows C=0 | D=0 | S=0     artificial  priority 15
   4C  "A singleton club"  alert        shows C=1, D>=1, S>=1     artificial  priority 15
   4D  "A singleton diamond"  alert     shows D=1, C>=2, S>=1     artificial  priority 15
   4H  "A singleton spade"  alert       shows S=1, C>=2, D>=2     artificial  priority 15
@@ -357,7 +357,7 @@ after 1H (P) 2N (P) 3C (P) 3D (P) 3S (P) 3N (P)
 # Steps: a void (3♠), then a singleton in clubs, diamonds, the other
 # major. After the void, 3NT asks where: clubs, diamonds, the other major.
 after 1S (P) 2N (P) 3D (P) 3H (P)
-  3S  "A void: 3NT asks where"  alert
+  3S  "a void, 3NT asks where"  alert
       shows C=0 | D=0 | H=0
       artificial
       priority 15
@@ -374,7 +374,7 @@ after 1S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 15
 after 1H (P) 2N (P) 3D (P) 3H (P)
-  3S  "A void: 3NT asks where"  alert
+  3S  "a void, 3NT asks where"  alert
       shows C=0 | D=0 | S=0
       artificial
       priority 15
@@ -443,7 +443,7 @@ define mj_room = (trump is not C, under_game(C)) | (trump is not D, under_game(D
 define mj_fits = (mj_slam(trump), stronger_hand | !mj_room) | mj_side_fits(C) | mj_side_fits(D) | mj_side_fits(H) | mj_side_fits(S)
 
 when answered mj_relay, we.trump is H | we.trump is S, we.forcing = game
-  4N  "Keycard ask in {trump}: opener's shape fits"
+  4N  "Keycard: ask in {trump}, opener's shape fits"
       when  rkcb
       shows mj_fits
       sets  ask=keycards(trump)
@@ -455,28 +455,28 @@ when answered mj_relay, we.trump is H | we.trump is S, we.forcing = game
       sets  ask=aces
       artificial
       priority 14
-  cheapest(C)  "Slam values opposite your shape: you ask"  alert
+  cheapest(C)  "slam values opposite your shape, you ask"  alert
       shows mj_slam(trump), !stronger_hand
       when  rkcb | bw, trump is not C, under_game(C), shown_short   # public: read only where it can be the signal
       sets  ask=mj_captain
       artificial
       prefer 0 - cheapest_rank(C)
       priority 14
-  cheapest(D)  "Slam values opposite your shape: you ask"  alert
+  cheapest(D)  "slam values opposite your shape, you ask"  alert
       shows mj_slam(trump), !stronger_hand
       when  rkcb | bw, trump is not D, under_game(D), shown_short   # public: read only where it can be the signal
       sets  ask=mj_captain
       artificial
       prefer 0 - cheapest_rank(D)
       priority 14
-  cheapest(H)  "Slam values opposite your shape: you ask"  alert
+  cheapest(H)  "slam values opposite your shape, you ask"  alert
       shows mj_slam(trump), !stronger_hand
       when  rkcb | bw, trump is not H, under_game(H), shown_short   # public: read only where it can be the signal
       sets  ask=mj_captain
       artificial
       prefer 0 - cheapest_rank(H)
       priority 14
-  cheapest(S)  "Slam values opposite your shape: you ask"  alert
+  cheapest(S)  "slam values opposite your shape, you ask"  alert
       shows mj_slam(trump), !stronger_hand
       when  rkcb | bw, trump is not S, under_game(S), shown_short   # public: read only where it can be the signal
       sets  ask=mj_captain
@@ -486,7 +486,7 @@ when answered mj_relay, we.trump is H | we.trump is S, we.forcing = game
 
 # Opener, the stronger hand, asks over responder's "you ask".
 when asked mj_captain, we.trump is H | we.trump is S
-  4N  "Keycard ask in {trump}: the stronger hand asks"
+  4N  "Keycard: ask in {trump}, the stronger hand asks"
       when  rkcb
       sets  ask=keycards(trump)
       artificial
@@ -533,7 +533,7 @@ when asked mj_captain, we.trump is H | we.trump is S
       artificial
       prefer 0 - cheapest_rank(S)
       priority 16
-  cheapest(S)  "Control bid in ♠: first-round control"  alert
+  cheapest(S)  "control bid in ♠, first-round control"  alert
       when  trump is H, !under_game(S), !kb_spade_ask
       when  side_suit_uncontrolled, first_round(S)
       sets  ask=control(S), ladder=control
@@ -544,13 +544,13 @@ when asked mj_captain, we.trump is H | we.trump is S
 # Past game, without the suit partner skipped: back to five of the
 # trump suit (control-bids.bid has this when the card plays them).
 when asked control(t), !cue, we.trump is H, partner.last = 4S
-  5{trump}  "No slam: a suit is open"
+  5{trump}  "no slam, a suit is open"
       priority -6
 
 # Over 1♥ the spade void is shown with 4♠, past game: without the
 # values for keycard, back to five hearts.
 after 1H (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P) 3N (P) 4C (P) 4S (P)
-  5H  "No slam: back to hearts"
+  5H  "no slam, back to hearts"
       priority 13
 
 # ── Opener after responder declines (Rick, 2026-11-07) ───────────────
@@ -560,6 +560,6 @@ after 1H (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P) 3N (P) 4C (P) 4S (P)
 # opener passes with 18 points or fewer; with 19+ the slam modules
 # decide as before. Above the keycard ask and the control bids.
 after 1M (P) 2N (P) 3x (P) 4M (P) | 1M (P) 2N (P) 3N (P) 4M (P) | 1M (P) 2N (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3D (P) 3H (P) 3x (P) 4M (P) | 1M (P) 2N (P) 3D (P) 3H (P) 3N (P) 4M (P) | 1M (P) 2N (P) 3D (P) 3H (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3D (P) 3H (P) 3S (P) 3N (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3H (P) 3S (P) 3N (P) 4M (P) | 1M (P) 2N (P) 3H (P) 3S (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3x (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3N (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P) 3N (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3H (P) 3S (P) 3N (P) 4C (P) 4x (P) 4M (P) | 1M (P) 2N (P) 3C (P) 3D (P) 3S (P) 3N (P) 4x (P) 4M (P)
-  P   "Responder declined: no slam without 19+"
+  P   "responder declined, no slam without 19+"
       shows points <= 18
       priority 16

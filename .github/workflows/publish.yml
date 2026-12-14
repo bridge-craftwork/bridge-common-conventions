@@ -41,6 +41,11 @@ jobs:
       - name: Definitions, settings and migrations
         run: python3 scripts/check.py
 
+      # A description's prefix before its first ": " is read as the
+      # convention name in robot explanations: a label there is a fake name.
+      - name: Description prefixes
+        run: python3 scripts/desc_lint.py
+
       - name: Which engine
         run: grep -E '^[A-Z_]+=' .github/engine.env >> "$GITHUB_ENV"
 

@@ -26,7 +26,7 @@ define known_fit(x) = defending_named(x), we.fit(x).min >= 9
 define at_four(x) = cheapest_rank(x) >= 20
 
 when lho.opened | rho.opened, they.bid, they.still_bidding, !game_reached, !they.game_reached
-  4x  "Competes: the known fit to the four level"
+  4x  "competes, the known fit to the four level"
       shows x>=3
       when  known_fit(x), at_four(x), we.compete(x) is act
       sets  ask=signoff

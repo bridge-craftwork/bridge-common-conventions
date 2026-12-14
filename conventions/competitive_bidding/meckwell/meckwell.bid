@@ -46,10 +46,10 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/meckwell, !nt_weak_part
       shows (D>=5, (H>=4 | S>=4)) | (D>=4, (H>=5 | S>=5))
       shows hcp+length_points>=t_meckwell_major_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_pc(D)
-  2H  "Natural: six or more hearts, or a good five"
+  2H  "natural, six or more hearts, or a good five"
       shows H>=6 | (H>=5, quality(H)>=good, C<=3, D<=3), S<=3, hcp+length_points>=t_natural_good_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_one(H)
-  2S  "Natural: six or more spades, or a good five"
+  2S  "natural, six or more spades, or a good five"
       shows S>=6 | (S>=5, quality(S)>=good, C<=3, D<=3), H<=3, hcp+length_points>=t_natural_good_points_min, hcp<=t_meckwell_major_hcp_max
       sets  ask=nt_one(S)
   2N  "Meckwell: both minors, 5-5 or longer"     alert
@@ -60,7 +60,7 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/meckwell, !nt_weak_part
 # 2♦ with diamonds and 2♥ with both majors (then partner picks the major,
 # vs-1nt.bid).
 when asked meck_one, rho.last=P | rho.last=X | rho.last=XX
-  2C  "Relay: bid your suit"                      alert
+  2C  "relay, bid your suit"                      alert
       sets  ask=meck_relay
 
 when asked meck_relay, rho.last=P | rho.last=X

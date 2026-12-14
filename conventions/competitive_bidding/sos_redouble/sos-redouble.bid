@@ -25,21 +25,21 @@ after 1x (X) P (P)
       shows x<=3
       sets  ask=sos
       priority 1
-  P   "To play: four or more {x}"
+  P   "to play, four or more {x}"
       shows x>=4
       priority 1
 
 # Responder: his longest suit other than opener's, cheapest of equals.
 after 1x (X) P (P) XX (P)
-  cheapest(C) "Rescue: clubs"     shows C>=D | x is D, C>=H | x is H, C>=S | x is S
+  cheapest(C) "rescue, clubs"     shows C>=D | x is D, C>=H | x is H, C>=S | x is S
       when  x is not C
       priority 1
-  cheapest(D) "Rescue: diamonds"  shows D>C | x is C, D>=H | x is H, D>=S | x is S
+  cheapest(D) "rescue, diamonds"  shows D>C | x is C, D>=H | x is H, D>=S | x is S
       when  x is not D
       priority 1
-  cheapest(H) "Rescue: hearts"    shows H>C | x is C, H>D | x is D, H>=S | x is S
+  cheapest(H) "rescue, hearts"    shows H>C | x is C, H>D | x is D, H>=S | x is S
       when  x is not H
       priority 1
-  cheapest(S) "Rescue: spades"    shows S>C | x is C, S>D | x is D, S>H | x is H
+  cheapest(S) "rescue, spades"    shows S>C | x is C, S>D | x is D, S>H | x is H
       when  x is not S
       priority 1

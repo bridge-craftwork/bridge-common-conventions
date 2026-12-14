@@ -65,7 +65,7 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
       sets  forcing=round, ask=limit_raise(M)
       when  jordan3
       priority 2
-  3{M} "Preemptive raise: four or more {M}, up to {t_preemptive_raise_support_points_max}"
+  3{M} "preemptive raise, four or more {M}, up to {t_preemptive_raise_support_points_max}"
       shows M>=4, tp(M)<=t_preemptive_raise_support_points_max
       when  !bromad
       priority 1
@@ -108,18 +108,18 @@ after 1M (X) when bromad, !jordan, !tfr
 # plus length, not support points (Rick, 2026-11-25; the numbers stayed:
 # a 5-3-3-2 hand counts the same either way).
 after 1M (X) 2C (P) | 1M (X) 2C (XX) when bromad
-  4{M} "Game: 17+"     shows hcp+length_points>=17
-  3{M} "Invites game: {t_invites_points_min}-{t_invites_points_max}"                           shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
-  2{M} "Minimum: nothing more"                         priority -1
+  4{M} "game, 17+"     shows hcp+length_points>=17
+  3{M} "invites game, {t_invites_points_min}-{t_invites_points_max}"                           shows hcp+length_points>=t_invites_points_min, hcp+length_points<=t_invites_points_max
+  2{M} "minimum, nothing more"                         priority -1
 after 1M (X) 3C (P) | 1M (X) 3C (XX) when bromad
-  4{M} "Game: 15+"   shows hcp+length_points>=15
-  3{M} "Minimum: nothing more"                                  priority -1
+  4{M} "game, 15+"   shows hcp+length_points>=15
+  3{M} "minimum, nothing more"                                  priority -1
 after 1M (X) 2C (P) 3M (P) when bromad
-  4{M} "Accepts: the top of the constructive raise"    shows tp(M)>=9
+  4{M} "accepts, the top of the constructive raise"    shows tp(M)>=9
   P    "Declines"                                      priority -1
 
 # Responder after opener's sign-off over the limit raise: the game with
 # an opening hand.
 after 1M (X) 2N (P) 3M (P) | 1M (X) 2D (P) 2M (P) | 1M (X) 3D (P) 3M (P) when jordan | bromad
-  4{M} "Game: 13+ opposite opener's minimum"           shows strength(tp(M), hcp, min_open)>=game
+  4{M} "game, 13+ opposite opener's minimum"           shows strength(tp(M), hcp, min_open)>=game
   P    "Limit raise only"                priority -1

@@ -164,6 +164,12 @@ after 1x (P) 1M (P) 2M (P) when !tw(x)
 after 1C (P) 1D (P) 2D (P) when !tw(C)
   3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game
 
+# 3NT after 1x-1y-1z needs a stopper in the fourth suit, the suit nobody
+# has bid; without one the hand goes through fourth suit forcing
+# (fourth-suit-forcing.bid). The one-level fourth suit (1C-1D-1H, spades)
+# is natural and not covered. Cards without fourth suit forcing keep 3NT.
+define fourth_suit_covered(a, b, c) = ((a is C | b is C | c is C | stop(C)), (a is D | b is D | c is D | stop(D)), (a is H | b is H | c is H | stop(H)), (a is S | b is S | c is S | stop(S))) | (a is C, b is D, c is H)
+
 # ── Opener bid a new suit at the one level (not forcing) ─────────────
 # The fourth suit at the one level stays natural whatever the card says
 # about fourth suit forcing: 1♠ here is a real suit (rebids.bid answers it).
@@ -185,7 +191,7 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
       when  !xyz                           # XYZ: 2NT relays to 3C
       when  y<=5 | y is C | y is D                          # six of a major: 3y below (BIDDING-MODEL 3.12)
   3N  "Game: 13+"                          shows strength(points, hcp, min_open)>=game, z<=3
-      when  y<=5 | y is C | y is D
+      when  y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on
   # A six-card major is shown before notrump (BIDDING-MODEL 3.12): with
   # game values and no fourth suit forcing, game in it.
   4y  "Game: 6+ {y}, 13+"                  shows y>=6, strength(points, hcp, min_open)>=game
@@ -193,6 +199,7 @@ after 1x (P) 1y (P) 1z (P) when !tw(x)
       priority -1
 after 1x (P) 1y (P) 1M (P) when !tw(x)
   4M  "Game raise: 4+ {M}, 13+"            shows M>=4, strength(points, hcp, min_open)>=game
+      when  !fit_slam_room(M)
 # Responder's 1♠ over 1♣-1♦-1♥ (above) is unlimited, and opener's
 # minimum answers (rebids.bid, "Responder bid a fourth suit at the one
 # level") set `ask=signoff`, which left a game-going responder only the

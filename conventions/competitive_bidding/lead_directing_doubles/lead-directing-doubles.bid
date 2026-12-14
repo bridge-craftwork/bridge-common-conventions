@@ -30,12 +30,12 @@ module lead-directing-doubles "Lead-directing doubles of artificial bids"
 define ldd_suit(x) = x>=5, top5(x)>=3 | (x>=6, quality(x)>=good)
 
 after (1N) P (2x) | (1N) P (3x) | (2N) P (3x) | (4N) P (5x) when !rho.named(x)
-  X   "Lead-directing: a good {x} suit, lead it"
+  X   "lead-directing, a good {x} suit, lead it"
       alert
       shows ldd_suit(x)
       priority 1
 after (2C) P (2D) when !rho.named(D)
-  X   "Lead-directing: a good diamond suit, lead it"
+  X   "lead-directing, a good diamond suit, lead it"
       alert
       shows ldd_suit(D)
       priority 1

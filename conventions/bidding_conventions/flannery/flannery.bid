@@ -42,35 +42,35 @@ when opening
 # Over a double the same calls (the double is usually a strong hand or
 # diamonds; nothing is lost by playing the system on).
 after 2D (P) | 2D (X)
-  P   "Six or more diamonds, weak: to play"
+  P   "six or more diamonds, weak, to play"
       shows D>=6, hcp<=9, H<=2, S<=3
       priority 1
-  2S  "To play: no game interest"
+  2S  "to play, no game interest"
       shows hcp<=9, S>=4 | (S=3, H<=1)
-  2H  "To play: no game interest"
+  2H  "to play, no game interest"
       shows hcp<=10
       priority -1
-  3C  "Six or more clubs: to play"
+  3C  "six or more clubs, to play"
       shows C>=6, hcp<=9, H<=2, S<=3
       priority 1
   3D  "Six or more diamonds, invitational"
       shows D>=6, hcp=t_invitational_hcp_min..t_invitational_hcp_max, H<=2, S<=3
-  3H  "Invitational: three or more hearts, {t_invitational_support_points_min}-12"
+  3H  "invitational, three or more hearts, {t_invitational_support_points_min}-12"
       shows H>=3, tp(H)=t_invitational_support_points_min..t_transfer_slam_interest_support_points_min-1, S<=3
-  3S  "Invitational: four or more spades, {t_invitational_support_points_min}-12"
+  3S  "invitational, four or more spades, {t_invitational_support_points_min}-12"
       shows S>=4, tp(S)=t_invitational_support_points_min..t_transfer_slam_interest_support_points_min-1
   # Game in a major: the transfer, so that opener declares.
-  4C  "Transfer to 4♥: game, no slam interest"   alert
+  4C  "transfer to 4♥, game, no slam interest"   alert
       shows H>=3, tp(H)>=t_transfer_slam_interest_support_points_min, tp(H)<=t_transfer_slam_interest_support_points_max, S<=3
       sets  trump=H
       artificial
-  4D  "Transfer to 4♠: game, no slam interest"   alert
+  4D  "transfer to 4♠, game, no slam interest"   alert
       shows S>=4, tp(S)>=t_transfer_slam_interest_support_points_min, tp(S)<=t_transfer_slam_interest_support_points_max
       sets  trump=S
       artificial
-  3N  "To play: the minors held, no major fit"
+  3N  "to play, the minors held, no major fit"
       shows hcp=13..17, H<=2, S<=3, stop(C), stop(D)
-  2N  "Asks opener's shape: game interest"   alert
+  2N  "asks opener's shape, game interest"   alert
       shows hcp>=t_asks_opener_s_hcp_min
       sets  forcing=round, ask=flannery
       artificial
@@ -81,13 +81,13 @@ after 2D (P) 2H (P) | 2D (P) 2S (P) | 2D (P) 3C (P) | 2D (P) 3N (P)
   P   "No further bid"
 
 after 2D (P) 3H (P)
-  4H  "Accepts the invitation: 14-15"   shows hcp>=14
-  P   "Declines: a minimum"
+  4H  "accepts the invitation, 14-15"   shows hcp>=14
+  P   "declines, a minimum"
 after 2D (P) 3S (P)
-  4S  "Accepts the invitation: 14-15"   shows hcp>=14
-  P   "Declines: a minimum"
+  4S  "accepts the invitation, 14-15"   shows hcp>=14
+  P   "declines, a minimum"
 after 2D (P) 3D (P)
-  3N  "Accepts: a maximum with the clubs stopped"   shows hcp>=14, stop(C)
+  3N  "accepts, a maximum with the clubs stopped"   shows hcp>=14, stop(C)
   P   "Declines"
 
 after 2D (P) 4C (P)
@@ -97,13 +97,13 @@ after 2D (P) 4D (P)
 
 # ── Opener answers 2NT ───────────────────────────────────────────────
 when asked flannery
-  3C  "Three clubs: 4-5-1-3"              shows D=1, C=3   artificial
-  3D  "Three diamonds: 4-5-3-1"           shows D=3, C=1   artificial
+  3C  "three clubs, 4-5-1-3"              shows D=1, C=3   artificial
+  3D  "three diamonds, 4-5-3-1"           shows D=3, C=1   artificial
   3H  "4-5-2-2, minimum, 11-13"           shows D=2, C=2, hcp<=t_maximum_hcp_min-1
   3S  "4-5-2-2, maximum, {t_maximum_hcp_min}-15"           shows D=2, C=2, hcp>=t_maximum_hcp_min   artificial
   3N  "4-5-2-2, maximum, the minors held"  shows D=2, C=2, hcp>=t_maximum_hcp_min, stop(C), stop(D)
-  4C  "Four clubs: 4-5-0-4"                shows D=0, C=4   artificial
-  4D  "Four diamonds: 4-5-4-0"             shows D=4, C=0   artificial
+  4C  "four clubs, 4-5-0-4"                shows D=0, C=4   artificial
+  4D  "four diamonds, 4-5-4-0"             shows D=4, C=0   artificial
 
 # ── The asker places the contract ────────────────────────────────────
 # 3NT with the short suit held, else game in the 5-2 heart fit; a
@@ -117,7 +117,7 @@ when answered flannery
       priority 1
   4H  "Game in the heart fit"                shows H>=2
       when  !partner.last=3N
-  3N  "To play: the short suit held"
+  3N  "to play, the short suit held"
       shows stop(C) | partner.C.min>=2, stop(D) | partner.D.min>=2
       when  partner.last <= 3S
       priority 1

@@ -129,35 +129,35 @@ after (1S)
 # After the cue bid of a minor and after 3♣ (the cue bid of a major is
 # advanced as Michaels, above). Partner's two suits are known.
 after (1m) 2m (P) | (1m) 2m (X) | (1x) 3C (P) | (1x) 3C (X)
-  4S  "Game: three or more spades, {t_band_points_min}+"
+  4S  "game, three or more spades, {t_band_points_min}+"
       shows S>=3, S>=H, hcp+length_points>=t_band_points_min
       when  partner.S>=5
       priority 3
-  4H  "Game: three or more hearts, {t_band_points_min}+"
+  4H  "game, three or more hearts, {t_band_points_min}+"
       shows H>=3, hcp+length_points>=t_band_points_min
       when  partner.H>=5
       priority 3
-  jump(S) "Invitational: four or more spades, {t_invitational_points_min}-11"
+  jump(S) "invitational, four or more spades, {t_invitational_points_min}-11"
       shows S>=4, hcp+length_points>=t_invitational_points_min, hcp+length_points<=t_band_points_min-1
       when  partner.S>=5, cheapest_rank(S) <= 13
       priority 2
-  jump(H) "Invitational: four or more hearts, {t_invitational_points_min}-11"
+  jump(H) "invitational, four or more hearts, {t_invitational_points_min}-11"
       shows H>=4, hcp+length_points>=t_invitational_points_min, hcp+length_points<=t_band_points_min-1
       when  partner.H>=5, cheapest_rank(H) <= 13
       priority 2
-  cheapest(S) "Preference: spades"
+  cheapest(S) "preference, spades"
       prefer S + 0
       when  partner.S>=5
       priority 1
-  cheapest(H) "Preference: hearts"
+  cheapest(H) "preference, hearts"
       prefer H + 0
       when  partner.H>=5
       priority 1
-  cheapest(D) "Preference: diamonds"
+  cheapest(D) "preference, diamonds"
       prefer D + 0
       when  partner.D>=5
       priority 1
-  cheapest(C) "Preference: clubs"
+  cheapest(C) "preference, clubs"
       prefer C + 0
       when  partner.C>=5
       priority 1

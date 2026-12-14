@@ -558,3 +558,15 @@ card    21GF-DEFAULT
 dealer  N
 vul     None
 S 4.K864.KJ72.KQ82      | 1S P 1NT P 2H P | 4H | 12, four hearts: game, not a pass
+
+# ── 3NT after 1m-1M-1M' needs a stopper in the fourth suit, and a
+# four-card raise with slam interest goes through the fourth suit
+# (forcing-ask-denials design, P2 and P3, 2026-12-13).
+card    21GF-DEFAULT
+dealer  N
+# seat hand             | auction          | expect | why
+S K32.AQJ43.K32.32      | 1D P 1H P 1S P   | 2C     | game values, no club stopper: fourth suit, not 3NT
+S AQ2.KQ943.Q32.32      | 1D P 1H P 1S P   | 2C     | no club stopper: fourth suit
+S A2.KQ943.AQ2.Q32      | 1D P 1H P 1S P   | 3NT    | club stopper, game values: 3NT
+S KQ54.AK43.A2.K32      | 1D P 1H P 1S P   | 2C     | four spades, slam interest (19): fourth suit, not 4S
+S KJ54.AQ43.32.K32      | 1D P 1H P 1S P   | 4S     | four spades, 13, no slam: game raise

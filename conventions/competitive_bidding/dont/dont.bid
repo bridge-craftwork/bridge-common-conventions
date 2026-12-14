@@ -59,11 +59,11 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/dont, !nt_weak_part) | 
 # Advancer over the double: 2♣ asks for the suit (partner passes with
 # clubs); a six-card suit of my own is to play.
 when asked dont_one, rho.last=P | rho.last=X | rho.last=XX
-  2C  "Relay: bid your suit"                      alert
+  2C  "relay, bid your suit"                      alert
       sets  ask=dont_relay
-  2D  "Six or more diamonds: to play"             shows D>=6
-  2H  "Six or more hearts: to play"               shows H>=6
-  2S  "Six or more spades: to play"               shows S>=6
+  2D  "six or more diamonds, to play"             shows D>=6
+  2H  "six or more hearts, to play"               shows H>=6
+  2S  "six or more spades, to play"               shows S>=6
 
 when asked dont_relay, rho.last=P | rho.last=X
   P   "My suit is clubs"                          shows C>=6

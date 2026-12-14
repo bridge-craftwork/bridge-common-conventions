@@ -63,13 +63,13 @@ define nt_weak_part = !(defw is none), (rho.opened, rho.hcp.max<=their_nt_weak_t
 # beyond four, one below the one-suiter's 12: 4-8 HCP with seven cards.
 # The natural defence keeps its own 4-10 (overcalls.bid).
 after (1N) when !(def is none) | nt_weak_part
-  3S  "Preemptive: seven spades"                  shows S>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
+  3S  "preemptive, seven spades"                  shows S>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3H  "Preemptive: seven hearts"                  shows H>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
+  3H  "preemptive, seven hearts"                  shows H>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3D  "Preemptive: seven diamonds"                shows D>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
+  3D  "preemptive, seven diamonds"                shows D>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
-  3C  "Preemptive: seven clubs"                   shows C>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
+  3C  "preemptive, seven clubs"                   shows C>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
 after (1N) | (1N) P (P)
   P   "No overcall"             priority -10
@@ -95,21 +95,21 @@ after (1N) P (2H) when cue2
 # a jump to invite with four, game from 13 support points; a long minor
 # with at most two cards in either major plays there.
 when asked nt_majors, rho.last=P | rho.last=X
-  P   "Hearts: to play"                  shows H>=S
+  P   "hearts, to play"                  shows H>=S
       when  partner.last=2H
-  2H  "Preference: hearts"               shows H>=S
-  2S  "Preference: spades"               shows S>H
-  3H  "Invitational: four hearts"        shows H>=4, H>=S, tp(H)=t_invitational_support_points_min..t_invitational_support_points_max
-  3S  "Invitational: four spades"        shows S>=4, S>H, tp(S)=t_invitational_support_points_min..t_invitational_support_points_max
+  2H  "preference, hearts"               shows H>=S
+  2S  "preference, spades"               shows S>H
+  3H  "invitational, four hearts"        shows H>=4, H>=S, tp(H)=t_invitational_support_points_min..t_invitational_support_points_max
+  3S  "invitational, four spades"        shows S>=4, S>H, tp(S)=t_invitational_support_points_min..t_invitational_support_points_max
   4H  "Game in hearts"                   shows H>=3, H>=S, tp(H)>=13
   4S  "Game in spades"                   shows S>=3, S>H, tp(S)>=13
-  P   "Long clubs: to play"              shows C>=6, H<=2, S<=2
+  P   "long clubs, to play"              shows C>=6, H<=2, S<=2
       when  partner.last=2C
-  P   "Long diamonds: to play"           shows D>=6, H<=2, S<=2
+  P   "long diamonds, to play"           shows D>=6, H<=2, S<=2
       when  partner.last=2D
-  3C  "Long clubs: to play"              shows C>=6, H<=2, S<=2
+  3C  "long clubs, to play"              shows C>=6, H<=2, S<=2
       when  !partner.last=2C
-  3D  "Long diamonds: to play"           shows D>=6, H<=2, S<=2
+  3D  "long diamonds, to play"           shows D>=6, H<=2, S<=2
       when  !partner.last=2D
 
 # ── Partner has five of a major and a four-card minor ────────────────
@@ -123,15 +123,15 @@ when asked nt_mm(M), rho.last=P | rho.last=X
   2N   "Which is your minor?"                   alert  artificial
        shows M<=1
        sets  ask=nt_which_minor
-  2S   "Six or more spades: to play"            shows S>=6, M<=2
+  2S   "six or more spades, to play"            shows S>=6, M<=2
        when  M is H
-  3H   "Six or more hearts: to play"            shows H>=6, M<=2
+  3H   "six or more hearts, to play"            shows H>=6, M<=2
        when  M is S
-  3C   "Six or more clubs: to play"             shows C>=6, M<=1
-  3D   "Six or more diamonds: to play"          shows D>=6, M<=1
+  3C   "six or more clubs, to play"             shows C>=6, M<=1
+  3D   "six or more diamonds, to play"          shows D>=6, M<=1
   # 3NT to play: the values for game and no fit (call grid, 2026-12-02:
   # GIB's tree at 1N-2H-P-3N, 16-23 HCP).
-  3N   "To play: 15+, no fit for {M}"            shows hcp>=15, M<=2, balanced
+  3N   "to play, 15+, no fit for {M}"            shows hcp>=15, M<=2, balanced
 
 when asked nt_which_minor, rho.last=P | rho.last=X
   3C  "My minor is clubs"                       shows C>=4, C>=D
@@ -142,24 +142,24 @@ when asked nt_which_minor, rho.last=P | rho.last=X
 # diamonds when equal (BBA, probes/vs-1N-capp-2N-adv.toml: 98 of 98);
 # game with a fit and 14 support points.
 when asked nt_minors, rho.last=P | rho.last=X
-  3C  "Preference: clubs"                       shows C>D
-  3D  "Preference: diamonds"                    shows D>=C
+  3C  "preference, clubs"                       shows C>D
+  3D  "preference, diamonds"                    shows D>=C
   5C  "Game in clubs"                           shows C>=4, C>D, tp(C)>=14
   5D  "Game in diamonds"                        shows D>=4, D>=C, tp(D)>=14
-  3H  "Six or more hearts: to play"             shows H>=6, C<=2, D<=2
-  3S  "Six or more spades: to play"             shows S>=6, C<=2, D<=2
+  3H  "six or more hearts, to play"             shows H>=6, C<=2, D<=2
+  3S  "six or more spades, to play"             shows S>=6, C<=2, D<=2
 
 # ── Partner has a known suit and another ─────────────────────────────
 # DONT 2♣/2♦ (and a higher suit), Meckwell 2♣/2♦ (and a major). Pass
 # with three of the known suit; otherwise the next step asks for the
 # other one, which partner passes or corrects.
 when asked nt_pc(x), rho.last=P | rho.last=X
-  P   "Support for {x}: to play"                shows x>=3
+  P   "support for {x}, to play"                shows x>=3
   2D  "Which is your other suit?"               alert
       shows x<=2
       when  x is C
       sets  ask=nt_other
-  2H  "Pass or correct: which is your other suit?"   alert
+  2H  "pass or correct, which is your other suit?"   alert
       shows x<=2
       when  x is D
       sets  ask=nt_other
@@ -188,7 +188,7 @@ when asked nt_one(x), rho.last=P | rho.last=X
 # HCP, or with nowhere to go; run to a five-card suit with less.
 when asked nt_penalty, rho.last=P | rho.last=XX
   P   "Leaves the double in"          priority -1
-  2C  "Weak: five or more clubs"                shows C>=5, hcp<=t_weak_hcp_max
-  2D  "Weak: five or more diamonds"             shows D>=5, hcp<=t_weak_hcp_max
-  2H  "Weak: five or more hearts"               shows H>=5, hcp<=t_weak_hcp_max
-  2S  "Weak: five or more spades"               shows S>=5, hcp<=t_weak_hcp_max
+  2C  "weak, five or more clubs"                shows C>=5, hcp<=t_weak_hcp_max
+  2D  "weak, five or more diamonds"             shows D>=5, hcp<=t_weak_hcp_max
+  2H  "weak, five or more hearts"               shows H>=5, hcp<=t_weak_hcp_max
+  2S  "weak, five or more spades"               shows S>=5, hcp<=t_weak_hcp_max
