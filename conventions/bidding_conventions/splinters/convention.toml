@@ -35,3 +35,11 @@ label = "Opener's three-level splinters after 1m-1M"
 desc = "Opener's jump to the three level below responder's major (1C-1H-3D, 1C-1S-3D/3H, 1D-1S-3H) is a splinter agreeing the major, not a natural jump shift (GIB's card)"
 default = false
 level = 6
+
+[treatments.singleton]
+kind = "enum"
+label = "Splinter singleton"
+desc = "any: any singleton, the ace included (the most common). no_ace: not a singleton ace. no_ace_king: not a singleton ace or king. A singleton queen or jack is always allowed."
+options = ["any", "no_ace", "no_ace_king"]
+default = "any"
+level = 6
