@@ -605,6 +605,13 @@ responder's.
   block after it already had `partner.opened`. Positions that fell
   through to it and are not ours (the advancer's own notrump calls,
   say) now fall to the defending-side fallbacks.
+- **After advancer's 2NT** (12-15, balancing 14-16): game on the band,
+  else pass. The first measurement lost 10 IMPs on two boards when the
+  catch-all was cut off for the overcaller without these.
+- **The catch-all is cut off for the overcaller only**
+  (`partner.bids>me.bids` lets the advancer, who bid once to the
+  overcaller's two, keep it): the first version cut off the advancer's
+  3S invitation after the overcaller's 1NT rebid too (-8).
 - **After advancer's 1NT** (direct 8-11, balancing 11-13, their suit
   stopped, no fit; also over their double or one-level bid): pass with a
   minimum, 2NT invitational with a stopper, 3NT or four of a six-card
@@ -628,8 +635,23 @@ responder's.
   after the overcaller's second suit; a second suit after the 1NT
   advance.
 
-Measured (2k deals, errors_diff.py, see the PR description for the
-VERDICT lines).
+Measured on targeted deals from the 10.5M index (`rbb select`, GIB card
+both sides, dealer East, `--rules-at` merge base against the branch,
+`errors_diff.py`, the bidding side's contract errors, p default):
+
+| set | boards | changed | VERDICT | halves | per changed board | per board |
+|---|---|---|---|---|---|---|
+| East opens, South overcalls a major, North 7-12 | 2,000 | 9 | +7.1 IMPs | +5.1 / +2.0, agree | +0.79 | +0.004 |
+| 1H (1S) 2H P P with a five-card spade overcall | 1,000 | 3 | +2.8 IMPs | +0.0 / +2.8, differ | +0.94 | +0.003 |
+
+At p = 1 ("taken as doubled") the same boards read +20 and -1. The
+first version of this change (five-card pass-out rebid with a doubleton in
+their suit, the catch-all cut off for every notrump partner) read -9.8
+(halves differ) and +7.5 on the two sets; the pass-out rebid with a
+doubleton lost, so the five-card rebid now needs a singleton or void, and
+the two fixes above came from reading that run. The sequences are rare:
+nine changed boards in 2,000 is a small sample, so read the sign, not
+the size.
 
 ## Sources
 
