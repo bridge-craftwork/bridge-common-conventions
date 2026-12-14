@@ -158,16 +158,16 @@ responder-rebids. Now:
   pull stays as it was and is left to responder-rebids. A forcing pass
   would need answers both ways; nothing here supports it. Open question
   for Rick.
-- **Transfers.** Our own engine, as the runner, plays Jacoby transfers over
-  the penalty double on every card (`nt_overcalls.direct.systems_on`), and
-  reads a runout with no announced meaning the same way (`explain-auction`
-  says "Transfer to spades" for an unannounced 2H, and `natural` as the
-  announcement does not change that; a descriptive text such as "to play,
-  5+ hearts" does). The rule does not test for an artificial runout:
-  that would lose board 4 itself and every natural bot's runout.
-  Against a runner who transfers it doubles the transfer (a
-  lead-directing double of a suit the runner does not hold, and a loss,
-  below). Revisit with the announced-meanings reading.
+- **Only of a runout that reads as natural** (Rick, 2026-12-14). The rule
+  carries `!rho.last_artificial` / `!lho.last_artificial`: a transfer that
+  was announced or alerted is not doubled. An unannounced, unalerted runout
+  is natural, since a transfer would have been alerted; the engine reads
+  it so when it is told the announcements (rusty-bidding-bot PR
+  `natural-runout`: `Meanings::supplied`, `is_runout` in
+  `engine/heard.rs`; texts given with a blank for the call). Without that
+  engine change, or with no `meanings` at all, our own card's reading
+  stands and an unannounced 2H over the double reads as our transfer
+  to spades. Board 4 with `--meanings '["...", "", "...", ""]'`: X.
 
 Threshold study (Rick 2026-12-05: thresholds from DD studies, not by
 eye). `rbb select --rotate` on the 10.5M index: West 11-17 HCP with 3+
@@ -195,19 +195,46 @@ the honours), so the threshold is length: four trumps. Commands:
 
 Measured, 2,000 deals from the 10.5M index (`rbb select`, West 11-17
 with 4+ clubs, East 10+, North 15-18 balanced, South up to 7 HCP with a
-five-card major or diamond suit; dealer West), `--rules-at` merge base
-against the branch, `probes/tools/errors_diff.py --judge doubling` (the
-side that made the first differing call, p default):
+five-card major or diamond suit; dealer West, GIB card both sides),
+`--rules-at` base against the branch, `probes/tools/errors_diff.py --judge
+doubling` (the side that made the first differing call, p default). The
+base is the pack with the setting below and without the doubles, so the
+runner's card is the only difference between pools:
 
-| runner | boards changed | VERDICT: doubling errors | halves | contract errors (p = 1) | side IMPs |
-|---|---|---|---|---|---|
-| natural runouts (`jacoby_transfers=false` for the runner) | 137 | +94 IMPs (+0.69 a changed board, +0.047 a population board) | +45 / +49, agree | +168 | +390 |
-| Jacoby transfers (the engine's own runner) | 159 | -99 IMPs (-0.62 a changed board) | -30 / -69, agree | +84 | +25 |
+| runner | boards changed | VERDICT: doubling errors | halves |
+|---|---|---|---|
+| plays natural runouts (`nt_overcalls.direct.runout_after_double=natural`) | 85 | +201 IMPs (+2.36 a changed board, +0.10 a population board) | +74 / +127, agree |
+| plays transfers (the default), announced as such | 0 | +0 | n/a |
 
-The doubling errors of the transfer arm are doubles of a transfer, which
-is all a transfer-playing runner leaves, so the double is for natural
-runners only, and nothing in the engine tells the two apart yet (see
-Transfers above).
+The transfer pool has no change by construction: the engine reads its
+own opponents with their card, a transfer is artificial there, and the
+rule does not double it. An earlier version without the guard doubled the
+transfers and read -99 on 159 boards (halves -30 / -69). A version in
+which the doubler passed instead of pulling lost -389 on 388 boards. The
+numbers of the first measurement (natural +94 on 137 boards) used the
+runner without Jacoby at all.
+
+## Our own runout after our 1NT overcall is doubled (Rick, 2026-12-14)
+
+A card setting, `nt_overcalls.direct.runout_after_double`, `transfers` or
+`natural` (settings/nt_overcalls.toml). `transfers` is the old behaviour:
+the systems stay on over the double, with Jacoby. `natural` makes the
+two-level major bids to play (one-nt.bid's natural signoffs, 5+ cards
+and no game interest) and drops the transfers over the double only; the
+rest of the systems-on structure is as before. It covers our 1NT
+*overcall*; `partner.opened` keeps the 1NT opening, which has
+`jacoby_transfers:vs_double`.
+
+The default is `transfers`. Rick's rule was natural if no worse. A/B on
+the same 2,000 deals, the same rules, only the runner's card changed,
+`errors_diff.py` on the runner's contract errors (p default): natural
+is worse by -637 IMPs over 622 changed boards (-1.02 a changed board;
+halves -297 / -340, agree; -1,148 at p = 1), and the first differing calls
+are `1C 1N X: 2D -> 2H` (244) and `1D 1N X: 2D -> 2H` (60). The transfer puts the
+overcaller, the strong hand, in the declarer's seat and hides it from the
+lead, which the contract errors reward. Notes also for the doubling
+errors: the runner's -81 and the opponents' -850 (more of their own
+doubles missed).
 
 ## Sources
 
