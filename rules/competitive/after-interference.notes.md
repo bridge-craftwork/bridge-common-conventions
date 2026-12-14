@@ -859,6 +859,55 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - 2 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
 - 14 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## The cue raise yields to a five-card major; the doubled cue; their redouble (Brill round robin, 2026-12-14)
+
+Thorvald's December robot round robin (Rusty 21st of 25; report in
+rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md`, section 6 fixes 2 and 3).
+
+- **Board 14, 19 tables, -133 X-IMPs.** KT.T9863.Q8.AQ97 after 1C (1S)
+  bid the 2S cue (limit raise or better in clubs, priority 1) over the 2H
+  free bid (priority 0): partner passed the doubled cue's 2S, and 2SX went
+  down three at 10 tables. The cue now `shows` no five-card unbid major
+  unless the hand has game values (`hcp>=13`, `t_band_hcp_min`): the
+  natural suit comes first, the cue is for the hand that cannot show its
+  own suit or that shows it later. The rule's wording (the controller's brief,
+  2026-12-14): "the natural 5-card major must come first".
+  13+ with a five-card major and a club fit still cues (the major follows).
+- **The doubled cue** (`after 1x (1y) 2y (X)`): opener had no rule and
+  passed as "no rule". Now redouble with 14+ total points (the accepting
+  threshold of the undoubled cue), pass with less ("minimum, nothing
+  extra", priority -2); the cue bidder never passes it out: after pass he
+  bids game with 13+ or the limit raise in the suit, after the redouble
+  he bids game. Standard practice for doubled support cue bids (pass: no
+  extras and partner bids again; redouble: accepts); not checked against
+  a text. Not done: opener's natural bids over the double (a long suit, a
+  new suit), and the two-level cue (1x (2y) 3y (X)), which falls to the
+  generic runout.
+- **Generic backstop.** One exists: base.bid's `passes_out_artificial`
+  (our artificial contract, RHO passed) with a -60 runout, and the
+  catch-all passes carry `!passes_out_artificial` (advances.notes.md). It
+  was missing from responder-rebids.bid's and rebids.bid's catch-all
+  passes (17 of them), which is how the cue bidder passed 2S doubled
+  ("No further bid", priority -10, outranked the runout). They carry it
+  now. Other modules' catch-alls (overcalls, vs-preempts, two-suited
+  overcalls, nt-interference) were not audited here: our artificial call
+  hardly arises in those positions; a scan of the 100k for "our
+  artificial contract passed out" would settle it.
+- **Board 10: 1D (1S) X (XX).** Opener had no rule and passed (1 table,
+  1S redoubled +2). `after 1x (1y) X (XX)` now bids a four-card major for
+  the one partner promised (escape), a six-card suit, else passes ("nothing
+  to add, partner decides"); responder-rebids.bid runs a weak negative
+  doubler to a five-card major after (XX) P (P) (see its notes).
+- Tests: after-interference.test (Brill, boards 14 and 10 hands),
+  responder-rebids.test.
+- Measured: targeted A/B, see the PR description.
+
+Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5 and
+6 and `worst25.md` (boards 14 and 10); Rick's 2026-12-14 task; base.bid's
+`passes_out_artificial` (Brill round robin 2026-10-09, board 90000102);
+standard practice for support cue bids and redoubles, not yet cited to a
+text.
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,

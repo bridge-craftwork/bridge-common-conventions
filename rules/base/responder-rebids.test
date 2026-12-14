@@ -614,3 +614,11 @@ S K74.A5.AQ863.Q42      | 1S P 2D P 2N P   | 3S     | extra values over 2NT: the
 S K74.5.AQ863.AKJ4      | 1S P 2D P 3C P   | 3S     | three spades and four clubs with slam values: spades first, not 4C
 S Q7.KJ5.AKQ63.K94      | 1S P 2D P 3C P   | 4NT    | 18 HCP, 19 points, no fit: quantitative
 S Q7.KJ5.AKQ63.AQ4      | 1S P 2D P 3C P   | 6NT    | 21 HCP, no fit: slam in notrump
+
+# Brill round robin 2026-12, board 10: the negative doubler runs from
+# their redouble to his own five-card major when partner passes.
+card    Brill
+dealer  E
+vul     None
+N K6.JT842.53.QJT2      | P 1D 1S X XX P P | 2H     | board 10: 6 HCP, five hearts: runs, not 1S redoubled +2
+N K6.QJT2.53.JT842      | P 1D 1S X XX P P | P      | four hearts only: stays (the double promised four)
