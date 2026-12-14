@@ -106,33 +106,25 @@ after 1x (1N) X (*) when !rho.last=P
        priority -5
 
 # After our penalty double of their 1NT overcall they run, and both of
-# us own the balance: it is a penalty situation, so the doubles of the
-# runout are for penalty, and nobody pulls (rr-2026-12, board 4, Thorvald:
-# 1C 1NT X 2H, West KQJ6 of hearts passed for want of any double, East
-# then pulled to 3C and 2D, 2H doubled stayed undoubled at the table that
-# played it). Four trumps is the threshold: random deals with 11-17 for
-# the opener, 10+ for the doubler, a 15-18 balanced overcaller and a
-# runner with 5-6 hearts and up to 7 HCP (10.5M index, 5,788 boards, even
-# and odd halves agreeing): the runner's 2H goes down at double dummy on
-# 62% of the boards where the opener holds three hearts, 85% with four,
-# 96% with five, and down two or more on 28%, 53% and 81%; the honours in
-# the suit move it little (probes in their-1nt-overcall.notes.md). The
-# doubler's partner passes the runout without four trumps; the doubler
-# then doubles with his own four, and otherwise passes: the pull to three
-# of his suit is gone with the double's values (10+) still facing an
-# opening hand.
-after 1x (1N) X (2z) when z is not x, !rho.last_artificial
+# us own the balance: the doubles of the runout are for penalty
+# (rr-2026-12, board 4, Thorvald: 1C 1NT X 2H, West with KQJ6 of hearts
+# had no double at all). Four trumps is the threshold: random deals with
+# 11-17 for the opener, 10+ for the doubler, a 15-18 balanced overcaller
+# and a runner with 5-6 hearts and up to 7 HCP (10.5M index, 5,788
+# boards, even and odd halves agreeing): the runner's 2H goes down at
+# double dummy on 62% of the boards where the opener holds three hearts,
+# 85% with four, 96% with five, and down two or more on 28%, 53% and 81%;
+# the honours in the suit move it little (their-1nt-overcall.notes.md).
+# The doubler reopens with his own four trumps when opener passed. The
+# call is read as their suit, natural: against a runner who plays
+# transfers it doubles a transfer (notes).
+after 1x (1N) X (2z) when z is not x
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
        priority 1
-after 1x (1N) X (2z) P (P) when z is not x, !lho.last_artificial
+after 1x (1N) X (2z) P (P) when z is not x
   X    "penalty double of the runout, four or more {z}"
        shows z>=4
-       priority 1
-  # The double said no long suit of our own (above), so there is no
-  # call here that the pass rules out but a pull, and that is the one
-  # this pass is for.
-  P    "No further bid"
        priority 1
 
 # Opener after partner's preemptive jump over their 1NT (2026-09-27,
