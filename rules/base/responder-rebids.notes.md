@@ -1399,6 +1399,38 @@ p-weighted; positive = fewer errors):
 - The first version's 5♦ (chosen) cost -10 on 2 boards (1♠-2♦-3♣-5♦
   with opener's hearts stopped, 3NT cold): now read only.
 
+## Fast-arrival follow-ups (Rick, 2026-12-14: yes to all six questions)
+
+- **1M-2x-2NT**: fast arrival adopted there too (3M 16+ support points,
+  slam try; 4M the minimum; priority 2, ahead of fit.bid's 4M). Opener
+  then signs off in 4M with 31 or less on the try's floor (`hcp +
+  length_points + partner.tp(M).min`, rebids.bid, priority 13, ahead of
+  the control bids): the try's 16 is close to the truth, so slam-entry's
+  long-hand 30 sent every minimum 2NT to slam. The sign-off is for the
+  2NT position only: written for every fast-arrival try it cost -286 on
+  the selected deals (1H-2x-2y-3H, opener's minimum with slam values
+  between the hands no longer cued).
+- **Spades first** with three spades, four clubs and slam values: the
+  1M-2x-3z raises take priority 1, ahead of slam-entry's 4m.
+- **No fit, 19+** after 1M-2x-3z: a quantitative 4NT (19-20 points,
+  `strength(points, points) >= slam_invite`, `< slam`) and 6NT
+  (`>= slam`), with two or fewer in opener's major, three or fewer of
+  his minor and no singleton; opener answers by the `asked quant` rules.
+  A direct 4NT is this one; with four of opener's minor slam-entry's 4m
+  agrees it and keycard follows. The other 2/1 positions already had a
+  notrump route (2NT 12-14 or 18+, 3NT 15-17 after a two-level rebid;
+  over-3nt.bid).
+- **1M-2m-3m**: 3M stays the stopper ladder's call (Rick's OK,
+  2026-12-14).
+
+Measured (2,000 selected deals of the fast-arrival set, base the #274
+merge, errors_diff p default): 104 boards changed, **-6.0** (halves
+-3.0 / -3.0): neutral; the 74 2NT boards net 0 (they cost -99 without
+the sign-off), the spades-first boards -3 on 2, opener's sign-off over
+1H-2x-2NT-3H -13 on 4, notrump +13. Tripwire (every scenario, --limit
+50): 21 boards changed, **+37.0** (halves +6 / +31, agree), the 6NT
+calls +50 on 7 boards.
+
 ## Sources
 
 - **Fast arrival** (2026-12-14): Grant and Rodwell, "Two Over One Game
