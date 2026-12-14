@@ -418,7 +418,7 @@ after 1C (P) 1N (P)
 after 1m (P) 1y (P) | 1m (P) 2y (P)
   3N  "18-21 with six or more {m}, to play"
       shows m>=6, hcp=18..21
-      when  y is not m, !wjs_on | !partner.jumped   # opposite a weak jump shift: weak-jump-shifts.bid
+      when  y is not m, !partner.jumped   # opposite a jump shift, weak (weak-jump-shifts.bid) or strong (soloway.bid)
       when  !(weak_nt, partner.last=2C)      # with a weak notrump 1D-2C-3NT is 15-17 balanced (below)
 # Opener's rebid after responder's strong jump shift (1m-2y, 1H-2S): soloway.bid.
 after 1M (P) 1y (P) | 1M (P) 2y (P)
@@ -677,7 +677,7 @@ after 1m (P) 1M (P) 3m (P) 3M (P)
 # 1S-2D-2H, 1H-2C-2D) is natural with no extras in every style. Raises
 # of responder's suit and the jumps (3M six 16-18, 3NT 18-19) are the
 # same in all three.
-after 1M (P) 2x (P) when x is not M, !wjs_on | !partner.jumped   # a weak jump shift: weak-jump-shifts.bid
+after 1M (P) 2x (P) when x is not M, !partner.jumped   # a jump shift, weak (weak-jump-shifts.bid) or strong (soloway.bid)
   # Bergen: 2NT says nothing: any hand without a better call, a 5-3-3-2
   # of any strength below the 3NT rebid, no stopper promised. 2M is six
   # or more, any strength; a new suit is shape, not strength.
