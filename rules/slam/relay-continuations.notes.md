@@ -253,6 +253,26 @@ one-level responses that no longer jump: 1C P 2D -> 1D 125 boards -93, 1D P 2S
 -> 1S 121 -91, 1C P 2H -> 1H 128 -79, 1D P 2H -> 1H 152 -71, 1C P 2S -> 1S 116
 -63.
 
+## Opener over the self-set 3M: tried, not adopted (2026-12-14)
+
+Responder's 3y in (a) sets his own six-card suit opposite opener's
+denial. The controller's diagnosis put -80 net (-285 on the losses) on
+opener's control bids and keycard asks with a singleton or void there
+(S-SJS3 boards 181, 14, 194, S-SJS2 board 1022), so opener was made to
+sign off in 4y with one card or none, above his control bids and keycard
+ask, and responder to pass the sign-off. Measured (fsf-continuations
+b8703b3 against 1466384, actor's contract errors, p default), the
+sign-off lost the solid-suit slams: -146 on S-FSFX (1C-1H-1S-2D-2NT-3H,
+AK98.J.J3.AK6542 opposite AKQ9853: base 7H, signed off 4H), -78, -60
+and -20 on S-SJS, S-SJS2, S-SJS3 (about -300 in all); responder's pass
+of it about -22. Gating it on opener's own slam values left a rule that
+almost never fires (responder's 3y floor gives opener the count). Not
+adopted; the keycard gate after a sign-off (no ask without a known
+eight-card fit) is another branch's, in rkcb-1430.bid.
+
+Opener over the slow 3m with a notrump bid behind him now bids 3NT
+without slam values (it went to 5m): over all five sets of fourth-suit-forcing.notes.md (2026-12-14) 5D -> 3NT +174 and 5C -> 3NT -76.
+
 ## Open
 
 - The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
