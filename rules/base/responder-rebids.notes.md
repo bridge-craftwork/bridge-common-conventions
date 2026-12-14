@@ -1377,3 +1377,62 @@ errors. A 4H rule now takes four hearts and 11+ points.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.
+
+## 3NT needs a fourth-suit stopper; the four-card raise has a slam top (2026-12-13)
+
+After 1m-1M-1M' (1D-1H-1S) responder's 3NT bid with any 13+ hand, stopper
+or not, and the 4M raise took every 13+ hand with four cards, slam
+interest included. Both are bridge errors, and both left fourth suit
+forcing a call that only 16% of the matching hands reached (design
+`docs/drafts/forcing-ask-denials.md` in rusty-bidding-bot, branch
+`forcing-ask-denials`, items P2 and P3).
+
+- **P2.** 3NT after `1x 1y 1z` needs a stopper in the fourth suit (or a
+  card without fourth suit forcing, `!fsf_on`). The condition is the named
+  `fourth_suit_covered(a, b, c)`: every suit is one of the three bid or
+  stopped. The one-level fourth suit (1C-1D-1H, spades) is natural and
+  stays uncovered. Parallel positions (1x-1y-2z, the 3NT at "Opener bid a
+  new suit at the two level") have the same gap and are left for a later
+  change; they are a different population (reverses, jump shifts).
+- **P3.** The 4M raise over 1x-1y-1M gets `when !fit_slam_room(M)`, the
+  slam top fit.bid already uses; slam-interest raises go through fourth
+  suit forcing.
+- Opener's 2NT answer to fourth suit forcing already needs `stop(w)`
+  (fourth-suit-forcing.bid, "A stopper in {w}"); nothing to change there.
+  The design's "no stopper condition" was about the reading, not the
+  rule.
+
+**Measured** (targeted test, S-FSF: 2,000 Pavlicek deals, rotated, dealer
+North, `rbb select`; one binary 0.25.0, `--rules-at a06e3f2` against this
+change, `--par-all`; errors_diff.py, 21GF-DEFAULT both sides):
+
+- VERDICT, the actor's p-weighted contract errors: **+157.0 IMPs** over 124
+  changed boards of 2,000 (+1.27 a changed board); halves +67 / +90, they
+  agree. Taken as doubled (p = 1): +157. Distance from par: +157 (+67 /
+  +90). Doubling errors of the other side -10, context only.
+- Boards changed 124: 24 gained, 5 lost, 95 unchanged in score.
+- By first differing call (gain, boards): 3NT -> 2C +32 (49), 3NT -> 2D
+  +38 (47), 4S -> 2C +42 (10), 4S -> 2D +42 (8), 3NT -> 2H 0 (6), 4S -> 2H
+  +3 (4).
+- Worst five boards (all the slam-interest 4S hands, now 2C-2NT/2S-4S-4NT
+  and 6S, three of them 6S down against a par of 4S+1; the fourth suit
+  exploration works, the slam try on 19 HCP with two keys overbids):
+  boards 348 (-13), 1845 (-13), 1056 (-11), 811 (-4), 1523 (-1, 3NT now
+  by North, one trick better placed). The slam judgment after FSF and
+  4S is a follow-up, not this change.
+- Tripwire, `compare --limit 50` of all scenarios (17,205 boards), against
+  a06e3f2: 7 boards changed (Fourth_Bid_Inviting, Fourth_Suit_Forcing,
+  GIB_1C-P-Resp, Jump_Cuebid_Weak, Minor_Game_Or_Slam,
+  Opps_Weak_Jump_Overcall, Soloway_Jump_Shift_Type-4, one each).
+- `bid check`, `bid test`: 117 files, 0 errors; 4,413 cases, all pass.
+
+
+## Sources (P2, P3)
+
+- Standard practice: notrump after three suits needs a stopper in the
+  fourth, and a four-card major raise with slam values goes through the
+  fourth suit; not yet cited to a book.
+- Rick's ruling 2026-12-13 (artificial forcing asks must not inherit the
+  natural rules' denials); diagnosis and test plan in rusty-bidding-bot
+  `docs/drafts/forcing-ask-denials.md`, sections 3 and 6.
+- Targeted test above, rbb 0.25.0, base pack a06e3f2.
