@@ -2212,7 +2212,12 @@ invites, left failing). No halves-agreeing loss.
 1NT-rebid cuts keep the nominal 12 floor (`t_nt_rebid_floor`). The NMF
 loss through `strength(...)`'s likely floor (`1x-1S-1NT-2m-2S: 4S -> 3S`,
 -60 on 19 boards) is accepted, and responder-rebids.test:114 now
-expects the invite.
+expects the invite. After merging bottom-review 88bbc25 two newer tests
+showed the same drop in new-minor-forcing.bid's continuation cuts
+(new-minor-forcing.test:92 fell to "No rule applies"; fit.test:26 to a
+2NT "no fit" with six spades opposite two), so those cuts read opener's
+minimum 1NT at the nominal 12 too (`strength(points, hcp,
+t_nt_rebid_floor)`), as responder-rebids' do.
 
 ## Sources
 
