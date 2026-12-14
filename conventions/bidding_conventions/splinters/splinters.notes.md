@@ -329,31 +329,42 @@ values opposite the splinter.
   partner has the singleton in, except for the ace" (Western Wales bridge
   club, "Splinter Bids", https://www.bridgewebs.com/westwales/SPLINTER%20BIDS.pdf;
   see also Wikipedia, "Splinter bid"). Not yet cited to a book.
-- **Reading caveat (open).** The engine reads `shows hcp - hcp_in(s)=a..b`
-  as no HCP range at all (explanation: "6+ HCP" for what read "10-12 HCP"),
-  so partner's later slam decisions after a splinter change even with the
-  default setting: on the splinter scenarios 75 boards changed. The honest
-  reading is hcp a..b where the short suit is known honour-free, a..b+4 where
-  not; that is an engine change (the reader), not done here.
+- **Partner's reading** (rbb pull request "hcp_in", engine `knowledge.rs`):
+  `hcp - hcp_in(s) = a..b` is read as HCP a..b+m, m the most the short suit
+  can hold (a void 0, a singleton an ace 4, ...; the jack is not tracked, so a
+  honour-free singleton still reads +1). To keep the default exactly as it was,
+  each range is written `(sstyle is no_honour, hcp=a..b) | (sstyle is not
+  no_honour, hcp - hcp_in(s)=a..b)`: with no honour in the short suit the
+  reading is the old one. `any` reads 10-16 where the default reads 10-12.
 
-Measured with the hcp_in build (rusty-bidding-bot hcp-in-primitive), errors_diff,
-the actor's contract errors, p default; base = pack at 98602e1 (#281 merged).
-S-SPL: the same 2,000 deals as above. SC: Splinters, Splinters_By_Opener,
-Gavin_Strong/Weak_Splinter, Splinters_after_Minor, Two_Over_One.
+Measured with the hcp_in build (rusty-bidding-bot hcp-in-primitive, with the
+reader), errors_diff, the actor's contract errors, p default; base = pack at
+98602e1 (#281 merged). S-SPL: the same 2,000 deals as above. SC: Splinters,
+Splinters_By_Opener, Gavin_Strong/Weak_Splinter, Splinters_after_Minor,
+Two_Over_One. Runs: spl-runs/w/.
 
 | Comparison | Set | Boards changed | VERDICT | per changed board | halves |
 |---|---|---|---|---|---|
-| default+fix vs base | S-SPL | 2 | +0.0 | 0.00 | +0.0 / +0.0 |
-| default+fix vs base | SC | 75 | +126.7 | +1.69 | +45.8 / +80.8, agree |
-| `any`+fix vs default+fix | S-SPL | 709 | +3.9 | +0.01 | +133.1 / -129.2, differ |
-| `any`+fix vs default+fix | SC | 399 | +178.3 | +0.45 | +105.3 / +73.0, agree |
-| `any`+fix vs base | S-SPL | 711 | +3.9 | +0.01 | +133.1 / -129.2, differ |
-| `any`+fix vs base | SC | 473 | +305.0 | +0.64 | +151.2 / +153.8, agree |
+| default+fix vs base | S-SPL | 0 | +0.0 | | |
+| default+fix vs base | SC | 0 | +0.0 | | |
+| default+fix vs base | all scenarios (--limit 50) | 0 | +0.0 | | |
+| `any`+fix vs default+fix | S-SPL | 710 | -11.1 | -0.02 | +129.1 / -140.2, differ |
+| `any`+fix vs default+fix | SC | 469 | +301.0 | +0.64 | +140.2 / +160.8, agree |
 
-`any` without the fix was -296.8 on S-SPL (section above). With it the loss is
-gone (+3.9, halves disagree: break-even), and `any` gains on the splinter
-scenarios. The default+fix gain on SC comes from the changed reading, not from
-the singleton, so it is not credit for the fix.
+`any` without the fix was -296.8 on S-SPL (section above). With the fix the
+loss is gone (-11.1 over 710 boards, halves disagree: break-even), and on
+the splinter scenarios `any` gains. Both clear the -0.1 per changed board
+line.
+
+**Separate finding: the reading of a splinter's HCP.** In the base pack,
+every splinter's `shows hcp=a..b` was split (rules only, branch
+`splinter-loose-reading`) into `shows hcp>=a` with the original range in a
+selection-only `when`: the same bids, but partner no longer reads the top of
+the range. A/B against base: S-SPL 1 board, 0.0; SC 73 boards, **+137.7
+(+1.89 per changed board; halves +45.8 / +91.8, agree)**. The tight "10-12
+HCP" reading misleads opener's slam tries: the changes are opener's calls
+after the splinter (first differing calls P 3N P: pass -> 4N / 6C / 6D). The
+gain is not credit for the singleton fix.
 
 ## Sources
 
