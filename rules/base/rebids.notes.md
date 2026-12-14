@@ -2207,6 +2207,13 @@ game cuts after 1x-1S-1NT-2m-2S (`P 2S P: 4S -> 3S`, -60 on 19 boards)
 and fit.bid's `fit_game_values` (responder-rebids.test:114 still
 invites, left failing). No halves-agreeing loss.
 
+**Ruling (Rick, 2026-12-14, option c): accepted as is.** The minimum
+1NT rebid reads 11-14 honestly (the card's opening floor). Responder's
+1NT-rebid cuts keep the nominal 12 floor (`t_nt_rebid_floor`). The NMF
+loss through `strength(...)`'s likely floor (`1x-1S-1NT-2m-2S: 4S -> 3S`,
+-60 on 19 boards) is accepted, and responder-rebids.test:114 now
+expects the invite.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
