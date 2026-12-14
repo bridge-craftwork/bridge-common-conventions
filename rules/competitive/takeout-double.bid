@@ -227,16 +227,14 @@ after (1x) X (P) 1y (P)
   # A strong one-suiter jumps (Robson/Segal, Partnership Bidding, the
   # strong double's second call; Bergen, Points Schmoints): six cards
   # and the jump raise's 19.
-  jump(S) "{t_forced_jump_raise_points_min}+ total points and a six-card spade suit, a jump"
+  jump(S) "{t_forced_jump_raise_points_min}+ total points and a six-card spade suit, a jump, invitational"
       converts X
-      sets   forcing=round
-      shows S>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3
+      shows S>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3, hcp<=oc_max+4
       when  x is not S, y is not S
       priority 1
-  jump(H) "{t_forced_jump_raise_points_min}+ total points and a six-card heart suit, a jump"
+  jump(H) "{t_forced_jump_raise_points_min}+ total points and a six-card heart suit, a jump, invitational"
       converts X
-      sets   forcing=round
-      shows H>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3
+      shows H>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3, hcp<=oc_max+4
       when  x is not H, y is not H
       priority 1
   # The strong double with no suit of its own and no fit: the cue bid of
@@ -366,6 +364,16 @@ after td_cue
 # was missed). He raises with three, shows a new four-card suit, bids
 # notrump with their suit stopped, or rebids his own five.
 after td_new
+  # The jump is invitational (Rick 2026-12-14): 19-20 HCP, six cards. Game
+  # with a doubleton and 6+ total points, else pass.
+  4{z} "game, {z} agreed by the jump, six or more total points"
+      shows z>=2, hcp+length_points>=6
+      when  partner.jumped, z is H | z is S
+      priority 2
+  P   "declines the invitation, under six total points"
+      shows hcp+length_points<=5
+      when  partner.jumped
+      priority 2
   cheapest(z) "raise, three or more {z}, answering the strong new suit" shows z>=3
       priority 1
   cheapest(S) "four or more spades, answering the strong new suit"   shows S>=4

@@ -608,7 +608,7 @@ lost 155 X-IMPs at DD (about 0.31 a board). Today's calls:
 | 1D X P 1S P, no fit, no five-card suit of his own | cue bid of their suit, 2D: 18+, any shape, artificial, forcing for a round (lowest priority: every natural rebid outranks it) |
 | the same with a five-card major | the suit, not forcing, at most 20 HCP (21+ cues first; Rick 2026-12-14 reversed the forcing major of #287) |
 | the same with a five-card minor | the suit, not forcing, at most 20 HCP (21+ cues: board 12 over 1C) |
-| the same with a six-card major and 19+ | the jump in the suit, forcing for a round |
+| the same with a six-card major and 19-20 HCP | the jump in the suit, invitational, not forcing (Rick 2026-12-14); 21+ cues; advancer passes under 6 total points, bids the major game with 6+ and two cards |
 | balanced 19-21, their suit stopped | 1NT / 2NT, unchanged (a semi-balanced version, any shape with no singleton, lost the advancer's game bid: responder-rebids.bid:1750 needs `partner.balanced`; first A/B -152 IMPs; not adopted) |
 | 1C X 2C P P, 1D X 3D P P with 18+ | the second double (extras, still takeout), whatever the length of their suit |
 
@@ -692,6 +692,11 @@ only 6 boards changed (advancer's answers still outrank a pass, so a
 non-forcing suit is mostly answered the same); VERDICT -0.6 IMPs (-0.10 per
 changed board, -0.0003 per population board), halves +6.1 / -6.7, which
 differ: no loss, adopted.
+
+**Invitational jump (Rick 2026-12-14):** the six-card major jump after
+(1x) X (P) 1y (P) is invitational, not forcing, capped at 20 HCP; game-going
+hands cue first. Advancer: game with six or more total points and a
+doubleton in the major, else pass. Measurement below in the PR.
 
 ## Sources
 
