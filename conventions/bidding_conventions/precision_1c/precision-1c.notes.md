@@ -117,6 +117,16 @@ Not in the book's Part 1, kept as ours: the 1♣ 15-point upgrade test, the
 7-point step-response upgrade (p. 36 gives the principle, not a count).
 Open for P2: the 2♥-response structure after 2♣ (p. 75) and the 1♦ rebids.
 
+## Floor-only reading of the 1H game-forcing response (2026-12-14)
+
+The 1C-1H "game forcing, 8-11 HCP" response shows `hcp>=8 | upgrade7`; its
+top (11) moved to the rule's selection-only `when` (`hcp<=11 | upgrade7`),
+so opener no longer reads a cap: the 12+ responses are the other calls.
+Same bids. errors_diff vs bottom-review on the 17 scenarios that reach the
+rule (8,500 boards): 2 changed, +7.0 (+3.50 per changed board, +0.0008 per
+board; halves +0.0 / +7.0, differ; P 1H P: 3N -> 6N); tripwire (`--limit 50`)
+0 changed. Part of the floor-only audit (Rick 2026-12-14).
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
