@@ -31,7 +31,20 @@ module vs-1nt "Over their 1NT: what every defence shares"
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
   param  defw = defence_to_1nt.weak
-  param  cue2 = tuning.competitive.vs_1nt.cue_transfer_two_suiter   # false; bba true: a cue of the transfer's suit is a two-suiter
+  param  cue2 = tuning.competitive.vs_1nt.cue_transfer_two_suiter   # false: a cue of the transfer's suit is a takeout cue; bba true: a two-suiter
+  param  ldd = competitive_bidding/lead_directing_doubles default false   # the card's own lead-directing doubles (lead-directing-doubles.bid) answer over 1N P 2x
+  param  t_o2_points_min = tuning.competitive.overcalls.direct.level_2_12.points_min   # 12, as the natural overcall of 1N
+  param  t_o2_hcp_max = tuning.competitive.overcalls.direct.level_2_17.hcp_max   # 17
+  param  t_o3_hcp_min = tuning.competitive.overcalls.direct.level_3.hcp_min   # 14
+  param  t_o3_length_min = tuning.competitive.overcalls.direct.level_3.length_min   # 6
+  param  t_o3_pre_length_min = tuning.competitive.overcalls.direct.level_3_7.length_min   # 7
+  param  t_o3_pre_hcp_min = tuning.competitive.overcalls.direct.level_3_4.hcp_min   # 4
+  param  t_o3_pre_hcp_max = tuning.competitive.overcalls.direct.level_3.hcp_max   # 10
+  param  t_lead_hcp_min = tuning.competitive.vs_1nt.transfer_double.hcp_min   # 6
+  param  t_cue2_points_min = tuning.competitive.vs_1nt.transfer_cue.points_min   # 16
+  param  t_cue4_points_min = tuning.competitive.vs_1nt.texas_cue.points_min   # 20
+  param  t_o4_points_min = tuning.competitive.vs_1nt.texas_overcall.points_min   # 15
+  param  t_tdbl_points_min = tuning.competitive.vs_1nt.completed_transfer_double.points_min   # 14
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_invitational_raise_hcp_max = tuning.competitive.vs_1nt.invitational_raise.hcp_max   # 12
   param  t_invitational_raise_hcp_min = tuning.competitive.vs_1nt.invitational_raise.hcp_min   # 11
@@ -74,7 +87,124 @@ after (1N) when !(def is none) | nt_weak_part
 after (1N) | (1N) P (P)
   P   "No overcall"             priority -10
 
-# ── Their transfer: the cue of its suit (`competitive.vs_1nt.cue_transfer_two_suiter`) ──
+# ── Their transfers and Stayman (Rick 2026-12-13) ────────────────────
+# Over their artificial 2C (Stayman), 2D / 2H (Jacoby) and 4D / 4H (Texas),
+# after partner's pass of the 1NT (the pattern `(1N) P (2D)` is the seat
+# of the second defender), the artificial bid's own suit and its anchor
+# (the suit it asks for or shows) mean something other than a natural bid:
+#   X          lead-directing: length and strength in the suit THEY bid
+#              (the transfer suit, clubs over Stayman), not a takeout
+#              (Bridge Bum, "Lead-Directing Double"; GIB's tree: "6+ HCP;
+#              rebiddable").
+#   the cue    a bid of the anchor suit (2H over 2D, 2S over 2H, 4H over
+#              4D, 4S over 4H): a takeout cue, short in the anchor suit
+#              with three or more cards in each other suit (GIB: 16+ total
+#              points at the two level, 20+ at the four level). With
+#              `cue_transfer_two_suiter` (BBA) it is a two-suiter instead
+#              (below).
+#   the rest   natural, at the values of the natural defence over the
+#              1NT itself (overcalls.bid): five cards, 12+ total points at
+#              the two level, a six-card suit and 14+ HCP at the three
+#              level, the seven-card preempt, the suit's quality counts.
+# The 16+ "extra values" calls these hands used to get came from
+# advances.bid's "a defender with extra values does not fall silent",
+# written for a defender who has already called; it read this second
+# defender, who has not, as one (vs-1nt.notes.md).
+define tr_lead(s)   = s>=5, quality(s)>=good, hcp>=t_lead_hcp_min
+define tr_nat5(s)   = s>=5, quality(s)>=fair, hcp+length_points>=t_o2_points_min, hcp<=t_o2_hcp_max | s>=6
+define tr_nat3(s)   = s>=t_o3_length_min, quality(s)>=fair, hcp>=t_o3_hcp_min
+define tr_pre3(s)   = s>=t_o3_pre_length_min, hcp=t_o3_pre_hcp_min..t_o3_pre_hcp_max
+define tr_takeout(a) = a<=2, (a is S | S>=3), (a is H | H>=3), D>=3, C>=3
+
+# Over 2D, a transfer to hearts: hearts is the cue, diamonds the double.
+after (1N) P (2D)
+  X   "lead-directing double, a good diamond suit"       shows tr_lead(D)
+      priority 1
+      when  !ldd
+  2S  "natural, five spades, {t_o2_points_min}+ total points"   shows tr_nat5(S), S>=C, S>=D
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>D, C>S
+  3D  "natural, six diamonds, {t_o3_hcp_min}+ HCP"        shows tr_nat3(D), D>=C, D>S
+  3C  "preemptive, seven clubs"                           shows tr_pre3(C)
+      priority 1
+  3D  "preemptive, seven diamonds"                        shows tr_pre3(D)
+      priority 1
+  3S  "preemptive, seven spades"                          shows tr_pre3(S)
+      priority 1
+after (1N) P (2D) when !cue2
+  2H  "takeout cue of the transfer's suit, short hearts, {t_cue2_points_min}+ total points"   alert
+      shows tr_takeout(H), hcp+length_points>=t_cue2_points_min
+      priority 1
+# Over 2H, a transfer to spades: spades is the cue, hearts the double.
+after (1N) P (2H)
+  X   "lead-directing double, a good heart suit"          shows tr_lead(H)
+      priority 1
+      when  !ldd
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>D, C>H
+  3D  "natural, six diamonds, {t_o3_hcp_min}+ HCP"        shows tr_nat3(D), D>=C, D>H
+  3H  "natural, six hearts, {t_o3_hcp_min}+ HCP"          shows tr_nat3(H), H>=C, H>=D
+  3C  "preemptive, seven clubs"                           shows tr_pre3(C)
+      priority 1
+  3D  "preemptive, seven diamonds"                        shows tr_pre3(D)
+      priority 1
+  3H  "preemptive, seven hearts"                          shows tr_pre3(H)
+      priority 1
+after (1N) P (2H) when !cue2
+  2S  "takeout cue of the transfer's suit, short spades, {t_cue2_points_min}+ total points"   alert
+      shows tr_takeout(S), hcp+length_points>=t_cue2_points_min
+      priority 1
+# Over Stayman: clubs is the artificial suit, so the double shows clubs and
+# every other suit is natural.
+after (1N) P (2C)
+  X   "lead-directing double, a good club suit"           shows tr_lead(C)
+      priority 1
+      when  !ldd
+  2S  "natural, five spades, {t_o2_points_min}+ total points"   shows tr_nat5(S), S>=H, S>=D, S>=C
+  2H  "natural, five hearts, {t_o2_points_min}+ total points"   shows tr_nat5(H), H>S, H>=D, H>=C
+  2D  "natural, five diamonds, {t_o2_points_min}+ total points" shows tr_nat5(D), D>S, D>H, D>=C
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>S, C>H, C>D
+  3C  "preemptive, seven clubs"                           shows tr_pre3(C)
+      priority 1
+  3D  "preemptive, seven diamonds"                        shows tr_pre3(D)
+      priority 1
+  3H  "preemptive, seven hearts"                          shows tr_pre3(H)
+      priority 1
+  3S  "preemptive, seven spades"                          shows tr_pre3(S)
+      priority 1
+# Over Texas: the double, the takeout cue at the four level, and a natural
+# four-level major (GIB's tree: 5+ spades and 15+ total points over 4D).
+after (1N) P (4D)
+  X   "lead-directing double, a good diamond suit"        shows tr_lead(D)
+      priority 1
+  4S  "natural, five spades, {t_o4_points_min}+ total points"   shows S>=5, quality(S)>=good, hcp+length_points>=t_o4_points_min
+after (1N) P (4D) when !cue2
+  4H  "takeout cue of the transfer's suit, short hearts, {t_cue4_points_min}+ total points"   alert
+      shows tr_takeout(H), hcp+length_points>=t_cue4_points_min
+      priority 1
+after (1N) P (4H)
+  X   "lead-directing double, a good heart suit"          shows tr_lead(H)
+      priority 1
+after (1N) P (4H) when !cue2
+  4S  "takeout cue of the transfer's suit, short spades, {t_cue4_points_min}+ total points"   alert
+      shows tr_takeout(S), hcp+length_points>=t_cue4_points_min
+      priority 1
+
+# ── Their transfer completed: the double is takeout ──────────────────
+# Once opener completes the transfer the suit is natural, and a double of
+# it is for takeout, from the next seat or the balancing one (GIB's tree
+# at 1N P 2D P 2H and 1N P 2D P 2H P P: "Takeout double, 3+ in each other
+# suit, 2- in theirs, 14-20 total points"; BBO Forums, "Double of a Jacoby
+# Transfer for Takeout": pass the transfer, double the completion). The
+# penalty doubles of penalty-doubles.bid keep the hands long in the suit.
+after (1N) P (2D) P (2H) | (1N) P (2D) P (2H) P (P)
+  X   "takeout double of the completed transfer, short hearts, {t_tdbl_points_min}+ total points"
+      shows tr_takeout(H), hcp+length_points>=t_tdbl_points_min
+      priority 1
+after (1N) P (2H) P (2S) | (1N) P (2H) P (2S) P (P)
+  X   "takeout double of the completed transfer, short spades, {t_tdbl_points_min}+ total points"
+      shows tr_takeout(S), hcp+length_points>=t_tdbl_points_min
+      priority 1
+
+# ── A cue of their transfer as a two-suiter, BBA's style (cue_transfer_two_suiter) ──
 # BBA's treatment, general.style=bba (bba-gap 2026-12-11: 1NT P 2D and
 # 1NT P 2H, 69 boards, -53 IMPs on our contract errors; alert "Michaels
 # Cuebid"): after partner's pass and their transfer, a bid of the suit

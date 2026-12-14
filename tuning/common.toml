@@ -584,7 +584,12 @@
 "advances.second_call.mixed_raise_support.support_points_max" = { value = 9, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
 "advances.second_call.mixed_raise_support.support_points_min" = { value = 7, kind = "agreement", desc = "3x: Mixed raise: 4+ {y}, 7-9 support points" }
 "cappelletti.direct.cappelletti_long_suit.hcp_min" = { value = 10, kind = "agreement", desc = "2C: Cappelletti: one long suit, six or more" }
-"vs_1nt.cue_transfer_two_suiter" = { value = false, kind = "switch", desc = "(1N) P (2D/2H): a cue of the transfer's suit shows the other major and a minor, 5-5 (BBA: Michaels cuebid)" }
+"vs_1nt.cue_transfer_two_suiter" = { value = false, kind = "switch", desc = "(1N) P (2D/2H): false, a cue of the transfer's suit is a takeout cue (GIB, the textbooks); true, it shows the other major and a minor, 5-5 (BBA: Michaels cuebid)" }
+"vs_1nt.transfer_double.hcp_min" = { value = 6, kind = "agreement", desc = "(1N) P (2D): lead-directing double of the transfer, a good five-card suit or longer in it, 6+ HCP (GIB tree: 6+ HCP, rebiddable)" }
+"vs_1nt.transfer_cue.points_min" = { value = 16, kind = "agreement", desc = "(1N) P (2D): takeout cue of the transfer's suit, 16+ total points (GIB tree)" }
+"vs_1nt.texas_cue.points_min" = { value = 20, kind = "agreement", desc = "(1N) P (4D): takeout cue of the Texas suit, 20+ total points (GIB tree)" }
+"vs_1nt.texas_overcall.points_min" = { value = 15, kind = "agreement", desc = "(1N) P (4D): natural 4S over Texas, 15+ total points (GIB tree)" }
+"vs_1nt.completed_transfer_double.points_min" = { value = 14, kind = "agreement", desc = "(1N) P (2D) P (2H): takeout double of the completed transfer, 14+ total points (GIB tree)" }
 "vs_preempts.doubler_cue" = { value = false, kind = "switch", desc = "(2M) X P 2N P: the doubler with 18+ and four of the other major cues their suit, game forcing, instead of completing the relay (BBA)" }
 "after_interference.leb1m.direct_hcp_min" = { value = 11, kind = "agreement", desc = "1m (2M): with Lebensohl, a direct three-level suit from this many HCP; a weaker hand with a six-card suit relays through 2NT" }
 "after_interference.leb1m.relay_hcp_min" = { value = 8, kind = "agreement", desc = "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, from this many HCP" }
@@ -884,3 +889,7 @@
 "leave_to_partner" = { value = 0, min = 0, max = 500, kind = "judgment", desc = "Engine: we.compete, added to stop in the direct seat when partner still has a call (0 until fitted with the band, decision 5)" }
 "p_partscore" = { value = 30, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours below the five level, percent" }
 "p_high" = { value = 50, min = 0, max = 100, kind = "judgment", desc = "Engine: we.compete, their chance of doubling a failing contract of ours at the five level or higher, percent" }
+
+# Forcing asks and top slices (rbb docs/JUDGMENT-LAYER.md section 4; Rick 2026-12-13).
+[reading]
+"ask_top_slices" = { value = "deny", options = ["deny", "skip"], kind = "switch", desc = "Engine: whether an artificial call that sets forcing=round|game and has no strength top of its own (NMF, fourth suit forcing, Stayman, a transfer) takes the denials of outranking rules that only cap it, top slices such as Gerber or 6NT: deny (every denial, as before), skip (shape and band denials only). An engine that reads rule language 6 acts on it; an older one ignores it" }
