@@ -82,6 +82,17 @@ when answered fsf(x, y, z, w)
       when  z is C | z is D
       sets  trump=z, forcing=game
       priority 1
+# Responder's own minor, raised by opener's three-card answer to the fourth
+# suit (1C-1D-1S-2H-3D): the fit is known and 3NT is the minimum; four of
+# the minor, bypassing 3NT in a game force, is the slow call with slam
+# interest (2026-12-14, S-SOLN: the 15-16 responders that no longer jump
+# shift passed 3NT with a nine-card fit).
+when answered fsf(x, y, z, w), partner.y>=3
+  4y  "game forcing, slam interest, {y} agreed"
+      shows we.fit(y).min>=8, relay_interest(y)
+      when  y is C | y is D
+      sets  trump=y, forcing=game
+      priority 1
 when answered nmf | answered nmf_gf | answered xy_gf
   3C  "game forcing, slam interest, ♣ fit"
       shows we.fit(C).min>=8, relay_interest(C)
@@ -129,5 +140,11 @@ when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
 # measurement, 2026-12-13: 4S to 5S, 15 boards of S-SJS, -38).
 when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=3{trump}, partner.last=4{trump}, trump is H | trump is S
   P   "to play, opener signed off"
-      when  !slam_count(trump)
+      when  !we.worth_yes(6, trump, 0)
+      priority 5
+
+# The same after the slow four of a minor and opener's five.
+when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=4{trump}, partner.last=5{trump}, trump is C | trump is D
+  P   "to play, opener signed off"
+      when  !we.worth_yes(6, trump, 0)
       priority 5
