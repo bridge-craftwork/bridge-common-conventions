@@ -2,9 +2,9 @@ id = "competitive_bidding/suction"
 name = "Suction"
 source = "proposed"
 level = 8
-contexts = ["vs_notrump"]
-implements = ["defence_to_1nt"]
-names = ["Suction"]
+contexts = ["vs_notrump", "vs_openings"]
+implements = ["defence_to_1nt", "defence_to_strong_openings"]
+names = ["Suction", "Suction over 1♣"]
 summary = """
 Over their 1NT, each two-level suit bid shows either the next suit up or the
 other two suits, so the overcall is ambiguous by design and partner bids the
@@ -13,3 +13,19 @@ next suit to find out.
 see = [
   { title = "Suction", site = "Bridge Bum", url = "https://www.bridgebum.com/suction.php" },
 ]
+
+[treatments.balancing]
+kind    = "enum"
+label   = "Suction in the balancing seat"
+options = ["direct", "rotated"]
+default = "direct"
+desc    = "rotated: in the seats where their opener is on our left ((1NT) P (P), (2NT) P (P), and the fourth seat after 1♣-1♦ and 2♣-2♦) a suit bid shows the next two suits up, or the suit above those (2♣ = ♦+♥ or ♠), so the overcaller names and plays his one-suiter and the opener is on lead; X and NT keep their direct meanings"
+level   = 9
+
+[treatments.weak_nt_double]
+kind    = "enum"
+label   = "Suction double of a weak 1NT"
+options = ["suction", "penalty", "natural"]
+default = "suction"
+desc    = "penalty: over a weak 1NT (a range whose top is 14 or less) X is for penalties with at least the bottom of their announced range in HCP, and clubs and hearts have no call; applies where Suction is the defence_to_1nt.weak part. natural: over a weak 1NT Suction is off and the natural overcalls are played (Suction stays on over a strong 1NT), whether the card fills the weak part or not"
+level   = 9

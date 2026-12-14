@@ -137,3 +137,22 @@ E 7.AQ43.KQ85.K863      | 2S X P 2N P      | 3C  | 13 HCP: completes the relay
 card    21GF-DEFAULT
 dealer  N
 E AQJ7.QJ.J85.AQJ6      | 2H X P 2N P      | 3C  | by default the doubler completes the relay as asked
+
+# Their 2C is read from their card (ew-card): a 21GF strong 2C reaches the strong-2C
+# defence (`(2C:strong)`), not the weak-two rules. (SMP's natural 2C is vs-natural-2c on the
+# precision branch, not here.)
+card    21GF-DEFAULT
+ew-card 21GF-DEFAULT
+dealer  E
+vul     None
+S AQ53.K964.QJ72.8   | 2C | P  | their strong 2C: no takeout double
+S KQJ953.A4.K82.Q5   | 2C | P  | their strong 2C: no natural overcall
+
+# Benjamin's 2D is a game force, not a weak two: the weak-two defence does not read it.
+card    21GF-DEFAULT
+ew-card 21GF-DEFAULT bidding_conventions/benjamin_2d=true
+S AQ53.K964.QJ72.8   | 2D | P  | Benjamin 2D (22+): no takeout double
+S KQJ953.A4.K82.Q5   | 2D | P  | Benjamin 2D: no jump overcall
+card    21GF-DEFAULT
+ew-card 21GF-DEFAULT
+S KQJ953.A4.K82.Q5   | 2D | 3S | a weak 2D: a good six-card suit still jumps

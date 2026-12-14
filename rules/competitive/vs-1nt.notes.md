@@ -41,6 +41,33 @@ unset or `other`.
 and now write the new path. BBA has no key for DONT, Meckwell or
 Modified Cappelletti. No new key was mapped and none was guessed.
 
+## The weak part (2026-12-13, the Suction work)
+
+`defence_to_1nt.weak` is read. Rick 2026-12-13 (answer 4 of the Suction
+design, pack #242): **a weak 1NT is a range whose top is 14 or less**;
+14-16 and up are strong. The range is read from THEIR side: the
+announced range their card gives the 1NT, `rho.hcp.max` at `(1N)` and
+`lho.hcp.max` at `(1N) P (P)`. Our card says only which defence we play.
+`vs-1nt.bid` defines it once, for every module:
+
+```
+define their_nt_weak_top = 14
+define nt_weak_part = !(defw is none), (rho.opened, rho.hcp.max<=their_nt_weak_top) | (lho.opened, lho.hcp.max<=their_nt_weak_top)
+```
+
+Every defence module (Cappelletti and Modified Cappelletti, Multi-Landy
+and Landy, DONT, Meckwell, Suction, the natural overcalls, and the
+shared preempts and answers) now reads `(def is X, !nt_weak_part) |
+(defw is X, nt_weak_part)`. With `weak` unset `nt_weak_part` is false
+everywhere, so a card that fills only `strong` plays exactly as before
+(the tripwire: 0 changed calls on 21GF-DEFAULT, 21GF-GIB and Brill).
+`competitive.vs_1nt_strong_includes` (a card integer, never read) is
+superseded by the rule above and stays unread. Tests: the end of
+`vs-1nt.test` (Cappelletti, DONT, natural; the 14-16 and 10-12 edges;
+the balancing seat) and one block each in the Meckwell, Multi-Landy and
+Suction tests use
+an `ew-card` with `notrump.one_nt.range_min=12 range_max=14`.
+
 ## The shared answers
 
 - **Both majors** (Cappelletti 2♦, Landy/Multi-Landy 2♣, DONT 2♥,
@@ -165,6 +192,7 @@ IMPs with us passing. Not changed by default.
 
 ## Sources
 
+- Rick, 2026-12-13: a weak 1NT is a range whose top is 14 or less (the Suction design, pack #242, answer 4). Our own reading of "weak" from their announced range, not a card integer.
 - Bridge Bum: "Cappelletti (Hamilton)", https://www.bridgebum.com/cappelletti.php
   (with its Modified Cappelletti section); "DONT",
   https://www.bridgebum.com/dont.php; "Meckwell Defense to 1NT",
@@ -199,9 +227,12 @@ overcaller's answers), `vs-1N-mlandy.toml` (21GF-Multi, 1,000).
 - **Which yardstick** decides the thresholds (the penalty double at 15,
   the minimum for the two-suiters)? The card decides the defence; the
   thresholds follow BBA and the sources where they agree.
-- **Their weak notrump**: `vs_1nt_weak.system` loads but is not read;
-  the strong-notrump scheme is played against every range. Reading it
-  needs the opener's range in the context (their 1NT's `hcp.max`).
+- **Natural against a weak 1NT, a convention against a strong one**:
+  `defence_to_1nt.weak` unset means "the strong part, every range", so
+  there is no card setting for natural over a weak 1NT beside a
+  conventional strong part. (`weak = landy` is the nearest: natural
+  except 2C.) Needs a convention that names "natural", or an explicit
+  `none`.
 - Competitive continuations when the opener's side bids over our call
   are not written (the fallback is pass).
 - Systems (Stayman, transfers) by the advancer of a 1NT *overcall* are

@@ -30,6 +30,7 @@ module vs-1nt "Over their 1NT: what every defence shares"
   needs  base
   skill  competitive_bidding/defense_vs_1nt
   param  def = defence_to_1nt.strong
+  param  defw = defence_to_1nt.weak
   param  cue2 = tuning.competitive.vs_1nt.cue_transfer_two_suiter   # false; bba true: a cue of the transfer's suit is a two-suiter
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_invitational_raise_hcp_max = tuning.competitive.vs_1nt.invitational_raise.hcp_max   # 12
@@ -41,6 +42,19 @@ module vs-1nt "Over their 1NT: what every defence shares"
   param  t_preemptive_points_max = tuning.competitive.vs_1nt.direct.preemptive.points_max   # 11
   param  t_weak_hcp_max = tuning.competitive.vs_1nt.weak.hcp_max   # 4
 
+# ── Which defence: the strong part or the weak part ──────────────────
+# `defence_to_1nt.strong` is played against every 1NT unless the card
+# also fills `defence_to_1nt.weak` and their 1NT is weak (Rick 2026-12-13:
+# a weak 1NT is a range whose top is 14 or less; 14-16 and up are strong).
+# Their range is read from THEIR side, the announced range their card
+# gives the 1NT (`rho.hcp.max` at (1N), `lho.hcp.max` at (1N) P (P)); our
+# card says only which defence we play. With `weak` unset `nt_weak_part`
+# is false everywhere and the strong part plays against every range, as
+# before. A defence module reads `def is X, !nt_weak_part | defw is X,
+# nt_weak_part` (its own `param defw = defence_to_1nt.weak`).
+define their_nt_weak_top = 14       # primitive: the top of a weak 1NT (an agreement of the definition, not of a card)
+define nt_weak_part = !(defw is none), (rho.opened, rho.hcp.max<=their_nt_weak_top) | (lho.opened, lho.hcp.max<=their_nt_weak_top)
+
 # ── Preempts and the pass ────────────────────────────────────────────
 # With a conventional defence a seven-card suit jumps to the three level
 # only when it is too weak for the one-suited call: BBA on 21GF-DEFAULT
@@ -48,7 +62,7 @@ module vs-1nt "Over their 1NT: what every defence shares"
 # (probes/vs-1N-capp.toml). We preempt up to 11 counting a point a card
 # beyond four, one below the one-suiter's 12: 4-8 HCP with seven cards.
 # The natural defence keeps its own 4-10 (overcalls.bid).
-after (1N) when !(def is none)
+after (1N) when !(def is none) | nt_weak_part
   3S  "Preemptive: seven spades"                  shows S>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
       priority 1
   3H  "Preemptive: seven hearts"                  shows H>=t_preemptive_length_min, hcp>=t_preemptive_hcp_min, hcp+length_points<=t_preemptive_points_max
