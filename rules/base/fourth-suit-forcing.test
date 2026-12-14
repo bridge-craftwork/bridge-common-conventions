@@ -48,3 +48,17 @@ S AQJ432.K2.K2.A32      | 1D P 1S P 2C P 2H P 2NT P       | 3S   | the same afte
 S QJ5432.K2.A2.K32      | 1D P 1S P 2C P 2H P 2NT P       | 4S   | six spades, 12: the minimum
 S K2.AQJ432.K2.A32      | 1C P 1H P 1S P 2D P 2NT P       | 3H   | after 1C-1H-1S: six hearts, 17
 S Q2.KQJ432.A2.J32      | 1C P 1H P 1S P 2D P 2NT P       | 4H   | six hearts, 13: the minimum
+
+# ── The one-level fourth suit is natural; the jump to 2S asks (ACBL,
+# "Fourth-suit Forcing"; S-SJS3 board 271, 2026-12-14).
+S KQ32.32.AQJ53.K2      | 1C P 1D P 1H P                  | 1S   | four spades: natural, forcing one round
+S Q2.A32.AQJ53.K32      | 1C P 1D P 1H P                  | 2S   | game values, no four spades: the jump is the ask
+S .A975.AKJ753.AT3      | 1C P 1D P 1H P                  | !1S  | a spade void never bids a natural 1S
+N K32.KQ32.4.AQJ32      | 1C P 1D P 1H P 2S P             | 2NT  | opener: a spade stopper
+N 3.AKQ2.Q4.AQJ532      | 1C P 1D P 1H P 2S P             | 3C   | opener: no stopper, six clubs
+
+# ── Over the self-set 3M (six opposite opener's denial): a singleton or
+# void signs off at once, and responder stops (2026-12-14).
+N K32.2.AKJ4.AQJ32      | 1D P 1H P 2C P 2S P 2NT P 3H P  | 4H   | 17 but a singleton heart: no control bid, no keycard
+N K32.Q2.AKJ4.AJ32      | 1D P 1H P 2C P 2S P 2NT P 3H P  | 4NT  | 18 with a doubleton: keycard
+S 2.AKQJ432.K2.A32      | 1D P 1H P 2C P 2S P 2NT P 3H P 4H P | P | opener declined: no keycard ask on a possible 7-card fit

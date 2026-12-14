@@ -11,7 +11,8 @@
 # clubs): on the game-forcing card 12 HCP bids 2NT and 14-15 bid 2C, a
 # club stopper or not; on the one-round card 2C from 12.
 #
-# The fourth suit at the one level (1C 1D 1H 1S) stays natural.
+# The fourth suit at the one level (1C 1D 1H 1S) stays natural; the jump to
+# 2S is the game-forcing ask (below).
 #
 # It ranks with the natural calls, not above them: with a stopper and game
 # values 3NT comes first. Preferring the fourth suit as BBA does scored
@@ -38,13 +39,26 @@ define fsf_game = fsf_gf | (fsf_play, !fsf_round)
 after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y, !tw(x)
   cheapest(w)  "Fourth suit forcing: game values"  alert
       shows points>=t_fourth_suit_values_total_points_min
-      when  fsf_on, fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
+      when  fsf_on, fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) >= 10, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=game
       artificial
   cheapest(w)  "Fourth suit forcing: {t_fourth_suit_total_points_min}+"  alert
       shows points>=t_fourth_suit_total_points_min
-      when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
+      when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) >= 10, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=round
+      artificial
+  # The fourth suit at the one level (1C-1D-1H-1S) is natural, four
+  # spades, forcing one round (responder-rebids.bid); a game-forcing hand
+  # without four spades jumps to 2S (ACBL, "Fourth-suit Forcing": "most
+  # players treat 1S as natural and forcing ... A jump to 2S denies a
+  # four-card spade suit, but promises values for game"). The jump asks
+  # as the fourth suit does. Before 2026-12-14 the 1S itself was the ask
+  # and partner read it as natural (S-SJS3 board 271: .A975.AKJ753.AT3
+  # went 1C-1D-1H-1S-2S-4S with a spade void).
+  2S  "Fourth suit forcing: the jump, game values, no four spades"  alert
+      shows points>=t_fourth_suit_values_total_points_min, S<=3
+      when  fsf_on, x is C, y is D, z is H, cheapest_rank(S) <= 8, !passed_hand
+      sets  ask=fsf(x, y, z, S), forcing=game
       artificial
   # The fourth suit at the three level (1H-1S-2D-3C, 1D-1S-2H-3C after a
   # reverse, 1C-1S-2H-3D) is game forcing on every card that plays fourth
