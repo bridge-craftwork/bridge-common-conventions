@@ -1446,6 +1446,31 @@ calls +50 on 7 boards.
 Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` section 6
 (fixes 2 and 3); no outside source (standard practice).
 
+## The jump to game after their competition covers ten trumps (2026-12-14)
+
+Round robin 2026-12, board 1: W's 4H on QJ5.KT9762.T32.3 after P (1C)
+1S X (P) 2H (X) was made by total-tricks.bid's LOTT rule (priority -4)
+and read by this file's "game in {z}, 13+" (priority 0), announced as
+game values on a 6-count. The 13+ rule now needs RHO to have passed;
+after RHO acts a second rule makes the call for both hands, 13+ or ten
+trumps (with the LOTT floor of 5 HCP), and is read so. With opener's 2H
+now read as three or more (after-interference.notes.md), the board's
+six hearts count nine trumps and W passes; seven hearts bid 4H.
+
+Measured (targeted, `errors_diff.py`, merge base de4755f vs this branch,
+`compare --par-all`, rel025 binary): 2,200 deals from `rbb select --from
+pavlicek`, dealer N, N 11-15 with three cards in the major S's negative
+double shows, E a five-card overcall of the other major, S 6+ with four
+of it. Hearts pool (1,200): 66 boards changed, VERDICT +37.6 IMPs
+(+0.57 per changed board, halves +9.6 / +28.0 agree). Spades pool
+(1,000): 27 changed, -0.9 (-0.03 per changed board, halves differ:
+neutral). The same on 21GF-DEFAULT and the Brill card. Part of it is a
+choice change: with three of the major and four of a minor opener now
+raises (`1S X P: 2C/2D -> 2H` -22 on 42 boards); the rest is responder
+reading three or more (`P 2H P: 3H -> 2NT`, `4H -> 3NT`, +). Whole
+scenario set, `--limit 50`: 32 of 17,205 boards changed, +13.3 (+0.41
+per changed board, halves differ).
+
 ## Sources
 
 - **Fast arrival** (2026-12-14): Grant and Rodwell, "Two Over One Game

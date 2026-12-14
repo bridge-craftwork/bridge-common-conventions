@@ -854,16 +854,21 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
       when  x is not C, y is not C
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
       priority -1
-  # Partner promised four, so three is an eight-card fit and BBA bids it
-  # once it has nothing else: `1D (1S) X (P) 2H` on KQ6.832.KT84.A64.
+  # Partner promised four, so three is an eight-card fit and BBA bids it:
+  # `1D (1S) X (P) 2H` on KQ6.832.KT84.A64, which holds four diamonds,
+  # so the three-card raise comes before naming a minor. It shares the
+  # four-card raise's priority so that partner reads the call as both
+  # (three or more), not as the four-card rule alone: Thorvald's round
+  # robin 2026-12, board 1, E's 2H on 832.AJ8.AJ6.K986 was announced as
+  # four hearts (pack #285; a call is read by the highest-priority rules
+  # for it, LANGUAGE.md section 8). Its lower descriptiveness keeps it
+  # below the four-card bids, the notrump rebid and the six-card rebid.
   cheapest(S) "Three spades, minimum"
       shows S>=3, hcp<=t_band_16_hcp_min-1
       when  x is not S, y is not S, partner.S>=4
-      priority -2
   cheapest(H) "Three hearts, minimum"
       shows H>=3, hcp<=t_band_16_hcp_min-1
       when  x is not H, y is not H, partner.H>=4
-      priority -2
   cheapest(x) "rebids {x}, five cards, minimum"
       shows x>=5, hcp<=t_band_16_hcp_min-1
       priority -2

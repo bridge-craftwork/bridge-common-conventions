@@ -189,7 +189,7 @@ W 32.J6.KQT75.J654      | 1C X 1D 1S X P 2D P 2NT P            | 3NT    | 18-19 
 card    Basic-Bridge
 dealer  S
 vul     All
-N QJ542.T.AK7.AJ84      | 1H P 2S P 3S P                       | 4S     | spades agreed: game in the fit, not back to 3NT
+N AKJ95.T.K73.AJ84       | 1H P 2S P 3S P                       | 4NT    | the jump is 17+ and the raise 11+ support points: slam values, keycard ask in the fit (was 4S with QJ542, 15 HCP, which is not a jump shift on today's floor)
 
 # The fourth suit at the two level: natural on a card without fourth
 # suit forcing, not available with it (Bridge-Classroom's cards set
@@ -622,3 +622,11 @@ dealer  E
 vul     None
 N K6.JT842.53.QJT2      | P 1D 1S X XX P P | 2H     | board 10: 6 HCP, five hearts: runs, not 1S redoubled +2
 N K6.QJT2.53.JT842      | P 1D 1S X XX P P | P      | four hearts only: stays (the double promised four)
+
+# After opener answered the negative double and RHO competed, the jump
+# to game also covers ten trumps (round robin 2026-12, board 1). Opener's
+# 2H reads three or more, so six hearts are nine trumps: no jump.
+card    Brill
+dealer  N
+W QJ5.KT9762.T32.3          | P 1C 1S X P 2H X | P  | six hearts opposite three or more: nine trumps, not ten
+W QJ.KT97632.T32.3          | P 1C 1S X P 2H X | 4H | seven hearts: ten trumps, compete to game

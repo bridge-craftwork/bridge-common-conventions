@@ -940,6 +940,34 @@ Sources: standard practice for doubled support cue bids (opener names a
 second suit or rebids with extras, redoubles to accept); not yet cited
 to a text.
 
+## The three-card raise of a negative double reads three or more (2026-12-14)
+
+Thorvald's round robin 2026-12, board 1: E's 2H on 832.AJ8.AJ6.K986
+after P (1C) 1S X (P) was made by the three-card raise (priority -2) and
+read by partner as the four-card raise (priority 0), so it was announced
+as four hearts. A call is read by the highest-priority rules for it
+(LANGUAGE.md section 8), so the three-card raises (both majors) now
+share priority 0 with the four-card raises: partner reads 2H as three or
+more, and the lower descriptiveness keeps them below the four-card
+bids, the notrump rebids and the six-card rebid. They now also come
+before naming a four-card minor, as the BBA example cited in the file
+(KQ6.832.KT84.A64) does. Pack #285 listed it; the coordinator's scope,
+2026-12-14.
+
+Measured (targeted, `errors_diff.py`, merge base de4755f vs this branch,
+`compare --par-all`, rel025 binary): 2,200 deals from `rbb select --from
+pavlicek`, dealer N, N 11-15 with three cards in the major S's negative
+double shows, E a five-card overcall of the other major, S 6+ with four
+of it. Hearts pool (1,200): 66 boards changed, VERDICT +37.6 IMPs
+(+0.57 per changed board, halves +9.6 / +28.0 agree). Spades pool
+(1,000): 27 changed, -0.9 (-0.03 per changed board, halves differ:
+neutral). The same on 21GF-DEFAULT and the Brill card. Part of it is a
+choice change: with three of the major and four of a minor opener now
+raises (`1S X P: 2C/2D -> 2H` -22 on 42 boards); the rest is responder
+reading three or more (`P 2H P: 3H -> 2NT`, `4H -> 3NT`, +). Whole
+scenario set, `--limit 50`: 32 of 17,205 boards changed, +13.3 (+0.41
+per changed board, halves differ).
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
