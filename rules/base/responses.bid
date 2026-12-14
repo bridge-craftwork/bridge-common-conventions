@@ -90,6 +90,8 @@ module responses "Responses to one-level suit openings"
   param  t_raise_tp_m_max = tuning.responses.second_call.raise.tp_m_max   # 14
   param  t_strong_jump_shift_hcp_min = tuning.responses.second_call.strong_jump_shift.hcp_min   # 17
   param  t_strong_jump_shift_balanced_hcp_min = tuning.responses.second_call.strong_jump_shift.balanced_hcp_min   # 18
+  param  sjs_types = tuning.responses.second_call.strong_jump_shift.soloway_types   # false: any good five-card suit at 15+ (the pre-#260 rule); true: Soloway's three types
+  param  t_strong_jump_shift_plain_hcp_min = tuning.responses.second_call.strong_jump_shift.plain_hcp_min   # 15
   param  t_weak_jump_shift_hcp_max = tuning.responses.second_call.weak_jump_shift.hcp_max   # 6
   param  t_weak_jump_shift_hcp_min = tuning.responses.second_call.weak_jump_shift.hcp_min   # 2
   param  t_weak_jump_shift_length_min = tuning.responses.second_call.weak_jump_shift.length_min   # 7
@@ -150,8 +152,10 @@ after 1C (P) when over_1c is walsh, !twalsh
 # a minor opening or three in a major, the floor 15; (c) a
 # balanced hand, 18+, a good five-card suit and the unbid suits a, b
 # stopped. Every other 15+ hand responds at the one level.
-define strong_jump_shift_minor(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=4, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
-define strong_jump_shift_major(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=3, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
+define soloway_types_minor(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=4, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
+define strong_jump_shift_minor(y, x, a, b) = (!sjs_types, y>=5, hcp>=t_strong_jump_shift_plain_hcp_min) | (sjs_types, soloway_types_minor(y, x, a, b))
+define soloway_types_major(y, x, a, b) = (y>=6, quality(y)>=good, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, x>=3, hcp>=t_strong_jump_shift_hcp_min) | (y>=5, quality(y)>=good, balanced, hcp>=t_strong_jump_shift_balanced_hcp_min, stop(a), stop(b))
+define strong_jump_shift_major(y, x, a, b) = (!sjs_types, y>=5, hcp>=t_strong_jump_shift_plain_hcp_min) | (sjs_types, soloway_types_major(y, x, a, b))
 
 after 1C (P)
   1N  "{c1n_min}-{c1n_max} HCP, balanced, no 4-card major or diamonds"   shows hcp=c1n_min..c1n_max, H<=3, S<=3, D<=3

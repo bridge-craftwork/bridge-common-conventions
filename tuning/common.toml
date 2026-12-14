@@ -297,6 +297,8 @@
 "second_call.raise_8.support_points_min" = { value = 8, kind = "agreement", desc = "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades" }
 "second_call.strong_jump_shift.hcp_min" = { value = 17, kind = "agreement", desc = "2D: Strong jump shift: 17+ (one-suiter, fit), Soloway; 15 is the Bridge Bum floor" }
 "second_call.strong_jump_shift.balanced_hcp_min" = { value = 18, kind = "agreement", desc = "2D: Strong jump shift: the balanced type, 18+ (ACBL Mike's Advice, Bridge Bum)" }
+"second_call.strong_jump_shift.soloway_types" = { value = false, kind = "agreement", desc = "2D: Strong jump shift: Soloway's three types (one-suiter, fit, balanced) when true; any good five-card suit at the plain floor when false. Off for the release (Rick 2026-12-14: pooled -0.123/bd on S-SJS, S-SJS2, S-SJS3)" }
+"second_call.strong_jump_shift.plain_hcp_min" = { value = 15, kind = "agreement", desc = "2D: Strong jump shift: 15+, 5+ suit, when the Soloway types are off (the rule before #260)" }
 "second_call.weak_jump_shift.hcp_max" = { value = 6, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
 "second_call.weak_jump_shift.hcp_min" = { value = 2, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
 "second_call.weak_jump_shift.length_min" = { value = 7, kind = "agreement", desc = "3C: Weak jump shift: 7+ clubs, 2-6 HCP" }
