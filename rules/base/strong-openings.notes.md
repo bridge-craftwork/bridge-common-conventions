@@ -476,14 +476,9 @@ Measured (rbb 0.25.0, rules at origin/bottom-review against this branch, 21GF-DE
 
 Open questions for Rick: (1) after an overcall, opener's suit over responder's waiting pass (2C (2x) P (P) 3m) is still a game force, as before: a pass there can be a zero count; one-round force instead? (2) Precision's natural 2C opening is read by partner with the strong 2C rule's force before and after: the rule's `when` is not applied to the read; separate bug.
 
-Not changed: Benjamin's 2D (conventions/bidding_conventions/benjamin_2d)
-sets `forcing=game, ask=strong_2c`; it is a different opening. The
-`ask=strong_2c` on the 2C openings is read by no rule and no engine code
-(grep, 2026-12-14): it is the "asked strong_2c" marker the explorer shows
-as an ASK chip, and `answered strong_2c` after 2D. The engine's generated
-text for a round force is "forcing" (explain.rs), so the meaning line reads
-"Strong 2C; 19+ HCP, artificial, forcing"; the per-call rule text now says
-"forcing one round".
+Rulings (Rick, 2026-12-14, answering the open questions): `ask=strong_2c` is dropped from the 2C openings (no rule or engine code read it; it only showed an ASK chip and "answered strong_2c"), and from Benjamin's 2D, where it was equally display-only. The meaning line of a round force reads "forcing" until the engine words it "forcing one round" (rusty-bidding-bot PR); then ", forcing one round" comes out of the four 2C rule texts.
+
+Precision's natural 2C (10-15, 6+ clubs) was read by the strong-2C response blocks: partner answered it with the strong waiting 2D, positives and so on. Cause, pack side: every `after 2C ...` block in this module applied to any 2C opening; the opening's own `when` (!prec) never reached its responses. Each block now carries `!prec`. Over a Precision 2C there is no response rule yet (a pass). **Queued gap:** natural responses to Precision's 2C (10-15, 6+ clubs: raises, new suits, 2NT) are not written. Measured on the Precision boards (SCS*, SCS16*, the strong-2C scenarios, `--limit 100`, 2,805 boards; 116 changed): the actor's contract errors +117 IMPs at p default (halves +127 / -10, differ), +340 at p = 1 (halves +237 / +103, agree).
 
 ## Sources
 
@@ -540,3 +535,4 @@ text for a round force is "forcing" (explain.rs), so the meaning line reads
   the usual statement is that 2C is forcing to game unless responder
   has bid the second negative and opener rebids notrump; the pack plays it
   as Rick ruled.
+- **Rick, 2026-12-14:** `ask=strong_2c` dropped; Precision's natural 2C not answered by the strong-2C blocks (`!prec`). Evidence: `strong-openings.test` (the cases under those headings) and the measurement above.
