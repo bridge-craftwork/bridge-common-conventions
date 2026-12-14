@@ -306,6 +306,55 @@ shortness again, and opener's waste count (`wasted_hcp`) does not see the
 honour. Ruled 2026-12-14: keep today's default until the valuation
 discounts a singleton honour.
 
+## The splinter singleton, valuation follow-up (2026-12-14)
+
+Rick, 2026-12-14: keep `no_honour` the default (landed in #281, 0 boards
+changed), then count a singleton honour once and discount opener's wasted
+values opposite the splinter.
+
+- **Singleton honour counted once.** A splinterer's HCP range now leaves out
+  the short suit's honour: `hcp - hcp_in(s)` (the term `hcp_in(x)`, my HCP in
+  a suit, is rbb pull request "hcp_in"; this branch needs the release and a pin
+  move before it can merge). The honour is paid for by the shortness points
+  in `tp(M)`, so a splinter with a singleton K is judged on its other HCP.
+  With `no_honour` the short suit holds no honour, `hcp_in` is 0 and the gate
+  is as before; what partner *reads* is not (below).
+- **Opener's wasted values** were already discounted: `wasted_hcp` (K 3, Q 2,
+  J 1; the ace keeps its value, wasted only opposite a void) in every
+  opener's response, `hcp + length_points - wasted_hcp` and
+  `tp(M) - wasted_hcp` (Rick 2026-11-25). Nothing changed there.
+- **Source for the discount:** standard practice; I found no Bergen or Kantar
+  text to cite. Club handouts state it: honours in partner's splinter suit
+  other than the ace are largely wasted, "deduct any points in the suit that
+  partner has the singleton in, except for the ace" (Western Wales bridge
+  club, "Splinter Bids", https://www.bridgewebs.com/westwales/SPLINTER%20BIDS.pdf;
+  see also Wikipedia, "Splinter bid"). Not yet cited to a book.
+- **Reading caveat (open).** The engine reads `shows hcp - hcp_in(s)=a..b`
+  as no HCP range at all (explanation: "6+ HCP" for what read "10-12 HCP"),
+  so partner's later slam decisions after a splinter change even with the
+  default setting: on the splinter scenarios 75 boards changed. The honest
+  reading is hcp a..b where the short suit is known honour-free, a..b+4 where
+  not; that is an engine change (the reader), not done here.
+
+Measured with the hcp_in build (rusty-bidding-bot hcp-in-primitive), errors_diff,
+the actor's contract errors, p default; base = pack at 98602e1 (#281 merged).
+S-SPL: the same 2,000 deals as above. SC: Splinters, Splinters_By_Opener,
+Gavin_Strong/Weak_Splinter, Splinters_after_Minor, Two_Over_One.
+
+| Comparison | Set | Boards changed | VERDICT | per changed board | halves |
+|---|---|---|---|---|---|
+| default+fix vs base | S-SPL | 2 | +0.0 | 0.00 | +0.0 / +0.0 |
+| default+fix vs base | SC | 75 | +126.7 | +1.69 | +45.8 / +80.8, agree |
+| `any`+fix vs default+fix | S-SPL | 709 | +3.9 | +0.01 | +133.1 / -129.2, differ |
+| `any`+fix vs default+fix | SC | 399 | +178.3 | +0.45 | +105.3 / +73.0, agree |
+| `any`+fix vs base | S-SPL | 711 | +3.9 | +0.01 | +133.1 / -129.2, differ |
+| `any`+fix vs base | SC | 473 | +305.0 | +0.64 | +151.2 / +153.8, agree |
+
+`any` without the fix was -296.8 on S-SPL (section above). With it the loss is
+gone (+3.9, halves disagree: break-even), and `any` gains on the splinter
+scenarios. The default+fix gain on SC comes from the changed reading, not from
+the singleton, so it is not credit for the fix.
+
 ## Sources
 
 - **1♠-2♦-3♣-4♥** (2026-12-14): Rick's explorer feedback; GIB's
