@@ -28,3 +28,23 @@ card    21GF-DEFAULT
 dealer  N
 N AQ32.K2.KJ543.Q2      | 1D P 1H P 1S P 2C P | 2D  | no club stopper, five diamonds: not 2NT
 N AQ32.K2.KJ54.Q32      | 1D P 1H P 1S P 2C P | 2NT | Qxx club stopper, two hearts
+
+# ── Responder after opener's answer (Rick, 2026-12-14, fast arrival):
+# 4M is the minimum with six, 3M the stronger hand (slam interest,
+# relay-continuations.bid), 3m sets a minor fit for slam. 2S was our own
+# artificial ask: four spades are no spade fit, so no 4S.
+card    21GF-DEFAULT
+dealer  N
+S K2.AQJ432.K2.A32      | 1D P 1H P 2C P 2S P 2NT P       | 3H   | 17, six hearts: the slow 3H, slam interest
+S Q2.KQJ432.A2.J32      | 1D P 1H P 2C P 2S P 2NT P       | 4H   | 13, six hearts: fast arrival, the minimum
+S A2.AKQ32.32.KQ32      | 1D P 1H P 2C P 2S P 2NT P       | 3C   | 16 with four clubs: the club fit, slam interest
+S A2.AKQ32.AK32.32      | 1D P 1H P 2C P 2S P 2NT P       | 3D   | 17 with four diamonds: the diamond fit, slam interest
+S KQJ2.AQJ2.32.K32      | 1D P 1H P 2C P 2S P 2NT P       | 3NT  | four spades: 2S was ours, no spade fit
+S KQJ2.AQJ2.32.K32      | 1D P 1H P 2C P 2S P 2NT P       | !4S  | never game in our own artificial suit
+N K32.Q2.KJ54.AJ32      | 1D P 1H P 2C P 2S P 2NT P 3C P  | 3NT  | opener declines the club slam try with 14 and stoppers
+N Q32.32.KJ54.AJ32      | 1D P 1H P 2C P 2S P 2NT P 3H P  | 4H   | opener minimum: sign-off over the slow 3H
+N K32.Q2.AKJ4.AJ32      | 1D P 1H P 2C P 2S P 2NT P 3H P  | 4NT  | opener 18: keycard in hearts
+S AQJ432.K2.K2.A32      | 1D P 1S P 2C P 2H P 2NT P       | 3S   | the same after 1D-1S: six spades, 17
+S QJ5432.K2.A2.K32      | 1D P 1S P 2C P 2H P 2NT P       | 4S   | six spades, 12: the minimum
+S K2.AQJ432.K2.A32      | 1C P 1H P 1S P 2D P 2NT P       | 3H   | after 1C-1H-1S: six hearts, 17
+S Q2.KQJ432.A2.J32      | 1C P 1H P 1S P 2D P 2NT P       | 4H   | six hearts, 13: the minimum

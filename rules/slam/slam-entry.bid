@@ -222,7 +222,7 @@ define quant_4nt = q4n
 when we.named(N), we.trump is none, !asked, !they.bid, no_shown_eight
   4N  "quantitative, invites 6NT"
       when  q4n                            # the card plays a quantitative 4NT
-      shows points + partner.points.min >= 31, points + partner.points.min <= 32
+      shows points + partner.points.min >= 31, points + partner.points.min <= 32, balanced   # notrump: no six-card suit (1D-1H-1NT-2C-2D-4NT read "6+ hearts, unbalanced")
       sets  ask=quant
       priority -60
 
