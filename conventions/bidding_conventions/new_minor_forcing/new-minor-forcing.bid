@@ -75,9 +75,9 @@ when asked nmf
 # without one, 2NT invites and 3NT is game.
 when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
-  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
+  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H) | partner.H>=3   # with opener's three, 3H invites: slam hands bid 4H (or keycard); six and slam interest: 3H below
   3H  "Invitational, heart fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
+  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S) | partner.S>=3   # with opener's three, 3S invites: slam hands bid 4S (or keycard); six and slam interest: 3S below
   3S  "Invitational, spade fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
   3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
   2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
@@ -152,6 +152,35 @@ after 1C (P) 1M (P) 1N (P) 2D (P) 2N (P) 3D (P) when !checkback, !roudi, !twoway
       sets  trump=D, forcing=game
       priority 1
 
+# ── The slow calls (moved from relay-continuations.bid, 2026-12-14: a
+# convention's follow-ups outrank generic rules, Rick's principle; the
+# priority sweep found them above this module's calls). After opener's
+# denial, 3M with six is game forcing with slam interest (Rick,
+# 2026-12-14); 4M is the minimum. With opener's three cards 3M is the
+# invitation above, so a slam-interest fit no longer has a 3M of its own
+# (it was relay-continuations' "game forcing, slam interest, fit", read
+# over the invitation): it bids 4M, or keycard with the values.
+when answered nmf | answered nmf_gf, maybe partner.H<=2
+  3H  "game forcing, slam interest, 6+ ♥"
+      shows H>=6, relay_interest(H)
+      sets  trump=H, forcing=game
+      priority 2
+when answered nmf | answered nmf_gf, maybe partner.S<=2
+  3S  "game forcing, slam interest, 6+ ♠"
+      shows S>=6, relay_interest(S)
+      sets  trump=S, forcing=game
+      priority 2
+# A known eight-card minor fit with slam interest: 3m sets it (game forcing).
+when answered nmf | answered nmf_gf
+  3C  "game forcing, slam interest, ♣ fit"
+      shows we.fit(C).min>=8, relay_interest(C)
+      sets  trump=C, forcing=game
+      priority 1
+  3D  "game forcing, slam interest, ♦ fit"
+      shows we.fit(D).min>=8, relay_interest(D)
+      sets  trump=D, forcing=game
+      priority 1
+
 # ── After a minor rebid: 1m-1M-2m (`after_minor_rebid`) ──────────────
 #
 # Rick (2026-11-28): "we should have a NMF treatment for 1D-1S-2D-2H,
@@ -220,9 +249,9 @@ when asked nmf_gf
 
 # Responder places the game: the major with a fit, else notrump.
 when answered nmf_gf
-  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
+  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (below)
       sets  trump=H
-  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
+  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (below)
       sets  trump=S
   3N  "Game in notrump"         shows H+partner.H.min<=7, S+partner.S.min<=7
       priority -1
