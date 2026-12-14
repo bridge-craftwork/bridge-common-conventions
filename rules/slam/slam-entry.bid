@@ -87,6 +87,8 @@ define slam_values_limited = slam_count_max(trump), losers <= 4
 # The slam layer's verdict (`we.worth_*`) as the gate lost on the
 # targeted set (2026-12-14, control-bids.notes.md): over a wide raise it
 # says "try" on about a fifth of all hands.
+# Read at partner's likely top (his top 40%, rbb worth-try-likely) it
+# still lost, alone (-172 IMPs) and as a filter on the loser count (-55).
 define raise_slam_try = slam_count_max(trump), losers <= 5
 
 # ── Controls ──────────────────────────────────────────────────────────

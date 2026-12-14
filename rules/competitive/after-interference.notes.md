@@ -908,6 +908,38 @@ Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5 and
 standard practice for support cue bids and redoubles, not yet cited to a
 text.
 
+## Doubled cue: opener's natural bids and the two-level cue (round robin leftovers, 2026-12-14)
+
+Follows "The cue raise yields to a five-card major; the doubled cue"
+above; its "Not done" list is what this section does.
+
+- **Opener's natural bids over the doubled cue** (`1x (1y) 2y (X)`, priority
+  1, sharing the redouble's 14+): a five-card second suit at the cheapest
+  level (up to three hearts), a rebid of a six-card suit, and in a minor
+  3NT with their suit stopped. The cue bidder holds 11+ and the bid
+  shows 14+, so he bids the game (the calls after the redouble). The pass
+  keeps "minimum, nothing extra".
+- **The two-level cue** (`1x (2y) 3y (X)`) mirrors the one-level
+  structure: redouble / pass / 3NT, the cue bidder's game after the pass,
+  the redouble and the natural bid. Second suits and rebids exist only
+  where the level stays below four.
+- **Measured** (forced prefix, `bid-pbn --auction-prefix`, DD-score IMPs
+  for the opener's side; Rusty never doubles the cue itself, so the
+  position does not arise in self-play: 0 of 51 boards that reached the
+  cue in the pool): `1C 1S 2S X`, 2,000 deals (N 12-16 with 3+ clubs, E 5+
+  spades 8-12, S 3+ clubs 11-13 with at most two spades): +719 IMPs on
+  663 changed boards, halves +423 / +296, +1.08 per changed board,
+  +0.359 per board. `1C 2S 3S X`, 124 deals: +145 on 85, halves
+  +109 / +36, +1.71 per changed board. (Not the errors yardstick, which
+  needs the BBA table; no doubling model.)
+- A test hand with four hearts and five clubs under "1H" ("15 HCP, five
+  hearts: accepts") became a real five-card heart opener: the five-card
+  club suit is now a second suit worth naming.
+
+Sources: standard practice for doubled support cue bids (opener names a
+second suit or rebids with extras, redoubles to accept); not yet cited
+to a text.
+
 ## The three-card raise of a negative double reads three or more (2026-12-14)
 
 Thorvald's round robin 2026-12, board 1: E's 2H on 832.AJ8.AJ6.K986

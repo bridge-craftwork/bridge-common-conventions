@@ -1,0 +1,57 @@
+# Mini-Roman 2D, Rowberg treatment (Rick 2026-12-14): the slam structure
+# after the 2NT ask, and opener's calls over interference. Synthetic hands.
+card    21GF-DEFAULT bidding_conventions/mini_roman_2d=true bidding_conventions/mini_roman_2d:rowberg=true
+dealer  S
+vul     None
+
+# seat hand             | auction                   | expect | why
+# Invitation (11-12, four or more in a major above the short suit).
+N 32.KQ98.AJ6.Q975      | 2D P 2N P 3C P           | 3H     | 12 HCP, hearts: invitational (basic goes to 4H)
+N Q2.KQ98.AJ6.9752      | 2D P 2N P 3C P           | 3H     | 11 HCP
+N KQ98.32.AJ6.Q975      | 2D P 2N P 3H P           | 3S     | 12 HCP, spades over short hearts
+N KQ98.32.AJ6.Q975      | 2D P 2N P 3S P           | 3N     | nothing below game above 3S: no invitation, basic 3NT
+S AQ54.KJ32.KJ54.4      | 2D P 2N P 3C P 3H P      | 4H     | 14 accepts (13+)
+S AQ54.J532.J654.4      | 2D P 2N P 3C P 3H P      | P      | minimum declines
+S AQ54.KJ32.KJ54.4      | 2D P 2N P 3C P 3S P      | 4S     | maximum accepts spades
+# 4C: relay to 4D, mild slam interest; 4D: relay to 4H.
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P           | 4C     | 16, mild slam interest: relay
+S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4C P      | 4D     | opener completes the relay
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P 4C P 4D P | 4H     | game with mild slam interest, hearts (keycard ask)
+S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4C P 4D P 4H P | 5H | maximum answers 1430: two keycards, no queen
+S AQ54.KJ32.4.J654      | 2D P 2N P 3D P 4C P 4D P 4H P | P  | minimum passes game
+N AKJ2.82.Q652.K75      | 2D P 2N P 3D P           | 4D     | 13, no slam interest: relay to 4H
+S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4D P      | 4H     | opener completes
+N AKJ2.82.Q652.K75      | 2D P 2N P 3D P 4D P 4H P | 4S     | responder corrects to spades
+N AQ52.KJ98.Q652.5      | 2D P 2N P 3D P 4D P 4H P | P      | hearts: passes
+# 4C-4D without a major to play: five of a minor, opener passes or bids six.
+N AK.Q92.Q65.KQJ65      | 2D P 2N P 3D P           | 4C     | 17, a club suit: relay
+N AK.Q92.Q65.KQJ65      | 2D P 2N P 3D P 4C P 4D P | 5C     | game in clubs, mild slam interest
+S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4C P 4D P 5C P | 6C | 14 accepts
+S AQ54.KJ32.4.J654      | 2D P 2N P 3D P 4C P 4D P 5C P | P  | 11 passes
+# After a double of the 2D the placement is direct.
+N KQ63.A54.Q73.J65      | 2D X 2N P 3D P           | 4S     | four spades: game
+N 932.AJ985.KQ63.Q      | 2D X 2N P 3H P           | 3N     | short hearts: game in notrump, not a pass
+# 4H / 4S / 4NT: RKCB 1430 in opener's long suits 1, 2, 3 (short suit skipped).
+N AK.AQ985.Q652.K5      | 2D P 2N P 3D P           | 4S     | short D: 4S asks hearts (2nd long suit)
+N KQJ54.A2.A5.AK54      | 2D P 2N P 3C P           | 4N     | short C: 4NT asks spades (3rd long suit)
+S AQ54.KJ32.4.KJ54      | 2D P 2N P 3D P 4S P      | 5H     | answers 1430 in hearts: two keycards, no queen
+N AQ2.AQ9.Q65.AKQ4      | 2D P 2N P 3H P           | 4H     | short H: 4H asks clubs (1st long suit)
+N AK.A654.AKQ5.Q54      | 2D P 2N P 3S P           | 4H     | short S: 4H asks clubs
+# Over interference after 2NT.
+S AQ54.KJ32.4.KJ54      | 2D P 2N 3C               | 3D     | short diamonds, 3D is the cheapest
+S AQ54.4.KJ32.KJ54      | 2D P 2N 3C               | 3H     | short hearts
+S AQ54.KJ32.KJ54.4      | 2D P 2N 3C               | X      | short in their clubs
+S AQ54.KJ32.4.KJ54      | 2D P 2N 3H               | 3N     | their hearts stopped, 14, short diamonds below hearts
+S AQ54.J532.4.KJ54      | 2D P 2N 3H               | P      | 11: top of the range needed
+S 4.AQ54.KJ32.KJ54      | 2D P 2N 3H               | 3S     | short spades: 3S is above their hearts
+
+N AKJ2.82.Q652.K75      | 2D P 2N P 3H P           | 4D     | short H: relay still available with spades
+N AKJ2.82.Q652.K75      | 2D P 2N P 3H P 4D P 4H P | 4S     | opener short hearts: no pass, correct
+
+# The setting off leaves today's bids unchanged: the 2NT ask is game
+# forcing and responder goes to game at once.
+card    21GF-DEFAULT bidding_conventions/mini_roman_2d=true bidding_conventions/mini_roman_2d:rowberg=false
+N 32.KQ98.AJ6.Q975      | 2D P 2N P 3C P           | 4H     | off: game directly (12 HCP, 2NT is forcing)
+N AK32.KQJ8.Q65.J5      | 2D P 2N P 3D P           | 4S     | off: game in spades, no relay (prio: spades first)
+N AKJ2.82.Q652.K75      | 2D P 2N P 3D P           | 4S     | off: no 4D relay
+S AQ54.KJ32.4.KJ54      | 2D P 2N 3H               | 3N     | off: no shortness-showing structure, the basic fallback
