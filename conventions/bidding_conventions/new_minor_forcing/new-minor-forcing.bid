@@ -69,7 +69,7 @@ when answered nmf
   3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
   2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N
-  P   "No game: opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
+  P   "no game, opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
 
 # ── After a minor rebid: 1m-1M-2m (`after_minor_rebid`) ──────────────
 #
@@ -99,21 +99,21 @@ after 1C (P) 1M (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
       artificial
       priority 1
 after 1D (P) 1S (P) 2D (P) when mr, !checkback, !roudi, !twoway, !xyz
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
+  2H  "natural, 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 after 1C (P) 1S (P) 2C (P) when mr, !checkback, !roudi, !twoway, !xyz, !tw(C)
-  2H  "Natural: 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
+  2H  "natural, 4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, points>=t_natural_total_points_min, points<=t_new_minor_asks_total_points_min-1
       sets  ask=signoff
 
 # Opener over the non-forcing 2♥: pass, prefer spades, or with a
 # maximum raise hearts or bid 2NT.
 after 1m (P) 1S (P) 2m (P) 2H (P) when mr, m is C | m is D
-  3H  "Four hearts, a maximum: invites"   shows H>=4, hcp>=t_maximum_invites_hcp_min
+  3H  "four hearts, a maximum, invites"   shows H>=4, hcp>=t_maximum_invites_hcp_min
       sets  ask=invite(H)
       priority 2
-  2S  "Preference: two or three spades"   shows S>=2, S>=H | H<=2
+  2S  "preference, two or three spades"   shows S>=2, S>=H | H<=2
       priority 2
-  2N  "A maximum, no fit: invites"        shows hcp>=t_maximum_invites_hcp_min, H<=3, S<=2
+  2N  "a maximum, no fit, invites"        shows hcp>=t_maximum_invites_hcp_min, H<=3, S<=2
       sets  ask=nt_invite
       priority 2
   P   "Plays 2♥"

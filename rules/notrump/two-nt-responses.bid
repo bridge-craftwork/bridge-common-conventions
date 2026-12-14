@@ -62,22 +62,22 @@ after nt2
       when  jacoby
       sets  forcing=round, ask=transfer(S)
       artificial
-  3N  "To play: {game} total points"       shows strength>=game, H<=4, S<=4
+  3N  "to play, {game} total points"       shows strength>=game, H<=4, S<=4
       when  resp_values is total_points
   # With a five-card major and transfers, transfer first and bid 4NT or
   # 6NT next (jacoby-transfers.bid), as over 1NT: opposite Kokish's 24-25
   # a 7-count with five hearts is a slam invitation, and 4NT here hid the
   # suit (2026-11-07).
-  4N  "Quantitative: {slam_invite} total points, invites 6NT"
+  4N  "quantitative, {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, (H<=4, S<=4) | !jacoby   # with five, transfer first
       when  resp_values is total_points
       sets  ask=quant
-  6N  "Slam: {slam} total points"          shows balanced, strength=slam, (H<=4, S<=4) | !jacoby
+  6N  "slam, {slam} total points"          shows balanced, strength=slam, (H<=4, S<=4) | !jacoby
       when  resp_values is total_points
   # A 4-count is the invitational band opposite 20-21, and there is no
   # invitation over 2NT short of 4NT: pass (BBA passes with 4 too).
-  P   "No game: {signoff}-{invite} total points"    shows strength<=invite
+  P   "no game, {signoff}-{invite} total points"    shows strength<=invite
       when  resp_values is total_points
       priority -10
 
@@ -98,16 +98,16 @@ after nt2
       when  resp_values is hcp
       sets  forcing=round, ask=transfer(S)
       artificial
-  3N  "To play: game values"               shows strength(hcp, hcp)>=game, H<=4, S<=4
+  3N  "to play, game values"               shows strength(hcp, hcp)>=game, H<=4, S<=4
       when  resp_values is hcp
-  4N  "Quantitative: invites 6NT"
+  4N  "quantitative, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, hcp>=32-partner.hcp.max, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
       when  resp_values is hcp
       sets  ask=quant
   6N  "Slam"                               shows balanced, points>=32-partner.hcp.min, H<=4, S<=4
       when  resp_values is hcp
-  P   "No game: 4 HCP or less"             shows strength(hcp, hcp)<=invite
+  P   "no game, 4 HCP or less"             shows strength(hcp, hcp)<=invite
       when  resp_values is hcp
       priority -10
 
@@ -119,18 +119,18 @@ after nt2
 # With Gerber on the card 4♣ asks for aces instead (gerber.bid): the club
 # hands ask and bid 6♣. The diamond try stays.
 after nt2 when mtries
-  4C  "Slam try: six or more clubs, or five and unbalanced"
+  4C  "slam try, six or more clubs, or five and unbalanced"
       shows C>=6 | (C>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  !gerber, !tu                          # 4♣ is 2-under Texas
-  4D  "Slam try: six or more diamonds, or five and unbalanced"
+  4D  "slam try, six or more diamonds, or five and unbalanced"
       shows D>=6 | (D>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  !texas_2nt                                # 4♦ is Texas (texas-transfers.bid)
 after nt2 4x (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), mtries
-  6{x}  "A fit: slam"                       shows x>=3
+  6{x}  "a fit, slam"                       shows x>=3
   4N    "No fit"                            shows x<=2
 after nt2 4x (P) 4N (P) when (x is C, !gerber, !tu) | (x is D, !texas_2nt), mtries
   6N  "No fit, but slam values"                  shows strength>=slam
-  P   "No fit: 4NT"
+  P   "no fit, 4NT"
       priority -5
 
 # Opener answers Stayman. 3♦ is the negative, as over 1NT.
@@ -151,17 +151,17 @@ after nt2 3H (P)
 # from 4 (25 combined), 3NT with five of the major, balanced or not, and
 # game in the major with six. Fallbacks under the generic rules.
 after nt2 3D (P) 3H (P)
-  P   "Weak: play here"                        shows strength(hcp, hcp, top)<=invite
+  P   "weak, play here"                        shows strength(hcp, hcp, top)<=invite
       priority -1
-  3N  "Choice of games: five hearts, game values"  shows H=5, strength(hcp, hcp, top)>=game
+  3N  "choice of games, five hearts, game values"  shows H=5, strength(hcp, hcp, top)>=game
       sets  ask=choice
       priority -1
   4H  "Game, six or more hearts"                  shows H>=6, strength(hcp, hcp, top)>=game
       priority -1
 after nt2 3H (P) 3S (P)
-  P   "Weak: play here"                        shows strength(hcp, hcp, top)<=invite
+  P   "weak, play here"                        shows strength(hcp, hcp, top)<=invite
       priority -1
-  3N  "Choice of games: five spades, game values"  shows S=5, strength(hcp, hcp, top)>=game
+  3N  "choice of games, five spades, game values"  shows S=5, strength(hcp, hcp, top)>=game
       sets  ask=choice
       priority -1
   4S  "Game, six or more spades"                  shows S>=6, strength(hcp, hcp, top)>=game
@@ -210,31 +210,31 @@ when answered puppet, partner.last=3D
       shows H=4, S<=3
       sets  ask=puppet_fit(H)
       artificial
-  4D  "Both majors, no slam interest: opener chooses"  alert
+  4D  "both majors, no slam interest, opener chooses"  alert
       shows H=4, S=4, strength<=game
       sets  ask=puppet_both
       artificial
-  4C  "Both majors, slam interest: opener chooses"     alert
+  4C  "both majors, slam interest, opener chooses"     alert
       shows H=4, S=4, strength>=slam_invite
       sets  ask=puppet_both
       artificial
-  7N  "No four-card major: grand slam"        shows H<=3, S<=3, points>=37-partner.hcp.min
-  6N  "No four-card major: slam"              shows H<=3, S<=3, points>=32-partner.hcp.min
-  4N  "No four-card major: quantitative, invites 6NT"
+  7N  "no four-card major, grand slam"        shows H<=3, S<=3, points>=37-partner.hcp.min
+  6N  "no four-card major, slam"              shows H<=3, S<=3, points>=32-partner.hcp.min
+  4N  "no four-card major, quantitative, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows H<=3, S<=3, balanced, strength=slam_invite, points<=31-partner.hcp.min
       sets  ask=quant
-  3N  "No four-card major: game"              shows H<=3, S<=3, strength>=game
+  3N  "no four-card major, game"              shows H<=3, S<=3, strength>=game
       priority -1
 
 when asked puppet_fit(x)
-  4{x}  "Four {x}: game in the fit"           shows x=4   sets trump=x
+  4{x}  "four {x}, game in the fit"           shows x=4   sets trump=x
   3N    "No four {x}"                         shows x<=3
 when asked puppet_both
   4S  "Four spades"                           shows S=4   sets trump=S
   4H  "Four hearts, not four spades"          shows H=4, S<=3   sets trump=H
 after nt2 3C (P) 3D (P) 3N (P) when puppet
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
 
 # Responder once opener has placed the contract in the 4-4 fit.
 when answered puppet_fit(x), partner.last=4{x}
@@ -255,11 +255,11 @@ when answered puppet, partner.last=3H
   4H  "Game in the five-three fit"            shows H>=3
       sets  trump=H
       priority -1                             # slam first when there
-  6N  "No fit: slam"                          shows H<=2, points>=32-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"     shows H<=2, balanced, strength=slam_invite, points<=31-partner.hcp.min
+  6N  "no fit, slam"                          shows H<=2, points>=32-partner.hcp.min
+  4N  "no fit, quantitative, invites 6NT"     shows H<=2, balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
-  3N  "No fit: game"                          shows H<=2
+  3N  "no fit, game"                          shows H<=2
       priority -1
 when answered puppet, partner.last=3S
   6S  "Slam in the five-three fit"            shows S>=3, strength(tp(S), hcp)>=slam
@@ -267,11 +267,11 @@ when answered puppet, partner.last=3S
   4S  "Game in the five-three fit"            shows S>=3
       sets  trump=S
       priority -1
-  6N  "No fit: slam"                          shows S<=2, points>=32-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"     shows S<=2, balanced, strength=slam_invite, points<=31-partner.hcp.min
+  6N  "no fit, slam"                          shows S<=2, points>=32-partner.hcp.min
+  4N  "no fit, quantitative, invites 6NT"     shows S<=2, balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
-  3N  "No fit: game"                          shows S<=2
+  3N  "no fit, game"                          shows S<=2
       priority -1
 # Opener has no major.
 when answered puppet, partner.last=3N
@@ -281,11 +281,11 @@ when answered puppet, partner.last=3N
       sets  ask=gerber
       artificial
       priority 1                              # ahead of 6NT: check the aces first
-  6N  "No fit: slam"                          shows points>=32-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"     shows balanced, strength=slam_invite, points<=31-partner.hcp.min
+  6N  "no fit, slam"                          shows points>=32-partner.hcp.min
+  4N  "no fit, quantitative, invites 6NT"     shows balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
       priority -20                            # behind slam/over-3nt.bid (minor-suit slam tries)
 # After a 3NT that denies the 4-4 fit: the same counts.
 when answered puppet_fit(x), partner.last=3N
@@ -295,9 +295,9 @@ when answered puppet_fit(x), partner.last=3N
       sets  ask=gerber
       artificial
       priority 1                              # ahead of 6NT: check the aces first
-  6N  "No fit: slam"                          shows points>=32-partner.hcp.min
-  4N  "No fit: quantitative, invites 6NT"     shows balanced, strength=slam_invite, points<=31-partner.hcp.min
+  6N  "no fit, slam"                          shows points>=32-partner.hcp.min
+  4N  "no fit, quantitative, invites 6NT"     shows balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
       priority -20

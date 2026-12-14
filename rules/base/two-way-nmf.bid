@@ -31,7 +31,7 @@ after 1x (P) 1y (P) 1N (P) when twoway | xyz, !tw(x)
       when  x is not C, y is not C
       sets  forcing=round, ask=xy_clubs
       artificial
-  3y  "Slam try: six or more {y}"
+  3y  "slam try, six or more {y}"
       shows y>=6, points + partner.hcp.min >= 28
       sets  forcing=game, trump=y
 
@@ -43,14 +43,14 @@ when asked xy_clubs
 # ── After the 2♦ relay: weak with diamonds passes, every other call invites
 after 1x (P) 1M (P) 1N (P) 2C (P) 2D (P) when twoway | xyz, !tw(x)
   P   "To play in 2♦"                      shows D>=6, nt_rebid_signoff
-  2M  "Invitational: five {M}"             shows M=5, nt_rebid_invite   sets ask=invite(M)
-  3M  "Invitational: six {M}"              shows M>=6, nt_rebid_invite   sets ask=invite(M)
+  2M  "invitational, five {M}"             shows M=5, nt_rebid_invite   sets ask=invite(M)
+  3M  "invitational, six {M}"              shows M>=6, nt_rebid_invite   sets ask=invite(M)
   2N  "Invitational, balanced"             shows nt_rebid_invite, M<=5   sets ask=nt_invite
       priority -1
 after 1C (P) 1D (P) 1N (P) 2C (P) 2D (P) when twoway | xyz, !tw(C)
   P   "Weak"                               shows nt_rebid_signoff
       priority -5
-  3D  "Invitational: six diamonds"         shows D>=6, nt_rebid_invite   sets ask=invite(D)
+  3D  "invitational, six diamonds"         shows D>=6, nt_rebid_invite   sets ask=invite(D)
   2N  "Invitational, balanced"             shows nt_rebid_invite   sets ask=nt_invite
       priority -1
 after 1x (P) 1y (P) 1N (P) 2N (P) 3C (P) when twoway | xyz, !tw(x)
@@ -67,7 +67,7 @@ when asked xy_gf
 when answered xy_gf
   4H  "Game in the heart fit"              shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets trump=H
   4S  "Game in the spade fit"              shows S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets trump=S
-  4H  "Game: six hearts"                   shows H>=6
-  4S  "Game: six spades"                   shows S>=6
+  4H  "game, six hearts"                   shows H>=6
+  4S  "game, six spades"                   shows S>=6
   3N  "Game, no major fit"
       priority -1

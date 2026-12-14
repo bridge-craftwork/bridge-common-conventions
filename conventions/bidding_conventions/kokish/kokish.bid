@@ -56,18 +56,18 @@ when answered kokish
 # suit, or 3NT. Game forcing (the 2♣ opening), so a cheap raise leaves
 # room for the slam modules.
 after 2C (P) 2D (P) 2H (P) 2S (P) 3x (P) when x is not H
-  3H  "Three or more hearts: agrees hearts"   shows H>=3
+  3H  "three or more hearts, agrees hearts"   shows H>=3
       sets  trump=H
       priority 1
-  4x  "Four or more {x}: agrees {x}"          shows x>=4, H<=2
+  4x  "four or more {x}, agrees {x}"          shows x>=4, H<=2
       when  x is S
       sets  trump=x
       priority 1
-  4x  "Four or more {x}: agrees {x}"          shows x>=4, H<=2
+  4x  "four or more {x}, agrees {x}"          shows x>=4, H<=2
       when  x is C | x is D
       sets  trump=x
-  3N  "No fit: notrump"                        shows H<=2
+  3N  "no fit, notrump"                        shows H<=2
 after 2C (P) 2D (P) 2H (P) 2S (P) 3H (P)
-  4H  "Two or more hearts: game in hearts"     shows H>=2
+  4H  "two or more hearts, game in hearts"     shows H>=2
       sets  trump=H
   3N  "A singleton or void in hearts"          shows H<=1

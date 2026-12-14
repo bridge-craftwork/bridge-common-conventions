@@ -78,7 +78,7 @@ after nt1 when !they.bid | systems_on
   # The beginner's way (ABS 1, lesson 3): 2NT with 8-9, the five-card
   # major not shown (`invite_five_major = two_nt`). Read as a notrump
   # invitation (one-nt.bid's 2NT); opener's answers are the same.
-  2N  "Invitational: {invite} total points, a five-card major not shown"
+  2N  "invitational, {invite} total points, a five-card major not shown"
       shows H=5 | S=5, H<=5, S<=5, C<=5, D<=5, strength=invite
       when  !jacoby, inv_five is two_nt
       sets  ask=nt_invite
@@ -188,7 +188,7 @@ when answered majors
       when  partner.H>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
-  P   "Weak with the heart fit: play here"  shows H>=4, (strength(hcp, hcp, top)<=invite, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | strength(hcp, hcp, top)<=signoff
+  P   "weak with the heart fit, play here"  shows H>=4, (strength(hcp, hcp, top)<=invite, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | strength(hcp, hcp, top)<=signoff
       when  partner.H>=4, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, (strength(hcp, hcp)>=game, !shape 4333) | hcp>=26-partner.hcp.min | (hcp>=24-partner.hcp.min, shortest<=0)
@@ -207,10 +207,10 @@ when answered majors
       when  partner.S>=4, imps, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
-  P   "Weak with the spade fit: play here"  shows S>=4, (strength(hcp, hcp, top)<=invite, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | strength(hcp, hcp, top)<=signoff
+  P   "weak with the spade fit, play here"  shows S>=4, (strength(hcp, hcp, top)<=invite, shortest>=2) | (hcp<=25-partner.hcp.max, shape 4333) | (hcp<=23-partner.hcp.max, shortest=1) | strength(hcp, hcp, top)<=signoff
       when  partner.S>=4, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
-  6N  "Slam: 17 or more, no fit found"           shows points>=32-partner.hcp.min
+  6N  "slam, 17 or more, no fit found"           shows points>=32-partner.hcp.min
       when  stay_values is total_points
       priority -1
   4N  "Quantitative, no fit found"               shows balanced, strength=slam_invite, points<=31-partner.hcp.min
@@ -218,10 +218,10 @@ when answered majors
       when  stay_values is total_points
       sets  ask=quant
       priority -1
-  3N  "Game: {game} total points, no fit found"   shows strength=game         sets ask=choice
+  3N  "game, {game} total points, no fit found"   shows strength=game         sets ask=choice
       when  stay_values is total_points
       priority -1                                 # a known major fit first
-  2N  "Invitational: {invite} total points, no fit found"
+  2N  "invitational, {invite} total points, no fit found"
       shows strength=invite
       when  stay_values is total_points
       sets  ask=nt_invite
@@ -243,7 +243,7 @@ when answered majors
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
-  P   "Weak with the heart fit: play here"  shows H>=4, hand_quality(stay_raise_h_mp)<0
+  P   "weak with the heart fit, play here"  shows H>=4, hand_quality(stay_raise_h_mp)<0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
   4H  "Game in the heart fit"  shows H>=4, hand_quality(stay_game_h_imps)>=0
@@ -254,7 +254,7 @@ when answered majors
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(H), trump=H
-  P   "Weak with the heart fit: play here"  shows H>=4, hand_quality(stay_raise_h_imps)<0
+  P   "weak with the heart fit, play here"  shows H>=4, hand_quality(stay_raise_h_imps)<0
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, hand_quality(stay_game_s_mp)>=0
@@ -265,7 +265,7 @@ when answered majors
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
-  P   "Weak with the spade fit: play here"  shows S>=4, hand_quality(stay_raise_s_mp)<0
+  P   "weak with the spade fit, play here"  shows S>=4, hand_quality(stay_raise_s_mp)<0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
   4S  "Game in the spade fit"  shows S>=4, hand_quality(stay_game_s_imps)>=0
@@ -276,10 +276,10 @@ when answered majors
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       sets  ask=fit_invite(S), trump=S
-  P   "Weak with the spade fit: play here"  shows S>=4, hand_quality(stay_raise_s_imps)<0
+  P   "weak with the spade fit, play here"  shows S>=4, hand_quality(stay_raise_s_imps)<0
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
-  6N  "Slam: 17 or more, no fit found"  shows points>=32-partner.hcp.min
+  6N  "slam, 17 or more, no fit found"  shows points>=32-partner.hcp.min
       when  stay_values is fitted_counts                          # as over 1NT: 17 bids the slam
       priority -1
   4N  "Quantitative, no fit found"      shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min
@@ -287,7 +287,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=quant
       priority -1
-  3N  "Game: {game} total points, no major fit"  shows strength=game         sets ask=choice
+  3N  "game, {game} total points, no major fit"  shows strength=game         sets ask=choice
       when  partner.H<=3, partner.S<=3, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
       priority -1
@@ -310,7 +310,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  P   "Weak, three hearts: play here"  shows H=3, hcp<=7, tens=0
+  P   "weak, three hearts, play here"  shows H=3, hcp<=7, tens=0
       when  partner.H>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
@@ -323,7 +323,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  P   "Weak, three hearts: play here"  shows H=3, hcp<=7, tens<=1
+  P   "weak, three hearts, play here"  shows H=3, hcp<=7, tens<=1
       when  partner.H>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
@@ -336,7 +336,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  P   "Weak, three spades: play here"  shows S=3, hcp<=7, tens=0
+  P   "weak, three spades, play here"  shows S=3, hcp<=7, tens=0
       when  partner.S>=4, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
@@ -349,16 +349,16 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  P   "Weak, three spades: play here"  shows S=3, hcp<=7, tens<=1
+  P   "weak, three spades, play here"  shows S=3, hcp<=7, tens<=1
       when  partner.S>=4, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
   # No fit after 2H or 2S opposite any other range: the earlier rules.
-  3N  "Game: {game} total points, no heart fit"  shows strength=game, H<=3   sets ask=choice
+  3N  "game, {game} total points, no heart fit"  shows strength=game, H<=3   sets ask=choice
       when  partner.H>=4, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
       priority -1
-  3N  "Game: {game} total points, no spade fit"  shows strength=game, S<=3   sets ask=choice
+  3N  "game, {game} total points, no spade fit"  shows strength=game, S<=3   sets ask=choice
       when  partner.S>=4, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts
       priority -1
@@ -372,7 +372,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  3N  "Game: {game} total points, no major fit"  shows hand_quality(stay_nt_mp)>=0, strength<=game   sets ask=choice
+  3N  "game, {game} total points, no major fit"  shows hand_quality(stay_nt_mp)>=0, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, matchpoints, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
@@ -381,7 +381,7 @@ when answered majors
       when  stay_values is fitted_counts
       sets  ask=nt_invite
       priority -1
-  3N  "Game: {game} total points, no major fit"  shows hand_quality(stay_nt_imps)>=0, strength<=game   sets ask=choice
+  3N  "game, {game} total points, no major fit"  shows hand_quality(stay_nt_imps)>=0, strength<=game   sets ask=choice
       when  partner.H<=3, partner.S<=3, imps, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority -1
@@ -417,15 +417,15 @@ when answered majors
 
   # Weak (7-8) with a six-card minor, BBA plays the answer: 2D with six
   # diamonds, the major with three of it (probes/stay-4m-bulk-*.toml).
-  P   "Six diamonds, weak: play 2D"  shows D>=6, hcp<=8
+  P   "six diamonds, weak, play 2D"  shows D>=6, hcp<=8
       when  partner.H<=3, partner.S<=3, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority 1
-  P   "Three hearts and a six-card minor, weak: play 2H"  shows H=3, C>=6 | D>=6, hcp<=8
+  P   "three hearts and a six-card minor, weak, play 2H"  shows H=3, C>=6 | D>=6, hcp<=8
       when  partner.H>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority 1
-  P   "Three spades and a six-card minor, weak: play 2S"  shows S=3, C>=6 | D>=6, hcp<=8
+  P   "three spades and a six-card minor, weak, play 2S"  shows S=3, C>=6 | D>=6, hcp<=8
       when  partner.S>=4, partner.hcp.min>=15, partner.hcp.max<=17
       when  stay_values is fitted_counts
       priority 1
@@ -487,10 +487,10 @@ when answered majors
   # on random deals against 3NT, 4NT and 6NT: kept at the standard
   # value as a follow-up problem for the higher levels (Rick,
   # 2026-11-28; notes). Opener's answers are BBA's (below), every style.
-  3C  "Natural: five or more clubs, game forcing"  shows C>=5, C>=D, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+  3C  "natural, five or more clubs, game forcing"  shows C>=5, C>=D, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
       when  partner.hcp.min>=15, partner.hcp.max<=17, stay_3m is game_forcing
       sets  forcing=game
-  3D  "Natural: five or more diamonds, game forcing"  shows D>=5, D>C, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
+  3D  "natural, five or more diamonds, game forcing"  shows D>=5, D>C, points>=t_natural_total_points_min, hcp<=t_natural_hcp_max, partner.H.min<=3 | H<=3, partner.S.min<=3 | S<=3
       when  partner.hcp.min>=15, partner.hcp.max<=17, stay_3m is game_forcing
       sets  forcing=game
   # Opposite four of a major, three of the other major is a forcing raise
@@ -498,13 +498,13 @@ when answered majors
   # 2NT-3C-3H-3S "forcing H raise, 10+"); a double jump in a minor is a
   # splinter (GIB: 1NT-2C-2H-4D "Splinter, 4+ H, 0-1 D, 15+"). Opener
   # answers below.
-  3S  "Forcing heart raise: slam interest"  alert
+  3S  "forcing heart raise, slam interest"  alert
       shows H>=4, strength(tp(H), hcp)>=slam_invite, strength(tp(H), hcp)<=slam_invite
       when  partner.H>=4, slam_tries is standard | (slam_tries is reverse_baze, partner.hcp.max>=18)   # Reverse Baze is written for 1NT
       sets  trump=H, forcing=game
       artificial
       priority 1
-  3H  "Forcing spade raise: slam interest"  alert
+  3H  "forcing spade raise, slam interest"  alert
       shows S>=4, strength(tp(S), hcp)>=slam_invite, strength(tp(S), hcp)<=slam_invite
       when  partner.S>=4, partner.H<=3, slam_tries is standard | (slam_tries is reverse_baze, partner.hcp.max>=18)
       sets  trump=S, forcing=game
@@ -583,37 +583,37 @@ when answered majors
 # ask for keycards, responder does (Rick, 2026-11-28; slam-entry.bid
 # `nt_opener_limited`). Game also when no control bid applies.
 after 1N (P) 2C (P) 2H (P) 3S (P) when slam_tries is not reverse_baze
-  4H  "Minimum: no slam interest"     shows minimum
+  4H  "minimum, no slam interest"     shows minimum
       priority 1
-  4H  "Game: no control bid to make"
+  4H  "game, no control bid to make"
       priority -5
 after 2N (P) 3C (P) 3H (P) 3S (P)
-  4H  "Minimum: no slam interest"     shows minimum
+  4H  "minimum, no slam interest"     shows minimum
       priority 1
-  4H  "Game: no control bid to make"
+  4H  "game, no control bid to make"
       priority -5
 after 1N (P) 2C (P) 2S (P) 3H (P) when slam_tries is not reverse_baze
-  4S  "Minimum: no slam interest"     shows minimum
+  4S  "minimum, no slam interest"     shows minimum
       priority 1
-  4S  "Game: no control bid to make"
+  4S  "game, no control bid to make"
       priority -5
 after 2N (P) 3C (P) 3S (P) 3H (P)
-  4S  "Minimum: no slam interest"     shows minimum
+  4S  "minimum, no slam interest"     shows minimum
       priority 1
-  4S  "Game: no control bid to make"
+  4S  "game, no control bid to make"
       priority -5
 
 # Opener over the splinter: game with values wasted opposite the
 # shortness; with working values, a control bid, never 4NT (as above).
 after 1N (P) 2C (P) 2H (P) 4y (P) when y is C | y is D, slam_tries is not reverse_baze
-  4H  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
+  4H  "no slam, values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       priority 1
-  4H  "Game: no control bid to make"
+  4H  "game, no control bid to make"
       priority -5
 after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D, slam_tries is not reverse_baze
-  4S  "No slam: values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
+  4S  "no slam, values wasted in {y}, or a minimum"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       priority 1
-  4S  "Game: no control bid to make"
+  4S  "game, no control bid to make"
       priority -5
 
 # ── Reverse Baze: the continuations ───────────────────────────────────
@@ -621,13 +621,13 @@ after 1N (P) 2C (P) 2S (P) 4y (P) when y is C | y is D, slam_tries is not revers
 # asks for the short suit. The steps are Loeb's in both majors (singleton
 # or void, low-middle-high), not Todd's void step after 3♥ (notes).
 when asked rb_short(M), rho.last = P
-  4H  "Minimum: no slam interest"     shows minimum   when M is H
+  4H  "minimum, no slam interest"     shows minimum   when M is H
       priority 1
   3N  "Asks for the short suit"       shows !minimum   when M is H
       sets  ask=rb_steps(H)
       artificial
       alert
-  4S  "Minimum: no slam interest"     shows minimum   when M is S
+  4S  "minimum, no slam interest"     shows minimum   when M is S
       priority 1
   3S  "Asks for the short suit"       shows !minimum   when M is S
       sets  ask=rb_steps(S)
@@ -660,14 +660,14 @@ when asked rb_steps(M), rho.last = P
 # opposite the shortness; with working values a control bid
 # (control-bids.bid), never 4NT: responder, the captain, asks.
 when answered rb_steps(M), rho.last = P
-  4{M}  "No slam: values wasted in the short suit"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
+  4{M}  "no slam, values wasted in the short suit"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       priority 1
-  P     "No slam: values wasted in the short suit"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
+  P     "no slam, values wasted in the short suit"   shows working_hcp<=t_slam_values_wasted_working_hcp_max
       when  partner.last=4{M}
       priority 1
-  4{M}  "Game: no control bid to make"
+  4{M}  "game, no control bid to make"
       priority -5
-  P     "Game: no control bid to make"
+  P     "game, no control bid to make"
       when  partner.last=4{M}
       priority -5
 
@@ -676,9 +676,9 @@ when answered rb_steps(M), rho.last = P
 # a diamond control, 4♥ a heart control and no diamond control; hearts:
 # 4♠ a spade control and no diamond control, 4♦ any other acceptance).
 when asked rb_try(M), rho.last = P
-  4{M}  "Not cooperating: a minimum"      shows minimum
+  4{M}  "not cooperating, a minimum"      shows minimum
       priority 1
-  4S  "Cooperating: a spade control, no diamond control"   shows !minimum, has(A,S) | has(K,S) | S<=1, !has(A,D), !has(K,D), D>=2
+  4S  "cooperating, a spade control, no diamond control"   shows !minimum, has(A,S) | has(K,S) | S<=1, !has(A,D), !has(K,D), D>=2
       when  M is H
       artificial
       alert
@@ -686,11 +686,11 @@ when asked rb_try(M), rho.last = P
       when  M is H
       artificial
       alert
-  4D  "Cooperating: a diamond control"    shows !minimum, has(A,D) | has(K,D) | D<=1
+  4D  "cooperating, a diamond control"    shows !minimum, has(A,D) | has(K,D) | D<=1
       when  M is S
       artificial
       alert
-  4H  "Cooperating: a heart control, no diamond control"   shows !minimum, has(A,H) | has(K,H) | H<=1, !has(A,D), !has(K,D), D>=2
+  4H  "cooperating, a heart control, no diamond control"   shows !minimum, has(A,H) | has(K,H) | H<=1, !has(A,D), !has(K,D), D>=2
       when  M is S
       artificial
       alert
@@ -703,27 +703,27 @@ when asked rb_try(M), rho.last = P
 # one less with a fifth trump. Partner's range is no guide: the raise is
 # in HCP by shape.
 when asked fit_invite(M)
-  4M  "Accepts: a maximum"             shows nt_accepts   when fit_ans is maximum, !nt_ans_band
-  P   "Declines: not a maximum"        shows !nt_accepts  when fit_ans is maximum, !nt_ans_band
-  4M  "Accepts: a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)   when fit_ans is points | nt_ans_band
-  P   "Declines: not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2   when fit_ans is points | nt_ans_band
+  4M  "accepts, a maximum"             shows nt_accepts   when fit_ans is maximum, !nt_ans_band
+  P   "declines, not a maximum"        shows !nt_accepts  when fit_ans is maximum, !nt_ans_band
+  4M  "accepts, a maximum"             shows points>=shown.hcp.max | (M>=5, points>=shown.hcp.max-1)   when fit_ans is points | nt_ans_band
+  P   "declines, not a maximum"        shows points<=shown.hcp.max-1, M<=4 | points<=shown.hcp.max-2   when fit_ans is points | nt_ans_band
 
 # Opener over the invitational 2♠ (five spades, four hearts): game with
 # the top of the range, in spades with three, else 3NT; a minimum passes.
 when asked spades_invite
   4S  "Accepts, three spades"          shows S>=3, nt_accepts             when !nt_ans_band
   3N  "Accepts, two spades"            shows S<=2, nt_accepts             when !nt_ans_band
-  P   "Declines: a minimum"            shows !nt_accepts                  when !nt_ans_band
+  P   "declines, a minimum"            shows !nt_accepts                  when !nt_ans_band
   # band: the top two points, as before ruling d.
   4S  "Accepts, three spades"          shows S>=3, hcp>=shown.hcp.max-1   when nt_ans_band
   3N  "Accepts, two spades"            shows S<=2, hcp>=shown.hcp.max-1   when nt_ans_band
-  P   "Declines: a minimum"            shows hcp<=shown.hcp.max-2         when nt_ans_band
+  P   "declines, a minimum"            shows hcp<=shown.hcp.max-2         when nt_ans_band
 
 # BBA: after 2NT opener shows his four spades with 3S when he declines;
 # responder, who has them too, bids game with 9 (probed 2026-09-24).
 after 1N (P) 2C (P) 2H (P) 2N (P) 3S (P) when sp3
-  4S  "Game in the spade fit: the top of the invitation"  shows S>=4, hcp>=26-partner.hcp.max
-  P   "Minimum: play 3S"                                  shows hcp<=25-partner.hcp.max
+  4S  "game in the spade fit, the top of the invitation"  shows S>=4, hcp>=26-partner.hcp.max
+  P   "minimum, play 3S"                                  shows hcp<=25-partner.hcp.max
 
 # ── Under interference ───────────────────────────────────────────────
 # Two card switches say the 1NT structure survives RHO's action:

@@ -32,25 +32,25 @@ when opening, seat<=3
 # Opener brings seven tricks: pass with the other three suits covered.
 define gambling_slam_qt = 4             # quick tricks for slam opposite the Gambling 3NT; primitive: quick tricks/defence (here slam controls)
 after 3N (P)
-  P   "To play: the other suits stopped"
+  P   "to play, the other suits stopped"
       shows stop(S), stop(H), stop(C) | stop(D)
       shows hcp>=10
-  4C  "Pass or correct: to play in your minor"   alert
+  4C  "pass or correct, to play in your minor"   alert
       priority -5
-  5C  "Pass or correct: game in your minor"   alert
+  5C  "pass or correct, game in your minor"   alert
       shows S<=1 | H<=1, C>=3, D>=3
       priority -4
-  6C  "Pass or correct: slam in your minor"   alert
+  6C  "pass or correct, slam in your minor"   alert
       shows hcp>=16, quick_tricks>=gambling_slam_qt
-  4H  "To play: a long heart suit"            shows H>=7 | (H>=6, hcp>=10)
-  4S  "To play: a long spade suit"            shows S>=7 | (S>=6, hcp>=10)
+  4H  "to play, a long heart suit"            shows H>=7 | (H>=6, hcp>=10)
+  4S  "to play, a long spade suit"            shows S>=7 | (S>=6, hcp>=10)
 
 after 3N (P) 4C (P) | 3N (P) 5C (P) | 3N (P) 6C (P)
   P   "My minor is clubs"                     shows C>=7
   cheapest(D)  "My minor is diamonds"         shows D>=7
 
 after 3N (P) 4H (P) | 3N (P) 4S (P)
-  P   "Partner's suit: to play"
+  P   "partner's suit, to play"
 
 # Responder after the correction: the contract is placed.
 after 3N (P) 4C (P) 4D (P) | 3N (P) 5C (P) 5D (P) | 3N (P) 6C (P) 6D (P)

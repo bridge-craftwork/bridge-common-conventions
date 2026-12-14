@@ -36,9 +36,9 @@ after 1m (P) 1M (P) 1N (P) 2C (P) when !tw(m)
 # 2NT invites and 3NT is game. After a maximum: game.
 after 1m (P) 1M (P) 1N (P) 2C (P) 2D (P) when !tw(m)
   2N  "Invitational, no fit"               shows points=t_invitational_fit_total_points_min..t_band_total_points_min-1, M<=5   sets ask=nt_invite
-  3M  "Invitational: six {M}"              shows M>=6, points=t_invitational_fit_total_points_min..t_band_total_points_min-1   sets ask=invite(M)
+  3M  "invitational, six {M}"              shows M>=6, points=t_invitational_fit_total_points_min..t_band_total_points_min-1   sets ask=invite(M)
   3N  "Game"                               shows points>=t_band_total_points_min, M<=5
-  4M  "Game: six {M}"                      shows M>=6, points>=t_band_total_points_min
+  4M  "game, six {M}"                      shows M>=6, points>=t_band_total_points_min
 after 1m (P) 1M (P) 1N (P) 2C (P) 2H (P) when !tw(m)
   3M  "Invitational, in the fit"           shows M>=5, points=t_invitational_fit_total_points_min..t_band_total_points_min-1   sets trump=M, ask=invite(M)
   4M  "Game in the fit"                    shows M>=5, points>=t_band_total_points_min      sets trump=M
@@ -48,5 +48,5 @@ after 1m (P) 1M (P) 1N (P) 2C (P) 2S (P) | 1m (P) 1M (P) 1N (P) 2C (P) 3m (P) wh
   4M  "Game in the fit"                    shows M>=5                  sets trump=M
   3N  "Game, four {M}"                     shows M=4
 after 1m (P) 1M (P) 1N (P) 2C (P) 2N (P) when !tw(m)
-  4M  "Game: six {M}"                      shows M>=6
+  4M  "game, six {M}"                      shows M>=6
   3N  "Game"                               shows M<=5

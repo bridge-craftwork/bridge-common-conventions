@@ -32,11 +32,11 @@ after 1M (*) 2M (3x) | (1y) 1M (*) 2M (3x) when (M is H, x is D) | (M is S, x is
       shows  hcp+length_points=16..17
       sets   trump=M, ask=maximal(M)
       priority 2
-  3{M} "Competitive: no game interest"
+  3{M} "competitive, no game interest"
       shows M>=6 | (M>=5, !balanced), hcp+length_points<=15
       sets  trump=M
       priority 1
-  4{M} "Game: 18+"
+  4{M} "game, 18+"
       shows hcp+length_points>=18
       sets  trump=M
       priority 1
@@ -45,10 +45,10 @@ after 1M (*) 2M (3x) | (1y) 1M (*) 2M (3x) when (M is H, x is D) | (M is S, x is
 # ── Partner answers the game try ─────────────────────────────────────
 # The raise was 6-10: the top of it (9+ support points) accepts.
 when asked maximal(t)
-  4{t} "Accepts the game try: a maximum raise"
+  4{t} "accepts the game try, a maximum raise"
       shows tp(t)>=9
       priority 1
-  3{t} "Declines: a minimum raise"
+  3{t} "declines, a minimum raise"
       priority 1
 
 # ── Partner after the competitive 3M ─────────────────────────────────

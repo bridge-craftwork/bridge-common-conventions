@@ -24,7 +24,7 @@ module two-suit-takeout "Two-suit takeout double"
   param  two_suit = competitive_bidding/takeout_doubles:two_suit default false
 
 after (1x) P (1y) when two_suit, x is not y
-  X   "Two-suit takeout: four or more in each of the other two suits"
+  X   "two-suit takeout, four or more in each of the other two suits"
       alert
       shows hcp=11..11, x<=3, y<=3
       shows C>=4 | x is C | y is C, D>=4 | x is D | y is D

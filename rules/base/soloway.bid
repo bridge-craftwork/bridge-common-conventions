@@ -17,10 +17,10 @@ module soloway "Soloway jump shifts"
 
 # ── Opener's rebid ────────────────────────────────────────────────────
 after 1x (P) 2y (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
-  3y  "Support for {y}: three with an honour, or four"   shows y>=4 | (y=3, quality(y)>=fair)
+  3y  "support for {y}, three with an honour, or four"   shows y>=4 | (y=3, quality(y)>=fair)
       sets  trump=y
       priority 1                                # support first
-  3x  "Rebids {x}: five or more, no support"    shows x>=5, y<=3, quality(y)<=poor | y<=2
+  3x  "rebids {x}, five or more, no support"    shows x>=5, y<=3, quality(y)<=poor | y<=2
   cheapest(z)  "No support, a side suit with two of the top three honours"
       shows z>=4, quality(z)>=good, y<=3, quality(y)<=poor | y<=2
       when  z is not x, z is not y
@@ -30,11 +30,11 @@ after 1x (P) 2y (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
 
 # ── Responder's second call (no fit agreed yet) ───────────────────────
 after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x)
-  cheapest(x)  "Type 4: support for {x}"        shows x>=4
+  cheapest(x)  "type 4, support for {x}"        shows x>=4
       sets  trump=x
       priority 1
-  cheapest(y)  "Type 1 or 2: a long, strong {y}"  shows y>=6, top5(y)>=4
-  3N  "Type 3: balanced, 18+"                   shows balanced
+  cheapest(y)  "type 1 or 2, a long, strong {y}"  shows y>=6, top5(y)>=4
+  3N  "type 3, balanced, 18+"                   shows balanced
       priority -1
   cheapest(y)  "Rebids {y}"                     shows y>=6
       priority -2
@@ -46,23 +46,23 @@ after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when soloway, !wjs_on, y is no
 # suit and at most one card in the suit named; opener chooses 3NT with
 # that suit held, else agrees his suit.
 after 1x (P) 2y (P) 2N (P) when soloway, !wjs_on, y is not x, two_level_jump(y, x), x is C | x is D
-  cheapest(z)  "Type 4 with a splinter: support for {x}, at most one {z}"  alert
+  cheapest(z)  "type 4 with a splinter, support for {x}, at most one {z}"  alert
       shows x>=4, z<=1, !has(K,z), !has(Q,z), !has(J,z)   # not a singleton honour (soloway.test)
       when  z is not x, z is not y, z is not S | y is S   # below three of his own suit
       sets  trump=x
       artificial
       priority 2
 after 1x (P) 2y (P) 2N (P) 3z (P) when soloway, !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x), x is C | x is D
-  3N  "Values in {z}: to play"   shows stop(z)
-  cheapest(x)  "Agrees {x}: nothing wasted in {z}"   sets trump=x
+  3N  "values in {z}, to play"   shows stop(z)
+  cheapest(x)  "agrees {x}, nothing wasted in {z}"   sets trump=x
       priority -1
 
 after 1x (P) 2y (P) 2z (P) | 1x (P) 2y (P) 3z (P) when soloway, !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x)
-  cheapest(x)  "Type 4: support for {x}"        shows x>=4
+  cheapest(x)  "type 4, support for {x}"        shows x>=4
       sets  trump=x
       priority 1
-  cheapest(y)  "Type 1 or 2: a long, strong {y}"  shows y>=6, top5(y)>=4
-  3N  "Type 3: balanced, 18+"                   shows balanced
+  cheapest(y)  "type 1 or 2, a long, strong {y}"  shows y>=6, top5(y)>=4
+  3N  "type 3, balanced, 18+"                   shows balanced
       priority -1
   cheapest(y)  "Rebids {y}"                     shows y>=6
       priority -2

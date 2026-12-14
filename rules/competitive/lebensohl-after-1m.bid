@@ -39,12 +39,12 @@ after 1x (2y) 2N (P) when leb1m, x is C | x is D, y is H | y is S
       priority 1
 
 after 1x (2y) 2N (P) 3C (P) when leb1m, x is C | x is D, y is H | y is S
-  P   "Clubs: to play"                     shows C>=6, x is D
+  P   "clubs, to play"                     shows C>=6, x is D
       priority 2
-  3D  "Diamonds: to play"                  shows D>=6, x is C
+  3D  "diamonds, to play"                  shows D>=6, x is C
       priority 2
-  3H  "Hearts: to play"                    shows H>=6, y is S
+  3H  "hearts, to play"                    shows H>=6, y is S
       priority 2
-  3S  "Spades: to play"                    shows S>=6, y is H
+  3S  "spades, to play"                    shows S>=6, y is H
       priority 2
-  P   "Weak: to play in clubs"             priority -10
+  P   "weak, to play in clubs"             priority -10

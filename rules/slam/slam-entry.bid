@@ -220,7 +220,7 @@ define quant_4nt = q4n
 # Ranked below every pass, so it is for reading: our own 4NT stays with
 # the modules that judge it (a higher rank took over their 3NT and pass).
 when we.named(N), we.trump is none, !asked, !they.bid, no_shown_eight
-  4N  "Quantitative: invites 6NT"
+  4N  "quantitative, invites 6NT"
       when  q4n                            # the card plays a quantitative 4NT
       shows points + partner.points.min >= 31, points + partner.points.min <= 32
       sets  ask=quant
@@ -273,11 +273,11 @@ define grand_odds(t) = maybe we.keycards(t) = 5, we.keycards_high(t) >= 50, hcp 
 define slam_interest(x) = slam_count_interest(x)
 
 when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.systems_on
-  cheapest(S)  "Agrees ♠: slam interest"
+  cheapest(S)  "agrees ♠, slam interest"
       shows we.fit(S).min >= 8, slam_interest(S)
       when  partner.S.min >= 3, under_game(S)   # public: a raise of partner's suit, never read into a natural bid
       sets  trump=S
-  cheapest(H)  "Agrees ♥: slam interest"
+  cheapest(H)  "agrees ♥, slam interest"
       shows we.fit(H).min >= 8, slam_interest(H)
       when  partner.H.min >= 3, under_game(H)   # public: a raise of partner's suit, never read into a natural bid
       sets  trump=H
@@ -287,12 +287,12 @@ when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.
   # Four of the minor, under game, agrees it the same way; a game jump
   # in it stays the minimum. Past 3NT, so on the slam count itself
   # (slam-entry's 30/31/32), not the interest one below it.
-  cheapest(D)  "Agrees ♦: slam interest"
+  cheapest(D)  "agrees ♦, slam interest"
       shows we.fit(D).min >= 8, slam_count(D)
       when  !(partner.hcp.max - partner.hcp.min <= 4)   # after his notrump the systems decide
       when  partner.D.min >= 4, cheapest_rank(D) >= 21, cheapest_rank(D) <= 21   # four of the minor (past 3NT): 3m stays natural
       sets  trump=D
-  cheapest(C)  "Agrees ♣: slam interest"
+  cheapest(C)  "agrees ♣, slam interest"
       shows we.fit(C).min >= 8, slam_count(C)
       when  !(partner.hcp.max - partner.hcp.min <= 4)
       when  partner.C.min >= 4, cheapest_rank(C) >= 20, cheapest_rank(C) <= 20
@@ -397,11 +397,11 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # - Not with a five-card major in either hand: the suit slam may be the
 #   better one, and the transfers and raises find it.
 when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !(partner.hcp.max - partner.hcp.min <= 4), !(me.opened, shown.hcp.min >= 18)
-  7N  "Grand slam in notrump: 37 between us"
+  7N  "grand slam in notrump, 37 between us"
       shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
-  6N  "Small slam in notrump: 33 between us"
+  6N  "small slam in notrump, 33 between us"
       shows strength(hcp, points)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1

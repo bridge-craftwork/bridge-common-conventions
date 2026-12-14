@@ -158,21 +158,21 @@ when dopi, !depo, asked aces
 define kc_two_missing(t) = we.keycards(t).max <= 3
 
 when (dopi | ropi | depo), answered keycards(t), rho.last = P
-  P   "Defend doubled: two keycards missing"
+  P   "defend doubled, two keycards missing"
       when  partner.last = X, kc_two_missing(t), lho_bid, lho.last <= 5S
       priority 5
   # Over partner's pass a count still open ("0 or 3" facing my two) is
   # read low, as the sign-off in rkcb-1430.bid is: partner bids six over
   # the double with the higher count.
-  X   "Penalty: two keycards missing"
+  X   "penalty, two keycards missing"
       when  partner.last = P, we.keycards(t).min <= 3, lho_bid, lho.last <= 5S
       sets  ask=keycard_correct(t)
       priority 5
 
 when (dopi | ropi | depo), answered aces, rho.last = P
-  P   "Defend doubled: two aces missing"
+  P   "defend doubled, two aces missing"
       when  partner.last = X, we.keycards(N).max <= 2, lho_bid, lho.last <= 5S
       priority 5
-  X   "Penalty: two aces missing"
+  X   "penalty, two aces missing"
       when  partner.last = P, we.keycards(N).max <= 2, lho_bid, lho.last <= 5S
       priority 5

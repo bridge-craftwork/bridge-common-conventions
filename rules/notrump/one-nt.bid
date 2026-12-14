@@ -121,9 +121,9 @@ define weak_nt = (!nt_alt, nt_max <= 14) | (nt_alt, alt_max <= 14)
 define weak_nt_top_out = (!nt_alt, hcp=nt_max, points>=nt_max+1) | (nt_alt, hcp=alt_max, points>=alt_max+1)
 define above_weak_nt = (!nt_alt, hcp>=nt_max+1, hcp<=17) | (nt_alt, hcp>=alt_max+1, hcp<=17) | weak_nt_top_out
 when opening, !nt_alt
-  1N  "Notrump opening: {nt_min}-{nt_max} HCP, balanced"  announce "{nt_min} to {nt_max}"
+  1N  "notrump opening, {nt_min}-{nt_max} HCP, balanced"  announce "{nt_min} to {nt_max}"
       shows nt_main_range, balanced, five_major is not never | (H<=4, S<=4)
-  1N  "Notrump opening: {nt_min}-{nt_max} HCP, balanced"  announce "{nt_min} to {nt_max}"
+  1N  "notrump opening, {nt_min}-{nt_max} HCP, balanced"  announce "{nt_min} to {nt_max}"
       shows hcp=nt_min-1, points>=nt_min, balanced, five_major is not never | (H<=4, S<=4)
       when one_less
   # The card's shape options (one-nt.notes.md, "5-4-2-2 and 4-4-4-1").
@@ -131,20 +131,20 @@ when opening, !nt_alt
   # minor, both doubletons headed by the ace or king (BBA: never with
   # four spades, always with both doubletons stopped). 4-4-4-1 only with
   # a singleton ace or king.
-  1N  "Notrump opening: {nt_min}-{nt_max} HCP, 5-4-2-2"  announce "{nt_min} to {nt_max}"
+  1N  "notrump opening, {nt_min}-{nt_max} HCP, 5-4-2-2"  announce "{nt_min} to {nt_max}"
       shows nt_main_range, shape 5-4-2-2, C=5 | D=5, S=2, H>=2, D>=2, C>=2, has(A,S) | has(K,S), H>=3 | has(A,H) | has(K,H), D>=3 | has(A,D) | has(K,D), C>=3 | has(A,C) | has(K,C)
       when allow_5422
-  1N  "Notrump opening: {nt_min}-{nt_max} HCP, 4-4-4-1"  announce "{nt_min} to {nt_max}"
+  1N  "notrump opening, {nt_min}-{nt_max} HCP, 4-4-4-1"  announce "{nt_min} to {nt_max}"
       shows nt_main_range, shape 4-4-4-1, S>=2 | has(A,S) | has(K,S), H>=2 | has(A,H) | has(K,H), D>=2 | has(A,D) | has(K,D), C>=2 | has(A,C) | has(K,C)
       when allow_4441
 # The alternate range, where it is in force: the same rules on its range.
 when opening, nt_alt
-  1N  "Notrump opening: {alt_min}-{alt_max} HCP, balanced"  announce "{alt_min} to {alt_max}"
+  1N  "notrump opening, {alt_min}-{alt_max} HCP, balanced"  announce "{alt_min} to {alt_max}"
       shows nt_alt_range, balanced, five_major is not never | (H<=4, S<=4)
-  1N  "Notrump opening: {alt_min}-{alt_max} HCP, 5-4-2-2"  announce "{alt_min} to {alt_max}"
+  1N  "notrump opening, {alt_min}-{alt_max} HCP, 5-4-2-2"  announce "{alt_min} to {alt_max}"
       shows nt_alt_range, shape 5-4-2-2, C=5 | D=5, S=2, H>=2, D>=2, C>=2, has(A,S) | has(K,S), H>=3 | has(A,H) | has(K,H), D>=3 | has(A,D) | has(K,D), C>=3 | has(A,C) | has(K,C)
       when allow_5422
-  1N  "Notrump opening: {alt_min}-{alt_max} HCP, 4-4-4-1"  announce "{alt_min} to {alt_max}"
+  1N  "notrump opening, {alt_min}-{alt_max} HCP, 4-4-4-1"  announce "{alt_min} to {alt_max}"
       shows nt_alt_range, shape 4-4-4-1, S>=2 | has(A,S) | has(K,S), H>=2 | has(A,H) | has(K,H), D>=2 | has(A,D) | has(K,D), C>=2 | has(A,C) | has(K,C)
       when allow_4441
 
@@ -166,16 +166,16 @@ define stay_invites = nt_floor_band | strength>=game | nt_invites
 # Responder. Strength bands are total points measured against opener's
 # range, so they follow the card: with 15-17, invite is 8-9 and game 10-15.
 after nt1 when !they.bid | systems_on
-  6N  "To play: slam values"
+  6N  "to play, slam values"
       shows balanced, points>=32-partner.hcp.min, H<=4, S<=4   # with five, transfer first
-  4N  "Quantitative: invites 6NT"
+  4N  "quantitative, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
       when  resp_values is total_points
       sets  ask=quant
       # Rick: 17 opposite 15-17 jumps to 6NT (BBA: 10 of 12 hands; 16
       # mostly invites). BBA's choices at 16-17 do not follow controls.
-  3N  "To play: {game} total points"
+  3N  "to play, {game} total points"
       shows strength=game, H<=4, S<=4                   # with five, transfer first
       when  resp_values is total_points
   # What partner reads: a notrump hand, two to five cards in every suit
@@ -184,7 +184,7 @@ after nt1 when !they.bid | systems_on
   # borrows the call. Never chosen (`bare(C), !bare(C)` holds for no
   # hand, and a reader cannot judge it), and above the rule for the
   # call, so the 3NT is read by this alone (rkcb-1430.bid's idiom).
-  3N  "To play: {game} total points"
+  3N  "to play, {game} total points"
       shows strength=game, H=2..4, S=2..4, D=2..5, C=2..5
       when  resp_values is total_points
       when  bare(C), !bare(C)            # never chosen: described only
@@ -194,13 +194,13 @@ after nt1 when !they.bid | systems_on
   # passes 8 HCP; our 2NT on a flat 8 cost 82 IMPs in contract errors on
   # 36 boards; GIB's tree: 2NT 8-9, so a one-point question settled by
   # par, BIDDING-MODEL 3.10).
-  2N  "Invitational: {invite} total points"
+  2N  "invitational, {invite} total points"
       shows strength=invite, H<=4, S<=4, C<=5, D<=5     # a long suit has its own route
       shows nt_invites
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), resp_values is total_points   # 2NT is a transfer
       when  !(mtp, minors is two_nt_three_c)                # 2NT is a transfer
       sets  ask=nt_invite
-  2N  "Invitational: {invite} total points, a long minor"
+  2N  "invitational, {invite} total points, a long minor"
       shows strength=invite, H<=4, S<=4, (C>=6 | D>=6)
       when  !mtp | minors is relay         # no minor route for invitations
       sets  ask=nt_invite
@@ -208,20 +208,20 @@ after nt1 when !they.bid | systems_on
   # (2026-09-27: 15-18 counts with a five-card minor bid 3NT opposite
   # 15-17; a nine-card fit makes slam double dummy 72% of the time at 29
   # HCP between the hands, an eight-card fit 71% at 30).
-  3C  "Slam try: six or more clubs, or five and unbalanced"
+  3C  "slam try, six or more clubs, or five and unbalanced"
       shows C>=6 | (C>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  !three_c_transfer, !(mtp, minors is two_s_three_c), !puppet_1nt
-  3D  "Slam try: six or more diamonds, or five and unbalanced"
+  3D  "slam try, six or more diamonds, or five and unbalanced"
       shows D>=6 | (D>=5, !balanced), strength>=slam_invite, H<=4, S<=4
       when  three_d is natural
-  3N  "No better call: {game} total points or more"
+  3N  "no better call, {game} total points or more"
       shows strength>=game
       priority -5                      # a strong hand never passes 1NT
-  P   "No game interest: {signoff} total points"
+  P   "no game interest, {signoff} total points"
       shows strength=signoff | (strength=invite, hcp<=invite_points-partner.hcp.max, C<=4, D<=4, points<=hcp)
       when  resp_values is total_points, nt_floor_band
       priority -10                     # only if nothing else fits
-  P   "No game interest: {signoff} total points, or an invitation below the floor"
+  P   "no game interest, {signoff} total points, or an invitation below the floor"
       shows strength=signoff | (strength=invite, !nt_invites)
       when  resp_values is total_points, !nt_floor_band
       priority -10                     # only if nothing else fits
@@ -231,31 +231,31 @@ after nt1 when !they.bid | systems_on
   # 4-4 in the minors the tens do not count, and 8 HCP 4-3-3-3 without a
   # ten passes. At IMPs game comes a point earlier (9 opposite 15-17).
   # The slam invitation needs 16 HCP: 15 and tens bids 3NT.
-  4N  "Quantitative: invites 6NT"
+  4N  "quantitative, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min, H<=4, S<=4
       when  resp_values is fitted_counts
       sets  ask=quant
-  3N  "To play: {game} total points"
+  3N  "to play, {game} total points"
       shows H<=4, S<=4, hand_quality(nt_game_mp)>=0, strength<=game
       when  matchpoints
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
-  3N  "To play: game values"
+  3N  "to play, game values"
       shows H<=4, S<=4, hand_quality(nt_game_imps)>=0, strength<=game
       when  imps
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
   # Opposite a 1NT that is not 15-17 (Precision, our 1NT overcall), the
   # earlier rules, measured against partner's range: the counts below were
   # fitted opposite 15-17.
-  3N  "To play: {game} total points"
+  3N  "to play, {game} total points"
       shows H<=4, S<=4, (strength=game, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, strength(hcp, hcp)>=game, strength(hcp, hcp, top)<=slam_invite)
       when  matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
-  3N  "To play: game values"
+  3N  "to play, game values"
       shows H<=4, S<=4, (points>=24-partner.hcp.min, strength(points, hcp, top)<=slam_invite, C<=3 | D<=3 | C>=5 | D>=5) | (C=4, D=4, hcp>=24-partner.hcp.min, strength(hcp, hcp, top)<=slam_invite)
       when  imps
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
-  2N  "Invitational: {invite} total points"
+  2N  "invitational, {invite} total points"
       shows H<=4, S<=4, C<=5, D<=5, (strength=invite, C<=3 | D<=3 | C>=5 | D>=5, !shape 4333 | strength(hcp, hcp, top)<=invite | hcp>=26-partner.hcp.max | has(T,S) | has(T,H) | has(T,D) | has(T,C)) | (C=4, D=4, strength(hcp, hcp, top)>=game, strength(hcp, hcp)<=invite)
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min<=14 | partner.hcp.max>=18
@@ -274,7 +274,7 @@ after nt1 when !they.bid | systems_on
   # rest, tuning/bba.toml; one-nt.notes.md, "BBA's count"): shape-dependent
   # weights, a ten worth 0-0.9, a doubleton major without A or K charged.
   # Calibrated opposite 15-17.
-  2N  "Invitational: {invite} total points"
+  2N  "invitational, {invite} total points"
       shows H<=4, S<=4, C<=5, D<=5, hand_quality(nt_invite_mp)>=0, hand_quality(nt_game_mp)<0, strength(points, hcp, top)>=game
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed), matchpoints
       when  resp_values is fitted_counts, partner.hcp.min>=15, partner.hcp.max<=17
@@ -309,18 +309,18 @@ after nt1 when !they.bid | systems_on
       shows H>=5, H>S, strength>=game
       when  !jacoby
       sets  forcing=game, ask=choose_game(H)
-  4S  "To play: seven or more spades, short of a game force"
+  4S  "to play, seven or more spades, short of a game force"
       shows S>=7, S>=H, strength=invite
       when  !jacoby
       priority 1                       # ahead of the invitational Stayman (stayman.bid)
-  4H  "To play: seven or more hearts, short of a game force"
+  4H  "to play, seven or more hearts, short of a game force"
       shows H>=7, H>S, strength=invite
       when  !jacoby
       priority 1
-  2S  "To play: five or more spades, no game interest"
+  2S  "to play, five or more spades, no game interest"
       shows S>=5, S>=H, strength=signoff | (strength=invite, hcp<=6)
       when  !jacoby
-  2H  "To play: five or more hearts, no game interest"
+  2H  "to play, five or more hearts, no game interest"
       shows H>=5, H>S, strength=signoff | (strength=invite, hcp<=6)
       when  !jacoby
 
@@ -331,7 +331,7 @@ after nt1 when !they.bid | systems_on
 # transfer is the way in (texas-transfers.bid, preferred by priority);
 # this is the hand that wants to declare, or a card without Texas.
 after nt1 when !they.bid | systems_on
-  4S  "To play: six or more spades"
+  4S  "to play, six or more spades"
       shows S>=6, S>H, strength>=game, strength(suit_points, points, top)<=game
       when  jacoby
       priority -5
@@ -347,19 +347,19 @@ after nt1 2H (P) | nt1 2S (P) when !jacoby
 # eight-card fit), 3NT with two, whatever the strength (BBA, every one of
 # 800 probe hands: probes/nt-van-3h-opener.toml, nt-van-3s-opener.toml).
 when asked choose_game(M)
-  4M  "Three or more {M}: game in the fit"   shows M>=3
-  3N  "Two {M}: 3NT"                         shows M<=2
+  4M  "three or more {M}, game in the fit"   shows M>=3
+  3N  "two {M}, 3NT"                         shows M<=2
 
 # Responder after the choice: with six, 3NT goes back to the major (an
 # eight-card fit again); slam values bid it.
 when answered choose_game(M), partner.last=3N
-  6M  "Slam: six or more {M}, slam values"   shows M>=6, strength>=slam
+  6M  "slam, six or more {M}, slam values"   shows M>=6, strength>=slam
   6N  "Slam values, no fit"                  shows M<=5, strength>=slam
   4N  "Quantitative, no fit"                 shows M<=5, balanced, strength=slam_invite
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
-  4M  "Six or more {M}: game in the fit"     shows M>=6, strength<=slam_invite
-  P   "No fit: play 3NT"                     shows M<=5, strength<=slam_invite
+  4M  "six or more {M}, game in the fit"     shows M>=6, strength<=slam_invite
+  P   "no fit, play 3NT"                     shows M<=5, strength<=slam_invite
 when answered choose_game(M), partner.last=4{M}
   6M  "Slam in the fit"                      shows strength>=slam
   # The same slam on responder's own count: he holds the long trumps
@@ -373,23 +373,23 @@ when answered choose_game(M), partner.last=4{M}
 # values): slam with a fit and a maximum, else 3NT (it had no rule;
 # Basic_What_To_Open 320).
 after 1N (P) 3C (P) when !three_c_transfer, !(mtp, minors is two_s_three_c), !puppet_1nt
-  6C  "Accepts: a club fit and a maximum"   shows C>=3, maximum
-  4C  "A club fit, not a maximum: responder decides"   shows C>=3, !maximum
+  6C  "accepts, a club fit and a maximum"   shows C>=3, maximum
+  4C  "a club fit, not a maximum, responder decides"   shows C>=3, !maximum
       sets  trump=C, forcing=game
-  3N  "Declines: no club fit"               shows C<=2
+  3N  "declines, no club fit"               shows C<=2
 after 1N (P) 3D (P) when three_d is natural
-  6D  "Accepts: a diamond fit and a maximum"   shows D>=3, maximum
-  4D  "A diamond fit, not a maximum: responder decides"   shows D>=3, !maximum
+  6D  "accepts, a diamond fit and a maximum"   shows D>=3, maximum
+  4D  "a diamond fit, not a maximum, responder decides"   shows D>=3, !maximum
       sets  trump=D, forcing=game
-  3N  "Declines: no diamond fit"               shows D<=2
+  3N  "declines, no diamond fit"               shows D<=2
 # Responder after the answer: with the fit known, slam from 17 total
 # points (32+ between the hands); without it, 6NT only with slam values.
 after 1N (P) 3C (P) 4C (P) | 1N (P) 3D (P) 4D (P)
-  6{trump} "Slam in the fit: 17+"          shows points>=17
+  6{trump} "slam in the fit, 17+"          shows points>=17
   5{trump} "Game in the fit"               shows points<=t_fit_total_points_max
 after 1N (P) 3C (P) 3N (P) | 1N (P) 3D (P) 3N (P)
-  6N  "No fit, but slam values: {slam} total points"   shows strength>=slam
-  P   "No fit: 3NT"
+  6N  "no fit, but slam values, {slam} total points"   shows strength>=slam
+  P   "no fit, 3NT"
       priority -5
 
 # Opener answers the invitation: decline with 15, accept with 17, and
@@ -415,32 +415,32 @@ when asked nt_invite
   3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, !nt_accepts  when partner.H>=4, !nt_ans_band, narrow_shown
   3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, !nt_accepts  when partner.S>=4, !nt_ans_band, narrow_shown
   3N  "Accepts the invitation"          shows nt_accepts      when !nt_ans_band, narrow_shown
-  P   "Declines: not a maximum"         shows !nt_accepts     when !nt_ans_band, narrow_shown
+  P   "declines, not a maximum"         shows !nt_accepts     when !nt_ans_band, narrow_shown
   # band (the bba profile): BBA's own answer, game when it is sure opposite the floor.
   4H  "Accepts, in the heart fit"   shows H>=4 | H+partner.H.min>=8, strength>=game    when partner.H>=4, nt_ans_band | !narrow_shown
   4S  "Accepts, in the spade fit"   shows S>=4 | S+partner.S.min>=8, strength>=game    when partner.S>=4, nt_ans_band | !narrow_shown
   3H  "Declines, in the heart fit"  shows H>=4 | H+partner.H.min>=8, strength<=invite  when partner.H>=4, nt_ans_band | !narrow_shown
   3S  "Declines, in the spade fit"  shows S>=4 | S+partner.S.min>=8, strength<=invite  when partner.S>=4, nt_ans_band | !narrow_shown
   3N  "Accepts the invitation"          shows strength>=game     when nt_ans_band | !narrow_shown
-  P   "Declines: not a maximum"         shows strength<=invite   when nt_ans_band | !narrow_shown
+  P   "declines, not a maximum"         shows strength<=invite   when nt_ans_band | !narrow_shown
 
 # Responder after a decline in the fit: the invitation was answered.
 # (bba: over 3S responder bids game with the top of the invitation;
 # stayman.bid.)
 when answered nt_invite, partner.last=3H | partner.last=3S, pass3m
-  P   "Partner declined: play three of the major"
+  P   "partner declined, play three of the major"
 
 # Opener answers the quantitative 4NT: slam with 32 combined.
 when asked quant
   6N  "Accepts the slam invitation"     shows points>=32-partner.points.min
       when  quant_answer is total_points | above_1nt
-  P   "Declines: not enough for slam"   shows points<=31-partner.points.min
+  P   "declines, not enough for slam"   shows points<=31-partner.points.min
       when  quant_answer is total_points | above_1nt
   # BBA, over its 1NT: 17 HCP accepts, 16 declines whatever its tens
   # (1N_Balanced_Raise, Basic_NT).
   6N  "Accepts the slam invitation"     shows strength(hcp, hcp)>=slam
       when  quant_answer is hcp, !above_1nt
-  P   "Declines: not enough for slam"   shows strength(hcp, hcp)<=slam_invite
+  P   "declines, not enough for slam"   shows strength(hcp, hcp)<=slam_invite
       when  quant_answer is hcp, !above_1nt
 
 # Responder over a 2♣ overcall of our 1NT, when the card keeps the
@@ -449,19 +449,19 @@ when asked quant
 # replaces the 2♣ Stayman call (stayman.bid). BBA plays it this way on
 # every card in the corpus that sets the switch.
 after 1N (2C) when vs_2c
-  6N  "To play: {slam} total points"
+  6N  "to play, {slam} total points"
       shows balanced, strength=slam, H<=4, S<=4
-  4N  "Quantitative: {slam_invite} total points, invites 6NT"
+  4N  "quantitative, {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite
       sets  ask=quant
-  3N  "To play: {game} total points"
+  3N  "to play, {game} total points"
       shows strength=game, H<=4, S<=4                   # with five, transfer first
-  2N  "Invitational: {invite} total points"
+  2N  "invitational, {invite} total points"
       shows strength=invite, H<=4, S<=4, C<=5, D<=5     # a long suit has its own route
       when  !(mtp, minors is four_way), !(mtp, minors is four_way_reversed)
       sets  ask=nt_invite
-  3N  "No better call: {game} total points or more"
+  3N  "no better call, {game} total points or more"
       shows strength>=game
       priority -5
   P   "No bid over their 2♣"

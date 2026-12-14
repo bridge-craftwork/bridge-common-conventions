@@ -48,7 +48,7 @@ when opening
   2N  "19-20 HCP, balanced"
       shows hcp=19..20, balanced
       when  tno is smp_19_20
-  1C  "Strong, artificial: {c_min}+ HCP (balanced above the 1NT range)"  alert
+  1C  "strong, artificial, {c_min}+ HCP (balanced above the 1NT range)"  alert
       shows strong_club
       artificial
       sets  forcing=game
@@ -56,11 +56,11 @@ when opening
   # The catch-all one-level opening: 2+ diamonds, which may be a doubleton
   # in a balanced or 4-4-3-2 hand; no five-card major (opened as a major,
   # base.bid) and no six-card club suit (2C).
-  1D  "Natural, 2+ diamonds: good 10-15, or balanced 11-13"  announce "Could be short"
+  1D  "natural, 2+ diamonds, good 10-15, or balanced 11-13"  announce "Could be short"
       shows hcp=10..15, D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
-  1D  "Natural: good 10-15, 0-1 diamonds, a shape no other opening takes"
+  1D  "natural, good 10-15, 0-1 diamonds, a shape no other opening takes"
       shows hcp=10..15, D<=1, S<=4, H<=4, C<=5
       priority -1
-  2C  "Natural: 6+ clubs, good 10-15, may have a four- or five-card side suit"
+  2C  "natural, 6+ clubs, good 10-15, may have a four- or five-card side suit"
       shows hcp=10..15, C>=6
       priority 1

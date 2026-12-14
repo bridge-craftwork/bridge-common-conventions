@@ -81,12 +81,12 @@ when we.trump is suit, !minor_given_way, !asked, we.forcing = game, !answered co
 # Majors only for now: the sign-offs after an answer are awkward in a
 # minor.
 when we.trump is none, !asked, !they.bid   # uncontested for now: in competition it cost
-  4N  "Blackwood, agreeing ♠: how many aces?"
+  4N  "Blackwood: agreeing ♠, how many aces?"
       when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=aces
       artificial
       priority 1
-  4N  "Blackwood, agreeing ♥: how many aces?"
+  4N  "Blackwood: agreeing ♥, how many aces?"
       when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=aces
       artificial
@@ -98,23 +98,23 @@ when we.trump is none, !asked, !they.bid   # uncontested for now: in competition
 # (1H-1S-2H-4NT asks for aces with hearts agreed). The ask sets it as
 # trump. As in rkcb-1430.bid.
 when we.trump is none, !asked, !they.bid
-  4N  "Blackwood, agreeing ♠: how many aces?"
+  4N  "Blackwood: agreeing ♠, how many aces?"
       when  kc_open(S), !shown_fit(S), !shown_fit(H), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=aces
       artificial
       priority -1
-  4N  "Blackwood, agreeing ♥: how many aces?"
+  4N  "Blackwood: agreeing ♥, how many aces?"
       when  kc_open(H), !shown_fit(S), !shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=aces
       artificial
       priority -1
-  4N  "Blackwood, agreeing ♦: how many aces?"
+  4N  "Blackwood: agreeing ♦, how many aces?"
       when  kc_open(D), !shown_fit(S), !shown_fit(H), we.fit(D).min >= 8, fit_slam_values(D), !two_bare_beside(D)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=D, ask=aces
       artificial
       priority -1
-  4N  "Blackwood, agreeing ♣: how many aces?"
+  4N  "Blackwood: agreeing ♣, how many aces?"
       when  kc_open(C), !shown_fit(S), !shown_fit(H), we.fit(C).min >= 8, fit_slam_values(C), !two_bare_beside(C)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=C, ask=aces
@@ -124,12 +124,12 @@ when we.trump is none, !asked, !they.bid
 # A minor set as trump, and a major agreed since (Rick, 2026-10-03): the
 # major is trump.
 when minor_given_way, !asked
-  4N  "Blackwood, agreeing ♠: how many aces?"
+  4N  "Blackwood: agreeing ♠, how many aces?"
       when  major_over_minor(S), fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=aces
       artificial
       priority 1
-  4N  "Blackwood, agreeing ♥: how many aces?"
+  4N  "Blackwood: agreeing ♥, how many aces?"
       when  major_over_minor(H), !major_over_minor(S), fit_slam_values(H), !two_bare_beside(H)
       sets  trump=H, ask=aces
       artificial
@@ -171,7 +171,7 @@ when asked aces
 when answered aces
   # The king ask (`slam.king_ask.style = five_nt`, 2026-10-05): all four aces
   # are ours and the grand turns on the kings.
-  5N        "King ask: all the aces held"
+  5N        "king ask, all the aces held"
             when kstyle is five_nt, we.keycards(N)=4
             sets ask=kings(N)
             artificial

@@ -43,7 +43,7 @@ module cappelletti "Cappelletti and Modified Cappelletti over their 1NT"
 
 # ── Direct and balancing: the calls both versions share ──────────────
 after (1N) | (1N) P (P) when (def is competitive_bidding/cappelletti | def is competitive_bidding/modified_cappelletti, !nt_weak_part) | (defw is competitive_bidding/cappelletti | defw is competitive_bidding/modified_cappelletti, nt_weak_part)
-  X   "Penalty: 15+ HCP"
+  X   "penalty, 15+ HCP"
       shows hcp>=nt_double_min
       sets  ask=nt_penalty
   2D  "Cappelletti: both majors, 5-4 or longer"   alert
@@ -91,11 +91,11 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/cappelletti, !nt_weak_p
 # six clubs and bid a six-card major of their own, not forcing
 # (probes/vs-1N-capp-2C-adv.toml: 526 relays, 32 2♥, 21 2♠, 21 passes).
 when asked capp_one, rho.last=P | rho.last=X
-  2D  "Relay: bid your suit"                      alert
+  2D  "relay, bid your suit"                      alert
       sets  ask=capp_relay
-  P   "Long clubs: to play"                       shows C>=6
-  2H  "Six or more hearts: to play"               shows H>=6, hcp<=12
-  2S  "Six or more spades: to play"               shows S>=6, hcp<=12
+  P   "long clubs, to play"                       shows C>=6
+  2H  "six or more hearts, to play"               shows H>=6, hcp<=12
+  2S  "six or more spades, to play"               shows S>=6, hcp<=12
 
 when asked capp_relay, rho.last=P | rho.last=X
   P   "My suit is diamonds"                       shows D>=6
@@ -122,7 +122,7 @@ after (1N) | (1N) P (P) when (def is competitive_bidding/modified_cappelletti, !
 
 # Advancer relays: 2♣ may be diamonds or a major, so it is not passed.
 when asked mcapp_one, rho.last=P | rho.last=X
-  2D  "Relay: show your hand"                     alert
+  2D  "relay, show your hand"                     alert
       sets  ask=mcapp_relay
 
 when asked mcapp_relay, rho.last=P | rho.last=X
