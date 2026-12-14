@@ -695,7 +695,7 @@ when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(they.str
 # With six cards of a suit nobody else has bid I bid it; with four of
 # partner's suit I raise; up to the four level. Standard practice: a
 # strong hand bids again when partner may hold nothing.
-when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(partner.last=X), !(partner.last=XX), !(me.last=P), !partner.last_artificial
+when lho.opened | rho.opened, they.still_bidding, !they.game_reached, !(partner.last=X), !(partner.last=XX), !(me.last=P), (has_bid | me.last=X), !partner.last_artificial
   cheapest(S) "extra values, six or more spades, 16+"
       shows S>=6, hcp>=16
       when  !lho.named(S), !rho.named(S), cheapest_rank(S)<=23
