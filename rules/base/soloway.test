@@ -16,9 +16,10 @@ S 984.Q982.AKJ.Q74      | 1C P 2S P                | 2NT    | three small spades
 N AKQT952.Q3.QJ.K4      | 1D P 2S P 3D P           | 3S     | type 1: rebids the suit
 N AKQT8.K.KJ82.A63      | 1D P 2S P 2N P           | 3D     | type 4: four diamonds
 
-# Without Soloway (21GF-DEFAULT) the jump is the plain strong one.
+# 21GF-DEFAULT plays the strong jump shift of three types (responses.notes.md,
+# "Soloway jump shifts"); the cases are in responses.test.
 card    21GF-DEFAULT
-N AKQ8.J9876.A.K53      | 1C P                     | 2H     | 17 with five hearts: strong jump shift
+N AKQ8.J9876.A.K53      | 1C P                     | 1H     | 17, a weak five-card suit, no club fit: not a jump shift
 
 # Call-grid holes and Brill gaps (Rick, 2026-12-02 grid round)
 card    Brill

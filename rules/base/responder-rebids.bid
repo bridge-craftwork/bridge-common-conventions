@@ -251,9 +251,9 @@ after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, !tw(x)
   2N  "Invitational: {t_invitational_total_points_min}-12"                shows points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1, z<=3   sets ask=nt_invite
       when  !(we.forcing = round), y<=5 | y is C | y is D
   3N  "Game: 13+"                          shows points>=13, z<=3 | z is C | z is D
-      when  y<=5 | y is C | y is D
+      when  y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on
   3N  "Game: 11+"     shows points>=11, z<=3 | z is C | z is D
-      when  we.forcing = round, y<=5 | y is C | y is D
+      when  we.forcing = round, y<=5 | y is C | y is D, fourth_suit_covered(x, y, z) | !fsf_on | (points<=12, partner.hcp.min<=15)   # FSF needs 13, or 10 opposite 16+
   2N  "Minimum, no fit"     shows points<=t_invitational_total_points_min-1
       when  we.forcing = round             # after a reverse
       priority -4
