@@ -1306,7 +1306,7 @@ forces one round keeps its rules):
 |---|---|---|---|
 | 1M-2x-2M, 1M-2x-2z | 16+ support points | 11-15 | unchanged (2026-09-30) |
 | 1M-2x-3z | 16+ support points | 15 or less | 3M 13+ points, 4M "points<=12" (dropped) |
-| 1M-2x-2NT | 16+ (priority 2) | 15 or less (priority 2) | fit.bid's 4M with every three-card hand, slam-entry's 3M only at a 31 count |
+| 1M-2x-2NT | not yet: slam-entry's 31-count 3M | fit.bid's 4M (no top) | tried, lost (below) |
 | 1♠-2♥ (opener, rebids.bid) | 16+ | 15 or less | 3♥ any, 4♥ "14-17 suit points" |
 
 The cut is the 2026-09-30 one (`tuning.rebids.responder.later.
@@ -1355,8 +1355,11 @@ rules; it picks no tuning profile, so a GIB cut would need one.
   declarer points 16-19 (16-21 with tens), and the engine's reading
   carried no likely range (no sampled hand fits it), which may be where
   the explorer's single 16 comes from; nothing to change in the engine.
-  Now 5♦ has a rule: six or more diamonds, two or fewer spades, no heart
-  stopper for 3NT, no slam interest (12-16 HCP as read).
+  Now 5♦ has a rule read as six or more diamonds, two or fewer spades,
+  no heart stopper for 3NT, no slam interest (12-16 HCP as read). It is
+  never chosen (`bare(C), !bare(C)`, the read-only device of
+  rkcb-1430.bid): bid, it cost on the selected deals by bypassing 3NT
+  opposite opener's heart stopper; 3♦ finds it.
 
 Left alone: a hand with three spades, four clubs and slam values agrees
 clubs with slam-entry's 4♣ (it outranks the 3♠ raise on
@@ -1366,7 +1369,32 @@ was read as 10+ before). 1M-2m-3m (opener raised responder's minor):
 3M is the stopper ladder's "no stopper to show", so fast arrival does
 not apply there yet; 4M keeps "Game with support", no top.
 
-Measurements: below.
+**Measurements** (2026-12-14, rbb v0.25.0, 21GF-DEFAULT both sides; base
+the merge base d3ba6ed; errors_diff, the actor's contract errors,
+p-weighted; positive = fewer errors):
+
+- **Selected deals**: 2,000 from the Pavlicek index (`rbb select
+  --rotate`, North 12-18 with five of a major, South 12-19 with three
+  of it or a five-card heart 2/1 with three hearts opposite, East and
+  West 8 HCP or less; BBA's 21GF-DEFAULT auctions as the reference).
+  First version, with the 2NT position: 313 boards changed, **-42.8**
+  (halves -58.9 / +16.1, differ); the 2NT tries alone -99 on 74 boards
+  (1M-2x-2NT-3M then opener's control bids and keycard over the 16
+  floor, slams one trick short). Without them (the PR): 228 boards
+  changed, **+59.4** (halves +24.3 / +35.1, agree), distance from par
+  and the doubling side unchanged in sign. By first differing call:
+  1S-2D-3C 3S→4S +39 (46 boards), 1H-2x-3C 3H→4H +35 (34), 1S-2H
+  opener 3H→4H +24 (61), 4H→3C/3D +27 (15), 3H→3S +18 (11); against,
+  the opener's continuations over the stronger 3M (4C/4D/4NT instead of
+  4M) -44 on 10 boards and 1S-2H 4H→3H -12 (27).
+- **2/1 scenarios** (Two_Over_One, Reverse_After_Two_Over_One,
+  Splinters, Splinters_By_Opener; 2,000 boards): 22 changed, +5.0
+  (halves -11 / +16, differ: noise).
+- **Tripwire** (every scenario, --limit 50): 32 changed, +18.0 (halves
+  +8 / +10). Calls outside these positions that changed are the
+  readings' knock-on (opener over 3NT, now topped; over the 3M try).
+- The first version's 5♦ (chosen) cost -10 on 2 boards (1♠-2♦-3♣-5♦
+  with opener's hearts stopped, 3NT cold): now read only.
 
 ## Sources
 
