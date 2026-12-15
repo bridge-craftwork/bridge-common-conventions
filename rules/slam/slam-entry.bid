@@ -17,6 +17,7 @@ module slam-entry "Slam entry: the conditions the slam modules share"
   param  bw    = bidding_conventions/blackwood default false
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  q4n   = bidding_conventions/quantitative_4nt default true
+  param  f1c   = general.forcing_opening_1c default false   # a strong 1C opener: the positive response comes first
 
 # ── The count: declarer points and support points (2026-10-01) ───────
 #
@@ -440,7 +441,7 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # - Not for the 2C opener (22+): he has Gerber and the grand to look for.
 # - Not with a five-card major in either hand: the suit slam may be the
 #   better one, and the transfers and raises find it.
-when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18)
+when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18), !(f1c, me.bids = 0, partner.opened)
   7N  "grand slam in notrump, 37 between us"
       shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7
       when  partner.S.min <= 4, partner.H.min <= 4

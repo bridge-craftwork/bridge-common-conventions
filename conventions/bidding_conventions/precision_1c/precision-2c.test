@@ -1,0 +1,45 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# The natural 2C opening and its responses (Neill pp. 74-80). Hands are our own.
+# ── responder
+S A92.K54.T97.AT76       | 2C P | 2D | game interest: the ask
+S A5.98653.JT6.AT2       | 2C P | 2H | five hearts, 8-11: not forcing
+S KQJ84.J4.T74.Q98       | 2C P | 2S | five spades, 8-11
+S T92.643.T72.T932       | 2C P | 2NT | puppet to 3C: the preemptive raise
+S AQ.85.KJ8743.754       | 2C P | 3C | six diamonds, invitational or better
+S 54.AJ8532.A6.QT8       | 2C P | 3D | six hearts, invitational or better
+S J96532.AT.J9.AT8       | 2C P | 3H | six spades, invitational or better
+S KJT832.AJT9.3.A8       | 2C P | 3S | six spades and four hearts: game forcing
+S 764.K87.954.QJ86       | 2C P | 4C | four clubs, 6-9: preemptive raise
+S A75.975.J62.AT74       | 2C P | 4C | four clubs 6-9
+S J95.952.QT9.9843       | 2C P 2N P 3C P | P | passes the puppet completion
+S T872.QT9.J76.854       | 2C P | P | weak, no fit: pass
+N 875.T97.K.AK9654       | 2C P 2H P | P | tolerance for hearts
+N A62.K75.7.AKJT75       | 2C P 2S P | 3S | three spades and a maximum raises
+# ── opener answers the ask
+N T986.QT6.4.AKJT8       | 2C P 2D P | 2H | a four-card major
+N 964.K763.Q.KQJ72       | 2C P 2D P | 2H | a four-card major
+N A64.KJ6.8.QT9654       | 2C P 2D P | 3C | the pits: very minimum, no four-card major
+N KJT.T32.3.AKQT52       | 2C P 2D P | 2S | medium, no four-card major
+N A32.95.K8.AQJ863       | 2C P 2D P | 2S | no four-card major
+N T52.J93.K.AKQJ75       | 2C P 2D P | 2S | maximum (14) without both majors stopped: 2S
+N Q.2.QJ963.AK8543       | 2C P 2D P | 3D | a side five-card suit
+# ── 2H: which major
+S AJ8.T74.AT2.KT85       | 2C P 2D P 2H P | 2S | asks which major
+N J43.J865.A.AQ765       | 2C P 2D P 2H P 2S P | 2NT | hearts, 10-13
+N A743.A94.7.QJT95       | 2C P 2D P 2H P 2S P | 3C | spades, 10-13
+N K75.9542.K.AKQ76       | 2C P 2D P 2H P 2S P | 3D | hearts, 14-15
+# ── the transfers 3C 3D 3H
+N 964.AK9.4.KT7543       | 2C P 3C P | 3D | completes the transfer: declines
+N A3.A4.QJ6.KJ8763       | 2C P 3C P | 4D | accepts with three diamonds and a maximum
+N 532.AK5.T.KJT982       | 2C P 3D P | 3H | completes the transfer
+S 93.KJT964.A9.964       | 2C P 3D P 3H P | P | declined: pass
+# ── interference over 2C (Neill p. 80)
+S Q73.KQ62.A732.65       | 2C 2S | X | negative: four hearts, 8+
+S A73.8642.742.Q73       | 2C 2S | 3C | a competitive raise with a weak hand
+S KJT98.K3.Q54.A65       | 2C 2D | 2S | five spades, 13 HCP: a new suit, forcing one round
+S AQ98.A85.KJ9.A62       | 2C X | 2D | systems on over their double: the ask
+S K93.QJ85.KJ98.Q8       | 2C X | XX | 10+ and short clubs, a defensive hand: redouble
