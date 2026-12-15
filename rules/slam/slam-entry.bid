@@ -473,6 +473,20 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # - Not for the 2C opener (22+): he has Gerber and the grand to look for.
 # - Not with a five-card major in either hand: the suit slam may be the
 #   better one, and the transfers and raises find it.
+# `partner_nt_opener` misses his notrump opening once he has answered
+# Stayman or completed a transfer (the answer counts as a suit he named).
+# Responder there has made no natural call of his own (Stayman and the
+# transfers are artificial): `bid_naturally` keeps the 6NT out of the
+# notrump systems' auctions, where Stayman and the transfers have a 6NT
+# of their own that partner should read (Rick, 2026-12-14: a convention's
+# follow-ups outrank the generic rules in its auctions; conv-priority
+# baseline review 2026-12-15). The 7NT stays: they have no grand of
+# their own (gating it too cost 13 IMPs, 1NT-2D-2H with 37 HCP).
+# (Partner's notrump only: a first response to his suit or 2C opening,
+# where no call of mine is natural yet either, keeps the 6NT; dropping it
+# there moved 6NT to a positive on both sides of par: +46 on the
+# scenarios, -32 on strong responders with a six-card suit.)
+define bid_naturally = me.named(C) | me.named(D) | me.named(H) | me.named(S) | me.named(N) | !partner.named(N)
 when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18), !(f1c, me.bids = 0, partner.opened)
   7N  "grand slam in notrump, 37 between us"
       shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7
@@ -481,6 +495,7 @@ when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - s
   6N  "small slam in notrump, 33 between us"
       shows strength(hcp, points)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7   # a major fit I can see plays there (1NT-2C-2S, 6S)
       when  partner.S.min <= 4, partner.H.min <= 4
+      when  bid_naturally
       priority 1
 
 # ── The unlimited responder's notrump slam (2026-12-14) ───────────────
