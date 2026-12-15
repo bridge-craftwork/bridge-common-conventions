@@ -123,12 +123,12 @@ when opening
 # responses, and opener describes after 2♦ as without it (call grid,
 # 2026-11-28; GIB and Brill both answer as over a pass).
 after 2C (P) | 2C (X) when !prec
-  2D  "Waiting"                        artificial
+  2D  "Strong 2♣: waiting"                        artificial
       when  two_d_resp is waiting | two_d_resp is negative, !bust_2h
       priority -1
   # With the 2♥ bust the 2♦ has 3+ HCP, so 2♣-2♦ is the game force the
   # opening no longer is (the bust, not the opening, spent the weak hands).
-  2D  "Waiting, 3+ HCP, game forcing"  artificial
+  2D  "Strong 2♣: waiting, 3+ HCP, game forcing"  artificial
       when  two_d_resp is waiting | two_d_resp is negative, bust_2h
       sets  forcing=game
       priority -1
@@ -393,7 +393,7 @@ after 2C (P) 2y (P) 2N (P) when y is H | y is S, y is not H | !bust_2h, nat2n, !
       priority 1
   3C  "Four or more clubs"                     shows C>=4
   3D  "Four or more diamonds"                  shows D>=4
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, hcp + partner.hcp.min >= 30, strength(hcp, hcp)<=slam_invite
       sets  ask=quant
@@ -422,7 +422,7 @@ after 2C (P) 2N (P) when !prec
   3C  "Five or more clubs"                    shows C>=5
   3N  "Balanced 22, no suit to show"         shows balanced, hcp>=two_nt_max+1   # 23+ bids 4NT or 6NT
       priority -1
-  4N  "quantitative, {t_quantitative_invites_hcp_min}-{t_quantitative_invites_hcp_max} balanced, invites 6NT"  shows balanced, hcp=t_quantitative_invites_hcp_min..t_quantitative_invites_hcp_max
+  4N  "Quantitative 4NT: {t_quantitative_invites_hcp_min}-{t_quantitative_invites_hcp_max} balanced, invites 6NT"  shows balanced, hcp=t_quantitative_invites_hcp_min..t_quantitative_invites_hcp_max
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
   6N  "Slam in notrump"            shows hcp>=25, balanced
