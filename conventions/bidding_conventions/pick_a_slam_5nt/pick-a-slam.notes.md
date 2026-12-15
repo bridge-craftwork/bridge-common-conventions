@@ -32,6 +32,22 @@ Pick-a-slam 5NT (2026-10-05), gated on `slam.pick_a_slam_5nt.play`.
 ## GIB gap scan, 2026-12-14
 
 Rick, 2026-12-14 (low priority): 5NT after 1NT-3NT is quantitative on the GIB card (GIB: 1N-P-3N-P 5N "Quantitative invite to 7NT"), not written; the scan reads our 5NT there as the pick-a-slam. Left on the gap list.
+
+## 6M instead of 6NT since v0.26.0 (release check, 2026-12-15)
+
+On 21GF-GIB and the Brill cards the answer to `1NT 2C 2M 5NT` became
+six of the major where v0.25.0 bid 6NT (Ned_3-Level_Resp_to_1N 11: 6S,
+Optimistic_Minimum 18: 6H). Not a rule change: with the rules of 43 the
+current engine answers 6M too. Engine #176 (or-branch narrowing) lets
+the answerer resolve the asker's `pas_two_fits` disjunction, so the
+answerer now sees the eight-card fit the asker promised and picks it as
+the answer rule says ("six of the suit with the most cards between us,
+or 6NT with no known eight-card fit"). Before, the fits went unseen and
+the 6NT fallback fired. At double dummy both boards take the same tricks
+in the major and in notrump (13 and 12), so 6M costs 10 points at
+matchpoints and nothing at IMPs. Kept as written; question for Rick: at
+matchpoints should a balanced answerer with only a 4-4 fit prefer 6NT?
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: 5NT Choice of

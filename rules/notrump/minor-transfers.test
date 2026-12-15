@@ -92,6 +92,14 @@ W KJ5.KQ5.A83.QJ72      | 1N P 3C P 3D P 4D P            | 4H     | a fit, 16: a
 W KJ5.KQJ5.83.AQJ7      | 1N P 3C P 3D P 4D P            | 5D     | a doubleton: declines
 W KJ5.KQ5.A83.QJ72      | 1N P 2S P 3C P 3H P            | 3N     | the splinter suit held
 
+# After opener's control bid (release check of v0.26.0, MST_or_MSS 7):
+# up the line, and responder never passes the artificial control bid.
+card    21GF-DEFAULT
+dealer  S
+S AT64.AJ.AK97.JT7      | 1NT P 2S P 3C P 4C P           | 4D     | a maximum with three clubs: accepts with the cheapest control, the diamond ace
+N K5.KQ2.T6.AKQ952      | 1NT P 2S P 3C P 4C P 4D P      | 4NT    | every suit covered: keycard ask
+N K5.KQ2.T6.AKQ952      | 1NT P 2S P 3C P 4C P 4H P      | 5C     | diamonds controlled by neither hand shown: sign off, never pass the control bid
+
 # Over their double of our 1NT (tuning notrump.minor_transfers.vs_double,
 # BBA's style only): the transfers of the card's style stay on.
 card    21GF-DEFAULT bidding_conventions/minor_suit_transfers:style=two_s_three_c bidding_conventions/jacoby_transfers:vs_double=true general.style=bba
