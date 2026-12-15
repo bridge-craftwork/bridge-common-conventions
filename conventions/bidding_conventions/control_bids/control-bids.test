@@ -106,3 +106,11 @@ N AK8642.K3.QJ.AQ3      | 1S P 2S P                        | 3C     | five loser
 S 953.QT86.K64.KT9      | 1S P 2S P 3C P                   | 3D     | 9 HCP, not a minimum for the raise: cooperate with the ♦K
 S 953.QT86.864.QT9      | 1S P 2S P 3C P                   | 4S     | 5 HCP, a minimum: sign off
 N AK8642.K3.QJ.AQ3      | 1S P 2S P 3C P 4S P              | P      | partner's sign-off: the try was not an ask
+
+# ── Captaincy gates our choice, not our reading (2026-12-15) ──────────
+# The limited hand never starts a control bid (slam-entry.bid), but when
+# partner does, as a robot may, it is still a control bid and we answer.
+# v0.27.0 left the 3♠ unread and passed it.
+card    21GF-DEFAULT
+dealer  N
+N A2.AKJ54.K32.K32      | 1H P 2H P 3H P 3S P              | 4C     | partner, limited by his raise, control-bids 3♠ over my try: show the club control

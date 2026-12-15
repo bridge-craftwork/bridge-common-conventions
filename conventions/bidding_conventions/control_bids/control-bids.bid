@@ -97,9 +97,10 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.
 # 33 is measured against partner's maximum, and the control bid forces
 # to game itself.
 
-when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round), may_start_slam   # the limited hand never starts (captaincy)
+when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round)   # the limited hand never starts: chooser_may_start_slam in each rule (captaincy, slam-entry.bid)
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
+      when  chooser_may_start_slam
       when  slam_values_limited, side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control, forcing=game
       artificial
@@ -107,6 +108,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       priority 12
   cheapest(D)  "Control bid in ♦"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
+      when  chooser_may_start_slam
       when  slam_values_limited, side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control, forcing=game
       artificial
@@ -114,6 +116,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       priority 12
   cheapest(H)  "Control bid in ♥"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
+      when  chooser_may_start_slam
       when  slam_values_limited, side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control, forcing=game
       artificial
@@ -121,6 +124,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       priority 12
   cheapest(S)  "Control bid in ♠"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
+      when  chooser_may_start_slam
       when  slam_values_limited, side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control, forcing=game
       artificial
