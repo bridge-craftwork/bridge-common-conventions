@@ -26,6 +26,7 @@ module notrump-base "1NT opening and natural responses"
   param  pass3m  = tuning.notrump.after_invite.pass_declined_major # true; bba false
   param  five_major = notrump.one_nt.five_card_major default sometimes
   param  jacoby  = bidding_conventions/jacoby_transfers default true
+  param  runout  = nt_overcalls.direct.runout_after_double default transfers   # our runout when they double our 1NT overcall
   param  puppet_1nt = bidding_conventions/puppet_stayman:over_1nt default false
   param  allow_5422 = notrump.one_nt.allow_5422 default false
   param  allow_4441 = notrump.one_nt.allow_4441 default false
@@ -168,7 +169,7 @@ define stay_invites = nt_floor_band | strength>=game | nt_invites
 after nt1 when !they.bid | systems_on
   6N  "to play, slam values"
       shows balanced, points>=32-partner.hcp.min, H<=4, S<=4   # with five, transfer first
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
       when  resp_values is total_points
@@ -231,7 +232,7 @@ after nt1 when !they.bid | systems_on
   # 4-4 in the minors the tens do not count, and 8 HCP 4-3-3-3 without a
   # ten passes. At IMPs game comes a point earlier (9 opposite 15-17).
   # The slam invitation needs 16 HCP: 15 and tens bids 3NT.
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min, H<=4, S<=4
       when  resp_values is fitted_counts
@@ -300,6 +301,11 @@ after nt1 when !they.bid | systems_on
 # opener raises to 4M with three or more, else bids 3NT. With 5-5 the
 # higher suit. 5-4 in the majors goes through Stayman (stayman.bid), and
 # bids 3M over the 2♦ denial.
+# Over their double of our 1NT overcall the card may play natural runouts
+# (`nt_overcalls.direct.runout_after_double`, Rick 2026-12-14): the natural
+# two-level signoffs below apply there even with the transfers on elsewhere.
+define nat_runout = rho.last=X, !partner.opened, runout is natural
+
 after nt1 when !they.bid | systems_on
   3S  "Five or more spades, game forcing"
       shows S>=5, S>=H, strength>=game
@@ -319,10 +325,10 @@ after nt1 when !they.bid | systems_on
       priority 1
   2S  "to play, five or more spades, no game interest"
       shows S>=5, S>=H, strength=signoff | (strength=invite, hcp<=6)
-      when  !jacoby
+      when  !jacoby | nat_runout
   2H  "to play, five or more hearts, no game interest"
       shows H>=5, H>S, strength=signoff | (strength=invite, hcp<=6)
-      when  !jacoby
+      when  !jacoby | nat_runout
 
 # Four spades to play when the card transfers (Rick, 2026-12-02 grid
 # round; call grid 2026-11-27: Brill "Responses to 1N-P" names 4♠, GIB's
@@ -340,7 +346,7 @@ after nt1 4S (P) when jacoby
       priority -5
 
 # Opener after the signoff: pass (BBA passed 641 of 642 on the vanilla set).
-after nt1 2H (P) | nt1 2S (P) when !jacoby
+after nt1 2H (P) | nt1 2S (P) when !jacoby | nat_runout
   P   "Partner's signoff"
 
 # Opener chooses the game: four of the major with three or more (an
@@ -451,7 +457,7 @@ when asked quant
 after 1N (2C) when vs_2c
   6N  "to play, {slam} total points"
       shows balanced, strength=slam, H<=4, S<=4
-  4N  "quantitative, {slam_invite} total points, invites 6NT"
+  4N  "Quantitative 4NT: {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite
       sets  ask=quant

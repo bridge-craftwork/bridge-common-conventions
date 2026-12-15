@@ -120,3 +120,28 @@ ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
 S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | weak 1NT: Cappelletti
 ew-card 21GF-DEFAULT
 S AQ652.QJ82.3.AJ2          | 1NT       | 2S     | strong 1NT: natural five spades
+
+# After pack #264: 2NT, naturals once the transfer or Stayman is answered,
+# and the balancing seat (GIB gap scan, Rick 2026-12-14).
+card    21GF-DEFAULT
+dealer  E
+vul     None
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D   | P      | 20 HCP balanced: their transfer is forcing, pass and wait (Rick 2026-12-14)
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C   | P      | 20 HCP balanced: pass Stayman too
+S KQJ98.52.AQ4.J72          | 1NT P 2D P 2H | X   | takeout double beats the natural spade bid
+N KQJ98.52.Q74.J72          | 1NT P 2D P 2H P P | 2S | five spades, balancing
+N 52.A2.KQJ876.K72          | 1NT P 2H P 2S P P | 3D | six diamonds, balancing
+S 52.KJ982.A7.AQJ7          | 1NT P 2C P 2D | 2H | five hearts over Stayman's 2D
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H   | P      | 20 HCP balanced: pass the transfer to spades
+
+# A strong balanced hand shows itself from the balancing seat after a weak
+# completion, and stays out once responder invites or forces (Rick 2026-12-14).
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P P | 2NT | 20 balanced, hearts stopped: natural 2NT
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H P 2S P P | 2NT | 20 balanced, spades stopped
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2D P P | 2NT | 20 balanced, diamonds stopped, over Stayman's 2D
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2H P P | 2NT | 20 balanced, hearts stopped, over Stayman's 2H
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 2NT | P | responder invited: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 3H  | P | responder invited with three hearts: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 3NT | P | responder forced to game: stay out, no roadmap
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H P 2S P 4S  | P | responder bid game: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2H P 4H  | P | Stayman to game: stay out

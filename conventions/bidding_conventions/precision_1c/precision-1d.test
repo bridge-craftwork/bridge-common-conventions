@@ -1,0 +1,30 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# The 1D opening: responses and rebids of the limited opener (Neill pp. 55-67). Hands are our own.
+# seat dealer N: N opened 1D
+S A92.K54.T97.AT76       | 1D P | 2NT | 11-12 balanced, no four-card major: invitation
+S Q64.A83.KQ4.AT52       | 1D P | 3NT | 13-16 balanced, no four-card major
+S T2.QJ.KT942.9854       | 1D P | 3C | five clubs and four diamonds, 6-10: both minors
+S J2.Q.QJT96.QJ432       | 1D P | 4C | five-five minors
+S 52.AKQT975.75.32       | 1D P | 3H | seven hearts, 6-9
+S AJ86532.Q6.T8.Q6       | 1D P | 3S | seven spades, 6-9
+N A73.872.KJ85.AJ7       | 1D P 1S P | 1NT | 11-13 balanced
+N AT6.Q54.AT53.K83       | 1D P 1H P | 1NT | 11-13 balanced
+N J.AT72.K654.KQ85       | 1D P 1S P | 2C | singleton spade, four hearts: 2C
+N K.KQT7.643.AQ875       | 1D P 1S P | 2C | singleton spade, four hearts: 2C
+N KJ8.7.KQ84.Q9652       | 1D P 1S P | 2C | both minors, a singleton heart: 2C
+N T6.AQ92.AQJ63.Q4       | 1D P 1S P | 2H | reverse, 14-15, five diamonds and four hearts
+N KQ9.74.KJ6532.KQ       | 1D P 1H P | 2NT | six diamonds, balanced, 14-15
+N A7.A.QT754.A7632       | 1D P 1H P | 3C | five-five minors, 13-15
+# ── 1D-2C and 1D-2D: the artificial rebids (Neill pp. 59-61)
+N KT8.K76.Q854.A96       | 1D P 2C P | 2H | 11-13 balanced: says nothing about hearts
+N 652.A64.KQ73.Q82       | 1D P 2D P | 2H | 11-13 balanced over 2D too
+N KT82.9.AKT92.J52       | 1D P 2C P | 2D | five diamonds, unbalanced, under four clubs
+N QT43.K942.AQ85.8       | 1D P 2C P | 2NT | exactly 4-4-4-1, minimum
+N A952.KQJ8.AJ83.3       | 1D P 2C P | 3NT | exactly 4-4-4-1, maximum
+N KQ.5.A9653.QT985       | 1D P 2C P | 2S | undisclosed splinter: five clubs, a singleton
+N A52.3.KQJ986.K92       | 1D P 2C P | 3D | a very good six-card diamond suit
+S A73.743.AK6.QT73       | 1D P 2C P 2H P | 3NT | to play opposite 11-13 balanced

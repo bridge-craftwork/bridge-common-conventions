@@ -6,19 +6,60 @@ module superaccept-doubleton "Superaccept doubleton"
   needs  super-accept
   skill  bidding_conventions/super_accept
   param  jmin = tuning.notrump.super_accept.jump_minimum   # false; brill true: the jump is a minimum, maximums name a doubleton
+  param  sstyle = bidding_conventions/jacoby_transfers:super_accept_style default doubleton   # extended: BBA's; doubleton: Rick's writeup 2026-12-14
 
-# Four-card support, a maximum and a doubleton: bid the doubleton when it is
+# Rick's doubleton scheme (writeup 2026-12-14; the default,
+# `super_accept_style = doubleton`, and the setting for BBA's below):
+# any bid above the normal completion is a super-accept with 4+ trumps
+# and a maximum. 2NT is exactly 4-3-3-3; every other bid names the
+# doubleton, in the cheapest bid available, except that the transfer
+# suit's own doubleton cannot be named (3D over 2D, 3H over 2H is the
+# retransfer's place), so the jump to 3M names it: 1NT-2D-3H is a
+# diamond doubleton, 1NT-2H-3S a heart doubleton. 3D over 2D and 3H over
+# 2H are not bid. With two doubletons the cheapest call. Responder signs
+# off by retransferring at the three level, or passes 3M
+# (jacoby-transfers.bid). The queen-in-a-doubleton exception of BBA's
+# scheme does not apply: 2NT is 4-3-3-3 only. A 4-4-4-1 maximum (no
+# doubleton, no 4-3-3-3) completes.
+after nt1 2D (P) when !jmin, sstyle is doubleton
+  2S  "Super-accept: 4+ hearts, maximum, doubleton spade"  alert
+      shows H>=4, maximum, S=2
+      artificial
+  2N  "Super-accept: 4 hearts, maximum, 4-3-3-3"           alert
+      shows H=4, S=3, D=3, C=3, maximum
+      artificial
+  3C  "Super-accept: 4+ hearts, maximum, doubleton club"   alert
+      shows H>=4, maximum, C=2
+      artificial
+  3H  "Super-accept: 4+ hearts, maximum, doubleton diamond"  alert
+      shows H>=4, maximum, D=2
+      artificial
+after nt1 2H (P) when !jmin, sstyle is doubleton
+  2N  "Super-accept: 4 spades, maximum, 4-3-3-3"           alert
+      shows S=4, H=3, D=3, C=3, maximum
+      artificial
+  3C  "Super-accept: 4+ spades, maximum, doubleton club"   alert
+      shows S>=4, maximum, C=2
+      artificial
+  3D  "Super-accept: 4+ spades, maximum, doubleton diamond"  alert
+      shows S>=4, maximum, D=2
+      artificial
+  3S  "Super-accept: 4+ spades, maximum, doubleton heart"  alert
+      shows S>=4, maximum, H=2
+      artificial
+
+# BBA's Extended acceptance (`super_accept_style = extended`): bid the doubleton when it is
 # cheaper than 2NT, otherwise 2NT. (BBA calls this "Extended acceptance".)
 # With the queen in a spade doubleton BBA bids 2NT: the queen is worth
 # more as a stopper than the shortness is for ruffs.
-after nt1 2D (P) when !jmin
+after nt1 2D (P) when !jmin, sstyle is extended
   2S  "Super-accept: 4+ hearts, maximum, doubleton spade"  alert
       shows H>=4, maximum, S=2, !has(Q,S)      # with Qx, KQ or AQ: 2NT, as BBA
       artificial
   2N  "Super-accept: 4+ hearts, maximum, a doubleton"      alert
       shows H>=4, maximum, shortest=2
       artificial
-after nt1 2H (P) when !jmin
+after nt1 2H (P) when !jmin, sstyle is extended
   2N  "Super-accept: 4+ spades, maximum, a doubleton"      alert
       shows S>=4, maximum, shortest=2
       artificial

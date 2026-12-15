@@ -567,6 +567,8 @@ Tests: responses.test, rebids.test. Judged by `rbb adopt` (see the PR).
 
 ## Soloway jump shifts (Rick, 2026-12-13)
 
+**Superseded as the default (Rick 2026-12-14):** 21GF-DEFAULT now plays weak jump shifts (weak-jump-shifts.notes.md, "Default on the 2/1 card"); this section describes the strong jump shift the Soloway-playing and SAYC cards keep.
+
 **Ruling.** 21GF-DEFAULT plays Soloway jump shifts. The strong jump shift
 (1C-2D/2H/2S, 1D-2H/2S, 1H-2S: a two-level jump into a higher-ranking
 suit, game forcing) shows one of three hands: (a) a strong one-suiter
@@ -717,6 +719,9 @@ What stays lost against A is the balanced 15-17 hand with a five-card suit
 
 **Sources** are at the end of this file.
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14: the passed-hand two-over-one (GIB `P-P-1D-P 2C`, "Non-game-forcing two-over-one, 5+ C, 3- D, 9-11 HCP") follows GIB on the GIB card. **Not built:** it needs a field and a rule, two clusters and 495 PBS boards in the scan; left on the gap list.
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

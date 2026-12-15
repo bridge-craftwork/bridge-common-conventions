@@ -29,7 +29,7 @@ module kokish "Kokish relay after 2♣–2♦"
 after 2C (P) 2D (P)
   2H  "Kokish: hearts, or {t_kokish_hcp_min}-{t_kokish_hcp_max} balanced"   alert
       shows (H>=5, !balanced) | (balanced, hcp=t_kokish_hcp_min..t_kokish_hcp_max)
-      sets  ask=kokish
+      sets  forcing=round, ask=kokish
       artificial
       priority 1
 
@@ -42,18 +42,24 @@ when asked kokish
 # ── Opener says which ────────────────────────────────────────────────
 when answered kokish
   2N  "{t_band_hcp_min}-{t_band_hcp_max} balanced"                        shows balanced, hcp=t_band_hcp_min..t_band_hcp_max
+      sets  forcing=game
       priority 1
   3H  "Six or more hearts, one-suited"        shows H>=6, S<=3, D<=3, C<=3
+      sets  forcing=game
       priority 1
   3C  "Five or more hearts, four or more clubs"     shows H>=5, C>=4
+      sets  forcing=game
       priority 1
   3D  "Five or more hearts, four or more diamonds"  shows H>=5, D>=4
+      sets  forcing=game
       priority 1
   3S  "Five or more hearts, four or more spades"    shows H>=5, S>=4
+      sets  forcing=game
       priority 1
 
 # ── Responder after the two-suiter: support hearts, raise the second
-# suit, or 3NT. Game forcing (the 2♣ opening), so a cheap raise leaves
+# suit, or 3NT. Game forcing (opener's answer above sets it; the 2♣
+# opening is forcing one round only), so a cheap raise leaves
 # room for the slam modules.
 after 2C (P) 2D (P) 2H (P) 2S (P) 3x (P) when x is not H
   3H  "three or more hearts, agrees hearts"   shows H>=3

@@ -2098,3 +2098,49 @@ rule = "delayed"
 ebu = "none"
 wbf = "alert"
 note = "Shows a control in the suit bid. The ACBL always delays it; the EBU does not alert it above 3NT after the first round (it does below); the WBF alerts it."
+
+# Precision 1♣: asking bids after a 12+ positive (precision_1c:asking_bids)
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2♠/3♥/3♣/3♦"
+after = "1♣–1♠/2♥/2♣/2♦"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab: TAB, opener's raise asks for the honours in the trump suit"
+note = "Opener's raise of the 12+ response is artificial, a trump ask (Lambie-Hanson 12.1), not a natural raise. Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2♠/3♥/3♣/3♦"
+after = "1♣–1♠/2♥/2♣/2♦"
+by = "opener"
+rule = "alert"
+when = "asking_bids = beta: Beta, opener's raise asks for controls in steps"
+note = "Opener's raise of the 12+ response is artificial, a control ask (Dubois 4.4.1). Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "Step answer"
+after = "an asking bid"
+by = "responder"
+rule = "alert"
+when = "asking_bids = tab_cab or beta: the answers by step to TAB, SAB, SCAB, CAB, Beta, TAB4 and ETA"
+note = "Every step answer is artificial and alerted at the table; the ACBL delays it above 3NT."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "New suit"
+after = "1♣–12+ suit response"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab: SAB, opener's new suit asks for support and controls"
+note = "A natural suit that also asks for support and controls (Lambie-Hanson 12.2). Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2NT"
+after = "1♣–1NT/2♠"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab or beta"
+note = "CAB over 1NT (a control ask), or the singleton ask over 2♠ (Neill p. 45). Artificial: alerted."

@@ -307,3 +307,57 @@ card    21GF-DEFAULT
 S 853.KT84.Q732.85          | 1H 1S      | 3H | four hearts, 5 HCP: preemptive on every card
 S 85.KT842.Q732.85          | 1H 1S      | 3H | five hearts, 4 HCP
 N K94.AQ854.K93.72          | 1H 1S 3H P | P  | a minimum opposite four trumps and 2-8: no game
+
+# ── Brill round robin 2026-12 (Thorvald's event, boards 14 and 10) ───
+# Board 14: 1C (1S) with five hearts and a limit raise in clubs bid the
+# cue (2SX down three at 10 tables); the natural major comes first, the
+# cue stays for game values. Opener's answers to the doubled cue, and the
+# cue bidder never passes it out.
+card    Brill
+dealer  N
+vul     None
+# seat hand                 | auction            | expect | why
+S KT.T9863.Q8.AQ97          | 1C 1S              | 2H     | board 14: five hearts and 11 HCP: the free bid, not the 2S cue
+S KT.QJ863.98.AQ97          | 1C 1S              | 2H     | 12 HCP, five hearts: still the free bid
+S K7.AQ863.8.AQ974          | 1C 1S              | 2S     | 13 HCP, five hearts, four clubs: game values, the cue shows hearts later
+S K874.Q86.Q8.AQ97          | 1C 1S              | 2S     | four spades are theirs, no five-card major: the cue raise (3+ clubs, 11 HCP)
+N 865.K4.A97.KJ852          | 1C 1S 2S X         | P      | the cue doubled: a minimum passes, partner bids again
+N 865.K4.AK7.KJ852          | 1C 1S 2S X         | XX     | board 14 opener, 12 HCP and a fifth club: 14 total points, redouble
+S KT.T9863.Q8.AQ97          | 1C 1S 2S X P P    | 3C     | 11 HCP: the cue bidder takes the limit raise out of the double, never passes it
+S AK.T9863.Q8.AQ97          | 1C 1S 2S X P P    | 3N     | 14 HCP with spades stopped: game
+S KT.T9863.Q8.AQ97          | 1C 1S 2S X XX P   | 3N     | after the redouble: game, stopper in spades
+N K9.K8742.Q7.AQJ8          | 1H 1S 2S X         | XX     | 15 HCP, five hearts: accepts
+S J8.QJ6.KJ74.K983          | 1H 1S 2S X P P    | 3H     | cue bidder with three hearts: limit raise
+
+# Board 10: the opener's rule over their redouble of partner's negative
+# double (1S redoubled, +2, with no rule).
+dealer  E
+S 975.76.KQJ8.AK85          | P 1D 1S X XX       | P      | board 10: nothing to add, partner decides
+S 975.KQ76.KQJ8.A8         | P 1D 1S X XX       | 2H     | four hearts for partner's double: escapes the redouble
+S 975.76.AKQJ98.85          | P 1D 1S X XX       | 2D     | six diamonds: rebids them
+
+# Opener over the doubled cue: natural bids (a five-card second suit, a
+# six-card rebid, 3NT in a minor with their suit stopped), the same
+# structure over the two-level cue (1x (2y) 3y (X)). Board 14, the
+# round robin's real opener first.
+dealer  N
+vul     None
+# seat hand                 | auction            | expect | why
+N 865.K4.AK7.KJ852          | 1C 1S 2S X         | XX     | board 14: 15 HCP, five clubs: accepts
+N K4.AQJ72.7.KQ985          | 1H 1S 2S X         | 3C     | five-five: names the second suit rather than redoubling
+N AK5.5.AQJ764.K98          | 1D 1S 2S X         | 3D     | six diamonds and 18 HCP: rebids them
+N A7.Q42.QJ5.AK864          | 1C 1S 2S X         | 3N     | balanced, spades stopped, 14+: 3NT
+N 98.K8742.Q7.QJ85          | 1H 2S 3S X         | P      | the two-level cue doubled: minimum, nothing extra
+N K9.K8742.Q7.AQJ8          | 1H 2S 3S X         | XX     | the two-level cue doubled: 15 HCP accepts
+N A7.Q42.QJ5.AK864          | 1C 2S 3S X         | 3N     | the two-level cue doubled: balanced, spades stopped
+S J5.K4.AK7.KJ8542         | 1C 2S 3S X P P     | 5C     | the cue bidder never passes the doubled cue: game in the minor with 14+
+S 53.Q42.AJ54.AK54         | 1D 1S 2S X 3C P    | 5D     | opener's second suit shows extras: the cue bidder bids the game
+S AK.Q42.K75.QJ854         | 1H 2C 3C X P P     | 4H     | the two-level cue doubled and passed: the cue bidder bids game in the major
+S 865.K4.AK7.KJ852         | 1C 2S 3S X XX P    | 5C     | after the redouble: game
+
+# Opener's three-card raise of the negative double is read as three or
+# more, not as the four-card raise (Thorvald's round robin 2026-12,
+# board 1; the call is the same, its reading was not).
+card    Brill
+dealer  N
+E 832.AJ8.AJ6.K986          | P 1C 1S X P | 2H | three hearts, minimum: raise the double's four

@@ -859,6 +859,115 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - 2 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
 - 14 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## The cue raise yields to a five-card major; the doubled cue; their redouble (Brill round robin, 2026-12-14)
+
+Thorvald's December robot round robin (Rusty 21st of 25; report in
+rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md`, section 6 fixes 2 and 3).
+
+- **Board 14, 19 tables, -133 X-IMPs.** KT.T9863.Q8.AQ97 after 1C (1S)
+  bid the 2S cue (limit raise or better in clubs, priority 1) over the 2H
+  free bid (priority 0): partner passed the doubled cue's 2S, and 2SX went
+  down three at 10 tables. The cue now `shows` no five-card unbid major
+  unless the hand has game values (`hcp>=13`, `t_band_hcp_min`): the
+  natural suit comes first, the cue is for the hand that cannot show its
+  own suit or that shows it later. The rule's wording (the controller's brief,
+  2026-12-14): "the natural 5-card major must come first".
+  13+ with a five-card major and a club fit still cues (the major follows).
+- **The doubled cue** (`after 1x (1y) 2y (X)`): opener had no rule and
+  passed as "no rule". Now redouble with 14+ total points (the accepting
+  threshold of the undoubled cue), pass with less ("minimum, nothing
+  extra", priority -2); the cue bidder never passes it out: after pass he
+  bids game with 13+ or the limit raise in the suit, after the redouble
+  he bids game. Standard practice for doubled support cue bids (pass: no
+  extras and partner bids again; redouble: accepts); not checked against
+  a text. Not done: opener's natural bids over the double (a long suit, a
+  new suit), and the two-level cue (1x (2y) 3y (X)), which falls to the
+  generic runout.
+- **Generic backstop.** One exists: base.bid's `passes_out_artificial`
+  (our artificial contract, RHO passed) with a -60 runout, and the
+  catch-all passes carry `!passes_out_artificial` (advances.notes.md). It
+  was missing from responder-rebids.bid's and rebids.bid's catch-all
+  passes (17 of them), which is how the cue bidder passed 2S doubled
+  ("No further bid", priority -10, outranked the runout). They carry it
+  now. Other modules' catch-alls (overcalls, vs-preempts, two-suited
+  overcalls, nt-interference) were not audited here: our artificial call
+  hardly arises in those positions; a scan of the 100k for "our
+  artificial contract passed out" would settle it.
+- **Board 10: 1D (1S) X (XX).** Opener had no rule and passed (1 table,
+  1S redoubled +2). `after 1x (1y) X (XX)` now bids a four-card major for
+  the one partner promised (escape), a six-card suit, else passes ("nothing
+  to add, partner decides"); responder-rebids.bid runs a weak negative
+  doubler to a five-card major after (XX) P (P) (see its notes).
+- Tests: after-interference.test (Brill, boards 14 and 10 hands),
+  responder-rebids.test.
+- Measured: targeted A/B, see the PR description.
+
+Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` sections 5 and
+6 and `worst25.md` (boards 14 and 10); Rick's 2026-12-14 task; base.bid's
+`passes_out_artificial` (Brill round robin 2026-10-09, board 90000102);
+standard practice for support cue bids and redoubles, not yet cited to a
+text.
+
+## Doubled cue: opener's natural bids and the two-level cue (round robin leftovers, 2026-12-14)
+
+Follows "The cue raise yields to a five-card major; the doubled cue"
+above; its "Not done" list is what this section does.
+
+- **Opener's natural bids over the doubled cue** (`1x (1y) 2y (X)`, priority
+  1, sharing the redouble's 14+): a five-card second suit at the cheapest
+  level (up to three hearts), a rebid of a six-card suit, and in a minor
+  3NT with their suit stopped. The cue bidder holds 11+ and the bid
+  shows 14+, so he bids the game (the calls after the redouble). The pass
+  keeps "minimum, nothing extra".
+- **The two-level cue** (`1x (2y) 3y (X)`) mirrors the one-level
+  structure: redouble / pass / 3NT, the cue bidder's game after the pass,
+  the redouble and the natural bid. Second suits and rebids exist only
+  where the level stays below four.
+- **Measured** (forced prefix, `bid-pbn --auction-prefix`, DD-score IMPs
+  for the opener's side; Rusty never doubles the cue itself, so the
+  position does not arise in self-play: 0 of 51 boards that reached the
+  cue in the pool): `1C 1S 2S X`, 2,000 deals (N 12-16 with 3+ clubs, E 5+
+  spades 8-12, S 3+ clubs 11-13 with at most two spades): +719 IMPs on
+  663 changed boards, halves +423 / +296, +1.08 per changed board,
+  +0.359 per board. `1C 2S 3S X`, 124 deals: +145 on 85, halves
+  +109 / +36, +1.71 per changed board. (Not the errors yardstick, which
+  needs the BBA table; no doubling model.)
+- A test hand with four hearts and five clubs under "1H" ("15 HCP, five
+  hearts: accepts") became a real five-card heart opener: the five-card
+  club suit is now a second suit worth naming.
+
+Sources: standard practice for doubled support cue bids (opener names a
+second suit or rebids with extras, redoubles to accept); not yet cited
+to a text.
+
+## The three-card raise of a negative double reads three or more (2026-12-14)
+
+Thorvald's round robin 2026-12, board 1: E's 2H on 832.AJ8.AJ6.K986
+after P (1C) 1S X (P) was made by the three-card raise (priority -2) and
+read by partner as the four-card raise (priority 0), so it was announced
+as four hearts. A call is read by the highest-priority rules for it
+(LANGUAGE.md section 8), so the three-card raises (both majors) now
+share priority 0 with the four-card raises: partner reads 2H as three or
+more, and the lower descriptiveness keeps them below the four-card
+bids, the notrump rebids and the six-card rebid. They now also come
+before naming a four-card minor, as the BBA example cited in the file
+(KQ6.832.KT84.A64) does. Pack #285 listed it; the coordinator's scope,
+2026-12-14.
+
+Measured (targeted, `errors_diff.py`, merge base de4755f vs this branch,
+`compare --par-all`, rel025 binary): 2,200 deals from `rbb select --from
+pavlicek`, dealer N, N 11-15 with three cards in the major S's negative
+double shows, E a five-card overcall of the other major, S 6+ with four
+of it. Hearts pool (1,200): 66 boards changed, VERDICT +37.6 IMPs
+(+0.57 per changed board, halves +9.6 / +28.0 agree). Spades pool
+(1,000): 27 changed, -0.9 (-0.03 per changed board, halves differ:
+neutral). The same on 21GF-DEFAULT and the Brill card. Part of it is a
+choice change: with three of the major and four of a minor opener now
+raises (`1S X P: 2C/2D -> 2H` -22 on 42 boards); the rest is responder
+reading three or more (`P 2H P: 3H -> 2NT`, `4H -> 3NT`, +). Whole
+scenario set, `--limit 50`: 32 of 17,205 boards changed, +13.3 (+0.41
+per changed board, halves differ).
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,

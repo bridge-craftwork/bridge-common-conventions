@@ -258,8 +258,87 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 16 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Responder's splinter for opener's new minor (Rick, 2026-12-14)
+
+1♠-2♦-3♣-4♥ (and 1♠-2♣-3♦-4♥) in a game force: the jump in the fourth
+suit, below 4♠, agrees opener's minor with four or more, a singleton or
+void in hearts (`spl_short`), two or fewer spades (with three, the
+spade raise first: fast arrival, responder-rebids.bid) and slam
+interest (`slam_interest`, slam-entry.bid). Before, 4♥ was base.bid's
+"Game in the heart fit" in a suit nobody bid, read as "12-18 HCP, 3+
+spades" by denial. GIB's tree agrees: "Splinter -- 4+ C; 5+ D; 1- H;
+17+ total points". Opener goes on by the slam rules with clubs agreed;
+no follow-ups of its own yet.
+
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14 ("yes to all"):
+- **Double-jump splinters over minors** (batch b): responder's 1D-4C (short clubs, five diamonds, 11-15 HCP, 14+ support points, no four-card major: GIB "Splinter -- 1- C; 5+ D; 3- H; 3- S; 14+ total points"; 177 call-clusters, 16,117 PBS boards at 1D-P) and opener's 1C-1D-3H/3S (four diamonds, short in the suit bid, 17-21 HCP, 19+ support points: GIB "Splinter -- 4+ C; 4+ D; 1- H"; not under Transfer Walsh). Answers: 3NT with the short suit stopped, else five of the minor; the slam machinery carries on. Not written: the 4D double-jump raise (GIB 1C-1D-4D, four clusters).
+- **1m-1M-3x** (batch c): GIB's card makes opener's jump below responder's major a splinter (1C-1H-3D, 1C-1S-3D/3H, 1D-1S-3H), the default card keeps it the natural jump shift. New treatment `opener_three_level` (default false, the default card); the GIB card sets it in `cards/json/21GF-GIB.json` (rusty-bidding-bot). A jump shift denies four of the major, so a hand that splinters never jump-shifts. Responder signs off in game or asks for keycards; the control bids of the four-level answers are not written for these. Ahead of the same hand's four-level splinter (priority 3).
+
+## The splinter singleton (Rick 2026-11-24; built 2026-12-14, not adopted)
+
+Rick, 2026-11-24: three treatments of the singleton, any singleton (the
+ace included; the most common), no singleton ace, no singleton ace or
+king; nobody bars a queen or jack. `spl_short` barred all four honours.
+Built as the treatment `singleton` (no_honour | any | no_ace |
+no_ace_king), every splinter reading `spl_short`. **Rick, 2026-12-14: the
+default stays `no_honour`, today's bidding (no honour in the short suit);**
+the treatment lands as cleanup, and a valuation follow-up (the singleton
+honour counted once, opener's wasted values opposite the splinter) comes
+before `any` is measured again. The numbers below are `any` as first built.
+
+Measured against bottom-review 4314e43 (errors_diff, the actor's
+contract errors, p default):
+
+- 2,000 selected deals (Pavlicek, North a five-card major, South four
+  of it, 9-16 HCP, a singleton honour): `any` 590 boards changed,
+  **-296.8** (halves -51.7 / -245.1, agree); every group is the
+  splinter taking Jacoby 2NT's place (1S-4H -84 on 102, 1H-4D -68 on
+  90, 1S-4C -58 on 111). `no_ace_king` (queen and jack allowed) 297
+  changed, **-108.7** (halves +25.9 / -134.6, differ).
+- Splinter scenarios and Two_Over_One: -53.7 (halves differ).
+- Tripwire (--limit 50): -50.6 (halves agree).
+
+So a splinter with a singleton honour loses to Jacoby 2NT here, even a
+queen or jack: the singleton's HCP count in the splinter's range and its
+shortness again, and opener's waste count (`wasted_hcp`) does not see the
+honour. Ruled 2026-12-14: keep today's default until the valuation
+discounts a singleton honour.
+
+## Splinters show their floor only (Rick 2026-12-14)
+
+Every splinter's `shows` carries the HCP floor alone (`hcp>=a`, the lowest
+floor of its alternatives, e.g. the void alternative's); the full range
+(`hcp=a..b`, with its void alternative) moved to the rule's selection-only
+`when`. The bids are the same, but partner no longer reads the top of the
+range: the tight "10-12 HCP" reading misled opener's slam tries.
+
+Measured against bottom-review 4b6ec07 with errors_diff (the actor's contract
+errors, p default; probes/tools/errors_diff.py):
+
+| Set | Boards | Changed | VERDICT | per changed | per population board | halves |
+|---|---|---|---|---|---|---|
+| Splinter scenarios + Two_Over_One (SC) | 3,000 | 73 | +137.7 | +1.89 | +0.046 | +45.8 / +91.8, agree |
+| S-SPL (2,000 Pavlicek deals, singleton honour, EW <= 9) | 2,000 | 1 | +0.0 | 0.00 | 0.000 | |
+| S-SPLU (2,000 Pavlicek deals, `rbb select`: North 5+ major 11-20, South 4+ of it 9-16 with a side suit of 0-1; East-West unrestricted) | 2,000 | 10 | -13.0 | -1.30 | -0.0065 | +0.0 / -13.0, differ |
+
+The S-SPLU loss is one board (7H -> 6H), the rest of its changes are
+zero-IMP. The SC changes are opener's calls after the splinter (first
+differing call after "P 3N P", pass to 4N / 6C / 6D).
+
+**Combining with `hcp_in` (pull request "Splinters: a singleton honour counts once")**:
+that branch writes each range as `(sstyle is no_honour, hcp=a..b) | (sstyle is
+not no_honour, hcp - hcp_in(s)=a..b)`. On top of this change the floor is
+`shows (sstyle is no_honour, hcp>=a) | (sstyle is not no_honour, hcp - hcp_in(s)>=a)`,
+and the `when` takes the capped form of the same split. The reader reads
+`hcp - hcp_in(s)>=a` as hcp>=a, so floor-only needs no further engine work.
+
 ## Sources
 
+- **1♠-2♦-3♣-4♥** (2026-12-14): Rick's explorer feedback; GIB's
+  bidding tree (archived answer); the definition above, applied after
+  opener's three-level new suit. The values are slam-entry's.
 - **Convention description**: Wikipedia, "Splinter bid" (double jump in
   a side suit; four-card support, a singleton or void, game values,
   "typically 10-15 HCP"; opener re-values, "Axxx is ideal whereas KJ9x is

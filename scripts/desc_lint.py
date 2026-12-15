@@ -32,16 +32,12 @@ EXTRA_NAMES = [
     "Takeout", "Responsive", "Power double", "Western cue", "Truscott 2NT",
     "Benjamin 2♣", "Reverse Baze", "Soloway jump shift", "Unusual 4NT",
     "Unusual 1NT", "2-under Texas", "Cooperative double (DSI)",
-    "Michaels-style cuebid", "Polish",
+    "Michaels-style cuebid", "Polish", "Feature ask",
 ]
 
 # Files whose descriptions are being reworked on other branches; they are
 # reported, not failed, until that work lands. Empty this list afterwards.
-DEFERRED = {
-    "rules/base/responses.bid",
-    "rules/base/responder-rebids.bid",
-    "rules/base/fourth-suit-forcing.bid",
-}
+DEFERRED = set()
 
 # Names that would be misread as a lead word when followed by a qualifier.
 NO_QUALIFIER = {"balancing", "reverse", "multi", "forcing pass"}

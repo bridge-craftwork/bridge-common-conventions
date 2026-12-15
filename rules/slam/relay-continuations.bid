@@ -18,6 +18,12 @@
 #
 # After that the auction is one the slam layer handles: control-bids.bid,
 # slam-catch.bid, rkcb-1430.bid, one-nt.bid `when asked quant`.
+#
+# Since 2026-12-14 (the priority sweep; Rick: a convention's follow-ups
+# outrank generic rules) the calls after the fourth suit and after New
+# Minor Forcing live in fourth-suit-forcing.bid and new-minor-forcing.bid;
+# this module keeps them after XYZ's 2D, and the rules that follow the
+# slow call (opener's 3NT over 3m, the pass of his sign-off).
 
 module relay-continuations "Slam interest after a game-forcing relay"
   kind   judgement
@@ -30,38 +36,18 @@ module relay-continuations "Slam interest after a game-forcing relay"
 # answered with them). 3y is the slow call: slam interest on the count
 # (`slam_interest`, responder the long hand, slam-entry.bid); 4y in the
 # answer rules is the minimum.
-when answered fsf(x, y, z, w), maybe partner.y<=2
-  3y  "game forcing, slam interest, 6+ {y}"
-      shows y>=6, relay_interest(y)
-      sets  trump=y, forcing=game
-      priority 2
-
-# The same after the other relays: the major is named in the rule, since
-# the answered question does not carry it.
-when answered nmf | answered nmf_gf | answered xy_gf, maybe partner.H<=2
+# The same after XYZ's 2D: the major is named in the rule, since the
+# answered question does not carry it. After the fourth suit and New Minor
+# Forcing these calls are the convention modules' own (2026-12-14, the
+# priority sweep: a convention's follow-ups outrank generic rules).
+when answered xy_gf, maybe partner.H<=2
   3H  "game forcing, slam interest, 6+ ♥"
       shows H>=6, relay_interest(H)
       sets  trump=H, forcing=game
       priority 2
-when answered nmf | answered nmf_gf | answered xy_gf, maybe partner.S<=2
+when answered xy_gf, maybe partner.S<=2
   3S  "game forcing, slam interest, 6+ ♠"
       shows S>=6, relay_interest(S)
-      sets  trump=S, forcing=game
-      priority 2
-
-# New Minor Forcing is invitational or better, so the game force is not set
-# yet (`we.forcing` is round) and slam-entry's "agrees" rules do not fire:
-# with opener's three cards in the major, the three-level raise is the slow
-# call and sets the game force. After the game-forcing relays below, the
-# "agrees" rules already do it.
-when answered nmf, partner.H>=3
-  3H  "game forcing, slam interest, ♥ fit"
-      shows we.fit(H).min>=8, relay_interest(H)
-      sets  trump=H, forcing=game
-      priority 2
-when answered nmf, partner.S>=3
-  3S  "game forcing, slam interest, ♠ fit"
-      shows we.fit(S).min>=8, relay_interest(S)
       sets  trump=S, forcing=game
       priority 2
 
@@ -71,18 +57,7 @@ when answered nmf, partner.S>=3
 # opening shows three, so 4-3 is no fit), game forcing (the relay has
 # forced), slam interest. The jump to four of the minor is a splinter or
 # Gerber here, so the fit goes through the relay and then 3m.
-when answered fsf(x, y, z, w)
-  3x  "game forcing, slam interest, {x} fit"
-      shows we.fit(x).min>=8, relay_interest(x)
-      when  x is C | x is D
-      sets  trump=x, forcing=game
-      priority 1
-  3z  "game forcing, slam interest, {z} fit"
-      shows we.fit(z).min>=8, relay_interest(z)
-      when  z is C | z is D
-      sets  trump=z, forcing=game
-      priority 1
-when answered nmf | answered nmf_gf | answered xy_gf
+when answered xy_gf
   3C  "game forcing, slam interest, ♣ fit"
       shows we.fit(C).min>=8, relay_interest(C)
       sets  trump=C, forcing=game
@@ -92,21 +67,24 @@ when answered nmf | answered nmf_gf | answered xy_gf
       sets  trump=D, forcing=game
       priority 1
 
+# Opener over the slow 3m, having bid notrump (his stopper answer to the
+# fourth suit, or his 1NT/2NT): without slam values of his own the
+# notrump game, not five of the minor (Rick, 2026-12-14: the 3m slam
+# try sets trumps for exploration; the minimum declines it). Below the
+# keycard ask and the control bids, above the 5m fallback (base.bid).
+when we.trump is C | we.trump is D, we.forcing = game, !asked, !game_reached, !they.bid, partner.last=3{trump}, me.named(N)
+  3N  "declines the slam try, notrump game"
+      when  !fit_slam_values(trump)
+      priority -30
+
 # ── (c) Balanced, after opener's notrump answer to the fourth suit ────
 #
 # 15+ HCP opposite opener's top makes slam possible (`slam_possible_nt`,
 # slam-entry.bid), so the 3NT that would end the auction is replaced by
-# the quantitative 4NT; one-nt.bid answers it. 6NT when opener's floor
-# is enough.
-when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
-  6N  "small slam, 33 HCP on opener's floor"
-      shows slam_sure_nt, balanced
-      priority 3
-  4N  "quantitative, slam possible opposite opener's top"
-      shows slam_possible_nt, !slam_sure_nt, balanced
-      sets  ask=quant
-      priority 2
-
+# the fourth suit; after opener's notrump answer 17+ bids the quantitative
+# 4NT (one-nt.bid answers it), 15-16 bid 3NT: a declined 4NT is played
+# there (2026-12-14: floor 16 / 17 against none, S-SOL-BAL +60 / +70, S-FSF
+# +127 / +184, halves agree). 6NT when opener's floor is enough.
 # ── After the slow call, opener's sign-off is passed ──────────────────
 #
 # 3y shows slam interest, not slam values. When opener answers it with the
@@ -117,5 +95,11 @@ when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
 # measurement, 2026-12-13: 4S to 5S, 15 boards of S-SJS, -38).
 when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=3{trump}, partner.last=4{trump}, trump is H | trump is S
   P   "to play, opener signed off"
-      when  !slam_count(trump)
+      when  !we.worth_yes(6, trump, 0)
+      priority 5
+
+# The same after the slow four of a minor and opener's five.
+when we.trump is suit, we.forcing = game, !asked, !answered control, me.last=4{trump}, partner.last=5{trump}, trump is C | trump is D
+  P   "to play, opener signed off"
+      when  !we.worth_yes(6, trump, 0)
       priority 5

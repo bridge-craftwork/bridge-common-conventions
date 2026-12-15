@@ -16,12 +16,21 @@ module soloway "Soloway jump shifts"
   param  soloway = bidding_conventions/soloway default false
   param  strong_js = bidding_conventions/strong_jump_shifts:two_level default true
 
+# The suits nobody has bid are stopped: responder's 3NT (types 3) is
+# 18-19 balanced with these stopped (GIB; Bridge Bum; ACBL).
+define sol_stopped(x, y) = (stop(C) | x is C | y is C), (stop(D) | x is D | y is D), (stop(H) | x is H | y is H), (stop(S) | x is S | y is S)
+define sol_stopped3(x, y, z) = (stop(C) | x is C | y is C | z is C), (stop(D) | x is D | y is D | z is D), (stop(H) | x is H | y is H | z is H), (stop(S) | x is S | y is S | z is S)
+
 # ── Opener's rebid ────────────────────────────────────────────────────
 after 1x (P) 2y (P) when (soloway | strong_js), !wjs_on, y is not x, two_level_jump(y, x)
   3y  "support for {y}, three with an honour, or four"   shows y>=4 | (y=3, quality(y)>=fair)
       sets  trump=y
       priority 1                                # support first
   3x  "rebids {x}, five or more, no support"    shows x>=5, y<=3, quality(y)<=poor | y<=2
+      when  x is C | x is D                     # BBA rebids a five-card minor
+  3x  "rebids {x}, six or more, no support"     shows x>=6, y<=3, quality(y)<=poor | y<=2
+      when  x is H | x is S                     # GIB: six; five cards bid 2NT
+      priority -1                               # agreeing the suit with slam interest (slam-entry.bid) first
   cheapest(z)  "No support, a side suit with two of the top three honours"
       shows z>=4, quality(z)>=good, y<=3, quality(y)<=poor | y<=2
       when  z is not x, z is not y
@@ -40,10 +49,19 @@ after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when (soloway | strong_js), !w
       priority 1
       when  !soloway
   cheapest(y)  "type 1 or 2, a long, strong {y}"  shows y>=6, top5(y)>=4
+      priority 2                            # the suit before the keycard ask
       when  soloway
   cheapest(y)  "the one-suiter, a long, good {y}"  shows y>=6, quality(y)>=good
+      priority 2                            # the suit before the keycard ask
       when  !soloway
-  3N  "type 3, balanced, 18+"                   shows balanced
+  # A solid suit and a minimum jumps to game (GIB: "jumping to game with a
+  # minimum and solid suit"; ACBL Mike's Advice: a solid suit without
+  # useful side control; Walker: 14-16 with a long solid suit): AKQJ and
+  # six cards, 18 HCP at most; slam is up to opener.
+  4y  "game, a solid {y}, a minimum"  shows y>=6, has(A,y), has(K,y), has(Q,y), has(J,y), hcp<=18
+      priority 3
+      when  y is H | y is S
+  3N  "type 3, balanced, 18-19, the unbid suits stopped, invites slam"   shows balanced, hcp=18..19, sol_stopped(x, y)
       priority -1
   cheapest(y)  "Rebids {y}"                     shows y>=6
       priority -2
@@ -54,15 +72,16 @@ after 1x (P) 2y (P) 2N (P) | 1x (P) 2y (P) 3x (P) when (soloway | strong_js), !w
 # suit below three of responder's own shows four or more of opener's
 # suit and at most one card in the suit named; opener chooses 3NT with
 # that suit held, else agrees his suit.
-after 1x (P) 2y (P) 2N (P) when (soloway | strong_js), !wjs_on, y is not x, two_level_jump(y, x), (x is C | x is D)
+after 1x (P) 2y (P) 2N (P) when (soloway | strong_js), !wjs_on, y is not x, two_level_jump(y, x)
   cheapest(z)  "type 4 with a splinter, support for {x}, at most one {z}"  alert
       shows x>=4, z<=1, !has(K,z), !has(Q,z), !has(J,z)   # not a singleton honour (soloway.test)
       when  z is not x, z is not y, z is not S | y is S   # below three of his own suit
       sets  trump=x
       artificial
       priority 2
-after 1x (P) 2y (P) 2N (P) 3z (P) when (soloway | strong_js), !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x), (x is C | x is D)
+after 1x (P) 2y (P) 2N (P) 3z (P) when (soloway | strong_js), !wjs_on, y is not x, z is not x, z is not y, two_level_jump(y, x)
   3N  "values in {z}, to play"   shows stop(z)
+      when  x is C | x is D                  # a major fit plays in the major
   cheapest(x)  "agrees {x}, nothing wasted in {z}"   sets trump=x
       priority -1
 
@@ -76,10 +95,12 @@ after 1x (P) 2y (P) 2z (P) | 1x (P) 2y (P) 3z (P) when (soloway | strong_js), !w
       priority 1
       when  !soloway
   cheapest(y)  "type 1 or 2, a long, strong {y}"  shows y>=6, top5(y)>=4
+      priority 2                            # the suit before the keycard ask
       when  soloway
   cheapest(y)  "the one-suiter, a long, good {y}"  shows y>=6, quality(y)>=good
+      priority 2                            # the suit before the keycard ask
       when  !soloway
-  3N  "type 3, balanced, 18+"                   shows balanced
+  3N  "type 3, balanced, 18-19, the unbid suits stopped, invites slam"   shows balanced, hcp=18..19, sol_stopped3(x, y, z)
       priority -1
   cheapest(y)  "Rebids {y}"                     shows y>=6
       priority -2

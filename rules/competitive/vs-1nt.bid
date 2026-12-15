@@ -45,6 +45,8 @@ module vs-1nt "Over their 1NT: what every defence shares"
   param  t_cue4_points_min = tuning.competitive.vs_1nt.texas_cue.points_min   # 20
   param  t_o4_points_min = tuning.competitive.vs_1nt.texas_overcall.points_min   # 15
   param  t_tdbl_points_min = tuning.competitive.vs_1nt.completed_transfer_double.points_min   # 14
+  param  t_bal_points_min = tuning.competitive.vs_1nt.completed_transfer_balancing.points_min   # 10
+  param  t_2nt_hcp_min = tuning.competitive.vs_1nt.transfer_2nt.hcp_min   # 19
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_invitational_raise_hcp_max = tuning.competitive.vs_1nt.invitational_raise.hcp_max   # 12
   param  t_invitational_raise_hcp_min = tuning.competitive.vs_1nt.invitational_raise.hcp_min   # 11
@@ -114,6 +116,10 @@ define tr_lead(s)   = s>=5, quality(s)>=good, hcp>=t_lead_hcp_min
 define tr_nat5(s)   = s>=5, quality(s)>=fair, hcp+length_points>=t_o2_points_min, hcp<=t_o2_hcp_max | s>=6
 define tr_nat3(s)   = s>=t_o3_length_min, quality(s)>=fair, hcp>=t_o3_hcp_min
 define tr_pre3(s)   = s>=t_o3_pre_length_min, hcp=t_o3_pre_hcp_min..t_o3_pre_hcp_max
+define tr_bal2(s)   = s>=5, quality(s)>=fair, hcp+length_points>=t_bal_points_min
+define tr_bal3(s)   = s>=t_o3_length_min, quality(s)>=fair, hcp+length_points>=t_bal_points_min
+define tr_strong = balanced, hcp>=t_2nt_hcp_min
+define tr_strong_nt(s) = balanced, hcp>=t_2nt_hcp_min, stop(s)
 define tr_takeout(a) = a<=2, (a is S | S>=3), (a is H | H>=3), D>=3, C>=3
 
 # Over 2D, a transfer to hearts: hearts is the cue, diamonds the double.
@@ -130,6 +136,12 @@ after (1N) P (2D)
       priority 1
   3S  "preemptive, seven spades"                          shows tr_pre3(S)
       priority 1
+# No direct 2NT over their transfer or Stayman (Rick 2026-12-14): their call
+# is forcing, so a strong balanced hand passes and waits. If responder
+# passes the completion or signs off, the balancing seat shows the strength
+# (2NT or the takeout double, below); if he invites or forces to game, we stay
+# out (no hope of a contract, and a bid hands them a roadmap). No narrow
+# case is kept for the direct seat.
 after (1N) P (2D) when !cue2
   2H  "takeout cue of the transfer's suit, short hearts, {t_cue2_points_min}+ total points"   alert
       shows tr_takeout(H), hcp+length_points>=t_cue2_points_min
@@ -203,6 +215,97 @@ after (1N) P (2H) P (2S) | (1N) P (2H) P (2S) P (P)
   X   "takeout double of the completed transfer, short spades, {t_tdbl_points_min}+ total points"
       shows tr_takeout(S), hcp+length_points>=t_tdbl_points_min
       priority 1
+
+# ── Their transfer completed or Stayman answered: natural overcalls ──
+# The suit they showed is theirs and the double is takeout (above); the
+# other suits are natural at the values of the natural defence, in the
+# second seat after partner's pass, and lighter in the balancing seat (10+
+# total points, GIB's tree at 1N P 2D P 2H P P: "2S 4+ S, 10-20 total
+# points"; at the direct seat GIB says 10+ HCP, the natural defence's 12+
+# total points is kept, as for the overcalls over the transfer itself).
+# Gap scan, Rick 2026-12-14 (the follow-ups of the 2026-12-13 rulings).
+after (1N) P (2D) P (2H)
+  2S  "natural, five spades, {t_o2_points_min}+ total points"   shows tr_nat5(S), S>=C, S>=D
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>D, C>S
+  3D  "natural, six diamonds, {t_o3_hcp_min}+ HCP"        shows tr_nat3(D), D>=C, D>S
+  3C  "preemptive, seven clubs"                           shows tr_pre3(C)
+      priority 1
+  3D  "preemptive, seven diamonds"                        shows tr_pre3(D)
+      priority 1
+  3S  "preemptive, seven spades"                          shows tr_pre3(S)
+      priority 1
+# A strong balanced hand shows itself here (Rick 2026-12-14): 2NT natural
+# with the completed suit stopped, ahead of the takeout double (which the same
+# hand with a doubleton could make); a stronger unbalanced hand doubles.
+after (1N) P (2D) P (2H) P (P)
+  2N  "natural, balanced, {t_2nt_hcp_min}+ HCP, hearts stopped"     shows tr_strong_nt(H)
+      priority 2
+  2S  "natural, five spades, balancing, {t_bal_points_min}+ total points"   shows tr_bal2(S), S>=C, S>=D
+  3C  "natural, six clubs, balancing"                     shows tr_bal3(C), C>D, C>S
+  3D  "natural, six diamonds, balancing"                  shows tr_bal3(D), D>=C, D>S
+after (1N) P (2H) P (2S)
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>D, C>H
+  3D  "natural, six diamonds, {t_o3_hcp_min}+ HCP"        shows tr_nat3(D), D>=C, D>H
+  3H  "natural, six hearts, {t_o3_hcp_min}+ HCP"          shows tr_nat3(H), H>=C, H>=D
+  3C  "preemptive, seven clubs"                           shows tr_pre3(C)
+      priority 1
+  3D  "preemptive, seven diamonds"                        shows tr_pre3(D)
+      priority 1
+  3H  "preemptive, seven hearts"                          shows tr_pre3(H)
+      priority 1
+after (1N) P (2H) P (2S) P (P)
+  2N  "natural, balanced, {t_2nt_hcp_min}+ HCP, spades stopped"     shows tr_strong_nt(S)
+      priority 2
+  3C  "natural, six clubs, balancing"                     shows tr_bal3(C), C>D, C>H
+  3D  "natural, six diamonds, balancing"                  shows tr_bal3(D), D>=C, D>H
+  3H  "natural, six hearts, balancing"                    shows tr_bal3(H), H>=C, H>=D
+# Stayman answered (2D, 2H or 2S): the other suits are natural. Clubs is
+# their artificial suit, so a long club suit is natural too.
+after (1N) P (2C) P (2x) when x is D | x is H | x is S
+  2H  "natural, five hearts, {t_o2_points_min}+ total points"   shows tr_nat5(H), H>=S, H>=D, H>=C
+      when  x is D
+  2S  "natural, five spades, {t_o2_points_min}+ total points"   shows tr_nat5(S), S>=H, S>=D, S>=C
+      when  x is D | x is H
+  3C  "natural, six clubs, {t_o3_hcp_min}+ HCP"           shows tr_nat3(C), C>S, C>H, C>D
+  3D  "natural, six diamonds, {t_o3_hcp_min}+ HCP"        shows tr_nat3(D), D>S, D>H, D>=C
+      when  x is H | x is S
+  3H  "natural, six hearts, {t_o3_hcp_min}+ HCP"          shows tr_nat3(H), H>S, H>=D, H>=C
+      when  x is S
+after (1N) P (2C) P (2x) P (P) when x is D | x is H | x is S
+  2N  "natural, balanced, {t_2nt_hcp_min}+ HCP, {x} stopped"       shows tr_strong_nt(x)
+      priority 2
+  2H  "natural, five hearts, balancing, {t_bal_points_min}+ total points"   shows tr_bal2(H), H>=S, H>=D, H>=C
+      when  x is D
+  2S  "natural, five spades, balancing, {t_bal_points_min}+ total points"   shows tr_bal2(S), S>=H, S>=D, S>=C
+      when  x is D | x is H
+  3C  "natural, six clubs, balancing"                     shows tr_bal3(C), C>S, C>H, C>D
+  3D  "natural, six diamonds, balancing"                  shows tr_bal3(D), D>S, D>H, D>=C
+      when  x is H | x is S
+  3H  "natural, six hearts, balancing"                    shows tr_bal3(H), H>S, H>=D, H>=C
+      when  x is S
+
+# ── After responder's invitation or game call: stay out (Rick 2026-12-14) ──
+# A strong balanced hand (the 2NT floor) has shown nothing so far and has
+# no hope of a contract once responder invites or forces: a call, a penalty
+# double included, only gives them a roadmap. (With 19 here opposite 15-17
+# an inviting responder would have to hold under 4 HCP, so these auctions
+# come from deals the engine should not meet; the pass keeps the strong
+# hand out of the general penalty doubles all the same.)
+after (1N) P (2D) P (2H) P (2N) | (1N) P (2D) P (2H) P (3H) | (1N) P (2D) P (2H) P (3N) | (1N) P (2D) P (2H) P (4H)
+  P   "stay out, they have invited or forced"   shows tr_strong
+      priority 30
+after (1N) P (2H) P (2S) P (2N) | (1N) P (2H) P (2S) P (3S) | (1N) P (2H) P (2S) P (3N) | (1N) P (2H) P (2S) P (4S)
+  P   "stay out, they have invited or forced"   shows tr_strong
+      priority 30
+after (1N) P (2C) P (2D) P (2N) | (1N) P (2C) P (2D) P (3D) | (1N) P (2C) P (2D) P (3N)
+  P   "stay out, they have invited or forced"   shows tr_strong
+      priority 30
+after (1N) P (2C) P (2H) P (2N) | (1N) P (2C) P (2H) P (3H) | (1N) P (2C) P (2H) P (3N) | (1N) P (2C) P (2H) P (4H)
+  P   "stay out, they have invited or forced"   shows tr_strong
+      priority 30
+after (1N) P (2C) P (2S) P (2N) | (1N) P (2C) P (2S) P (3S) | (1N) P (2C) P (2S) P (3N) | (1N) P (2C) P (2S) P (4S)
+  P   "stay out, they have invited or forced"   shows tr_strong
+      priority 30
 
 # ── A cue of their transfer as a two-suiter, BBA's style (cue_transfer_two_suiter) ──
 # BBA's treatment, general.style=bba (bba-gap 2026-12-11: 1NT P 2D and

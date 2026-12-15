@@ -13,6 +13,7 @@ put its rules.
 |---|---|---|
 | `slam_values` | facing a game force: the count on partner's floor (`slam_count`: declarer points for the long-trump hand, support points for the other; 32 with equal length, 31 for the short hand, 30 for the long; 2026-10-01), or 18 of my own | keycard asks (rkcb, blackwood), opening control bids |
 | `slam_values_limited` | facing a limited hand: the count on partner's maximum (`slam_count_max`: 33 / 32 / 31), four losers or fewer | the asks and control bids over a limit raise |
+| `raise_slam_try` | facing a raise after 1x-1M: the count on partner's maximum, five losers or fewer (2026-12-14, control-bids.notes.md) | responder's slam try after 1x-1M-2M/3M |
 | `direct_slam_values`, `direct_count(t)` | no ask on the card: the count 28 on partner's floor, 35 with my controls | the direct six, agreed or not |
 | `controlled(x)` | ace or void; with `first_or_second_round`, also king or singleton; shortness only when partner has not shown four of x | control bids, the ask in a control dialogue |
 | `first_round(x)` | ace or void (past game) | control bids past game |
@@ -867,6 +868,48 @@ The BEN match (10,000 Pavlicek deals from 5,000,000, 21GF-GIB with meanings) was
 
 No guard: the one real loss (3346) is a deal with 33 real HCP that would fail by any count, and the guards proposed (total points only with a known fit, HCP for a notrump slam, no 6NT with a four-card major) would remove 5705, 8015 or 8874 (+38) to save it. Held, nothing changed. A follow-up for the slam try: after "No fit" the trier's 6NT counts `hcp + partner.hcp.min >= 34` (over-3nt.bid:109), so his long suit's tricks are not counted (2999: 32 HCP and seven diamonds; 7430: 34 HCP, the trier's floor reading of partner too low); not measured.
 
+## The unlimited responder's notrump slam (2026-12-14)
+
+Weak jump shifts became the 2/1 card's default (Rick 2026-12-14, pack #310): every strong responder starts at the one level. On the unbiased sets of strong one-level responders (S-SOLN, 667 deals, responder 15-16; S-SOLU, 1,333 deals, 17-24; Pavlicek, dealer N, opener 12-19), bottom-review 7717321 lost about 400 IMPs against the old strong 15+ jump shift (the actor's contract errors, p default; halves agree). By what the old arm reached and we did not: minor-suit slams about 390 IMPs gross (3NT or five of the minor where six of it made), a major fit where responder bid game with no try 181, a major fit never agreed (3NT) 104, notrump slams with 33 HCP and no fit 93, opener's game passed by an unlimited responder 91, contested 94; against that, slams we bid and the old arm did not, -457.
+
+The notrump part is the first fix. Responder is captain once opener has limited his hand, but his notrump calls had no slam route above game: the quantitative 4NT here is for reading only (priority -60), and the 6NT on the count leaves out a partner whose range is four points or less (the captain's very position) and every five-card major. The new block (`responder_named` ...): 6NT on 33 HCP on partner's floor, a quantitative 4NT on 33 on his top where we have bid notrump and 4NT is safe on his floor (28), both semibalanced with no fit responder can see and no major partner may still fit; not opposite a 2C, a notrump opener or his strong notrump rebid, and the 4NT not over his major (there it is the new minor keycard ask).
+
+- The strength bands (`strength(hcp, hcp) = slam_invite`) were tried first: on partner's likely range they invite only from 20-21 opposite a 1NT rebid. HCP on his shown range instead.
+- Without the 4NT safety, 15-16 invited opposite the wide answers to the fourth suit and went down in 4NT: the all-strengths pool -94 IMPs (halves agree).
+- The final rule, against 7717321 (`compare --par-all`, errors_diff, p default): S-SOLU **+88.9 IMPs on 30 boards (halves +50.9 / +37.9, agree)**; S-SOLN 0 (no board changes); S-OL12 (2,400 Pavlicek deals, opener 12-19 not a 15-17 notrump, responder 12+, all strengths) -2.1 on 16 (halves +29.9 / -32.0, differ). Tripwire, `compare --limit 50` of every scenario: +113.9 on 37 boards (halves +61.9 / +52.0, agree), all in slam scenarios (Gerber_By_Responder 7, the Soloway sets 13, Minor_Suit_Opener_Balanced_Response 3, Reverse_After_Two_Over_One 3); bid test 4855/4855.
+
+A second prototype, the minor agreement in a game force on the slam layer's verdict as well as the count (`we.worth_yes` / `we.worth_ask`), was neutral (S-SOLN -5, S-SOLU -6, S-OL12 +17, halves differ) and is not in this change: with the verdict in `shows`, opener read responder's 4m as weaker and signed off in five where he used to ask. At responder's last decision on the 83 minor slams missed, the layer said "yes" 65 times (+265 IMPs) and "no" twice (-26): the verdict is right, the route needs the asker to be responder or the reading kept.
+
+## Responder captain opposite a narrow range; partner's long-major game (2026-12-14)
+
+Two follow-ups to the one-level classification above, both about who decides:
+
+- **Narrow-range exclusions only opposite a notrump opener.** The 6NT / 7NT on the count and the minor agreement in a game force left out any partner whose range was four points or less, written for his 1NT, 2NT and 2C-2D-2NT where the notrump systems decide. That also left out a 1NT rebid, a minimum suit rebid and a jump rebid, where responder is captain (BIDDING-MODEL 2). Now `partner_nt_opener` (he opened, named notrump and no suit, range four or less) and his strong notrump rebid (2NT/3NT two points wide, which has its own calls) are the exclusions; the 6NT / 7NT also need no major fit I can see (1NT-2C-2S: 6S, stayman.test).
+- **Keycard over partner's limited game in his long major** (rkcb-1430.bid): 1H-1S-4H (19+ with six hearts) was passed with 17-18 and 7NT cold. With no eight-card fit, responder asks in his suit when the slam layer says the slam is worth asking for (`we.worth_ask` / `we.worth_yes`; it reads his six trumps and my shortness).
+
+Measured against #312 (958c32d), the actor's contract errors, p default: S-SOLN +7.0 on 5 boards (halves +4.0 / +3.0), S-SOLU **+135.0 on 22 (+55.0 / +80.0)**, S-OL12 **+92.0 on 16 (+42.0 / +50.0)**, tripwire `compare --limit 50` +56.9 on 16 (+21.0 / +35.9); all halves agree. bid test 4855/4855 before the three new cases.
+
+## Minor fit: the hand that sees it asks (2026-12-14)
+
+The largest group of the one-level loss: minor-suit slams the strong jump shift reached and we did not (about 390 IMPs gross; 3NT or five of the minor). At responder's last decision on 83 of them the slam layer said "yes" 65 times (+265) and "no" twice (-26). Putting the verdict into the 4m agreement's `shows` (trial V3) was neutral: opener read the agreement as weaker and signed off. Now responder, who sees the fit, asks himself (rkcb-1430.bid, "Keycard ask in ♦/♣, the fit I see", `minor_layer` in slam-entry.bid), priority 1 above the game calls:
+
+- the public part is the fallback minor asks' (`kc_open`, no major fit shown), so partner reads the ask the same way; the verdict is a private `when`;
+- responder only, on the one-level route after opener's rebid (not after a 2/1: there it turned 6NT into 6m, -41 on S-SOLU; not opposite a notrump opener, a weak two or a preempt), no major fit I can see, `kc_safe`; no blind six;
+- the agreed-minor ask in a game force (4m agreed, then 5m stood) also takes the verdict, for responder;
+- not after our notrump (4NT is quantitative there: the 1NT rebid stays with #312's notrump rules); covers the jump rebid (1D-1H-3D) and responder's own minor raised.
+
+Against #313 (4db2831), the actor's contract errors, p default: S-SOLN **+19.0 on 7 (halves +6.0 / +13.0)**, S-SOLU **+69.0 on 24 (+22.0 / +47.0)**, both halves agree; S-OL12 -14.1 on 13 (-32.1 / +18.0, differ; six boards where 3NT over opener's 3D became a failing ask, -43); tripwire +4.0 on 11 (-6.0 / +10.0, differ). bid test 4861/4861.
+
+### Design note: a notrump slam primitive (not built; 2026-12-14)
+
+The responder's notrump block keeps three numbers: 33 HCP (`slam_sure_nt`, `slam_possible_nt`), 28 for a safe 4NT (`four_nt_safe`), and `partner.hcp.min <= 19` to leave out a 2C opener. Rick's rule (no named numbers; judgment in primitives) asks for a notrump twin of `we.slam` / `we.worth_*`:
+
+- **Inputs.** My hand: HCP, tens, the longest suit's length and quality (A-K-Q count), semibalanced or not. Partner: the shown HCP range and its likely ends (the sample `likely_hcp` reads), shown lengths, balanced or not. The fits either hand can see (the primitive answers "no" with a known eight-card fit: the suit primitive owns those). Scoring and vulnerability.
+- **Layer 1, `we.slam(N)` / `we.game(N)`.** The chance of 12 tricks (and of 10, for the 4NT invitation's floor) in notrump over the hands partner may hold, from a double-dummy table of the 10M Pavlicek index aggregates keyed by combined HCP (24-40), the longest suit of the pair (length 5-7, quality 0-3), and the shape class (both semibalanced, one not). The same table at his likely top gives the invitation's odds.
+- **Layer 2, `we.worth_yes(6, N, c)` / `we.worth_try(6, N, c)`.** Yes: 6NT now (the break-even p* of 6NT over 3NT at the scoring and vulnerability). Try: invite (quantitative 4NT) when the slam pays at his likely top and 4NT is no worse than 3NT on his floor (the 10-trick chance replaces 28). No otherwise.
+- **The 2C exclusion** becomes captaincy: no slam move when partner is captain (his range wide, mine limited) or his own range alone reaches the slam level. That needs the captain side state (BIDDING-MODEL 2), not a number.
+- **Tests,** as for the suit primitive: calibration curves with halves on slam-zone index deals (combined 28+ HCP, no eight-card major fit), EV of 6NT / 4NT / 3NT by scoring, then the rule sites read the words. The over-3nt and responder-rebids notrump counts (`hcp + partner.hcp.min >= 33/34`) move to it in the same pass.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -917,3 +960,4 @@ No guard: the one real loss (3346) is a deal with 33 real HCP that would fail by
 - Rebalance step 4 measurements: rebalance step 4 (2026-12-03), 100k Random_Pavlicek_21GF against pack 79194a3 (bcc-worktrees/rebal-slam-runs).
 - Rick 2026-12-10: the foundation pass item, total points at group 1's HCP-form sites; measured on the two 100k random sets (offsets 1 and 2) and their IMP rescoring, adopted by the adoption rule.
 - Rick 2026-12-10: the BEN match check of #184 (prim-runs ben-pbase / ben-nto25 and the floor agent's .rbb-cache/match pairing in rusty-bidding-bot), the first differing calls replayed on bottom-review 2d228f7.
+- The unlimited responder's notrump slam (2026-12-14): Rick's ruling of weak jump shifts on the 2/1 card (pack #310) and BIDDING-MODEL 2 (captaincy); the unbiased sets S-SOLN / S-SOLU (bcc-worktrees/sol-unb) and the all-strengths pool S-OL12 (bcc-worktrees/slamj-runs); 6NT on 33 HCP and the quantitative 4NT on the shown range are standard practice, not yet cited; the 28 for a safe 4NT is ours.
