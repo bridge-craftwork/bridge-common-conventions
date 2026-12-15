@@ -593,9 +593,13 @@ after 1m (P) 2m (P) when !inverted
 # step 2, 2026-12-02). Rick, 2026-11-25 set 15, from GIB's tree (4M with
 # 15-20 total points, 14+ HCP; pass 12-13); on 100k random deals game at
 # double dummy pays from 14 (rebids.notes.md, "Game thresholds").
+# Written on `we.game` (rule language 9, cuts model: Rick 2026-12-15):
+# opener, the long hand, counts HCP plus length, and partner's raise is
+# read at the middle of its support points (10-12: game from 14), the
+# arithmetic the two lines held before (`game_points-11` / `-12`).
 after 1M (P) 3M (P)
-  4M  "Accepts the limit raise"            shows hcp+length_points>=game_points-11
-  P   "declines, minimum"                  shows hcp+length_points<=game_points-12
+  4M  "Accepts the limit raise"            shows we.game(M, mid, mid, hcp+length_points) is bid
+  P   "declines, minimum"                  shows we.game(M, mid, mid, hcp+length_points) is stop
 after 1m (P) 3m (P)
   3N  "accepts, balanced, 14+"             shows hcp>=14, balanced | semibalanced
   5m  "accepts, unbalanced, game in the minor"   shows hcp>=14
