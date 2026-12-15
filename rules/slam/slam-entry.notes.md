@@ -983,6 +983,20 @@ Re-measured with this engine and the markers against dafae06: tripwire 3
 boards changed, 0 IMPs; S-LR 0; S-RST 6 boards, 0 (3 slams bid, 2 made ->
 0); S-OST 0. bid test passes.
 
+**Splinters (Rick, 2026-12-14).** Responder's splinter is a limited
+raise, so opener is the captain: responder's direct splinters over a
+one-level opening (splinters.bid: 1H-3S, 1M-4x, over 1M (2x), 1H (1S)-3S,
+1m-3x, 1D-4C) `sets limit=splinter` (rbb #193). Opener's splinters are not
+marked: opener is unlimited, and a later splinter by an unlimited
+responder (1x-1M-2M-4y, 2/1 auctions) is a slam try, not a limit. Inside a
+game force the limited hand still cooperates, but it no longer asks over
+the captain's sign-off in game (`captain_signed_off`: 1H-3S-4H passes).
+Measured against dafae06: the splinter scenarios (Splinters,
+Splinters_after_Minor, Splinters_By_Opener, Gavin strong and weak, 2,500
+boards) unchanged; tripwire 5 boards, -7 (halves -3 / -4: 2NT then
+4H-4NT by the 2NT opener, and a 2/1 minimum rebid's 4NT); S-LR, S-OST 0;
+S-RST 6 boards, 0.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
