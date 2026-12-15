@@ -308,3 +308,61 @@ after 1C:strong_club (P) 1D (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (X) 1S (P)
       sets  forcing=game
 after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) 2H (P) | 1C:strong_club (P) 1D (X) 1S (P) 2C (P) 2D (P) 2H (P)
   P   "four hearts, pass"                  priority -3
+
+# ── Responder after opener's game-forcing jumps (2H 2S 3C 3D) ───────────
+# Neill p. 15: after the 2M jump (five or more, game forcing) the auction
+# goes on "as over a standard 2C-2D-2M"; pp. 16-17: the 3m jump is the game
+# forcing version of the 2m rebid. Responder's calls are ours, in the standard
+# 2C-2D-2M style: the raise at the three level shows support with some
+# values, the jump to game the weakest support (fast arrival); a five-card
+# suit of one's own; 2NT/3NT the no-fit waiting bid. These outrank the game
+# fallbacks of base.bid and the natural development of precision-1c-gf.bid,
+# which used to choose here (4M, 3NT, 5m).
+define r_values = hcp>=4 | has(A,S) | has(A,H) | has(A,D) | has(A,C)
+
+after 1C:strong_club (P) 1D (P) 2M (P) | 1C:strong_club (P) 1D (X) 2M (P)
+  3M  "raise, three or more trumps, some values (4+ HCP or an ace)"
+      shows M>=3, r_values
+      when  M is S | !kokish
+      sets  trump=M
+      priority 2
+  4M  "raise, three or more trumps, no values: the weakest raise"
+      shows M>=3, !r_values
+      when  M is S | !kokish
+      sets  trump=M
+      priority 2
+  2S  "five or more spades, under three hearts"
+      shows S>=5, H<=2
+      when  M is H, !kokish
+      priority 1
+  3C  "five or more clubs, some values, under three trumps"
+      shows C>=5, M<=2, r_values
+      when  M is S | !kokish
+      priority 1
+  3D  "five or more diamonds, some values, under three trumps"
+      shows D>=5, M<=2, r_values
+      when  M is S | !kokish
+      priority 1
+  3H  "five or more hearts, some values, under three spades"
+      shows H>=5, S<=2, r_values
+      when  M is S
+      priority 1
+  2N  "no fit, nothing to show: waiting"
+      shows M<=2
+      when  M is S | !kokish
+      priority 0
+
+after 1C:strong_club (P) 1D (P) 3m (P) | 1C:strong_club (P) 1D (X) 3m (P)
+  4m  "raise, three or more trumps"
+      shows m>=3
+      sets  trump=m
+      priority 2
+  3H  "five or more hearts, under three of opener's minor"
+      shows H>=5, m<=2
+      priority 1
+  3S  "five or more spades, under three of opener's minor"
+      shows S>=5, m<=2
+      priority 1
+  3N  "no fit, nothing to show: to play unless opener goes on"
+      shows m<=2
+      priority 0
