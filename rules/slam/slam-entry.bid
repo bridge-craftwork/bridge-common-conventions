@@ -103,6 +103,10 @@ define raise_slam_try = slam_count_max(trump), losers <= 5
 define captain_started = partner.cued(C) | partner.cued(D) | partner.cued(H) | partner.cued(S)
 define may_start_slam = !(we.captain is partner)
 define may_ask_keycards = may_start_slam | captain_started
+# In a game force the limited hand may still cooperate (the captain's slam
+# try need not be a control bid), but not over the captain's sign-off in
+# game: after a splinter, 1H-3S-4H, responder passes (Rick 2026-12-14).
+define captain_signed_off = we.captain is partner, (partner.last = 4{trump} | partner.last = 5{trump})
 
 # ── Controls ──────────────────────────────────────────────────────────
 

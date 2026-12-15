@@ -67,14 +67,14 @@ after 1H (P) when by_resp
       shows hcp>=t_splinter_values_most_hcp_min
       when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  !passed_hand
-      sets  trump=H, forcing=game
+      sets  trump=H, forcing=game, limit=splinter
       artificial
       priority 2                       # ahead of Jacoby 2NT
   3S  "Splinter: 4+ hearts, {t_splinter_values_most_hcp_min}-11, at most one spade"  alert
       shows H>=4, spl_short(S), hcp>=t_splinter_values_most_hcp_min, tp(H)>=t_splinter_values_most_support_points_min
       when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1
       when  passed_hand
-      sets  trump=H, forcing=game
+      sets  trump=H, forcing=game, limit=splinter
       artificial
       priority 2                       # ahead of Drury
 
@@ -84,14 +84,14 @@ after 1M (P) when by_resp
       shows hcp>=t_splinter_values_most_hcp_min
       when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  x is not M, M is S | x is not S, !passed_hand
-      sets  trump=M, forcing=game
+      sets  trump=M, forcing=game, limit=splinter
       artificial
       priority 2
   4x  "Splinter: 4+ {M}, {t_splinter_values_most_hcp_min}-11, at most one {x}"  alert
       shows M>=4, spl_short(x), hcp>=t_splinter_values_most_hcp_min, tp(M)>=13
       when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1
       when  x is not M, M is S | x is not S, passed_hand
-      sets  trump=M, forcing=game
+      sets  trump=M, forcing=game, limit=splinter
       artificial
       priority 2
 
@@ -105,7 +105,7 @@ after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
       shows M>=4, spl_short(x), tp(M)>=15
       shows hcp>=t_splinter_values_most_11_hcp_min
       when  hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max | (hcp=t_splinter_values_most_11_hcp_min, x=0)
-      sets  trump=M, forcing=game
+      sets  trump=M, forcing=game, limit=splinter
       artificial
       priority 2
 
@@ -119,7 +119,7 @@ after 1H (1S) when by_resp, !passed_hand
       shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
       shows hcp>=t_splinter_values_most_hcp_min
       when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max
-      sets  trump=H, forcing=game
+      sets  trump=H, forcing=game, limit=splinter
       artificial
       priority 2
 
@@ -599,7 +599,7 @@ after 1m (P) when by_resp, !passed_hand
       shows hcp>=t_splinter_values_most_11_hcp_min, tp(m)>=t_splinter_values_most_14_support_points_min
       when  hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max
       when  x is not m, m is C | x is not C
-      sets  trump=m, forcing=game
+      sets  trump=m, forcing=game, limit=splinter
       artificial
       priority 2
 after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
@@ -622,7 +622,7 @@ after 1D (P) when by_resp, !passed_hand
       shows D>=5, spl_short(C), H<=3, S<=3
       shows hcp>=t_splinter_values_most_11_hcp_min, tp(D)>=t_splinter_values_most_14_support_points_min
       when  hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max
-      sets  trump=D, forcing=game
+      sets  trump=D, forcing=game, limit=splinter
       artificial
       priority 2
 after 1D (P) 4C (P) when by_resp

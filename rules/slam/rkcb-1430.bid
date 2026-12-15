@@ -144,6 +144,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
+      when  !captain_signed_off   # the limited hand passes the captain's game (captaincy, slam-entry.bid)
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
       when  slam_values | (minor_layer(trump), !me.opened)  # 33 on partner's floor, or 18 of my own; in a minor, or the slam layer's verdict for responder
       sets  ask=keycards(trump)
