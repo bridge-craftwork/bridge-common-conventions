@@ -300,7 +300,7 @@ when asked new_suit(M)
 when answered new_suit(M), partner.last=3N, !they.bid
   6N  "small slam, 5-4 shown, {slam} total points"
       shows points + partner.hcp.min >= 34
-  4N  "quantitative, invites 6NT, 5-4 shown"
+  4N  "Quantitative 4NT: invites 6NT, 5-4 shown"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows points + partner.hcp.min >= 32, points + partner.hcp.min <= 33
       sets  ask=quant_two_suits

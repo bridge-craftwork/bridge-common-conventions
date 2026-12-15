@@ -169,7 +169,7 @@ define stay_invites = nt_floor_band | strength>=game | nt_invites
 after nt1 when !they.bid | systems_on
   6N  "to play, slam values"
       shows balanced, points>=32-partner.hcp.min, H<=4, S<=4   # with five, transfer first
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
       when  resp_values is total_points
@@ -232,7 +232,7 @@ after nt1 when !they.bid | systems_on
   # 4-4 in the minors the tens do not count, and 8 HCP 4-3-3-3 without a
   # ten passes. At IMPs game comes a point earlier (9 opposite 15-17).
   # The slam invitation needs 16 HCP: 15 and tens bids 3NT.
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min, H<=4, S<=4
       when  resp_values is fitted_counts
@@ -457,7 +457,7 @@ when asked quant
 after 1N (2C) when vs_2c
   6N  "to play, {slam} total points"
       shows balanced, strength=slam, H<=4, S<=4
-  4N  "quantitative, {slam_invite} total points, invites 6NT"
+  4N  "Quantitative 4NT: {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite
       sets  ask=quant
