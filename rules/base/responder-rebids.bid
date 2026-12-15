@@ -141,7 +141,7 @@ after 1D (P) 1S (P) 1N (P)
   2C  "4+ clubs, 5+ spades, not forcing"   shows C>=4, S>=5, nt_rebid_no_game   when !nmf, !checkback, !roudi, !(twoway_sw | xyz)   sets ask=signoff
   2H  "4+ hearts, 5+ spades, not forcing"   shows H>=4, S>=5, nt_rebid_no_game   sets ask=signoff
 after 1H (P) 1S (P) 1N (P)
-  2C  "4+ clubs, 5+ spades, not forcing"   shows C>=4, S>=5, nt_rebid_no_game   when !checkback, !(twoway_sw | xyz)   sets ask=signoff
+  2C  "4+ clubs, 5+ spades, not forcing"   shows C>=4, S>=5, nt_rebid_no_game   when !nmf, !checkback, !(twoway_sw | xyz)   sets ask=signoff   # with new minor forcing 2C is the ask (new-minor-forcing.bid)
   2D  "4+ diamonds, 5+ spades, not forcing"  shows D>=4, S>=5, nt_rebid_no_game   when !(twoway_sw | xyz)   sets ask=signoff
 
 # ── Opener rebid his suit (6+, minimum) ──────────────────────────────
