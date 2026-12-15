@@ -1,0 +1,40 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# Opener after 1C-1H and responder's second call (Neill pp. 36-45). Hands are our own.
+# ── opener's rebid after 1C-1H
+N AKQJ3.KJ2.J.A764       | 1C P 1H P | 1S | five spades with a club suit: the primary suit
+N A43.AKQ52.T.AT72       | 1C P 1H P | 2H | five hearts
+N AQ.T5.KJ863.AQJ5       | 1C P 1H P | 2D | five diamonds, four clubs: the five-card suit first
+N Q8.KQ.Q753.AQJ42       | 1C P 1H P | 2C | five clubs
+N Q43.J.AQ95.AK432       | 1C P 1H P | 2C | five clubs, four diamonds: the longer
+N Q9.AK84.6.AKJ965       | 1C P 1H P | 2C | six clubs with four hearts: the primary suit, not the major
+N AJ94.AKJ8.K642.J       | 1C P 1H P | 2S | 4-4-4-1: 2S, any singleton
+N QT42.AT3.AQT.KQ5       | 1C P 1H P | 1NT | balanced 17-19
+N 865.AQ2.AK2.AKQ4       | 1C P 1H P | 2NT | balanced 22-24
+N KQT9.AK9.A54.AKQ       | 1C P 1H P | 3NT | balanced 25-27
+# ── the singleton after 2S
+S T42.Q42.QJ4.QJ43       | 1C P 1H P 2S P | 2NT | asks for the singleton
+N Q642.QT64.AKQ4.K       | 1C P 1H P 2S P 2N P | 3C | singleton club
+N AT32.KQ76.K.AK87       | 1C P 1H P 2S P 2N P | 3D | singleton diamond
+N AKJ6.8.AK43.QT82       | 1C P 1H P 2S P 2N P | 3H | singleton heart
+# ── responder's second call
+S KQ4.J97.J74.QT72       | 1C P 1H P 1S P | 2S | three spades: the raise sets the suit
+S A4.KJ632.986.QT5       | 1C P 1H P 1S P | 2H | no spade fit, five hearts
+S 43.QT2.KQ942.A83       | 1C P 1H P 1S P | 2D | no spade fit, five diamonds
+S 83.852.A97.AK976       | 1C P 1H P 1S P | 2C | no spade fit, five clubs
+S J8.KQ65.A53.9532       | 1C P 1H P 1S P | 2NT | no fit, no suit: waiting
+S KT2.A5.T863.QJT9       | 1C P 1H P 2H P | 2NT | no heart support, no five-card suit: waiting
+S 83.QJ543.Q43.KQ3       | 1C P 1H P 2D P | 2H | five hearts after 2D
+S K76.K42.952.QJ98       | 1C P 1H P 2H P | 3H | three hearts, sets the suit
+# ── a 12+ positive: opener raises the major
+N AKQ.KQJT.752.KJ5       | 1C P 1S P | 2S | three spades
+N Q82.AQJ54.KJ8.K8       | 1C P 2H P | 3H | three hearts
+# ── natural game-force development (precision-1c-gf.bid)
+S AJT653.A8.Q84.K7       | 1C P 1S P 2D P | 2S | six spades again
+N AK7.82.AQ4.KQJ62       | 1C P 1H P 2C P 2S P | 3S | three spades raise responder's five-card suit: sets the suit
+# ── the 12+ 4-4-4-1 response
+N A854.A964.AKQ8.Q       | 1C P 2S P | 2NT | asks for the singleton
+S A965.J.AK98.KT98       | 1C P 2S P 2N P | 3H | singleton heart

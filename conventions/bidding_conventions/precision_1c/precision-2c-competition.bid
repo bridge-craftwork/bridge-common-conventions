@@ -1,0 +1,56 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Interference over the natural 2C opening. Standard Modern Precision, Neill,
+# Part 1 "Handling interference over 2C" (p. 80).
+#
+# Over their double: systems are on (the uncontested responses of
+# precision-2c.bid read `2C (X)` too); the redouble is 10+ HCP, a defensive hand
+# that activates penalty doubles.
+# Over their overcall:
+#   X       negative: a four-card unbid major, 8+ HCP, wants to hear more
+#   3C      competitive raise: three or more clubs, a weak hand
+#   a new suit at the two level   five or more, 10+, forcing one round
+#   a new suit at the three level game forcing
+#   their suit   a good club raise, 10+ HCP
+#   3NT     to play
+#
+# Our thresholds: the redouble needs two or fewer clubs (the book's "defensive hand"),
+# "negative" needs 8 (the 2D ask is 10, the two-level suits 8-11),
+# a competitive raise 4-9. See precision-1c.notes.md, "P3".
+
+module precision-2c-competition "Precision 2C: interference"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-2c
+
+after 2C:natural_clubs (X)
+  XX  "10+ HCP, a defensive hand, penalty doubles on"  alert
+      shows hcp>=10, C<=2
+      artificial
+      priority 1
+
+after 2C:natural_clubs (2x)
+  X   "negative, a four-card unbid major, 8+ HCP"
+      shows hcp>=8, (S>=4, x is not S) | (H>=4, x is not H)
+  cheapest(C) "competitive raise, three or more clubs"
+      shows C>=3, hcp=3..9
+  cheapest(x) "cue bid, a good club raise, 10+ HCP"  alert
+      shows C>=4, hcp>=10
+      artificial
+      sets  forcing=game
+  cheapest(S) "five or more spades, forcing one round at the two level, game forcing above"
+      shows S>=5, hcp>=10
+      when  x is not S
+      sets  forcing=round
+  cheapest(H) "five or more hearts, forcing one round at the two level, game forcing above"
+      shows H>=5, hcp>=10
+      when  x is not H
+      sets  forcing=round
+  cheapest(D) "five or more diamonds, forcing one round at the two level, game forcing above"
+      shows D>=5, hcp>=10
+      when  x is not D
+      sets  forcing=round
+  3N  "To play"
+      shows hcp>=12
+      priority -1

@@ -138,13 +138,16 @@ card    21GF-DEFAULT
 dealer  N
 E AQJ7.QJ.J85.AQJ6      | 2H X P 2N P      | 3C  | by default the doubler completes the relay as asked
 
-# Their 2C is read from their card (ew-card): a 21GF strong 2C reaches the strong-2C
-# defence (`(2C:strong)`), not the weak-two rules. (SMP's natural 2C is vs-natural-2c on the
-# precision branch, not here.)
+# Their 2C is read from their card (ew-card): SMP's natural 2C reaches vs-natural-2c, a
+# 21GF strong 2C the strong-2C defence (`(2C:strong)`); neither reaches the weak-two rules.
 card    21GF-DEFAULT
-ew-card 21GF-DEFAULT
+ew-card Standard-Modern-Precision
 dealer  E
 vul     None
+S AQ53.K964.QJ72.8   | 2C | X  | their natural 2C: takeout (vs-natural-2c)
+S KQJ953.A4.K82.Q5   | 2C | 3S | their natural 2C: a good six-card suit jumps (vs-natural-2c)
+card    21GF-DEFAULT
+ew-card 21GF-DEFAULT
 S AQ53.K964.QJ72.8   | 2C | P  | their strong 2C: no takeout double
 S KQJ953.A4.K82.Q5   | 2C | P  | their strong 2C: no natural overcall
 
