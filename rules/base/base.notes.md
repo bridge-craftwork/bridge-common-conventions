@@ -295,6 +295,21 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 1 cut under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+## The runout is not an answer (2026-12-14)
+
+The runout fallback ("runout, our best known fit", priority -60) applied
+wherever our side's last bid was artificial and RHO passed, so it sat
+among the answers to Stayman (1NT P 2C P: "2S runout"), Jacoby 2NT,
+splinters, control bids and keycard asks. Rick, 2026-12-14: a
+convention's follow-ups outrank the generic rules in its auctions. The
+runout block now needs `!asked`; `passes_out_artificial` itself is
+unchanged, so the catch-all passes still may not pass an ask out.
+Found by rbb's `probes/tools/conv_priority_sweep.py` (leaks): of 922
+swept positions where it applied, 277 lose it, none is left with only
+fallbacks. No call changed on the `--limit 50` scenario set (the
+conventions' answers cover the hands); it cleans what the engine
+offers and how a call there could be read.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`

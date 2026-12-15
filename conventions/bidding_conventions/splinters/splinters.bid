@@ -64,13 +64,15 @@ module splinters "Splinters over 1♥ / 1♠"
 after 1H (P) when by_resp
   3S  "Splinter: 4+ hearts, game values, at most one spade"  alert
       shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max))
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)>=t_splinter_values_most_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max))
       when  !passed_hand
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of Jacoby 2NT
   3S  "Splinter: 4+ hearts, {t_splinter_values_most_hcp_min}-11, at most one spade"  alert
-      shows H>=4, spl_short(S), ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1)), tp(H)>=t_splinter_values_most_support_points_min
+      shows H>=4, spl_short(S), ((sstyle is no_honour, hcp>=t_splinter_values_most_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)>=t_splinter_values_most_hcp_min)), tp(H)>=t_splinter_values_most_support_points_min
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1))
       when  passed_hand
       sets  trump=H, forcing=game
       artificial
@@ -79,13 +81,15 @@ after 1H (P) when by_resp
 after 1M (P) when by_resp
   4x  "Splinter: 4+ {M}, game values, at most one {x}"  alert
       shows M>=4, spl_short(x), tp(M)>=13
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max))
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)>=t_splinter_values_most_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max))
       when  x is not M, M is S | x is not S, !passed_hand
       sets  trump=M, forcing=game
       artificial
       priority 2
   4x  "Splinter: 4+ {M}, {t_splinter_values_most_hcp_min}-11, at most one {x}"  alert
-      shows M>=4, spl_short(x), ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1)), tp(M)>=13
+      shows M>=4, spl_short(x), ((sstyle is no_honour, hcp>=t_splinter_values_most_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)>=t_splinter_values_most_hcp_min)), tp(M)>=13
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1))
       when  x is not M, M is S | x is not S, passed_hand
       sets  trump=M, forcing=game
       artificial
@@ -99,7 +103,8 @@ after 1M (P) when by_resp
 after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
   4x  "Splinter: 4+ {M}, game values, at most one {x} (their suit)"  alert
       shows M>=4, spl_short(x), tp(M)>=15
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_11_hcp_min)), x=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_11_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)>=t_splinter_values_most_11_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_11_hcp_min)), x=0)
       sets  trump=M, forcing=game
       artificial
       priority 2
@@ -112,7 +117,8 @@ after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
 after 1H (1S) when by_resp, !passed_hand
   3S  "Splinter: 4+ hearts, game values, at most one spade (their suit)"  alert
       shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max))
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)>=t_splinter_values_most_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max))
       sets  trump=H, forcing=game
       artificial
       priority 2
@@ -126,14 +132,16 @@ after 1H (1S) when by_resp, !passed_hand
 after 1m (P) 1H (P) when by_open, !(twalsh, m is C)
   3S  "Splinter: 4 hearts, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one spade"  alert
       shows H>=4, spl_short(S), tp(H)>=t_splinter_most_spade_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_most_spade_hcp_min)), S=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)>=t_splinter_most_spade_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(S)=t_splinter_most_spade_hcp_min)), S=0)
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of the raise to game
 after 1x (P) 1M (P) when by_open, !(twalsh, x is C)
   4y  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {y}"  alert
       shows M>=4, spl_short(y), tp(M)>=19
-      shows ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(y)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(y)=t_splinter_most_spade_hcp_min)), y=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(y)>=t_splinter_most_spade_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(y)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(y)=t_splinter_most_spade_hcp_min)), y=0)
       when  y is not M, y is not x, M is S | y is not S
       sets  trump=M, forcing=game
       artificial
@@ -528,7 +536,8 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
 after 1m (P) 1H (P) 1S (P) when by_resp, !(twalsh, m is C)
   4y  "Splinter: 4+ spades, game values, at most one {y}"  alert
       shows S>=4, spl_short(y), tp(S)>=15
-      shows ((sstyle is no_honour, hcp=12..15) | (sstyle is not no_honour, hcp - hcp_in(y)=12..15)) | (((sstyle is no_honour, hcp=11) | (sstyle is not no_honour, hcp - hcp_in(y)=11)), y=0)
+      shows ((sstyle is no_honour, hcp>=11) | (sstyle is not no_honour, hcp - hcp_in(y)>=11))
+      when  ((sstyle is no_honour, hcp=12..15) | (sstyle is not no_honour, hcp - hcp_in(y)=12..15)) | (((sstyle is no_honour, hcp=11) | (sstyle is not no_honour, hcp - hcp_in(y)=11)), y=0)
       when  y is C | y is D, y is not m
       sets  trump=S, forcing=game
       artificial
@@ -587,7 +596,8 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
 after 1m (P) when by_resp, !passed_hand
   3x  "Splinter: 5+ {m}, game values, at most one {x}"  alert
       shows m>=5, spl_short(x), H<=3, S<=3
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max)), tp(m)>=t_splinter_values_most_14_support_points_min
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_11_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)>=t_splinter_values_most_11_hcp_min)), tp(m)>=t_splinter_values_most_14_support_points_min
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max))
       when  x is not m, m is C | x is not C
       sets  trump=m, forcing=game
       artificial
@@ -610,7 +620,8 @@ after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
 after 1D (P) when by_resp, !passed_hand
   4C  "Splinter: 5+ diamonds, game values, at most one club"  alert
       shows D>=5, spl_short(C), H<=3, S<=3
-      shows ((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(C)=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max)), tp(D)>=t_splinter_values_most_14_support_points_min
+      shows ((sstyle is no_honour, hcp>=t_splinter_values_most_11_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(C)>=t_splinter_values_most_11_hcp_min)), tp(D)>=t_splinter_values_most_14_support_points_min
+      when  ((sstyle is no_honour, hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(C)=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max))
       sets  trump=D, forcing=game
       artificial
       priority 2
@@ -620,7 +631,8 @@ after 1D (P) 4C (P) when by_resp
 after 1C (P) 1D (P) when by_open, !twalsh
   3x  "Splinter: 4 diamonds, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {x}"  alert
       shows D>=4, spl_short(x), tp(D)>=t_splinter_most_spade_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_most_spade_hcp_min)), x=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)>=t_splinter_most_spade_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(x)=t_splinter_most_spade_hcp_min)), x=0)
       when  x is H | x is S
       sets  trump=D, forcing=game
       artificial
@@ -643,14 +655,16 @@ after 1C (P) 1D (P) 3x (P) when by_open, !twalsh, x is H | x is S
 after 1x (P) 1M (P) when by_open, o3, !(twalsh, x is C)
   3D  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one diamond"  alert
       shows M>=4, spl_short(D), tp(M)>=t_splinter_most_spade_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(D)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(D)=t_splinter_most_spade_hcp_min)), D=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(D)>=t_splinter_most_spade_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(D)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(D)=t_splinter_most_spade_hcp_min)), D=0)
       when  x is C
       sets  trump=M, forcing=game
       artificial
       priority 3                       # ahead of the four-level splinter with the same hand
   3H  "Splinter: 4 spades, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one heart"  alert
       shows S>=4, spl_short(H), tp(S)>=t_splinter_most_spade_support_points_min
-      shows ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(H)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(H)=t_splinter_most_spade_hcp_min)), H=0)
+      shows ((sstyle is no_honour, hcp>=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(H)>=t_splinter_most_spade_hcp_min))
+      when  ((sstyle is no_honour, hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max) | (sstyle is not no_honour, hcp - hcp_in(H)=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max)) | (((sstyle is no_honour, hcp=t_splinter_most_spade_hcp_min) | (sstyle is not no_honour, hcp - hcp_in(H)=t_splinter_most_spade_hcp_min)), H=0)
       when  M is S
       sets  trump=S, forcing=game
       artificial

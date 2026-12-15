@@ -11,7 +11,8 @@
 # clubs): on the game-forcing card 12 HCP bids 2NT and 14-15 bid 2C, a
 # club stopper or not; on the one-round card 2C from 12.
 #
-# The fourth suit at the one level (1C 1D 1H 1S) stays natural.
+# The fourth suit at the one level (1C 1D 1H 1S) stays natural; the jump to
+# 2S is the game-forcing ask (below).
 #
 # It ranks with the natural calls, not above them: with a stopper and game
 # values 3NT comes first. Preferring the fourth suit as BBA does scored
@@ -38,13 +39,26 @@ define fsf_game = fsf_gf | (fsf_play, !fsf_round)
 after 1x (P) 1y (P) 1z (P) | 1x (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y, !tw(x)
   cheapest(w)  "Fourth suit forcing: game values"  alert
       shows points>=t_fourth_suit_values_total_points_min
-      when  fsf_on, fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
+      when  fsf_on, fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) >= 10, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=game
       artificial
   cheapest(w)  "Fourth suit forcing: {t_fourth_suit_total_points_min}+"  alert
       shows points>=t_fourth_suit_total_points_min
-      when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) <= 13, !passed_hand
+      when  fsf_on, !fsf_game, w is not x, w is not y, w is not z, cheapest_rank(w) >= 10, cheapest_rank(w) <= 13, !passed_hand
       sets  ask=fsf(x, y, z, w), forcing=round
+      artificial
+  # The fourth suit at the one level (1C-1D-1H-1S) is natural, four
+  # spades, forcing one round (responder-rebids.bid); a game-forcing hand
+  # without four spades jumps to 2S (ACBL, "Fourth-suit Forcing": "most
+  # players treat 1S as natural and forcing ... A jump to 2S denies a
+  # four-card spade suit, but promises values for game"). The jump asks
+  # as the fourth suit does. Before 2026-12-14 the 1S itself was the ask
+  # and partner read it as natural (S-SJS3 board 271: .A975.AKJ753.AT3
+  # went 1C-1D-1H-1S-2S-4S with a spade void).
+  2S  "Fourth suit forcing: the jump, game values, no four spades"  alert
+      shows points>=t_fourth_suit_values_total_points_min, S<=3
+      when  fsf_on, x is C, y is D, z is H, cheapest_rank(S) <= 8, !passed_hand
+      sets  ask=fsf(x, y, z, S), forcing=game
       artificial
   # The fourth suit at the three level (1H-1S-2D-3C, 1D-1S-2H-3C after a
   # reverse, 1C-1S-2H-3D) is game forcing on every card that plays fourth
@@ -94,3 +108,58 @@ when answered fsf(x, y, z, w)
   P   "no game, invitational values"   shows points<=12
       when  !we.gf
       priority -5
+
+# ── The slow calls and slam (moved from relay-continuations.bid,
+# 2026-12-14: a convention's follow-ups outrank generic rules, Rick's
+# principle; the priority sweep found them above this module's game
+# calls). Fast arrival (Rick, 2026-12-14): 4y above is the minimum.
+#
+# The one-suiter: opener has not shown three of responder's suit. 3y is
+# the slow call, slam interest on the count (`relay_interest`,
+# slam-entry.bid).
+when answered fsf(x, y, z, w), maybe partner.y<=2
+  3y  "game forcing, slam interest, 6+ {y}"
+      shows y>=6, relay_interest(y)
+      sets  trump=y, forcing=game
+      priority 2
+
+# A minor fit with opener: a known eight-card fit (his one-level opening
+# shows three, so 4-3 is no fit), slam interest. The jump to four of the
+# minor is a splinter or Gerber here, so the fit goes through the relay.
+when answered fsf(x, y, z, w)
+  3x  "game forcing, slam interest, {x} fit"
+      shows we.fit(x).min>=8, relay_interest(x)
+      when  x is C | x is D
+      sets  trump=x, forcing=game
+      priority 1
+  3z  "game forcing, slam interest, {z} fit"
+      shows we.fit(z).min>=8, relay_interest(z)
+      when  z is C | z is D
+      sets  trump=z, forcing=game
+      priority 1
+
+# Responder's own minor, raised by opener's three-card answer
+# (1C-1D-1S-2H-3D): the fit is known and 3NT is the minimum; four of the
+# minor, past 3NT in a game force, is the slow call with slam interest
+# (2026-12-14, S-SOLN: the 15-16 responders that no longer jump shift
+# passed 3NT with a nine-card fit). Opener's 5m sign-off is passed
+# (relay-continuations.bid).
+when answered fsf(x, y, z, w), partner.y>=3
+  4y  "game forcing, slam interest, {y} agreed"
+      shows we.fit(y).min>=8, relay_interest(y)
+      when  y is C | y is D
+      sets  trump=y, forcing=game
+      priority 1
+
+# Balanced, after opener's notrump answer: 15+ opposite his top makes slam
+# possible (`slam_possible_nt`), 17+ bids the quantitative 4NT (one-nt.bid
+# answers it), 15-16 bid 3NT; 6NT when his floor is enough (2026-12-14:
+# floor 16 / 17 against none, S-SOL-BAL +60 / +70, S-FSF +127 / +184).
+when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
+  6N  "small slam, 33 HCP on opener's floor"
+      shows slam_sure_nt, balanced
+      priority 3
+  4N  "Quantitative 4NT: slam possible opposite opener's top"
+      shows slam_possible_nt, !slam_sure_nt, balanced, hcp>=17
+      sets  ask=quant
+      priority 2

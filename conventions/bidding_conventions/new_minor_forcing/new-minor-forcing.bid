@@ -16,6 +16,7 @@ module new-minor-forcing "New Minor Forcing"
   param  twoway = bidding_conventions/two_way_nmf default false
   param  xyz = bidding_conventions/xyz default false
   param  mr0 = bidding_conventions/new_minor_forcing:after_minor_rebid default false
+  param  t_nt_rebid_floor = tuning.rebids.opener.rebid.band.hcp_min   # 12: opener's minimum 1NT rebid as responder's cuts read it
   param  nmf_off = tuning.rebids.nmf.off_after_minor_rebid   # false; brill true: Brill plays 1C-1S-2C-2D natural (/explain)
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_maximum_invites_hcp_min = tuning.rebids.new_minor_forcing.later.maximum_invites.hcp_min   # 14
@@ -43,6 +44,20 @@ after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 
+# After 1H-1S-1NT too (2026-12-14): two clubs asks for three spades with
+# five or more (Todd, "New Minor Forcing Fundamentals": NMF after any
+# one-level opening and a 1NT rebid; ACBL's convention chart, "New Minor
+# Forcing"). Opener's 1NT has denied four spades, so the ask is the
+# five-card suit only. Before this the strong responder with five spades
+# had 3NT or 4S and no way to find opener's three (S-SOLU 869, 535: 3NT,
+# 6S cold); the weak 2C (clubs and spades) gives way (responder-rebids).
+after 1H (P) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
+  2C  "New Minor Forcing: invitational+, 5+ ♠"  alert
+      shows S>=5, strength>=invite
+      sets  forcing=round, ask=nmf
+      artificial
+      priority 1                       # ahead of a natural 2NT or 3NT
+
 # Opener answers: three cards in responder's major first, then four hearts
 # after a 1S response (1NT over 1S can hide four hearts; over 1H it denies
 # four spades), else notrump by strength.
@@ -53,23 +68,159 @@ when asked nmf
   # Walsh style (`walsh:one_nt_hides_spades`): 1NT over 1H may hold four
   # spades, and responder's ask may be four of each major.
   2S  "Four spades, not three hearts"      shows S>=4, H<=2  when partner.H>=4, w1n_sp
+  # Five diamonds and a minimum, no fit (Todd, "NMF Fundamentals": 2D
+  # five diamonds, minimum; 2NT the minimum without). After 1D only: the
+  # ask is 2C. Rick (2026-12-14): opener's 2D denies three hearts and four
+  # spades (the support answers rank above it).
+  2D  "No fit, five diamonds, minimum"     shows D>=5, hcp<=shown.hcp.max-1
+      when  partner.last=2C
+      priority -1
   2N  "No fit, minimum"            shows hcp<=shown.hcp.max-1
+      priority -1
+  # Todd: "3D 5-card D, usually 2-3-5-3, maximum values". After 1D only.
+  # Opposite an invitation or better it is game: the game force is set.
+  3D  "No fit, five diamonds, maximum"     shows D>=5, hcp>=shown.hcp.max
+      when  partner.last=2C
+      sets  forcing=game
       priority -1
   3N  "No fit, maximum"               shows hcp>=shown.hcp.max
       priority -1
 
 # Responder places the contract: with a fit, invite (3M) or bid game (4M);
 # without one, 2NT invites and 3NT is game.
+# Responder's cuts read opener's minimum 1NT at the nominal floor for the
+# call (12), never below his honest one: the 1NT rebid now reads from the
+# card's opening floor, 11-14 (rebids.bid, Rick 2026-12-14, option c), as
+# responder-rebids.bid's cuts do.
 when answered nmf
   # A long major opposite opener's known two is a fit too (2026-12-06).
-  4H  "Game in the heart fit"              shows strength(points, hcp)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
-  3H  "Invitational, heart fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
-  4S  "Game in the spade fit"              shows strength(points, hcp)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
-  3S  "Invitational, spade fit"            shows strength(points, hcp)>=invite, strength(points, hcp)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
-  3N  "Game, no fit"                       shows strength(points, hcp)>=game, H+partner.H.min<=7, S+partner.S.min<=7
-  2N  "Invitational, no fit"               shows strength(points, hcp)>=invite, strength(points, hcp)<=invite   sets ask=nt_invite
+  4H  "Game in the heart fit"              shows strength(points, hcp, t_nt_rebid_floor)>=game, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H) | partner.H>=3   # with opener's three, 3H invites: slam hands bid 4H (or keycard); six and slam interest: 3H below
+  3H  "Invitational, heart fit"            shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite, H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3   sets ask=invite(H)
+  4S  "Game in the spade fit"              shows strength(points, hcp, t_nt_rebid_floor)>=game, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S) | partner.S>=3   # with opener's three, 3S invites: slam hands bid 4S (or keycard); six and slam interest: 3S below
+  3S  "Invitational, spade fit"            shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite, S>=5 | (S>=4, partner.S.min>=4)   when partner.S>=3   sets ask=invite(S)
+  3N  "Game, no fit"                       shows strength(points, hcp, t_nt_rebid_floor)>=game, H+partner.H.min<=7, S+partner.S.min<=7
+  2N  "Invitational, no fit"               shows strength(points, hcp, t_nt_rebid_floor)>=invite, strength(points, hcp, t_nt_rebid_floor)<=invite   sets ask=nt_invite
   P   "Accepts the notrump game"           when partner.last=3N
-  P   "no game, opener is minimum"         shows strength(points, hcp)<=invite   when partner.last=2N
+  P   "no game, opener is minimum"         shows strength(points, hcp, t_nt_rebid_floor)<=invite   when partner.last=2N
+
+# After opener's 2D (a minimum, no fit): two of responder's major is
+# invitational with six (Rick, 2026-12-14: weak hands with six sign off
+# in 2M directly over 1NT, so after the ask 2M invites). Six cards and
+# game values bid 4M (fast arrival, the minimum: fit.bid's "game in the
+# fit") or 3M with slam interest (relay-continuations.bid). Responder's
+# own clubs are natural and game forcing, five beside the major.
+after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) when !checkback, !roudi, !twoway, !xyz
+  cheapest(M)  "invitational, 6+ {M}"   shows M>=6, strength(points, hcp)>=invite, strength(points, hcp)<=invite
+      sets  ask=invite(M)
+      priority 1
+  3C  "natural, 5+ clubs, game forcing"   shows C>=5, M>=5, strength(points, hcp)>=game
+      sets  forcing=game
+      priority 2                       # read before relay-continuations' 3C (six clubs, slam interest)
+
+# Opener over the invitation: game with the top of his minimum (two
+# cards opposite six is the eight-card fit), else pass.
+after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) 2M (P) when !checkback, !roudi, !twoway, !xyz
+  4M  "accepts the invitation, top of the minimum"   shows hcp>=shown.hcp.max
+      priority 2
+  P   "declines the invitation"
+      priority 1
+
+# After opener's 3D (five diamonds, a maximum, game forcing): 4M with six
+# is the minimum (fast arrival), 3M six with slam interest
+# (relay-continuations.bid), 3NT without a fit; 4D raises diamonds with
+# three or more and slam interest (it sets the suit; control bids or
+# keycard follow), 5D is the game with four and shape, no interest.
+after 1D (P) 1M (P) 1N (P) 2C (P) 3D (P) when !checkback, !roudi, !twoway, !xyz
+  4D  "diamond fit, slam interest"   shows D>=3, relay_interest(D)
+      sets  trump=D, forcing=game
+      priority 2
+  5D  "game in the diamond fit, unbalanced"   shows D>=4, !balanced
+      priority 1
+  4M  "game, 6+ {M}"   shows M>=6, !relay_interest(M)
+      priority 1
+  3N  "notrump game, no fit"
+      priority 0
+
+# The same natural new suit after the notrump answers: five of the minor
+# beside five of the major, game forcing.
+when answered nmf, me.last=2C, partner.last=2N
+  3C  "natural, 5+ clubs, game forcing"   shows C>=5, H>=5 | S>=5, strength(points, hcp)>=game
+      sets  forcing=game
+      priority 2
+when answered nmf, me.last=2D, partner.last=2N
+  3D  "natural, 5+ diamonds, game forcing"   shows D>=5, H>=5 | S>=5, strength(points, hcp)>=game
+      sets  forcing=game
+      priority 2
+
+# Opener over the natural 3C/3D with four of the minor: raise it below
+# game (it sets the suit; responder goes on to control bids or keycard
+# with slam values, else 5m). The 3NT that went before was passed by 5-5
+# hands with a slam on (S-NMFX: -68 on 9 boards, 1D-1S-1NT-2C-2NT-3C-3NT
+# with AK852.K9.9.AJT64 opposite 97.T54.AKT2.KQ87, 6C cold). Without four
+# opener bids 3NT (base.bid's game-force fallback).
+after 1D (P) 1M (P) 1N (P) 2C (P) 2D (P) 3C (P) when !checkback, !roudi, !twoway, !xyz
+  4C  "four clubs, a fit for the natural 3C"   shows C>=4
+      sets  trump=C, forcing=game
+      priority 1
+after 1D (P) 1M (P) 1N (P) 2C (P) 2N (P) 3C (P) when !checkback, !roudi, !twoway, !xyz
+  4C  "four clubs, a fit for the natural 3C"   shows C>=4
+      sets  trump=C, forcing=game
+      priority 1
+after 1C (P) 1M (P) 1N (P) 2D (P) 2N (P) 3D (P) when !checkback, !roudi, !twoway, !xyz
+  4D  "four diamonds, a fit for the natural 3D"   shows D>=4
+      sets  trump=D, forcing=game
+      priority 1
+
+# ── The slow calls (moved from relay-continuations.bid, 2026-12-14: a
+# convention's follow-ups outrank generic rules, Rick's principle; the
+# priority sweep found them above this module's calls). After opener's
+# denial, 3M with six is game forcing with slam interest (Rick,
+# 2026-12-14); 4M is the minimum. With opener's three cards 3M is the
+# invitation above, so a slam-interest fit no longer has a 3M of its own
+# (it was relay-continuations' "game forcing, slam interest, fit", read
+# over the invitation): it bids 4M, or keycard with the values.
+when answered nmf | answered nmf_gf, maybe partner.H<=2
+  3H  "game forcing, slam interest, 6+ ♥"
+      shows H>=6, relay_interest(H)
+      sets  trump=H, forcing=game
+      priority 2
+when answered nmf | answered nmf_gf, maybe partner.S<=2
+  3S  "game forcing, slam interest, 6+ ♠"
+      shows S>=6, relay_interest(S)
+      sets  trump=S, forcing=game
+      priority 2
+# Keycard with a fit only responder can see (2026-12-14): after opener's
+# four hearts (1S-...-2H) a 4-4 heart fit is responder's private
+# knowledge, so rkcb-1430's ask "a fit known but not agreed" (public fit)
+# does not see it, and after #307 removed the slam-interest 3M the slam
+# hands jumped to 4H (S-SOLU board 111, AK974.QJ82.AK.J8: 4H, 6H cold).
+# The ask agrees the suit on the way. After opener's three spades the fit
+# is public and rkcb-1430's ask is the same call; NMF writes it too, so
+# the convention owns its follow-up (and the release engine, rbb 0.25.0,
+# which did not ask there: new-minor-forcing.test, 18 with the spade fit).
+when answered nmf, partner.last=2H, partner.H>=3
+  4N  "Keycard ask in ♥"
+      shows we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
+      sets  trump=H, ask=keycards(H)
+      artificial
+      priority 1
+when answered nmf, partner.last=2S, partner.S>=3
+  4N  "Keycard ask in ♠"
+      shows we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
+      sets  trump=S, ask=keycards(S)
+      artificial
+      priority 1
+
+# A known eight-card minor fit with slam interest: 3m sets it (game forcing).
+when answered nmf | answered nmf_gf
+  3C  "game forcing, slam interest, ♣ fit"
+      shows we.fit(C).min>=8, relay_interest(C)
+      sets  trump=C, forcing=game
+      priority 1
+  3D  "game forcing, slam interest, ♦ fit"
+      shows we.fit(D).min>=8, relay_interest(D)
+      sets  trump=D, forcing=game
+      priority 1
 
 # ── After a minor rebid: 1m-1M-2m (`after_minor_rebid`) ──────────────
 #
@@ -139,9 +290,9 @@ when asked nmf_gf
 
 # Responder places the game: the major with a fit, else notrump.
 when answered nmf_gf
-  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (relay-continuations.bid)
+  4H  "Game in the heart fit"   shows H>=5 | (H>=4, partner.H.min>=4)   when partner.H>=3 | H+partner.H.min>=8   when shown.H.max + partner.H.min >= 8   when !relay_interest(H) | !under_game(H)   # slam interest: 3H (below)
       sets  trump=H
-  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (relay-continuations.bid)
+  4S  "Game in the spade fit"   shows S>=5   when partner.S>=3 | S+partner.S.min>=8   when shown.S.max + partner.S.min >= 8   when !relay_interest(S) | !under_game(S)   # slam interest: 3S (below)
       sets  trump=S
   3N  "Game in notrump"         shows H+partner.H.min<=7, S+partner.S.min<=7
       priority -1

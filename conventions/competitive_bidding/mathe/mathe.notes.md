@@ -29,6 +29,30 @@ fills over a strong 1C: a card that plays it with Suction (or the other of Mathe
 CRASH) for that part is reported as a conflict by the card reader. Over 1C only;
 the other parts of the function are free (suction.notes.md).
 
+## The switch (2026-12-13)
+
+`mathe.bid` (and `crash.bid`) said `needs precision-1c-opening`, which is checked
+against the defender's own card: a card without `precision_1c` (every 2/1 card)
+had Mathe "not active", so `--ns-set competitive_bidding/mathe=true` changed 0
+boards (fixed in #236). The .test cases gave both sides one card, so they could not
+see it; `ew-card` (engine #163) now can.
+
+## Measurement after the switch (2026-12-13, Mathe scenario, 500 boards, NS on vs off)
+
+Against our SMP as the 1C bidder (errors_diff, `compare --ns-set`):
+- First run: 376 boards changed, VERDICT -38.3 IMPs (-0.10 a board; halves -8.7 / -29.6,
+  agreeing). Cause, a bug of ours: no advancer rule over their double of the minors 1NT
+  (or redouble of the majors double), so the advancer passed and the 1NT bidder ran to a
+  doubled two-level minor (17 of 60 first-call-1NT boards, -39 of the -41).
+- After the advancer fix (#240): VERDICT -4.7 (halves -4.1 / -0.6). Whole table:
+  +287 double-dummy IMPs to the Mathe side (halves +78 / +209), errors net +450 (p = 1,
+  Mathe side's gain minus the other side's).
+Against BBA's Precision as the 1C bidder (probes/tools/bba_opp.py, double dummy only):
++134 IMPs on 207 changed boards (+0.27 a board); halves disagree (even +134, odd 0).
+Slices (first call, HCP, shape, vulnerability) are in the 12-13 report; no qualifier is
+adopted yet (they need a fresh set). The candidates: X at 9-10 HCP and 1H/1S at 6-8
+negative against both opponents.
+
 ## Open
 
 - Advancer's levels are this module's; the pages give none. Opponent interference after

@@ -328,6 +328,172 @@ the 21GF cards, which turn control bids on without naming a style.
 only the `Cue bid` switch (`slam.cue_bids.play`), so the style is left
 unmapped in convention-card's bbsa map; a card sets it in its JSON.
 
+## The slam try after 1x-1M-2M/3M (2026-12-14)
+
+**Problem.** After 1x-1M-2M (and 1x-1M-3M) responder is unlimited and the
+captain, but every control bid and the 4NT ask over the raise needed
+`slam_values_limited` (the count on partner's maximum and four losers or
+fewer). A five-loser hand with the count bid 4M ("game, 13+",
+responder-rebids.bid) and slams were missed. Diagnosis on the S-SJS sets
+(one-level route, tip against the pre-Soloway arm): single raise then
+4M, 86 boards, -184 IMPs. Those sets cap East-West at 7 HCP each, so
+slams are over-represented there; nothing was tuned on them.
+
+**What the rules do now.**
+- Responder, one loser short (`raise_slam_try`, slam-entry.bid: the count
+  on partner's maximum, five losers or fewer) and not already able to ask
+  (`!slam_values_limited`, `!slam_count(trump)`), makes the cheapest
+  control bid as a slam try instead of 4M. The 4-loser control bid and
+  the asks are unchanged.
+- Opener, over any control bid after his raise (the new try or the old
+  one), signs off in 4M with a `minimum` for the raise and cooperates
+  otherwise.
+- Responder passes the sign-off when he only had a try; with slam values
+  of his own the keycard ask over the sign-off stands (rkcb-1430.bid).
+- Scoped by auction pattern to 1x-1M-2M / 1x-1M-3M, the sequence measured.
+  The same try after 1M-2M or 1M-3M (opener as captain) is not touched.
+
+**Measurement.** 2,000 deals from the Pavlicek index (dealer North, IMPs,
+no restriction on East-West: N 11-18, S 13-20 HCP, a 4-card major of
+North's opposite four or more), kept where the merge base (1466384) bids
+1x-1M-2M/3M with South 13+ HCP; base against each arm with `--rules-at`,
+`probes/tools/errors_diff.py`, actor's contract errors, p default.
+
+| arm | gate for the try | opener with a minimum | changed | verdict (halves) |
+|---|---|---|---|---|
+| W | the slam layer: `we.worth_try/ask/yes(6, trump, 0)` and the count | cooperates | 417 | -128.6 (-109.6 / -19.0) |
+| WM | the same | signs off | 425 | -21.6 (-22.9 / +1.3) |
+| WTM | `we.worth_try/yes` only | signs off | 423 | -21.6 (-11.9 / -9.7) |
+| L5 | five losers and the count | cooperates | 119 | +43.7 (+4.9 / +38.9) |
+| L5WM | five losers, the count and the slam layer | signs off | 105 | +60.9 (+53.0 / +7.9) |
+| L5M | five losers and the count | signs off | 127 | +73.9 (+28.9 / +44.9) |
+| **adopted** | L5M, and responder passes the sign-off | signs off | 127 | **+95.9 (+64.0 / +31.9)** |
+
+The adopted arm: +0.76 IMPs a changed board, +0.048 a board of the 2,000;
+taken as doubled (p = 1) +93; distance from par +118. Slams on the changed
+boards: 18 bid, 10 made (base) against 49 bid, 28 made; on the whole set
+388 / 292 against 419 / 310.
+
+The slam layer as the gate lost: over a raise with a five-point range its
+"try" (slam opposite partner's top) holds for about a fifth of the hands
+that reach the sequence, and a cooperating opener then reaches slam
+through the control ladder with nothing left to check the values. A loser
+count remains in the rule (`losers <= 5`, next to the existing `<= 4`); it
+is the residue the slam layer does not yet cover here (question below).
+
+Context only: the S-SJS sets (base against the adopted rules) +19 IMPs on
+34 changed boards (S-SJS -1 on 8, S-SJS2 -1 on 12, S-SJS3 +21 on 14). The
+six-loser slams of the diagnosis (S-SJS3 board 700: A9873.A3.QJT7.A9
+opposite a 12-count) stay in 4M; on those sets six losers gained 95 IMPs
+where slam failed and lost 209 where it made, a set biased toward slam.
+Tripwire: `compare --limit 50` of every scenario changed 6 boards (+1);
+`bid test` 4,619 cases pass.
+
+**Questions for Rick.**
+- The slam layer (`we.worth_*`) is the ruling's place for this gate, but
+  as it stands it is too willing over a wide raise. Should its "try"
+  read partner's top more narrowly (e.g. his likely top, not the end of
+  the range), after which the loser count goes?
+- Extend the try to opener after 1M-2M / 1M-3M (the generic limited
+  context)? Not measured here.
+
+## Follow-ups to the try (Rick, 2026-12-14)
+
+Rick's rulings on #288: (1) let `we.worth_try` read partner's likely
+range, as `minimum`/`maximum(tp(x))` do (the 40% rule, rbb #183), and
+replace `losers <= 5` with it if that is no worse; (2) give opener the
+same try after 1M-2M and 1M-3M.
+
+**(1) The slam layer read at partner's likely top: not adopted.** Engine
+branch `worth-try-likely` (rbb, off main 31debb2): `worth_try`'s "partner
+at his top" becomes the top 40% (rounded up, at least two points) of his
+likely range instead of the honest end. Measured with that one binary on
+the 1x-1M-2M/3M set above, base the bottom-review tip (d96517b, with
+`losers <= 5`):
+
+| gate | changed | verdict (halves) | slams on changed boards, bid / made |
+|---|---|---|---|
+| `!no` (try, ask or yes) and the count, replacing the loser count | 256 | -172.1 (-117.7 / -54.4) | 21 / 14 -> 124 / 59 |
+| try or yes only | 254 | -172.1 (-106.7 / -65.4) | 21 / 14 -> 122 / 58 |
+| the loser count and `!no` together | 54 | -55.0 (-35.0 / -20.0) | 17 / 10 -> 5 / 2 |
+
+Still too willing (a slam made half the time), and as an extra filter it
+removes winning tries. The loser count stays.
+
+**(2) Opener's try: adopted over 1M-2M, not over 1M-3M.** The same three
+rules (the try, partner's minimum sign-off, the pass of it) reached by
+`1M (P) 2M (P)`. Targeted set: 2,000 Pavlicek deals (dealer North, IMPs,
+no restriction on East-West: North 15-21 HCP with five of a major, South
+6-12 with three) kept where the base bids 1M-2M or 1M-3M with North 15+.
+
+| arm | changed | verdict (halves) |
+|---|---|---|
+| after 1M-2M and 1M-3M | 121 | -66.4 (-95.4 / +28.9) |
+| of which 1M-2M | 45 | +71.9 |
+| of which 1M-3M | 76 | -138.3 |
+| **adopted: after 1M-2M only** | 45 | **+71.9 (+20.0 / +52.0)** |
+
+Adopted: +1.60 IMPs a changed board, +0.036 a board of the 2,000; slams
+on the changed boards 5 bid, 2 made -> 16 bid, 11 made (whole set
+199 / 129 -> 210 / 138). Over the limit raise (11-12 support points) the
+try lost mostly as 1H-3H-3S (31 boards, -82): not diagnosed; a question
+for later.
+
+## Opener's slam move after the limit raise 1M-3M: survey (2026-12-14)
+
+**Ruling (Rick, 2026-12-14): keep today's rules (B0). The non-serious 3NT
+after a limit raise is dropped.** None of A1-A4 below is adopted.
+
+Rick's guidance, tested: after 1M-3M (responder about 10-12 support
+points, about eight losers) opener considers slam only with about 21+
+total points, or four losers or fewer with good controls, and drives with
+three losers or fewer; responder, the limited hand, never asks for
+keycards.
+
+Today opener's four-loser control bid already needs the count on
+responder's maximum (19 declarer points, about Rick's 21 total) and four
+losers or fewer, so it never fires well below the guideline (boundary
+hands, `rbb call`).
+
+**Measurement.** Pool S-LR: 40,000 Pavlicek deals chosen on shape only
+(North five of a major, South three of it), dealer North, IMPs, no HCP or
+East-West selection; the 2,000 where B0 (744d954) bids 1M-3M as a limit
+raise (2,115 reached it). One binary (rbb main and #186), arms by
+`--rules-at`, `errors_diff.py` (actor's contract errors, p default). The
+non-serious 3NT arms run with `--set bidding_conventions/serious_3nt=true`
+(B0 with it changes nothing).
+
+| arm | adds | changed | verdict (halves) | per changed board | per board of 2,000 | slams on changed boards, bid / made |
+|---|---|---|---|---|---|---|
+| A1 | opener moves on `strength(points, points, top) >= slam` (22+ points opposite the raise's likely top of 11) or 4 losers controlling every side suit; 3 losers drive; the limited hand never asks | 49 | -3.7 (-13.9 / +10.2) | -0.08 | -0.002 | 28 / 16 -> 6 / 3 |
+| A2 | A1 and a non-serious 3NT on `>= slam_invite` (20-21); responder cues with `maximum(suit_points)`, else 4M | 87 | -17.8 (-8.0 / -9.8) | -0.20 | -0.009 | 28 / 16 -> 19 / 9 |
+| A3 | A2 and responder cooperates over a control bid only with `maximum(suit_points)` | 90 | -19.7 (-17.0 / -2.8) | -0.22 | -0.010 | 31 / 18 -> 15 / 7 |
+| A4 | A3 and combined values before the all-covered keycard ask | 90 | -19.7 (same) | -0.22 | -0.010 | 31 / 18 -> 15 / 7 |
+
+B0 bids 88 slams on the 2,000 and makes 70 (80%): it is already
+selective. Findings:
+- `maximum(tp(x))` (rbb #183) is true for nearly every limit raise, so a
+  first A2 with it had responder cue over 3NT almost always: -69.
+  `maximum(suit_points)` cooperates at about 11-12.
+- A "limited hand" written as "partner opened and my support points span
+  four or less" also stopped unlimited responders (Stayman, relays):
+  -95 on the `--limit 50` tripwire. Captaincy is being built into the
+  engine as auction state instead (Rick, 2026-12-14).
+- Non-serious 3NT does not reach 1M-3M today: it is on the card field
+  `bidding_conventions/serious_3nt` (off on 21GF-DEFAULT) and needs
+  `we.forcing = game` with partner's last call three of the trump suit.
+  Dropped after a limit raise by the ruling above.
+
+The arms are kept on local branches only (`survey-c`, `survey-f`,
+`survey-e`, `survey-d` in the measuring worktree); runs in
+`bcc-worktrees/rst-runs/json5`.
+
+## The one-level route: the four-level try with a major fit (2026-12-14)
+
+Weak jump shifts on the 2/1 card left the strong responder with no slam try between 3M (the invitation) and 4M after opener has limited his hand: his three-card answer to new minor forcing (1x-1M-1NT-2y-2M), his six-card rebid (1M-1y-2M), his jump rebid (1M-1y-3M). The one-level classification (slam-entry.notes.md) put 181 IMPs on major fits where responder bid game with no try. The three-level new suits are natural there (new minor forcing's 3H is six hearts, the clash #311 hit), so the try is a control bid at the four level (4C, 4D, and 4H under spades), setting the major, gated by the slam layer (`we.worth_try` or above) without the values to ask (`fit_slam_values`). Opener signs off with a `minimum` and cooperates otherwise; responder passes the sign-off. Unlike over the wide single raise (above: the layer's try lost there three times), opener's range here is narrow.
+
+Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN **+28.0 on 20 changed boards (+1.40 a board; halves +22.0 / +6.0, agree)**, S-SOLU 0.0 on 3, S-OL12 +23.0 on 15 (+1.53; halves +23.0 / +0.0, differ), tripwire `compare --limit 50` 0.0 on 3. bid test 4861/4861 (responses.test's 16-count after the three-card answer now tries with 4D instead of 4H).
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game
@@ -349,3 +515,13 @@ unmapped in convention-card's bbsa map; a card sets it in its JSON.
 - **Where we differ:** BBA control-bids on far more hands, continues the
   ladder with a minimum, and sometimes bids on over game in the agreed
   suit ("Accepted differences from BBA").
+- **The slam try after 1x-1M-2M/3M (2026-12-14):** standard practice
+  (a control bid below game as a slam try over a limit raise, partner
+  signing off with a minimum), not yet cited to a book; Rick's rulings
+  of 2026-12-12 (captaincy, the slam primitive) as the basis; the
+  targeted measurement above.
+- **Opener's try after 1M-2M (2026-12-14):** Rick's ruling of that day
+  (follow-up 2 to #288) and the targeted measurement above; standard
+  practice, not yet cited.
+- **The 1M-3M survey (2026-12-14):** Rick's guidance and ruling of that
+  day; the S-LR measurement above.

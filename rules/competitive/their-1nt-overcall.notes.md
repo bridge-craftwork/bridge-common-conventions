@@ -139,6 +139,103 @@ chose them".
 
 Over their 1NT overcall of our major, three of the other major is preemptive (seven cards, 5-9), as the minors were. GIB: 7+, 8- HCP. Source: docs/reviews/2026-11-27-call-grid.md in rusty-bidding-bot, branch undefined-calls (the "basic" holes that GIB and a named Brill rule set both define), GIB's tree from the gibrest archive, and Brill's /explain answers cached there.
 
+## After our penalty double: the runout (2026-12-14, rr-2026-12 board 4)
+
+Thorvald's board 4 ("wait, then double"): `1C 1NT X 2H`, West with
+KQJ6 of hearts had no double at all, and East then pulled to 3C by
+responder-rebids. Now:
+
+- **Opener doubles the runout with four trumps** (`after 1x (1N) X (2z)`),
+  for penalty: both of us own the balance (their 1NT is 15-18, partner
+  has 10+, we have an opening hand).
+- **The doubler reopens with four trumps** once opener passed the runout
+  and it comes back (`after 1x (1N) X (2z) P (P)`).
+- **No pass by the doubler, no forcing pass.** A first version also had
+  the doubler pass instead of pulling to three of his suit ("nothing to
+  say"). On the targeted deals it lost clearly (the pull to 3C, 3D,
+  with a doubleton in their suit beat the pass: doubling errors -389
+  over 388 boards, side IMPs and distance from par worse too), so the
+  pull stays as it was and is left to responder-rebids. A forcing pass
+  would need answers both ways; nothing here supports it. Open question
+  for Rick.
+- **Only of a runout that reads as natural** (Rick, 2026-12-14). The rule
+  carries `!rho.last_artificial` / `!lho.last_artificial`: a transfer that
+  was announced or alerted is not doubled. An unannounced, unalerted runout
+  is natural, since a transfer would have been alerted; the engine reads
+  it so when it is told the announcements (rusty-bidding-bot PR
+  `natural-runout`: `Meanings::supplied`, `is_runout` in
+  `engine/heard.rs`; texts given with a blank for the call). Without that
+  engine change, or with no `meanings` at all, our own card's reading
+  stands and an unannounced 2H over the double reads as our transfer
+  to spades. Board 4 with `--meanings '["...", "", "...", ""]'`: X.
+
+Threshold study (Rick 2026-12-05: thresholds from DD studies, not by
+eye). `rbb select --rotate` on the 10.5M index: West 11-17 HCP with 3+
+clubs, East 10+, North 15-18 balanced, South up to 7 HCP with five or
+six hearts and at most five spades; 5,788 boards. Hearts in the
+opener's hand against `tricks(south, hearts) <= 7` (2H down at DD):
+
+| opener's hearts | boards | down 1+ | even / odd half | down 2+ |
+|---|---|---|---|---|
+| 0 | 218 | 62% | .63 / .61 | 35% |
+| 1 | 1,166 | 56% | .55 / .56 | 27% |
+| 2 | 2,023 | 51% | .50 / .53 | 23% |
+| 3 | 1,615 | 62% | .65 / .59 | 28% |
+| 4 | 660 | 85% | .83 / .87 | 53% |
+| 5 | 102 | 96% | .96 / .96 | 81% |
+
+With four trumps the contract goes down 85% of the time (halves agree);
+with three it is 62%. The honours in the suit move it less than the
+length does (with four or more hearts, 71% down holding no heart
+honour and 81-96% holding some; with three hearts, 56-73%, rising with
+the honours), so the threshold is length: four trumps. Commands:
+`rbb select --rotate --where '<W>' --rate 'tricks(south, hearts) <= 7'
+--by 'hearts(west)'` with W as above (and `--by 'hcp(west, hearts)'` with
+`hearts(west)>=4` or `==3`).
+
+Measured, 2,000 deals from the 10.5M index (`rbb select`, West 11-17
+with 4+ clubs, East 10+, North 15-18 balanced, South up to 7 HCP with a
+five-card major or diamond suit; dealer West, GIB card both sides),
+`--rules-at` base against the branch, `probes/tools/errors_diff.py --judge
+doubling` (the side that made the first differing call, p default). The
+base is the pack with the setting below and without the doubles, so the
+runner's card is the only difference between pools:
+
+| runner | boards changed | VERDICT: doubling errors | halves |
+|---|---|---|---|
+| plays natural runouts (`nt_overcalls.direct.runout_after_double=natural`) | 85 | +201 IMPs (+2.36 a changed board, +0.10 a population board) | +74 / +127, agree |
+| plays transfers (the default), announced as such | 0 | +0 | n/a |
+
+The transfer pool has no change by construction: the engine reads its
+own opponents with their card, a transfer is artificial there, and the
+rule does not double it. An earlier version without the guard doubled the
+transfers and read -99 on 159 boards (halves -30 / -69). A version in
+which the doubler passed instead of pulling lost -389 on 388 boards. The
+numbers of the first measurement (natural +94 on 137 boards) used the
+runner without Jacoby at all.
+
+## Our own runout after our 1NT overcall is doubled (Rick, 2026-12-14)
+
+A card setting, `nt_overcalls.direct.runout_after_double`, `transfers` or
+`natural` (settings/nt_overcalls.toml). `transfers` is the old behaviour:
+the systems stay on over the double, with Jacoby. `natural` makes the
+two-level major bids to play (one-nt.bid's natural signoffs, 5+ cards
+and no game interest) and drops the transfers over the double only; the
+rest of the systems-on structure is as before. It covers our 1NT
+*overcall*; `partner.opened` keeps the 1NT opening, which has
+`jacoby_transfers:vs_double`.
+
+The default is `transfers`. Rick's rule was natural if no worse. A/B on
+the same 2,000 deals, the same rules, only the runner's card changed,
+`errors_diff.py` on the runner's contract errors (p default): natural
+is worse by -637 IMPs over 622 changed boards (-1.02 a changed board;
+halves -297 / -340, agree; -1,148 at p = 1), and the first differing calls
+are `1C 1N X: 2D -> 2H` (244) and `1D 1N X: 2D -> 2H` (60). The transfer puts the
+overcaller, the strong hand, in the declarer's seat and hides it from the
+lead, which the contract errors reward. Notes also for the doubling
+errors: the runner's -81 and the opponents' -850 (more of their own
+doubles missed).
+
 ## Sources
 
 - **The approach:** penalty double with 10+ once they overcall 1NT over
@@ -156,3 +253,10 @@ Over their 1NT overcall of our major, three of the other major is preemptive (se
   floor it actually bids; no preemptive jump raise ("Accepted differences
   from BBA").
 - GIB's bidding tree (BBO's `gibrest` service, archived in rusty-bidding-bot `.rbb-cache/gib-tree/xml/`), compared on agreed paths (`probes/tools/gib_tree.py agreed`, 21GF-GIB, the top 5,000 positions of 100,000 random deals), and Rick 2026-11-25 (BIDDING-MODEL 4.3: settle the lower levels by the GIB comparison, not IMPs): the points tops on the passes in "Tops on the passes" above.
+- The double of the runout (2026-12-14): standard practice (a penalty
+  double of the opponents' runout with trump length, partner's penalty
+  double of 1NT making it ours), not yet cited to a book or article;
+  Thorvald's board 4 and the report's theme D (rusty-bidding-bot
+  `.rbb-cache/rr-2026-12/report.md` section 6 item 5); the four-trump
+  threshold from the DD study above (rbb select, 10.5M index, even and
+  odd halves).

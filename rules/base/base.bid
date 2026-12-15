@@ -232,8 +232,16 @@ when answered quant_major(M), partner.unread, partner.last >= 5C, partner.last <
 # naturally (its own length plus partner's shown length) at the cheapest
 # level, never in a suit they have bid naturally. A fallback below every
 # real rule.
+#
+# Not when partner's artificial bid asked me something (Stayman, Jacoby
+# 2NT, a splinter or control bid, a keycard ask): my call is an answer,
+# and the convention that asked gives every answer its meaning (Rick,
+# 2026-12-14: a convention's follow-ups outrank the generic rules in its
+# auctions). The runout leaked in as "2S, our best known fit" after
+# 1NT P 2C P and "3S" after 1H P 2NT P; the catch-all passes still may
+# not pass the ask out (`passes_out_artificial` is unchanged).
 define passes_out_artificial = artificial_contract, rho.last=P, !asked transfer(H), !asked transfer(S), !asked transfer(D), !asked transfer(C)
-when passes_out_artificial
+when passes_out_artificial, !asked
   cheapest(S) "runout, our best known fit"
       prefer we.fit(S).min
       when  !lho.named(S), !rho.named(S)
@@ -264,14 +272,14 @@ when we.forcing = game, !game_reached
   # where the doubler's three spades met five and nobody bid 4S): game in
   # the known eight-card fit, a major first, above the 3NT fallback.
   4S        "Game in the spade fit"     shows S + partner.S.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.S.max + partner.S.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -38
   4H        "Game in the heart fit"     shows H + partner.H.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.H.max + partner.H.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -38
   5D        "Game in the diamond fit"   shows D + partner.D.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.D.max + partner.D.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -41
   5C        "Game in the club fit"      shows C + partner.C.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.C.max + partner.C.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -41

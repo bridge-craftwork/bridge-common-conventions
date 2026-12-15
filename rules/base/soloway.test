@@ -25,3 +25,44 @@ N AKQ8.J9876.A.K53      | 1C P                     | 1H     | 17, a weak five-ca
 card    Brill
 dealer  N
 S AKJ93.5.A72.KQJ4      | 1C P 2S P 2N P | 3H | the fit type with a singleton heart: splinter
+
+# Soloway follow-ups (audit of 2026-12-14; soloway.notes.md "Follow-ups").
+# Generic 2/1 rebids no longer read a strong jump shift; the types' own
+# rules make and read every call after it.
+card    21GF-DEFAULT tuning=gib
+dealer  S
+# opener, minor suit: 3NT "18-21 with six" is not a rebid after a jump shift
+S A2.K4.AQJ854.KQ3      | 1D P 2H P                | 3D     | six diamonds: rebid the suit, not rebids.bid's 3NT (item 8)
+S A2.K4.AQJ854.KQ3      | 1D P 2S P                | 3D     | the same over 2S
+# opener, major: 3H is six or more, five cards say 2NT, 3NT is nothing
+S K3.AQ854.Q54.J32      | 1H P 2S P                | 2NT    | five hearts, no support: 2NT (GIB), not a rebid read as six
+S K3.AQ8543.Q54.J3      | 1H P 2S P                | 3H     | six hearts
+S Q2.AQJ54.KQ5.AJ3      | 1H P 2S P                | 2NT    | 19 balanced: no 3NT 18-19 of the generic block (item 1)
+# responder over those: the types' meanings
+N AKJ95.54.KQ4.AJ2      | 1H P 2S P 2N P          | 3NT    | balanced type: not the keycard ask in spades (item 1)
+N AKQ952.A5.K4.Q32      | 1H P 2S P 2N P          | 3S     | one-suiter rebids the suit
+N AKQ952.A5.K4.Q32      | 1H P 2S P 3H P          | 3S     | opener's 3H is six hearts, not a fit: the suit, not keycard in hearts (item 1)
+# the balanced type's 3NT is 18-19, the unbid suits stopped, inviting slam (item 2)
+N KQ5.AKJ95.J4.A32      | 1D P 2H P 2N P          | 3NT    | balanced 18, spades and clubs stopped
+N KQ5.AKJ95.J4.A32      | 1D P 2H P 3D P          | 3NT    | the same over opener's 3D
+S KJ3.Q5.AQ54.K432      | 1D P 2H P 2N P 3N P     | 4NT    | 15 opposite 18-19: 33-34, quantitative, not a pass
+S KJ3.Q5.AQ54.J432      | 1D P 2H P 2N P 3N P     | Pass   | 12 opposite 18-19: 30-31, game only
+# after opener shows a side suit (item 3)
+N A5.AKJ952.K4.Q32      | 1D P 2H P 2S P          | 3H     | one-suiter rebids the suit
+N KQ5.AKJ95.J4.A32      | 1D P 2H P 2S P          | 3NT    | balanced type: 3NT, read as 18-19
+# type (a) with a side four-card suit: item 4 measured and reverted (soloway.notes.md)
+N A5.AKJ952.K4.Q32      | 1D P                    | 2H     | six hearts, nothing on the side: the one-suiter
+N AKJ5.AKQ952.42.3      | 1D P                    | 2H     | 6-4 jumps (GIB type 1 and Walker would bid 1H: measured -113 unbiased, reverted pending Rick)
+N AK952.AKQJ52.4.3      | 1D P                    | 2H     | 6-5 jumps (as above)
+# a solid suit and a minimum jumps to game (item 5)
+N A5.AKQJ52.K42.32      | 1D P 2H P 2N P          | 4H     | solid hearts, 17: game over 2NT
+N A5.AKQJ52.K42.32      | 1D P 2H P 3D P          | 4H     | the same over 3D
+N A5.AKQJ52.AK4.32      | 1D P 2H P 2N P          | 3H     | solid but 21: not a minimum, 3H keeps slam open
+# the fit type's splinter after a major opening (item 6)
+N AKJ95.Q543.A.K32      | 1H P 2S P 2N P          | 3D     | four hearts, a diamond singleton: splinter (GIB)
+S 432.AQ854.874.K2      | 1H P 2S P 2N P 3D P     | 3H     | nothing in the splinter suit: opener agrees the major, no 3NT
+# No pass after the jump and 2NT: the game force holds (the generic "minimum, no game" is off strong jumps)
+N 8542.K532.J42.76      | 1H P 2S P 2N P          | 3H     | never Pass: three hearts, the fit type's agreement
+N 8542.K532.J42.76      | 1D P 2H P 2N P          | 3NT    | never Pass: game
+N 8542.K532.J42.76      | 1C P 2D P 2N P          | 3NT    | never Pass: game
+N 8542.K532.J42.76      | 1D P 2S P 2N P          | 3NT    | never Pass: game

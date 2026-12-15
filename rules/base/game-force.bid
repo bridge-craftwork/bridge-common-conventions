@@ -45,14 +45,18 @@ force game after 1M (P) 1N (P) 2N (P) when !call = P, !(club_stop, call = 3C)
 # 2026-11-27: a "never pass an unknown call" rule could run to 7NT).
 when we.gf, !game_reached, !they.bid
   4S  "Game in the spade fit"              shows we.fit(S).min >= 8
+      when  shown.S.max + partner.S.min >= 8
       priority -70
   4H  "Game in the heart fit"              shows we.fit(H).min >= 8, we.fit(S).min <= 7
+      when  shown.H.max + partner.H.min >= 8
       priority -70
   3N  "Game in notrump"                    shows we.fit(S).min <= 7, we.fit(H).min <= 7
       priority -71
   5C  "Game in the club fit"               shows we.fit(C).min >= 8, we.fit(S).min <= 7, we.fit(H).min <= 7
+      when  shown.C.max + partner.C.min >= 8
       priority -71
   5D  "Game in the diamond fit"            shows we.fit(D).min >= 8, we.fit(S).min <= 7, we.fit(H).min <= 7
+      when  shown.D.max + partner.D.min >= 8
       priority -71
   4S  "game, five or more spades"          shows S>=5
       priority -72
