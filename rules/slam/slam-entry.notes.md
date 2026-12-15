@@ -889,6 +889,17 @@ Two follow-ups to the one-level classification above, both about who decides:
 
 Measured against #312 (958c32d), the actor's contract errors, p default: S-SOLN +7.0 on 5 boards (halves +4.0 / +3.0), S-SOLU **+135.0 on 22 (+55.0 / +80.0)**, S-OL12 **+92.0 on 16 (+42.0 / +50.0)**, tripwire `compare --limit 50` +56.9 on 16 (+21.0 / +35.9); all halves agree. bid test 4855/4855 before the three new cases.
 
+## Minor fit: the hand that sees it asks (2026-12-14)
+
+The largest group of the one-level loss: minor-suit slams the strong jump shift reached and we did not (about 390 IMPs gross; 3NT or five of the minor). At responder's last decision on 83 of them the slam layer said "yes" 65 times (+265) and "no" twice (-26). Putting the verdict into the 4m agreement's `shows` (trial V3) was neutral: opener read the agreement as weaker and signed off. Now responder, who sees the fit, asks himself (rkcb-1430.bid, "Keycard ask in ♦/♣, the fit I see", `minor_layer` in slam-entry.bid), priority 1 above the game calls:
+
+- the public part is the fallback minor asks' (`kc_open`, no major fit shown), so partner reads the ask the same way; the verdict is a private `when`;
+- responder only, on the one-level route after opener's rebid (not after a 2/1: there it turned 6NT into 6m, -41 on S-SOLU; not opposite a notrump opener, a weak two or a preempt), no major fit I can see, `kc_safe`; no blind six;
+- the agreed-minor ask in a game force (4m agreed, then 5m stood) also takes the verdict, for responder;
+- not after our notrump (4NT is quantitative there: the 1NT rebid stays with #312's notrump rules); covers the jump rebid (1D-1H-3D) and responder's own minor raised.
+
+Against #313 (4db2831), the actor's contract errors, p default: S-SOLN **+19.0 on 7 (halves +6.0 / +13.0)**, S-SOLU **+69.0 on 24 (+22.0 / +47.0)**, both halves agree; S-OL12 -14.1 on 13 (-32.1 / +18.0, differ; six boards where 3NT over opener's 3D became a failing ask, -43); tripwire +4.0 on 11 (-6.0 / +10.0, differ). bid test 4861/4861.
+
 ### Design note: a notrump slam primitive (not built; 2026-12-14)
 
 The responder's notrump block keeps three numbers: 33 HCP (`slam_sure_nt`, `slam_possible_nt`), 28 for a safe 4NT (`four_nt_safe`), and `partner.hcp.min <= 19` to leave out a 2C opener. Rick's rule (no named numbers; judgment in primitives) asks for a notrump twin of `we.slam` / `we.worth_*`:
