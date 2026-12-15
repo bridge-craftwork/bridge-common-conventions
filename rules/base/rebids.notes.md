@@ -2125,6 +2125,18 @@ that forces one round keeps the old pair. GIB's tree: 4♥ "balanced
 minimum, no minor control", 12-15 total; 3♥ 12-22. responder-rebids.notes.md
 has the whole design and the measurements.
 
+## The primitive for the 1S-2H cut (Rick 2026-12-14)
+
+`minimum(tp(H))` (rusty-bidding-bot #183: support points in the bottom
+40%, rounded up, of the likely total-points range shown) replaces the
+tuning value 16: a 1S opener (likely 12-19) is a minimum at 15 or less,
+the old cut. Measured with the #183 binary against bottom-review
+4b0c704 on the 2,000 fast-arrival deals and the tripwire: no board
+changes (the migration is call for call). The first version, the bottom
+third (14 or less), lost -65.1 (halves -37.0 / -28.1, agree): the
+15-support-point openers tried with 3H and responder drove on over the
+narrower 4H. Rounding the third up gave the same 14 and the same loss.
+
 ## The three-card raise before a least lie; least lies accepted by design (Rick, 2026-12-14)
 
 Thorvald's round robin 2026-12, board 4: W's 2C on J98.KQJ6.J7.KJ98 after
