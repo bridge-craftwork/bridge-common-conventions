@@ -234,6 +234,13 @@ per board, halves -14.1 / +3.0, differ). Left on the main engine: S-SOLU
 -27 and S-SOLN -36 from #307 (15-16 hands keycarding or jumping to 4S
 where the slow 3S found the right level), small and mixed.
 
+
+## After 1H-1S-1NT (2026-12-14)
+
+The one-level slam classification (slam-entry.notes.md) put 104 IMPs on major fits that ended in 3NT; most were 1H-1S-1NT-3NT with five spades and slam values (S-SOLU 869, 535, 1307; S-SOLN 352): the module only played after minor openings, so opener's three spades were never found. 2C now asks after 1H-1S-1NT as well (five or more spades, invitational or better; Todd, "New Minor Forcing Fundamentals", Adventures in Bridge #227: NMF after a one-level opening and a 1NT rebid), and the weak natural 2C (four clubs, five spades) gives way when the card plays NMF; a weak 5-5 passes 1NT. After the answer the module's keycard ask and game calls take over. No fast-arrival top was added to responder's 3NT: the ask outranks it for these hands.
+
+Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN +10.0 on 7 (halves +11.0 / -1.0, differ), S-SOLU +11.0 on 10 (-8.0 / +19.0, differ), S-OL12 0.0 on 1, tripwire `compare --limit 50` **+51.0 on 15 (+23.0 / +28.0, agree)**. bid test passes with three new cases.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
