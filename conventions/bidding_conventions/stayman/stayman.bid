@@ -213,15 +213,22 @@ when answered majors
   6N  "slam, 17 or more, no fit found"           shows points>=32-partner.hcp.min
       when  stay_values is total_points
       priority -1
-  # A 4-4-4-1 with no fit has no natural call either (no five-card suit to
-  # show): it invites here too, rather than pass a forcing Stayman answer
-  # with slam values (NT_Splinter 6: 1NT-2C-2D, KJT6.3.AK52.KJT8; the
-  # generic quantitative 4NT asks for balanced since pack #290).
-  4N  "Quantitative, no fit found"               shows balanced | shape 4441, strength=slam_invite, points<=31-partner.hcp.min
+  4N  "Quantitative, no fit found"               shows balanced, strength=slam_invite, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       when  stay_values is total_points
       sets  ask=quant
       priority -1
+  # A 4-4-4-1 with slam values and no fit has no natural call (no
+  # five-card suit to show), and the generic quantitative 4NT asks for
+  # balanced since pack #290: it passed the answer by no rule
+  # (NT_Splinter 6: 1NT-2C-2D, KJT6.3.AK52.KJT8). Only as a last resort,
+  # below the runout (-60), so Smolen, the fit games and the runout keep
+  # their hands (release check, 2026-12-15).
+  4N  "Quantitative, no fit found"               shows shape 4441, strength=slam_invite, points<=31-partner.hcp.min
+      when  quant_4nt
+      when  stay_values is total_points
+      sets  ask=quant
+      priority -61
   3N  "game, {game} total points, no fit found"   shows strength=game         sets ask=choice
       when  stay_values is total_points
       priority -1                                 # a known major fit first
@@ -286,11 +293,16 @@ when answered majors
   6N  "slam, 17 or more, no fit found"  shows points>=32-partner.hcp.min
       when  stay_values is fitted_counts                          # as over 1NT: 17 bids the slam
       priority -1
-  4N  "Quantitative, no fit found"      shows balanced | shape 4441, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min
+  4N  "Quantitative, no fit found"      shows balanced, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       when  stay_values is fitted_counts
       sets  ask=quant
       priority -1
+  4N  "Quantitative, no fit found"      shows shape 4441, strength=slam_invite, strength(hcp, hcp, top)>=slam, points<=31-partner.hcp.min
+      when  quant_4nt   # the 4-4-4-1 as above: a last resort
+      when  stay_values is fitted_counts
+      sets  ask=quant
+      priority -61
   3N  "game, {game} total points, no major fit"  shows strength=game         sets ask=choice
       when  partner.H<=3, partner.S<=3, partner.hcp.min<=14 | partner.hcp.max>=18
       when  stay_values is fitted_counts

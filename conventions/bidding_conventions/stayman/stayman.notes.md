@@ -761,8 +761,12 @@ Stayman shares the 1NT invitation's floor and answer (one-nt.notes.md,
 the natural 3m tries need five cards, and the generic quantitative 4NT
 (slam-entry) that bid it in v0.25.0 also asks for `balanced` since pack
 #290 (no six-card suit after 1D-1H-1NT-2C-2D-4NT). A 4-4-4-1 has no
-other call, so both of the "Quantitative, no fit found" rules now take
-`balanced | shape 4441`. Partner reads 4NT that way too. Standard
+other call, so each "Quantitative, no fit found" rule has a 4-4-4-1
+twin at priority -61, a last resort below the runout. A first try
+widened the rules themselves to `balanced | shape 4441` at -1; the
+tripwire showed that taking 4-4-4-1 hands from Smolen and the fit games
+after Precision's 1C-1H-2NT-3C-3D (8 boards) and from the runout after
+1NT-2C-(X)-P-P (1 board), so the twin stays below every other call. Standard
 practice (no fit, a singleton in partner's denied major, invite in
 notrump); not yet cited.
 
