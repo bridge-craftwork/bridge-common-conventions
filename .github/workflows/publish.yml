@@ -134,8 +134,8 @@ jobs:
       - name: Convention follow-ups over generic rules
         if: github.event_name == 'pull_request'
         run: |
-          if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '\.bid$'; then
-            echo "no rule file changed"
+          if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '\.bid$|^measurements/conv-priority-baseline\.json$|^\.github/'; then
+            echo "no rule file, baseline or workflow changed"
             exit 0
           fi
           if [ ! -f _engine/bin/conv_priority_sweep.py ] || ! _engine/bin/rbb bid rules --help 2>/dev/null | grep -q -- '--batch'; then
