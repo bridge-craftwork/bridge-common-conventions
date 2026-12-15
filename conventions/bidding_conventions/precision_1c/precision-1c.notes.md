@@ -416,6 +416,27 @@ A 15 may upgrade to 1C or be a 1NT, and 5332 hands with 14 are 1NT, so the
 major scripts leave them out. Third-seat lighter openings (p. 131) are not
 dealt here.
 
+## Responder after opener's game-forcing jumps over 1C-1D (2026-12-15)
+
+`precision-1c-after-1d.bid`, end of file; `.test` (12 cases, own hands). Before,
+no Precision rule answered 1C-1D-2H/2S/3C/3D, so base's game fallbacks chose
+(4M, 3NT, 5m; the convention-over-generic sweep of #321). Neill p. 15 says the
+2M jump goes on "as over a standard 2C-2D-2M"; pp. 16-17 make the 3m jump the
+game-forcing form of the minor rebid. Responder's calls are ours, in that
+standard style: 3M three trumps with some values (4+ HCP or an ace), 4M three
+trumps and nothing (fast arrival), a five-card suit of one's own, 2NT the
+waiting bid with no fit; over 3m, 4m with three, a five-card major, else 3NT.
+Under Kokish the 2H block stays off (2H is the relay). Not written: the
+"cheaper minor second negative" (Neill: optional).
+
+Measurement (rbb v0.27.0 676ba05, compare SCS*, Mathe, Weak_NT_* with
+`--par-all`, bottom-review via `--rules-at` vs this): 104 boards changed,
+errors_diff VERDICT **+72.2 IMPs** (+0.69 a changed board; halves +19 / +53,
+agree), p = 1 +47, distance from par +60. Calls agreeing with BBA unchanged
+(77.3%); "no rule in a live auction" unchanged (473): no new reading gaps at
+BBA's positions. Losses: 3M -> 4M with two weak raises (10 and 14 boards,
+-24 each) and 3H -> 4C (12, -21); gains over 3D and the 2NT wait.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
