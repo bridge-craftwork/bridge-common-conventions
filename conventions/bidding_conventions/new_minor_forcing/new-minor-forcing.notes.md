@@ -201,6 +201,46 @@ raise of the natural 3C +24 (17), 5 boards +5 after opener's 3NT. The
 invitational 2M changed no board of the set. Losses remain where the
 slam reached is not par (6C on 3NT+2 deals, 13 IMPs each).
 
+## After #307: keycard with the fit, and the engine (2026-12-14)
+
+#307 made 3M after opener's support NMF's invitation and removed the
+slam-interest fit 3M. On S-SOLU (1,333 deals, responder 17-24, Soloway on)
+4b6ec07 -> f4e3ac4 was -162.0 on 53 boards with the release engine (rbb
+0.25.0, rule language 5), but -27.0 on 53 (halves agree) with rbb main
+46d5824; S-SOLN -36.0 on 28. Nearly all of it is the slam-interest fit
+hands now bidding 4M (3S -> 4S, 30 boards, -135 on the release engine):
+the release engine never asks keycards after 1m-1S-1NT-NMF-2S (it bids
+4S with 18-21 HCP), the main engine does (rkcb-1430's ask on the public
+fit). Not fit.bid leaving the auction.
+
+- **Keycard written in NMF**: after opener's support answer, 4NT asks
+  keycards in the major with a known eight-card fit and slam values,
+  hearts and spades. It covers the fit only responder sees (4-4 hearts
+  after 1S-...-2H; S-SOLU board 111, AK974.QJ82.AK.J8, 6H cold), which
+  rkcb-1430 does not, and makes the release engine ask after 2S.
+  new-minor-forcing.test's "18 with the spade fit: keycard" now passes on
+  both engines (it failed on 0.25.0).
+- **Tried: a control bid as the slow slam call with the fit** (the
+  cheapest control at the three level and up sets the major): S-NMFX
+  -164.0 on 370 boards (halves agree), S-SOLU -11, S-SOLN -29 on the main
+  engine; the 3H control under spades collided with NMF's own 3H (six
+  hearts) and ended in 5H. Not adopted.
+
+Measured (base 88bbc25 against this change, errors, actor, p default):
+main engine S-SOLU +13.0 on 1 board, S-SOLN, S-NMFX, S-FSFX no change;
+release engine S-SOLU +148.0 on 29 boards (+5.10 per changed board, +0.111
+per board, halves +67.0 / +81.0, agree), S-SOLN -11.1 on 6 (-1.84, -0.017
+per board, halves -14.1 / +3.0, differ). Left on the main engine: S-SOLU
+-27 and S-SOLN -36 from #307 (15-16 hands keycarding or jumping to 4S
+where the slow 3S found the right level), small and mixed.
+
+
+## After 1H-1S-1NT (2026-12-14)
+
+The one-level slam classification (slam-entry.notes.md) put 104 IMPs on major fits that ended in 3NT; most were 1H-1S-1NT-3NT with five spades and slam values (S-SOLU 869, 535, 1307; S-SOLN 352): the module only played after minor openings, so opener's three spades were never found. 2C now asks after 1H-1S-1NT as well (five or more spades, invitational or better; Todd, "New Minor Forcing Fundamentals", Adventures in Bridge #227: NMF after a one-level opening and a 1NT rebid), and the weak natural 2C (four clubs, five spades) gives way when the card plays NMF; a weak 5-5 passes 1NT. After the answer the module's keycard ask and game calls take over. No fast-arrival top was added to responder's 3NT: the ask outranks it for these hands.
+
+Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN +10.0 on 7 (halves +11.0 / -1.0, differ), S-SOLU +11.0 on 10 (-8.0 / +19.0, differ), S-OL12 0.0 on 1, tripwire `compare --limit 50` **+51.0 on 15 (+23.0 / +28.0, agree)**. bid test passes with three new cases.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard

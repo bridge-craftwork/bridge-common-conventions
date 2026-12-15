@@ -58,6 +58,14 @@ module rebids "Opener's rebid"
   param  t_band_17_hcp_min = tuning.rebids.opener.rebid.band_17.hcp_min   # 17
   param  t_band_18_hcp_min = tuning.rebids.opener.rebid.band_18.hcp_min   # 18
   param  t_band_hcp_max = tuning.rebids.opener.rebid.band.hcp_max   # 19
+  # The minimum rebids (1NT 12-14 and the like) take the card's opening
+  # floor, `min_open` total points (general.min_hcp_open), not a floor of
+  # their own (Rick, 2026-12-14: each card reads its own range; an 11-count
+  # 5-3-3-2 opens and its 1NT rebid was announced 12-14).
+  # The contested 1NT rebids (after they overcall or double) keep the
+  # tuning floor: there the wider floor made the stopper 1NT less
+  # descriptive than a one-level suit (rebids.test, 1C 1D 1H P).
+  param  min_open = general.min_hcp_open default 12
   param  t_band_hcp_min = tuning.rebids.opener.rebid.band.hcp_min   # 12
   param  t_band_suit_points_max = tuning.rebids.opener.later.band.suit_points_max   # 15
   param  t_band_suit_points_min = tuning.rebids.opener.second_call.band.suit_points_min   # 14
@@ -119,7 +127,11 @@ define tw(x) = twalsh, x is C
 # with a strong notrump (the 12-14 rebid). Partner reads 1NT as 0-4
 # spades by the denial of 1S, whose `when` carries this; New Minor
 # Forcing finds the 4-4 fit (new-minor-forcing.bid).
-define hides_sp = w1n_sp, walsh, !weak_nt, balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1
+# Below the old 12 floor and opposite a passed hand, the minimum 1NT
+# rebid gives way to the pass of a non-forcing response (Rick 2026-12-11);
+# the hand part keeps the reading at the opening's floor (2026-12-14).
+define nt_min_rebid = hcp>=t_band_hcp_min | maybe partner.hcp>=12
+define hides_sp = w1n_sp, walsh, !weak_nt, balanced, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1
 
 # Opener's rebid after 1M-2x in a 2/1 game force, by the card's style
 # (`major_openings.two_over_one.rebid_style`; Vic Quiros, ACBL Bridge
@@ -175,7 +187,8 @@ after 1x (P) 1y (P) when !tw(x)
       shows x>=5, suit_points<=t_cue_bid_19_suit_points_min-1
       when  x is C | x is D                 # 5-4-2-2 with 15-18: no other rebid
       priority -4
-  1N  "{t_band_hcp_min}-14 HCP, balanced"                shows balanced | shape 5-4-2-2, hcp=t_band_hcp_min..t_band_15_hcp_min-1, y<=3
+  1N  "minimum, up to 14 HCP, balanced"                shows balanced | shape 5-4-2-2, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1, y<=3
+      when  nt_min_rebid
       when  !weak_nt
   2N  "{t_band_18_hcp_min}+ HCP, balanced"                  shows balanced | shape 5-4-2-2, hcp>=t_band_18_hcp_min, y<=3
   2N  "{t_band_18_hcp_min}-{t_band_hcp_max} HCP, balanced"                shows balanced, hcp=t_band_18_hcp_min..t_band_hcp_max, y<=3
@@ -217,10 +230,12 @@ after 1C (P) 1D (P) when !tw(C)
   # Not on the Brill system (Rick, 2026-11-28: the Brill card follows
   # Brill; brill-gaps F17: 1C-P-1D-P with A65.KQJ2.Q5.9742, Brill's field
   # 1H 19 of 20; GIB's tree 1H too): a four-card major up the line.
-  1N  "{t_band_hcp_min}-14 HCP, balanced, may hold a 4-card major"   shows balanced | shape 5-4-2-2, hcp=t_band_hcp_min..t_band_15_hcp_min-1
+  1N  "minimum, up to 14 HCP, balanced, may hold a 4-card major"   shows balanced | shape 5-4-2-2, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1
+      when  nt_min_rebid
       when  c1d is walsh, walsh, !weak_nt, !no_w1n
       priority 2
-  1N  "{t_band_hcp_min}-14 HCP, balanced, no four-card major"   shows balanced | shape 5-4-2-2, hcp=t_band_hcp_min..t_band_15_hcp_min-1, H<=3, S<=3
+  1N  "minimum, up to 14 HCP, balanced, no four-card major"   shows balanced | shape 5-4-2-2, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1, H<=3, S<=3
+      when  nt_min_rebid
       when  c1d is up_the_line | !walsh | no_w1n
       when  !weak_nt
       priority 2
@@ -246,8 +261,8 @@ after 1C (P) 1D (P) when !tw(C)
   # BBA (Walsh style: responder bypasses diamonds with a weak hand and a
   # major) rebids 1NT with 12-17 and one four-card major, even 5-4 with a
   # singleton; 1H only with both majors; a jump shift from 18.
-  1N  "{t_band_hcp_min}-17 HCP, not both majors"
-      shows hcp=t_band_hcp_min..t_band_18_hcp_min-1, H<=4, S<=4, H<=3 | S<=3, C<=5, D<=4, shortest>=2 | C=5
+  1N  "up to 17 HCP, not both majors"
+      shows hcp+length_points>=min_open, hcp<=t_band_18_hcp_min-1, H<=4, S<=4, H<=3 | S<=3, C<=5, D<=4, shortest>=2 | C=5
       when  c1d is walsh_12_17, walsh       # Walsh off: up the line, as above
       priority 2
   2H  "jump shift, 4+ hearts, {t_band_18_hcp_min}+"   shows H>=4, hcp>=t_band_18_hcp_min, H>=S   sets forcing=game, ask=js(H, C, D)
@@ -282,14 +297,16 @@ after 1D (P) 1H (P)
       shows H<=3                           # four hearts: raise first (shown: GIB 3- hearts, Rick 2026-11-25)
       when  !hides_sp                      # Walsh style: balanced 12-14 rebids 1NT
       priority 2                           # four spades: 1S before 1NT
-  1N  "{t_band_hcp_min}-14 HCP, balanced"                shows balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1, H<=3
+  1N  "minimum, up to 14 HCP, balanced"                shows balanced, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1, H<=3
+      when  nt_min_rebid
       when  !nt1213, !weak_nt     # Rick: balanced rebids 1NT, not 2C
       priority 1
   1N  "balanced, above the weak notrump, up to 17 HCP"
       shows balanced, above_weak_nt, H<=3
       when  !nt1213, weak_nt
       priority 1
-  1N  "{t_band_hcp_min}-13 HCP, balanced"   shows balanced, hcp=t_band_hcp_min..t_band_14_hcp_min-1, H<=3, C=4
+  1N  "minimum, up to 13 HCP, balanced"   shows balanced, hcp+length_points>=min_open, hcp<=t_band_14_hcp_min-1, H<=3, C=4
+      when  nt_min_rebid
       when  nt1213
       priority 1                           # BBA: 1NT before 2C, but 2C with 14
   2C  "4+ clubs, up to {ns_max}"                 shows C>=4, suit_points<=ns_max, D>=C
@@ -301,14 +318,16 @@ after 1D (P) 1H (P)
 after 1D (P) 1S (P)
   2C  "4+ clubs, up to {ns_max}"                 shows C>=4, suit_points<=ns_max, D>=C
       denies S>=4
-  1N  "{t_band_hcp_min}-14 HCP, balanced"                shows balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1, S<=3
+  1N  "minimum, up to 14 HCP, balanced"                shows balanced, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1, S<=3
+      when  nt_min_rebid
       when  !nt1213, !weak_nt     # Rick: balanced rebids 1NT, not 2C
       priority 1
   1N  "balanced, above the weak notrump, up to 17 HCP"
       shows balanced, above_weak_nt, S<=3
       when  !nt1213, weak_nt
       priority 1
-  1N  "{t_band_hcp_min}-13 HCP, balanced"   shows balanced, hcp=t_band_hcp_min..t_band_14_hcp_min-1, S<=3, C=4
+  1N  "minimum, up to 13 HCP, balanced"   shows balanced, hcp+length_points>=min_open, hcp<=t_band_14_hcp_min-1, S<=3, C=4
+      when  nt_min_rebid
       when  nt1213
       priority 1                           # BBA: 1NT before 2C, but 2C with 14
   2H  "Reverse: 4+ hearts, longer diamonds, {rev}+"  shows H>=4, D>H, suit_points>=rev  sets forcing=round
@@ -609,7 +628,7 @@ after 1y (P) 2x (P) 2z (P) 2N (P) when x is not y, we.gf
   6N  "Slam in notrump"
       shows points + partner.points.min >= 33
       priority 1
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows points + partner.points.min >= 31
       sets  ask=quant
@@ -815,7 +834,8 @@ after 1D (P) 2C (P)
   3C  "raise, 4+ clubs"                    shows C>=4
   2H  "4+ hearts"                          shows H>=4
   2S  "4+ spades"                          shows S>=4
-  2N  "{t_band_hcp_min}-14 HCP, balanced"                shows balanced, hcp=t_band_hcp_min..t_band_15_hcp_min-1
+  2N  "minimum, up to 14 HCP, balanced"                shows balanced, hcp+length_points>=min_open, hcp<=t_band_15_hcp_min-1
+      when  nt_min_rebid
       when  !weak_nt
   3N  "{t_band_18_hcp_min}-{t_band_hcp_max} HCP, balanced"                shows balanced, hcp=t_band_18_hcp_min..t_band_hcp_max
       when  !weak_nt
@@ -839,7 +859,7 @@ after 1D (P) 2C (P)
       when  weak_nt
       sets  forcing=game
 after 1D (P) 2C (P) 2N (P) 3N (P) when weak_nt, shown.hcp.max >= 18
-  4N  "quantitative, {t_top_rebid_slam_hcp_min}-19, invites 6NT"   shows hcp>=t_top_rebid_slam_hcp_min
+  4N  "Quantitative 4NT: {t_top_rebid_slam_hcp_min}-19, invites 6NT"   shows hcp>=t_top_rebid_slam_hcp_min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
       priority 1

@@ -567,6 +567,8 @@ Tests: responses.test, rebids.test. Judged by `rbb adopt` (see the PR).
 
 ## Soloway jump shifts (Rick, 2026-12-13)
 
+**Superseded as the default (Rick 2026-12-14):** 21GF-DEFAULT now plays weak jump shifts (weak-jump-shifts.notes.md, "Default on the 2/1 card"); this section describes the strong jump shift the Soloway-playing and SAYC cards keep.
+
 **Ruling.** 21GF-DEFAULT plays Soloway jump shifts. The strong jump shift
 (1C-2D/2H/2S, 1D-2H/2S, 1H-2S: a two-level jump into a higher-ranking
 suit, game forcing) shows one of three hands: (a) a strong one-suiter

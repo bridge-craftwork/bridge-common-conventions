@@ -273,11 +273,135 @@ eight-card fit) is another branch's, in rkcb-1430.bid.
 Opener over the slow 3m with a notrump bid behind him now bids 3NT
 without slam values (it went to 5m): over all five sets of fourth-suit-forcing.notes.md (2026-12-14) 5D -> 3NT +174 and 5C -> 3NT -76.
 
+## The 15-16 responder on the one-level route (2026-12-14, S-SOLN)
+
+Rick, 2026-12-14 (option b): Soloway ships at floor 17; the 15-16 hands that
+used to jump respond at one level and lose (S-SOLN, 667 unbiased deals,
+responder 15-16: Soloway off -> on -156.1 on 349 changed boards, halves
+agree; S-SOLU, responder 17-24, -18.9, about free). Design how responder shows
+the strength on the one-level route; option (a), a plain 15-16 jump, is the
+fallback.
+
+**Diagnosis** (off -> on, the on route's contract errors, IMPs / boards):
+
+| kind | IMPs | boards |
+|---|---:|---:|
+| overbid: slow 3M, opener's 4M sign-off, responder asks 4NT anyway (rkcb-1430.bid:144) | -185 | 18 |
+| opener's 4NT over the slow call | -30 | 4 |
+| missed slam, eight-card major fit | -106 | 55 |
+| missed slam, nine-card minor fit | -66 | 19 |
+| missed slam, eight-card minor fit | -33 | 17 |
+
+The ask over the sign-off was the "Open" item of this file: the pass rule and
+the ask both read `slam_count` (30 for the long hand), one point above the
+count that made the try (`slam_count_interest`, 29), so opener's answer was
+ignored. The missed slams have no dominant decision point: 27-31 HCP with a
+fit, spread over FSF then 3NT, the NMF game calls, the direct 4M raises and
+opener's answers, 1-3 boards each, and the same calls win elsewhere. By
+responder's second call: FSF -94 on 88 boards, game-forcing NMF -91 on 26,
+NMF -37 on 29, responder's reverse -50 on 11, the direct game raises about -50.
+Responder's jump rebids and second-round jump shifts hardly occur: the loss is
+after the relay, not in it.
+
+**Changes.**
+
+1. After the slow 3M (or 4m) and opener's game sign-off in the suit,
+   responder passes unless six is worth bidding blind,
+   `we.worth_yes(6, trump, 0)` (was `!slam_count`). The sign-off is the
+   answer to the try; the same gate decides the 1x-1M-4M ask
+   (rkcb-1430.notes.md, slam-site A/B, +99.9).
+2. Responder's own minor raised by opener's three-card answer to the fourth
+   suit (1C-1D-1S-2H-3D): 4m, past 3NT, is the slow call with slam interest
+   (`relay_interest`); 3NT stays the minimum, and opener's 5m sign-off is
+   passed as in 1. Standard practice, not yet cited.
+   (After #307 the rule lives in `fourth-suit-forcing.bid` with the other
+   slow calls; the pass of the sign-off stays here, read by state.)
+
+**Measurement.** rbb 0.25.0 (rel025), `compare --par-all`, `--rules-at`,
+`errors_diff.py` VERDICT (actor's contract errors, p default), even/odd
+halves. B0 = 4b6ec07 (bottom-review), the branch = f8a3c9c.
+
+| set (deals) | B0 -> branch | changed | /changed | /pop | halves |
+|---|---:|---:|---:|---:|---|
+| S-SOLN (667) | +96.8 | 28 | +3.46 | +0.145 | +25.0 / +71.8 agree |
+| S-SOLU (1,333) | +18.1 | 36 | +0.50 | +0.014 | -17.9 / +36.0 differ |
+| S-SJS (2,000) | +56.1 | 47 | +1.19 | +0.028 | +28.0 / +28.1 agree |
+| S-SJS2 (1,681) | +21.8 | 45 | +0.48 | +0.013 | +16.7 / +5.0 agree |
+| S-SJS3 (1,690) | -71.0 | 59 | -1.20 | -0.042 | -100.1 / +29.1 differ |
+| S-SJS pooled (5,371) | +6.9 | 151 | +0.05 | +0.001 | |
+| corpus `--limit 50`, all scenarios (17,205) | +91.0 | 18 | +5.06 | +0.005 | +59.0 / +32.0 agree |
+
+Re-measured after merging #307 (base f4e3ac4, branch 7089b11): S-SOLN
++96.8 on 28 (+3.46/changed, +0.145/pop; halves +25.0 / +71.8, agree), S-SOLU
++47.1 on 19 (+2.48/changed, +0.035/pop; halves +9.1 / +38.0, agree).
+
+Gates tried for change 1 (S-SOLN / S-SOLU against B0): `worth_yes` +96.8 /
+-24.9 (alone; with change 2 S-SOLU +18.1); `!strength(hcp, points)>=slam`
++83.9 / -262.8 (76 boards, halves agree: 17-18 counts stopped making slams);
+`worth_yes` or the slam-invite band +96.8 / +1.0. Kept `worth_yes`.
+Change 2 alone (on top of 1): S-SOLN 0.0 on 5 boards, S-SOLU +43.0 on 14.
+
+**Soloway off -> on, the branch in both arms** (off = the branch plus
+#283's tuning, `soloway_types=false`, plain floor 15):
+
+| set | off -> on, B0 (before) | off -> on, the branch | halves (branch) |
+|---|---:|---:|---|
+| S-SOLN | -156.1 on 349 (-0.45/changed, -0.234/pop) | **-81.3** on 349 (-0.23/changed, -0.122/pop) | -7.2 / -74.1 agree |
+| S-SOLU | -18.9 on 502 | -0.8 on 502 (-0.00/changed) | -15.9 / +15.0 differ |
+
+Reading: the branch takes about half of the 15-16 loss back (-156 -> -81);
+S-SOLU stays free. S-SJS3 loses on the pass of the sign-off (4H P 4NT -> P,
+23 boards -59; 4S, 16 boards -28: 16-18 counts whose slams made) and the 4D
+try (15 boards -14), halves differ; S-SJS and S-SJS2 gain on the same calls,
+and the three sets pool to +6.9. Not narrowed: the halves give no direction,
+and the stronger gate tried (`!strength(hcp, points)>=slam`) cost S-SOLU
+-263. The rest of S-SOLN's loss is the missed slams with a fit (above), with
+no dominant decision point; option (a), a plain 15-16 jump below Soloway's
+floor, is the remaining lever.
+
+## Moved to the convention modules (2026-12-14)
+
+The priority sweep (rbb `probes/tools/conv_priority_sweep.py --only
+new-minor-forcing,fourth-suit-forcing`, rbb main 46d5824, corpus positions
+from all50.json) found these rules ranked above the conventions' own
+follow-ups (Rick's principle: a convention's follow-ups outrank the
+generic rules). Real conflicts:
+
+- After NMF and opener's three-card support, 3M was two calls: NMF's
+  invitation and this module's "game forcing, slam interest, fit", read
+  first (1D-1S-1NT-2C-2H-3H, 1C-1S-1NT-2D-2S-3S). The slam-interest fit 3M
+  is gone; the invitation is 3M, a slam-interest fit bids 4M (NMF's 4M,
+  no longer gated off) or keycard with the values (responses.test line
+  222 moved from 3H to 4H).
+- fit.bid's private-fit 4M (priority 1) placed the games after NMF and
+  after the fourth suit's notrump answer, over the conventions' own 4M:
+  fit.bid now stands aside there (`!answered nmf, !answered fsf`).
+
+The rest are the deliberate slow calls (3M six with slam interest, 3m
+fit, 4NT/6NT): no shared call, no overlapping hands with the minimum
+4M/3NT (gated by `relay_interest`). They moved into fourth-suit-forcing.bid
+and new-minor-forcing.bid unchanged, so the convention owns them; the
+XYZ copies stay here. Accepted (generic, a different call, a more
+specific hand): slam-entry's 6NT/7NT on the count and its "agrees, slam
+interest" raises, rkcb-1430's keycard ask with a known fit.
+
+After the change the sweep reports no offenders. Measured (rbb main
+46d5824, base 75a7ce1 against c698bea, `errors_diff.py` VERDICT, actor's
+contract errors, p default): S-NMFX 521 boards change, +24.7 IMPs (+0.05
+per changed board, +0.012 per board), halves -35.2 / +59.9, differ;
+S-FSFX 7 boards, +15.0 (+2.14 per changed board, +0.009 per board),
+halves +9.0 / +6.0, agree. On S-NMFX the slam-interest fit hands that bid
+3M now bid 4M (3S -> 4S -93 on 106 boards, 3H -> 4H -71 on 91) or
+keycard (+48 on 212), and opener, reading 3M as the invitation, accepts
+in game rather than cue-bidding (+136 on 66): net positive, halves
+differ. Open: a slow slam-interest call with the fit after NMF that is
+not 3M (a control bid at the four level) might win back the 4M losses.
+
 ## Open
 
-- The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
-  opener's floor; "Signoff" (`slam-catch.bid`) narrows nothing, so the floor
-  overstates opener. The worst S-SJS boards are that.
+- ~~The slam layer asks over a sign-off whenever `slam_count(trump)` holds on
+  opener's floor.~~ Closed 2026-12-14: the sign-off is passed unless six is
+  worth bidding blind (`we.worth_yes`), below.
 - Balanced 15-17 with a five-card suit stays the biggest part of #260's loss
   against A (-242 of -364 on S-SJS); C barely moves it. Only a one-call
   description (the jump shift of a balanced hand, "type (c)") or the 15-HCP
@@ -285,6 +409,8 @@ without slam values (it went to 5m): over all five sets of fourth-suit-forcing.n
 - A declined quantitative 4NT cost (67 boards -71 on S-SOL-BAL): fixed by the 17 HCP floor (above).
 
 ## Sources
+
+- 2026-12-14 (the 15-16 responder): Rick's ruling (option b) via the coordinator; `we.worth_yes` gate after rkcb-1430.notes.md "1x P 1M P 4M: the ask on `worth_yes` only"; the 4m slam try past 3NT after the fourth suit is standard practice, not yet cited; sets S-SOLN, S-SOLU (rusty-bidding-bot bcc-worktrees/sol-unb/sets.sh), S-SJS, S-SJS2, S-SJS3.
 
 Read 2026-12-13, as in `docs/strong-one-level-path.md` "Sources":
 

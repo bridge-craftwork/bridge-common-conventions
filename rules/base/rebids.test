@@ -586,7 +586,7 @@ S Q84.A3.K85.AQ864      | 1S P 2C P 3H P        | 3S     | responder: three spad
 # Opener after a strong jump shift over a minor (BEN checkpoint
 # 2026-12-02): natural, cheapest level; no forced-game 3NT. Basic-Bridge
 # plays Soloway (soloway.bid), so these use the GIB card.
-card    21GF-GIB
+card    21GF-GIB tuning=gib
 dealer  S
 S .5.AJ98743.AQ643          | 1D P 2H P             | 3C     | seven diamonds but AQ in clubs: the new suit shows the honours (soloway.bid)
 S QT85.7.AKJT42.T9          | 1D P 2H P             | 3D     | six diamonds
@@ -712,3 +712,8 @@ N AQJ75.AK4.KJ9.K5      | 1S P 2C P 2N P 3S P | 4NT | 20 HCP: slam, the keycard 
 card    Brill
 dealer  W
 W J98.KQJ6.J7.KJ98          | 1C 1D 1S P | 2S | three spades, four clubs: raise, not a 2C least lie read as five
+# Board 16 (Rick, 2026-12-14, option a; held): the 11-count 5-3-3-2's
+# 1NT rebid, read from the opening's floor (11-14).
+card    Brill
+dealer  W
+N J85.K43.AT953.K3          | P 1D P 1S P | 1N | 11 HCP balanced: the minimum 1NT rebid

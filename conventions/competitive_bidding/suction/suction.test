@@ -89,10 +89,10 @@ dealer  E
 S 5.AKJ975.Q74.872         | 2C      | 2D     | six hearts: the natural defence (vs-preempts) steps aside for Suction
 S 5.AKJ9754.Q4.872         | 2C      | 3D     | seven hearts: the jump
 S 5.AKJ9754.Q4.872         | 2C      | 3D     | seven hearts: the jump
-# A 2♣ that is not strong does not trigger strong_2c: SMP's natural 2♣ is kept off by the strength floor
-# (the Precision/Benjamin override is a separate pack PR; see suction.notes.md).
+# A 2♣ that is not strong does not trigger strong_2c: SMP's natural 2♣ declares `opening 2C =
+# natural_clubs`, so vs-natural-2c.bid answers it instead.
 ew-card Standard-Modern-Precision
-S 5.AKJ975.Q74.872         | 2C      | P      | SMP's natural 2C is not strong: not Suction (which would bid 2D); nothing else is written for it
+S 5.AKJ975.Q74.872         | 2C      | 2H     | SMP's natural 2C is not strong: not Suction (which would bid 2D); the natural-2C defence overcalls (vs-natural-2c.bid)
 # NS with a natural 2C of its own (SMP) still plays Suction over their strong 2C (the ede5520 shape).
 card    Standard-Modern-Precision defence_to_strong_openings.strong_2c=competitive_bidding/suction
 ew-card 21GF-DEFAULT

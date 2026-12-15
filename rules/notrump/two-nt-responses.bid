@@ -68,7 +68,7 @@ after nt2
   # 6NT next (jacoby-transfers.bid), as over 1NT: opposite Kokish's 24-25
   # a 7-count with five hearts is a slam invitation, and 4NT here hid the
   # suit (2026-11-07).
-  4N  "quantitative, {slam_invite} total points, invites 6NT"
+  4N  "Quantitative 4NT: {slam_invite} total points, invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, strength=slam_invite, (H<=4, S<=4) | !jacoby   # with five, transfer first
       when  resp_values is total_points
@@ -100,7 +100,7 @@ after nt2
       artificial
   3N  "to play, game values"               shows strength(hcp, hcp)>=game, H<=4, S<=4
       when  resp_values is hcp
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows balanced, hcp>=32-partner.hcp.max, points<=31-partner.hcp.min, H<=4, S<=4   # with five, transfer first
       when  resp_values is hcp
