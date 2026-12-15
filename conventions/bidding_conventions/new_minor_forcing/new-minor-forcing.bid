@@ -44,6 +44,20 @@ after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 
+# After 1H-1S-1NT too (2026-12-14): two clubs asks for three spades with
+# five or more (Todd, "New Minor Forcing Fundamentals": NMF after any
+# one-level opening and a 1NT rebid; ACBL's convention chart, "New Minor
+# Forcing"). Opener's 1NT has denied four spades, so the ask is the
+# five-card suit only. Before this the strong responder with five spades
+# had 3NT or 4S and no way to find opener's three (S-SOLU 869, 535: 3NT,
+# 6S cold); the weak 2C (clubs and spades) gives way (responder-rebids).
+after 1H (P) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
+  2C  "New Minor Forcing: invitational+, 5+ ♠"  alert
+      shows S>=5, strength>=invite
+      sets  forcing=round, ask=nmf
+      artificial
+      priority 1                       # ahead of a natural 2NT or 3NT
+
 # Opener answers: three cards in responder's major first, then four hearts
 # after a 1S response (1NT over 1S can hide four hearts; over 1H it denies
 # four spades), else notrump by strength.

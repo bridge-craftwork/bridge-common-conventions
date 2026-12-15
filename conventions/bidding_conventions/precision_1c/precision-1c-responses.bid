@@ -27,9 +27,10 @@ module precision-1c-responses "Precision 1♣: responses"
   param  phpos = bidding_conventions/precision_1c:passed_hand default true
 
 define no5 = S<=4, H<=4, D<=4, C<=4
-# The step response's upgrade: a seven with two aces, an ace-king, a void,
-# five-five or a six-card suit (Neill p. 36).
-define upgrade7 = hcp=7, controls>=3 | longest>=6 | (S=0 | H=0 | D=0 | C=0) | shape 5-5-x-x
+# The step response's upgrade (Neill p. 36): a seven with an ace and a king or two
+# aces, a void, five-five or a good six-card suit (P6: any six-card suit and three
+# kings upgraded 15 of 100 negative deals).
+define upgrade7 = hcp=7, (controls>=3, has(A,S) | has(A,H) | has(A,D) | has(A,C)) | (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | (S=0 | H=0 | D=0 | C=0) | shape 5-5-x-x
 # The primary suit: the longest; the higher of two of equal length.
 define prim_s = S>=5, S>=H, S>=D, S>=C
 define prim_h = H>=5, H>S, H>=D, H>=C
@@ -42,6 +43,7 @@ after 1C:strong_club (P)
       shows hcp<=6 | (hcp=7, !upgrade7)
       when  resp is strength | resp is natural
       artificial
+      sets  forcing=none
       priority -1
   1H  "game forcing, 8-11 HCP, any shape"  alert
       shows hcp>=8 | upgrade7
@@ -96,6 +98,7 @@ after 1C:strong_club (P) when passed_hand
       shows hcp<=10
       when  resp is strength, !phpos
       artificial
+      sets  forcing=none
       priority -1
 
 # ── natural: a suit or notrump at 8+, the classic positives

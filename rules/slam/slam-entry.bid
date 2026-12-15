@@ -17,6 +17,7 @@ module slam-entry "Slam entry: the conditions the slam modules share"
   param  bw    = bidding_conventions/blackwood default false
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  q4n   = bidding_conventions/quantitative_4nt default true
+  param  f1c   = general.forcing_opening_1c default false   # a strong 1C opener: the positive response comes first
 
 # ── The count: declarer points and support points (2026-10-01) ───────
 #
@@ -258,7 +259,7 @@ define quant_4nt = q4n
 # Ranked below every pass, so it is for reading: our own 4NT stays with
 # the modules that judge it (a higher rank took over their 3NT and pass).
 when we.named(N), we.trump is none, !asked, !they.bid, no_shown_eight
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  q4n                            # the card plays a quantitative 4NT
       shows points + partner.points.min >= 31, points + partner.points.min <= 32, balanced   # notrump: no six-card suit (1D-1H-1NT-2C-2D-4NT read "6+ hearts, unbalanced")
       sets  ask=quant
@@ -457,7 +458,7 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # - Not for the 2C opener (22+): he has Gerber and the grand to look for.
 # - Not with a five-card major in either hand: the suit slam may be the
 #   better one, and the transfers and raises find it.
-when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18)
+when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18), !(f1c, me.bids = 0, partner.opened)
   7N  "grand slam in notrump, 37 between us"
       shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7
       when  partner.S.min <= 4, partner.H.min <= 4
@@ -500,7 +501,7 @@ when !me.opened, partner.opened, partner_named_suit, responder_named, partner.hc
   6N  "slam in notrump on partner's floor"
       shows slam_sure_nt, hcp + partner.hcp.min <= 36, semibalanced, no_major_fit_possible
       priority 2
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  q4n, we.named(N)
       when  !(partner.last=2H | partner.last=2S | partner.last=3H | partner.last=3S)   # over his major (an answer to new minor showing four, a rebid six), 4NT stays the module's keycard ask
       shows slam_possible_nt, four_nt_safe, !slam_sure_nt, semibalanced, no_major_fit_possible

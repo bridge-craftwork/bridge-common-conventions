@@ -1,0 +1,61 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# Opener's rebids and responder's second call after 1C-1D (Neill pp. 15-29). Hands are our own.
+# ── opener: unbalanced rebids
+N AKQJ3.KJ2.J.A764       | 1C P 1D P | 1S | five spades with a club suit: the major first
+N 74.K982.AQ.AKT83       | 1C P 1D P | 1H | four hearts and five clubs: the major first (MAFIA)
+N KJT8.KQ74.A.AT86       | 1C P 1D P | 1H | 4-4 in the majors: the lower
+N AJ743.AKQ2.9.QJ7       | 1C P 1D P | 1S | five spades, four hearts: the longer
+N AK32.AK743.3.Q65       | 1C P 1D P | 1H | five hearts, four spades: the longer
+N Q98.A4.K6.AKJ965       | 1C P 1D P | 2C | six clubs, no major: not forcing
+N AJ.Q2.AKQT98.J85       | 1C P 1D P | 2D | six diamonds, no major: not forcing
+N AKQ.K65.2.KJT863       | 1C P 1D P | 2C | six clubs, no major
+N AK653.A8.A4.AQ98       | 1C P 1D P | 2S | 21+ HCP, five spades: game forcing
+N KT.AK432.AK.AJT6       | 1C P 1D P | 2H | 21+ HCP, five hearts: game forcing
+N KJ8.AK.AJ.AKJ542       | 1C P 1D P | 3C | 21+ HCP, six clubs: game forcing
+N AK7.K3.AKQT87.A3       | 1C P 1D P | 3D | 21+ HCP, six diamonds: game forcing
+N K962.AKJ.K63.AJ2       | 1C P 1D P | 1NT | balanced 17-19: notrump, not the four-card major
+# ── responder after 1C-1D-1H
+S 943.8532.J62.QT8       | 1C P 1D P 1H P | 2H | four trumps, 0-4: single raise
+S 632.J942.K64.KT8       | 1C P 1D P 1H P | 3H | four trumps, balanced 5-7: invitational raise
+S JT7.KT93.6.QJ432       | 1C P 1D P 1H P | 2NT | four trumps and a singleton, 5-7: mini-splinter
+S 763.A73.K65.9762       | 1C P 1D P 1H P | 2D | three hearts, 5-7: forcing
+S KQ92.75.J874.943       | 1C P 1D P 1H P | 1S | four spades, no heart support: forcing
+S 876.J9.QT86.9876       | 1C P 1D P 1H P | 1NT | 0-5, no fit, no four spades: the double negative
+S QT8.T4.QT64.Q843       | 1C P 1D P 1H P | 2C | 6-7, no fit: good hand, forcing
+# ── responder after 1C-1D-1S
+S 732.KT74.T54.Q94       | 1C P 1D P 1S P | 2D | three spades, 5-7: forcing
+S 76.K9643.J98.Q54       | 1C P 1D P 1S P | 2H | five hearts, 6-7, under three spades
+S J5.987.AJ54.T643       | 1C P 1D P 1S P | 2C | 6-7, no fit
+S 74.T32.KJT3.T963       | 1C P 1D P 1S P | 1NT | 0-5, no fit
+S Q984.642.T52.J74       | 1C P 1D P 1S P | 2S | four spades, 0-4: single raise
+# ── opener answers
+N AK76.AKJ.Q65.984       | 1C P 1D P 1H P 2H P | P | raise passed
+N AQ7.KQ54.AJ5.JT2       | 1C P 1D P 1H P 1S P | 2S | three-card raise, 16-19
+# ── responder after opener's minor rebid
+S Q54.JT7.643.Q654       | 1C P 1D P 2C P | P | 0-5: nothing to say
+S T3.AQ863.T54.T98       | 1C P 1D P 2C P | 2H | five hearts, 6-7
+S K964.K873.J87.84       | 1C P 1D P 2D P | 2NT | 6-7, no five-card major
+# ── quiet continuations
+S J64.T53.J63.T987       | 1C P 1D P 1H P 1N P 2H P | P | opener's six-card suit: pass
+S Q76.8.AJ86.96543       | 1C P 1D P 1H P 2C P 2D P | 2NT | opener's minimum asks: no doubleton support, no suit
+S 86.KT53.T875.A95       | 1C P 1D P 1H P 2C P 2D P | 2H | doubleton heart support
+S T652.T75.643.AJ6       | 1C P 1D P 1S P 2D P 2S P | P | sign-off in spades: pass
+S J987.843.K72.T64       | 1C P 1D P 1H P 1S P 2S P | P | raise passed
+N AK97.T2.J.AKJ754       | 1C P 1D P 1S P 2H P | P | tolerance for hearts: pass
+
+# Kokish (precision_1c:kokish), Neill p. 15.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/precision_1c:kokish=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+N Q9.AKQJ9.AJ.KJ43       | 1C P 1D P | 2H | five hearts, game forcing: Kokish
+N AKJ7.AK6.KJ7.AK4       | 1C P 1D P | 2H | balanced 25-26: Kokish
+N AKT8.AK2.AQ7.AQJ       | 1C P 1D P | 3NT | balanced 27+: 3NT
+S JT6.J73.762.QJ84       | 1C P 1D P 2H P | 2S | relay
+N AK53.AJT.AKQ.AJ4       | 1C P 1D P 2H P 2S P | 2NT | balanced 25-26
+N AQ.AKQT7.53.AKT3       | 1C P 1D P 2H P 2S P | 3H | hearts

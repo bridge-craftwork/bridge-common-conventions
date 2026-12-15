@@ -1,0 +1,280 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Responder's first call over their interference to our 1C (precision_1c:
+# vs_interference = smp). Standard Modern Precision, Neill, Part 1,
+# "Handling interference over 1C" (pp. 46-54; chapter 1C opening) and Part 2,
+# "Handling 2-suited or random interference over our 1C" (pp. 147-149).
+#
+# The book's rule: split the 0-7 negative range, 0-5 and 6-7, and bid shape
+# at once with a game-forcing hand (8+ HCP).
+#
+# After their double (p. 46):
+#   Pass     0-5 HCP, any hand
+#   XX       6-7 HCP, any shape; promises another call
+#   1S 1H 2D 2C  (non-jump suit) 8+ HCP, five or more cards, game forcing: the
+#            primary suit, then the auction runs as after 1C-1H
+#   1NT      8+ HCP, game forcing, balanced (Stayman, no transfers)
+#   jump shift   5-7 HCP, six cards at the two level (seven at the three
+#            level), all the strength in the suit
+# After their suit overcall at the one or two level (p. 47):
+#   Pass     0-5 HCP, or the trap: five or more good cards in their suit,
+#            waiting for opener's takeout double (p. 53)
+#   X        6-7 HCP, any shape (at the two level also a balanced game force
+#            with no stopper in their suit)
+#   new suit 8+ HCP, five or more cards, game forcing, not a jump
+#   NT       game forcing, balanced, a stopper in their suit
+#   2x       over a one-level overcall: balanced game force, no stopper
+#   3x       three-suited game force, short in their suit
+#   jump shift   5-7 HCP, a long suit, all the strength in it
+# After their overcall at the three level or higher (p. 49):
+#   Pass 0-6, X game values with no primary suit below 3NT (7 is enough),
+#   a new suit is game forcing with a primary suit, 3NT to play.
+# Two-suited and conventional overcalls (Part 2 p. 147, "ignore" them): bids
+# are as over a natural overcall, a cue bid is natural; the card's meaning for
+# the overcall is never read here.
+#
+# Our own thresholds: where the book says "good" (a trap pass needs three of
+# the top five honours), the jump shift's "all the strength in the suit" (a good
+# suit with 5-7 HCP). See precision-1c.notes.md, "P3".
+
+module precision-1c-interference "Precision 1♣: responder over interference"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-responses
+  param  vi = bidding_conventions/precision_1c:vs_interference default smp
+
+# prim_s .. prim_c and no5 are precision-1c-responses.bid's.
+
+# ── Their double ─────────────────────────────────────────────────────
+after 1C:strong_club (X) when vi is smp
+  P   "0-5 HCP"
+      shows hcp<=5
+      priority -1
+  XX  "6-7 HCP, any shape, promises another call"  alert
+      shows hcp=6..7
+      artificial
+      sets  forcing=round
+  cheapest(S) "8+ HCP, five or more spades, game forcing"
+      shows hcp>=8, prim_s
+      sets  forcing=game
+  cheapest(H) "8+ HCP, five or more hearts, game forcing"
+      shows hcp>=8, prim_h
+      sets  forcing=game
+  cheapest(D) "8+ HCP, five or more diamonds, game forcing"
+      shows hcp>=8, prim_d
+      sets  forcing=game
+  cheapest(C) "8+ HCP, five or more clubs, game forcing"
+      shows hcp>=8, prim_c
+      sets  forcing=game
+  1N  "8+ HCP, balanced, game forcing"
+      shows hcp>=8, balanced, no5
+      sets  forcing=game
+  jump(S) "jump shift, 5-7 HCP, six or more good spades"
+      shows hcp=5..7, S>=6, quality(S)>=good
+  jump(H) "jump shift, 5-7 HCP, six or more good hearts"
+      shows hcp=5..7, H>=6, quality(H)>=good
+  jump(D) "jump shift, 5-7 HCP, six or more good diamonds"
+      shows hcp=5..7, D>=6, quality(D)>=good
+
+# ── Their suit overcall at the one or two level ──────────────────────
+after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
+  P   "0-5 HCP"
+      shows hcp<=5
+      priority -1
+  P   "trap pass, five or more good cards in their suit, hoping opener reopens"
+      shows hcp>=6, x>=5, top5(x)>=3
+      when  x is not C
+  X   "6-7 HCP, any shape"
+      shows hcp=6..7
+  X   "Game force, balanced, no stopper in their suit"
+      shows hcp>=8, balanced, !stop(x)
+      when  they.level=2
+      priority -1
+  X   "game force, no suit of five and no notrump bid"
+      shows hcp>=8, !(S>=5 | H>=5 | D>=5 | C>=5), !(balanced, stop(x))
+      when  they.level=2
+      priority -2
+  cheapest(x) "cue bid, game force, balanced, no stopper in their suit"  alert
+      shows hcp>=8, balanced, !stop(x)
+      when  they.level=1
+      artificial
+      sets  forcing=game
+      priority -1
+  # No primary suit, no stopper to bid notrump on, not balanced (a 4-4-4-1, say):
+  # the cue bid is the only game-forcing call left (our reading of the book's
+  # "none of the above" cue bid, p. 137).
+  cheapest(x) "cue bid, game force, no suit of five and no notrump bid"  alert
+      shows hcp>=8, !(S>=5 | H>=5 | D>=5 | C>=5), !(balanced, stop(x))
+      when  they.level=1
+      artificial
+      sets  forcing=game
+      priority -2
+  3x  "cue bid, game force, three suits, short in their suit"  alert
+      shows hcp>=8, x<=1, shortest<=1, longest<=5
+      artificial
+      sets  forcing=game
+  cheapest(N) "game force, balanced, a stopper in their suit"
+      shows hcp>=8, balanced, stop(x)
+      sets  forcing=game
+  cheapest(S) "8+ HCP, five or more spades, game forcing"
+      shows hcp>=8, prim_s
+      when  x is not S
+      sets  forcing=game
+  cheapest(H) "8+ HCP, five or more hearts, game forcing"
+      shows hcp>=8, prim_h
+      when  x is not H
+      sets  forcing=game
+  cheapest(D) "8+ HCP, five or more diamonds, game forcing"
+      shows hcp>=8, prim_d
+      when  x is not D
+      sets  forcing=game
+  cheapest(C) "8+ HCP, five or more clubs, game forcing"
+      shows hcp>=8, prim_c
+      when  x is not C
+      sets  forcing=game
+  jump(S) "jump shift, 5-7 HCP, a long good spade suit"
+      shows hcp=5..7, S>=6, quality(S)>=good
+      when  x is not S, S>=7 | they.level=1
+  jump(H) "jump shift, 5-7 HCP, a long good heart suit"
+      shows hcp=5..7, H>=6, quality(H)>=good
+      when  x is not H, H>=7 | they.level=1
+  jump(D) "jump shift, 5-7 HCP, a long good diamond suit"
+      shows hcp=5..7, D>=6, quality(D)>=good
+      when  x is not D, D>=7 | they.level=1
+
+# ── Their notrump overcall (a natural one, or a two-suiter we ignore) ──
+after 1C:strong_club (1N) | 1C:strong_club (2N) when vi is smp
+  P   "0-5 HCP"
+      shows hcp<=5
+      priority -1
+  X   "6-7 HCP, any shape"
+      shows hcp=6..7
+  cheapest(S) "8+ HCP, five or more spades, game forcing"
+      shows hcp>=8, prim_s
+      sets  forcing=game
+  cheapest(H) "8+ HCP, five or more hearts, game forcing"
+      shows hcp>=8, prim_h
+      sets  forcing=game
+  cheapest(D) "8+ HCP, five or more diamonds, game forcing"
+      shows hcp>=8, prim_d
+      sets  forcing=game
+  cheapest(C) "8+ HCP, five or more clubs, game forcing"
+      shows hcp>=8, prim_c
+      sets  forcing=game
+  cheapest(N) "game forcing, balanced, no five-card suit"
+      shows hcp>=8, balanced, no5
+      sets  forcing=game
+      priority -1
+
+# ── Their overcall at the three level or higher ──────────────────────
+after 1C:strong_club (3x) when vi is smp
+  P   "0-6 HCP"
+      shows hcp<=6
+      priority -1
+  X   "Game values, no primary suit to bid below 3NT"
+      shows hcp>=7
+  cheapest(N) "to play, a stopper in their suit"
+      shows hcp>=8, stop(x)
+  cheapest(S) "game forcing, five or more spades"
+      shows hcp>=8, prim_s
+      when  x is not S
+      sets  forcing=game
+  cheapest(H) "game forcing, five or more hearts"
+      shows hcp>=8, prim_h
+      when  x is not H
+      sets  forcing=game
+  cheapest(D) "game forcing, five or more diamonds"
+      shows hcp>=8, prim_d
+      when  x is not D
+      sets  forcing=game
+  cheapest(C) "game forcing, five or more clubs"
+      shows hcp>=8, prim_c
+      when  x is not C
+      sets  forcing=game
+
+# ── Responder's second call after the semipositive double ────────────
+# Opener's suit rebid is forcing one round (Neill pp. 137-139): raise with
+# three or four trumps, bid a primary suit, notrump with a stopper, and the
+# cue bid of their suit with none of those. Over a two-level overcall the
+# raise goes to the three level (a fourth trump to game), 2NT is a sign-off
+# with a stopper and the cue bid is the balanced game force without a stopper.
+define auction semi_suit = 1C:strong_club (1x) X (P) 1y (P) | 1C:strong_club (1x) X (P) 2y (P) | 1C:strong_club (2x) X (P) 2y (P) | 1C:strong_club (2x) X (P) 3y (P)
+after semi_suit when vi is smp, y is not x
+  cheapest(y) "raise, three or more trumps, 6-7 HCP, not forcing"
+      shows y>=3, hcp=6..7
+      sets  trump=y
+  4y  "game, four or more trumps, 6-7 HCP"
+      shows y>=4, hcp=6..7
+      when  they.level=2
+      sets  trump=y
+      priority 1
+  cheapest(N) "6-7 HCP, a stopper in their suit, no fit, not forcing"
+      shows hcp=6..7, stop(x), y<=2
+  cheapest(S) "Five or more spades, 6-7 HCP"
+      shows prim_s, hcp=6..7
+      when  x is not S, y is not S
+  cheapest(H) "Five or more hearts, 6-7 HCP"
+      shows prim_h, hcp=6..7
+      when  x is not H, y is not H
+  cheapest(D) "Five or more diamonds, 6-7 HCP"
+      shows prim_d, hcp=6..7
+      when  x is not D, y is not D
+  cheapest(C) "Five or more clubs, 6-7 HCP"
+      shows prim_c, hcp=6..7
+      when  x is not C, y is not C
+  cheapest(x) "cue bid, nothing else to say, forcing"  alert
+      shows hcp=6..7
+      artificial
+      priority -2
+      sets  forcing=round
+
+# ── Their double of opener's 1D... and the advance of opener's takeout ──
+# Opener doubled (1C P 1D (1x) X): respond as to a takeout double of an opening,
+# one step stronger: 0-4 simple, 5-7 a jump (Neill p. 32).
+after 1C:strong_club (P) 1D (1x) X (P) | 1C:strong_club (P) 1D (2x) X (P) when vi is smp
+  P   "penalty, five or more good cards in their suit"
+      shows x>=5, top5(x)>=3
+      when  x is not C
+      priority 1
+  cheapest(S) "Four or more spades, 0-4 HCP"
+      shows S>=4, hcp<=4, S>=H | x is H, S>=D | x is D, S>=C | x is C
+      when  x is not S
+  cheapest(H) "Four or more hearts, 0-4 HCP"
+      shows H>=4, hcp<=4, H>S | x is S, H>=D | x is D, H>=C | x is C
+      when  x is not H
+  cheapest(D) "Four or more diamonds, 0-4 HCP"
+      shows D>=4, hcp<=4, D>S | x is S, D>H | x is H, D>=C | x is C
+      when  x is not D
+  cheapest(C) "Four or more clubs, 0-4 HCP"
+      shows C>=4, hcp<=4, C>S | x is S, C>H | x is H, C>D | x is D
+      when  x is not C
+  jump(S) "jump, four or more spades, 5-7 HCP"
+      shows S>=4, hcp=5..7, S>=H | x is H, S>=D | x is D, S>=C | x is C
+      when  x is not S
+  jump(H) "jump, four or more hearts, 5-7 HCP"
+      shows H>=4, hcp=5..7, H>S | x is S, H>=D | x is D, H>=C | x is C
+      when  x is not H
+  jump(D) "jump, four or more diamonds, 5-7 HCP"
+      shows D>=4, hcp=5..7, D>S | x is S, D>H | x is H, D>=C | x is C
+      when  x is not D
+  jump(C) "jump, four or more clubs, 5-7 HCP"
+      shows C>=4, hcp=5..7, C>S | x is S, C>H | x is H, C>D | x is D
+      when  x is not C
+  cheapest(N) "A stopper in their suit, 5-7 HCP"
+      shows hcp=5..7, stop(x)
+      priority -1
+
+# Opener overcalled naturally: pass with 0-4, raise with 5-7 (Neill p. 32).
+after 1C:strong_club (P) 1D (1x) 1y (P) | 1C:strong_club (P) 1D (1x) 2y (P) | 1C:strong_club (P) 1D (2x) 2y (P) | 1C:strong_club (P) 1D (2x) 3y (P) when vi is smp, y is not x
+  P   "0-4 HCP"
+      shows hcp<=4
+      priority -1
+  cheapest(y) "raise, three or more trumps, 5-7 HCP"
+      shows y>=3, hcp=5..7
+      sets  trump=y
+  jump(y) "raise, four or more trumps, 6-7 HCP, invitational"
+      shows y>=4, hcp=6..7
+      when  cheapest_rank(y)<=14
+      sets  trump=y
+      priority 1

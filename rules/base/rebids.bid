@@ -628,7 +628,7 @@ after 1y (P) 2x (P) 2z (P) 2N (P) when x is not y, we.gf
   6N  "Slam in notrump"
       shows points + partner.points.min >= 33
       priority 1
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows points + partner.points.min >= 31
       sets  ask=quant
@@ -859,7 +859,7 @@ after 1D (P) 2C (P)
       when  weak_nt
       sets  forcing=game
 after 1D (P) 2C (P) 2N (P) 3N (P) when weak_nt, shown.hcp.max >= 18
-  4N  "quantitative, {t_top_rebid_slam_hcp_min}-19, invites 6NT"   shows hcp>=t_top_rebid_slam_hcp_min
+  4N  "Quantitative 4NT: {t_top_rebid_slam_hcp_min}-19, invites 6NT"   shows hcp>=t_top_rebid_slam_hcp_min
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       sets  ask=quant
       priority 1

@@ -159,7 +159,7 @@ when answered fsf(x, y, z, w), partner.last=2N | partner.last=3N
   6N  "small slam, 33 HCP on opener's floor"
       shows slam_sure_nt, balanced
       priority 3
-  4N  "quantitative, slam possible opposite opener's top"
+  4N  "Quantitative 4NT: slam possible opposite opener's top"
       shows slam_possible_nt, !slam_sure_nt, balanced, hcp>=17
       sets  ask=quant
       priority 2
