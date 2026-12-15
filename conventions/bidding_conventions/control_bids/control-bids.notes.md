@@ -488,6 +488,12 @@ The arms are kept on local branches only (`survey-c`, `survey-f`,
 `survey-e`, `survey-d` in the measuring worktree); runs in
 `bcc-worktrees/rst-runs/json5`.
 
+## The one-level route: the four-level try with a major fit (2026-12-14)
+
+Weak jump shifts on the 2/1 card left the strong responder with no slam try between 3M (the invitation) and 4M after opener has limited his hand: his three-card answer to new minor forcing (1x-1M-1NT-2y-2M), his six-card rebid (1M-1y-2M), his jump rebid (1M-1y-3M). The one-level classification (slam-entry.notes.md) put 181 IMPs on major fits where responder bid game with no try. The three-level new suits are natural there (new minor forcing's 3H is six hearts, the clash #311 hit), so the try is a control bid at the four level (4C, 4D, and 4H under spades), setting the major, gated by the slam layer (`we.worth_try` or above) without the values to ask (`fit_slam_values`). Opener signs off with a `minimum` and cooperates otherwise; responder passes the sign-off. Unlike over the wide single raise (above: the layer's try lost there three times), opener's range here is narrow.
+
+Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN **+28.0 on 20 changed boards (+1.40 a board; halves +22.0 / +6.0, agree)**, S-SOLU 0.0 on 3, S-OL12 +23.0 on 15 (+1.53; halves +23.0 / +0.0, differ), tripwire `compare --limit 50` 0.0 on 3. bid test 4861/4861 (responses.test's 16-count after the three-card answer now tries with 4D instead of 4H).
+
 ## Sources
 
 - **The convention:** control (cue) bids once a suit is agreed in a game

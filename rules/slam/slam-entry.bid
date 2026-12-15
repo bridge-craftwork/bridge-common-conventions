@@ -255,6 +255,12 @@ define kc_open(x) = kc_shown(x) | (no_shown_eight, !our_notrump, last_suit(x))
 # partner's floor (as `slam_values`), or, when he has limited his hand to a
 # range of seven points or less (a preempt, a weak two), his top does and
 # my hand has four losers or fewer (as `slam_values_limited`).
+# The slam layer's verdict in a minor (`we.worth_yes` / `we.worth_ask`:
+# the double-dummy table over what partner may hold, with my shape). For
+# the asker's private `when` only: partner reads the ask, not this
+# (2026-12-14: in a `shows` it made the 4m agreement read weaker and
+# opener signed off where he used to ask).
+define minor_layer(x) = x is C | x is D, we.worth_yes(6, x, 0) | we.worth_ask(6, x, 0)
 define fit_slam_values(x) = slam_count(x) | (slam_count_max(x), losers <= 4, partner.points.max - partner.points.min <= 6)
 
 # Two side suits, beside t, of 2+ cards without the ace or king.
