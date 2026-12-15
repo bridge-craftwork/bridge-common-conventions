@@ -132,7 +132,8 @@ card    21GF-DEFAULT bidding_conventions/splinters:singleton=any
 dealer  N
 vul     None
 S KQ74.A852.K863.K      | 1S 2C                | 4C     | any: a singleton king splinters
-S KT74.Q852.Q863.A      | 1S P                 | 4C     | any: a singleton ace splinters
+S KQ74.Q852.QJ63.A      | 1S P                 | 4C     | any: a singleton ace splinters (13 working HCP)
+S KT74.Q852.Q863.A      | 1S P                 | 2NT    | any: 11 HCP with the singleton ace is 7 working: Jacoby 2NT, the ace counts once
 card    21GF-DEFAULT bidding_conventions/splinters:singleton=no_ace
 dealer  N
 vul     None
@@ -141,4 +142,4 @@ card    21GF-DEFAULT bidding_conventions/splinters:singleton=no_ace_king
 dealer  N
 vul     None
 S KQ74.A852.K863.K      | 1S 2C                | X      | no_ace_king: the singleton king does not
-S KT74.A852.Q863.Q      | 1S P                 | 4C     | no_ace_king: a singleton queen splinters
+S KQ74.A852.J863.Q      | 1S P                 | 4C     | no_ace_king: a singleton queen splinters (13 working HCP)
