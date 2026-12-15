@@ -480,6 +480,33 @@ Rulings (Rick, 2026-12-14, answering the open questions): `ask=strong_2c` is dro
 
 Precision's natural 2C (10-15, 6+ clubs) was read by the strong-2C response blocks: partner answered it with the strong waiting 2D, positives and so on. Cause, pack side: every `after 2C ...` block in this module applied to any 2C opening; the opening's own `when` (!prec) never reached its responses. Each block now carries `!prec`. Over a Precision 2C there is no response rule yet (a pass). **Queued gap:** natural responses to Precision's 2C (10-15, 6+ clubs: raises, new suits, 2NT) are not written. Measured on the Precision boards (SCS*, SCS16*, the strong-2C scenarios, `--limit 100`, 2,805 boards; 116 changed): the actor's contract errors +117 IMPs at p default (halves +127 / -10, differ), +340 at p = 1 (halves +237 / +103, agree).
 
+## 2C (overcall): double = bust, pass = waiting (Rick 2026-12-14)
+
+Rick 2026-12-14 ruled the structure over their overcall of our 2C (two-
+and three-level, `2C (2x)` and `2C (3x)`):
+
+- Responder: DOUBLE is the bust, a double negative (under 3 HCP, as the
+  second negative; the 3 is my decision, mirroring the uncontested 2D /
+  second-negative split). PASS is the game-forcing waiting call (3+ HCP,
+  nothing to show) and replaces the 2D waiting. Positives are as before,
+  natural and game forcing. The old penalty double is gone.
+- Opener over the double: game in hand (3NT with 24+ balanced and their
+  suit stopped; 4H or 4S with six and three losers at most), a bid to
+  play (his suit, or 2NT with 22-23 and a stopper), non-forcing, or the
+  cue of their suit asking for a stopper (round force, `ask=stopper`).
+- Opener over the pass: as after 2C-2D, the game force set by his next
+  call; the double stays cooperative (partner may pass for penalties);
+  the cue of their suit asks for a stopper. Responder answers a stopper
+  ask with 3NT and a stopper.
+- The language lets a pass set a force only under `pass_forcing`, so the
+  waiting pass does not set the game force itself.
+
+Gaps left: the answer to the cue without a stopper (no rule: the runout);
+2C (X) (lead-directing, systems on) and overcalls at the four level and
+above are unchanged; opener's balanced 24+ hands without a stopper over
+the double have the cue only. The structure is Rick's ruling; I found no
+named convention to cite for it.
+
 ## Sources
 
 - **Rick's rulings (2026-12-07):** the unbalanced strong cut as one tuning pair shared with base.bid's one-level top (not the card's 2♣ floor); 2♣ (their overcall) P then 3NT reads below the 3NT opening, as the uncontested 3NT rebid. Runs in `bcc-worktrees/tfu2-runs/`.
@@ -535,4 +562,5 @@ Precision's natural 2C (10-15, 6+ clubs) was read by the strong-2C response bloc
   the usual statement is that 2C is forcing to game unless responder
   has bid the second negative and opener rebids notrump; the pack plays it
   as Rick ruled.
+- **Rick, 2026-12-14:** 2C (overcall): double = bust, pass = game-forcing waiting, positives as before; opener's replies as in the section above. Evidence: `strong-openings.test` (the cases under "2C (overcall): double = bust") and the measurement in the PR.
 - **Rick, 2026-12-14:** `ask=strong_2c` dropped; Precision's natural 2C not answered by the strong-2C blocks (`!prec`). Evidence: `strong-openings.test` (the cases under those headings) and the measurement above.

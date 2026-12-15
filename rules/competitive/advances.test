@@ -216,3 +216,35 @@ card    21GF-DEFAULT
 dealer  E
 vul     None
 N AKQ874.KJ92..KJ3      | 1D P P X 1H P 2D | 2S | 19, six spades: the double did not show it
+
+# The overcaller's second call after advancer's 1NT, and in the pass-out
+# seat (rr-2026-12 round robin, board 1: responder-rebids.bid made an
+# "invitational" 2NT on 5-1-3-4 with 13 HCP; the five-card rebid in the
+# pass-out seat needed six). Board hands from Thorvald's event.
+card    Brill
+dealer  N
+vul     None
+S AKT97.3.KQ5.J542       | P 1C 1S P 1N P                 | P  | board 1: 13 HCP, a singleton heart, 1NT is 8-11: no invitation
+S AKT97.3.KQ5.J542       | P 1C 1S X P 1N P 2H P P        | 2S | board 1: the pass-out seat, five spades short in their hearts
+dealer  E
+S AKT97.32.KQ5.K54       | 1C 1S P 1N P                   | 2N | 16 total points over 8-11: invite
+S AKT97.32.KQ5.A54       | 1C 1S P 1N P                   | 3N | 17 total points: game
+S AKQT97.3.KQ5.AJ4       | 1C 1S P 1N P                   | 4S | six spades and game values
+S KQT972.3.K5.AJ54       | 1C 1S P 1N P                   | 3S | six spades, the invitation
+S AKT97.32.Q54.KJ4       | 1C 1S P 1N P                   | P  | 14 total points: pass
+N AKT97.32.Q54.K42       | 1C P P 1S P 2S P               | P  | balancing raise 11-13, 10 HCP: no game
+N AKT97.32.KQ5.A54       | 1C P P 1S P 2S P               | 4S | balancing raise, 17 total points: game
+
+# Round robin 2026-12, board 5 (Brill): the strong raises of a balancing
+# overcall once RHO has acted, and advancing a balancing two-level one.
+card    Basic-Bridge
+dealer  N
+vul     NS
+# seat hand                 | auction            | expect | why
+E  KQJ2.A72.6542.QJ         | 1D P P 1H X        | 2H     | board 5: 13 HCP, three hearts: the 12-13 raise, not the Law's 0-11 compete
+E  KQJ2.A72.6542.QJ         | 1D P P 1H 1S       | 2H     | board 5, over their 1S: the same raise
+E  KQJ2.A72.6542.QJ         | 1S P P 2H P        | 3H     | board 5: 13 HCP, three hearts, partner balanced: the invitation
+E  AQJ2.K72.Q542.QJ         | 1S P P 2H P        | 4H     | 14 HCP, three hearts: game
+E  KQJ2.A72.6542.QJ         | 1S P P 2H X        | 3H     | over their double too
+W  5.AKJ72.K54.A642         | 1S P P 2H P 3H P   | 4H     | the balancer with the top of his range accepts
+W  5.KJ972.Q54.K642         | 1S P P 2H P 3H P   | P      | a minimum declines

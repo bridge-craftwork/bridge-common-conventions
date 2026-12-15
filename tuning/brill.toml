@@ -5,6 +5,7 @@
 description = "Brill robots (the dailies)"
 
 [tuning]
+"responses.weak_jump_shift.default" = false      # plays its own jump shifts, not the 2/1 card's weak ones (Rick 2026-12-14)
 "preempts.weak_two.treatment" = "side_major_four"      # Brill /explain 2026-10-15, was `system is brill`
 "preempts.three_level.side_major_four" = true          # Brill /explain 2026-10-15 ("Preempt")
 "preempts.four_level.natural_minor" = true             # Brill /explain 2026-10-15 (4- and 5-level openings)

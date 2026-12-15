@@ -28,6 +28,7 @@ module splinters "Splinters over 1♥ / 1♠"
   skill  bidding_conventions/splinters
   param  by_resp = by_responder default true
   param  by_open = by_opener default true
+  param  sstyle  = singleton default no_honour   # no_honour | any | no_ace | no_ace_king (Rick 2026-11-24)
   param  cue     = bidding_conventions/control_bids default false
   param  style   = bidding_conventions/control_bids:style default first_or_second_round
   param  rkcb   = bidding_conventions/roman_keycard default false
@@ -62,14 +63,16 @@ module splinters "Splinters over 1♥ / 1♠"
 # splinters with a maximum, 10-11 and four trumps.
 after 1H (P) when by_resp
   3S  "Splinter: 4+ hearts, game values, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=t_splinter_values_most_support_points_min
-      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
+      shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
+      shows hcp>=t_splinter_values_most_hcp_min
+      when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  !passed_hand
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of Jacoby 2NT
   3S  "Splinter: 4+ hearts, {t_splinter_values_most_hcp_min}-11, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(H)>=t_splinter_values_most_support_points_min
+      shows H>=4, spl_short(S), hcp>=t_splinter_values_most_hcp_min, tp(H)>=t_splinter_values_most_support_points_min
+      when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1
       when  passed_hand
       sets  trump=H, forcing=game
       artificial
@@ -77,14 +80,16 @@ after 1H (P) when by_resp
 
 after 1M (P) when by_resp
   4x  "Splinter: 4+ {M}, game values, at most one {x}"  alert
-      shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), tp(M)>=13
-      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
+      shows M>=4, spl_short(x), tp(M)>=13
+      shows hcp>=t_splinter_values_most_hcp_min
+      when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_hcp_max
       when  x is not M, M is S | x is not S, !passed_hand
       sets  trump=M, forcing=game
       artificial
       priority 2
   4x  "Splinter: 4+ {M}, {t_splinter_values_most_hcp_min}-11, at most one {x}"  alert
-      shows M>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1, tp(M)>=13
+      shows M>=4, spl_short(x), hcp>=t_splinter_values_most_hcp_min, tp(M)>=13
+      when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_12_hcp_min-1
       when  x is not M, M is S | x is not S, passed_hand
       sets  trump=M, forcing=game
       artificial
@@ -98,7 +103,8 @@ after 1M (P) when by_resp
 after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
   4x  "Splinter: 4+ {M}, game values, at most one {x} (their suit)"  alert
       shows M>=4, spl_short(x), tp(M)>=15
-      shows hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max | (hcp=t_splinter_values_most_11_hcp_min, x=0)
+      shows hcp>=t_splinter_values_most_11_hcp_min
+      when  hcp=t_splinter_values_most_12_hcp_min..t_splinter_values_most_15_hcp_max | (hcp=t_splinter_values_most_11_hcp_min, x=0)
       sets  trump=M, forcing=game
       artificial
       priority 2
@@ -111,7 +117,8 @@ after 1M (2x) when by_resp, x is not M, M is S | x is not S, !passed_hand
 after 1H (1S) when by_resp, !passed_hand
   3S  "Splinter: 4+ hearts, game values, at most one spade (their suit)"  alert
       shows H>=4, spl_short(S), tp(H)>=t_splinter_values_most_support_points_min
-      shows hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max
+      shows hcp>=t_splinter_values_most_hcp_min
+      when  hcp=t_splinter_values_most_hcp_min..t_splinter_values_most_15_hcp_max
       sets  trump=H, forcing=game
       artificial
       priority 2
@@ -124,15 +131,17 @@ after 1H (1S) when by_resp, !passed_hand
 # same hands raise to game (rebids.bid).
 after 1m (P) 1H (P) when by_open, !(twalsh, m is C)
   3S  "Splinter: 4 hearts, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one spade"  alert
-      shows H>=4, S<=1, !has(A,S), !has(K,S), !has(Q,S), !has(J,S), tp(H)>=t_splinter_most_spade_support_points_min
-      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, S=0)
+      shows H>=4, spl_short(S), tp(H)>=t_splinter_most_spade_support_points_min
+      shows hcp>=t_splinter_most_spade_hcp_min
+      when  hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, S=0)
       sets  trump=H, forcing=game
       artificial
       priority 2                       # ahead of the raise to game
 after 1x (P) 1M (P) when by_open, !(twalsh, x is C)
   4y  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {y}"  alert
-      shows M>=4, y<=1, !has(A,y), !has(K,y), !has(Q,y), !has(J,y), tp(M)>=19
-      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, y=0)
+      shows M>=4, spl_short(y), tp(M)>=19
+      shows hcp>=t_splinter_most_spade_hcp_min
+      when  hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, y=0)
       when  y is not M, y is not x, M is S | y is not S
       sets  trump=M, forcing=game
       artificial
@@ -334,7 +343,13 @@ after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is n
 # `tp(t) - wasted_hcp`, or `hcp + length_points - wasted_hcp` for the hand
 # that holds the long trumps: Rick, 2026-11-25) against a threshold set by
 # what the splinter showed.
-define spl_short(s) = s<=1, !has(A,s), !has(K,s), !has(Q,s), !has(J,s)
+# The short suit: a void or a singleton. By default (`no_honour`, today's
+# bidding) the singleton holds no honour, A K Q or J (Rick 2026-11-24, ruling
+# 2026-12-14: keep it the default). The treatment `singleton` allows more:
+# `any` the ace too, `no_ace` a king, queen or jack, `no_ace_king` a queen
+# or jack. Allowing a singleton honour loses until the valuation counts it
+# once and discounts opener's wasted values (notes, "The splinter singleton").
+define spl_short(s) = s<=1, sstyle is any | !has(A,s), sstyle is any | sstyle is no_ace | !has(K,s), sstyle is not no_honour | !has(Q,s), sstyle is not no_honour | !has(J,s)
 define spl_bare(t, s) = (t is not C, s is not C, C>=2, !has(A,C), !has(K,C)) | (t is not D, s is not D, D>=2, !has(A,D), !has(K,D)) | (t is not H, s is not H, H>=2, !has(A,H), !has(K,H)) | (t is not S, s is not S, S>=2, !has(A,S), !has(K,S))
 
 # Opener over a two-over-one: a double jump (1♠–2♥–4♣/4♦) agrees
@@ -521,7 +536,8 @@ after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not
 after 1m (P) 1H (P) 1S (P) when by_resp, !(twalsh, m is C)
   4y  "Splinter: 4+ spades, game values, at most one {y}"  alert
       shows S>=4, spl_short(y), tp(S)>=15
-      shows hcp=12..15 | (hcp=11, y=0)
+      shows hcp>=11
+      when  hcp=12..15 | (hcp=11, y=0)
       when  y is C | y is D, y is not m
       sets  trump=S, forcing=game
       artificial
@@ -579,8 +595,9 @@ after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(t
 # with the short suit stopped, else five of the minor.
 after 1m (P) when by_resp, !passed_hand
   3x  "Splinter: 5+ {m}, game values, at most one {x}"  alert
-      shows m>=5, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), H<=3, S<=3
-      shows hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max, tp(m)>=t_splinter_values_most_14_support_points_min
+      shows m>=5, spl_short(x), H<=3, S<=3
+      shows hcp>=t_splinter_values_most_11_hcp_min, tp(m)>=t_splinter_values_most_14_support_points_min
+      when  hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max
       when  x is not m, m is C | x is not C
       sets  trump=m, forcing=game
       artificial
@@ -602,8 +619,9 @@ after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
 # transfer, so not there.
 after 1D (P) when by_resp, !passed_hand
   4C  "Splinter: 5+ diamonds, game values, at most one club"  alert
-      shows D>=5, C<=1, !has(A,C), !has(K,C), !has(Q,C), !has(J,C), H<=3, S<=3
-      shows hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max, tp(D)>=t_splinter_values_most_14_support_points_min
+      shows D>=5, spl_short(C), H<=3, S<=3
+      shows hcp>=t_splinter_values_most_11_hcp_min, tp(D)>=t_splinter_values_most_14_support_points_min
+      when  hcp=t_splinter_values_most_11_hcp_min..t_splinter_values_most_15_hcp_max
       sets  trump=D, forcing=game
       artificial
       priority 2
@@ -612,8 +630,9 @@ after 1D (P) 4C (P) when by_resp
       priority 12
 after 1C (P) 1D (P) when by_open, !twalsh
   3x  "Splinter: 4 diamonds, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one {x}"  alert
-      shows D>=4, x<=1, !has(A,x), !has(K,x), !has(Q,x), !has(J,x), tp(D)>=t_splinter_most_spade_support_points_min
-      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, x=0)
+      shows D>=4, spl_short(x), tp(D)>=t_splinter_most_spade_support_points_min
+      shows hcp>=t_splinter_most_spade_hcp_min
+      when  hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, x=0)
       when  x is H | x is S
       sets  trump=D, forcing=game
       artificial
@@ -635,15 +654,17 @@ after 1C (P) 1D (P) 3x (P) when by_open, !twalsh, x is H | x is S
 # bids of the four-level answers are not written for these.
 after 1x (P) 1M (P) when by_open, o3, !(twalsh, x is C)
   3D  "Splinter: 4 {M}, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one diamond"  alert
-      shows M>=4, D<=1, !has(A,D), !has(K,D), !has(Q,D), !has(J,D), tp(M)>=t_splinter_most_spade_support_points_min
-      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, D=0)
+      shows M>=4, spl_short(D), tp(M)>=t_splinter_most_spade_support_points_min
+      shows hcp>=t_splinter_most_spade_hcp_min
+      when  hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, D=0)
       when  x is C
       sets  trump=M, forcing=game
       artificial
       priority 3                       # ahead of the four-level splinter with the same hand
   3H  "Splinter: 4 spades, {t_splinter_most_spade_17_hcp_min}-{t_splinter_most_spade_hcp_max}, at most one heart"  alert
-      shows S>=4, H<=1, !has(A,H), !has(K,H), !has(Q,H), !has(J,H), tp(S)>=t_splinter_most_spade_support_points_min
-      shows hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, H=0)
+      shows S>=4, spl_short(H), tp(S)>=t_splinter_most_spade_support_points_min
+      shows hcp>=t_splinter_most_spade_hcp_min
+      when  hcp=t_splinter_most_spade_17_hcp_min..t_splinter_most_spade_hcp_max | (hcp=t_splinter_most_spade_hcp_min, H=0)
       when  M is S
       sets  trump=S, forcing=game
       artificial

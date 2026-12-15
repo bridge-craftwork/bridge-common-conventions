@@ -511,7 +511,9 @@ after michaels_1m 2m (*) when partner.H>=5, partner.S>=5
   4S  "Game in spades over their bid"
       shows S>=4, S>=H
       priority -3
-  P   "No fit worth competing with"  priority -10
+  P   "No fit worth competing with"
+      when  !passes_out_artificial   # never pass out partner's artificial two-suiter (base.bid)
+      priority -10
 
 # ── Advancer after Michaels over a major ─────────────────────────────
 # Partner has the other major and an unknown minor (Rick, 2026-10-13:
@@ -618,7 +620,9 @@ after michaels_1maj 2M (*) when partner.S>=5 | partner.H>=5
       shows H>=3, hcp<=12
       when  M is S
       priority -2
-  P   "No fit worth competing with"  priority -10
+  P   "No fit worth competing with"
+      when  !passes_out_artificial   # never pass out partner's artificial two-suiter (base.bid)
+      priority -10
 
 # The Michaels bidder passes advancer's own suit (with pass_or_correct
 # only 3♦ is advancer's own).
@@ -737,7 +741,9 @@ after (1D) 2N (P) | (1D) 2N (X) when partner.C>=5, partner.H>=5
       sets  forcing=round
 
 after (1x) 2N (*) when partner.longest>=5, partner.second_longest>=5
-  P   "No fit worth competing with"  priority -10
+  P   "No fit worth competing with"
+      when  !passes_out_artificial   # never pass out partner's artificial two-suiter (base.bid)
+      priority -10
 
 # ── The two-suiter's rebid ───────────────────────────────────────────
 # Advancer's preference said nothing about strength beyond "no jump",

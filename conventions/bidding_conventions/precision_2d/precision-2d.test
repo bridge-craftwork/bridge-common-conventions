@@ -35,3 +35,20 @@ S KJ4.AQ53.4.AJ974      |                     | 2D     | 3-4-1-5: 2D under with_
 # The default shapes with the strong club: 4-3-1-5 is not a 2D opening.
 card    21GF-DEFAULT bidding_conventions/precision_2d=true bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false
 S AQ54.KJ3.4.K9543      |                     | 1D     | default shapes: 4-3-1-5 is not 2D
+
+# Standard Modern Precision's answers to the 2NT inquiry (Neill pp. 83-84): the strong club on.
+card    21GF-DEFAULT bidding_conventions/precision_2d=true bidding_conventions/precision_2d:shapes=with_4315 bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false
+dealer  S
+vul     None
+
+# seat hand | auction | expect | why
+S KQT2.T652.Q.KT93       | 2D P 2N P | 3C | any minimum: 3C
+S KQT5.K73.7.KJ874       | 2D P 2N P | 3C | a minimum 4-3-1-5 still says 3C
+S AK93.QT43.T.AJ52       | 2D P 2N P | 3D | maximum, 4-4 in the majors: game forcing
+S Q864.A43.2.AKQT5       | 2D P 2N P | 3H | maximum 4-3-1-5: three hearts
+S AJ2.T962.2.AKQJT       | 2D P 2N P | 3S | maximum 3-4-1-5: three spades
+N QJT9.643.QJ2.AT8       | 2D P 2N P 3C P | 3D | asks for a three-card major
+S J654.AQ3.9.AJ983       | 2D P 2N P 3C P 3D P | 3H | three hearts
+S Q86.KT65.4.KQJ54       | 2D P 2N P 3C P 3D P | 3S | three spades
+S AT62.K872.4.KT83       | 2D P 2N P 3C P 3D P | 3NT | four-four in the majors
+S KJ84.JT2.8.AJT94       | 2D P 2H P | 2S | 4-3-1-5: out of a 3-3 heart fit into a 4-3 spade fit

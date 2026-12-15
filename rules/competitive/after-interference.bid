@@ -197,6 +197,11 @@ after 1x (1y)
   cheapest(y) "cue bid, limit raise or better in {x}"
       alert  artificial
       shows  x>=3, hcp+length_points>=t_cue_bid_limit_points_min
+      # The natural five-card major comes first (Brill round robin
+      # 2026-12, board 14: KT.T9863.Q8.AQ97 cued 1C (1S) 2S instead of
+      # 2H, 19 tables, -133): the cue is for the hand that cannot show
+      # its own suit, or has game values and shows it later.
+      shows  (S<=4 | x is S | y is S | hcp>=t_band_hcp_min), (H<=4 | x is H | y is H | hcp>=t_band_hcp_min)
       when   cue_raise, x is H | x is S | x>=4
       sets   forcing=round
       priority 1
@@ -849,16 +854,21 @@ after 1x (1y) X (P) | 1x (2y) X (P) | 1x (3y) X (P)
       when  x is not C, y is not C
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
       priority -1
-  # Partner promised four, so three is an eight-card fit and BBA bids it
-  # once it has nothing else: `1D (1S) X (P) 2H` on KQ6.832.KT84.A64.
+  # Partner promised four, so three is an eight-card fit and BBA bids it:
+  # `1D (1S) X (P) 2H` on KQ6.832.KT84.A64, which holds four diamonds,
+  # so the three-card raise comes before naming a minor. It shares the
+  # four-card raise's priority so that partner reads the call as both
+  # (three or more), not as the four-card rule alone: Thorvald's round
+  # robin 2026-12, board 1, E's 2H on 832.AJ8.AJ6.K986 was announced as
+  # four hearts (pack #285; a call is read by the highest-priority rules
+  # for it, LANGUAGE.md section 8). Its lower descriptiveness keeps it
+  # below the four-card bids, the notrump rebid and the six-card rebid.
   cheapest(S) "Three spades, minimum"
       shows S>=3, hcp<=t_band_16_hcp_min-1
       when  x is not S, y is not S, partner.S>=4
-      priority -2
   cheapest(H) "Three hearts, minimum"
       shows H>=3, hcp<=t_band_16_hcp_min-1
       when  x is not H, y is not H, partner.H>=4
-      priority -2
   cheapest(x) "rebids {x}, five cards, minimum"
       shows x>=5, hcp<=t_band_16_hcp_min-1
       priority -2
@@ -911,6 +921,91 @@ after 1x (1y) 2y (P) | 1x (2y) 3y (P) | 1x (3y) 4y (P) when y is not x   # their
       priority -2
   cheapest(x) "minimum, signs off"
       priority -3
+
+# ── Opener when the cue bid is doubled ───────────────────────────────
+# Brill round robin 2026-12, board 14 (2SX down three at 10 tables):
+# 1C (1S) 2S (X) had no rule for opener, who passed as "no rule", and
+# the cue bidder then passed his own artificial 2S doubled. Standard
+# practice (support cue bids, doubled): pass shows nothing extra and
+# asks partner to bid again, redouble accepts. Opener's pass is not a
+# sign-off: the cue bidder never passes it (below, and base.bid's
+# `passes_out_artificial` for every other catch-all).
+after 1x (1y) 2y (X) | 1x (2y) 3y (X) when y is not x
+  XX  "redouble, accepts, {t_band_support_points_min}+ total points"
+      shows hcp+length_points>=t_band_support_points_min
+  P   "minimum, nothing extra"
+      shows hcp+length_points<=t_band_support_points_min-1
+      priority -2
+  # Opener's natural bids (round robin 2026-12 leftovers): the same
+  # {t_band_support_points_min}+ as the redouble, naming what he has: a five-card
+  # second suit, a six-card rebid, or in a minor 3NT with their suit
+  # stopped. At the two-level cue only 3NT and what stays below four
+  # exist. The cue bidder, who holds 11+, then bids the game (below).
+  # Standard practice, not yet cited (after-interference.notes.md).
+  cheapest(S) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows S>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not S, y is not S, cheapest_rank(S)<=18
+      priority 1
+  cheapest(H) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows H>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not H, y is not H, cheapest_rank(H)<=18
+      priority 1
+  cheapest(D) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows D>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not D, y is not D, cheapest_rank(D)<=18
+      priority 1
+  cheapest(C) "natural, a five-card second suit, {t_band_support_points_min}+ total points"
+      shows C>=5, hcp+length_points>=t_band_support_points_min
+      when  x is not C, y is not C, cheapest_rank(C)<=18
+      priority 1
+  cheapest(x) "natural, rebids six or more {x}, {t_band_support_points_min}+ total points"
+      shows x>=6, hcp+length_points>=t_band_support_points_min
+      when  cheapest_rank(x)<=18
+      priority 1
+  3N  "natural, balanced, a stopper in {y}, {t_band_support_points_min}+ total points"
+      shows balanced, stop(y), hcp+length_points>=t_band_support_points_min
+      when  x is C | x is D
+      priority 1
+
+# The cue bidder after opener's natural bid over the doubled cue: he
+# showed extras on top of 11+, so game (the same calls as after the
+# redouble).
+after 1x (1y) 2y (X) 2z (P) | 1x (1y) 2y (X) 3z (P) | 1x (2y) 3y (X) 3z (P) when y is not x, z is not y
+  4{x} "game, accepted"   when  x is H | x is S
+  3N   "game, accepted, a stopper in {y}"     shows stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, accepted"
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "to play in {x}"
+       priority -5
+after 1x (1y) 2y (X) 3N (P) | 1x (2y) 3y (X) 3N (P) when y is not x
+  P   "Game reached"
+
+# The cue bidder after opener's pass of the doubled cue: the pass showed
+# a minimum, the cue 11+ with no upper limit. Never pass: game with 13+,
+# else the limit raise in the suit.
+after 1x (1y) 2y (X) P (P) | 1x (2y) 3y (X) P (P) when y is not x
+  4{x} "game, 13+"   shows strength(hcp+length_points, hcp, min_open)>=game
+       when  x is H | x is S
+  3N   "game, 13+ with a stopper in {y}"       shows strength(hcp+length_points, hcp, min_open)>=game, stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, 14+"                shows hcp+length_points>=14
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "limit raise, {t_cue_bid_limit_points_min}-12 total points"
+       shows x>=3
+       priority -5
+# And after the redouble: 25+ between the hands, so game.
+after 1x (1y) 2y (X) XX (P) | 1x (2y) 3y (X) XX (P) when y is not x
+  4{x} "game, accepted"   when  x is H | x is S
+  3N   "game, accepted, a stopper in {y}"     shows stop(y)
+       when  x is C | x is D
+  5{x} "game in the minor, accepted"
+       when  x is C | x is D
+       priority -1
+  cheapest(x) "to play in {x}"
+       priority -5
 
 # Responder after opener's sign-off: the cue bid was 11+ with no upper
 # limit, so with 13+ responder bids the game himself.
@@ -1010,6 +1105,25 @@ after 1x (2y) X (3z) when y is not x
   cheapest(x) "Six or more {x}, {t_band_hcp_min_2}+"
       shows x>=6, hcp>=t_band_hcp_min_2
   P   "No further bid"  priority -10
+
+# Opener after their redouble of partner's negative double (Brill round
+# robin 2026-12, board 10: 975.76.KQJ8.AK85 over 1D (1S) X (XX) had no
+# rule and passed, 1S redoubled +2). The redouble shows spade strength and
+# promises nothing about us, so opener bids a four-card major for the
+# one partner promised, or a long suit of his own, and otherwise passes:
+# the negative doubler (responder-rebids.bid) runs with a weak hand.
+after 1x (1y) X (XX) | 1x (2y) X (XX) | 1x (3y) X (XX) when y is not x
+  cheapest(S) "Four spades, escapes the redouble"
+      shows S>=4
+      when  x is not S, y is not S
+  cheapest(H) "Four hearts, escapes the redouble"
+      shows H>=4
+      when  x is not H, y is not H
+  cheapest(x) "Six or more {x}"
+      shows x>=6
+      priority -1
+  P   "Nothing to add, partner decides"
+      priority -10
 
 # They jumped over the double. Most of these hands pass in the corpus,
 # so opener only bids on with real extras: a four-card major for the one

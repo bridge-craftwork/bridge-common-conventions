@@ -1,0 +1,13 @@
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# Defence against a natural (Precision) 2C opening. Hands are our own.
+E AQ73.KJ54.A62.54 | 2C | X | short clubs, the other three: takeout
+E KQ9753.A4.K54.65 | 2C | 2S | six good spades, 12+: overcall
+E AJ3.KQ4.QJ5.A987 | 2C | 2NT | 15-17 balanced, a club stopper
+E K83.Q64.J742.T97 | 2C | P | nothing to say
+W Q93.K42.J854.A82 | 2C X P | 3D | partner doubled: a jump with 10 HCP and four diamonds
+W 8742.K42.J54.J72 | 2C X P | 2S | partner doubled: four spades, weak
+W K86.QJ742.Q83.83 | 2C 2H P | 3H | raise partner's overcall: five hearts and a fit

@@ -2137,6 +2137,100 @@ third (14 or less), lost -65.1 (halves -37.0 / -28.1, agree): the
 15-support-point openers tried with 3H and responder drove on over the
 narrower 4H. Rounding the third up gave the same 14 and the same loss.
 
+## The three-card raise before a least lie; least lies accepted by design (Rick, 2026-12-14)
+
+Thorvald's round robin 2026-12, board 4: W's 2C on J98.KQJ6.J7.KJ98 after
+1C (1D) 1S (P) was the least lie ("Rebids {x}", priority -6), read by the
+5+ rules (-1/-4) and announced as five clubs. Rick chose: raise partner's
+freely bid major with three before a four-card minor rebid. The new rule
+(opener's block after a one-level free bid and their pass) shares the
+four-card raise's priority 0, so partner reads the raise as three or
+more, and needs no five of opener's own suit. The ruling of 2026-10-09
+stands: a minor's rebid shows 5+. **Every other least lie is accepted by
+design** (Rick, 2026-12-14): a call made by a fallback with nothing
+better to say is read by the rule it imitates, as the five-card major
+rebid read as six already is (2026-10-16).
+
+Measured (targeted, `errors_diff.py`, merge base 99fe8df vs this branch,
+`compare --par-all`), 1,000 deals each from `rbb select`: N 11-15 with
+three of the major S bids freely over E's overcall and four of a minor.
+
+| Pool | Card | Changed | VERDICT | per changed board | per population board | halves |
+|---|---|---|---|---|---|---|
+| spades | 21GF-DEFAULT | 29 | +54.3 | +1.87 | +0.054 | +26.2 / +28.1 agree |
+| hearts | 21GF-DEFAULT | 21 | +17.6 | +0.84 | +0.018 | +10.8 / +6.7 agree |
+| spades | Brill-GIB-BBO | 32 | +65.5 | +2.05 | +0.066 | +29.3 / +36.2 agree |
+| hearts | Brill-GIB-BBO | 18 | +3.5 | +0.20 | +0.004 | -3.2 / +6.7 differ |
+
+## The minimum notrump rebids read the card's opening floor (Rick, 2026-12-14; held for a decision)
+
+Round robin 2026-12, board 16: N's 1NT rebid on J85.K43.AT953.K3 (11
+HCP, a 5-3-3-2 opening on the normal 12-total-point floor) was made by
+the "Minimum, no fit" fallback and read by the 1NT rebid as 12-14. Rick
+chose (option a): the floor follows the card's own opening floor. The
+uncontested minimum notrump rebids (1NT 12-14 and 12-13, the Walsh
+12-17, the 2NT over a two-level response, `hides_sp`) show
+`hcp+length_points>=min_open` (general.min_hcp_open, 12 total points)
+instead of `tuning.rebids.opener.rebid.band.hcp_min` (12 HCP): the
+board's 1NT reads 11-14. Kept: the contested 1NT rebids keep the tuning
+floor (the wider floor made the stopper 1NT less descriptive than a
+one-level suit: rebids.test, 1C 1D 1H P); below the old floor opposite a
+passed hand the 1NT gives way to the pass (Rick 2026-12-11,
+`nt_min_rebid`, a hand condition).
+
+Measured (merge base 99fe8df, `errors_diff.py`, 2,000 deals a pool):
+- N 10-11 HCP 5-3-3-2, S 5-12: 83 changed, +42.0 (+0.51 per changed
+  board, +0.021 per board, halves +33.7 / +8.3 agree), the same on
+  21GF-GIB and Brill-GIB-BBO.
+- N 11-14 balanced, S 9-13 (responder after every 1NT rebid): 21GF-GIB
+  255 changed, -110.9 (-0.44 per changed board, -0.055 per board,
+  halves -1.4 / -109.5 agree); 21GF-DEFAULT 245 changed, -82.0 (-0.33,
+  -0.041, halves +6.6 / -88.5 differ). Opener read from 11, responder
+  invites where he bid game: `P 1N P: 3N -> 2N` -109 on 54 boards,
+  `P 2S P: 4S -> 3S` -60 on 19.
+- Five responder-rebid `.test` cases change the same way (fit.test:15,
+  responder-rebids.test:11, 114, 115, 480) and are left failing here.
+
+Below Rick's -0.1 line: held. Options: responder's game cuts read the
+1NT rebid's likely range rather than its floor; or the floor change on
+the light-opening cards only.
+
+**Second round (Rick, 2026-12-14: option a, responder's cuts must not
+lose).** responder-rebids.bid's 1NT-rebid cuts (`nt_rebid_*`, the 3M/4M
+raises) read opener at the nominal floor for the call,
+`t_nt_rebid_floor` (12), never below his honest floor: points +
+max(partner.hcp.min, 12), written out with released terms. #183's
+`minimum(tp(x))` / `maximum(tp(x))` do not fit here: they place the
+caller's own hand in its own range, not partner's. Four of the five
+responder tests pass again. Measured with rbb main 46d5824, merge base
+4b6ec07, 2,000 deals a pool:
+
+| Pool | Card | Changed | VERDICT | per changed | per board | halves |
+|---|---|---|---|---|---|---|
+| N 10-11 5-3-3-2 | 21GF-GIB | 50 | +6.5 | +0.13 | +0.003 | -1.6 / +8.1 differ |
+| N 10-11 5-3-3-2 | 21GF-DEFAULT | 49 | +12.5 | +0.26 | +0.006 | +4.4 / +8.1 agree |
+| N 11-14 bal., S 9-13 | 21GF-GIB | 120 | -27.6 | -0.23 | -0.014 | +27.8 / -55.4 differ |
+| N 11-14 bal., S 9-13 | 21GF-DEFAULT | 118 | -29.6 | -0.25 | -0.015 | +27.8 / -57.4 differ |
+
+The `3N -> 2N` loss is gone. What remains runs through `strength(...)`'s
+*likely* floor, which the engine put at 13 for the 12-14 reading and puts
+at 12 for 11-14 (a nominal 12 cannot restore a 13): new-minor-forcing.bid's
+game cuts after 1x-1S-1NT-2m-2S (`P 2S P: 4S -> 3S`, -60 on 19 boards)
+and fit.bid's `fit_game_values` (responder-rebids.test:114 still
+invites, left failing). No halves-agreeing loss.
+
+**Ruling (Rick, 2026-12-14, option c): accepted as is.** The minimum
+1NT rebid reads 11-14 honestly (the card's opening floor). Responder's
+1NT-rebid cuts keep the nominal 12 floor (`t_nt_rebid_floor`). The NMF
+loss through `strength(...)`'s likely floor (`1x-1S-1NT-2m-2S: 4S -> 3S`,
+-60 on 19 boards) is accepted, and responder-rebids.test:114 now
+expects the invite. After merging bottom-review 88bbc25 two newer tests
+showed the same drop in new-minor-forcing.bid's continuation cuts
+(new-minor-forcing.test:92 fell to "No rule applies"; fit.test:26 to a
+2NT "no fit" with six spades opposite two), so those cuts read opener's
+minimum 1NT at the nominal 12 too (`strength(points, hcp,
+t_nt_rebid_floor)`), as responder-rebids' do.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two

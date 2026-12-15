@@ -127,6 +127,114 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       prefer 0 - cheapest_rank(S)
       priority 12
 
+# ── 1x P 1M P 2M/3M P, responder's slam try (2026-12-14) ─────────────
+#
+# Partner raised my major and is limited; I am unlimited and the captain.
+# The control bid above wants slam values of my own (four losers or
+# fewer). A hand one loser short of that, with the count on partner's
+# maximum (`raise_slam_try`, slam-entry.bid), tries with its cheapest
+# control instead of bidding 4M: partner signs off in game with a
+# minimum for the raise (below) and cooperates otherwise. Not with the
+# values to ask on partner's floor (rkcb-1430.bid asks directly).
+# Measured on targeted deals (control-bids.notes.md, 2026-12-14).
+#
+# Opener tries the same way over the single raise 1M-2M (2026-12-14,
+# measured on its own targeted set); not over the limit raise 1M-3M,
+# where the try lost (control-bids.notes.md).
+
+after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 3M (P) | 1M (P) 2M (P) when !asked, !answered control
+  cheapest(C)  "Control bid in ♣, slam try"  alert
+      when  M is not C, !partner.cued(C), !me.cued(C), under_game(C)
+      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(C), denials_promised
+      sets  ask=control(C), ladder=control, forcing=game
+      artificial
+      prefer 0 - cheapest_rank(C)
+      priority 12
+  cheapest(D)  "Control bid in ♦, slam try"  alert
+      when  M is not D, !partner.cued(D), !me.cued(D), under_game(D)
+      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(D), denials_promised
+      sets  ask=control(D), ladder=control, forcing=game
+      artificial
+      prefer 0 - cheapest_rank(D)
+      priority 12
+  cheapest(H)  "Control bid in ♥, slam try"  alert
+      when  M is not H, !partner.cued(H), !me.cued(H), under_game(H)
+      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(H), denials_promised
+      sets  ask=control(H), ladder=control, forcing=game
+      artificial
+      prefer 0 - cheapest_rank(H)
+      priority 12
+  cheapest(S)  "Control bid in ♠, slam try"  alert
+      when  M is not S, !partner.cued(S), !me.cued(S), under_game(S)
+      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(S), denials_promised
+      sets  ask=control(S), ladder=control, forcing=game
+      artificial
+      prefer 0 - cheapest_rank(S)
+      priority 12
+
+# Partner's slam try over my raise: with a minimum for the raise I sign
+# off in game; otherwise I cooperate with the control bids below.
+after 1x (P) 1M (P) 2M (P) 2y (P) | 1x (P) 1M (P) 2M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 4y (P) | 1M (P) 2M (P) 2y (P) | 1M (P) 2M (P) 3y (P) when asked control(t)
+  4M  "signoff, minimum for the raise"
+      when  minimum
+      sets  ladder=control
+      priority 13
+
+# Partner's sign-off over my try: a try is not an ask, so I pass. Only
+# for the try (`!slam_values_limited`); with slam values of my own the
+# keycard ask over the sign-off stands (rkcb-1430.bid).
+after 1x (P) 1M (P) 2M (P) 2y (P) 4M (P) | 1x (P) 1M (P) 2M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 4y (P) 4M (P) | 1M (P) 2M (P) 2y (P) 4M (P) | 1M (P) 2M (P) 3y (P) 4M (P) when answered control(t)
+  P   "no further bid, partner has a minimum"
+      when  !slam_values_limited
+      priority 16
+
+# ── The one-level route: responder's slam try with a major fit ─────────
+#
+# Weak jump shifts on the 2/1 card (2026-12-14) leave the strong
+# responder to find the major slams after opener has limited his hand:
+# his three-card answer to new minor forcing, his six-card rebid, his
+# jump rebid. There responder had game (4M) or the keycard ask on the
+# count and nothing between; 3M is the invitation and the three-level
+# new suits are natural (new minor forcing's 3H is six hearts: #311),
+# so the try is a control bid at the four level, below 4M. It sets the
+# major. The gate is the slam layer's verdict (`we.worth_try` and
+# above; `minimum` opener signs off) without the values to ask
+# (`fit_slam_values`, the keycard rules). Not after 1x-1M-2M/3M, which
+# has its own try above.
+after 1x (P) 1M (P) 1N (P) 2y (P) 2M (P) | 1M (P) 1y (P) 2M (P) | 1M (P) 1y (P) 3M (P) when !asked, !answered control, !they.bid
+  4C  "Control bid in ♣, slam try in {M}"  alert
+      when  M is not C
+      when  M + partner.M.min >= 8, !fit_slam_values(M), we.worth_try(6, M, 0) | we.worth_ask(6, M, 0) | we.worth_yes(6, M, 0), controlled(C)
+      sets  trump=M, ask=control(C), ladder=control, forcing=game
+      artificial
+      priority 12
+  4D  "Control bid in ♦, slam try in {M}"  alert
+      when  M is not D
+      when  M + partner.M.min >= 8, !fit_slam_values(M), we.worth_try(6, M, 0) | we.worth_ask(6, M, 0) | we.worth_yes(6, M, 0), controlled(D)
+      sets  trump=M, ask=control(D), ladder=control, forcing=game
+      artificial
+      priority 12
+  4H  "Control bid in ♥, slam try in {M}"  alert
+      when  M is not H, M is S
+      when  M + partner.M.min >= 8, !fit_slam_values(M), we.worth_try(6, M, 0) | we.worth_ask(6, M, 0) | we.worth_yes(6, M, 0), controlled(H)
+      sets  trump=M, ask=control(H), ladder=control, forcing=game
+      artificial
+      priority 12
+
+# Opener over the try: a minimum signs off in game, otherwise he
+# cooperates with the control bids below.
+after 1x (P) 1M (P) 1N (P) 2y (P) 2M (P) 4z (P) | 1M (P) 1y (P) 2M (P) 4z (P) | 1M (P) 1y (P) 3M (P) 4z (P) when asked control(t)
+  4M  "signoff, a minimum"
+      when  minimum
+      sets  ladder=control
+      priority 13
+
+# Responder passes the sign-off: a try is not an ask.
+after 1x (P) 1M (P) 1N (P) 2y (P) 2M (P) 4z (P) 4M (P) | 1M (P) 1y (P) 2M (P) 4z (P) 4M (P) | 1M (P) 1y (P) 3M (P) 4z (P) 4M (P) when answered control(t)
+  P   "no further bid, partner has a minimum"
+      when  !fit_slam_values(M)
+      priority 16
+
 # ── Answering a control bid ───────────────────────────────────────────
 #
 # Show the cheapest control I have, promising every suit partner has

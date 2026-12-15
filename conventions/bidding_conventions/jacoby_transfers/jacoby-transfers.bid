@@ -6,6 +6,7 @@ module jacoby-transfers "Jacoby Transfers"
   needs  notrump-base
   skill  bidding_conventions/jacoby_transfers
   param  systems_on = nt_overcalls.direct.systems_on default true
+  param  runout = nt_overcalls.direct.runout_after_double default transfers   # over their double of our 1NT overcall
   param  vs_double = vs_double default false
   param  vs_2c = vs_2c default false
   param  sp55 = tuning.notrump.transfers.spades_first_55        # false; bba true
@@ -36,7 +37,7 @@ define jt_sup(m) = jt_rick, !they.bid, partner.last>2{m}, partner.last<3{m}
 
 # The transfer is a question: "bid my suit". Opener's next call answers it,
 # whether a plain completion or a super-accept.
-after nt1 when !they.bid | systems_on
+after nt1 when !they.bid | systems_on, !(rho.last=X) | partner.opened | runout is transfers
   2D  "Transfer to hearts"  announce "Transfer"  shows H>=5  sets forcing=round, ask=transfer(H)  artificial
   2H  "Transfer to spades"  announce "Transfer"  shows S>=5  sets forcing=round, ask=transfer(S)  artificial
   2H  "Transfer to spades, 5-5 in the majors"  announce "Transfer"  shows S>=5, H>=5
@@ -127,8 +128,7 @@ when answered transfer(M), jt_sup(M)
 # suit): he named the major, so responder may bid game himself, on the
 # same total-points measure as after the retransfer.
 when answered transfer(M), jt_rick, !they.bid, partner.last=3{M}, partner.last_artificial
-  4M  "game, opener named the major"           shows strength>=invite, strength<slam_invite   # slam hands use the slam machinery
-      priority 1
+  4M  "game, opener named the major"           shows strength>=invite   # priority 0: keycard asks and the other slam rules (priority 1) outrank it; at priority 1 it hid 4NT (1NT-2H-3S, 13 HCP and five spades, 6S made)
 
 when asked retransfer(M)
   3{M}  "Completes the retransfer"   sets trump=M
@@ -158,6 +158,16 @@ when asked slam_cue(M)
 when answered retransfer(M), !they.bid
   4M  "game, after the retransfer"             shows strength>=invite
   P   "to play, after the retransfer"          shows strength=signoff
+
+# Their double of my transfer, and my partner passed it (Brill round
+# robin 2026-12, board 4: 1C (1NT) X 2D (X) P (P), Q43.T9542.95.T63 had
+# no rule and the generic runout bid 2H, which partner read as "extra
+# values, six or more hearts, 16+"). The transfer's suit, to play: the
+# one call the pass leaves, and the text says so.
+when answered transfer(M), partner.last=P, rho.last=P
+  cheapest(M) "to play in my transfer suit, partner passed the double"
+      shows M>=5
+      priority -2
 
 when answered transfer(M)
   3M  "Sign off in the known fit"              shows suit_strength=signoff
@@ -290,7 +300,7 @@ when asked new_suit(M)
 when answered new_suit(M), partner.last=3N, !they.bid
   6N  "small slam, 5-4 shown, {slam} total points"
       shows points + partner.hcp.min >= 34
-  4N  "quantitative, invites 6NT, 5-4 shown"
+  4N  "Quantitative 4NT: invites 6NT, 5-4 shown"
       when  quant_4nt   # slam.quantitative_4nt.play (slam-entry.bid)
       shows points + partner.hcp.min >= 32, points + partner.hcp.min <= 33
       sets  ask=quant_two_suits

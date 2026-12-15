@@ -727,6 +727,39 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
 - 34 cuts under a context several auctions reach with different partner floors (the audit could not place one): a band would move with the floor, which the fixed cut does not.
 - 26 cuts that sit at no band value against partner's likely floor or any existing card field for his call (opening, response, overcall, advance minimum, 1NT range): a different valuation, for the behaviour work.
 
+## Never pass out partner's artificial two-suiter (round robin leftovers, 2026-12-14)
+
+Item 5 of the round robin's open list: the catch-all passes of the
+competitive modules and the `!passes_out_artificial` guard base.bid's
+backstop needs (PR 285 put it on responder-rebids.bid and rebids.bid).
+
+- **Guarded here:** the advancer's "No fit worth competing with" pass
+  after partner's Michaels over a minor (`michaels_1m 2m (*)`) and over a
+  major (`michaels_1maj 2M (*)`), and after the unusual 2NT
+  (`(1x) 2N (*)`). Those contexts end in `(*)`, which includes RHO's pass:
+  the preference rules above the pass are conditional, so a weak
+  advancer could pass partner's artificial cue bid out.
+- **Audited, left alone:** the other catch-all passes (about 300 `P`
+  rules without a condition, listed by a script over rules/ and
+  conventions/ by their context): most answer a call that is the last
+  bid of the other side (overcalls, takeout-double, vs-1nt,
+  vs-preempts, nt-interference's "No bid over their ..."), a relay
+  completion or an `asked` answer (rubensohl, lebensohl, cappelletti,
+  game-tries, Stayman and transfer follow-ups), or follow a natural
+  call. The generic fallbacks of after-interference.bid (1150-1157) and
+  advances.bid (872, 881) already carry the guard.
+- **Scan:** 20,000 random deals, Brill card both sides (`bid-pbn --json`):
+  auctions that end with three passes after one of our alerted calls: 150,
+  none an artificial call passed out except the legal passes of a
+  Cappelletti relay completed in the long suit (`1NT 2C P 2D P P P`,
+  diamonds) and 2C passed by an advancer with six clubs
+  (cappelletti.bid:96, deliberate). No other leak in the sample; the
+  Michaels / unusual 2NT contexts did not appear in it, which is why they
+  are guarded structurally.
+
+Sources: base.bid `passes_out_artificial`; Brill round robin 2026-10-09,
+board 90000102; standard practice.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump

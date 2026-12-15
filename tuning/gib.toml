@@ -4,6 +4,7 @@
 description = "GIB (BBO's robot), as its bidding tree shows; for A/B tests"
 
 [tuning]
+"responses.weak_jump_shift.default" = false      # plays its own jump shifts, not the 2/1 card's weak ones (Rick 2026-12-14)
 "preempts.weak_two.treatment" = "no_side_four"           # preempts.bid, was `style is gib`
 "rebids.after_overcall.spades_before_nt" = true          # rebids.bid, was `style is gib` (brill-gaps F17; GIB tree 1S)
 "openings.third_seat.light_major" = false               # base.bid: GIB's 1M is 5+ in every seat
