@@ -432,6 +432,24 @@ to show opener passes.
 
 After 1NT-2♦-2♥, 3♠/4♣/4♦, and after 1NT-2♥-2♠, 4♣/4♦ (4♥ there is grid-unc's splinter, on every card): six or more of the major, 0-1 in the bid suit, slam interest (11+ HCP and the 4M slam try's 14+ suit points). Brill: "Splinter", `hearts > 5 and slaminvite and S <= 1`; GIB's tree "Splinter -- 1- ♥; 6+ ♠; 14-15 total points". Opener's continuations are the slam rules' (a notrump opener does not ask for keycards: Rick, 2026-11-28).
 
+## After a super-accept: retransfer (Rick, 2026-12-14)
+
+Over Rick's doubleton scheme (default) responder signs off or goes to game by the retransfer (3D over hearts, 3H over spades), then passes or bids 4M; there is no direct 4M or 2NT invitation below the jump, and a direct 3M is a slam try. The 4M "game, in the fit, opposite a super-accept" rule read as the 4M slam try (inv chip, engine `is_invitation` counts `slam_try`): off there. Rules, bands and the measurement are in rules/notrump/superaccept-doubleton.notes.md. The 3D second-suit game force is the retransfer there.
+
+## Our transfer doubled and passed round (Brill round robin, 2026-12-14)
+
+1C (1NT) X 2D (X) P (P): the transfer's suit was bid by the generic
+runout (base.bid, priority -60) and partner read it as the advance rule
+"extra values, six or more hearts, 16+" (the table was told that on a
+2-HCP hand with five hearts: one of 13 explanations in the round robin's
+report that contradict the hand). `when answered transfer(M), partner.last=P,
+rho.last=P` now bids M cheaply with 5+ ("to play in my transfer suit,
+partner passed the double", priority -2). Test: jacoby-transfers.test (Brill,
+board 4 of the event).
+
+Sources: rusty-bidding-bot `.rbb-cache/rr-2026-12/report.md` section 5;
+standard practice, not yet cited.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").

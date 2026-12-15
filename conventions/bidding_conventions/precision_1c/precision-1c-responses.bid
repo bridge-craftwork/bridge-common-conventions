@@ -27,9 +27,10 @@ module precision-1c-responses "Precision 1♣: responses"
   param  phpos = bidding_conventions/precision_1c:passed_hand default true
 
 define no5 = S<=4, H<=4, D<=4, C<=4
-# The step response's upgrade: a seven with two aces, an ace-king, a void,
-# five-five or a six-card suit (Neill p. 36).
-define upgrade7 = hcp=7, controls>=3 | longest>=6 | (S=0 | H=0 | D=0 | C=0) | shape 5-5-x-x
+# The step response's upgrade (Neill p. 36): a seven with an ace and a king or two
+# aces, a void, five-five or a good six-card suit (P6: any six-card suit and three
+# kings upgraded 15 of 100 negative deals).
+define upgrade7 = hcp=7, (controls>=3, has(A,S) | has(A,H) | has(A,D) | has(A,C)) | (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good) | (S=0 | H=0 | D=0 | C=0) | shape 5-5-x-x
 # The primary suit: the longest; the higher of two of equal length.
 define prim_s = S>=5, S>=H, S>=D, S>=C
 define prim_h = H>=5, H>S, H>=D, H>=C
@@ -38,14 +39,15 @@ define prim_c = C>=5, C>S, C>H, C>D
 
 # ── strength (and the hands of a passed responder when passed hands play them)
 after 1C:strong_club (P)
-  1D  "Negative: 0-7 HCP, any shape"  alert
+  1D  "negative, 0-7 HCP, any shape"  alert
       shows hcp<=6 | (hcp=7, !upgrade7)
       when  resp is strength | resp is natural
       artificial
+      sets  forcing=none
       priority -1
-  1H  "Game forcing: 8-11 HCP, any shape"  alert
-      shows hcp=8..11 | upgrade7
-      when  resp is strength, !passed_hand
+  1H  "game forcing, 8-11 HCP, any shape"  alert
+      shows hcp>=8 | upgrade7
+      when  resp is strength, !passed_hand, (hcp<=11 | upgrade7)
       artificial
       sets  forcing=game
   1S  "12+ HCP, five or more spades"   shows hcp>=12, prim_s
@@ -63,7 +65,7 @@ after 1C:strong_club (P)
   1N  "12+ HCP, balanced, no five-card suit"  shows hcp>=12, balanced, no5
       when  resp is strength, !passed_hand
       sets  forcing=game
-  2S  "12+ HCP, 4-4-4-1: 2NT asks for the singleton"  alert
+  2S  "12+ HCP, 4-4-4-1, 2NT asks for the singleton"  alert
       shows hcp>=12, four441
       when  resp is strength, !passed_hand
       artificial
@@ -71,54 +73,55 @@ after 1C:strong_club (P)
 
 # A passed hand: 8-10 and game forcing, the suits and notrump natural (p. 45).
 after 1C:strong_club (P) when passed_hand
-  1H  "Game forcing: 8-10 HCP, five or more hearts"   shows hcp=8..10, prim_h
+  1H  "game forcing, 8-10 HCP, five or more hearts"   shows hcp=8..10, prim_h
       when  resp is strength, phpos
       sets  forcing=game
-  1S  "Game forcing: 8-10 HCP, five or more spades"   shows hcp=8..10, prim_s
+  1S  "game forcing, 8-10 HCP, five or more spades"   shows hcp=8..10, prim_s
       when  resp is strength, phpos
       sets  forcing=game
-  2C  "Game forcing: 8-10 HCP, five or more clubs"    shows hcp=8..10, prim_c
+  2C  "game forcing, 8-10 HCP, five or more clubs"    shows hcp=8..10, prim_c
       when  resp is strength, phpos
       sets  forcing=game
-  2D  "Game forcing: 8-10 HCP, five or more diamonds" shows hcp=8..10, prim_d
+  2D  "game forcing, 8-10 HCP, five or more diamonds" shows hcp=8..10, prim_d
       when  resp is strength, phpos
       sets  forcing=game
-  1N  "Game forcing: 8-10 HCP, balanced"              shows hcp=8..10, balanced, no5
+  1N  "game forcing, 8-10 HCP, balanced"              shows hcp=8..10, balanced, no5
       when  resp is strength, phpos
       sets  forcing=game
-  2S  "Game forcing: 8-10 HCP, 4-4-4-1"  alert
+  2S  "game forcing, 8-10 HCP, 4-4-4-1"  alert
       shows hcp=8..10, four441
       when  resp is strength, phpos
       artificial
       sets  forcing=game
   # A passed hand that does not play positives: 1D with up to ten.
-  1D  "Negative: 0-10 HCP, any shape"  alert
+  1D  "negative, 0-10 HCP, any shape"  alert
       shows hcp<=10
       when  resp is strength, !phpos
       artificial
+      sets  forcing=none
       priority -1
 
 # ── natural: a suit or notrump at 8+, the classic positives
 after 1C:strong_club (P)
-  1H  "Positive: five or more hearts, 8+ HCP"   shows hcp>=8, prim_h
+  1H  "positive, five or more hearts, 8+ HCP"   shows hcp>=8, prim_h
       when  resp is natural
       sets  forcing=game
-  1S  "Positive: five or more spades, 8+ HCP"   shows hcp>=8, prim_s
+  1S  "positive, five or more spades, 8+ HCP"   shows hcp>=8, prim_s
       when  resp is natural
       sets  forcing=game
-  2C  "Positive: five or more clubs, 8+ HCP"    shows hcp>=8, prim_c
+  2C  "positive, five or more clubs, 8+ HCP"    shows hcp>=8, prim_c
       when  resp is natural
       sets  forcing=game
-  2D  "Positive: five or more diamonds, 8+ HCP" shows hcp>=8, prim_d
+  2D  "positive, five or more diamonds, 8+ HCP" shows hcp>=8, prim_d
       when  resp is natural
       sets  forcing=game
-  1N  "Positive: balanced, 8-11 HCP"            shows hcp=8..11, balanced, no5
+  1N  "positive, balanced, 8-11 HCP"            shows hcp=8..11, balanced, no5
       when  resp is natural
       sets  forcing=game
-  2N  "Positive: balanced, 12+ HCP"             shows hcp>=12, balanced, no5
+  2N  "positive, balanced, 12+ HCP"             shows hcp>=12, balanced, no5
       when  resp is natural
       sets  forcing=game
-  2S  "Positive: 4-4-4-1, 8+ HCP"  alert  shows hcp>=8, four441
+  2S  "positive, 4-4-4-1, 8+ HCP"  alert  shows hcp>=8, four441
       when  resp is natural
       artificial
       sets  forcing=game

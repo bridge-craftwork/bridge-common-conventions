@@ -52,16 +52,16 @@ when opening
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
-  2N  "Asks for shape and strength: {t_asks_shape_strength_hcp_min}+, game forcing"   alert
+  2N  "asks for shape and strength, {t_asks_shape_strength_hcp_min}+, game forcing"   alert
       shows hcp>=t_asks_shape_strength_hcp_min
       sets  forcing=game, ask=precision_2d
       artificial
-  P   "Six or more diamonds: to play"     shows D>=6, hcp<=10
+  P   "six or more diamonds, to play"     shows D>=6, hcp<=10
       priority 1
-  3D  "Six or more diamonds: invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
+  3D  "six or more diamonds, invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
       priority 1
-  3H  "Preemptive: six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
-  3S  "Preemptive: six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+  3H  "preemptive, six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+  3S  "preemptive, six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
   2S  "Sign-off"                          shows S>=3, S>H, hcp<=10
   2H  "Sign-off"                          shows H>=3, hcp<=10
   3C  "Sign-off"                          shows C>=4, hcp<=10, S<=2, H<=2
@@ -69,25 +69,79 @@ after 2D (P) | 2D (X)
   2H  "Sign-off"   shows hcp<=10
       priority -2
 
-# Opener passes the sign-offs.
+# Opener passes the sign-offs; with exactly 4-3-1-5 he takes 2H out to 2S, a
+# 4-3 fit instead of a 3-3 one (Neill p. 83, Standard Modern Precision).
+after 2D (P) 2H (P)
+  2S  "4-3-1-5, out of a 3-3 fit"  shows S=4, H=3, C=5
+      when  prec
+      priority 1
 after 2D (P) 2H (P) | 2D (P) 2S (P) | 2D (P) 3C (P) | 2D (P) 3H (P) | 2D (P) 3S (P) | 2D (X) 2H (P) | 2D (X) 2S (P) | 2D (X) 3C (P)
   P   "No further bid"
 # The invitation: 3NT with a maximum and the diamond singleton an honour.
 after 2D (P) 3D (P)
-  3N  "Accepts: 14-15"     shows hcp>=14
+  3N  "accepts, 14-15"     shows hcp>=14
   P   "Declines"
       priority -1
 
-# ── Opener answers 2NT ───────────────────────────────────────────────
+# ── Opener answers 2NT (Bridge Bum: on a card without the strong club) ───
 when asked precision_2d
   3C  "3-4-1-5"                       shows S=3, H=4, C=5
+      when  !prec
   3D  "4-3-1-5"                       shows S=4, H=3, C=5
+      when  !prec
   3H  "4-4-1-4, 11-13"                shows S=4, H=4, D=1, hcp<=t_band_hcp_min-1
+      when  !prec
   3S  "4-4-1-4, {t_band_hcp_min}-15"                shows S=4, H=4, D=1, hcp>=t_band_hcp_min
+      when  !prec
   3N  "4-4-1-4, {t_band_hcp_min}-15, the ♦A or ♦K"  shows S=4, H=4, D=1, hcp>=t_band_hcp_min, has(A,D) | has(K,D)
+      when  !prec
       priority 1
   4C  "4-4-0-5, 11-13"                shows S=4, H=4, D=0, hcp<=t_band_hcp_min-1
+      when  !prec
   4D  "4-4-0-5, {t_band_hcp_min}-15"                shows S=4, H=4, D=0, hcp>=t_band_hcp_min
+      when  !prec
+
+# ── Opener answers 2NT, Standard Modern Precision (Neill pp. 83-84) ────
+# 3C is every minimum hand (ten to twelve), then 3D asks for a three-card major;
+# 3D shows a maximum with both majors four cards (game forcing, the major is
+# agreed by the next suit); 3H and 3S a maximum with a three-card major (4315,
+# 3415). The shape of 4414 and 4405 stays unsaid (note 7, p. 84, optionally
+# 3NT and 4C; not written).
+when asked precision_2d
+  3C  "minimum, 10-12 HCP"          alert  shows hcp<=12
+      when  prec
+      artificial
+  3D  "maximum, four spades and four hearts, game forcing"  alert
+      shows hcp>=13, S=4, H=4
+      when  prec
+      artificial
+      sets  forcing=game
+  3H  "maximum, 4-3-1-5, three hearts"  alert
+      shows hcp>=13, S=4, H=3
+      when  prec
+      artificial
+  3S  "maximum, 3-4-1-5, three spades"  alert
+      shows hcp>=13, S=3, H=4
+      when  prec
+      artificial
+
+# The minimum then answers the question of a three-card major (3D).
+after 2D (P) 2N (P) 3C (P)
+  3D  "Asks for a three-card major"  alert
+      shows hcp>=9, S>=4 | H>=4
+      when  prec
+      priority 2
+      artificial
+      sets  forcing=round
+after 2D (P) 2N (P) 3C (P) 3D (P)
+  3H  "Three hearts (4-3-1-5)"  alert  shows S=4, H=3
+      when  prec
+      artificial
+  3S  "Three spades (3-4-1-5)"  alert  shows S=3, H=4
+      when  prec
+      artificial
+  3N  "Four spades and four hearts"  shows S=4, H=4
+      when  prec
 
 # ── Responder places the contract ────────────────────────────────────
 # Opener's shape is known: game in a major with a 4-4 fit (or five
@@ -99,7 +153,7 @@ after 2D (P) 2N (P) 3x (P) | 2D (P) 2N (P) 4x (P) | 2D (P) 2N (P) 3N (P)
   4H  "Game in hearts"    shows H>=4 | (H>=5, partner.H>=3)
       when  partner.H>=4 | (partner.H>=3, H>=5)
       priority 1
-  3N  "Game in notrump: diamonds held"   shows stop(D), D>=3
+  3N  "game in notrump, diamonds held"   shows stop(D), D>=3
   5C  "Game in clubs"     shows C>=3
       priority -1
   P   "Partner's 3NT"

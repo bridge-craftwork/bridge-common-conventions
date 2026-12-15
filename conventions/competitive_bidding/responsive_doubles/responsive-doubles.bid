@@ -88,15 +88,15 @@ after (1x) 1y (3x) | (1x) 2y (4x)
 # cheapest level. Written against the question, so it is the same rule
 # after a double of their raise at any level.
 when asked responsive
-  cheapest(S) "Preference: spades"
+  cheapest(S) "preference, spades"
       shows S>=3, S>=H
       when  partner.S>=4
-  cheapest(H) "Preference: hearts"
+  cheapest(H) "preference, hearts"
       shows H>=3, H>S
       when  partner.H>=4
-  cheapest(D) "Preference: diamonds"
+  cheapest(D) "preference, diamonds"
       shows D>=3, D>=C
       when  partner.D>=4
-  cheapest(C) "Preference: clubs"
+  cheapest(C) "preference, clubs"
       shows C>=3, C>D
       when  partner.C>=4

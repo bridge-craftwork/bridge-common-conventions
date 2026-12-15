@@ -1,0 +1,536 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Asking bids after a 12+ positive response to the strong 1C, the
+# Lambie-Hanson and Slusky set (precision_1c:asking_bids = tab_cab):
+# TAB (trump asking bid), TAB4, SAB (side-suit asking bid), SCAB with its
+# reserved bids and re-ask, CAB over notrump. Their notes, section 12 of
+# Precision Notes, build on transfer positives; ours are strength-first, so
+# the asks sit on the natural 12+ positives (1S, 2C, 2D, 2H suits; 1NT;
+# 2S the 4441) and begin at opener's first rebid. Design:
+# docs/precision-asking-bids.md in rusty-bidding-bot; notes: precision-1c-asking.notes.md.
+#
+# Opener's raise of responder's suit below game IS the ask (his strength is
+# the judgment, `ask_interest`; without interest he bids game). Every answer
+# is a step above the ask and describes the hand by the honours and lengths
+# the knowledge tracks; the asker then asks about a side suit, places the
+# contract or signs off, all against state (`answered`), so the same rules
+# serve whichever call made the ask. Over interference the asks are off.
+#
+# This file also holds the placement rules for both asking systems (`ab` is
+# tab_cab or beta): grand, slam and the sign-off after an answer.
+
+module precision-1c-asking-lh "Precision 1♣: asking bids (Lambie-Hanson)"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  needs  precision-1c-responses
+  param  ab = bidding_conventions/precision_1c:asking_bids default none
+
+# Opener has slam interest facing a 12+ positive in t: worth bidding, asking
+# for, or trying with partner at his top (the slam layer, slam.rs).
+define ask_interest(t) = we.worth_yes(6, t, 0) | we.worth_ask(6, t, 0)
+define grand_interest(t) = we.worth_yes(7, t, 0) | we.worth_ask(7, t, 0) | we.worth_try(7, t, 0)
+# A side suit whose cover is still open between us: neither known covered nor known bare.
+define sc_open(x) = maybe we.control(x), maybe !we.control(x)
+# Partner answered above game in the agreed suit.
+define above_game = (trump is H | trump is S, partner.last > 4{trump}) | (trump is C | trump is D, partner.last > 5{trump})
+
+# ── TAB triggers: opener raises responder's natural suit ────────────────
+
+after 1C:strong_club (P) 1S (P)
+  2S  "TAB, asks for the ♠ honours"  alert  artificial
+      shows S>=3
+      when  ab is tab_cab, ask_interest(S)
+      sets  trump=S, forcing=game, ask=tab(S)
+      priority 5
+  4S  "game, no slam interest"  shows S>=3
+      when  ab is tab_cab, !ask_interest(S)
+      sets  trump=S
+      priority 5
+
+after 1C:strong_club (P) 2H (P)
+  3H  "TAB, asks for the ♥ honours"  alert  artificial
+      shows H>=3
+      when  ab is tab_cab, ask_interest(H)
+      sets  trump=H, forcing=game, ask=tab(H)
+      priority 5
+  4H  "game, no slam interest"  shows H>=3
+      when  ab is tab_cab, !ask_interest(H)
+      sets  trump=H
+      priority 5
+
+after 1C:strong_club (P) 2C (P)
+  3C  "TAB, asks for the ♣ honours"  alert  artificial
+      shows C>=4
+      when  ab is tab_cab, ask_interest(C)
+      sets  trump=C, forcing=game, ask=tab(C)
+      priority 5
+  3N  "game, no slam interest"  shows C>=4
+      when  ab is tab_cab, !ask_interest(C)
+      
+      priority 5
+
+after 1C:strong_club (P) 2D (P)
+  3D  "TAB, asks for the ♦ honours"  alert  artificial
+      shows D>=4
+      when  ab is tab_cab, ask_interest(D)
+      sets  trump=D, forcing=game, ask=tab(D)
+      priority 5
+  3N  "game, no slam interest"  shows D>=4
+      when  ab is tab_cab, !ask_interest(D)
+      
+      priority 5
+
+# ── SAB: opener's new suit asks for support and controls ────────────────
+# A natural suit of five or more that also asks (answer: support or not, up
+# to three or four-plus controls: ace 2, king 1).
+
+after 1C:strong_club (P) 1S (P)
+  cheapest(H)  "SAB, five or more ♥, asks for support and controls"  alert
+      shows prim_h, !balanced
+      when  ab is tab_cab, S<=2
+      sets  forcing=game, ask=sab(H)
+      priority 5
+  cheapest(D)  "SAB, five or more ♦, asks for support and controls"  alert
+      shows prim_d, !balanced
+      when  ab is tab_cab, S<=2
+      sets  forcing=game, ask=sab(D)
+      priority 5
+  cheapest(C)  "SAB, five or more ♣, asks for support and controls"  alert
+      shows prim_c, !balanced
+      when  ab is tab_cab, S<=2
+      sets  forcing=game, ask=sab(C)
+      priority 5
+
+after 1C:strong_club (P) 2H (P)
+  cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
+      shows prim_s, !balanced
+      when  ab is tab_cab, H<=2
+      sets  forcing=game, ask=sab(S)
+      priority 5
+  cheapest(D)  "SAB, five or more ♦, asks for support and controls"  alert
+      shows prim_d, !balanced
+      when  ab is tab_cab, H<=2
+      sets  forcing=game, ask=sab(D)
+      priority 5
+  cheapest(C)  "SAB, five or more ♣, asks for support and controls"  alert
+      shows prim_c, !balanced
+      when  ab is tab_cab, H<=2
+      sets  forcing=game, ask=sab(C)
+      priority 5
+
+after 1C:strong_club (P) 2C (P)
+  cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
+      shows prim_s, !balanced
+      when  ab is tab_cab, C<=3
+      sets  forcing=game, ask=sab(S)
+      priority 5
+  cheapest(H)  "SAB, five or more ♥, asks for support and controls"  alert
+      shows prim_h, !balanced
+      when  ab is tab_cab, C<=3
+      sets  forcing=game, ask=sab(H)
+      priority 5
+  cheapest(D)  "SAB, five or more ♦, asks for support and controls"  alert
+      shows prim_d, !balanced
+      when  ab is tab_cab, C<=3
+      sets  forcing=game, ask=sab(D)
+      priority 5
+
+after 1C:strong_club (P) 2D (P)
+  cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
+      shows prim_s, !balanced
+      when  ab is tab_cab, D<=3
+      sets  forcing=game, ask=sab(S)
+      priority 5
+  cheapest(H)  "SAB, five or more ♥, asks for support and controls"  alert
+      shows prim_h, !balanced
+      when  ab is tab_cab, D<=3
+      sets  forcing=game, ask=sab(H)
+      priority 5
+  cheapest(C)  "SAB, five or more ♣, asks for support and controls"  alert
+      shows prim_c, !balanced
+      when  ab is tab_cab, D<=3
+      sets  forcing=game, ask=sab(C)
+      priority 5
+
+# SAB answers by step: support (three or more) and controls (ace 2, king 1).
+when ab is tab_cab, asked sab(x), rho.last = P
+  step(1)  "SAB, no support, up to three controls"    alert  artificial  shows x<=2, controls<=3
+  step(2)  "SAB, no support, four or more controls"   alert  artificial  shows x<=2, controls>=4
+  step(3)  "SAB, support, up to three controls"       alert  artificial  shows x>=3, controls<=3
+      sets  trump=x
+  step(4)  "SAB, support, four or more controls"      alert  artificial  shows x>=3, controls>=4
+      sets  trump=x
+
+# ── CAB over notrump: 1NT-2NT asks for controls ─────────────────────────
+after 1C:strong_club (P) 1N (P)
+  2N  "CAB, asks for controls"  alert  artificial
+      when  ab is tab_cab, strength>=slam_invite
+      sets  forcing=game, ask=cab_nt
+      priority 5
+  3N  "game in notrump, no slam interest"
+      when  ab is tab_cab, !strength>=slam_invite
+      priority 5
+when ab is tab_cab, asked cab_nt, rho.last = P
+  step(1)  "CAB, up to two controls"      alert  artificial  shows controls<=2
+  step(2)  "CAB, three or four controls"  alert  artificial  shows controls=3..4
+  step(3)  "CAB, five or six controls"    alert  artificial  shows controls=5..6
+  step(4)  "CAB, seven or more controls"  alert  artificial  shows controls>=7
+when ab is tab_cab, answered cab_nt, rho.last = P
+  7N  "Grand slam in notrump"  when  controls + partner.controls.min >= 12
+      priority 24
+  6N  "Slam in notrump"        when  controls + partner.controls.min >= 10
+      priority 22
+  3N  "Game in notrump"        priority 13
+
+# ── TAB answers ────────────────────────────────────────────────────────
+# Six steps above the ask: no honour; one or two honours with five trumps;
+# one or two with six or more; all three of A K Q. (The jack is not tracked:
+# "three of the top four" reads as the top three.)
+when ab is tab_cab | ab is beta, asked tab(t), rho.last = P
+  step(1)  "TAB, no top honour in {t}"                   alert  artificial  shows quality(t)=0
+  step(2)  "TAB, one top honour, five {t}"               alert  artificial  shows quality(t)=1, t=5
+  step(3)  "TAB, two top honours, five {t}"              alert  artificial  shows quality(t)=2, t=5
+  step(4)  "TAB, one top honour, six or more {t}"        alert  artificial  shows quality(t)=1, t>=6
+  step(5)  "TAB, two top honours, six or more {t}"       alert  artificial  shows quality(t)=2, t>=6
+  step(6)  "TAB, A K Q of {t}"                           alert  artificial  shows quality(t)=3
+
+# ── SCAB: ask about a side suit ────────────────────────────────────────
+# The cheapest three non-reserved bids above the answer, in the order ♥ ♠ ♣
+# ♦ with the trump suit left out. Reserved, so opener steps over them: game
+# in the trump suit, the Kickback keycard ask, and 3NT when the trump suit
+# is a minor.
+
+when ab is tab_cab, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is S, !above_game
+  step(1 skip 4S 4N)  "SCAB: asks about ♥"  alert  artificial
+      when  ask_interest(S), sc_open(H)
+      sets  ask=scab(H)
+      priority 20
+  step(2 skip 4S 4N)  "SCAB: asks about ♣"  alert  artificial
+      when  ask_interest(S), sc_open(C)
+      sets  ask=scab(C)
+      priority 19
+  step(3 skip 4S 4N)  "SCAB: asks about ♦"  alert  artificial
+      when  ask_interest(S), sc_open(D)
+      sets  ask=scab(D)
+      priority 18
+
+when ab is tab_cab, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is H, !above_game
+  step(1 skip 4H 4S)  "SCAB: asks about ♠"  alert  artificial
+      when  ask_interest(H), sc_open(S)
+      sets  ask=scab(S)
+      priority 20
+  step(2 skip 4H 4S)  "SCAB: asks about ♣"  alert  artificial
+      when  ask_interest(H), sc_open(C)
+      sets  ask=scab(C)
+      priority 19
+  step(3 skip 4H 4S)  "SCAB: asks about ♦"  alert  artificial
+      when  ask_interest(H), sc_open(D)
+      sets  ask=scab(D)
+      priority 18
+
+when ab is tab_cab, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is D, !above_game
+  step(1 skip 5D 4H 3N)  "SCAB: asks about ♥"  alert  artificial
+      when  ask_interest(D), sc_open(H)
+      sets  ask=scab(H)
+      priority 20
+  step(2 skip 5D 4H 3N)  "SCAB: asks about ♠"  alert  artificial
+      when  ask_interest(D), sc_open(S)
+      sets  ask=scab(S)
+      priority 19
+  step(3 skip 5D 4H 3N)  "SCAB: asks about ♣"  alert  artificial
+      when  ask_interest(D), sc_open(C)
+      sets  ask=scab(C)
+      priority 18
+
+when ab is tab_cab, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is C, !above_game
+  step(1 skip 5C 4D 3N)  "SCAB: asks about ♥"  alert  artificial
+      when  ask_interest(C), sc_open(H)
+      sets  ask=scab(H)
+      priority 20
+  step(2 skip 5C 4D 3N)  "SCAB: asks about ♠"  alert  artificial
+      when  ask_interest(C), sc_open(S)
+      sets  ask=scab(S)
+      priority 19
+  step(3 skip 5C 4D 3N)  "SCAB: asks about ♦"  alert  artificial
+      when  ask_interest(C), sc_open(D)
+      sets  ask=scab(D)
+      priority 18
+
+# ── SCAB answers ───────────────────────────────────────────────────────
+# First round (ace or void), second (king or singleton), third (queen or
+# doubleton), none; above game three steps: first, second, none.
+when ab is tab_cab, asked scab(x), rho.last = P, !above_game
+  step(1)  "SCAB, first-round control in {x}"   alert  artificial  shows has(A,x) | x=0
+  step(2)  "SCAB, second-round control in {x}"  alert  artificial  shows !has(A,x), x>=1, has(K,x) | x=1
+  step(3)  "SCAB, third-round control in {x}"   alert  artificial  shows !has(A,x), !has(K,x), x>=2, has(Q,x) | x=2
+  step(4)  "SCAB, no control in {x}"            alert  artificial  shows !has(A,x), !has(K,x), !has(Q,x), x>=3
+when ab is tab_cab, asked scab(x), rho.last = P, above_game
+  step(1)  "SCAB above game, first-round control in {x}"   alert  artificial  shows has(A,x) | x=0
+  step(2)  "SCAB above game, second-round control in {x}"  alert  artificial  shows !has(A,x), x>=1, has(K,x) | x=1
+  step(3)  "SCAB above game, no first or second-round control in {x}"  alert  artificial  shows !has(A,x), !has(K,x), x>=2
+
+# ── SCAB re-ask: the same suit again settles the first answer ──────────
+# Step 1: it was length (void, singleton, doubleton); step 2: the honour;
+# step 3: that honour and the next one down; step 4: and the next.
+when ab is tab_cab, asked scab_re(x), rho.last = P
+  step(1)  "SCAB re-ask, length, no honour"   alert  artificial  shows x=0 | (x=1, !has(A,x)) | (x=2, !has(A,x), !has(K,x), !has(Q,x))
+  step(2)  "SCAB re-ask, one honour"          alert  artificial  shows (has(A,x), !has(K,x), x>=1) | (!has(A,x), has(K,x), !has(Q,x), x>=2) | (!has(A,x), !has(K,x), has(Q,x))
+  step(3)  "SCAB re-ask, two honours"         alert  artificial  shows (has(A,x), has(K,x), !has(Q,x)) | (!has(A,x), has(K,x), has(Q,x))
+  step(4)  "SCAB re-ask, A K Q"               alert  artificial  shows has(A,x), has(K,x), has(Q,x)
+
+
+when ab is tab_cab, answered scab(x), rho.last = P, we.trump is S, !above_game
+  step(1 skip 4S 4N)  "SCAB re-ask: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=scab_re(H)
+      priority 23
+  step(2 skip 4S 4N)  "SCAB re-ask: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=scab_re(C)
+      priority 23
+  step(3 skip 4S 4N)  "SCAB re-ask: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(S), partner.control_round(x) <= 2
+      sets  ask=scab_re(D)
+      priority 23
+
+when ab is tab_cab, answered scab(x), rho.last = P, we.trump is H, !above_game
+  step(1 skip 4H 4S)  "SCAB re-ask: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=scab_re(S)
+      priority 23
+  step(2 skip 4H 4S)  "SCAB re-ask: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=scab_re(C)
+      priority 23
+  step(3 skip 4H 4S)  "SCAB re-ask: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(H), partner.control_round(x) <= 2
+      sets  ask=scab_re(D)
+      priority 23
+
+when ab is tab_cab, answered scab(x), rho.last = P, we.trump is D, !above_game
+  step(1 skip 5D 4H 3N)  "SCAB re-ask: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=scab_re(H)
+      priority 23
+  step(2 skip 5D 4H 3N)  "SCAB re-ask: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=scab_re(S)
+      priority 23
+  step(3 skip 5D 4H 3N)  "SCAB re-ask: ♣ again"  alert  artificial
+      when  x is C, we.uncontrolled = 0, grand_interest(D), partner.control_round(x) <= 2
+      sets  ask=scab_re(C)
+      priority 23
+
+when ab is tab_cab, answered scab(x), rho.last = P, we.trump is C, !above_game
+  step(1 skip 5C 4D 3N)  "SCAB re-ask: ♥ again"  alert  artificial
+      when  x is H, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=scab_re(H)
+      priority 23
+  step(2 skip 5C 4D 3N)  "SCAB re-ask: ♠ again"  alert  artificial
+      when  x is S, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=scab_re(S)
+      priority 23
+  step(3 skip 5C 4D 3N)  "SCAB re-ask: ♦ again"  alert  artificial
+      when  x is D, we.uncontrolled = 0, grand_interest(C), partner.control_round(x) <= 2
+      sets  ask=scab_re(D)
+      priority 23
+
+# ── 1C-2S, the 4441: 2NT asks for the singleton, then TAB4 ──────────────
+# Responder's singleton is shown by step (3C ♣, 3D ♦, 3H ♥, 3S ♠); opener then
+# bids a four-card suit of his own as the trump suit, which asks about it: the
+# suit is known to hold four, so the answer counts the honours alone (TAB4).
+# The beta module's ETA is the same ask with Dubois's step order.
+after 1C:strong_club (P) 2S (P)
+  2N  "Asks for the singleton"  alert  artificial
+      when  ab is tab_cab | ab is beta
+      sets  forcing=game, ask=singleton
+      priority 5
+when ab is tab_cab | ab is beta, asked singleton, rho.last = P
+  step(1)  "Singleton club"     alert  artificial  shows C=1
+  step(2)  "Singleton diamond"  alert  artificial  shows D=1
+  step(3)  "Singleton heart"    alert  artificial  shows H=1
+  step(4)  "Singleton spade"    alert  artificial  shows S=1
+
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
+  cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is tab_cab, ask_interest(S)
+      sets  trump=S, forcing=game, ask=tab4(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is tab_cab, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(H)  "TAB4, ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is tab_cab, ask_interest(H)
+      sets  trump=H, forcing=game, ask=tab4(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is tab_cab, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(D)  "TAB4, ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is tab_cab, ask_interest(D)
+      sets  trump=D, forcing=game, ask=tab4(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is tab_cab, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
+  cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is tab_cab, ask_interest(S)
+      sets  trump=S, forcing=game, ask=tab4(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is tab_cab, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(H)  "TAB4, ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is tab_cab, ask_interest(H)
+      sets  trump=H, forcing=game, ask=tab4(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is tab_cab, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(C)  "TAB4, ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is tab_cab, ask_interest(C)
+      sets  trump=C, forcing=game, ask=tab4(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is tab_cab, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
+  cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
+      shows S>=4
+      when  ab is tab_cab, ask_interest(S)
+      sets  trump=S, forcing=game, ask=tab4(S)
+      prefer S
+      priority 5
+  4S  "Game in ♠"  shows S>=4
+      when  ab is tab_cab, !ask_interest(S)
+      sets  trump=S
+      prefer S
+      priority 5
+  cheapest(D)  "TAB4, ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is tab_cab, ask_interest(D)
+      sets  trump=D, forcing=game, ask=tab4(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is tab_cab, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+  cheapest(C)  "TAB4, ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is tab_cab, ask_interest(C)
+      sets  trump=C, forcing=game, ask=tab4(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is tab_cab, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+after 1C:strong_club (P) 2S (P) 2N (P) 3S (P)
+  cheapest(H)  "TAB4, ♥ is trump, asks for the honours"  alert  artificial
+      shows H>=4
+      when  ab is tab_cab, ask_interest(H)
+      sets  trump=H, forcing=game, ask=tab4(H)
+      prefer H
+      priority 5
+  4H  "Game in ♥"  shows H>=4
+      when  ab is tab_cab, !ask_interest(H)
+      sets  trump=H
+      prefer H
+      priority 5
+  cheapest(D)  "TAB4, ♦ is trump, asks for the honours"  alert  artificial
+      shows D>=4
+      when  ab is tab_cab, ask_interest(D)
+      sets  trump=D, forcing=game, ask=tab4(D)
+      prefer D
+      priority 5
+  5D  "Game in ♦"  shows D>=4
+      when  ab is tab_cab, !ask_interest(D)
+      sets  trump=D
+      prefer D
+      priority 5
+  cheapest(C)  "TAB4, ♣ is trump, asks for the honours"  alert  artificial
+      shows C>=4
+      when  ab is tab_cab, ask_interest(C)
+      sets  trump=C, forcing=game, ask=tab4(C)
+      prefer C
+      priority 5
+  5C  "Game in ♣"  shows C>=4
+      when  ab is tab_cab, !ask_interest(C)
+      sets  trump=C
+      prefer C
+      priority 5
+
+when ab is tab_cab, asked tab4(t), rho.last = P
+  step(1)  "TAB4, no top honour in {t}"     alert  artificial  shows quality(t)=0
+  step(2)  "TAB4, one top honour in {t}"    alert  artificial  shows quality(t)=1
+  step(3)  "TAB4, two top honours in {t}"   alert  artificial  shows quality(t)=2
+  step(4)  "TAB4, A K Q of {t}"             alert  artificial  shows quality(t)=3
+
+
+# ── Placement: grand, slam, sign-off (for both asking systems) ─────────
+# Judgment is in the slam layer: `we.worth_yes` and the coverage gates.
+# The grand needs every side suit covered in the first round and the trump
+# suit solid; the small slam every side suit covered.
+when ab is tab_cab | ab is beta, answered, !answered keycards, !answered queen, !answered kings, !answered kickback, !answered control, rho.last = P, we.trump is suit
+  7{trump}  "Grand slam"
+      when  we.worth_yes(7, trump, 0), we.uncontrolled(1) = 0, we.quality(trump) = 3
+      priority 24
+  6{trump}  "Small slam"
+      when  we.worth_yes(6, trump, 0), we.uncontrolled = 0
+      priority 22
+  4N  "Keycard: ask in {trump}, every side suit covered"  alert  artificial
+      when  we.uncontrolled = 0, ask_interest(trump), !kb_asks(trump)
+      sets  ask=keycards(trump)
+      priority 13
+  4{trump}  "game, no slam"
+      when  trump is H | trump is S, !ask_interest(trump) | we.uncontrolled >= 1
+      priority 13
+  5{trump}  "game, no slam"
+      when  trump is C | trump is D, !ask_interest(trump) | we.uncontrolled >= 1
+      priority 13
+  P  "pass, the answer is game"
+      when  (trump is H | trump is S, partner.last >= 4{trump}) | (trump is C | trump is D, partner.last >= 5{trump})
+      priority 13
+
+
+# ── The answerer passes opener's game sign-off ─────────────────────────
+# After an answer, opener's bid of game in the trump suit says "to play"
+# (4M, 5m): partner's artificial answer was his last word. Without this the
+# base keycard and cue-bid rules read the sign-off as a raise and kept
+# bidding past it (a 5C ask nobody answered).
+when ab is tab_cab | ab is beta, we.trump is suit, !asked, !partner.last_artificial, rho.last = P
+  P  "pass, opener signed off in game"
+      when  (trump is H | trump is S, partner.last = 4{trump}) | (trump is C | trump is D, partner.last = 5{trump})
+      priority 13

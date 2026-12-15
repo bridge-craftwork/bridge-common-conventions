@@ -124,6 +124,123 @@ Rick 2026-12-10 (foundation pass, item 2): group 1's HCP-form bands here were tr
 - With the vulnerable game (IMPs): offset 1 -35.6 on 108 boards (halves -14.7 / -20.9, agree), offset 2 -27.8 on 136 (-10.2 / -17.6, agree).
 - The slam families (slam-entry, over-3nt, rkcb-1430) gained on total points and moved; the other group 1 families change no random board either way.
 
+## After the answer: the slow calls (2026-12-13)
+
+`when answered nmf` / `nmf_gf` are the minimum branch: 4H/4S gain
+`!relay_interest(M) | !under_game(M)`, so a hand with slam interest does not
+jump to game over the answer. `rules/slam/relay-continuations.bid` has the
+slow call: 3H/3S with six cards when opener denied three (sets trump, game
+forcing), 3M on opener's three cards after NMF (the NMF ask is only
+invitational, so the game force is not set and slam-entry's "agrees" rule
+does not fire), 3m on a known eight-card minor fit. Measurement and
+decisions: `rules/slam/relay-continuations.notes.md`.
+
+## Opener's 2D and responder's continuations (Rick, 2026-12-14)
+
+Rick (2026-12-14, relayed): 1D-1H-1NT-2C-2D, opener's 2D denies three
+hearts and four spades; after it 3H is game forcing with six hearts and
+slam interest, 3D forcing diamond support, 3C natural and forcing, and
+the structure matches the fourth suit's: 3M six and slam interest, 3m
+support, 4M fast arrival (the minimum), then control bids or keycard.
+
+- **Opener's 2D** was not in the module: 1D-1M-1NT-2C-2D was read as
+  base.bid's "runout". It is now five diamonds, a minimum (12-13), no
+  fit, after Todd ("New Minor Forcing Fundamentals", Adventures in
+  Bridge #227: "2D 5-card D, minimum values"; "2NT 2-3-4-4 minimum";
+  jumps to the three level show the maximum). The support answers rank
+  above it, so it denies them. Four diamonds bid 2NT.
+- **2M after the 2D is invitational** with six (Rick, 2026-12-14: weak
+  hands with six sign off in 2M directly over 1NT, so after the ask 2M
+  invites). Opener accepts with the top of his minimum (13: 4M on the
+  six-two fit), else passes. (The first version, #290, made it a
+  sign-off, derived from Todd's minimum 2D; Rick ruled otherwise.)
+- **3C natural, game forcing** (five clubs beside the major) after 2D or
+  2NT; 3D the same after 1C-1M-1NT-2D-2NT. Read ahead of
+  relay-continuations' 3C (six clubs, slam interest). Opener bids 3NT.
+- **3M, 3m, 4M** are the existing calls (relay-continuations.bid for the
+  slow ones, `fit.bid` and this module for 4M); 4M is the minimum. Example
+  hands: 12 HCP with six hearts bids 4H, 15 bids 3H, 10 signs off in 2H.
+- **4S** after 1D-1H-1NT-2C-2D was read as "Game in the spade fit"
+  (`fit.bid`, and this module's 4S): fixed with the fit the calls allow
+  (fourth-suit-forcing.notes.md, same date). The fallback quantitative
+  4NT now shows a balanced hand.
+- Responder's invitational two-level calls and sign-offs elsewhere are
+  unchanged.
+
+**Measured (2026-12-14):** S-NMFX, 2,000 Pavlicek deals whose base
+auction reaches the ask (fourth-suit-forcing.notes.md, same date, for
+the method): 164 boards change, +32.0 IMPs (+0.19 per changed board,
++0.016 per board), halves -34.1 / +66.0, differ. Opener's 2D +23 (121
+boards), opener's 3NT over the slow 3D +44 (12), over 3C -68 (9: after
+the natural 3C, responder's 5-5 slam hands pass 3NT; open).
+
+## Opener's 3D, and the raise of the natural 3m (Rick, 2026-12-14)
+
+- **Opener's 3D** after 1D-1M-1NT-2C: five diamonds, a maximum (14), no
+  fit (Todd: "3D 5-card D, usually 2-3-5-3, maximum values"). Opposite
+  an invitation or better it is game, so it sets the game force; 3NT is
+  now the maximum without five diamonds. Responder: 4M with six (the
+  minimum, fast arrival), 3M with six and slam interest
+  (relay-continuations.bid), 4D with three or more diamonds and slam
+  interest (it sets the suit: control bids or keycard follow), 5D with
+  four and shape and no interest, else 3NT. Responder's continuations
+  are our structure, mirroring the fourth suit's; Todd lists only the
+  answer.
+- **Opener raises the natural 3C/3D** with four of the minor (4m, sets
+  the suit) instead of bidding 3NT: after #290 the 5-5 slam hands passed
+  3NT (S-NMFX -68 on 9 boards; 1D-1S-1NT-2C-2NT-3C, AK852.K9.9.AJT64
+  opposite 97.T54.AKT2.KQ87, 6C cold). Responder then goes on with
+  slam values, else 5m.
+
+**Measured (2026-12-14)**, S-NMFX (2,000 Pavlicek deals reaching the ask;
+fourth-suit-forcing.notes.md for the method), base d96517b against this
+change, `errors_diff.py` VERDICT (actor's contract errors, p default):
+101 boards change, +69.0 IMPs, +0.68 per changed board, +0.035 per
+board, halves +41.0 / +28.0, agree. Opener's 3D +40 (76 boards), the
+raise of the natural 3C +24 (17), 5 boards +5 after opener's 3NT. The
+invitational 2M changed no board of the set. Losses remain where the
+slam reached is not par (6C on 3NT+2 deals, 13 IMPs each).
+
+## After #307: keycard with the fit, and the engine (2026-12-14)
+
+#307 made 3M after opener's support NMF's invitation and removed the
+slam-interest fit 3M. On S-SOLU (1,333 deals, responder 17-24, Soloway on)
+4b6ec07 -> f4e3ac4 was -162.0 on 53 boards with the release engine (rbb
+0.25.0, rule language 5), but -27.0 on 53 (halves agree) with rbb main
+46d5824; S-SOLN -36.0 on 28. Nearly all of it is the slam-interest fit
+hands now bidding 4M (3S -> 4S, 30 boards, -135 on the release engine):
+the release engine never asks keycards after 1m-1S-1NT-NMF-2S (it bids
+4S with 18-21 HCP), the main engine does (rkcb-1430's ask on the public
+fit). Not fit.bid leaving the auction.
+
+- **Keycard written in NMF**: after opener's support answer, 4NT asks
+  keycards in the major with a known eight-card fit and slam values,
+  hearts and spades. It covers the fit only responder sees (4-4 hearts
+  after 1S-...-2H; S-SOLU board 111, AK974.QJ82.AK.J8, 6H cold), which
+  rkcb-1430 does not, and makes the release engine ask after 2S.
+  new-minor-forcing.test's "18 with the spade fit: keycard" now passes on
+  both engines (it failed on 0.25.0).
+- **Tried: a control bid as the slow slam call with the fit** (the
+  cheapest control at the three level and up sets the major): S-NMFX
+  -164.0 on 370 boards (halves agree), S-SOLU -11, S-SOLN -29 on the main
+  engine; the 3H control under spades collided with NMF's own 3H (six
+  hearts) and ended in 5H. Not adopted.
+
+Measured (base 88bbc25 against this change, errors, actor, p default):
+main engine S-SOLU +13.0 on 1 board, S-SOLN, S-NMFX, S-FSFX no change;
+release engine S-SOLU +148.0 on 29 boards (+5.10 per changed board, +0.111
+per board, halves +67.0 / +81.0, agree), S-SOLN -11.1 on 6 (-1.84, -0.017
+per board, halves -14.1 / +3.0, differ). Left on the main engine: S-SOLU
+-27 and S-SOLN -36 from #307 (15-16 hands keycarding or jumping to 4S
+where the slow 3S found the right level), small and mixed.
+
+
+## After 1H-1S-1NT (2026-12-14)
+
+The one-level slam classification (slam-entry.notes.md) put 104 IMPs on major fits that ended in 3NT; most were 1H-1S-1NT-3NT with five spades and slam values (S-SOLU 869, 535, 1307; S-SOLN 352): the module only played after minor openings, so opener's three spades were never found. 2C now asks after 1H-1S-1NT as well (five or more spades, invitational or better; Todd, "New Minor Forcing Fundamentals", Adventures in Bridge #227: NMF after a one-level opening and a 1NT rebid), and the weak natural 2C (four clubs, five spades) gives way when the card plays NMF; a weak 5-5 passes 1NT. After the answer the module's keycard ask and game calls take over. No fast-arrival top was added to responder's 3NT: the ask outranks it for these hands.
+
+Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN +10.0 on 7 (halves +11.0 / -1.0, differ), S-SOLU +11.0 on 10 (-8.0 / +19.0, differ), S-OL12 0.0 on 1, tripwire `compare --limit 50` **+51.0 on 15 (+23.0 / +28.0, agree)**. bid test passes with three new cases.
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -143,3 +260,5 @@ Rick 2026-12-10 (foundation pass, item 2): group 1's HCP-form bands here were tr
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
 - Walsh-style spade answer (2026-12-07): standard practice, not yet cited; measured with the setting in rebids.notes.md.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- **After the answer (2026-12-13):** `docs/strong-one-level-path.md`; Larry Cohen, "Two-Way New Minor Forcing" (2D the game force for game or slam hands), Bridge Bum "New Minor Forcing" (game-forcing hands jump after the answer); relay-continuations.notes.md.
+- **Opener's 2D and the continuations (2026-12-14):** Rick's ruling relayed by the controller; Robert S. Todd, "New Minor Forcing Fundamentals", Adventures in Bridge, This Week in Bridge #227, https://www.advinbridge.com/this-week-in-bridge/227 (opener's answers by shape and strength; NMF then a minor raise as a slam try). Opener's 2D and 3D (five diamonds, minimum / maximum) are Todd's. Rick, 2026-12-14 (relayed): responder's 2M after opener's 2D is invitational; weak hands with six sign off directly over 1NT. Responder's continuations after opener's 3D and opener's raise of the natural 3m are our structure, not cited.

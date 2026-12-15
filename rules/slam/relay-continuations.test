@@ -1,0 +1,35 @@
+card    21GF-DEFAULT
+dealer  N
+# seat hand              | auction                           | expect | why
+# (a) one-suiter after the relay
+S K2.AQJ543.AQ4.32       | 1D P 1H P 1S P 2C P 2D P          | 3H     | (new; today 4H) six good hearts, 16: slow, sets hearts, slam interest
+S 92.AQJ543.K54.K2       | 1D P 1H P 1S P 2C P 2D P          | 4H     | 13, six hearts: fast arrival, the minimum
+S K2.AQJ543.AQ4.32       | 1C P 1H P 1NT P 2D P 2NT P        | 3H     | (new; today 4H) after NMF: six hearts, slam interest opposite 12-13
+S K2.AQJ543.AQ4.32       | 1D P 1H P 2D P 3C P 3D P          | 3H     | (new; today 3NT) after game-forcing NMF: six hearts, slam interest
+S K2.AQJ543.AQ4.32       | 1D P 1H P 2C P 2S P 3C P          | 3H     | (new; today 4H) after the fourth suit, opener's 3C: six hearts, slam interest
+N AK32.K2.AQ954.32       | 1D P 1H P 1S P 2C P 2D P 3H P     | 3S     | (new) 16 with the spade ace opposite slam interest: a control bid
+N Q432.K2.QJ954.Q2       | 1D P 1H P 1S P 2C P 2D P 3H P     | 4H     | (new) 13, no extras: the sign-off
+# (a) opener's sign-off over the slow call is passed without slam values of my own
+S JT8652.Q.KQ6.AK7       | 1D P 1S P 2C P 2H P 2NT P 3S P 4S P | P      | (new; today 4NT, 5S down) 15, six spades: the slow 3S showed interest, 4S is the answer
+S K2.AQJ543.AQ4.32       | 1D P 1H P 1S P 2C P 2D P 3H P 4H P | P      | (moved 2026-12-14; was 4NT) 16: slam_count holds on opener's floor, but six is not worth bidding blind after his sign-off
+S K2.AKQJ43.AQ4.K2       | 1D P 1H P 1S P 2C P 2D P 3H P 4H P | 4NT    | 20, six solid hearts: six is worth bidding even opposite the sign-off, so ask
+S AQT873.AT.J5.KJ6       | 1C P 1S P 1NT P 2D P 2NT P 3S P 4S P | P    | (new; was 4NT, 6S down) 15, six spades: the slow 3S was the try, 4S declines it (S-SOLN)
+# (a) after a reverse
+S K2.AQJ543.AQ4.32       | 1C P 1H P 2D P                    | 3H     | (new; today 6NT) six good hearts opposite a reverse: game forcing, sets hearts
+S K2.AQJ543.Q54.32       | 1C P 1H P 2D P                    | 4H     | (new; today 2S) 12, six hearts: game, no slam interest
+# (b) a fit with opener
+S 3.A862.KQJ54.AQ3       | 1C P 1D P 1S P 2H P 3D P          | 4D     | (new; was 3NT) 16, five diamonds opposite three: four of the minor past 3NT, slam interest
+S 3.A862.KJ854.Q73       | 1C P 1D P 1S P 2H P 3D P          | 3NT    | 12, the fit but no extras: the notrump game
+N KJT2.J.T92.KQ752       | 1C P 1D P 1S P 2H P 3D P 4D P     | 5D     | 11, minimum: declines the slam try
+S 32.AQJ54.A4.KQ32       | 1C P 1H P 1S P                    | 2D     | (new; today 3NT) club fit and 16: the fourth suit, not 3NT
+S 2.AQJ54.A4.KQ632       | 1C P 1H P 1S P 2D P 2NT P         | 3C     | (new; today 3NT) after the relay: clubs agreed, slam interest (5-5 and 16: the design's 32.AQJ54.A4.KQ32 counts 28 on opener's floor, short of slam_interest)
+S AKJ54.Q32.A4.KJ2       | 1H P 1S P 2D P                    | 3C     | (new; today 4H) 18 with three hearts: the fourth suit first, not the game raise (the design's 16-count AKJ54.K32.A4.J32 is below fit_slam_room, which needs 31 on opener's floor)
+S AKJ54.K32.A4.J32       | 1H P 1S P 2D P 3C P 3H P          | !3NT   | (new; today 3NT) opener's fifth heart: the 5-3 fit is played
+# (c) balanced
+S KJ2.AQJ54.A4.Q32       | 1C P 1H P 1S P                    | 2D     | (new; today 3NT) 16 balanced, slam possible opposite 18: the fourth suit
+S KJ2.AQJ54.A4.Q32       | 1C P 1H P 1S P 2D P 2NT P         | 4NT    | (new; today 3NT) quantitative
+S KJ2.AQJ54.A4.Q32       | 1C P 1H P 1S P 2D P 2H P          | 3H     | three hearts shown: agrees, slam interest (today already)
+N AQ32.2.KJ3.AKJ32       | 1C P 1H P 1S P 2D P 2NT P 4NT P   | 6NT    | 18 opposite 16+: accepts
+S KJ2.AQ954.Q43.Q2       | 1C P 1H P 1S P                    | 3NT    | 14, stoppers, slam impossible (14+18<33): still 3NT
+# the jump preference stays invitational
+S 9.K543.KQ654.K32       | 1D P 1H P 1S P                    | 3D     | (new; today 2NT with a singleton spade) 11, five diamonds: invitational jump preference

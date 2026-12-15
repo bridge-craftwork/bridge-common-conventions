@@ -36,9 +36,10 @@ opening 1C = strong_club
 # 16+ when it is 13-15: `min_hcp_balanced` is informational, the 1NT range
 # decides) and below 2NT, or above 2NT (22+). A 15 with the playing strength of a strong hand upgrades
 # (Neill p. 13: "wants to be in game opposite a random 8 HCP"); our
-# test: six or more losers fewer than a minimum, five losers or fewer
-# and 17 points counting length.
-define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is smp, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1, tno is smp) | (balanced, hcp>=nt_max+1, tno is smp_19_20, hcp<=18) | (balanced, hcp>=21, tno is smp_19_20) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is bba) | (hcp=c_min-1, !balanced, losers<=5, hcp+length_points>=17)
+# test: a six-card suit, five losers or fewer and 17 points counting length
+# (the book's example is a six-card suit; P2 measurement, 13 SCS boards: the
+# 5-5 fifteen counts bid worse as 1C than as a major).
+define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is smp, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1, tno is smp) | (balanced, hcp>=nt_max+1, tno is smp_19_20, hcp<=18) | (balanced, hcp>=21, tno is smp_19_20) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is bba) | (hcp=c_min-1, !balanced, longest>=6, losers<=5, hcp+length_points>=17)
 
 define four441 = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
 
@@ -48,19 +49,19 @@ when opening
   2N  "19-20 HCP, balanced"
       shows hcp=19..20, balanced
       when  tno is smp_19_20
-  1C  "Strong, artificial: {c_min}+ HCP (balanced above the 1NT range)"  alert
+  1C  "strong, artificial, {c_min}+ HCP (balanced above the 1NT range)"  alert
       shows strong_club
       artificial
-      sets  forcing=game
+      sets  forcing=round
       priority 1
   # The catch-all one-level opening: 2+ diamonds, which may be a doubleton
   # in a balanced or 4-4-3-2 hand; no five-card major (opened as a major,
   # base.bid) and no six-card club suit (2C).
-  1D  "Natural, 2+ diamonds: good 10-15, or balanced 11-13"  announce "Could be short"
+  1D  "natural, 2+ diamonds, good 10-15, or balanced 11-13"  announce "Could be short"
       shows hcp=10..15, D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
-  1D  "Natural: good 10-15, 0-1 diamonds, a shape no other opening takes"
+  1D  "natural, good 10-15, 0-1 diamonds, a shape no other opening takes"
       shows hcp=10..15, D<=1, S<=4, H<=4, C<=5
       priority -1
-  2C  "Natural: 6+ clubs, good 10-15, may have a four- or five-card side suit"
+  2C  "natural, 6+ clubs, good 10-15, may have a four- or five-card side suit"
       shows hcp=10..15, C>=6
       priority 1

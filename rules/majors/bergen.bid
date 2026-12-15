@@ -86,11 +86,11 @@ define bergen_limit(M)        = (bergen, !reverse, partner.last=3D) | (reverse, 
 # (the cheapest step is a game try in Bergen; with Reverse Bergen and
 # hearts there is no step below 3♥, so opener decides).
 after 1M (P) 3x (P) when x is C | x is D, bergen | reverse, bergen_constructive(M)
-  4M  "Game opposite a constructive raise: 17-20"
+  4M  "game opposite a constructive raise, 17-20"
       shows hcp+length_points=17..20
       when  M is S | x is C
       priority 3                       # ahead of opener's natural rebids
-  4M  "Game opposite a constructive raise: 16-20"
+  4M  "game opposite a constructive raise, 16-20"
       shows hcp+length_points=16..20
       when  M is H, x is D
       priority 3
@@ -101,12 +101,12 @@ after 1M (P) 3x (P) when x is C | x is D, bergen | reverse, bergen_constructive(
   # which would otherwise read it as a control bid opposite a limited
   # raise and send responder cue-bidding to the five level (as in
   # game-tries.bid).
-  3D  "Game try opposite a constructive raise: {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
+  3D  "game try opposite a constructive raise, {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
       shows hcp+length_points=t_try_opposite_constructive_points_min..t_try_opposite_constructive_points_max
       when  x is C
       artificial
       priority 13
-  3H  "Game try opposite a constructive raise: {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
+  3H  "game try opposite a constructive raise, {t_try_opposite_constructive_points_min}-{t_try_opposite_constructive_points_max}"  alert
       shows hcp+length_points=t_try_opposite_constructive_points_min..t_try_opposite_constructive_points_max
       when  x is D, M is S
       artificial
@@ -123,25 +123,25 @@ after 1M (P) 3x (P) when x is C | x is D, bergen | reverse, bergen_constructive(
 
 # Opposite 11-12: game from 14.
 after 1M (P) 3x (P) when x is C | x is D, bergen | reverse, bergen_limit(M)
-  4M  "Game opposite a limit raise: 14-18"
+  4M  "game opposite a limit raise, 14-18"
       shows hcp+length_points=14..18
       priority 3
   4M  "Game opposite a limit raise"
       shows hcp+length_points>=14
       priority -1                      # with more, the slam rules first
-  3M  "Sign off opposite a limit raise: a minimum"
+  3M  "sign off opposite a limit raise, a minimum"
       shows hcp+length_points<=13
       priority 3
 
 # Responder after the game try.
 after 1M (P) 3C (P) 3D (P) when bergen, !reverse
-  4M  "Accepts the game try: the top of the constructive raise"
+  4M  "accepts the game try, the top of the constructive raise"
       shows tp(M)>=9
       priority 3
   3M  "Declines the game try"
       priority 2
 after 1S (P) 3D (P) 3H (P) when reverse
-  4S  "Accepts the game try: the top of the constructive raise"
+  4S  "accepts the game try, the top of the constructive raise"
       shows tp(S)>=9
       priority 3
   3S  "Declines the game try"
@@ -153,14 +153,14 @@ after 1M (P) 3C (P) 3D (P) 3M (P) when bergen, !reverse
   P   "No further bid"
       shows hcp+length_points<=16
       priority 2
-  4M  "Game after the declined try: extra values"
+  4M  "game after the declined try, extra values"
       shows hcp+length_points>=17
       priority 2
 after 1S (P) 3D (P) 3H (P) 3S (P) when reverse
   P   "No further bid"
       shows hcp+length_points<=16
       priority 2
-  4S  "Game after the declined try: extra values"
+  4S  "game after the declined try, extra values"
       shows hcp+length_points>=17
       priority 2
 

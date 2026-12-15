@@ -35,4 +35,74 @@ S 3.KQ42.AQJ765.K2      | 1D P 1S P 2D P 2H P      | 3H     | four hearts, a max
 # ── A long major opposite opener's known two is a fit (2026-12-06)
 card    21GF-DEFAULT
 dealer  N
-S AKJ8643.Q76.A65.      | 1D P 1S P 1NT P 2C P 2H P | 4S | seven spades opposite opener's two: game in spades, not 3NT
+S AKJ8643.876.A65.      | 1D P 1S P 1NT P 2C P 2H P | 4S | seven spades opposite opener's two: game in spades, not 3NT (12 HCP; with 14 the count shows slam interest, 3S: relay-continuations.test)
+
+# NMF is invitational and up with no top of its own: game values ask too.
+S K4.AQJ83.KQ4.J63      | 1C P 1H P 1NT P          | 2D     | 16 with five hearts: NMF, no ceiling
+
+# The natural weak sign-off in the other minor is not NMF (and is not
+# alerted: alerts.toml entries "natural weak sign-off", 2026-12-13).
+S A84.72.762.QJ963      | 1C P 1H P 1NT P          | 2C     | weak, five clubs: natural
+S A84.72.QJ963.762      | 1D P 1H P 1NT P          | 2D     | weak, five diamonds: natural
+
+# ── Opener's 2D and responder's continuations (Rick, 2026-12-14; Todd,
+# "New Minor Forcing Fundamentals": 2D five diamonds, minimum).
+card    21GF-DEFAULT
+dealer  N
+N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P             | 2D    | 13, five diamonds, no fit: 2D
+N K32.Q2.KJ54.A432      | 1D P 1H P 1NT P 2C P             | 2NT   | 13, four diamonds: 2NT
+S 32.KQJ432.Q2.Q32      | 1D P 1H P 1NT P 2C P 2D P        | 2H    | 10, six hearts: invitational (Rick, 2026-12-14)
+S A2.KQJ432.32.Q32      | 1D P 1H P 1NT P 2C P 2D P        | 4H    | 12, six hearts: fast arrival, the minimum
+S K2.KQJ432.A2.Q32      | 1D P 1H P 1NT P 2C P 2D P        | 3H    | 15, six hearts: game forcing, slam interest
+S 2.KQJ43.K2.AQJ32      | 1D P 1H P 1NT P 2C P 2D P        | 3C    | five clubs beside five hearts: natural, game forcing
+S K2.AQJ43.Q32.K32      | 1D P 1H P 1NT P 2C P 2D P        | 3NT   | 15, balanced: 3NT
+S K2.AQJ43.Q32.K32      | 1D P 1H P 1NT P 2C P 2D P        | !4S   | nobody bid spades: no spade game
+N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 2H P   | 4H    | 13, the top of the minimum: accepts the invitation
+N Q32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 2H P   | P     | 12: declines
+N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 3C P   | 3NT   | over the natural 3C: notrump
+N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 3H P   | 4H    | over the slow 3H, a minimum signs off
+S KQJ432.32.Q2.Q32      | 1D P 1S P 1NT P 2C P 2D P        | 2S    | 10, six spades: invitational
+S A2.KQJ432.32.Q32      | 1D P 1H P 1NT P 2C P 2NT P       | 4H    | after 2NT: 12, six hearts, the minimum
+S K2.KQJ432.A2.Q32      | 1C P 1H P 1NT P 2D P 2NT P       | 3H    | after 1C: 15, six hearts, slam interest
+S 2.KQJ43.AQJ32.K2      | 1C P 1H P 1NT P 2D P 2NT P       | 3D    | five diamonds beside five hearts: natural, game forcing
+S 32.KJ8432.Q2.432      | 1D P 1H P 1NT P                  | 2H    | 6, six hearts: the weak sign-off goes at once, not through NMF
+
+# Opener's 3D: five diamonds, a maximum (Todd), and responder after it.
+N K32.Q2.AKJ54.K32      | 1D P 1H P 1NT P 2C P             | 3D    | 14, five diamonds, no fit: 3D
+S 32.KQJ432.Q2.Q32      | 1D P 1H P 1NT P 2C P 3D P        | 4H    | 10, six hearts opposite the maximum: game
+S A2.KQJ432.32.Q32      | 1D P 1H P 1NT P 2C P 3D P        | 3H    | 12, six hearts opposite 14: slam interest
+S K2.AQJ43.Q32.K32      | 1D P 1H P 1NT P 2C P 3D P        | 4D    | 15 with three diamonds: the diamond fit, slam interest
+S 2.KQJ43.Q432.A32      | 1D P 1H P 1NT P 2C P 3D P        | 5D    | four diamonds and a singleton, no slam interest: 5D
+S 2.KQJ43.K2.AQJ32      | 1D P 1H P 1NT P 2C P 3D P        | 3NT   | five clubs, no diamond fit: 3NT
+
+# Opener raises the natural 3C with four clubs, and responder bids the slam.
+N 97.T54.AKT2.KQ87      | 1D P 1S P 1NT P 2C P 2NT P 3C P  | 4C    | four clubs: a fit, below game
+N K32.Q2.KJ543.A32      | 1D P 1H P 1NT P 2C P 2D P 3C P   | 3NT   | three clubs: notrump
+S AK852.K9.9.AJT64      | 1D P 1S P 1NT P 2C P 2NT P 3C P 4C P | 6C | 5-5, 16 opposite the club fit: the slam
+S AK852.Q9.9.QJT64      | 1D P 1S P 1NT P 2C P 2NT P 3C P 4C P | 5C | 11: game
+
+# ── NMF's own follow-ups outrank the generic slam calls (2026-12-14, the
+# priority sweep): 3M with opener's support is the invitation, a slam
+# hand with the fit bids game or asks.
+card    21GF-DEFAULT tuning=gib
+dealer  N
+S AQ32.KJ32.32.Q32      | 1D P 1S P 1NT P 2C P 2H P        | 3H    | four hearts opposite four, 10: the invitation (not "slam interest")
+N K32.Q432.AJ54.K2      | 1D P 1S P 1NT P 2C P 2H P 3H P   | 4H    | opener reads 3H as the invitation and accepts with 13
+S AQ32.AKJ2.32.K32      | 1D P 1S P 1NT P 2C P 2H P        | 4H    | 15 with the heart fit: game
+S KJ432.K32.Q2.J32      | 1D P 1S P 1NT P 2C P 2S P        | 3S    | five spades opposite three, 10: the invitation
+S KQ32.KJ32.Q2.K32      | 1D P 1S P 1NT P 2C P 2S P        | 3NT   | four spades only: no fit, game in notrump
+S AKJ32.K32.A2.K32      | 1D P 1S P 1NT P 2C P 2S P        | 4NT   | 18 with the spade fit: keycard
+
+# Keycard with the fit after the support answer, also when only responder
+# can see it (S-SOLU board 111, 2026-12-14).
+S AK974.QJ82.AK.J8      | 1C P 1S P 1NT P 2D P 2H P        | 4NT   | 19, four hearts opposite opener's four: keycard in hearts
+S KQ974.QJ82.K2.Q8      | 1C P 1S P 1NT P 2D P 2H P        | 4H    | 13, the heart fit: game
+N J2.AK75.962.A762      | 1C P 1S P 1NT P 2D P 2H P 4NT P  | 5D    | 1430: three keycards (hearts)
+S AJT42.AKQ73.Q.J8      | 1C P 1S P 1NT P 2D P 2S P        | 4NT   | 17 with the spade fit and a heart suit: keycard in spades
+
+# After 1H-1S-1NT too (2026-12-14).
+card    21GF-DEFAULT
+dealer  N
+S AKJ94.Q.KQ92.A63      | 1H P 1S P 1NT P                      | 2C     | five spades, slam values: ask for three spades
+N Q32.A8642.A6.QJ5      | 1H P 1S P 1NT P 2C P                 | 2S     | three spades
+S QJ865.T3.2.KJ762      | 1H P 1S P 1NT P                      | Pass   | weak: 2C is the ask now

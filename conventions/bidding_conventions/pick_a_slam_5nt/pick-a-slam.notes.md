@@ -29,6 +29,9 @@ Pick-a-slam 5NT (2026-10-05), gated on `slam.pick_a_slam_5nt.play`.
   expected 6♦, "nine or more diamonds", which nothing in the auction
   showed: the rule's "most cards between us" picks spades).
 
+## GIB gap scan, 2026-12-14
+
+Rick, 2026-12-14 (low priority): 5NT after 1NT-3NT is quantitative on the GIB card (GIB: 1N-P-3N-P 5N "Quantitative invite to 7NT"), not written; the scan reads our 5NT there as the pick-a-slam. Left on the gap list.
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: 5NT Choice of

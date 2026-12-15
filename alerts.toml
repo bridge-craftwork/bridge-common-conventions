@@ -1722,13 +1722,41 @@ rule = "none"
 note = "Natural; the extra strength is standard."
 
 # New minor forcing
+# One entry for each minor, naming the new minor only: the other minor is the
+# natural weak sign-off ("Weak: 5+ clubs" over 1C, "Weak: 5+ diamonds" over
+# 1D), which is not alertable and must not be caught by the NMF entry.
 [[alert]]
 fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
-call = "2♣/2♦ (other minor)"
-after = "1m–1M–1NT"
+call = "2♦"
+after = "1♣–1M–1NT"
 by = "responder"
 rule = "alert"
-note = "Artificial forcing enquiry."
+note = "Artificial forcing enquiry (the new minor; 2♣ is a natural weak sign-off)."
+
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♣"
+after = "1♦–1M–1NT"
+by = "responder"
+rule = "alert"
+note = "Artificial forcing enquiry (the new minor; 2♦ is a natural weak sign-off)."
+
+# Pins: the natural weak sign-offs in the other minor are not alertable.
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♣"
+after = "1♣–1M–1NT"
+by = "responder"
+rule = "none"
+note = "Natural weak sign-off (5+ clubs, 6-9 HCP); only the new minor 2♦ is artificial."
+
+[[alert]]
+fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
+call = "2♦"
+after = "1♦–1M–1NT"
+by = "responder"
+rule = "none"
+note = "Natural weak sign-off (5+ diamonds); only the new minor 2♣ is artificial."
 
 [[alert]]
 fields = ["bidding_conventions/new_minor_forcing:after_1nt_rebid"]
@@ -2017,3 +2045,49 @@ rule = "delayed"
 ebu = "none"
 wbf = "alert"
 note = "Shows a control in the suit bid. The ACBL always delays it; the EBU does not alert it above 3NT after the first round (it does below); the WBF alerts it."
+
+# Precision 1♣: asking bids after a 12+ positive (precision_1c:asking_bids)
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2♠/3♥/3♣/3♦"
+after = "1♣–1♠/2♥/2♣/2♦"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab: TAB, opener's raise asks for the honours in the trump suit"
+note = "Opener's raise of the 12+ response is artificial, a trump ask (Lambie-Hanson 12.1), not a natural raise. Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2♠/3♥/3♣/3♦"
+after = "1♣–1♠/2♥/2♣/2♦"
+by = "opener"
+rule = "alert"
+when = "asking_bids = beta: Beta, opener's raise asks for controls in steps"
+note = "Opener's raise of the 12+ response is artificial, a control ask (Dubois 4.4.1). Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "Step answer"
+after = "an asking bid"
+by = "responder"
+rule = "alert"
+when = "asking_bids = tab_cab or beta: the answers by step to TAB, SAB, SCAB, CAB, Beta, TAB4 and ETA"
+note = "Every step answer is artificial and alerted at the table; the ACBL delays it above 3NT."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "New suit"
+after = "1♣–12+ suit response"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab: SAB, opener's new suit asks for support and controls"
+note = "A natural suit that also asks for support and controls (Lambie-Hanson 12.2). Alerted."
+
+[[alert]]
+fields = ["bidding_conventions/precision_1c:asking_bids"]
+call = "2NT"
+after = "1♣–1NT/2♠"
+by = "opener"
+rule = "alert"
+when = "asking_bids = tab_cab or beta"
+note = "CAB over 1NT (a control ask), or the singleton ask over 2♠ (Neill p. 45). Artificial: alerted."

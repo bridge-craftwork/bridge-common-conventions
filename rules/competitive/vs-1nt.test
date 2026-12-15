@@ -48,7 +48,42 @@ W JT832.8.AJT642.T      | 1NT P 2D        | 2H  | five spades and six diamonds, 
 W .KQ953.A43.AJ972      | 1NT P 2H        | 2S  | hearts and clubs over the transfer to spades
 card    21GF-DEFAULT
 dealer  N
-W AQJ64.97.A.K9765      | 1NT P 2D        | P   | by default we do not cue their transfer
+W AQJ64.97.A.K9765      | 1NT P 2D        | 2S  | by default no two-suiter cue: five spades, natural
+
+# ── Over their transfers and Stayman (Rick 2026-12-13) ───────────────
+# The second defender, partner having passed the 1NT. The double of an
+# artificial bid is lead-directing, the cue of the anchor suit a takeout
+# cue, the rest natural at the values of the natural defence over 1NT.
+# These were 16+ "extra values" calls before (advances.bid).
+card    21GF-DEFAULT
+ew-card 21GF-GIB
+dealer  N
+vul     None
+W J54.8.AKQ973.J54      | 1NT P 2D        | X   | transfer to hearts: a good diamond suit, lead it
+W J54.82.J9753.QJ5      | 1NT P 2D        | P   | a poor diamond suit: no double
+W AQ94.5.AJ72.KQ73      | 1NT P 2D        | 2H  | takeout cue of the transfer's suit: short hearts, 16 total points
+W AQJ97.82.Q42.K32      | 1NT P 2D        | 2S  | natural: five spades, 12 HCP (not 16+)
+W AQ94.5.AJ72.KJ72      | 1NT P 2D        | P   | the cue needs 16 total points: 15
+W AKQJ97.A5.K3.A62      | 1NT P 2D        | 2S  | six spades, 18 HCP
+W A5.K8.K97543.AJ6      | 1NT P 2D        | 3D  | six diamonds, 15 HCP, a fair suit: natural over the artificial 2D
+W 5.KQJ73.A42.J954      | 1NT P 2H        | X   | transfer to spades: a good heart suit, lead it
+W 2.AQ94.AJ72.KQ73      | 1NT P 2H        | 2S  | takeout cue of the transfer's suit: short spades
+W 52.KJ96432.5.842      | 1NT P 2H        | 3H  | seven hearts, 4 HCP: preempt
+W 873.K72.Q4.KQJ95      | 1NT P 2C        | X   | Stayman: KQJ95 of clubs, lead them
+W 873.K72.Q4.K9875      | 1NT P 2C        | P   | a poor club suit: pass
+W AQJ97.82.Q42.K32      | 1NT P 2C        | 2S  | natural over Stayman: five spades
+W J54.8.KQJ973.A54      | 1NT P 4D        | X   | Texas to hearts: lead diamonds
+W AQ5.5.AKJ73.AJ97      | 1NT P 4D        | 4H  | takeout cue of the Texas suit: 20 total points
+W AQJ97.82.Q42.K32      | 1NT P 4D        | P   | five spades, 12 HCP: not enough at the four level
+W 52.KQJ73.A4.J954      | 1NT P 4H        | X   | Texas to spades: lead hearts
+# The transfer completed: the double is for takeout, next seat or balancing.
+E AQ5.5.AKJ73.AJ97      | 1NT P 2D P 2H   | X   | takeout double of the completed transfer: short hearts
+W AQ5.5.AKJ73.AJ97      | 1NT P 2D P 2H P P | X | the same in the balancing seat
+E AQ52.KQ53.AJ7.72      | 1NT P 2D P 2H   | P   | length in hearts: no takeout double
+E A5.KJ7.KQ973.J52      | 1NT P 2H P 2S   | X   | takeout double of the completed transfer to spades
+# A card that plays lead-directing doubles keeps its own, stricter suit.
+card    21GF-DEFAULT competitive_bidding/lead_directing_doubles=true
+W 873.K72.Q4.KQJ95      | 1NT P 2C        | X   | the convention's own double (lead-directing-doubles.bid)
 
 # ── The weak part (defence_to_1nt.weak), read for the first time ─────
 # Rick 2026-12-13: a weak 1NT is a range whose top is 14 or less, read from
@@ -85,3 +120,28 @@ ew-card 21GF-DEFAULT notrump.one_nt.range_min=12 notrump.one_nt.range_max=14
 S AQ652.QJ82.3.AJ2          | 1NT       | 2D     | weak 1NT: Cappelletti
 ew-card 21GF-DEFAULT
 S AQ652.QJ82.3.AJ2          | 1NT       | 2S     | strong 1NT: natural five spades
+
+# After pack #264: 2NT, naturals once the transfer or Stayman is answered,
+# and the balancing seat (GIB gap scan, Rick 2026-12-14).
+card    21GF-DEFAULT
+dealer  E
+vul     None
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D   | P      | 20 HCP balanced: their transfer is forcing, pass and wait (Rick 2026-12-14)
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C   | P      | 20 HCP balanced: pass Stayman too
+S KQJ98.52.AQ4.J72          | 1NT P 2D P 2H | X   | takeout double beats the natural spade bid
+N KQJ98.52.Q74.J72          | 1NT P 2D P 2H P P | 2S | five spades, balancing
+N 52.A2.KQJ876.K72          | 1NT P 2H P 2S P P | 3D | six diamonds, balancing
+S 52.KJ982.A7.AQJ7          | 1NT P 2C P 2D | 2H | five hearts over Stayman's 2D
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H   | P      | 20 HCP balanced: pass the transfer to spades
+
+# A strong balanced hand shows itself from the balancing seat after a weak
+# completion, and stays out once responder invites or forces (Rick 2026-12-14).
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P P | 2NT | 20 balanced, hearts stopped: natural 2NT
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H P 2S P P | 2NT | 20 balanced, spades stopped
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2D P P | 2NT | 20 balanced, diamonds stopped, over Stayman's 2D
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2H P P | 2NT | 20 balanced, hearts stopped, over Stayman's 2H
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 2NT | P | responder invited: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 3H  | P | responder invited with three hearts: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2D P 2H P 3NT | P | responder forced to game: stay out, no roadmap
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2H P 2S P 4S  | P | responder bid game: stay out
+N AQ5.KJ4.AKQ3.K72          | 1NT P 2C P 2H P 4H  | P | Stayman to game: stay out

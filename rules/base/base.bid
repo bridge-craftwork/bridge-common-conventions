@@ -106,16 +106,16 @@ define controls_kept = controls>=3 | (controls=2, !has(A,S), !has(A,H), !has(A,D
 # its explanation. It is not alerted: the card shows it, and responder
 # still reads five (Rick, 2026-12-05).
 when opening
-  1S  "Major opening: {mj12}+ spades"
+  1S  "major opening, {mj12}+ spades"
       shows open_1s
       when  !tenc, seat<=2 | mj34>=mj12
-  1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
+  1S  "major opening, {mj12}+ spades, in third or fourth seat may be only {mj34}"
       shows open_1s
       when  !tenc, seat>=3, mj34<=mj12-1
-  1H  "Major opening: {mj12}+ hearts"
+  1H  "major opening, {mj12}+ hearts"
       shows open_1h
       when  !tenc, seat<=2 | mj34>=mj12
-  1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
+  1H  "major opening, {mj12}+ hearts, in third or fourth seat may be only {mj34}"
       shows open_1h
       when  !tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
@@ -124,19 +124,19 @@ when opening
   1C  "{c_len}+ clubs"
       shows open_1c
       when  !tenc, d_len<=3, !prec
-  1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
+  1C  "clubs, could be short, 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c
       when  !tenc, d_len>=4, !prec
-  1S  "Major opening: {mj12}+ spades"
+  1S  "major opening, {mj12}+ spades"
       shows open_1s, hcp>=t_open_1s_11_hcp_min | S<=5 | H<=3 | controls_kept
       when  tenc, seat<=2 | mj34>=mj12
-  1S  "Major opening: {mj12}+ spades, in third or fourth seat may be only {mj34}"
+  1S  "major opening, {mj12}+ spades, in third or fourth seat may be only {mj34}"
       shows open_1s, hcp>=t_open_1s_11_hcp_min | S<=5 | H<=3 | controls_kept
       when  tenc, seat>=3, mj34<=mj12-1
-  1H  "Major opening: {mj12}+ hearts"
+  1H  "major opening, {mj12}+ hearts"
       shows open_1h, hcp>=t_open_1h_11_hcp_min | H<=5 | S<=3 | controls_kept
       when  tenc, seat<=2 | mj34>=mj12
-  1H  "Major opening: {mj12}+ hearts, in third or fourth seat may be only {mj34}"
+  1H  "major opening, {mj12}+ hearts, in third or fourth seat may be only {mj34}"
       shows open_1h, hcp>=t_open_1h_11_hcp_min | H<=5 | S<=3 | controls_kept
       when  tenc, seat>=3, mj34<=mj12-1
   1D  "{d_len}+ diamonds"
@@ -145,7 +145,7 @@ when opening
   1C  "{c_len}+ clubs"
       shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
       when  tenc, d_len<=3, !prec
-  1C  "Clubs, could be short: 1♦ promises {d_len}+"  announce "Could be short"
+  1C  "clubs, could be short, 1♦ promises {d_len}+"  announce "Could be short"
       shows open_1c, hcp>=t_open_1c_hcp_min | C<=5
       when  tenc, d_len>=4, !prec
   P   "No opening bid"
@@ -169,12 +169,12 @@ when opening
 # gib: GIB's 1M is 5+ in every seat (its tree at P-P: 5+, 11-21 HCP), so
 # the light four-card major is off (settings/styles.md).
 when opening, seat=3, light3, mj34<=4
-  1S  "Major opening: {mj34}+ good spades, {t_open_1s_hcp_min}-{t_open_1s_hcp_max} HCP"
+  1S  "major opening, {mj34}+ good spades, {t_open_1s_hcp_min}-{t_open_1s_hcp_max} HCP"
       shows S>=mj34, hcp=t_open_1s_hcp_min..t_open_1s_hcp_max, quality(S)>=good
-  1H  "Major opening: {mj34}+ good hearts, {t_open_1h_hcp_min}-{t_open_1h_hcp_max} HCP"
+  1H  "major opening, {mj34}+ good hearts, {t_open_1h_hcp_min}-{t_open_1h_hcp_max} HCP"
       shows H>=mj34, hcp=t_open_1h_hcp_min..t_open_1h_hcp_max, quality(H)>=good, S<=3
 when opening, seat=4
-  P   "No opening bid: HCP and spades under 15"
+  P   "no opening bid, HCP and spades under 15"
       shows hcp<=14
       when  hcp + S <= 14, hcp+length_points<=min_open-1
       priority 1
@@ -202,10 +202,10 @@ when game_reached, we.trump is suit, partner.unread, rho.last=P, !(partner.last=
 # acceptance with a suit to offer: slam in notrump. The keycard asks
 # have their own continuations (rkcb-1430.bid, `answered keycards`).
 when answered quant, partner.unread, partner.last >= 5C, partner.last <= 5S, rho.last=P
-  6N  "Slam: partner accepted the invitation"
+  6N  "slam, partner accepted the invitation"
       priority -40
 when answered quant_major(M), partner.unread, partner.last >= 5C, partner.last <= 5S, rho.last=P
-  6N  "Slam: partner accepted the invitation"
+  6N  "slam, partner accepted the invitation"
       priority -40
 
 # ── Never pass out our own artificial bid ────────────────────────────
@@ -223,25 +223,38 @@ when answered quant_major(M), partner.unread, partner.last >= 5C, partner.last <
 # doubled Stayman 2C), and partner, the hand that knows what the bid
 # meant, runs at his turn.
 #
+# Not when partner's bid is a transfer I have not completed: its
+# completion is not a runout, and the fallback leaked into
+# opener's rebid after 1NT P 2D P (3C, 3D read "runout", NAT; Rick,
+# 2026-12-14). The doubled and contested cases keep it.
+#
 # With no real rule left, the hand to call bids its best known fit
 # naturally (its own length plus partner's shown length) at the cheapest
 # level, never in a suit they have bid naturally. A fallback below every
 # real rule.
-define passes_out_artificial = artificial_contract, rho.last=P
-when passes_out_artificial
-  cheapest(S) "Runout: our best known fit"
+#
+# Not when partner's artificial bid asked me something (Stayman, Jacoby
+# 2NT, a splinter or control bid, a keycard ask): my call is an answer,
+# and the convention that asked gives every answer its meaning (Rick,
+# 2026-12-14: a convention's follow-ups outrank the generic rules in its
+# auctions). The runout leaked in as "2S, our best known fit" after
+# 1NT P 2C P and "3S" after 1H P 2NT P; the catch-all passes still may
+# not pass the ask out (`passes_out_artificial` is unchanged).
+define passes_out_artificial = artificial_contract, rho.last=P, !asked transfer(H), !asked transfer(S), !asked transfer(D), !asked transfer(C)
+when passes_out_artificial, !asked
+  cheapest(S) "runout, our best known fit"
       prefer we.fit(S).min
       when  !lho.named(S), !rho.named(S)
       priority -60
-  cheapest(H) "Runout: our best known fit"
+  cheapest(H) "runout, our best known fit"
       prefer we.fit(H).min
       when  !lho.named(H), !rho.named(H)
       priority -60
-  cheapest(D) "Runout: our best known fit"
+  cheapest(D) "runout, our best known fit"
       prefer we.fit(D).min
       when  !lho.named(D), !rho.named(D)
       priority -60
-  cheapest(C) "Runout: our best known fit"
+  cheapest(C) "runout, our best known fit"
       prefer we.fit(C).min
       when  !lho.named(C), !rho.named(C)
       priority -60
@@ -259,14 +272,14 @@ when we.forcing = game, !game_reached
   # where the doubler's three spades met five and nobody bid 4S): game in
   # the known eight-card fit, a major first, above the 3NT fallback.
   4S        "Game in the spade fit"     shows S + partner.S.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.S.max + partner.S.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -38
   4H        "Game in the heart fit"     shows H + partner.H.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.H.max + partner.H.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -38
   5D        "Game in the diamond fit"   shows D + partner.D.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.D.max + partner.D.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -41
   5C        "Game in the club fit"      shows C + partner.C.min >= 8
-            when  we.trump is none
+            when  we.trump is none, shown.C.max + partner.C.min >= 8   # a fit my calls allow (not 4S after my own fourth-suit 2S)
             priority -41

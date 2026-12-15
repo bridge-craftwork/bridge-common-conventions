@@ -108,3 +108,23 @@ dealer  S
 vul     None
 E K83.KJ4.Q852.973          | 1H 1N 2H   | P      | 9 and hearts held: 24 at most opposite 15, no game
 E K83.KJ4.Q852.J73          | 1H 1N 2H   | 3N     | 10 and hearts held: game
+
+# Four and five level jump overcalls (Rick 2026-12-14, GIB tree): four of a
+# major with seven cards and a side four-card suit or more playing strength,
+# up to 11 HCP; a plain seven-card hand bids three; five of a minor needs eight.
+card    21GF-DEFAULT
+dealer  E
+vul     None
+S 2.AKJ9876.5.QJ43          | 1D         | 4H     | seven hearts and four clubs, 11 HCP: the four-level jump
+S Q32.QJ98765.54.7          | 1D         | 3H     | a flat seven-card suit stays at three
+S KJ98765.5.Q.QJ43          | 1H         | 4S     | seven spades and four clubs, 9 HCP
+S AKQJ9873.4.J72.8         | 1H         | 4S     | eight spades with AKQJ, 11 HCP, few losers: four
+S AKJ9873.4.J72.82          | 1H         | 3S     | seven spades, a flat hand: three
+S 7.2.KQJ98432.J76          | 1S         | 5D     | eight diamonds, 6 HCP: five of the minor
+
+# Vulnerable, the suit must be good or have three of the top five.
+card    21GF-DEFAULT
+dealer  E
+vul     All
+S 2.AKJ9876.5.QJ43          | 1D         | 4H     | vulnerable, a good seven-card suit
+S 2.J987654.5.AQJ9          | 1D         | P      | vulnerable, a poor suit: no jump

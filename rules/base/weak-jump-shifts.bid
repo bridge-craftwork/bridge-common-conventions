@@ -14,6 +14,12 @@ module weak-jump-shifts "Weak jump shifts"
   param  weak2 = bidding_conventions/weak_jump_shifts:two_level default false
   param  weak2_nc = bidding_conventions/weak_jump_shifts:not_in_comp default false
   param  weak3 = bidding_conventions/weak_jump_shifts:three_level default false
+  # 21GF-DEFAULT plays weak jump shifts where the card is a 2/1 card, ticks
+  # the strong box and does not play Soloway (Rick 2026-12-14; weak-jump-shifts.notes.md).
+  param  strong2 = bidding_conventions/strong_jump_shifts:two_level default true
+  param  sol_card = bidding_conventions/soloway default false
+  param  gf21 = bidding_conventions/two_over_one default false
+  param  wjs_default = tuning.responses.weak_jump_shift.default   # true; the gib, bba, brill, ben profiles false: they play their own
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  t_maximum_feature_hcp_min = tuning.responses.weak_jump_shift.later.maximum_feature.hcp_min   # 4
   param  t_new_suit_hcp_min = tuning.responses.weak_jump_shift.rebid.new_suit.hcp_min   # 17
@@ -23,7 +29,7 @@ module weak-jump-shifts "Weak jump shifts"
 # Weak jump shifts with no interference: the two-level box, or the
 # "not in competition" box other card formats have (#74). The modules
 # that give way to a weak jump shift read this too.
-define wjs_on = weak2 | weak2_nc
+define wjs_on = weak2 | weak2_nc | (wjs_default, strong2, !sol_card, gf21)
 
 # A response of 2x to 1y is a jump when x ranks above y (else a two over
 # one). responder-rebids.bid reads it to keep its 2/1 continuations away
@@ -32,23 +38,30 @@ define two_level_jump(x, y) = y is C | (y is D, x is H | x is S) | (y is H, x is
 
 # ── Opener after a weak jump shift at the two level ────────────────────
 after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumped
-  P   "To play: two of {y}"          priority -5
-  4y  "Game: 18+ with two or more {y}"           shows y>=2, hcp>=18
+  P   "to play, two of {y}"          priority -5
+  4y  "game, 18+ with two or more {y}"           shows y>=2, hcp>=18
       when  y is H | y is S
-  3y  "Raise: 3+ {y}, {t_raise_invitational_hcp_min}-17, invitational"       shows y>=3, hcp=t_raise_invitational_hcp_min..t_rebids_hcp_min-1
-  2N  "Forcing game try: asks for a feature"     alert
+  # Preemptive raises (Rick 2026-12-14; Bridge Bum: opener "may raise, not
+  # forcing"): a nine-card fit and a minimum raise to the three level to take
+  # the opponents' room; ten cards to game.
+  3y  "preemptive raise, four {y}, 11-15"       shows y=4, hcp=11..t_raise_invitational_hcp_min-1
+      when  y is H | y is S
+  4y  "to play, five or more {y}, 11-17"       shows y>=5, hcp=11..t_rebids_hcp_min-1
+      when  y is H | y is S
+  3y  "raise, 3+ {y}, {t_raise_invitational_hcp_min}-17, invitational"       shows y>=3, hcp=t_raise_invitational_hcp_min..t_rebids_hcp_min-1
+  2N  "forcing game try, asks for a feature"     alert
       shows y>=3, hcp>=t_raise_invitational_hcp_min, hcp<=t_rebids_hcp_min-1 | y is C | y is D
       sets  forcing=round, ask=wjs_feature
       artificial
-  3x  "Rebids {x}: seven or more, not forcing"   shows x>=7, y<=1, hcp<=t_rebids_hcp_min-1
+  3x  "rebids {x}, seven or more, not forcing"   shows x>=7, y<=1, hcp<=t_rebids_hcp_min-1
   # 18-21 with a long minor: rebids.bid's 3NT is off here (the conv-ab
   # run, 2026-10-07: 3NT opposite 2-5 and a misfit rarely makes).
-  3x  "Rebids {x}: six or more, {t_rebids_hcp_min}+, not forcing"   shows x>=6, y<=1, hcp>=t_rebids_hcp_min
+  3x  "rebids {x}, six or more, {t_rebids_hcp_min}+, not forcing"   shows x>=6, y<=1, hcp>=t_rebids_hcp_min
       when  x is C | x is D
-  4x  "Game in my own major: seven, or six good ones, 18+"
+  4x  "game in my own major, seven, or six good ones, 18+"
       shows x>=7 | (x>=6, quality(x)>=good), y<=1, hcp>=18
       when  x is H | x is S
-  cheapest(z)  "New suit: 4+ {z}, {t_new_suit_hcp_min}+, forcing"  shows z>=4, hcp>=t_new_suit_hcp_min, y<=1
+  cheapest(z)  "new suit, 4+ {z}, {t_new_suit_hcp_min}+, forcing"  shows z>=4, hcp>=t_new_suit_hcp_min, y<=1
       when  z is not x, z is not y
       sets  forcing=round
 
@@ -56,16 +69,16 @@ after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumpe
 # 3NT with a maximum and two of the top three honours, else a feature
 # (an ace or king) with a maximum.
 after 1x (P) 2y (P) 2N (P) when wjs_on, y is not x, two_level_jump(y, x)
-  3N  "Maximum: 4-5, two of the top three honours"   shows hcp>=4, quality(y)>=good
-  3z  "Maximum: {t_maximum_feature_hcp_min}-5, a feature in {z}"
+  3N  "maximum, 4-5, two of the top three honours"   shows hcp>=4, quality(y)>=good
+  3z  "maximum, {t_maximum_feature_hcp_min}-5, a feature in {z}"
       shows hcp>=t_maximum_feature_hcp_min, has(A,z) | has(K,z)
       when  z is not y
       prefer 0 - z
-  3y  "Minimum: 2-3, or no feature"
+  3y  "minimum, 2-3, or no feature"
       priority -1
 
 after 1x (P) 2y (P) 2N (P) 3y (P) when wjs_on, y is not x, two_level_jump(y, x)
-  P   "Minimum: to play"             priority -5
+  P   "minimum, to play"             priority -5
   4y  "Game"                              shows hcp>=17, y>=3
       when  y is H | y is S
 after 1x (P) 2y (P) 2N (P) 3z (P) when wjs_on, y is not x, two_level_jump(y, x), z is not y
@@ -77,18 +90,18 @@ after 1x (P) 2y (P) 2N (P) 3N (P) when wjs_on, y is not x, two_level_jump(y, x)
 
 # Responder after opener rebids his suit (not forcing): pass.
 after 1x (P) 2y (P) 3x (P) when wjs_on, y is not x, two_level_jump(y, x)
-  P   "Opener's suit: play here"                 priority -5
+  P   "opener's suit, play here"                 priority -5
 
 # Responder after opener's invitational raise: game with a maximum.
 after 1x (P) 2y (P) 3y (P) when wjs_on, y is not x, two_level_jump(y, x)
-  P   "Minimum: play three"                      priority -5
-  4y  "Maximum: 4-5, game"                      shows hcp>=4
+  P   "minimum, play three"                      priority -5
+  4y  "maximum, 4-5, game"                      shows hcp>=4
       when  y is H | y is S
 # After opener's new suit (forcing): raise with four, else back to a
 # known suit as cheaply as possible.
 after 1x (P) 2y (P) 2z (P) | 1x (P) 2y (P) 3z (P) when wjs_on, y is not x, two_level_jump(y, x), z is not x, z is not y
-  3z  "Raise: four {z}"                          shows z>=4
-  cheapest(y)  "Rebids {y}: no fit"              shows y>=6
+  3z  "raise, four {z}"                          shows z>=4
+  cheapest(y)  "rebids {y}, no fit"              shows y>=6
       priority -1
   cheapest(x)  "Preference for {x}"              shows x>=2
       priority -2
@@ -96,20 +109,20 @@ after 1x (P) 2y (P) 2z (P) | 1x (P) 2y (P) 3z (P) when wjs_on, y is not x, two_l
 # Opener after responder's answer to the new suit: game with a fit found
 # (4 of a major, or 3NT), else stop.
 after 1x (P) 2y (P) 2z (P) * (P) | 1x (P) 2y (P) 3z (P) * (P) when wjs_on, y is not x, two_level_jump(y, x), z is not x, z is not y
-  P   "No game: stop here"                       priority -5
+  P   "no game, stop here"                       priority -5
   4z  "Game in the fit"                          shows z>=4, hcp>=19
       when  partner.z>=4, z is H | z is S
-  3N  "Game in notrump: 22+"                     shows hcp>=22
+  3N  "game in notrump, 22+"                     shows hcp>=22
       priority -1
 
 # ── Opener after a weak jump shift at the three level ──────────────────
 after 1x (P) 3y (P) when weak3, y is not x, partner.jumped
   P   "No further bid"                           priority -5
-  4y  "Game: 17+ with two or more {y}"           shows y>=2, hcp>=17
+  4y  "game, 17+ with two or more {y}"           shows y>=2, hcp>=17
       when  y is H | y is S
-  3N  "To play: 18+, a fit for {y}, side suits stopped"
+  3N  "to play, 18+, a fit for {y}, side suits stopped"
       shows y>=2, hcp>=18
       when  y is C | y is D
-  4x  "Game in my own major: seven, or six good ones, 16+"
+  4x  "game in my own major, seven, or six good ones, 16+"
       shows x>=7 | (x>=6, quality(x)>=good), hcp>=16, y<=1
       when  x is H | x is S

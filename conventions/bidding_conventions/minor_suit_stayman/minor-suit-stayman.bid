@@ -72,18 +72,18 @@ after mss 2S (P) 3m (P) | mss 2S (P) 4m (P)
       priority 1
   6m  "Slam in the minor fit"                shows strength(tp(m), hcp)>=slam
       sets  trump=m
-  3H  "Short hearts: asks for a heart stopper"  alert
+  3H  "short hearts, asks for a heart stopper"  alert
       shows H<=1
       artificial
       priority -1
-  3S  "Short spades: asks for a spade stopper"  alert
+  3S  "short spades, asks for a spade stopper"  alert
       shows S<=1, H>=2
       artificial
       priority -1
   3N  "Game in notrump"
       priority -2
 after mss 2S (P) 3m (P) 3M (P)
-  3N  "A stopper in {M}: game in notrump"    shows stop(M)
+  3N  "a stopper in {M}, game in notrump"    shows stop(M)
   4m  "No stopper in {M}"                    shows !stop(M)
       priority -1
 # Opener's 4m only chooses the minor (no stopper in {M}); it is never
@@ -108,11 +108,11 @@ after mss 2S (P) 4m (P)
       sets  trump=m
       priority -1
 after mss 2S (P) 2N (P) | mss 2S (P) 3N (P)
-  6N  "No fit: slam values"                  shows strength(hcp, hcp)>=slam
-  4N  "No fit: quantitative, invites 6NT"    shows strength(hcp, hcp)>=slam_invite, strength(hcp, hcp)<=slam_invite
+  6N  "no fit, slam values"                  shows strength(hcp, hcp)>=slam
+  4N  "no fit, quantitative, invites 6NT"    shows strength(hcp, hcp)>=slam_invite, strength(hcp, hcp)<=slam_invite
       sets  ask=quant
-  3N  "No fit: game"
+  3N  "no fit, game"
       priority -1
 after mss 2S (P) 3N (P)
-  P   "No fit: 3NT"
+  P   "no fit, 3NT"
       priority -2

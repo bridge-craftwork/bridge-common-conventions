@@ -100,11 +100,11 @@ define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keyc
 # 2026-12-12, rkcb-1430.notes.md): its chance is too high here and the answers bid six missing a
 # keycard whatever the chance, so those asks lost 366 IMPs on 57 boards.
 after 1x (P) 1M (P) 4M (P) when rkcb, we.trump is suit, !asked, !minor_given_way
-  6M  "Small slam: the chance is enough and partner is narrowly known"
+  6M  "small slam, the chance is enough and partner is narrowly known"
       when  we.worth_yes(6, M, 0)
       when  partner.tp(M).max - partner.tp(M).min <= 4
       priority 3
-  4N  "Keycard ask in {M}: the slam is worth asking for"
+  4N  "Keycard: ask in {M}, the slam is worth asking for"
       when  we.worth_yes(6, M, 0)
       sets  ask=keycards(M)
       artificial
@@ -118,7 +118,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       sets  ask=keycards(trump)
       artificial
       priority 1
-  6{trump}  "Small slam: no room to ask for keycards in the minor"
+  6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
@@ -134,7 +134,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       sets  ask=keycards(trump)
       artificial
       priority 1
-  6{trump}  "Small slam: no room to ask for keycards in the minor"
+  6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
@@ -143,12 +143,33 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = game, !answered control, !kb_asks(trump), !mw_asks(trump)   # after a control dialogue its own rules decide
   4N  "Keycard ask in {trump}"
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
-      when  slam_values  # 33 on partner's floor, or 18 of my own
+      when  slam_values | (minor_layer(trump), !me.opened)  # 33 on partner's floor, or 18 of my own; in a minor, or the slam layer's verdict for responder
       sets  ask=keycards(trump)
       artificial
-  6{trump}  "Small slam: no room to ask for keycards in the minor"
+  6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_values  # 33 on partner's floor, or 18 of my own
+
+# A minor fit I can see, not agreed, and no major fit: the hand that
+# knows asks itself when the slam layer says the slam is worth asking for
+# (2026-12-14, the one-level route: 3NT or five of the minor stood where
+# the strong jump shift reached six; at responder's last decision on 83
+# such boards the layer said "yes" 65 times). The public part is the
+# fallback asks' below (priority -1), so partner reads it the same way;
+# above the game calls (3NT, 5m). Not after our notrump: 4NT is
+# quantitative there. Responder only, after opener's rebid; no blind six
+# when the ask is unsafe (the agreed-trump rules above still bid it).
+when rkcb, we.trump is none, !asked, !they.bid, !me.opened, partner.opened, me.bids >= 1, partner.bids >= 2, !partner_nt_opener, partner.hcp.min >= 10, !(me.bids = 1, we.forcing = game)   # responder on the one-level route, after opener's rebid (not a weak two or preempt; not after a 2/1, whose 4NT over opener's minor stays as it was: 6m for 6NT cost 41 on S-SOLU)
+  4N  "Keycard ask in ♦, the fit I see"
+      when  kc_open(D), !shown_fit(S), !shown_fit(H), S + partner.S.min <= 7, H + partner.H.min <= 7, we.fit(D).min >= 8, kc_safe(D), minor_layer(D)
+      sets  trump=D, ask=keycards(D)
+      artificial
+      priority 1
+  4N  "Keycard ask in ♣, the fit I see"
+      when  kc_open(C), !shown_fit(S), !shown_fit(H), !kc_shown(D), S + partner.S.min <= 7, H + partner.H.min <= 7, we.fit(C).min >= 8, kc_safe(C), minor_layer(C)
+      sets  trump=C, ask=keycards(C)
+      artificial
+      priority 1
 
 # A fit known but not agreed (docs/JUDGMENT-LAYER.md, Phase 1): partner's
 # game raise, his preempt, a transfer completed. No rule set `trump`, so
@@ -163,6 +184,24 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontest
       priority 1
   4N  "Keycard ask in ♥"
       when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
+      sets  trump=H, ask=keycards(H)
+      artificial
+      priority 1
+
+# Partner's game in his own long major, a limit (1H-1S-4H: 19+ with six
+# hearts), and no eight-card fit: the unlimited responder is captain and
+# asks in partner's suit when the slam layer says the slam is worth
+# asking for (`we.worth_ask` / `we.worth_yes`, his six trumps and my
+# shortness; 2026-12-14: 1H-1S-4H was passed with 17-18 and 7NT cold,
+# S-SOLU 1140, 593).
+when rkcb, we.trump is none, !asked, !they.bid, !me.opened, partner.opened
+  4N  "Keycard ask in ♠, his long suit"
+      when  partner.last=4S, partner.S.min >= 6, we.fit(S).min <= 7, we.worth_ask(6, S, 0) | we.worth_yes(6, S, 0)
+      sets  trump=S, ask=keycards(S)
+      artificial
+      priority 1
+  4N  "Keycard ask in ♥, his long suit"
+      when  partner.last=4H, partner.H.min >= 6, we.fit(H).min <= 7, we.worth_ask(6, H, 0) | we.worth_yes(6, H, 0)
       sets  trump=H, ask=keycards(H)
       artificial
       priority 1
@@ -191,7 +230,7 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
       sets  trump=D, ask=keycards(D)
       artificial
       priority -1
-  6D  "Small slam: no room to ask for keycards in the minor"
+  6D  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(D)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  kc_open(D), !shown_fit(S), !shown_fit(H), we.fit(D).min >= 8, fit_slam_values(D), !two_bare_beside(D)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
@@ -204,7 +243,7 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
       sets  trump=C, ask=keycards(C)
       artificial
       priority -1
-  6C  "Small slam: no room to ask for keycards in the minor"
+  6C  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(C)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  kc_open(C), !shown_fit(S), !shown_fit(H), we.fit(C).min >= 8, fit_slam_values(C), !two_bare_beside(C)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
@@ -289,7 +328,7 @@ when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trum
       sets  ask=keycards(trump)
       artificial
       priority 11
-  6{trump}  "Small slam: no room to ask for keycards in the minor"
+  6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  all_covered
       priority 11
@@ -308,7 +347,7 @@ when rkcb, we.trump is suit, answered control(t), partner.last = 4{trump}, !nt_o
       sets  ask=keycards(trump)
       artificial
       priority 15
-  6{trump}  "Small slam: no room to ask for keycards in the minor"
+  6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  all_covered_by_us
       priority 15
@@ -354,7 +393,7 @@ when rkcb, answered keycards(t)
         when we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
   # The king ask (`slam.king_ask.style = five_nt`, 2026-10-05): every keycard
   # and the queen are ours, and the grand turns on the side kings.
-  5N    "King ask: all keycards and the {t} queen held"
+  5N    "king ask, all keycards and the {t} queen held"
         when kstyle is five_nt, we.keycards(t)=5, has(Q,t) | partner.has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
@@ -365,11 +404,11 @@ when rkcb, answered keycards(t)
   # so no sign-off: on with all five and the queen, else six.
   7{t}  "Grand slam"
         when kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t), grand_try, kstyle is not five_nt   # with the king ask, ask first (2026-10-07)
-  5N    "King ask: all keycards and the {t} queen held"
+  5N    "king ask, all keycards and the {t} queen held"
         when kstyle is five_nt, kc_high(t), we.keycards(t).max=5, has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
-  5N    "King ask: the higher count is the likelier, and the grand is live"
+  5N    "king ask, the higher count is the likelier, and the grand is live"
         when kstyle is five_nt, grand_odds(t), has(Q,t) | partner.last = 5S | q10(t)
         sets ask=kings(t)
         artificial
@@ -385,7 +424,7 @@ when rkcb, answered keycards(t)
   # - otherwise he signs off in five, and the answerer corrects to six
   #   with the higher count (`keycard_correct`), where the card plays it
   #   (`roman_keycard:self_correct` always or unless_strong; always is the default).
-  6{t}  "Small slam: the higher count is the likelier"
+  6{t}  "small slam, the higher count is the likelier"
         when maybe we.keycards(t)>=4, kc_shape(t), we.keycards_assume_high(t, kself)
   P     "To play"
         when partner.last=5{t}, we.keycards(t).max<=3
@@ -538,7 +577,7 @@ when answered king_in(z)
 # can only hold the higher count, the asker knew it and chose to stop, so
 # the answerer passes.
 when rkcb, asked keycard_correct(t)
-  6{t}  "Corrects to six: the higher count"   shows keycards(t) in 3|4|5
+  6{t}  "corrects to six, the higher count"   shows keycards(t) in 3|4|5
         when shown.keycards(t).min < 3
   P     "Accepts the sign-off"
 
@@ -696,13 +735,13 @@ define q_ask(t) = q_shown(t), kc_q5(t), t is H | t is S
 define q_room(t) = q_unheld(t) = 1 | (q_unheld(t) = 2, king_margin(t))
 
 when answered queen(t)
-  P     "To play: a keycard and the {t} queen missing"
+  P     "to play, a keycard and the {t} queen missing"
         when  partner.last = 5{t}, !kc_q5(t)
-  6{t}  "Small slam: every keycard, no {t} queen"
+  6{t}  "small slam, every keycard, no {t} queen"
         when  partner.last = 5{t}, kc_q5(t)
   P     "To play"
         when  partner.last = 6{t}
-  7{t}  "Grand slam: every keycard, the {t} queen and the side kings"
+  7{t}  "grand slam, every keycard, the {t} queen and the side kings"
         when  q_shown(t), kc_q5(t), q_unheld(t) = 0
         priority 3
   6C    "Asks for the club king"  alert

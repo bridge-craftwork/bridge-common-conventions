@@ -18,9 +18,42 @@ N KQT874.T83.T85.8      | 1D P 2S P 2N P           | 3N     | 5 HCP with KQ: a g
 S A.AK5.Q43.KQJT42      | 1C P 2S P                | 3C     | 19, six clubs, a singleton spade: not 3NT opposite 2-5
 S A.AK2.KQ852.A983      | 1D P 2S P 3C P 3S P      | P      | 21 and a misfit: no 3NT opposite 2-5
 
-# A card without weak jump shifts keeps the strong ones.
+# 21GF-DEFAULT plays weak jump shifts without ticking the weak box
+# (Rick 2026-12-14; weak-jump-shifts.notes.md, "Default on the 2/1 card"):
+# a two-level jump is 2-5 HCP and six cards, and a strong hand responds at
+# the one level and shows its strength later.
 card    21GF-DEFAULT
-N AT752.Q3.AK.A932      | 1H P                     | 2S     | 17 with five spades: strong jump shift
+dealer  S
+N QJT642.Q962.8.64      | 1D P                     | 2S     | 5 HCP, six spades: the weak jump shift is the default (Rick 2026-12-14)
+N T5.A98754.653.94      | 1C P                     | 2H     | 4 HCP, six hearts
+N AT752.Q3.AK.A932      | 1H P                     | 1S     | 17 with five spades: one spade, no strong jump shift
+N AKQ985.KJ.J7.AK9      | 1D P                     | 1S     | 20 with six good spades: one spade, then a jump or a game force
+N KJT942.Q3.T84.83      | 1C P                     | 1S     | 6 HCP: a one-level response
+N AKQ985.KJ.J7.AK9      | 1H P                     | 1S     | the same hand over 1H: the one-level response
+S AQ95.Q82.AK64.73      | 1H P 2S P                | 3S     | 15, four spades: preemptive raise (Bridge Bum: opener may raise, not forcing)
+S AQ95.Q82.AK64.73      | 1D P 2S P                | 3S     | 15, four spades over 1D
+S K9852.Q82.AK6.73      | 1D P 2S P                | 4S     | 14, five spades: to play (ten trumps)
+S KJ95.Q82.AK64.73      | 1H P 2S P                | 3S     | 13 with four spades: preemptive raise
+S KJ95.Q82.A964.73      | 1H P 2S P                | P      | 10, four spades: pass
+S AQ.K5.AKJ842.743      | 1H P 2S P                | P      | 17, no spade fit: pass, to play
+S AQ95.AQ82.K64.73      | 1D P 2S P                | 3S     | 16 HCP is the invitation (the raise, 16-17), not the preemptive raise
+
+# 16-17 with three hearts invites (3H) or asks with 2NT (the card's own,
+# Bridge Bum); the invitational raise wins the tie.
+S AQ6.A65.KJ842.Q4      | 1C P 2H P                | 3H     | 16 with three hearts: the invitational raise
+
+# A SAYC or Acol card keeps its own strong jump shifts: the default is the
+# 2/1 card's.
+card    Basic-Bridge
+dealer  S
+N QJT642.Q962.8.64      | 1D P                     | P      | 5 HCP: pass, no weak jump shift on a SAYC card
+N AKQJ85.A4.KJ5.83      | 1H P                     | 2S     | 18 with six good spades opposite 1H: the strong jump shift stays (SAYC)
+
+# 21GF-GIB plays Soloway (tuning=gib stands for the GIB card; GIB's own jump
+# shifts are strong).
+card    21GF-DEFAULT tuning=gib
+dealer  S
+N AKJ985.K4.QJ5.83      | 1H P                     | 1S     | the GIB profile keeps the three Soloway types: 15 is no jump shift
 N QJT642.Q962.8.64      | 1D P                     | P      | 5 HCP: pass
 
 # The follow-ups need a jump: a two-level response that is not one is an

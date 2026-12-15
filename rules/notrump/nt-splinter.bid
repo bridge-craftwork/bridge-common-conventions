@@ -39,11 +39,11 @@ after 1N (P) | 1N (2C) when rho.last=P | vs_2c
       priority 2
 
 when asked nt_splinter
-  4S  "Four spades: game in the fit"        shows S>=4
+  4S  "four spades, game in the fit"        shows S>=4
       when  partner.last=3D | partner.last=3H
       sets  trump=S
-  4H  "Four hearts: game in the fit"        shows H>=4, S<=3 | partner.last=3S
+  4H  "four hearts, game in the fit"        shows H>=4, S<=3 | partner.last=3S
       when  partner.last=3D | partner.last=3S
       sets  trump=H
-  3N  "No major fit: 3NT"
+  3N  "no major fit, 3NT"
       priority -1

@@ -26,7 +26,7 @@ define fna_hand = C>=1, D>=1, H>=1, S>=1, fna_ace_only(C), fna_ace_only(D), fna_
 define fna_suit(x) = x>=6, x>=S, x>=H, x>=D, x>=C
 
 when opening
-  4N  "Asks for specific aces: a long suit, every loser an ace"  alert
+  4N  "asks for specific aces, a long suit, every loser an ace"  alert
       shows fna_hand, S>=6 | H>=6 | D>=6 | C>=6
       sets  ask=specific_aces
       artificial
