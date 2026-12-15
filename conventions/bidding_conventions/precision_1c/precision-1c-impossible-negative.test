@@ -22,3 +22,8 @@ S 4.KJ54.Q873.KJ32       | 1C P 1D P 1NT P | 3S | over 1NT: three of the singlet
 # ── off (the default): 1H takes the 4-4-4-1
 card    Standard-Modern-Precision
 S AQ32.K654.J873.4       | 1C P | 1H | impossible negative off: 8-11 any shape
+# ── opener after the impossible negative
+card    Standard-Modern-Precision bidding_conventions/precision_1c:impossible_negative=true
+N AK2.AQJ54.K3.A32       | 1C P 1D P 1H P 2NT P | 3NT | singleton heart opposite: no major fit, 3NT
+N AK52.AQJ5.K3.A32       | 1C P 1D P 1H P 3C P | 4S | four spades opposite four: game in the major
+N AK2.AQJ5.K3.A432       | 1C P 1D P 1H P 3C P | 4H | four hearts opposite four

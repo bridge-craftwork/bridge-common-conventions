@@ -416,6 +416,30 @@ A 15 may upgrade to 1C or be a 1NT, and 5332 hands with 14 are 1NT, so the
 major scripts leave them out. Third-seat lighter openings (p. 131) are not
 dealt here.
 
+## The impossible negative (2026-12-14)
+
+`precision-1c-impossible-negative.bid`, `.test`; field `impossible_negative`, off by
+default and on no stock card. A 4-4-4-1 of 8-10 answers 1D (the 1H response then
+denies one); at its next call it jumps in the singleton, or in notrump when
+opener bid that suit; over 1NT three of the singleton. Opener then bids 4M with
+a four-four major fit, else 3NT (ours: Bridge Bum gives no continuation).
+
+Source: Bridge Bum's page and PBS SCS_Impossible_Negative. Neill does not play
+it: in the strength-first scheme 1H (8-11, any shape) already takes the
+4-4-4-1. BBA's Precision cards do not play it either (2S 8-11 / 2NT 12+ with a
+4441, 366 of 500 SCS_Impossible_Negative auctions), so it is judged by self A/B.
+
+**Measurement** (compare `SCS*`, 11,500 boards, NS with the field on vs off,
+errors_diff): VERDICT **-1,184.8 IMPs** (-1.40 a changed board; halves -609 /
+-576, agree); distance from par -976. The response itself scores +144 (625
+boards, 1H -> 1D); the loss is the later rounds: opener's 3NT or the generic
+game where the 1H route found the major or minor fit (`P 2N P: 4S -> 3N` -426,
+`4H -> 3N` -269). A first version without opener's rules lost -1,119.5 (opener
+read 2NT as the mini-splinter's raise). **Not adopted**: the option stays off;
+a strength-first card has no hole for it to fill. Open question for Rick:
+drop it, or keep it only for `responses = natural` (where it would replace the
+2S 4441 positive) after a better continuation structure.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the

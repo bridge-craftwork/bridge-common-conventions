@@ -157,3 +157,21 @@ after 1C:strong_club (P) 1D (P) 1N (P) | 1C:strong_club (P) 1D (X) 1N (P)
       artificial
       sets  forcing=game
       priority 2
+
+# Opener, once responder has shown the 4-4-4-1 (ours; Bridge Bum gives no
+# continuations): game in a major with four cards opposite responder's four,
+# else 3NT. The slam layer still acts above these with the values for it.
+define shown4441 = partner.S.min + partner.H.min + partner.D.min + partner.C.min >= 12
+when imp, me.opened, shown4441, partner.hcp.max <= 10, !they.bid
+  4S  "game, four or more spades opposite four"
+      shows S>=4
+      when  partner.S.min>=4
+      priority 3
+  4H  "game, four or more hearts opposite four"
+      shows H>=4, S<=3 | partner.S.min<=1
+      when  partner.H.min>=4
+      priority 3
+  3N  "game in notrump, no four-four major fit"
+      shows S<=3 | partner.S.min<=1, H<=3 | partner.H.min<=1
+      when  !game_reached
+      priority 2
