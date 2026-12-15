@@ -25,6 +25,7 @@ module precision-1c-responses "Precision 1♣: responses"
   needs  precision-1c-opening
   param  resp = bidding_conventions/precision_1c:responses default strength
   param  phpos = bidding_conventions/precision_1c:passed_hand default true
+  param  imp   = bidding_conventions/precision_1c:impossible_negative default false
 
 define no5 = S<=4, H<=4, D<=4, C<=4
 # The step response's upgrade (Neill p. 36): a seven with an ace and a king or two
@@ -37,16 +38,21 @@ define prim_h = H>=5, H>S, H>=D, H>=C
 define prim_d = D>=5, D>S, D>H, D>=C
 define prim_c = C>=5, C>S, C>H, C>D
 
+# The impossible negative (`impossible_negative`, off by default; SMP does not
+# play it): a 4-4-4-1 of 8-10 answers 1D and shows itself at its next call
+# (precision-1c-impossible-negative.bid), so 1H denies one.
+define imp_neg = imp, four441, hcp=8..10
+
 # ── strength (and the hands of a passed responder when passed hands play them)
 after 1C:strong_club (P)
   1D  "negative, 0-7 HCP, any shape"  alert
-      shows hcp<=6 | (hcp=7, !upgrade7)
+      shows hcp<=6 | (hcp=7, !upgrade7) | imp_neg
       when  resp is strength | resp is natural
       artificial
       sets  forcing=none
       priority -1
   1H  "game forcing, 8-11 HCP, any shape"  alert
-      shows hcp>=8 | upgrade7
+      shows (hcp>=8 | upgrade7), !imp_neg
       when  resp is strength, !passed_hand, (hcp<=11 | upgrade7)
       artificial
       sets  forcing=game

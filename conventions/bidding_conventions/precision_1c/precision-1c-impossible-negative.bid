@@ -1,0 +1,159 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The impossible negative (precision_1c:impossible_negative, off by default).
+# Responder with a 4-4-4-1 of 8-10 HCP answers 1C with the negative 1D
+# (precision-1c-responses.bid), then shows the hand at the next call:
+#   - opener bid a suit that is not responder's singleton: responder jumps in
+#     the singleton;
+#   - opener bid responder's singleton: responder jumps in notrump;
+#   - opener rebid 1NT (17-19): responder jumps to three of the singleton.
+# Each of these is game forcing. Opener's GF jumps (2H 2S 3C 3D) and the 2NT
+# and 3NT rebids are left to the existing rules.
+#
+# Source: Bridge Bum, "Impossible Negative" (bridgebum.com/impossible_negative.php)
+# and the PBS scenario SCS_Impossible_Negative (Practice-Bidding-Scenarios
+# btn/, its chat text). Standard Modern Precision does not play it: in
+# Neill's strength-first scheme the 1H response (8-11) already takes a
+# 4-4-4-1, so the field stays off on the stock SMP card. BBA's Precision cards
+# do not play it either (SCS_Impossible_Negative: 366 of 500 auctions answer
+# 2S or 2NT, 4441). The 8-10 range is the field's (a 4-4-4-1 of 11 still bids
+# 1H); the jump over 2D in clubs is 4C, as "jump" reads. Ours: the 1NT case.
+
+module precision-1c-impossible-negative "Precision 1♣: the impossible negative"
+  kind   convention
+  convention  bidding_conventions/precision_1c
+  skill  bidding_conventions/precision_1c
+  needs  precision-1c-after-1d
+  param  imp = bidding_conventions/precision_1c:impossible_negative default false
+
+define in_shape = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
+define in_hand = in_shape, hcp=8..10
+
+after 1C:strong_club (P) 1D (P) 1H (P) | 1C:strong_club (P) 1D (X) 1H (P)
+  2S  "impossible negative, 4-4-4-1, 8-10 HCP, singleton spade"  alert
+      shows in_hand, S=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3C  "impossible negative, 4-4-4-1, 8-10 HCP, singleton club"  alert
+      shows in_hand, C=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3D  "impossible negative, 4-4-4-1, 8-10 HCP, singleton diamond"  alert
+      shows in_hand, D=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  2N  "impossible negative, 4-4-4-1, 8-10 HCP, singleton heart"  alert
+      shows in_hand, H=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+
+after 1C:strong_club (P) 1D (P) 1S (P) | 1C:strong_club (P) 1D (X) 1S (P)
+  3H  "impossible negative, 4-4-4-1, 8-10 HCP, singleton heart"  alert
+      shows in_hand, H=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3C  "impossible negative, 4-4-4-1, 8-10 HCP, singleton club"  alert
+      shows in_hand, C=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3D  "impossible negative, 4-4-4-1, 8-10 HCP, singleton diamond"  alert
+      shows in_hand, D=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  2N  "impossible negative, 4-4-4-1, 8-10 HCP, singleton spade"  alert
+      shows in_hand, S=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+
+after 1C:strong_club (P) 1D (P) 2C (P) | 1C:strong_club (P) 1D (X) 2C (P)
+  3D  "impossible negative, 4-4-4-1, 8-10 HCP, singleton diamond"  alert
+      shows in_hand, D=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3H  "impossible negative, 4-4-4-1, 8-10 HCP, singleton heart"  alert
+      shows in_hand, H=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3S  "impossible negative, 4-4-4-1, 8-10 HCP, singleton spade"  alert
+      shows in_hand, S=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3N  "impossible negative, 4-4-4-1, 8-10 HCP, singleton club"  alert
+      shows in_hand, C=1
+      when  imp
+      artificial
+      priority 2
+
+after 1C:strong_club (P) 1D (P) 2D (P) | 1C:strong_club (P) 1D (X) 2D (P)
+  3H  "impossible negative, 4-4-4-1, 8-10 HCP, singleton heart"  alert
+      shows in_hand, H=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3S  "impossible negative, 4-4-4-1, 8-10 HCP, singleton spade"  alert
+      shows in_hand, S=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  4C  "impossible negative, 4-4-4-1, 8-10 HCP, singleton club"  alert
+      shows in_hand, C=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3N  "impossible negative, 4-4-4-1, 8-10 HCP, singleton diamond"  alert
+      shows in_hand, D=1
+      when  imp
+      artificial
+      priority 2
+
+# Over the 1NT rebid (17-19): three of the singleton, game forcing (ours).
+after 1C:strong_club (P) 1D (P) 1N (P) | 1C:strong_club (P) 1D (X) 1N (P)
+  3C  "impossible negative, 4-4-4-1, 8-10 HCP, singleton club"  alert
+      shows in_hand, C=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3D  "impossible negative, 4-4-4-1, 8-10 HCP, singleton diamond"  alert
+      shows in_hand, D=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3H  "impossible negative, 4-4-4-1, 8-10 HCP, singleton heart"  alert
+      shows in_hand, H=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2
+  3S  "impossible negative, 4-4-4-1, 8-10 HCP, singleton spade"  alert
+      shows in_hand, S=1
+      when  imp
+      artificial
+      sets  forcing=game
+      priority 2

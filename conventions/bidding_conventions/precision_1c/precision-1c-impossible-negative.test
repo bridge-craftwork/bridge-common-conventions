@@ -1,0 +1,24 @@
+card    Standard-Modern-Precision bidding_conventions/precision_1c:impossible_negative=true
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# The impossible negative (precision-1c-impossible-negative.bid). Hands are our own.
+# ── the response
+S AQ32.K654.J873.4       | 1C P | 1D | 4-4-4-1, 10 HCP: the impossible negative
+S AQ32.K654.QJ73.4       | 1C P | 2S | 4-4-4-1, 12 HCP: the 12+ positive, as before
+S Q632.J654.J873.4       | 1C P | 1D | 4 HCP: a plain negative
+# ── responder's second call
+S AQ32.K654.J873.4       | 1C P 1D P 1H P | 3C | singleton club: jump in it
+S 4.KJ54.Q873.KJ32       | 1C P 1D P 1H P | 2S | singleton spade: jump in it
+S KJ54.4.QJ73.K632       | 1C P 1D P 1H P | 2NT | opener bid my singleton: jump in notrump
+S KJ54.Q873.4.KJ32       | 1C P 1D P 1S P | 3D | singleton diamond: jump in it
+S 4.KJ54.Q873.KJ32       | 1C P 1D P 1S P | 2NT | opener bid my singleton: jump in notrump
+S AQ32.K654.J873.4       | 1C P 1D P 2C P | 3NT | opener's clubs are my singleton
+S KJ54.4.QJ73.K632       | 1C P 1D P 2C P | 3H | singleton heart
+S KJ54.Q873.4.KJ32       | 1C P 1D P 2D P | 3NT | opener's diamonds are my singleton
+S AQ32.K654.J873.4       | 1C P 1D P 2D P | 4C | singleton club over 2D: the jump is 4C
+S 4.KJ54.Q873.KJ32       | 1C P 1D P 1NT P | 3S | over 1NT: three of the singleton
+# ── off (the default): 1H takes the 4-4-4-1
+card    Standard-Modern-Precision
+S AQ32.K654.J873.4       | 1C P | 1H | impossible negative off: 8-11 any shape
