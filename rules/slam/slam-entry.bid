@@ -211,6 +211,17 @@ define our_notrump = we.named(N) | !(maybe !partner.balanced) | !(maybe !shown.b
 # read as the ask either.
 define nt_opener_limited = me.opened, me.named(N), shown.hcp.max - shown.hcp.min <= 3
 
+# Partner opened notrump (1NT, 2NT, or 2C and a notrump rebid) and has
+# named no suit: his notrump systems decide the slam. A narrow range alone
+# (a 1NT rebid, a minimum suit rebid, a jump rebid) makes me the captain
+# instead (BIDDING-MODEL 2; 2026-12-14: the narrow-range exclusions kept
+# the unlimited responder out of the slam rules exactly where he decides).
+define partner_named_suit = partner.named(C) | partner.named(D) | partner.named(H) | partner.named(S)
+define partner_nt_opener = partner.opened, partner.named(N), !partner_named_suit, partner.hcp.max - partner.hcp.min <= 4
+# His strong notrump rebid (1x-1y-2NT, 18-19) has its own slam calls
+# (responder-rebids.bid, Gerber).
+define partner_strong_nt_rebid = partner.last=2N | partner.last=3N, partner.hcp.max - partner.hcp.min <= 2
+
 # Partner's last call was a natural bid in x.
 define last_suit(x) = partner_named(x), partner.x.min >= 2
 
@@ -314,12 +325,12 @@ when we.forcing = game, we.trump is none, !asked, !game_reached, !they.bid, !we.
   # (slam-entry's 30/31/32), not the interest one below it.
   cheapest(D)  "agrees ♦, slam interest"
       shows we.fit(D).min >= 8, slam_count(D)
-      when  !(partner.hcp.max - partner.hcp.min <= 4)   # after his notrump the systems decide
+      when  !partner_nt_opener   # after his notrump opening the systems decide
       when  partner.D.min >= 4, cheapest_rank(D) >= 21, cheapest_rank(D) <= 21   # four of the minor (past 3NT): 3m stays natural
       sets  trump=D
   cheapest(C)  "agrees ♣, slam interest"
       shows we.fit(C).min >= 8, slam_count(C)
-      when  !(partner.hcp.max - partner.hcp.min <= 4)
+      when  !partner_nt_opener
       when  partner.C.min >= 4, cheapest_rank(C) >= 20, cheapest_rank(C) <= 20
       sets  trump=C
 
@@ -416,18 +427,20 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # responder's "game, no fit" with 18-21, opener's 3NT over a 2/1 or an
 # inverted raise. On every card (no keycard ask is involved).
 # - Not when my range is four points or less (partner is the captain),
-#   nor when partner's is: after his 1NT, 2NT or 2C-2D-2NT the notrump
-#   systems bid the slam (quantitative 4NT, Gerber, Texas).
+#   nor opposite his notrump opening: after his 1NT, 2NT or 2C-2D-2NT the
+#   notrump systems bid the slam (quantitative 4NT, Gerber, Texas). His
+#   narrow suit or notrump rebid makes me captain, so the rule applies
+#   (until 2026-12-14 any narrow range of his left it out).
 # - Not for the 2C opener (22+): he has Gerber and the grand to look for.
 # - Not with a five-card major in either hand: the suit slam may be the
 #   better one, and the transfers and raises find it.
-when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !(partner.hcp.max - partner.hcp.min <= 4), !(me.opened, shown.hcp.min >= 18)
+when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18)
   7N  "grand slam in notrump, 37 between us"
-      shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4
+      shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
   6N  "small slam in notrump, 33 between us"
-      shows strength(hcp, points)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4
+      shows strength(hcp, points)>=slam, hcp + partner.hcp.min <= 36, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7   # a major fit I can see plays there (1NT-2C-2S, 6S)
       when  partner.S.min <= 4, partner.H.min <= 4
       priority 1
 
@@ -456,14 +469,10 @@ when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - s
 # major he may still fit; and the 4NT not over his major, where it is
 # the keycard ask (new minor forcing).
 define responder_named = me.named(C) | me.named(D) | me.named(H) | me.named(S)
-define partner_named_suit = partner.named(C) | partner.named(D) | partner.named(H) | partner.named(S)
 # No eight-card fit I can see (his shown length and mine), and no five-card
 # major of mine he may still fit.
 define no_fit_known = S + partner.S.min <= 7, H + partner.H.min <= 7, D + partner.D.min <= 7, C + partner.C.min <= 7
 define no_major_fit_possible = no_fit_known, S <= 4 | S + partner.S.max <= 7, H <= 4 | H + partner.H.max <= 7
-# His strong notrump rebid (1x-1y-2NT, 18-19) has its own slam calls
-# (responder-rebids.bid, Gerber).
-define partner_strong_nt_rebid = partner.last=2N | partner.last=3N, partner.hcp.max - partner.hcp.min <= 2
 when !me.opened, partner.opened, partner_named_suit, responder_named, partner.hcp.min <= 19, !partner_strong_nt_rebid, !(we.trump is suit), !they.bid, !asked, no_shown_eight, !we.systems_on, !(shown.hcp.max - shown.hcp.min <= 4)
   6N  "slam in notrump on partner's floor"
       shows slam_sure_nt, hcp + partner.hcp.min <= 36, semibalanced, no_major_fit_possible

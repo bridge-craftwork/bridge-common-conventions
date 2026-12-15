@@ -167,6 +167,24 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontest
       artificial
       priority 1
 
+# Partner's game in his own long major, a limit (1H-1S-4H: 19+ with six
+# hearts), and no eight-card fit: the unlimited responder is captain and
+# asks in partner's suit when the slam layer says the slam is worth
+# asking for (`we.worth_ask` / `we.worth_yes`, his six trumps and my
+# shortness; 2026-12-14: 1H-1S-4H was passed with 17-18 and 7NT cold,
+# S-SOLU 1140, 593).
+when rkcb, we.trump is none, !asked, !they.bid, !me.opened, partner.opened
+  4N  "Keycard ask in ♠, his long suit"
+      when  partner.last=4S, partner.S.min >= 6, we.fit(S).min <= 7, we.worth_ask(6, S, 0) | we.worth_yes(6, S, 0)
+      sets  trump=S, ask=keycards(S)
+      artificial
+      priority 1
+  4N  "Keycard ask in ♥, his long suit"
+      when  partner.last=4H, partner.H.min >= 6, we.fit(H).min <= 7, we.worth_ask(6, H, 0) | we.worth_yes(6, H, 0)
+      sets  trump=H, ask=keycards(H)
+      artificial
+      priority 1
+
 # The keycard suit when no rule has set the one we play in (Rick,
 # 2026-10-03; `kc_open`, slam-entry.bid): a suit agreed by what we have
 # shown, else, with no notrump bid by us, the last suit we bid
