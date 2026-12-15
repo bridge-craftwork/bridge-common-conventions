@@ -50,7 +50,7 @@ module weak-two-responses "Responses to a weak two"
 # strong 2♣ was read as the weak-two ask and opener answered with a
 # feature (95 boards in the Basic_* scenarios, -478 IMPs).
 after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, textbook
-  2N  "asks, how good is the weak two?"   alert
+  2N  "Feature ask: how good is the weak two?"   alert
       shows hcp>=t_asks_how_good_hcp_min
       sets  forcing=round, ask=weak_two(x)
       artificial
@@ -73,7 +73,7 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, t
 # 2D six cards from 13, five with exactly 14; over 2H five
 # spades from 13 with at most one heart (with two, 2NT).
 after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !textbook
-  2N  "asks, how good is the weak two?"   alert
+  2N  "Feature ask: how good is the weak two?"   alert
       shows hcp>=t_natural_hcp_min
       when  hcp>=20 | (x>=2, hcp>=15) | (x<=1, hcp>=18) | (x is H | x is S, x=2, hcp>=14, vul | !they.vul) | (x is H | x is S, x>=3, vul) | (x is H | x is S, x>=4, !they.vul)
       sets  forcing=round, ask=weak_two(x)
@@ -231,7 +231,7 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
       shows hcp>=t_natural_16_hcp_min, x<=2
       when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
       priority 2
-  2N  "asks, how good is the weak two?"   alert
+  2N  "Feature ask: how good is the weak two?"   alert
       shows hcp>=t_natural_14_hcp_min, x>=2
       when  S<=4 | x is S, H<=4 | x is H      # a five-card major bids it
       sets  forcing=round, ask=weak_two(x)
@@ -261,7 +261,7 @@ after 2x (X) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
       priority 1
 
 after 2x (2y) | 2x (3y) when weak_two_suit(x), x is not N, x is not C | two_c is natural, y is not x, y is not N
-  2N  "asks, how good is the weak two?"   alert
+  2N  "Feature ask: how good is the weak two?"   alert
       shows hcp>=t_asks_how_good_hcp_min, x>=2
       when  y<=3                         # with four of theirs, the penalty double
       sets  forcing=round, ask=weak_two(x)
@@ -361,40 +361,40 @@ after 2x (X) 2y (P) 3x (P) | 2x (2z) 2y (P) 3x (P) when weak_two_suit(x), x is n
 # suit. The minimum, or a maximum with nothing outside, rebids the suit.
 # (bba: 3NT is a maximum with no side honour; below.)
 when asked weak_two(t), ask2nt is feature, feat is ace_king
-  3N  "solid suit, AKQ"                            shows has(A,t), has(K,t), has(Q,t)
+  3N  "Feature ask: solid suit, AKQ"                            shows has(A,t), has(K,t), has(Q,t)
       priority 1
-  3C  "feature, the club ace or king, maximum"     shows has(A,C) | has(K,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
-  3D  "feature, the diamond ace or king, maximum"  shows has(A,D) | has(K,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
-  3H  "feature, the heart ace or king, maximum"    shows has(A,H) | has(K,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
-  3S  "feature, the spade ace or king, maximum"    shows has(A,S) | has(K,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
-  3C  "maximum, the club queen, no side ace or king"      shows has(Q,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
+  3C  "Feature ask: the club ace or king, maximum"     shows has(A,C) | has(K,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
+  3D  "Feature ask: the diamond ace or king, maximum"  shows has(A,D) | has(K,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
+  3H  "Feature ask: the heart ace or king, maximum"    shows has(A,H) | has(K,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
+  3S  "Feature ask: the spade ace or king, maximum"    shows has(A,S) | has(K,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
+  3C  "Feature ask: maximum, the club queen, no side ace or king"      shows has(Q,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
       priority -1
-  3D  "maximum, the diamond queen, no side ace or king"   shows has(Q,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
+  3D  "Feature ask: maximum, the diamond queen, no side ace or king"   shows has(Q,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
       priority -1
-  3H  "maximum, the heart queen, no side ace or king"     shows has(Q,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
+  3H  "Feature ask: maximum, the heart queen, no side ace or king"     shows has(Q,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
       priority -1
-  3S  "maximum, the spade queen, no side ace or king"     shows has(Q,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
+  3S  "Feature ask: maximum, the spade queen, no side ace or king"     shows has(Q,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
       priority -1
-  3C  "maximum, AK of the suit and the club jack"     shows has(A,t), has(K,t), has(J,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
+  3C  "Feature ask: maximum, AK of the suit and the club jack"     shows has(A,t), has(K,t), has(J,C), hcp>=t_maximum_ak_suit_hcp_min   when t is not C
       priority -2
-  3D  "maximum, AK of the suit and the diamond jack"  shows has(A,t), has(K,t), has(J,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
+  3D  "Feature ask: maximum, AK of the suit and the diamond jack"  shows has(A,t), has(K,t), has(J,D), hcp>=t_maximum_ak_suit_hcp_min   when t is not D
       priority -2
-  3H  "maximum, AK of the suit and the heart jack"    shows has(A,t), has(K,t), has(J,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
+  3H  "Feature ask: maximum, AK of the suit and the heart jack"    shows has(A,t), has(K,t), has(J,H), hcp>=t_maximum_ak_suit_hcp_min   when t is not H
       priority -2
-  3S  "maximum, AK of the suit and the spade jack"    shows has(A,t), has(K,t), has(J,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
+  3S  "Feature ask: maximum, AK of the suit and the spade jack"    shows has(A,t), has(K,t), has(J,S), hcp>=t_maximum_ak_suit_hcp_min   when t is not S
       priority -2
-  3{t}  "Minimum, or nothing outside the suit"     shows (t is C, hcp<=t_minimum_nothing_outside_hcp_max) | (t is D, hcp<=d_max) | (t is H, hcp<=h_max) | (t is S, hcp<=s_max)
+  3{t}  "Feature ask: minimum, or nothing outside the suit"     shows (t is C, hcp<=t_minimum_nothing_outside_hcp_max) | (t is D, hcp<=d_max) | (t is H, hcp<=h_max) | (t is S, hcp<=s_max)
         priority -3
 
 # bba: a maximum is 8-10; it shows a side ace, king (not singleton) or
 # queen third, and bids 3NT without one. A minimum (5-7) rebids the suit.
 when asked weak_two(t), ask2nt is feature, feat is any_honour
-  3C  "feature, {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in clubs"      shows hcp>=t_maximum_ak_suit_hcp_min, has(A,C) | (has(K,C), C>=2) | (has(Q,C), C>=3)   when t is not C
-  3D  "feature, {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in diamonds"   shows hcp>=t_maximum_ak_suit_hcp_min, has(A,D) | (has(K,D), D>=2) | (has(Q,D), D>=3)   when t is not D
-  3H  "feature, {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in hearts"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,H) | (has(K,H), H>=2) | (has(Q,H), H>=3)   when t is not H
-  3S  "feature, {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in spades"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,S) | (has(K,S), S>=2) | (has(Q,S), S>=3)   when t is not S
-  3N  "maximum, 8-10, no side feature"               shows hcp>=8
-  3{t}  "Minimum, 5-7"                                      shows hcp<=t_maximum_ak_suit_hcp_min-1
+  3C  "Feature ask: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in clubs"      shows hcp>=t_maximum_ak_suit_hcp_min, has(A,C) | (has(K,C), C>=2) | (has(Q,C), C>=3)   when t is not C
+  3D  "Feature ask: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in diamonds"   shows hcp>=t_maximum_ak_suit_hcp_min, has(A,D) | (has(K,D), D>=2) | (has(Q,D), D>=3)   when t is not D
+  3H  "Feature ask: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in hearts"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,H) | (has(K,H), H>=2) | (has(Q,H), H>=3)   when t is not H
+  3S  "Feature ask: {t_maximum_ak_suit_hcp_min}-10, A, Kx or Qxx in spades"     shows hcp>=t_maximum_ak_suit_hcp_min, has(A,S) | (has(K,S), S>=2) | (has(Q,S), S>=3)   when t is not S
+  3N  "Feature ask: maximum, 8-10, no side feature"               shows hcp>=8
+  3{t}  "Feature ask: minimum, 5-7"                                      shows hcp<=t_maximum_ak_suit_hcp_min-1
 
 # Ogust (bridgebum.com/ogust.php): a minimum is 5-7, a maximum 8-10
 # (the feature answers' maximum too); a good suit two of the top three
