@@ -300,21 +300,21 @@ after 1H (P)
   2S  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_major(S, H, D, C)  when strong_js, !wjs_on, !soloway, !passed_hand
       sets forcing=game
       sets forcing=game
-  2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>=D, S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
+  2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>D | (C=D, C<=4), S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
       when  !gf21
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
       sets forcing=round               # with 4 spades and no longer minor: 1S first
-  2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>=D, S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
+  2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>D | (C=D, C<=4), S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
       when  gf21, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
       sets forcing=game               # with 4 spades and no longer minor: 1S first
-  2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C, S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
+  2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C | (D=C, D>=5), S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
       when  !gf21
       when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
       sets forcing=round
-  2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C, S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
+  2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C | (D=C, D>=5), S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
       when  gf21, !passed_hand
       when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
       sets forcing=game
@@ -368,21 +368,21 @@ after 1S (P)
       when  gf21, !f1n, semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
-  2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>=D, C>=H
+  2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>D | (C=D, C<=4), C>=H
       when  !gf21
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
       sets forcing=round
-  2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>=D, C>=H
+  2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>D | (C=D, C<=4), C>=H
       when  gf21, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
       sets forcing=game
-  2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C, D>=H
+  2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C | (D=C, D>=5), D>=H
       when  !gf21
       when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=round
-  2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C, D>=H
+  2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C | (D=C, D>=5), D>=H
       when  gf21, !passed_hand
       when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=game
