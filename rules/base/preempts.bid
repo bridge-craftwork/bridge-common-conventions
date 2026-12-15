@@ -118,16 +118,22 @@ when opening, seat<=2
 # good suit. The default follows BBA (below; Rick, 2026-09-24).
   2D  "Weak two: six diamonds, {d_min}-{d_max_std}"    shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max_std, H<=3, S<=3
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is textbook, !vul
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max_std}, a good suit"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max_std, H<=3, S<=3, quality(D)>=good | top5(D)>=3
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is textbook, vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, S<=3
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is textbook, !vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}, a good suit"    shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, S<=3, quality(H)>=good | top5(H)>=3
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is textbook, vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is textbook, !vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}, a good suit"    shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, quality(S)>=good | top5(S)>=3
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is textbook, vul
+      sets  limit=preempt
 
 # The default and bba (probed 2026-09-24, preempts.notes.md): every weak two goes to 10
 # HCP. A side four-card major stops it only when it holds the jack or
@@ -143,16 +149,22 @@ when opening, seat<=2
 # major preempts follow; `standard` keeps the good suit.
   2D  "Weak two: six diamonds, {d_min}-{d_max}"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, H<=3 | (!has(A,H), !has(K,H), !has(Q,H), !has(J,H)), S<=3 | (!has(A,S), !has(K,S), !has(Q,S), !has(J,S)), hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is modern, !vul
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max}, a good suit, or by agreement one top honour and 6+"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, quality(D)>=good | top5(D)>=3 | (vul1, quality(D)>=fair, hcp>=6), H<=3 | (!has(A,H), !has(K,H), !has(Q,H), !has(J,H)), S<=3 | (!has(A,S), !has(K,S), !has(Q,S), !has(J,S)), hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is modern, vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, S<=3 | (!has(A,S), !has(K,S), !has(Q,S), !has(J,S)), hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is modern, !vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}, a good suit, or by agreement one top honour and 6+"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), S<=3 | (!has(A,S), !has(K,S), !has(Q,S), !has(J,S)), hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is modern, vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, H<=3 | (!has(A,H), !has(K,H), !has(Q,H), !has(J,H)), hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is modern, !vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}, a good suit, or by agreement one top honour and 6+"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), H<=3 | (!has(A,H), !has(K,H), !has(Q,H), !has(J,H)), hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is modern, vul
+      sets  limit=preempt
 
 # What partner reads from the weak twos above: the normal shape, one to
 # four cards in each side suit (Rick 2026-11-25, BIDDING-MODEL 3.6: the
@@ -166,26 +178,32 @@ when opening, seat<=2
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is modern, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max}, a good suit, or by agreement one top honour and 6+"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, quality(D)>=good | top5(D)>=3 | (vul1, quality(D)>=fair, hcp>=6), C=1..4, H=1..4, S=1..4
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is modern, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, C=1..4, D=1..4, S=1..4
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is modern, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}, a good suit, or by agreement one top honour and 6+"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), C=1..4, D=1..4, S=1..4
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is modern, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, C=1..4, D=1..4, H=1..4
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is modern, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}, a good suit, or by agreement one top honour and 6+"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), C=1..4, D=1..4, H=1..4
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is modern, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
 
 # gib (settings/styles.md): GIB's weak two holds no side four-card
 # suit other than clubs (its tree at the opening and after a pass, 2026-11-25:
@@ -196,40 +214,52 @@ when opening, seat<=2
 when opening, seat<=2, w2 is no_side_four
   2D  "Weak two: six diamonds, {d_min}-{d_max}"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, H<=3, S<=3, hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, !vul
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max}, a good suit, or by agreement one top honour and 6+"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, quality(D)>=good | top5(D)>=3 | (vul1, quality(D)>=fair, hcp>=6), H<=3, S<=3, hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, D<=3, S<=3, hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, !vul
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}, a good suit, or by agreement one top honour and 6+"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), D<=3, S<=3, hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, D<=3, H<=3, hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, !vul
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}, a good suit, or by agreement one top honour and 6+"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), D<=3, H<=3, hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, vul
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max}"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, C=1..4, H=1..3, S=1..3
       when two_d is bidding_conventions/weak_2s, weak_2d_open, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2D  "Weak two: six diamonds, {d_min}-{d_max}, a good suit, or by agreement one top honour and 6+"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min..d_max, quality(D)>=good | top5(D)>=3 | (vul1, quality(D)>=fair, hcp>=6), C=1..4, H=1..3, S=1..3
       when two_d is bidding_conventions/weak_2s, weak_2d_open, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, C=1..4, D=1..3, S=1..3
       when two_h is bidding_conventions/weak_2s, weak_2h_open, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min}-{h_max}, a good suit, or by agreement one top honour and 6+"     shows H=h_len..t_open_2h_length_max_2, hcp=h_min..h_max, quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), C=1..4, D=1..3, S=1..3
       when two_h is bidding_conventions/weak_2s, weak_2h_open, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, C=1..4, D=1..3, H=1..3
       when two_s is bidding_conventions/weak_2s, weak_2s_open, !vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min}-{s_max}, a good suit, or by agreement one top honour and 6+"     shows S=s_len..t_open_2s_length_max_2, hcp=s_min..s_max, quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), C=1..4, D=1..3, H=1..3
       when two_s is bidding_conventions/weak_2s, weak_2s_open, vul
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
 
 # brill (the Brill card, general.system = brill): Brill's weak two is
 # six cards, 5-11 HCP, with no five-card side major; a four-card one is
@@ -241,33 +271,42 @@ when opening, seat<=2, w2 is no_side_four
 when opening, seat<=2
   2D  "Weak two: six diamonds, {d_min_side_major}-{d_max}, no five-card major"   shows D=d_len..t_open_2d_length_max_2, hcp=d_min_side_major..d_max, H<=4, S<=4, hcp<=d_max-1 | !has(A,D) | (!has(A,S), !has(A,H), !has(A,C))
       when two_d is bidding_conventions/weak_2s, weak_2d_open, w2 is side_major_four
+      sets  limit=preempt
   2H  "Weak two: six hearts, {h_min_side_major}-{h_max}, no five spades"         shows H=h_len..t_open_2h_length_max_2, hcp=h_min_side_major..h_max, S<=4, hcp<=h_max-1 | !has(A,H) | (!has(K,H), !has(A,S), !has(A,D), !has(A,C))
       when two_h is bidding_conventions/weak_2s, weak_2h_open, w2 is side_major_four
+      sets  limit=preempt
   2S  "Weak two: six spades, {s_min_side_major}-{s_max}, no five hearts"         shows S=s_len..t_open_2s_length_max_2, hcp=s_min_side_major..s_max, H<=4, hcp<=s_max-1 | !has(A,S) | (!has(K,S), !has(A,H), !has(A,D), !has(A,C))
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is side_major_four
+      sets  limit=preempt
 
 # ── Third seat: five cards will do, and no quality requirement ───────
 when opening, seat=3
   2D  "Weak two: five or six diamonds, {d_min}-{d_max3}"  shows D>=5, D<=t_open_2d_length_max, hcp=d_min..d_max3, H<=3, S<=3
       when two_d is bidding_conventions/weak_2s, weak_2d_open, D>=6 | quality(D)>=good
+      sets  limit=preempt
   2H  "Weak two: five or six hearts, {h_min}-{h_max3}"  shows H>=5, H<=t_open_2h_length_max, hcp=h_min..h_max3, S<=3
       when two_h is bidding_conventions/weak_2s, weak_2h_open, H>=6 | quality(H)>=good
+      sets  limit=preempt
   2S  "Weak two: five or six spades, {s_min}-{s_max3}"  shows S>=5, S<=t_open_2s_length_max, hcp=s_min..s_max3
       when two_s is bidding_conventions/weak_2s, weak_2s_open, S>=6 | quality(S)>=good
+      sets  limit=preempt
   # Read with one to four cards in each side suit, as in first and
   # second seat (above): never chosen, described only.
   2D  "Weak two: five or six diamonds, {d_min}-{d_max3}"  shows D>=5, D<=t_open_2d_length_max, hcp=d_min..d_max3, H=1..3, S=1..3, C=1..4
       when two_d is bidding_conventions/weak_2s, weak_2d_open
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2H  "Weak two: five or six hearts, {h_min}-{h_max3}"  shows H>=5, H<=t_open_2h_length_max, hcp=h_min..h_max3, S=1..3, C=1..4, D=1..4
       when two_h is bidding_conventions/weak_2s, weak_2h_open
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
   2S  "Weak two: five or six spades, {s_min}-{s_max3}"  shows S>=5, S<=t_open_2s_length_max, hcp=s_min..s_max3, C=1..4, D=1..4, H=1..4
       when two_s is bidding_conventions/weak_2s, weak_2s_open
       when bare(C), !bare(C)             # never chosen: described only
       priority 1
+      sets  limit=preempt
 
 # ── Fourth seat: no weak two; 2 of a suit is a sound minimum opening ─
 # The hand that would open one and rebid two of the suit: a six-card suit
@@ -287,33 +326,46 @@ when opening, seat=4
 when opening, seat<=3
   3C  "preempt, seven clubs, {p3_min}-{p3_max}"      shows C=t_open_3c_7_length_min, hcp=p3_min..p3_max, H<=3, S<=3
       when !vul | quality(C)>=good | top5(C)>=3, !side4
+      sets  limit=preempt
   3D  "preempt, seven diamonds, {p3_min}-{p3_max}"   shows D=t_open_3d_7_length_min, hcp=p3_min..p3_max, H<=3, S<=3
       when !vul | quality(D)>=good | top5(D)>=3, !side4
+      sets  limit=preempt
   3H  "preempt, seven hearts, {p3_min}-{p3_max}"     shows H=t_open_3h_length_min, hcp=p3_min..p3_max, S<=3
       when !vul | quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), !side4
+      sets  limit=preempt
   3S  "preempt, seven spades, {p3_min}-{p3_max}"     shows S=t_open_3s_length_min, hcp=p3_min..p3_max
       when !vul | quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), !side4
+      sets  limit=preempt
   # brill: a side major may be four cards, never five (Brill /explain,
   # 2026-10-15, "Preempt": `clubs >= 7 and hcp>= 5 and hcp<= 11 and
   # totalpoints >= 6 and not shapeopenings and H <= 4 and S <= 4`; 3H
   # `S <= 4`, 3S `H <= 4`).
   3C  "preempt, seven clubs, {p3_min}-{p3_max}, no five-card major"     shows C=t_open_3c_7_length_min, hcp=p3_min..p3_max, H<=4, S<=4
       when !vul | quality(C)>=good | top5(C)>=3, side4
+      sets  limit=preempt
   3D  "preempt, seven diamonds, {p3_min}-{p3_max}, no five-card major"  shows D=t_open_3d_7_length_min, hcp=p3_min..p3_max, H<=4, S<=4
       when !vul | quality(D)>=good | top5(D)>=3, side4
+      sets  limit=preempt
   3H  "preempt, seven hearts, {p3_min}-{p3_max}, no five spades"        shows H=t_open_3h_length_min, hcp=p3_min..p3_max, S<=4
       when !vul | quality(H)>=good | top5(H)>=3 | (vul1, quality(H)>=fair, hcp>=6), side4
+      sets  limit=preempt
   3S  "preempt, seven spades, {p3_min}-{p3_max}, no five hearts"        shows S=t_open_3s_length_min, hcp=p3_min..p3_max, H<=4
       when !vul | quality(S)>=good | top5(S)>=3 | (vul1, quality(S)>=fair, hcp>=6), side4
+      sets  limit=preempt
   4H  "preempt, eight hearts"          shows H>=t_open_4h_length_min, hcp=p4_min..p4_max, S<=3
+      sets  limit=preempt
   4S  "preempt, eight spades"          shows S>=t_open_4s_length_min, hcp=p4_min..p4_max
+      sets  limit=preempt
   5C  "preempt, eight clubs"           shows C>=t_open_5c_length_min, hcp=p4_min..p4_max, H<=3, S<=3
       when  !nat4m
+      sets  limit=preempt
   5D  "preempt, eight diamonds"        shows D>=t_open_5d_length_min, hcp=p4_min..p4_max, H<=3, S<=3
       when  !nat4m
+      sets  limit=preempt
   # brill (the Brill card, no Namyats): four of a minor is a natural
   # preempt with eight, five with nine. Brill /explain, 2026-10-15,
   # "Preemptive_4_Level_Openings": `C >= 8 and hcp>= 5 and hcp<= 11 and
+      sets  limit=preempt
   # loserlevel >= 3 and H <= 4 and S <= 4 and not shapeopenings` (and
   # `C >= 7 ... loserlevel >= 4`); "Preemptive_5_Level_Openings" `C >= 8
   # ... loserlevel >= 5`. Seen at the table: 2026-10-14 IMP board 5,
@@ -322,20 +374,26 @@ when opening, seat<=3
   4C  "preempt, seven or eight clubs, no five-card major"  shows C=t_open_4c_8_length_min | (C=t_open_4c_length_min, shortest=0), hcp=p4_min..p4_max, H<=4, S<=4
       when  nat4m
       priority 1                         # a seven-card suit with a void: ahead of 3C
+      sets  limit=preempt
   4D  "preempt, seven or eight diamonds, no five-card major"  shows D=t_open_4d_8_length_min | (D=t_open_4d_length_min, shortest=0), hcp=p4_min..p4_max, H<=4, S<=4
       when  nat4m
       priority 1
+      sets  limit=preempt
   5C  "preempt, nine or more clubs"                   shows C>=t_open_5c_9_length_min, hcp=p4_min..p4_max, H<=4, S<=4
       when  nat4m
+      sets  limit=preempt
   5D  "preempt, nine or more diamonds"                shows D>=t_open_5d_9_length_min, hcp=p4_min..p4_max, H<=4, S<=4
       when  nat4m
+      sets  limit=preempt
 
 # bba: not vulnerable, six-four in the minors opens at the three level
 # with 4-8 (9-10 open 2D, and six clubs have no weak two).
   3D  "preempt, six diamonds and four clubs, {p3_min}-{p64_max}"  shows D=t_open_3d_length_min, C=4, hcp=p3_min..p64_max
       when !vul, seat<=2, six4
+      sets  limit=preempt
   3C  "preempt, six clubs and four diamonds, {p3_min}-{p64_max}"  shows C=t_open_3c_length_min, D=4, hcp=p3_min..p64_max
       when !vul, seat<=2, six4
+      sets  limit=preempt
 
 # ── Responder to a three-level preempt ────────────────────────────────
 # Before these rules responder had no call at all after 3x-(P): ~700
@@ -373,6 +431,7 @@ after 3C (P)
       priority 1
   4C  "Preemptive raise"  shows C>=3, hcp<=t_preemptive_raise_hcp_max
       when  !vul
+      sets  limit=preempt
   5C  "Game in clubs"  shows C>=3, hcp>=15 | (C>=4, hcp>=12, shortest<=1)
       when  vul
       priority 1
@@ -393,6 +452,7 @@ after 3D (P)
       priority 1
   4D  "Preemptive raise"  shows D>=3, hcp<=t_preemptive_raise_hcp_max
       when  !vul
+      sets  limit=preempt
   5D  "Game in diamonds"  shows D>=3, hcp>=15 | (D>=4, hcp>=12, shortest<=1)
       when  vul
       priority 1

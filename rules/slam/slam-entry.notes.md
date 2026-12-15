@@ -949,6 +949,40 @@ game-force version changed eight of them (GIB_1N-P-2C 34 -12, Lebensohl2
 1 -11, Slam_after_Stayman 27 +11, Two_NT_in_Fourth_Seat 39 -4).
 The S-RST changes are 1x-1M-3M-4M-4NT by the jump raiser, now a pass.
 
+**Width and preempts (Rick, 2026-12-14, later the same day).** A limiting
+range is about four points: the engine's `LIMIT_WIDTH` is 4 (high less
+low), read at the likely ends of HCP and total points where the honest top
+is the likely one (so a strong 2C's 22+ stays open), and on support points
+in the agreed suit or the suit just bid. 15-17, 6-9, 10-12, 18-19, a single
+raise's 6-10 and a minimum rebid (honest 10-15, likely 11-15) limit; a
+forcing 1NT's 6-12 does not, and responder's next call does (2M, 2NT, 3M:
+rbb interpretation tests). Against the six-value width, on 1,500 tripwire
+auctions, the calls that no longer limit are mostly two-level simple
+overcalls (12-17 total points), opener's six-card rebid "any strength",
+competitive raises over a double, splinters and game-forcing 3NT rebids;
+three new ones limit (a weak raise after an overcall, a 1NT overcall's
+partner, 1S-1NT-2C-3C).
+
+A preempt limits whatever its range: its rule `sets limit=preempt` and the
+engine makes partner captain. Marked (170 rules): weak twos and three- and
+four-level preempts (preempts.bid), weak jump shifts (responses.bid,
+after-interference.bid), weak jump overcalls and preemptive overcalls
+(overcalls.bid, vs-1nt.bid, their-1nt-overcall.bid, vs-preempts.bid,
+two-suited-overcalls.bid, including the preemptive jump cue bids),
+preemptive raises (advances, after-interference, vs-takeout-double with
+BROMAD, Bergen's and the weak jump raise, weak-two-responses, responses'
+4M, Polish two-suiters' and two-suited overcalls' raises), Gambling 3NT,
+Namyats (a strong preempt, 8-9 tricks), and Precision 2D's preemptive
+3H/3S. Left out: openings that may be weak or strong or are artificial
+(Multi 2D, Polish two-suiters, mini-Roman, Benjamin 2D, Flannery and the
+Precision 2D opening itself, which limit by range where they do). The
+weak twos and three-level preempts already limited by range in practice;
+the marker makes it hold whatever the card's range.
+
+Re-measured with this engine and the markers against dafae06: tripwire 3
+boards changed, 0 IMPs; S-LR 0; S-RST 6 boards, 0 (3 slams bid, 2 made ->
+0); S-OST 0. bid test passes.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point

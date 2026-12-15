@@ -142,6 +142,7 @@ after 1x (1y)
       shows x>=5, hcp+length_points<=t_band_8_points_min-1
       shows minor_preempt(x)
       when  x is C | x is D
+      sets  limit=preempt
   # A major: four or more trumps, 2-8 HCP, on every card (Rick,
   # 2026-12-07: the normal treatment; we were the outlier with five).
   # Brill's 1H (1S) 3H is "4+ hearts, 2-8 HCP" (local /explain and /bid,
@@ -153,6 +154,7 @@ after 1x (1y)
       shows x>=4, hcp=t_preemptive_raise_hcp_min..t_preemptive_raise_hcp_max
       when  x is H | x is S
       priority 1
+      sets  limit=preempt
   cheapest(C) "{t_band_8_points_min}+ total points, five or more clubs"
       shows C>=5, hcp+length_points>=t_band_8_points_min
       when  x is not C, y is not C, new_suit_forcing
@@ -269,11 +271,13 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
   jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_hcp_min}-7 HCP"
       shows H>=6, hcp=t_weak_jump_shift_hcp_min..t_redouble_8_hcp_min-1
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
 # At the three level the same weak jump (call grid, 2026-11-28: before,
 # 1♦ (1♠) 3♣ and the like had no meaning). The ACBL card's "jump shift
 # in competition: weak" is not limited to the two level; at the three
@@ -286,21 +290,25 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
       when  x is not S, y is not S, cheapest_rank(S) >= 10, cheapest_rank(S) <= 13
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
   jump(H) "Weak jump shift: seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows H>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not H, y is not H, cheapest_rank(H) >= 10, cheapest_rank(H) <= 13
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
   jump(D) "Weak jump shift: seven or more diamonds, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows D>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not D, y is not D, cheapest_rank(D) >= 10, cheapest_rank(D) <= 13
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
   jump(C) "Weak jump shift: seven or more clubs, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows C>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not C, y is not C, cheapest_rank(C) >= 10, cheapest_rank(C) <= 13
       when  x<=2 | x is C | x is D
       priority 2
+      sets  limit=preempt
 
 # The double jump to the three level over their one-level overcall
 # (1♣ (1♦) 3♥/3♠, 1♣ (1♥) 3♠, 1♦ (1♥) 3♠): preemptive, the same hand as
@@ -315,11 +323,13 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x is C | x is D
       priority 1
+      sets  limit=preempt
   3H  "preemptive jump, seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
       shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x is C | x is D
       priority 1
+      sets  limit=preempt
 
 # Opener passes the weak jump unless something else fits better.
 after 1x (1y) 2z (P) | 1x (1y) 3z (P) when partner.jumped, js is weak, z is not x, z is not y
@@ -472,6 +482,7 @@ after 1D (2C)
   3D  "preemptive raise, five or more diamonds, {t_preemptive_raise_points_min}-9 total points"
       shows D>=5, hcp+length_points>=t_preemptive_raise_points_min, hcp+length_points<=t_band_points_min-1
       priority 1
+      sets  limit=preempt
 
 # The same bids where the card says a new suit is not forcing
 # (Basic-Bridge sets `1X-(Y)-2Z forcing` off). The free bid is then
@@ -614,6 +625,7 @@ after 1x (X)
   3{x} "preemptive raise, five-card support for a major, less than 8"
       shows x>=5, hcp+length_points<=t_band_8_points_min-1
       when  x is H | x is S
+      sets  limit=preempt
   1N  "{t_band_6_points_min}-9 total points, balanced"
       shows balanced, hcp+length_points>=t_band_6_points_min, hcp+length_points<=t_band_points_min-1
       when  (S<=3 | x is S), (H<=3 | x is H)
@@ -692,19 +704,23 @@ after 1x (X) when !tfr | x is C | x is D
   3{x} "preemptive raise, six or more {x}, under 8"
       shows x>=6, hcp+length_points<=t_band_8_points_min-1
       when  x is C | x is D
+      sets  limit=preempt
   3S  "preempt, seven or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows S>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
       when  x is C | x is D | x is H
       when  x is not H | !spl
       priority 2
+      sets  limit=preempt
   3H  "preempt, seven or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
       when  x is C | x is D
       priority 2
+      sets  limit=preempt
   3D  "preempt, seven or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows D>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is C
       priority 2
+      sets  limit=preempt
   3N  "to play, 13-15 balanced, no fit"
       shows balanced, hcp=13..15, S<=3 | x is S, H<=3 | x is H
       shows x<=2 | x is C | x is D
@@ -771,18 +787,22 @@ after 1x (X) when xjs is weak, !passed_hand
       shows S>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
       when  x is not S
       priority 2
+      sets  limit=preempt
   jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows H>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
       when  x is not H
       priority 2
+      sets  limit=preempt
   jump(D) "Weak jump shift: six or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows D>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is not D
       priority 2
+      sets  limit=preempt
   jump(C) "Weak jump shift: six or more clubs, {t_weak_jump_shift_5_hcp_min}-9 HCP"
       shows C>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
       when  x is not C
       priority 2
+      sets  limit=preempt
 after 1x (X) 2y (P) | 1x (X) 3y (P) when partner.jumped, xjs is weak, y is not x
   P   "No further bid"             priority -5
 

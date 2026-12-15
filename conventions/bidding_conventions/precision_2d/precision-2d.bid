@@ -61,7 +61,9 @@ after 2D (P) | 2D (X)
   3D  "six or more diamonds, invites 3NT"   shows D>=6, hcp=t_invites_hcp_min..t_asks_shape_strength_hcp_min-1, quality(D)>=good
       priority 1
   3H  "preemptive, six or more hearts"    shows H>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+      sets  limit=preempt
   3S  "preemptive, six or more spades"    shows S>=t_preemptive_length_min, hcp<=t_invites_hcp_min-1
+      sets  limit=preempt
   2S  "Sign-off"                          shows S>=3, S>H, hcp<=10
   2H  "Sign-off"                          shows H>=3, hcp<=10
   3C  "Sign-off"                          shows C>=4, hcp<=10, S<=2, H<=2
