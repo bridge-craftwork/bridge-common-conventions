@@ -32,7 +32,7 @@ EXTRA_NAMES = [
     "Takeout", "Responsive", "Power double", "Western cue", "Truscott 2NT",
     "Benjamin 2♣", "Reverse Baze", "Soloway jump shift", "Unusual 4NT",
     "Unusual 1NT", "2-under Texas", "Cooperative double (DSI)",
-    "Michaels-style cuebid", "Polish",
+    "Michaels-style cuebid", "Polish", "Feature ask",
 ]
 
 # Files whose descriptions are being reworked on other branches; they are
