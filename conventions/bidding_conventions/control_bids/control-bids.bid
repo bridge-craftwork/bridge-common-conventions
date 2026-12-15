@@ -97,7 +97,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.
 # 33 is measured against partner's maximum, and the control bid forces
 # to game itself.
 
-when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round)
+when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round), may_start_slam   # the limited hand never starts (captaincy)
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
       when  slam_values_limited, side_suit_uncontrolled, controlled(C), denials_promised

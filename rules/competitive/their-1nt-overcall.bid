@@ -68,18 +68,22 @@ after 1x (1N)
   3C  "preemptive, seven or more clubs, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows C>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is not C
+      sets  limit=preempt
   3D  "preemptive, seven or more diamonds, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows D>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is not D
+      sets  limit=preempt
   # The other major the same way (GIB's tree at 1H-1N-3S and 1S-1N-3H:
   # 7+ cards, 8- HCP; Brill's Responses to 1Ma-1N; call grid,
   # 2026-12-02). Partner's major is raised, not jumped over.
   3H  "preemptive, seven or more hearts, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows H>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is S
+      sets  limit=preempt
   3S  "preemptive, seven or more spades, {t_preemptive_points_min}-{t_preemptive_points_max} total points"
       shows S>=t_preemptive_length_min, hcp+length_points>=t_preemptive_points_min, hcp+length_points<=t_preemptive_points_max
       when  x is H
+      sets  limit=preempt
 
   # No preemptive jump raise: BBA's 4M over their 1NT is a shapely 11
   # count, not a weak five-card raise, and jumping to game on a raise
