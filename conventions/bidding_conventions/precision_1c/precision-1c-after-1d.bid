@@ -326,7 +326,7 @@ after 1C:strong_club (P) 1D (P) 2M (P) | 1C:strong_club (P) 1D (X) 2M (P)
       when  M is S | !kokish
       sets  trump=M
       priority 2
-  4M  "raise, three or more trumps, no values: the weakest raise"
+  4M  "raise, three or more trumps, no values, the weakest raise"
       shows M>=3, !r_values
       when  M is S | !kokish
       sets  trump=M
@@ -347,7 +347,7 @@ after 1C:strong_club (P) 1D (P) 2M (P) | 1C:strong_club (P) 1D (X) 2M (P)
       shows H>=5, S<=2, r_values
       when  M is S
       priority 1
-  2N  "no fit, nothing to show: waiting"
+  2N  "no fit, nothing to show, waiting"
       shows M<=2
       when  M is S | !kokish
       priority 0
@@ -363,6 +363,6 @@ after 1C:strong_club (P) 1D (P) 3m (P) | 1C:strong_club (P) 1D (X) 3m (P)
   3S  "five or more spades, under three of opener's minor"
       shows S>=5, m<=2
       priority 1
-  3N  "no fit, nothing to show: to play unless opener goes on"
+  3N  "no fit, nothing to show, to play unless opener goes on"
       shows m<=2
       priority 0
