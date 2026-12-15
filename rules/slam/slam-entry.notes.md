@@ -1023,6 +1023,31 @@ v0.27.0 left unread. The 12 that keep v0.27.0's call are our own limited
 hand not starting (Jacoby_2N_4x_void, Gavin_Strong_Splinter, ...). Tests:
 the 7 keycard positions (rkcb-1430.test) and 1H-2H-3H-3S (control-bids.test).
 
+## The notrump slam on the count stays out of the notrump systems (2026-12-15)
+
+The conv-priority baseline review (Rick, 2026-12-14: a convention's
+follow-ups outrank the generic rules in its auctions) found the "33
+between us" 6NT and 7NT applying opposite our 1NT or 2NT opening after
+Stayman's answer or a completed transfer: `partner_nt_opener` counts
+those answers as a suit he named. The 6NT is the same call as Stayman's
+and the transfers' own 6NT, and partner read it by the generic rule
+(1NT-2D-2H-6NT: "33 between us, at most four hearts" on a hand that had
+shown five). The 6NT now needs `bid_naturally`: a natural call of mine,
+or partner has bid no notrump. In the notrump systems the conventions'
+6NT makes the call, and partner reads it as theirs. The 7NT stays: the
+systems have no grand of their own (gating it too cost 13 IMPs on 1 of
+2,000 1NT deals with a 16-22 responder).
+
+Tried and dropped: keeping the 6NT/4NT on partner's floor away from a
+six-card suit (to leave FSF's, NMF's and Soloway's "six or more, slam
+interest" calls to that hand). It lost -31 IMPs on 2,000 strong
+six-card responders (halves agree), mostly the direct 6NT opposite a 2C
+or one-level opening. Measured (rbb 0.27.0, base 5c77ec3): the 1NT pools
+2,000 deals x 21GF-GIB / 21GF-DEFAULT, 0 calls changed (the change is in
+the reading); scenario tripwire `--limit 50`, 2 of 17,205 boards changed,
+-4.0 IMPs (two Precision 1C boards, halves differ); BBA replay: no new
+"(no rule)" (212 positions, 623 calls, before and after).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
