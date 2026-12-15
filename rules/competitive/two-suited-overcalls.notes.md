@@ -760,6 +760,25 @@ backstop needs (PR 285 put it on responder-rebids.bid and rebids.bid).
 Sources: base.bid `passes_out_artificial`; Brill round robin 2026-10-09,
 board 90000102; standard practice.
 
+## The Unusual 4NT over their weak 2S, checked (Rick, 2026-12-15)
+
+Asked to restore the Unusual 4NT over their 2S as dead. It is not: the rule
+at `two-suited-overcalls.bid` "after (2x) | (3x)" (both minors, five-five,
+four losers) fires on 21GF-DEFAULT, 21GF-GIB and Brill. In a sample of 400
+random hands with five-five or six-five minors facing 2S, 4NT was the call
+on 41 (9-17 HCP, short of 20 total points), 4S on 18 (17-24 HCP), and the
+rest passed or bid a natural minor. Where it cannot show is a hand with 20+
+total points: the 4S cue over a weak two (`vs-preempts.bid`, GIB's tree at
+2S: 4S 20+, forcing to 5C) comes first by descriptiveness at the same
+priority, so a strong five-five goes 4S and 4NT keeps the weaker hands. That
+split is the intended one, so no priority changed and no call moved.
+Seven `.test` cases now lock it: the direct 4NT, a void-heart six-five, the
+4S at 20+, the balancing seat bidding naturally, the seat after a pass, and
+advancer's preference. BBA does not bid it over 2S in the corpus (its only
+2S 4NT, Leaping_Michaels 52, is Blackwood). If the claim came from another
+card or a hand that does not reach it, name the position and the rule needs
+looking at there.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
