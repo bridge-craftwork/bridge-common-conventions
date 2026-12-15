@@ -91,15 +91,19 @@ after (2C:strong) when rho.hcp.min >= their_strong_2c_min, s2c is none   # a car
   3C  "preempt, seven or more clubs, or a good six"
       shows C>=t_preempt_good_7_length_min | (C>=t_preempt_good_length_min, quality(C)>=good), hcp=t_preempt_good_hcp_min..t_preempt_good_hcp_max
       priority 1
+      sets  limit=preempt
   3D  "preempt, seven or more diamonds, or a good six"
       shows D>=t_preempt_good_7_length_min | (D>=t_preempt_good_length_min, quality(D)>=good), hcp=t_preempt_good_hcp_min..t_preempt_good_hcp_max
       priority 1
+      sets  limit=preempt
   3H  "preempt, seven or more hearts, or a good six"
       shows H>=t_preempt_good_7_length_min | (H>=t_preempt_good_length_min, quality(H)>=good), hcp=t_preempt_good_hcp_min..t_preempt_good_hcp_max
       priority 1
+      sets  limit=preempt
   3S  "preempt, seven or more spades, or a good six"
       shows S>=t_preempt_good_7_length_min | (S>=t_preempt_good_length_min, quality(S)>=good), hcp=t_preempt_good_hcp_min..t_preempt_good_hcp_max
       priority 1
+      sets  limit=preempt
 
 # ── Direct seat over their weak two ──────────────────────────────────
 after (2x) when x is not N, rho.hcp.max <= their_preempt_max

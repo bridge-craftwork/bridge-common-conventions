@@ -69,7 +69,7 @@ after 1M (P) when bergen | reverse
   3M  "Bergen: preemptive raise, four {M}, about 3-{t_bergen_preemptive_raise_6_hcp_max}"
       shows M>=4, tp(M)<=t_bergen_preemptive_raise_support_points_max, hcp<=t_bergen_preemptive_raise_6_hcp_max, hcp>=t_bergen_preemptive_raise_hcp_min
       when  M=4 | hcp<=3
-      sets  trump=M, ask=preemptive_raise(M)
+      sets  trump=M, ask=preemptive_raise(M), limit=preempt
       priority 1
 
 # ── Opener ───────────────────────────────────────────────────────────
