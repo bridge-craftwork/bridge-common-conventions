@@ -287,3 +287,20 @@ S KQ43.5.KJ65.Q432      | 1H P 1S P 4H P                       | Pass   | 11: no
 S A4.AQ843.AK6.K95      | 1C P 1H P 2C P 2D P 3C P             | 4NT    | 19 and three clubs facing his five: ask in clubs
 S AQJ43.K872.KQ4.5      | 1D P 1S P 2C P 2H P 3D P             | 4NT    | KQx facing five diamonds and a singleton club: ask in diamonds
 S QT8.AKJ73.AQ5.Q4      | 1D P 1H P 3D P                       | 4NT    | 17 facing his jump rebid (16-18, six diamonds): ask
+
+# ── Captaincy (rbb we.captain, Rick 2026-12-14) ───────────────────────
+# The limited hand never starts the keycard ask; once the captain has
+# started control bidding it may go on to it.
+card    21GF-DEFAULT
+dealer  N
+N .K643.KQJT962.A7      | 1D P 1H P 3H P 4H P              | P      | my jump raise limited me: partner is captain and 4H is his decision (S-RST board 1257)
+S A8.975.Q976.A865      | 1H P 3H P 4D P                   | 4NT    | the limit raise limited me, but the captain's control bid started the dialogue and every side suit is covered
+# A weak two limits the preemptor (`sets limit=preempt`): partner is the
+# captain, and the preemptor never starts a slam move.
+N AKQJT98.A2.K3.32      | 2S P 4S P                        | P      | partner placed the contract; the preemptor does not ask
+# Responder's splinter is a limited raise (`sets limit=splinter`, Rick
+# 2026-12-14): opener is the captain; responder never starts the slam
+# move, but answers opener's control bid.
+S A.KJ84.AKJ62.Q53      | 1H P 3S P 4H P                   | P      | opener's 4H is the captain's decision; the splinter bidder does not ask
+S A.KQ84.AKQ62.432      | 1H P 3S P 4C P                   | 4D     | the captain has started control bidding: show the diamond control
+N KQJ62.A3.KQ52.A4      | 1S P 4D P                        | 4NT    | opener, the captain, asks over the splinter

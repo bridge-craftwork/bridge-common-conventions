@@ -92,6 +92,23 @@ define slam_values_limited = slam_count_max(trump), losers <= 4
 # still lost, alone (-172 IMPs) and as a filter on the loser count (-55).
 define raise_slam_try = slam_count_max(trump), losers <= 5
 
+# ── Captaincy (Rick 2026-11-25, 2026-12-14; rbb `we.captain`) ────────
+#
+# The captain is the partner of the first of us to limit his hand (a
+# narrow range, a sign-off, a free pass): the engine keeps it as auction
+# state. The limited hand never starts a slam move (a control bid, a
+# keycard ask). Once the captain has started control bidding, the limited
+# hand may go on to the keycard ask: the captain's control bid promised
+# the values. While neither of us has limited, captaincy is uncertain and
+# either may start.
+define captain_started = partner.cued(C) | partner.cued(D) | partner.cued(H) | partner.cued(S)
+define may_start_slam = !(we.captain is partner)
+define may_ask_keycards = may_start_slam | captain_started
+# In a game force the limited hand may still cooperate (the captain's slam
+# try need not be a control bid), but not over the captain's sign-off in
+# game: after a splinter, 1H-3S-4H, responder passes (Rick 2026-12-14).
+define captain_signed_off = we.captain is partner, (partner.last = 4{trump} | partner.last = 5{trump})
+
 # ── Controls ──────────────────────────────────────────────────────────
 
 # A control in x: the ace or a void, or with `first_or_second_round` the

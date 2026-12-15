@@ -23,10 +23,12 @@ when opening, seat<=3
       shows C>=7, has(A,C), has(K,C), has(Q,C), D<=3, S<=4, H<=4
       shows !has(A,S), !has(K,S), !has(A,H), !has(K,H), !has(A,D), !has(K,D)
       priority 2
+      sets  limit=preempt
   3N  "Gambling: a solid seven-card minor, no outside ace or king"   alert
       shows D>=7, has(A,D), has(K,D), has(Q,D), C<=3, S<=4, H<=4
       shows !has(A,S), !has(K,S), !has(A,H), !has(K,H), !has(A,C), !has(K,C)
       priority 2
+      sets  limit=preempt
 
 # ── Responder ────────────────────────────────────────────────────────
 # Opener brings seven tricks: pass with the other three suits covered.

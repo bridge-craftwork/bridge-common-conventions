@@ -74,6 +74,7 @@ after (1x) 1y (P)
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
       when  jump_raise is weak
+      sets  limit=preempt
   1S  "{t_stopper_8_points_min}+ total points, four or more spades"
       shows S>=4, hcp+length_points>=t_stopper_8_points_min
       when  x is not S, y is not S
@@ -134,6 +135,7 @@ after (1x) P (P) 1y (P)
   3{y} "preemptive raise, four-card support, under 11 points"
       shows y>=4, hcp+length_points<=t_stopper_points_min-1
       when  jump_raise is weak
+      sets  limit=preempt
   1S  "{t_stopper_points_min}+ total points, four or more spades"
       shows S>=4, hcp+length_points>=t_stopper_points_min
       when  x is not S, y is not S
@@ -171,6 +173,7 @@ after (1x) 1y (X) | (1x) P (P) 1y (X)
       shows y>=4, hcp+length_points<=t_stopper_8_points_min-1
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
+      sets  limit=preempt
   # GIB: 10- total points (Rick 2026-11-25); ours up to the raise's 11.
   # Read only: a stronger hand with no call passes by the fallback.
   P   "Not enough to advance"  shows hcp+length_points<=11  priority -10
@@ -184,6 +187,7 @@ after (1x) 1y (1z) | (1x) P (P) 1y (1z)
       shows y>=4, hcp+length_points<=t_stopper_8_points_min-1
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
+      sets  limit=preempt
   1N  "{t_stopper_8_points_min}-11 total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=t_stopper_8_points_min, hcp+length_points<=t_band_12_points_min-1
       when  stop(x), y<=2
@@ -296,9 +300,11 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is C | (x is D
   3{y} "preemptive raise, three-card support, under 11 points"
       shows y>=3, hcp+length_points<=t_stopper_points_min-1
       when  y is H | y is S
+      sets  limit=preempt
   3{y} "preemptive raise, four-card support, under 11 points"
       shows y>=4, hcp+length_points<=t_stopper_points_min-1
       when  y is C | y is D
+      sets  limit=preempt
 
 # The rest only when the overcall was a *simple* two-level overcall,
 # where partner has 12-17 and an opening hand to go with it. The `when`
@@ -619,6 +625,7 @@ after (1x) P (1y) 1z (*) | (1x) P (1y) 2z (*) when z is not x, z is not y
       shows weak_jump_raise(z)                   # total-tricks.bid
       when  cheapest_rank(z)<=13, rho.last=P | rho.last=X
       priority 1
+      sets  limit=preempt
   P   "Not enough to advance"  priority -10
 
 # Partner's takeout double of the two suits they have not bid: answer in

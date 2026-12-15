@@ -44,6 +44,7 @@ after 2H (P) | 2H (X)
   2S  "pass or correct, no heart fit"   alert  shows H<=2, hcp<=t_band_hcp_min-1
       artificial
   3H  "preemptive raise, four or more hearts"  shows H>=4, hcp<=t_preemptive_raise_hcp_max
+      sets  limit=preempt
   4H  "Game in hearts"                         shows H>=3, hcp>=t_band_hcp_min
       priority 1
   2N  "asks for the second suit, game interest"   alert
@@ -57,6 +58,7 @@ after 2S (P) | 2S (X)
   3C  "pass or correct, no spade fit"   alert  shows S<=1, hcp<=t_band_hcp_min-1
       artificial
   3S  "preemptive raise, four or more spades"  shows S>=4, hcp<=t_preemptive_raise_hcp_max
+      sets  limit=preempt
   4S  "Game in spades"                         shows S>=3, hcp>=t_band_hcp_min
       priority 1
   2N  "asks for the minor, game interest"   alert

@@ -69,6 +69,7 @@ after 1M (X) when jordan, !passed_hand | !drury_comp | !(drury | rdrury)
       shows M>=4, tp(M)<=t_preemptive_raise_support_points_max
       when  !bromad
       priority 1
+      sets  limit=preempt
 
 # ── BROMAD ───────────────────────────────────────────────────────────
 after 1M (X) when bromad, !tfr, !passed_hand | !drury_comp | !(drury | rdrury)
@@ -88,9 +89,11 @@ after 1M (X) when bromad, !tfr, !passed_hand | !drury_comp | !(drury | rdrury)
   2{M} "BROMAD: preemptive raise, three {M}, up to 6"
       shows M=3, tp(M)<=t_bromad_constructive_raise_support_points_min-1
       priority 1
+      sets  limit=preempt
   3{M} "BROMAD: preemptive raise, four or more {M}, up to 6"
       shows M>=4, tp(M)<=t_bromad_constructive_raise_support_points_min-1
       priority 1
+      sets  limit=preempt
 after 1M (X) when bromad, !jordan, !tfr
   3D  "BROMAD: limit raise or better, four or more {M}"
       alert  artificial
