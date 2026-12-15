@@ -880,6 +880,25 @@ The notrump part is the first fix. Responder is captain once opener has limited 
 
 A second prototype, the minor agreement in a game force on the slam layer's verdict as well as the count (`we.worth_yes` / `we.worth_ask`), was neutral (S-SOLN -5, S-SOLU -6, S-OL12 +17, halves differ) and is not in this change: with the verdict in `shows`, opener read responder's 4m as weaker and signed off in five where he used to ask. At responder's last decision on the 83 minor slams missed, the layer said "yes" 65 times (+265 IMPs) and "no" twice (-26): the verdict is right, the route needs the asker to be responder or the reading kept.
 
+## Responder captain opposite a narrow range; partner's long-major game (2026-12-14)
+
+Two follow-ups to the one-level classification above, both about who decides:
+
+- **Narrow-range exclusions only opposite a notrump opener.** The 6NT / 7NT on the count and the minor agreement in a game force left out any partner whose range was four points or less, written for his 1NT, 2NT and 2C-2D-2NT where the notrump systems decide. That also left out a 1NT rebid, a minimum suit rebid and a jump rebid, where responder is captain (BIDDING-MODEL 2). Now `partner_nt_opener` (he opened, named notrump and no suit, range four or less) and his strong notrump rebid (2NT/3NT two points wide, which has its own calls) are the exclusions; the 6NT / 7NT also need no major fit I can see (1NT-2C-2S: 6S, stayman.test).
+- **Keycard over partner's limited game in his long major** (rkcb-1430.bid): 1H-1S-4H (19+ with six hearts) was passed with 17-18 and 7NT cold. With no eight-card fit, responder asks in his suit when the slam layer says the slam is worth asking for (`we.worth_ask` / `we.worth_yes`; it reads his six trumps and my shortness).
+
+Measured against #312 (958c32d), the actor's contract errors, p default: S-SOLN +7.0 on 5 boards (halves +4.0 / +3.0), S-SOLU **+135.0 on 22 (+55.0 / +80.0)**, S-OL12 **+92.0 on 16 (+42.0 / +50.0)**, tripwire `compare --limit 50` +56.9 on 16 (+21.0 / +35.9); all halves agree. bid test 4855/4855 before the three new cases.
+
+### Design note: a notrump slam primitive (not built; 2026-12-14)
+
+The responder's notrump block keeps three numbers: 33 HCP (`slam_sure_nt`, `slam_possible_nt`), 28 for a safe 4NT (`four_nt_safe`), and `partner.hcp.min <= 19` to leave out a 2C opener. Rick's rule (no named numbers; judgment in primitives) asks for a notrump twin of `we.slam` / `we.worth_*`:
+
+- **Inputs.** My hand: HCP, tens, the longest suit's length and quality (A-K-Q count), semibalanced or not. Partner: the shown HCP range and its likely ends (the sample `likely_hcp` reads), shown lengths, balanced or not. The fits either hand can see (the primitive answers "no" with a known eight-card fit: the suit primitive owns those). Scoring and vulnerability.
+- **Layer 1, `we.slam(N)` / `we.game(N)`.** The chance of 12 tricks (and of 10, for the 4NT invitation's floor) in notrump over the hands partner may hold, from a double-dummy table of the 10M Pavlicek index aggregates keyed by combined HCP (24-40), the longest suit of the pair (length 5-7, quality 0-3), and the shape class (both semibalanced, one not). The same table at his likely top gives the invitation's odds.
+- **Layer 2, `we.worth_yes(6, N, c)` / `we.worth_try(6, N, c)`.** Yes: 6NT now (the break-even p* of 6NT over 3NT at the scoring and vulnerability). Try: invite (quantitative 4NT) when the slam pays at his likely top and 4NT is no worse than 3NT on his floor (the 10-trick chance replaces 28). No otherwise.
+- **The 2C exclusion** becomes captaincy: no slam move when partner is captain (his range wide, mine limited) or his own range alone reaches the slam level. That needs the captain side state (BIDDING-MODEL 2), not a number.
+- **Tests,** as for the suit primitive: calibration curves with halves on slam-zone index deals (combined 28+ HCP, no eight-card major fit), EV of 6NT / 4NT / 3NT by scoring, then the rule sites read the words. The over-3nt and responder-rebids notrump counts (`hcp + partner.hcp.min >= 33/34`) move to it in the same pass.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
