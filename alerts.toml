@@ -11,6 +11,17 @@
 #              (high-level conventional calls after the opening round)
 #   none       not alerted
 #
+# `text` (and `<regulator>_text`, e.g. `acbl_text`) words what an
+# announcement says, for the regulators whose rule is announce: one text, or
+# one per alternative of `call`, split by `/` in the same order
+# (`acbl_text = "Hearts/Spades"` for `2♦/2♥`). Without it the announcement
+# is the rule's own text. The ACBL announces the suit a transfer shows, not
+# the word "transfer" (Alert Procedure, Announcements).
+#
+# `only = { "<enum field>" = "option" or ["options"] }` limits an entry to
+# cards whose value for that field is one of them (the minor-transfer
+# structures); it is read on top of `fields`.
+#
 # `when` marks a variant: the entry applies only if the partnership plays
 # it that way ("the 2♣ response may hold fewer than three clubs"). The
 # editor lists such entries but leaves them out of a row's badge.
@@ -155,6 +166,7 @@ call = "2♦/2♥"
 after = "1NT"
 by = "responder"
 rule = "announce"
+acbl_text = "Hearts/Spades"
 wbf = "alert"
 note = "Transfer to the next suit up: partner names the suit (\"Hearts\", \"Spades\") in the ACBL and EBU. The WBF has no announcements and alerts it."
 
@@ -164,6 +176,7 @@ call = "3♦/3♥"
 after = "2NT"
 by = "responder"
 rule = "announce"
+acbl_text = "Hearts/Spades"
 wbf = "alert"
 note = "Transfer over a 2NT opening, announced like the 1NT ones. The WBF alerts it as artificial."
 
@@ -194,6 +207,43 @@ by = "responder"
 rule = "alert"
 note = "Alerted only when responder's rebid carries an agreed artificial meaning (for example a game force with long spades); a natural second suit is not."
 
+# Minor-suit transfers over 1NT. Plain transfers (four-way, 2♠/3♣, 2NT/3♣)
+# are announced by the suit shown in the ACBL; the relay style (2♠ makes
+# partner bid 3♣, pass or correct) has no entry, so the rule's alert stands.
+# `only` picks the entry by the card's style (Rick 2026-12-14).
+[[alert]]
+fields = ["bidding_conventions/minor_suit_transfers:over_1nt"]
+only = { "bidding_conventions/minor_suit_transfers:style" = ["four_way", "four_way_reversed"] }
+call = "2♠/2NT"
+after = "1NT"
+by = "responder"
+rule = "alert"
+acbl = "announce"
+acbl_text = "Clubs/Diamonds"
+note = "Four-way: 2♠ clubs, 2NT diamonds. The ACBL announces the suit shown (\"Clubs\", \"Diamonds\"); the EBU and WBF alert it."
+
+[[alert]]
+fields = ["bidding_conventions/minor_suit_transfers:over_1nt"]
+only = { "bidding_conventions/minor_suit_transfers:style" = "two_s_three_c" }
+call = "2♠/3♣"
+after = "1NT"
+by = "responder"
+rule = "alert"
+acbl = "announce"
+acbl_text = "Clubs/Diamonds"
+note = "2♠ clubs, 3♣ diamonds. The ACBL announces the suit shown; the EBU and WBF alert it."
+
+[[alert]]
+fields = ["bidding_conventions/minor_suit_transfers:over_1nt"]
+only = { "bidding_conventions/minor_suit_transfers:style" = "two_nt_three_c" }
+call = "2NT/3♣"
+after = "1NT"
+by = "responder"
+rule = "alert"
+acbl = "announce"
+acbl_text = "Clubs/Diamonds"
+note = "2NT clubs, 3♣ diamonds. The ACBL announces the suit shown; the EBU and WBF alert it."
+
 # Texas transfers
 [[alert]]
 fields = ["bidding_conventions/texas:over_1nt"]
@@ -201,6 +251,7 @@ call = "4♦/4♥"
 after = "1NT"
 by = "responder"
 rule = "announce"
+acbl_text = "Hearts/Spades"
 wbf = "alert"
 note = "Four-level transfer to a major, announced by naming the suit even above 3NT. The WBF alerts it as artificial."
 
@@ -727,6 +778,7 @@ call = "1♦/1♥"
 after = "1♣"
 by = "responder"
 rule = "announce"
+acbl_text = "Hearts/Spades"
 wbf = "alert"
 note = "Transfer: partner names the suit shown (\"Hearts\", \"Spades\"). The WBF alerts it."
 
@@ -1940,6 +1992,7 @@ after = "opening"
 by = "opener"
 rule = "alert"
 acbl = "announce"
+acbl_text = "Hearts/Spades"
 note = "Transfer to a major. The ACBL announces the suit shown (and wants a pre-alert); the EBU and WBF alert it."
 
 # 1NT overcall range
