@@ -114,3 +114,10 @@ N AK8642.K3.QJ.AQ3      | 1S P 2S P 3C P 4S P              | P      | partner's 
 card    21GF-DEFAULT
 dealer  N
 N A2.AKJ54.K32.K32      | 1H P 2H P 3H P 3S P              | 4C     | partner, limited by his raise, control-bids 3♠ over my try: show the club control
+# Corpus positions where BBA's limited hand control-bid and v0.27.0
+# passed it (21GF-DEFAULT, v0.26.0's answer).
+dealer  S
+N KQ3.AQ932.6.AQ75      | P P 1H P 2C P 3D P 4C P          | 4D     | partner's Drury raise limited him; his 4♣ is a control bid: show the diamond control (Drury b6)
+N 2.KJT82.AQ3.AJT4      | P P 1H P 2C P 3S P 4C P          | 4D     | the same over my 3♠ (Drury b19)
+S AK952.4.KQJ.KT84      | 1S P 2S P 2NT P 3C P             | 3D     | partner's single raise limited him; his 3♣ over my try is a control bid (Help_Suit_Game_Try b11)
+N QJT5.T8.932.AKQT      | 1D P 1S P 3S P 3NT P 4C P        | 4S     | opener's jump raise limited him; his 4♣ is a control bid, and I have nothing more to show (Splinters_By_Opener b20)

@@ -319,3 +319,10 @@ N AJ42.A74.5.QJ986      | 1C P 2C P 3C P 4C P 4NT P        | 5S     | the same, 
 N Q2.KJ75.Q54.KQ42      | 1C P 1H P 2H P 4H P 4NT P        | 5D     | opener's minimum raise, then his ask: answer (Splinters_By_Opener b12)
 dealer  N
 S T96.Q653.AQ2.AT2      | 1D P 1H P 3H P 3NT P 4NT P       | 5S     | the ask over my 3NT, answered (Gavin_Transfers_after_2N_Rebid_Bal b11)
+# Our own limited hand still does not start (v0.27.0's intended change):
+# after our splinter the captain's game is his decision.
+card    21GF-DEFAULT
+dealer  S
+N QJ85.AKQ87.J432.      | 1H P 4C P 4H P                   | P      | my splinter limited me: 4H is the captain's sign-off (Jacoby_2N_4x_void b4)
+dealer  N
+S KJ72.7.A854.AKT3      | 1S P 4H P 4S P                   | P      | the same over 1S (Gavin_Strong_Splinter b12)
