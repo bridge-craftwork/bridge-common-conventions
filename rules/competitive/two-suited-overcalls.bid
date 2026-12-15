@@ -703,7 +703,9 @@ after (1M) 2N (P) | (1M) 2N (X) when partner.C>=5, partner.D>=5
   3D  "preference, diamonds, at least as many as clubs"   shows D>=C
       priority -1
   4C  "preemptive, four or more clubs, up to {t_preemptive_hcp_max}"   shows C>=4, C>D, hcp<=t_preemptive_hcp_max
+      sets  limit=preempt
   4D  "preemptive, four or more diamonds, up to {t_preemptive_hcp_max}"   shows D>=4, D>=C, hcp<=t_preemptive_hcp_max
+      sets  limit=preempt
   5C  "game in clubs, 12+ with four-card support"   shows C>=4, C>D, hcp>=12
   5D  "game in diamonds, 12+ with four-card support"   shows D>=4, D>=C, hcp>=12
   3N  "to play, 13+, both majors held"   shows hcp>=13, stop(H), stop(S)
@@ -717,6 +719,7 @@ after (1C) 2N (P) | (1C) 2N (X) when partner.D>=5, partner.H>=5
   3H  "preference, hearts, at least as many as diamonds"   shows H>=D
       priority -1
   4D  "preemptive, four or more diamonds, up to {t_preemptive_hcp_max}"   shows D>=4, D>H, hcp<=t_preemptive_hcp_max
+      sets  limit=preempt
   4H  "game in hearts, weak with four, or {t_natural_hcp_min}-15"
       shows H>=D
       shows (H>=4, hcp<=t_preemptive_hcp_max) | (H>=3, hcp>=t_natural_hcp_min, hcp<=t_cue_bid_slam_hcp_min_2-1)
@@ -731,6 +734,7 @@ after (1D) 2N (P) | (1D) 2N (X) when partner.C>=5, partner.H>=5
   3H  "preference, hearts, at least as many as clubs"   shows H>=C
       priority -1
   4C  "preemptive, four or more clubs, up to {t_preemptive_hcp_max}"   shows C>=4, C>H, hcp<=t_preemptive_hcp_max
+      sets  limit=preempt
   4H  "game in hearts, weak with four, or {t_natural_hcp_min}-15"
       shows H>=C
       shows (H>=4, hcp<=t_preemptive_hcp_max) | (H>=3, hcp>=t_natural_hcp_min, hcp<=t_cue_bid_slam_hcp_min_2-1)
@@ -856,6 +860,7 @@ after 1H (2H) when rho.S>=5
       shows H>=3, hcp+length_points>=6, hcp+length_points<=9
   4H  "preemptive raise, four or more hearts, under 10"
       shows H>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
+      sets  limit=preempt
   2N  "{t_invitational_hcp_min}-12, spades held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(S), H<=2
   3N  "13+, spades held, no fit"      shows strength(hcp, hcp, min_open)>=game, stop(S), H<=2
   3C  "natural, five or more clubs, {t_natural_hcp_min}+, forcing"
@@ -875,6 +880,7 @@ after 1S (2S) when rho.H>=5
       shows S>=3, hcp+length_points>=6, hcp+length_points<=9
   4S  "preemptive raise, four or more spades, under 10"
       shows S>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
+      sets  limit=preempt
   2N  "{t_invitational_hcp_min}-12, hearts held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), S<=2
   3N  "13+, hearts held, no fit"      shows strength(hcp, hcp, min_open)>=game, stop(H), S<=2
   3C  "natural, five or more clubs, {t_natural_hcp_min}+, forcing"
@@ -936,6 +942,7 @@ after 1M (2N) when rho.C>=5, rho.D>=5
       shows M>=3, hcp+length_points>=7, hcp+length_points<=10
   4{M} "preemptive raise, four or more {M}, under 10"
       shows M>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
+      sets  limit=preempt
   3N  "13+, both minors held, no fit"   shows strength(hcp, hcp, min_open)>=game, stop(C), stop(D), M<=2
   P   "Nothing to say over their 2NT"  priority -10
 after 1M (2N) when rho.C>=5, rho.D>=5, !uvu
@@ -1572,11 +1579,13 @@ after (1m) when djc_minor is majors
       alert  artificial
       shows H>=5, S>=5, hcp<=t_jump_cue_bid_hcp_max
       priority 1
+      sets  limit=preempt
 after (1m) when djc_minor is preempt
   3{m} "jump cue bid, a preempt in {m}, seven or more, up to {t_jump_cue_bid_hcp_max} HCP"
       alert
       shows m>=7, hcp<=t_jump_cue_bid_hcp_max, quality(m)>=good
       priority 1
+      sets  limit=preempt
 
 # Advancer: 3NT with their suit held; else 4♣, pass or correct.
 when asked jump_cue_stopper

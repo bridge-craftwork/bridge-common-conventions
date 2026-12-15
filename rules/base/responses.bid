@@ -436,7 +436,7 @@ after 1M (P)
       sets trump=M
   4M  "preemptive raise, 5+ {M}, weak" shows M>=5, hcp=t_preemptive_raise_weak_hcp_min..t_limit_raise_major_hcp_min-1
       when  !rhcp
-      sets trump=M
+      sets trump=M, limit=preempt
   2C  "game values with a fit, a three-card minor to start"
       when  !passed_hand | (!drury, !drury_rev)
       shows M>=3, tp(M)>=t_band_13_support_points_min, C>=3
@@ -496,22 +496,34 @@ after 1M (P)
 # replace invitational ones. Opener's continuations: weak-jump-shifts.bid.
 after 1C (P) when wjs_on
   2D  "Weak jump shift: 6+ diamonds, {t_weak_jump_shift_hcp_min}-5 HCP"   alert   shows D>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1
+      sets  limit=preempt
   2H  "Weak jump shift: 6+ hearts, {t_weak_jump_shift_hcp_min}-5 HCP"     alert   shows H>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1
+      sets  limit=preempt
   2S  "Weak jump shift: 6+ spades, {t_weak_jump_shift_hcp_min}-5 HCP"     alert   shows S>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1
+      sets  limit=preempt
 after 1D (P) when wjs_on
   2H  "Weak jump shift: 6+ hearts, {t_weak_jump_shift_hcp_min}-5 HCP"     alert   shows H>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1
+      sets  limit=preempt
   2S  "Weak jump shift: 6+ spades, {t_weak_jump_shift_hcp_min}-5 HCP"     alert   shows S>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1
+      sets  limit=preempt
 after 1H (P) when wjs_on
   2S  "Weak jump shift: 6+ spades, {t_weak_jump_shift_hcp_min}-5 HCP"     alert   shows S>=6, hcp=t_weak_jump_shift_hcp_min..resp_min-1, H<=2      # three hearts: pass or raise (BBA)
+      sets  limit=preempt
 after 1D (P) when weak_js3
   3C  "Weak jump shift: {t_weak_jump_shift_length_min}+ clubs, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"      alert   shows C>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max
+      sets  limit=preempt
 after 1H (P) when weak_js3
   3C  "Weak jump shift: {t_weak_jump_shift_length_min}+ clubs, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"      alert   shows C>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max, H<=2
+      sets  limit=preempt
   3D  "Weak jump shift: {t_weak_jump_shift_length_min}+ diamonds, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"   alert   shows D>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max, H<=2
+      sets  limit=preempt
 after 1S (P) when weak_js3
   3C  "Weak jump shift: {t_weak_jump_shift_length_min}+ clubs, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"      alert   shows C>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max, S<=2
+      sets  limit=preempt
   3D  "Weak jump shift: {t_weak_jump_shift_length_min}+ diamonds, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"   alert   shows D>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max, S<=2
+      sets  limit=preempt
   3H  "Weak jump shift: {t_weak_jump_shift_length_min}+ hearts, {t_weak_jump_shift_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"     alert   shows H>=t_weak_jump_shift_length_min, hcp=t_weak_jump_shift_hcp_min..t_weak_jump_shift_hcp_max, S<=2
+      sets  limit=preempt
 
 # ── Soloway jump shifts (general.soloway.play) ─────────────────
 # GIB's system notes: a jump shift at the two level, game forcing, 4+
@@ -561,7 +573,9 @@ after 1x (P)
 # 1Mi-P: Preemptive"; we had no rule). Opener passes.
 after 1m (P)
   4H  "preemptive, {t_weak_jump_shift_length_min}+ hearts, weak"   shows H>=t_weak_jump_shift_length_min, hcp<=t_band_hcp_min-1
+      sets  limit=preempt
   4S  "preemptive, {t_weak_jump_shift_length_min}+ spades, weak"   shows S>=t_weak_jump_shift_length_min, hcp<=t_band_hcp_min-1
+      sets  limit=preempt
 after 1m (P) 4M (P)
   P   "No further bid"
       priority -10
@@ -573,6 +587,7 @@ after 1m (P) 4M (P)
 # interest. A strong hand with spades bids 1S first.
 after 1H (P)
   4S  "preemptive, {t_weak_jump_shift_length_min}+ spades, weak"   shows S>=t_weak_jump_shift_length_min, H<=2, hcp<=t_band_hcp_min-1
+      sets  limit=preempt
 after 1H (P) 4S (P)
   P   "No further bid"
       priority -10

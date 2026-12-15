@@ -55,6 +55,7 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, t
       sets  forcing=round, ask=weak_two(x)
       artificial
   3x  "preemptive raise, four-card support"    shows x>=4, hcp<=t_asks_how_good_hcp_min-1
+      sets  limit=preempt
   4x  "Game in the fit"                        shows x>=4, hcp>=14
       when  x is H | x is S                    # with three, ask first
   P   "No interest"                            shows hcp<=14
@@ -80,10 +81,13 @@ after 2x (P) when weak_two_suit(x), x is not N, x is not C | two_c is natural, !
   # Probed 2026-09-24 (notes): flat 0-4 with four trumps raises only at
   # love all; with a singleton and four trumps, game unless vulnerable.
   3x  "preemptive raise, four-card support"    shows x>=4, hcp<=t_preemptive_raise_support_hcp_max, hcp>=t_preemptive_raise_support_hcp_min | shortest<=1
+      sets  limit=preempt
   3x  "preemptive raise, four-card support"   shows x>=4, hcp<=t_preemptive_raise_support_hcp_min-1
       when  !vul, !they.vul
+      sets  limit=preempt
   4x  "preemptive game raise, four trumps and a singleton"   shows x>=4, shortest<=1, hcp<=t_preemptive_raise_trumps_hcp_max
       when  !vul
+      sets  limit=preempt
   4x  "Game in the fit"                        shows x>=3, hcp=t_asks_how_good_hcp_min..t_natural_20_hcp_min-1
       when  x is H | x is S
       when  vul | (!they.vul, hcp>=16 | x>=4) | hcp>=18
