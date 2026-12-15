@@ -488,3 +488,14 @@ standard practice, not yet cited.
   standard practice, not yet cited.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
+- **Rick, 2026-12-14** (ACBL announcements): under the ACBL a transfer is
+  announced by the suit it shows, not "Transfer": 1NT-2♦ "Hearts",
+  1NT-2♥ "Spades", likewise 2NT-3♦/3♥. `alerts.toml` words it with
+  `acbl_text = "Hearts/Spades"` (needs an engine that reads `text`, rusty-bidding-bot
+  branch `alert-text`); the EBU and WBF entries are unchanged. Source: ACBL
+  Alert Procedure, Announcements, as summarised in "The New ACBL Alert
+  Procedures and You" (M. Farebrother, 1 Jan 2021, announcement 3a: "instead of
+  saying 'Transfer', you Announce the suit") and the ACBL's 2021 change notice
+  ("Instead of saying the word 'transfer,' the Announcement is now the name of
+  the suit being transferred to"). The February 2026 PDF itself was not
+  readable from here (HTTP 403 to automated fetches): section numbers still to be added.

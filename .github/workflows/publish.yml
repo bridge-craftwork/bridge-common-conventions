@@ -68,6 +68,8 @@ jobs:
           # The archive holds the binary under its platform's name.
           mv _engine/bin/rbb-linux-x86_64 _engine/bin/rbb && chmod +x _engine/bin/rbb
           gh api "repos/$RBB_REPO/tarball/$RBB_RELEASE" | tar -xz -C _engine/src --strip-components=1
+          # The convention-priority sweep, where the engine has it.
+          cp _engine/src/probes/tools/conv_priority_sweep.py _engine/bin/ 2>/dev/null || true
           mv _engine/src/cards _engine/cards && rm -rf _engine/src
 
       - name: Engine from source
@@ -79,6 +81,7 @@ jobs:
           cargo build --locked --release -p rbb-cli --manifest-path _engine/src/Cargo.toml
           mkdir -p _engine/bin
           cp _engine/src/target/release/rbb _engine/bin/rbb
+          cp _engine/src/probes/tools/conv_priority_sweep.py _engine/bin/ 2>/dev/null || true
           mv _engine/src/cards _engine/cards && rm -rf _engine/src
 
       # A problem is reported with its file and line, here and beside the
@@ -114,6 +117,33 @@ jobs:
           fi
           _engine/bin/rbb bid alerts --rules . 2>&1 | tee alerts.log || true
           echo "::notice::alerts.toml vs rule flags: $(sed -n 2p alerts.log | sed 's/^ *//')"
+
+      # A convention's follow-ups outrank the generic rules in its auctions
+      # (Rick, 2026-12-14). On pull requests that change a .bid file, the
+      # engine is asked about every convention module's positions on
+      # 21GF-DEFAULT and 21GF-GIB (rusty-bidding-bot
+      # probes/tools/conv_priority_sweep.py). It fails only on a new
+      # priority-tier offender (a generic rule above the convention's own
+      # follow-ups) that gives the convention's call another meaning or may
+      # hold the same hands; the accepted ones are in
+      # measurements/conv-priority-baseline.json (rewrite it with
+      # --write-baseline and say why in the PR). Descriptiveness offenders
+      # and leaks go to the job summary. Skipped with a message until the
+      # pinned engine has `bid rules --batch` and the script
+      # (rusty-bidding-bot#188).
+      - name: Convention follow-ups over generic rules
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '\.bid$|^measurements/conv-priority-baseline\.json$|^\.github/'; then
+            echo "no rule file, baseline or workflow changed"
+            exit 0
+          fi
+          if [ ! -f _engine/bin/conv_priority_sweep.py ] || ! _engine/bin/rbb bid rules --help 2>/dev/null | grep -q -- '--batch'; then
+            echo "::notice::rbb $(_engine/bin/rbb --version 2>/dev/null) has no 'bid rules --batch' or no sweep script; skipped until the engine pin moves"
+            exit 0
+          fi
+          python3 _engine/bin/conv_priority_sweep.py --rbb "$PWD/_engine/bin/rbb" --rules . \
+            --out _sweep --workers 4 --baseline measurements/conv-priority-baseline.json --check
 
       - name: Build the snapshot
         run: python3 scripts/build_snapshot.py --no-check --out _snapshot --engine "$(_engine/bin/rbb --version)"

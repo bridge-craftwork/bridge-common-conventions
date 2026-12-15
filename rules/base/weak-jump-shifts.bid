@@ -46,6 +46,7 @@ after 1x (P) 2y (P) when wjs_on, y is not x, two_level_jump(y, x), partner.jumpe
   # the opponents' room; ten cards to game.
   3y  "preemptive raise, four {y}, 11-15"       shows y=4, hcp=11..t_raise_invitational_hcp_min-1
       when  y is H | y is S
+      sets  limit=preempt
   4y  "to play, five or more {y}, 11-17"       shows y>=5, hcp=11..t_rebids_hcp_min-1
       when  y is H | y is S
   3y  "raise, 3+ {y}, {t_raise_invitational_hcp_min}-17, invitational"       shows y>=3, hcp=t_raise_invitational_hcp_min..t_rebids_hcp_min-1
