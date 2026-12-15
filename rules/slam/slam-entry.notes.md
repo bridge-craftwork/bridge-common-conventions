@@ -1004,6 +1004,25 @@ hand never asks for keycards.
 Open item: revisit at the we.game/slam balance step: may a limited hand
 at the top of its range ask?
 
+**The gates restrict our choice, never our reading (2026-12-15).** The
+v0.27.0 release check (rules 45) found partner's calls from the limited
+hand unread: the gates sat in the public part of each rule's `when` (and
+in control-bids.bid's context `when`), and a reader rules a rule out when
+a public part fails (LANGUAGE.md section 8). So with BBA (or a robot in
+the Brill seat) as the limited partner, his 4NT was "no rule" and we bid
+"back to the agreed suit" (7 positions on 21GF-GIB), and his control bid
+was "no rule" and we passed a game force (Drury, help-suit and two-way
+tries, splinters: most of the release check's "slam move became Pass").
+Each gate is now OR-ed with `gate_reader`, a condition on the caller's
+hand no hand meets and a reader cannot judge (the `read_only` device of
+rkcb-1430.bid): the chooser meets the gate or nothing, the reader keeps
+the rule. Re-asking every position where v0.27.0 changed our call from
+v0.26.0 (`--limit 20`): 27 of 39 on 21GF-DEFAULT (24 of 36 on 21GF-GIB)
+go back to v0.26.0's call, each one a partner's control bid or 4NT that
+v0.27.0 left unread. The 12 that keep v0.27.0's call are our own limited
+hand not starting (Jacoby_2N_4x_void, Gavin_Strong_Splinter, ...). Tests:
+the 7 keycard positions (rkcb-1430.test) and 1H-2H-3H-3S (control-bids.test).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point

@@ -108,6 +108,21 @@ define may_ask_keycards = may_start_slam | captain_started
 # try need not be a control bid), but not over the captain's sign-off in
 # game: after a splinter, 1H-3S-4H, responder passes (Rick 2026-12-14).
 define captain_signed_off = we.captain is partner, (partner.last = 4{trump} | partner.last = 5{trump})
+#
+# The gates restrict which calls the limited hand CHOOSES, never how its
+# partner READS them (2026-12-15, the v0.27.0 release check): a robot
+# partner may ask 4NT or control-bid as the limited hand, and we must still
+# answer the keycard ask and read the control bid. So a rule carries its
+# gate in its own `when`, OR-ed with `gate_reader`: a condition on the
+# caller's hand that no hand meets and that a reader cannot judge, so it
+# keeps the rule possible when the call is read (docs/LANGUAGE.md section
+# 8: a hand part is never publicly impossible), while the chooser, whose
+# hand is known, meets the gate or nothing. Never in a context `when`,
+# which must be public. Same device as rkcb-1430.bid's `read_only`.
+define gate_reader = bare(C), !bare(C)
+define chooser_may_start_slam = may_start_slam | gate_reader
+define chooser_may_ask_keycards = may_ask_keycards | gate_reader
+define chooser_not_signed_off = !captain_signed_off | gate_reader
 
 # ── Controls ──────────────────────────────────────────────────────────
 

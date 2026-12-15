@@ -304,3 +304,25 @@ N AKQJT98.A2.K3.32      | 2S P 4S P                        | P      | partner pl
 S A.KJ84.AKJ62.Q53      | 1H P 3S P 4H P                   | P      | opener's 4H is the captain's decision; the splinter bidder does not ask
 S A.KQ84.AKQ62.432      | 1H P 3S P 4C P                   | 4D     | the captain has started control bidding: show the diamond control
 N KQJ62.A3.KQ52.A4      | 1S P 4D P                        | 4NT    | opener, the captain, asks over the splinter
+
+# The gates restrict our choice, never our reading of partner (2026-12-15,
+# the v0.27.0 release check): a robot partner may ask 4NT as the limited
+# hand, and we answer keycards. Corpus positions where BBA's limited hand
+# asked; the answer is the one v0.26.0 gave (21GF-GIB plays 0314).
+card    21GF-GIB
+dealer  S
+N AJ.64.AJT542.A52      | 1D P 2D P 2H P 4D P 4H P 4S P 4NT P | 5C | partner limited himself, then asked: answer keycards (GIB_1N5422 b20)
+N KQ97.K4.Q86.KQT5      | 1D P 1S P 2S P 4S P 4NT P        | 5D     | opener's minimum raise limited him; his 4NT is still keycard (Minor_Suit_Opener_Resp_Structure b17)
+N AKQ4.Q9765.KJ3.7      | 1C P 1H P 2C P 2S P 3H P 4H P 4NT P | 5D | the limited hand's ask, answered (Misfit b9)
+N Q..AJT97.AJT9864      | 1C P 2C P 3C P 4C P 4NT P        | 5S     | the ask in clubs from the limited hand, answered (SCS16_1C_55_Resp b12)
+N AJ42.A74.5.QJ986      | 1C P 2C P 3C P 4C P 4NT P        | 5S     | the same, another hand (SCS16_1or2C b6)
+N Q2.KJ75.Q54.KQ42      | 1C P 1H P 2H P 4H P 4NT P        | 5D     | opener's minimum raise, then his ask: answer (Splinters_By_Opener b12)
+dealer  N
+S T96.Q653.AQ2.AT2      | 1D P 1H P 3H P 3NT P 4NT P       | 5S     | the ask over my 3NT, answered (Gavin_Transfers_after_2N_Rebid_Bal b11)
+# Our own limited hand still does not start (v0.27.0's intended change):
+# after our splinter the captain's game is his decision.
+card    21GF-DEFAULT
+dealer  S
+N QJ85.AKQ87.J432.      | 1H P 4C P 4H P                   | P      | my splinter limited me: 4H is the captain's sign-off (Jacoby_2N_4x_void b4)
+dealer  N
+S KJ72.7.A854.AKT3      | 1S P 4H P 4S P                   | P      | the same over 1S (Gavin_Strong_Splinter b12)
