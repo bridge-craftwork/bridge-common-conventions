@@ -737,9 +737,9 @@ Measurement (rbb v0.27.0 676ba05, compare of all scenarios, 500 boards each,
 bottom-review via `--rules-at`): 376 boards changed; calls agreeing with BBA
 +339 (81.5% both, rounded); errors_diff VERDICT -51.5 IMPs (-0.14 a changed
 board; halves +14.5 / -66.0, **disagree**: noise), distance from par -51. "No
-rule in a live auction" 6,286 before and after. Precision tripwire: 36 changed
-boards out of 6,885 per card (all at the 2/1 response or the next call, as
-intended). Adopted as standard practice on a neutral DD result (Rick to
+rule in a live auction" 6,286 before and after. Precision tripwire: 12 changed
+boards of 6,885 on each of 21GF-DEFAULT, 21GF-GIB and Brill (all at the 2/1
+response, as intended). Adopted as standard practice on a neutral DD result (Rick to
 confirm).
 
 ## Sources
