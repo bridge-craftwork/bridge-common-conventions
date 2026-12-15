@@ -997,6 +997,13 @@ boards) unchanged; tripwire 5 boards, -7 (halves -3 / -4: 2NT then
 4H-4NT by the 2NT opener, and a 2/1 minimum rebid's 4NT); S-LR, S-OST 0;
 S-RST 6 boards, 0.
 
+The tripwire's -7.0 (2NT opener over 4H -4; 2/1 opener after a minimum
+rebid -3) was accepted by Rick 2026-12-15 as rule-consistent: the limited
+hand never asks for keycards.
+
+Open item: revisit at the we.game/slam balance step: may a limited hand
+at the top of its range ask?
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
