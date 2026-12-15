@@ -439,6 +439,55 @@ on the changed boards 5 bid, 2 made -> 16 bid, 11 made (whole set
 try lost mostly as 1H-3H-3S (31 boards, -82): not diagnosed; a question
 for later.
 
+## Opener's slam move after the limit raise 1M-3M: survey (2026-12-14)
+
+**Ruling (Rick, 2026-12-14): keep today's rules (B0). The non-serious 3NT
+after a limit raise is dropped.** None of A1-A4 below is adopted.
+
+Rick's guidance, tested: after 1M-3M (responder about 10-12 support
+points, about eight losers) opener considers slam only with about 21+
+total points, or four losers or fewer with good controls, and drives with
+three losers or fewer; responder, the limited hand, never asks for
+keycards.
+
+Today opener's four-loser control bid already needs the count on
+responder's maximum (19 declarer points, about Rick's 21 total) and four
+losers or fewer, so it never fires well below the guideline (boundary
+hands, `rbb call`).
+
+**Measurement.** Pool S-LR: 40,000 Pavlicek deals chosen on shape only
+(North five of a major, South three of it), dealer North, IMPs, no HCP or
+East-West selection; the 2,000 where B0 (744d954) bids 1M-3M as a limit
+raise (2,115 reached it). One binary (rbb main and #186), arms by
+`--rules-at`, `errors_diff.py` (actor's contract errors, p default). The
+non-serious 3NT arms run with `--set bidding_conventions/serious_3nt=true`
+(B0 with it changes nothing).
+
+| arm | adds | changed | verdict (halves) | per changed board | per board of 2,000 | slams on changed boards, bid / made |
+|---|---|---|---|---|---|---|
+| A1 | opener moves on `strength(points, points, top) >= slam` (22+ points opposite the raise's likely top of 11) or 4 losers controlling every side suit; 3 losers drive; the limited hand never asks | 49 | -3.7 (-13.9 / +10.2) | -0.08 | -0.002 | 28 / 16 -> 6 / 3 |
+| A2 | A1 and a non-serious 3NT on `>= slam_invite` (20-21); responder cues with `maximum(suit_points)`, else 4M | 87 | -17.8 (-8.0 / -9.8) | -0.20 | -0.009 | 28 / 16 -> 19 / 9 |
+| A3 | A2 and responder cooperates over a control bid only with `maximum(suit_points)` | 90 | -19.7 (-17.0 / -2.8) | -0.22 | -0.010 | 31 / 18 -> 15 / 7 |
+| A4 | A3 and combined values before the all-covered keycard ask | 90 | -19.7 (same) | -0.22 | -0.010 | 31 / 18 -> 15 / 7 |
+
+B0 bids 88 slams on the 2,000 and makes 70 (80%): it is already
+selective. Findings:
+- `maximum(tp(x))` (rbb #183) is true for nearly every limit raise, so a
+  first A2 with it had responder cue over 3NT almost always: -69.
+  `maximum(suit_points)` cooperates at about 11-12.
+- A "limited hand" written as "partner opened and my support points span
+  four or less" also stopped unlimited responders (Stayman, relays):
+  -95 on the `--limit 50` tripwire. Captaincy is being built into the
+  engine as auction state instead (Rick, 2026-12-14).
+- Non-serious 3NT does not reach 1M-3M today: it is on the card field
+  `bidding_conventions/serious_3nt` (off on 21GF-DEFAULT) and needs
+  `we.forcing = game` with partner's last call three of the trump suit.
+  Dropped after a limit raise by the ruling above.
+
+The arms are kept on local branches only (`survey-c`, `survey-f`,
+`survey-e`, `survey-d` in the measuring worktree); runs in
+`bcc-worktrees/rst-runs/json5`.
+
 ## The one-level route: the four-level try with a major fit (2026-12-14)
 
 Weak jump shifts on the 2/1 card left the strong responder with no slam try between 3M (the invitation) and 4M after opener has limited his hand: his three-card answer to new minor forcing (1x-1M-1NT-2y-2M), his six-card rebid (1M-1y-2M), his jump rebid (1M-1y-3M). The one-level classification (slam-entry.notes.md) put 181 IMPs on major fits where responder bid game with no try. The three-level new suits are natural there (new minor forcing's 3H is six hearts, the clash #311 hit), so the try is a control bid at the four level (4C, 4D, and 4H under spades), setting the major, gated by the slam layer (`we.worth_try` or above) without the values to ask (`fit_slam_values`). Opener signs off with a `minimum` and cooperates otherwise; responder passes the sign-off. Unlike over the wide single raise (above: the layer's try lost there three times), opener's range here is narrow.
@@ -474,3 +523,5 @@ Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: 
 - **Opener's try after 1M-2M (2026-12-14):** Rick's ruling of that day
   (follow-up 2 to #288) and the targeted measurement above; standard
   practice, not yet cited.
+- **The 1M-3M survey (2026-12-14):** Rick's guidance and ruling of that
+  day; the S-LR measurement above.
