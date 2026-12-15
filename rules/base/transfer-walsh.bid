@@ -157,7 +157,7 @@ after 1C (P) 1x (P) 1N (P)
       priority -5
   2N  "invitational, {t_invitational_total_points_min}-12"                   shows points=t_invitational_total_points_min..t_force_longer_total_points_min-1   sets ask=nt_invite
   3N  "game, 13+"                             shows points>=13
-  4N  "quantitative, invites 6NT"
+  4N  "Quantitative 4NT: invites 6NT"
       shows balanced, points + partner.points.min >= 31, points + partner.points.min <= 32
       when  q4n
       sets  ask=quant
@@ -206,7 +206,7 @@ after 1C (P) 1D (P) 1S (P)
   1N  "6-10, no spade fit"                    shows points<=t_invitational_total_points_min-1, S<=3   sets ask=signoff
   2N  "invitational, {t_invitational_total_points_min}-12, no spade fit"     shows points=t_invitational_total_points_min..t_force_longer_total_points_min-1, S<=3   sets ask=nt_invite
   3N  "game, 13+, no spade fit"               shows points>=13, S<=3
-  4N  "quantitative, invites 6NT, no spade fit"
+  4N  "Quantitative 4NT: invites 6NT, no spade fit"
       shows balanced, S<=3, points + partner.points.min >= 31, points + partner.points.min <= 32
       when  q4n
       sets  ask=quant
