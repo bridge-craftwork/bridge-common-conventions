@@ -47,6 +47,9 @@ Ch. 18 p. 389, so no passed-hand rule of SMP's is kept). Opener's continuations 
   p. 12) have no rule and fall to the generic fallbacks; recorded gap, rare.
 - **Singleton honour** (4-4-4-1 at 3C, p. 134): ace, king or queen; a jack or smaller
   is "small" (3D, 3H, 3S, 3NT by pattern).
+- **Jacks** (E3, rule language 10): the engine's honour set holds the jacks, so `has(J,x)`
+  is read for a seat and its HCP is exact. The pack names language 10; the KK rules do not
+  read a jack yet (the jack scan comes with the relay answer function, E1).
 - **Controls** use the engine's `controls` (ace 2, king 1), which counts a singleton king;
   the book does not (p. 189). Differs only for a hand with a singleton king; to be switched to `relay.controls` (E2).
 - **Super-positive** (4 controls and 13+ HCP, or 5+ controls; pp. 165-167) is behind the
