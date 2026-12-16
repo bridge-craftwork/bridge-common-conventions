@@ -512,11 +512,11 @@ after 1M (P)
       priority -1
   # Precision (Standard Modern Precision, Neill p. 69; Rick 2026-12-16): the
   # 1M-4M is wide-ranging: a preempt, or game values with support when
-  # slam is remote, and opener has at most 15. Read by this one
+  # no slam interest, and opener has at most 15. Read by this one
   # rule, as the other rules above make the call (the preempt, the 13+ game raise, the
   # raises on hand points): the idiom of the 1NT readers earlier. Alerted
   # (alerts.toml). Opener passes (rebids.bid).
-  4M  "to play: a preempt or game values with a fit, no slam interest"
+  4M  "a preempt or game values with a fit, no slam interest"
       alert
       shows M>=5, hcp>=t_preemptive_raise_weak_hcp_min, hcp<=t_over_13_hcp_min+2 | M>=3, tp(M)>=t_band_13_support_points_min, hcp<=t_over_13_hcp_min+2
       sets  trump=M, limit=preempt
