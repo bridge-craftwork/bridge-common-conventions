@@ -74,22 +74,16 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked
 # ── The same development over their interference (Neill pp. 46-48: after a
 # game-forcing response to an overcall or a double the auction develops just
 # like uncontested, doubles are penalty). Opener's call after 1C (1H) 1S, 1C (X)
-# 1S, the responder's own second call: the same ladder, never in their suit
-# (that would be a cue bid), notrump only with their suit stopped. The
-# uncontested rules above stay as the model; these sit one rung lower so the
-# competitive rules (total tricks, penalty doubles) and every convention rule
-# outrank them (SMP queue item b, 2026-12-16).
+# 1S, 1C (2D) 2S: new suits of five and long suits again, never in their suit
+# (that would be a cue bid), one rung below the uncontested ladder so that
+# total tricks, the penalty double and every convention rule outrank them.
+# NOT written, because measured worse on random deals (bid-pbn, SMP card
+# against 21GF-GIB, double-dummy scores, base vs branch; SMP queue item b,
+# 2026-12-16): the three-card raise of a five-card major (-246 IMPs over 96
+# boards against the direct jump to 4M) and notrump with their suit stopped
+# (-256 over 215 boards against the direct 3NT): the generic game fallbacks
+# stay for those hands.
 when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !asked, !pass_forcing
-  cheapest(S) "raise, three or more spades, sets the suit"
-      shows S>=3
-      when  partner.S.min>=5, they.strain is not S
-      sets  trump=S
-      priority -21
-  cheapest(H) "raise, three or more hearts, sets the suit"
-      shows H>=3
-      when  partner.H.min>=5, they.strain is not H
-      sets  trump=H
-      priority -21
   cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
       when  partner.S.min<=4, !me.named(S), they.strain is not S
       priority -24
@@ -110,7 +104,3 @@ when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !aske
       priority -26
   cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), they.strain is not C
       priority -26
-  cheapest(N) "no suit to show, notrump, their suit stopped"
-      shows stop(they.strain)
-      priority -30
-
