@@ -379,8 +379,11 @@ def ctx_blocks_order(d):
     return sorted(d, key=lambda k: (len(k), [call_key(c) for c in k]))
 
 
-BAL_DIRECT = "(hcp=12..14 | (hcp>=15, controls<=3))"
-BAL_NINE = "(hcp=9..11 | (hcp>=15, controls>=4))"
+# The KK control count: ace 2, king 1, a king alone in its suit not counted
+# (p. 189); the engine's `relay.controls`, not its `controls`.
+CTL = "relay.controls"
+BAL_DIRECT = "(hcp=12..14 | (hcp>=15, %s<=3))" % CTL
+BAL_NINE = "(hcp=9..11 | (hcp>=15, %s>=4))" % CTL
 
 
 def teller_text(call, means, shows, extra, artificial=True, exact=False, call_is_3n=False, when=None):
@@ -401,11 +404,11 @@ def teller_text(call, means, shows, extra, artificial=True, exact=False, call_is
 def ladder(node_eol, call, eol_leaf):
     """Controls ladder for the super-positive: [(call, condition on controls)]."""
     if eol_leaf and node_eol in ("3S",):
-        return [("4C", "controls=4"), ("4D", "controls=5"), ("4H", "controls=6"), ("4S", "controls>=7")]
+        return [("4C", CTL + "=4"), ("4D", CTL + "=5"), ("4H", CTL + "=6"), ("4S", CTL + ">=7")]
     if eol_leaf and node_eol == "3N":
-        return [("4C", "controls=4"), ("4D", "controls=5"), ("4H", "controls=6"), ("4S", "controls>=7")]
+        return [("4C", CTL + "=4"), ("4D", CTL + "=5"), ("4H", CTL + "=6"), ("4S", CTL + ">=7")]
     # the 3NT call of a node whose end is 4C
-    return [("4D", "controls=4"), ("4H", "controls=5"), ("4S", "controls>=6")]
+    return [("4D", CTL + "=4"), ("4H", CTL + "=5"), ("4S", CTL + ">=6")]
 
 
 def eol_texts(e):
@@ -421,8 +424,8 @@ def eol_texts(e):
         shp = "%s, %s" % (BAL_NINE, shp)
     node_eol = e["node_eol"]
     is_eol_leaf = e["eol"] is not None
-    sp_bal = "hcp>=15, controls>=4"
-    sp_unbal = "sp, (controls>=5 | (controls=4, hcp>=13))"
+    sp_bal = "hcp>=15, %s>=4" % CTL
+    sp_unbal = "sp, (%s>=5 | (%s=4, hcp>=13))" % (CTL, CTL)
     spc = sp_bal if balanced else sp_unbal
     nospc = ("!(%s)" % sp_bal) if balanced else "!(%s)" % sp_unbal
     direct = e["extra"] == "bal_direct"
@@ -443,8 +446,8 @@ def eol_texts(e):
         out.append(rule("4C", base + ", the end of the line", shp, artificial=True))
         return out
     if is_eol_leaf and e["eol"] == "3S":
-        out.append(rule("3S", base + ", 0-2 controls", shp + ", controls<=2"))
-        out.append(rule("3N", base + ", 3 or more controls", shp + ", controls>=3, " + nospc, artificial=False))
+        out.append(rule("3S", base + ", 0-2 controls", shp + ", %s<=2" % CTL))
+        out.append(rule("3N", base + ", 3 or more controls", shp + ", %s>=3, " % CTL + nospc, artificial=False))
         lad = ladder("3S", call, True)
     elif is_eol_leaf and e["eol"] == "3N":
         out.append(rule("3N", base + ", not a super-positive", shp + ", " + nospc, artificial=False))
@@ -454,7 +457,7 @@ def eol_texts(e):
         lad = ladder("4C", call, False)
     for c, cc in ([] if direct else lad):
         out.append(rule(c, "%s, %s with %s controls" % (base, "super-positive" if not balanced else "15 or more HCP",
-                                                       cc.replace("controls=", "").replace("controls>=", "").replace(">=", "") + ("+" if ">=" in cc else "")),
+                                                       cc.replace(CTL + "=", "").replace(CTL + ">=", "").replace(">=", "") + ("+" if ">=" in cc else "")),
                         shp + ", " + spc + ", " + cc))
     return out
 
@@ -474,7 +477,8 @@ def make_hand(lens, rng, hcp=(9, 12), controls=(0, 13), tries=400000):
             if (single in "AKQ") != lens["_hon"]:
                 continue
         h = sum(POINTS.get(r, 0) for su in suits for r in su)
-        c = sum({"A": 2, "K": 1}.get(r, 0) for su in suits for r in su)
+        # KK controls: a king alone in its suit does not count (relay.controls)
+        c = sum({"A": 2, "K": 1}.get(r, 0) for su in suits if len(su) != 1 or su[0] != "K" for r in su)
         if hcp[0] <= h <= hcp[1] and controls[0] <= c <= controls[1]:
             return ".".join("".join(su) or "-" for su in suits), h, c
     raise RuntimeError("no hand for %s %s %s" % (lens, hcp, controls))

@@ -18,23 +18,23 @@ module kk-relay-eol "KK Relay: end of the line"
 
 after 1C:strong_club (P)
   3N  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, not a super-positive"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=3,D=4,C=2, hcp>=9
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=4,C=2, hcp>=9
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P)
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
-      shows S=7,H=3,D=2,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=3,D=2,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 7321, super-positive with 4 controls"  alert
-      shows S=7,H=3,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=3,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7321, super-positive with 5 controls"  alert
-      shows S=7,H=3,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=3,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=7,H=3,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=7,H=3,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 7330, the end of the line"  alert
@@ -44,18 +44,18 @@ after 1C:strong_club (P) 1H (P) 1S (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P)
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
-      shows S=3,H=7,D=2,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=7,D=2,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=7,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=7,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=7,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=7,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=7,D=2,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=7,D=2,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 7330, the end of the line"  alert
@@ -65,18 +65,18 @@ after 1C:strong_club (P) 1S (P) 1N (P)
 
 after 1C:strong_club (P) 1N (P) 2C (P)
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
-      shows S=3,H=2,D=1,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=2,D=1,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=2,D=1,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=2,D=1,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=2,D=1,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=2,D=1,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=2,D=1,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=2,D=1,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 7330, the end of the line"  alert
@@ -86,18 +86,18 @@ after 1C:strong_club (P) 1N (P) 2C (P)
 
 after 1C:strong_club (P) 2C (P) 2D (P)
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
-      shows S=3,H=2,D=7,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=2,D=7,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=2,D=7,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=2,D=7,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=2,D=7,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=2,D=7,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=2,D=7,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=2,D=7,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 7330, the end of the line"  alert
@@ -107,142 +107,142 @@ after 1C:strong_club (P) 2C (P) 2D (P)
 
 after 1C:strong_club (P) 2D (P) 2H (P)
   3N  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, not a super-positive"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=4,C=2, !(hcp>=15, controls>=4)
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
   4C  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, 15 or more HCP with 4 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, controls>=4, controls=4
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, 15 or more HCP with 5 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, controls>=4, controls=5
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, 15 or more HCP with 6 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, controls>=4, controls=6
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, 15 or more HCP with 7+ controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, controls>=4, controls>=7
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2S (P) 2N (P)
   3N  "KK Relay: four-card suits of one colour, doubleton club, not a super-positive"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=4,D=4,C=2, hcp>=9
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=4,D=4,C=2, hcp>=9
       priority 6
 
 after 1C:strong_club (P) 2N (P) 3C (P)
   3N  "KK Relay: four-card suits of one rank, doubleton club, not a super-positive"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=4,D=3,C=2, hcp>=9
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=4,D=3,C=2, hcp>=9
       priority 6
 
 after 1C:strong_club (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-3-3-3 with four diamonds, 0-2 controls"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=3,D=4,C=3, controls<=2
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=4,C=3, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-3-3-3 with four diamonds, 3 or more controls"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=3,D=4,C=3, controls>=3, hcp>=9
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=4,C=3, relay.controls>=3, hcp>=9
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=7,H=4,D=2,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=4,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=4,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=4,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=4,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=4,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=4,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=4,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=4,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=4,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=7,H=2,D=0,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=2,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=2,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=2,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=2,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=2,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=2,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=2,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=2,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=2,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=7,H=2,D=4,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=2,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=2,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=2,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=2,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=2,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=2,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=2,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=2,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=2,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=4,H=2,D=7,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=2,D=7,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=2,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=2,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=2,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=2,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=2,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=2,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=2,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=2,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
-      shows S=7,H=1,D=3,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=1,D=3,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 7321, super-positive with 4 controls"  alert
-      shows S=7,H=1,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=1,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7321, super-positive with 5 controls"  alert
-      shows S=7,H=1,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=1,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=7,H=1,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=7,H=1,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 7330, the end of the line"  alert
@@ -252,18 +252,18 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
-      shows S=7,H=3,D=1,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=3,D=1,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: middle shortness, 7321, super-positive with 4 controls"  alert
-      shows S=7,H=3,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=3,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: middle shortness, 7321, super-positive with 5 controls"  alert
-      shows S=7,H=3,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=3,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: middle shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=7,H=3,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=7,H=3,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: middle shortness, 7330, the end of the line"  alert
@@ -273,106 +273,106 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
-      shows S=6,H=3,D=2,C=2, controls<=2
+      shows S=6,H=3,D=2,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the two lowest side suits, 3 or more controls"  alert
-      shows S=6,H=3,D=2,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=6,H=3,D=2,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 4 controls"  alert
-      shows S=6,H=3,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=6,H=3,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 5 controls"  alert
-      shows S=6,H=3,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=6,H=3,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 6 controls"  alert
-      shows S=6,H=3,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=6,H=3,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 7+ controls"  alert
-      shows S=6,H=3,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=6,H=3,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=7,D=0,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=7,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=7,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=7,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=7,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=7,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=7,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=7,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=7,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=7,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=7,D=4,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=7,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=7,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=7,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=7,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=7,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=7,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=7,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=7,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=7,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=4,D=7,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=4,D=7,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=4,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=4,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=4,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=4,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=4,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=4,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=4,D=7,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=4,D=7,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
-      shows S=1,H=7,D=3,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=7,D=3,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 7321, super-positive with 4 controls"  alert
-      shows S=1,H=7,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=7,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7321, super-positive with 5 controls"  alert
-      shows S=1,H=7,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=7,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=1,H=7,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=1,H=7,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 7330, the end of the line"  alert
@@ -382,18 +382,18 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
-      shows S=3,H=7,D=1,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=7,D=1,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: middle shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=7,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=7,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: middle shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=7,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=7,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: middle shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=7,D=1,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=7,D=1,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: middle shortness, 7330, the end of the line"  alert
@@ -403,85 +403,85 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
-      shows S=3,H=6,D=2,C=2, controls<=2
+      shows S=3,H=6,D=2,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the two lowest side suits, 3 or more controls"  alert
-      shows S=3,H=6,D=2,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=6,D=2,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 4 controls"  alert
-      shows S=3,H=6,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=6,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 5 controls"  alert
-      shows S=3,H=6,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=6,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 6 controls"  alert
-      shows S=3,H=6,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=3,H=6,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 7+ controls"  alert
-      shows S=3,H=6,D=2,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=3,H=6,D=2,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=0,D=4,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=0,D=4,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=0,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=0,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=0,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=0,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=0,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=0,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=0,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=0,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 5440, not a super-positive"  alert
-      shows S=5,H=0,D=4,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=0,D=4,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 5440, super-positive with 4 controls"  alert
-      shows S=5,H=0,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=0,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 5440, super-positive with 5 controls"  alert
-      shows S=5,H=0,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=0,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5440, super-positive with 6 controls"  alert
-      shows S=5,H=0,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=5,H=0,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5440, super-positive with 7+ controls"  alert
-      shows S=5,H=0,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=5,H=0,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
-      shows S=1,H=3,D=2,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=3,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 7321, super-positive with 4 controls"  alert
-      shows S=1,H=3,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=3,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7321, super-positive with 5 controls"  alert
-      shows S=1,H=3,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=3,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=1,H=3,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=1,H=3,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 7330, the end of the line"  alert
@@ -491,18 +491,18 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
-      shows S=3,H=1,D=2,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=1,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: middle shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=1,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=1,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: middle shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=1,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=1,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: middle shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=1,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=1,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: middle shortness, 7330, the end of the line"  alert
@@ -512,64 +512,64 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
 
 after 1C:strong_club (P) 1N (P) 2C (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
-      shows S=3,H=2,D=2,C=6, controls<=2
+      shows S=3,H=2,D=2,C=6, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the two lowest side suits, 3 or more controls"  alert
-      shows S=3,H=2,D=2,C=6, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=2,D=2,C=6, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 4 controls"  alert
-      shows S=3,H=2,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=2,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 5 controls"  alert
-      shows S=3,H=2,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=2,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 6 controls"  alert
-      shows S=3,H=2,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=3,H=2,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 7+ controls"  alert
-      shows S=3,H=2,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=3,H=2,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=0,D=7,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=0,D=7,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=0,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=0,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=0,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=0,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=0,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=0,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=0,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=0,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
-      shows S=1,H=3,D=7,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=3,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 7321, super-positive with 4 controls"  alert
-      shows S=1,H=3,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=3,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7321, super-positive with 5 controls"  alert
-      shows S=1,H=3,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=3,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=1,H=3,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=1,H=3,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 7330, the end of the line"  alert
@@ -579,18 +579,18 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
-      shows S=3,H=1,D=7,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=1,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: middle shortness, 7321, super-positive with 4 controls"  alert
-      shows S=3,H=1,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=1,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: middle shortness, 7321, super-positive with 5 controls"  alert
-      shows S=3,H=1,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=1,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: middle shortness, 7321, super-positive with 6+ controls"  alert
-      shows S=3,H=1,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=3,H=1,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: middle shortness, 7330, the end of the line"  alert
@@ -600,161 +600,161 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
 
 after 1C:strong_club (P) 2C (P) 2D (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
-      shows S=3,H=2,D=6,C=2, controls<=2
+      shows S=3,H=2,D=6,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the two lowest side suits, 3 or more controls"  alert
-      shows S=3,H=2,D=6,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=3,H=2,D=6,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 4 controls"  alert
-      shows S=3,H=2,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=3,H=2,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 5 controls"  alert
-      shows S=3,H=2,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=3,H=2,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 6 controls"  alert
-      shows S=3,H=2,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=3,H=2,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the two lowest side suits, super-positive with 7+ controls"  alert
-      shows S=3,H=2,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=3,H=2,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P)
   3N  "KK Relay: four-card suits of one colour, doubleton club, not a super-positive"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=4,D=4,C=2, !(hcp>=15, controls>=4)
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
   4C  "KK Relay: four-card suits of one colour, doubleton club, 15 or more HCP with 4 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, controls>=4, controls=4
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: four-card suits of one colour, doubleton club, 15 or more HCP with 5 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, controls>=4, controls=5
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: four-card suits of one colour, doubleton club, 15 or more HCP with 6 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, controls>=4, controls=6
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: four-card suits of one colour, doubleton club, 15 or more HCP with 7+ controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, controls>=4, controls>=7
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, hcp>=15, relay.controls>=4, relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2D (P) 2H (P) 2N (P) 3C (P)
   3N  "KK Relay: four-card suits of one rank, doubleton club, not a super-positive"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=4,D=3,C=2, !(hcp>=15, controls>=4)
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
   4C  "KK Relay: four-card suits of one rank, doubleton club, 15 or more HCP with 4 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, controls>=4, controls=4
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, relay.controls>=4, relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: four-card suits of one rank, doubleton club, 15 or more HCP with 5 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, controls>=4, controls=5
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, relay.controls>=4, relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: four-card suits of one rank, doubleton club, 15 or more HCP with 6 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, controls>=4, controls=6
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, relay.controls>=4, relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: four-card suits of one rank, doubleton club, 15 or more HCP with 7+ controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, controls>=4, controls>=7
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, hcp>=15, relay.controls>=4, relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2D (P) 2H (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-3-3-3 with four diamonds, 0-2 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, controls<=2
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-3-3-3 with four diamonds, 3 or more controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, controls>=3, !(hcp>=15, controls>=4)
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, relay.controls>=3, !(hcp>=15, relay.controls>=4)
       priority 6
   4C  "KK Relay: 4-3-3-3 with four diamonds, 15 or more HCP with 4 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, controls>=4, controls=4
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, relay.controls>=4, relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: 4-3-3-3 with four diamonds, 15 or more HCP with 5 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, controls>=4, controls=5
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, relay.controls>=4, relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: 4-3-3-3 with four diamonds, 15 or more HCP with 6 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, controls>=4, controls=6
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, relay.controls>=4, relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: 4-3-3-3 with four diamonds, 15 or more HCP with 7+ controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, controls>=4, controls>=7
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, hcp>=15, relay.controls>=4, relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-3-3-3 with four spades, 0-2 controls"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=3,D=3,C=3, controls<=2
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=3,C=3, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-3-3-3 with four spades, 3 or more controls"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=3,D=3,C=3, controls>=3, hcp>=9
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=3,C=3, relay.controls>=3, hcp>=9
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
   3N  "KK Relay: low shortness, 5440, not a super-positive"  alert
-      shows S=5,H=4,D=4,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=4,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 5440, super-positive with 4 controls"  alert
-      shows S=5,H=4,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=4,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 5440, super-positive with 5 controls"  alert
-      shows S=5,H=4,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=4,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5440, super-positive with 6 controls"  alert
-      shows S=5,H=4,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=5,H=4,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5440, super-positive with 7+ controls"  alert
-      shows S=5,H=4,D=4,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=5,H=4,D=4,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=4,H=7,D=2,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=7,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=7,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=7,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=7,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=7,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=7,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=7,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=7,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=7,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=5,H=6,D=2,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=6,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=6,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=6,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=6,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=6,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=6,D=2,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=6,D=2,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -764,60 +764,60 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=7,H=4,D=0,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=4,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=4,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=4,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=4,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=4,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=4,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=4,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=4,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=4,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=4,H=2,D=0,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=2,D=0,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=2,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=2,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=2,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=2,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=2,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=2,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=2,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=2,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=5,H=2,D=0,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=2,D=0,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=2,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=2,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=2,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=2,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=2,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=2,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -827,39 +827,39 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=7,H=0,D=2,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=0,D=2,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=0,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=0,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=0,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=0,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=0,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=0,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=0,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=0,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=5,H=2,D=6,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=2,D=6,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=2,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=2,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=2,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=2,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=2,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=2,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -869,106 +869,106 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=7,H=0,D=4,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=7,H=0,D=4,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=7,H=0,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=7,H=0,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=7,H=0,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=7,H=0,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=7,H=0,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=7,H=0,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=7,H=0,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=7,H=0,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=4,H=0,D=7,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=0,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=0,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=0,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=0,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=0,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=0,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=0,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=0,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=0,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
-      shows S=6,H=2,D=3,C=2, controls<=2
+      shows S=6,H=2,D=3,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the highest and lowest side suits, 3 or more controls"  alert
-      shows S=6,H=2,D=3,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=6,H=2,D=3,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 4 controls"  alert
-      shows S=6,H=2,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=6,H=2,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 5 controls"  alert
-      shows S=6,H=2,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=6,H=2,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 6 controls"  alert
-      shows S=6,H=2,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=6,H=2,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 7+ controls"  alert
-      shows S=6,H=2,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=6,H=2,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
-      shows S=2,H=4,D=0,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=4,D=0,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: low shortness, 7420, super-positive with 4 controls"  alert
-      shows S=2,H=4,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=4,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: low shortness, 7420, super-positive with 5 controls"  alert
-      shows S=2,H=4,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=4,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: low shortness, 7420, super-positive with 6 controls"  alert
-      shows S=2,H=4,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=4,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: low shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=2,H=4,D=0,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=4,D=0,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=2,H=5,D=0,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=5,D=0,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=2,H=5,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=5,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=2,H=5,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=5,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=2,H=5,D=0,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=2,H=5,D=0,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -978,39 +978,39 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=7,D=2,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=7,D=2,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=7,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=7,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=7,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=7,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=7,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=7,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=7,D=2,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=7,D=2,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=2,H=5,D=6,C=0, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=5,D=6,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=2,H=5,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=5,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=2,H=5,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=5,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=2,H=5,D=6,C=0, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=2,H=5,D=6,C=0, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -1020,85 +1020,85 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=7,D=4,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=7,D=4,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=7,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=7,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=7,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=7,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=7,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=7,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=7,D=4,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=7,D=4,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=4,D=7,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=4,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=4,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=4,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=4,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=4,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=4,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=4,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=4,D=7,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=4,D=7,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
-      shows S=2,H=6,D=3,C=2, controls<=2
+      shows S=2,H=6,D=3,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the highest and lowest side suits, 3 or more controls"  alert
-      shows S=2,H=6,D=3,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=6,D=3,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 4 controls"  alert
-      shows S=2,H=6,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=6,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 5 controls"  alert
-      shows S=2,H=6,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=6,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 6 controls"  alert
-      shows S=2,H=6,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=6,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 7+ controls"  alert
-      shows S=2,H=6,D=3,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=6,D=3,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
-      shows S=2,H=0,D=5,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=0,D=5,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: low shortness, 5620, super-positive with 4 controls"  alert
-      shows S=2,H=0,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=0,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: low shortness, 5620, super-positive with 5 controls"  alert
-      shows S=2,H=0,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=0,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: low shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=2,H=0,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=2,H=0,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: low shortness, 6520, the end of the line"  alert
@@ -1108,248 +1108,248 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=2,D=4,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=2,D=4,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=2,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=2,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=2,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=2,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=2,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=2,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=2,D=4,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=2,D=4,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 5440, not a super-positive"  alert
-      shows S=0,H=5,D=4,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=5,D=4,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 5440, super-positive with 4 controls"  alert
-      shows S=0,H=5,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=5,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 5440, super-positive with 5 controls"  alert
-      shows S=0,H=5,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=5,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5440, super-positive with 6 controls"  alert
-      shows S=0,H=5,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=5,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5440, super-positive with 7+ controls"  alert
-      shows S=0,H=5,D=4,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=5,D=4,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 0-2 controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), controls<=2
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 3 or more controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 4 controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 5 controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 6 controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 7+ controls"  alert
-      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
-      shows S=2,H=3,D=2,C=6, controls<=2
+      shows S=2,H=3,D=2,C=6, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the highest and lowest side suits, 3 or more controls"  alert
-      shows S=2,H=3,D=2,C=6, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=3,D=2,C=6, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 4 controls"  alert
-      shows S=2,H=3,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=3,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 5 controls"  alert
-      shows S=2,H=3,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=3,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 6 controls"  alert
-      shows S=2,H=3,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=3,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 7+ controls"  alert
-      shows S=2,H=3,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=3,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=2,D=7,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=2,D=7,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=2,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=2,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=2,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=2,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=2,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=2,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=2,D=7,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=2,D=7,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
-      shows S=2,H=3,D=6,C=2, controls<=2
+      shows S=2,H=3,D=6,C=2, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: six with doubletons in the highest and lowest side suits, 3 or more controls"  alert
-      shows S=2,H=3,D=6,C=2, controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=2,H=3,D=6,C=2, relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 4 controls"  alert
-      shows S=2,H=3,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=2,H=3,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 5 controls"  alert
-      shows S=2,H=3,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=2,H=3,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 6 controls"  alert
-      shows S=2,H=3,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=2,H=3,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six with doubletons in the highest and lowest side suits, super-positive with 7+ controls"  alert
-      shows S=2,H=3,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=2,H=3,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-3-3-3 with four spades, 0-2 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, controls<=2
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-3-3-3 with four spades, 3 or more controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, controls>=3, !(hcp>=15, controls>=4)
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, relay.controls>=3, !(hcp>=15, relay.controls>=4)
       priority 6
   4C  "KK Relay: 4-3-3-3 with four spades, 15 or more HCP with 4 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, controls>=4, controls=4
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, relay.controls>=4, relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: 4-3-3-3 with four spades, 15 or more HCP with 5 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, controls>=4, controls=5
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, relay.controls>=4, relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: 4-3-3-3 with four spades, 15 or more HCP with 6 controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, controls>=4, controls=6
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, relay.controls>=4, relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: 4-3-3-3 with four spades, 15 or more HCP with 7+ controls"  alert
-      shows (hcp=9..11 | (hcp>=15, controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, controls>=4, controls>=7
+      shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, hcp>=15, relay.controls>=4, relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 5440, not a super-positive"  alert
-      shows S=5,H=4,D=0,C=4, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=4,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 5440, super-positive with 4 controls"  alert
-      shows S=5,H=4,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=4,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 5440, super-positive with 5 controls"  alert
-      shows S=5,H=4,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=4,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5440, super-positive with 6 controls"  alert
-      shows S=5,H=4,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=5,H=4,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5440, super-positive with 7+ controls"  alert
-      shows S=5,H=4,D=0,C=4, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=5,H=4,D=0,C=4, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
   3S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 0-2 controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), controls<=2
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), relay.controls<=2
       artificial
       priority 6
   3N  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 3 or more controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), controls>=3, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), relay.controls>=3, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 4 controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 5 controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 6 controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, super-positive with 7+ controls"  alert
-      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=4,H=7,D=0,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=7,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=7,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=7,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=7,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=7,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=7,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=7,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=7,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=7,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=5,H=6,D=0,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=6,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=6,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=6,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=6,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=6,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=6,D=0,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=6,D=0,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1359,60 +1359,60 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=6,H=5,D=1,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=6,H=5,D=1,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=6,H=5,D=1,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=6,H=5,D=1,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=6,H=5,D=1,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=6,H=5,D=1,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=6,H=5,D=1,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=6,H=5,D=1,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=6,H=5,D=1,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=6,H=5,D=1,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=4,H=0,D=2,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=4,H=0,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=4,H=0,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=4,H=0,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=4,H=0,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=4,H=0,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=4,H=0,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=4,H=0,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=4,H=0,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=4,H=0,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=5,H=0,D=2,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=0,D=2,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=0,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=0,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=0,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=0,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=0,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=0,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1422,39 +1422,39 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=6,H=1,D=1,C=5, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=6,H=1,D=1,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=6,H=1,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=6,H=1,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=6,H=1,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=6,H=1,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=6,H=1,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=6,H=1,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=6,H=1,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=6,H=1,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=5,H=0,D=6,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=5,H=0,D=6,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=5,H=0,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=5,H=0,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=5,H=0,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=5,H=0,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=5,H=0,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=5,H=0,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1464,60 +1464,60 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=6,H=1,D=5,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=6,H=1,D=5,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=6,H=1,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=6,H=1,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=6,H=1,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=6,H=1,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=6,H=1,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=6,H=1,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=6,H=1,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=6,H=1,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
-      shows S=0,H=4,D=2,C=7, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=4,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: high shortness, 7420, super-positive with 4 controls"  alert
-      shows S=0,H=4,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=4,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: high shortness, 7420, super-positive with 5 controls"  alert
-      shows S=0,H=4,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=4,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: high shortness, 7420, super-positive with 6 controls"  alert
-      shows S=0,H=4,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=0,H=4,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: high shortness, 7420, super-positive with 7+ controls"  alert
-      shows S=0,H=4,D=2,C=7, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=0,H=4,D=2,C=7, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=0,H=5,D=2,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=5,D=2,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=0,H=5,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=5,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=0,H=5,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=5,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=0,H=5,D=2,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=0,H=5,D=2,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1527,39 +1527,39 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=1,H=6,D=1,C=5, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=6,D=1,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=1,H=6,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=6,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=1,H=6,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=6,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=1,H=6,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=1,H=6,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=1,H=6,D=1,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=1,H=6,D=1,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=0,H=5,D=6,C=2, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=5,D=6,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=0,H=5,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=5,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=0,H=5,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=5,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=0,H=5,D=6,C=2, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=0,H=5,D=6,C=2, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1569,39 +1569,39 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=1,H=6,D=5,C=1, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=6,D=5,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=1,H=6,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=6,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=1,H=6,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=6,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=1,H=6,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=1,H=6,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=1,H=6,D=5,C=1, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=1,H=6,D=5,C=1, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
-      shows S=0,H=2,D=5,C=6, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=0,H=2,D=5,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4D  "KK Relay: high shortness, 5620, super-positive with 4 controls"  alert
-      shows S=0,H=2,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=0,H=2,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4H  "KK Relay: high shortness, 5620, super-positive with 5 controls"  alert
-      shows S=0,H=2,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=0,H=2,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4S  "KK Relay: high shortness, 5620, super-positive with 6+ controls"  alert
-      shows S=0,H=2,D=5,C=6, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=6
+      shows S=0,H=2,D=5,C=6, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=6
       artificial
       priority 6
   4C  "KK Relay: high shortness, 6520, the end of the line"  alert
@@ -1611,22 +1611,22 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
-      shows S=1,H=1,D=6,C=5, !(sp, (controls>=5 | (controls=4, hcp>=13)))
+      shows S=1,H=1,D=6,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
   4C  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 4 controls"  alert
-      shows S=1,H=1,D=6,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=4
+      shows S=1,H=1,D=6,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=4
       artificial
       priority 6
   4D  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 5 controls"  alert
-      shows S=1,H=1,D=6,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=5
+      shows S=1,H=1,D=6,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=5
       artificial
       priority 6
   4H  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 6 controls"  alert
-      shows S=1,H=1,D=6,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls=6
+      shows S=1,H=1,D=6,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls=6
       artificial
       priority 6
   4S  "KK Relay: six and five, the higher-ranking suit the six, super-positive with 7+ controls"  alert
-      shows S=1,H=1,D=6,C=5, sp, (controls>=5 | (controls=4, hcp>=13)), controls>=7
+      shows S=1,H=1,D=6,C=5, sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)), relay.controls>=7
       artificial
       priority 6
 

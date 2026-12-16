@@ -16,27 +16,27 @@ module kk-relay-shape "KK Relay: shape phase"
 
 after 1C:strong_club (P)
   2S  "KK Relay: 4-4-3-2 with two four-card suits of one colour, or 4-3-3-3 with a four-card major"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3) | (S=4,H=3,D=2,C=4) | (S=4,H=2,D=3,C=4) | (S=2,H=4,D=4,C=3) | (S=3,H=4,D=4,C=2)
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3) | (S=4,H=3,D=2,C=4) | (S=4,H=2,D=3,C=4) | (S=2,H=4,D=4,C=3) | (S=3,H=4,D=4,C=2)
       artificial
       priority 6
   2N  "KK Relay: 4-4-3-2 with two four-card suits of one rank"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), (S=4,H=4,D=2,C=3) | (S=3,H=2,D=4,C=4) | (S=2,H=3,D=4,C=4) | (S=4,H=4,D=3,C=2)
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=4,H=4,D=2,C=3) | (S=3,H=2,D=4,C=4) | (S=2,H=3,D=4,C=4) | (S=4,H=4,D=3,C=2)
       artificial
       priority 6
   3C  "KK Relay: 4-3-3-3 with a four-card minor"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), (S=3,H=3,D=3,C=4) | (S=3,H=3,D=4,C=3)
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=3,H=3,D=3,C=4) | (S=3,H=3,D=4,C=3)
       artificial
       priority 6
   3D  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton diamond"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=4,D=2,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=4,D=2,C=4
       artificial
       priority 6
   3H  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton heart"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=2,D=4,C=3
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=2,D=4,C=3
       artificial
       priority 6
   3S  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton spade"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=2,H=4,D=3,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=2,H=4,D=3,C=4
       artificial
       priority 6
 
@@ -252,39 +252,39 @@ after 1C:strong_club (P) 2D (P) 2H (P)
 
 after 1C:strong_club (P) 2S (P) 2N (P)
   3C  "KK Relay: 4-3-3-3 with a four-card major"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3)
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3)
       artificial
       priority 6
   3D  "KK Relay: four-card suits of one colour, doubleton diamond"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=3,D=2,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=2,C=4
       artificial
       priority 6
   3H  "KK Relay: four-card suits of one colour, doubleton heart"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=2,D=3,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=2,D=3,C=4
       artificial
       priority 6
   3S  "KK Relay: four-card suits of one colour, doubleton spade"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=2,H=4,D=4,C=3
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=2,H=4,D=4,C=3
       artificial
       priority 6
 
 after 1C:strong_club (P) 2N (P) 3C (P)
   3D  "KK Relay: four-card suits of one rank, doubleton diamond"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=4,H=4,D=2,C=3
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=4,D=2,C=3
       artificial
       priority 6
   3H  "KK Relay: four-card suits of one rank, doubleton heart"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=2,D=4,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=2,D=4,C=4
       artificial
       priority 6
   3S  "KK Relay: four-card suits of one rank, doubleton spade"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=2,H=3,D=4,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=2,H=3,D=4,C=4
       artificial
       priority 6
 
 after 1C:strong_club (P) 3C (P) 3D (P)
   3H  "KK Relay: 4-3-3-3 with four clubs"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=3,D=3,C=4
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=3,C=4
       artificial
       priority 6
 
@@ -870,7 +870,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 3C (P) 3D (P)
 
 after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) 3D (P)
   3H  "KK Relay: 4-3-3-3 with four hearts"  alert
-      shows (hcp=12..14 | (hcp>=15, controls<=3)), S=3,H=4,D=3,C=3
+      shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=4,D=3,C=3
       artificial
       priority 6
 
