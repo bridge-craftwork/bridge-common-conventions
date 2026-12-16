@@ -145,15 +145,15 @@ after 1D (1H) 1S (P)
   2D  "six or more diamonds"
       shows D>=6, S<=2
       priority 3
-  2H  "cue bid: a maximum raise with three spades, or balanced 11-13 with four spades"  alert
+  2H  "cue bid, a maximum raise with three spades, or balanced 11-13 with four spades"  alert
       shows S>=3, (S=3, !balanced, hcp>=13) | (S>=4, balanced, hcp=11..13)
       artificial
       priority 3
-  2S  "raise: a minimum with three spades, or an unbalanced four"
+  2S  "raise, a minimum with three spades, or an unbalanced four"
       shows (S=3, hcp<=12) | (S>=4, !balanced, hcp<=12)
       sets  trump=S
       priority 3
-  3S  "raise: four spades, maximum, unbalanced"
+  3S  "raise, four spades, maximum, unbalanced"
       shows S>=4, !balanced, hcp>=13
       sets  trump=S
       priority 3
