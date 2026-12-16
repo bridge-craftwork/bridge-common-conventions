@@ -163,6 +163,25 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 4 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+
+## The answers carry the three-suiter's shape (Rick, 2026-12-15)
+
+The KK reveal inventory found that after 2D the engine knew only 11-15 HCP,
+and after 2NT-3H (short hearts) the other three suits read 2-8, not 4-5: the
+shape is a disjunction (`three_suiter`) and the engine keeps a disjunction
+only as far as it can write per-suit ranges. Approved by Rick, 2026-12-15:
+
+- The opening now also says S<=4, H<=4, D<=5, C<=5 (a five-card major opens
+  1M; the five of a 5-4-4-0 is a minor). After 2D: spades and hearts 0-4,
+  diamonds and clubs 0-5.
+- Each answer names the short suit x as 0-1 and the other three suits 4-5
+  (4-4-4-1 or 5-4-4-0). After 2NT-3H: spades 4-5, hearts 0-1, diamonds 4-5,
+  clubs 4-5; before, 2-8 each. The answers are shared by the Rowberg
+  treatment, so the reading is the same with it on and off (checked both
+  ways with `explain-auction`).
+- No shape is lost: a void still shows as 0 of x, and the five-card minor is
+  inside 4-5.
+
 ## Sources
 
 - ACBL Unit 390 (Simon), "Mini-Roman",
@@ -179,3 +198,4 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
   confirmed the HCP bands (invite 11-12, 4D relay 13-15, 4C relay 16-17,
   keycard ask 18+) and that "rebidding the short suit shows slam interest"
   is deliberately not built.
+- Rick, 2026-12-15 (approved): the answers' per-suit ranges (above); gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).
