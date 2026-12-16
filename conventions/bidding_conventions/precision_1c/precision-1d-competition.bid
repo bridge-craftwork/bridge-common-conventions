@@ -123,3 +123,37 @@ after 1D (1M)
   3D  "Six or more diamonds, less than invitational"
       shows D>=6, hcp=5..9
       priority 4
+
+# ── Opener's second call after 1D (1H) 1S (Neill p. 141) and after 1D (P) 1H
+# (1S) (p. 142). The responder's 1S promises five spades, so three spades raise;
+# the book's calls:
+#   1NT  11-13, denies three spades, no promise of a stopper in their suit
+#   2C   both minors, five and four or better (a hand too strong for 1NT)
+#   2D   six or more diamonds
+#   2H   the cue bid: a maximum with three spades, or balanced 11-13 with four
+#   2S   a minimum raise with three spades, 3S a maximum unbalanced four-card raise
+# Written here: 1NT, 2C and 2D over 1D (1H) 1S, and over 1D (P) 1H (1S) 1NT
+# (a spade stopper, at most two hearts) and 2C. The raises, the 2H cue bid and
+# the 2D over 1D (P) 1H (1S) are NOT written: measured on random deals (bid-pbn,
+# SMP card against 21GF-GIB, double-dummy scores) the cue bid, a limited 3S that
+# responder then passes, and a 2D that responder passes lost 1-3 IMPs a board
+# against the generic rules, and the support double (three hearts) must keep
+# priority over the minors over 1D (P) 1H (1S) (SMP queue item b).
+after 1D (1H) 1S (P)
+  1N  "11-13 HCP, balanced, at most two spades"
+      shows balanced, hcp=11..13, S<=2
+      priority 3
+  2C  "both minors, five and four or better"  alert
+      shows C>=4, D>=4, C+D>=9, S<=2, !balanced
+      priority 3
+  2D  "six or more diamonds"
+      shows D>=6, S<=2
+      priority 3
+
+after 1D (P) 1H (1S)
+  1N  "11-13 HCP, balanced, a spade stopper, at most two hearts"
+      shows balanced, hcp=11..13, H<=2, stop(S)
+      priority 3
+  2C  "both minors, five and four or better"  alert
+      shows C>=4, D>=4, C+D>=9, H<=2, !balanced
+      priority 3
