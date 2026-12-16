@@ -2231,6 +2231,35 @@ showed the same drop in new-minor-forcing.bid's continuation cuts
 minimum 1NT at the nominal 12 too (`strength(points, hcp,
 t_nt_rebid_floor)`), as responder-rebids' do.
 
+
+## Opener's repeats and pattern completion over 2NT (Rick, 2026-12-15)
+
+The reveal inventory listed five calls with no rule, so the engine read them
+as nothing. Rick approved natural rules, lowest priority (-8), 2026-12-15:
+
+- 1H-1S-2C-2NT-3C, 1D-1S-2H-2NT-3H: the second suit again, five or more of
+  each suit (5-5, or 6-5 with the first suit longer). Engine reading after
+  1H-1S-2C-2NT-3C: hearts 5, clubs 5 (before the rule: no rule, then 5-7 and
+  5-6); after 1D-1S-2H-2NT-3H: hearts 5, diamonds 7, HCP 15. The engine
+  also drops the hands a higher rule would have bid otherwise (a sixth heart
+  rebids 3H as the six-card rule, a sixth diamond 3D, 16+ bids 3NT), which
+  is why a rule at -8 reads narrower than it says. A caution for the
+  priority, not a defect of the rule.
+- 1H-1NT-2S-2NT-3S (the reverse, the minimum 2NT): spades again, 5+ spades,
+  hearts 6+ (a reverse has the first suit longer).
+- 1D-1S-3C-3D-4C: the jump-shift suit again at four, five or more of each.
+- 1S-2C-2H-2NT-3D (after a 2/1, responder's game-forcing 2NT): the other
+  three-card suit, with a singleton or void in responder's suit: the 5-4-3-1
+  completed (the cheapest suit that is not responder's, opener's or his new
+  suit, three or more, responder's suit at most one).
+
+These are standard practice, not yet cited; they sit below every rule that
+claims the same calls, so no call that had a rule changes. Four of the five
+are reading-only in effect: a pass, 3NT or the six-card rules outrank them
+for every hand (`bid test` showed 3NT, 3NT and Pass chosen for the natural
+hands), so only the reverse 3S (1H-1NT-2S-2NT) is ever chosen; the others
+make partner's reading of the call carry the two suits, which is the point.
+
 ## Sources
 
 - **Fast arrival** (1♠-2♥-3♥/4♥, 2026-12-14): Grant and Rodwell, "Two
@@ -2353,6 +2382,7 @@ t_nt_rebid_floor)`), as responder-rebids' do.
 - The Law's compete read as opener's game (2026-12-06): the readings check (rusty-bidding-bot docs/reviews/2026-12-06-readings-competitive.md) and total-tricks.notes.md.
 - Rebids deny four of responder's suit (2026-12-07): standard practice (opener raises with four), not yet cited; GIB tree `gib_tree.py show 1D-P-1S-P` for the agreement; 100k random deals and the BEN match (section above).
 - Walsh style 1NT (2026-12-07): Larry Cohen, "Walsh Style" (larryco.com) and Robert S. Todd, "Thinking and Responding: Walsh and Extended Walsh" (advinbridge.com), cited in conventions/bidding_conventions/walsh; whether the 1NT rebid bypasses a four-card spade suit is a partnership agreement, so a card setting. Evidence that the robots do not play it: BBA grid `walsh1n-1C-1H-Basic-Bridge` (bcc-worktrees/q3-runs/grid, 2026-12-07), GIB tree `gib_tree.py show 1C-P-1H-P`, Brill `/explain` cache.
+- Rick, 2026-12-15 (approved): opener's second-suit repeats and pattern completion over 2NT (standard practice, not yet cited); gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).
 
 ## 1x P 1M P 4M shows 18+ support points (Rick 2026-12-11, revised 2026-12-12)
 

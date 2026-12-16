@@ -80,7 +80,14 @@ when asked fsf(x, y, z, w)
       priority 4
   cheapest(N)  "A stopper in {w}"                shows stop(w), y<=2
       priority 3
+  # A major rebid reads six or more in any context (Rick, 2026-10-16); a
+  # five-card major here is the least lie and is read as six. A minor
+  # stays five.
+  cheapest(x)  "Six or more {x}"                  shows x>=6, y<=2, !stop(w)
+      when  x is H | x is S
+      priority 2
   cheapest(x)  "Five or more {x}"                 shows x>=5, y<=2, !stop(w)
+      when  x is C | x is D
       priority 2
   cheapest(z)  "Five or more {z} as well"         shows z>=5, y<=2, !stop(w)
       priority 1

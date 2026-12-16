@@ -152,6 +152,17 @@ over all sets, 5C -> 3NT -76: S-NMFX -68 on 9 boards, natural 5-5 hands
 passing 3NT with a slam on); opener's 2D after NMF (2NT -> 2D) +23 on 121
 boards.
 
+
+## The major answer reads six (Rick, 2026-10-16, applied 2026-12-15)
+
+Opener's "Five or more {x}" answer to the fourth suit (1H-1S-2C-2D-2H) read
+hearts 5-7, against Rick's 2026-10-16 ruling that a major rebid reads six or
+more in any context, the five-card one being the least lie. It is now "Six
+or more" for a major (hearts 6-7 after 1H-1S-2C-2D-2H); a five-card major
+still bids it, as the lowest rule, and is read as six. A minor stays "five or
+more". The same ruling and a reading follow the 2/1 rebids (rebids.notes.md).
+Gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).
+
 ## Sources
 
 - **Call grid, 2026-11-28** (rusty-bidding-bot `docs/reviews/2026-11-27-call-grid.md` and `tables.md`, branch `undefined-calls`): the "basic" holes, calls GIB's tree (BBO `gibrest`, archived) and a named Brill rule set (`/explain`) both define where we had no rule. Rick, 2026-11-28: fill the grid, uncontested families first; one-point range differences stay (BIDDING-MODEL 3.10). Meanings: standard practice, cross-checked with GIB and Brill; Brill-only conventions left for the Brill-card pass.
@@ -163,3 +174,4 @@ boards.
 - P2, P3 (2026-12-13): responder-rebids.notes.md, "3NT needs a fourth-suit stopper".
 - **After the relay (2026-12-13):** `docs/strong-one-level-path.md`, `rules/slam/relay-continuations.notes.md` (Cohen, "1-level Wrap-up (Part 1)"; ACBL, "Fourth-suit Forcing"; Bridge World Standard; principle of fast arrival).
 - **Continuations (2026-12-14):** Rick's ruling relayed by the controller (fast arrival the default: 4M minimum, 3M stronger, 3m sets a minor for slam); ACBL, "Fourth-suit Forcing", https://www.acbl.org/learn_page/fourth-suit-forcing/ (the one-level 1S natural, the jump to 2S game values without four spades); Larry Cohen, "Fourth Suit Forcing", https://www.larryco.com/bridge-articles/fourth-suit-forcing (2S as the fourth suit after 1C-1D-1H, a partnership option); principle of fast arrival.
+- Rick, 2026-10-16 (a major rebid reads six; the five-card least lie is read as six), applied to the fourth-suit answer 2026-12-15; gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).

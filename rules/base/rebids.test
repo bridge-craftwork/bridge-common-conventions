@@ -717,3 +717,11 @@ W J98.KQJ6.J7.KJ98          | 1C 1D 1S P | 2S | three spades, four clubs: raise,
 card    Brill
 dealer  W
 N J85.K43.AT953.K3          | P 1D P 1S P | 1N | 11 HCP balanced: the minimum 1NT rebid
+
+# ── Opener's repeats and pattern completion over 2NT (reveal inventory
+# 2026-12-15; natural, lowest priority; standard practice, not yet cited).
+card    21GF-DEFAULT
+dealer  N
+N AKQ54.AKJ976.3.2      | 1H P 1N P 2S P 2N P      | 3S | reverse, 6-5: spades again
+# (1H-1S-2C-2NT-3C, 1D-1S-2H-2NT-3H, 1D-1S-3C-3D-4C and 1S-2C-2H-2NT-3D have rules for partner's reading only:
+# a pass, 3NT or another rule outranks them for every hand; they are checked with explain-auction.)

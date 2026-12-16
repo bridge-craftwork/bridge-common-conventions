@@ -347,6 +347,17 @@ game level"); `bidding_conventions/control_bids` is unset, so `control-bids.bid`
 for him everywhere else. Ticking "Control (cue) bids" in the editor
 turns it on.
 
+
+## 3S reads six or seven trumps, side suits two or three (Rick, 2026-12-15)
+
+The 3S rebid ("six or more trumps, no singleton or void") left the three
+side suits at 0-6 each in the engine's reading. Six or seven trumps and no
+shortness is 6-3-2-2 or 7-2-2-2, so each side suit is two or three. The rule
+is now written once for each major (the side suits differ), with M=6..7 and
+the side suits 2-3. Before: trumps 6-8, side suits 0-6; after: trumps 6-7,
+side suits 2-3 (`explain-auction`, 1S-2NT-3S and 1H-2NT-3S). Approved by
+Rick, 2026-12-15; gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).
+
 ## Sources
 
 - **Rick's ruling, 2026-11-10:** a new suit past game over "you ask" is a first-round control; responder with the skipped suit covered goes on to keycard (section above).
@@ -367,3 +378,4 @@ turns it on.
   floor are ours.
 - Rick, 2026-11-07, later (quoted in "Ask over 3♣ only with 15+"): the
   15+ HCP ask over 3♣, game otherwise, opener's pass without 19+.
+- Rick, 2026-12-15 (approved): the 3S side-suit ranges (above); gap found by the KK reveal inventory (rusty-bidding-bot docs/slam-reveal-inventory.md, 2026-12-15, sections 2d and 2e).
