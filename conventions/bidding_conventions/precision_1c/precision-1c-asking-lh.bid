@@ -23,6 +23,7 @@ module precision-1c-asking-lh "Precision 1♣: asking bids (Lambie-Hanson)"
   kind   convention
   convention  bidding_conventions/precision_1c
   needs  precision-1c-responses
+  param  kk = bidding_conventions/kk_relay default false
   param  ab = bidding_conventions/precision_1c:asking_bids default none
 
 # Opener has slam interest facing a 12+ positive in t: worth bidding, asking
@@ -36,7 +37,7 @@ define above_game = (trump is H | trump is S, partner.last > 4{trump}) | (trump 
 
 # ── TAB triggers: opener raises responder's natural suit ────────────────
 
-after 1C:strong_club (P) 1S (P)
+after 1C:strong_club (P) 1S (P) when !kk
   2S  "TAB, asks for the ♠ honours"  alert  artificial
       shows S>=3
       when  ab is tab_cab, ask_interest(S)
@@ -47,7 +48,7 @@ after 1C:strong_club (P) 1S (P)
       sets  trump=S
       priority 5
 
-after 1C:strong_club (P) 2H (P)
+after 1C:strong_club (P) 2H (P) when !kk
   3H  "TAB, asks for the ♥ honours"  alert  artificial
       shows H>=3
       when  ab is tab_cab, ask_interest(H)
@@ -58,7 +59,7 @@ after 1C:strong_club (P) 2H (P)
       sets  trump=H
       priority 5
 
-after 1C:strong_club (P) 2C (P)
+after 1C:strong_club (P) 2C (P) when !kk
   3C  "TAB, asks for the ♣ honours"  alert  artificial
       shows C>=4
       when  ab is tab_cab, ask_interest(C)
@@ -69,7 +70,7 @@ after 1C:strong_club (P) 2C (P)
       
       priority 5
 
-after 1C:strong_club (P) 2D (P)
+after 1C:strong_club (P) 2D (P) when !kk
   3D  "TAB, asks for the ♦ honours"  alert  artificial
       shows D>=4
       when  ab is tab_cab, ask_interest(D)
@@ -84,7 +85,7 @@ after 1C:strong_club (P) 2D (P)
 # A natural suit of five or more that also asks (answer: support or not, up
 # to three or four-plus controls: ace 2, king 1).
 
-after 1C:strong_club (P) 1S (P)
+after 1C:strong_club (P) 1S (P) when !kk
   cheapest(H)  "SAB, five or more ♥, asks for support and controls"  alert
       shows prim_h, !balanced
       when  ab is tab_cab, S<=2
@@ -101,7 +102,7 @@ after 1C:strong_club (P) 1S (P)
       sets  forcing=game, ask=sab(C)
       priority 5
 
-after 1C:strong_club (P) 2H (P)
+after 1C:strong_club (P) 2H (P) when !kk
   cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
       shows prim_s, !balanced
       when  ab is tab_cab, H<=2
@@ -118,7 +119,7 @@ after 1C:strong_club (P) 2H (P)
       sets  forcing=game, ask=sab(C)
       priority 5
 
-after 1C:strong_club (P) 2C (P)
+after 1C:strong_club (P) 2C (P) when !kk
   cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
       shows prim_s, !balanced
       when  ab is tab_cab, C<=3
@@ -135,7 +136,7 @@ after 1C:strong_club (P) 2C (P)
       sets  forcing=game, ask=sab(D)
       priority 5
 
-after 1C:strong_club (P) 2D (P)
+after 1C:strong_club (P) 2D (P) when !kk
   cheapest(S)  "SAB, five or more ♠, asks for support and controls"  alert
       shows prim_s, !balanced
       when  ab is tab_cab, D<=3
@@ -162,7 +163,7 @@ when ab is tab_cab, asked sab(x), rho.last = P
       sets  trump=x
 
 # ── CAB over notrump: 1NT-2NT asks for controls ─────────────────────────
-after 1C:strong_club (P) 1N (P)
+after 1C:strong_club (P) 1N (P) when !kk
   2N  "CAB, asks for controls"  alert  artificial
       when  ab is tab_cab, strength>=slam_invite
       sets  forcing=game, ask=cab_nt
@@ -340,7 +341,7 @@ when ab is tab_cab, answered scab(x), rho.last = P, we.trump is C, !above_game
 # bids a four-card suit of his own as the trump suit, which asks about it: the
 # suit is known to hold four, so the answer counts the honours alone (TAB4).
 # The beta module's ETA is the same ask with Dubois's step order.
-after 1C:strong_club (P) 2S (P)
+after 1C:strong_club (P) 2S (P) when !kk
   2N  "Asks for the singleton"  alert  artificial
       when  ab is tab_cab | ab is beta
       sets  forcing=game, ask=singleton
@@ -352,7 +353,7 @@ when ab is tab_cab | ab is beta, asked singleton, rho.last = P
   step(4)  "Singleton spade"    alert  artificial  shows S=1
 
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) when !kk
   cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is tab_cab, ask_interest(S)
@@ -387,7 +388,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
       prefer D
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3D (P) when !kk
   cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is tab_cab, ask_interest(S)
@@ -422,7 +423,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
       prefer C
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3H (P) when !kk
   cheapest(S)  "TAB4, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is tab_cab, ask_interest(S)
@@ -457,7 +458,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
       prefer C
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3S (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3S (P) when !kk
   cheapest(H)  "TAB4, ♥ is trump, asks for the honours"  alert  artificial
       shows H>=4
       when  ab is tab_cab, ask_interest(H)

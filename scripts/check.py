@@ -388,6 +388,12 @@ def main():
           f"{len(pack.functions)} functions, {len(modules)} rule modules.")
     for p in pack.problems:
         print("  " + p)
+    gen = root / "scripts" / "gen_kk_relay.py"
+    if gen.exists():  # the generated KK Relay rules must match their coding table
+        import subprocess
+        r = subprocess.run([sys.executable, str(gen), "--check"], capture_output=True, text=True)
+        if r.returncode:
+            pack.problems.append("kk_relay: generated files are stale; run scripts/gen_kk_relay.py")
     print("Sound." if not pack.problems else f"{len(pack.problems)} problems.")
     sys.exit(1 if pack.problems else 0)
 
