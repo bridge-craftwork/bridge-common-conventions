@@ -1471,6 +1471,31 @@ reading three or more (`P 2H P: 3H -> 2NT`, `4H -> 3NT`, +). Whole
 scenario set, `--limit 50`: 32 of 17,205 boards changed, +13.3 (+0.41
 per changed board, halves differ).
 
+## Five-five in the minors: keep the club fit, show the second minor (2026-12-15)
+
+Follow-up to the five-five 2D response (responses.notes.md, #331). The
+22 losing boards of that change (f1-losers, IMPs lost against BBA) had two
+shapes after 1M-2D with five-five minors:
+
+- **Opener's 3C** (four or more clubs, nine boards of the 22: 2N_and_MSS,
+  3N_Rebid_by_Opener, BART): responder signed off in 3NT with the nine-card
+  club fit in hand. Now `4C` ("agrees clubs, 5+ clubs, forcing", `we.gf`,
+  `x is D`, `z is C`, priority 1, sets `trump=C`): opener cue bids or settles
+  in 5C, and slam-entry's keycard follow-ups apply with clubs agreed. Hands
+  with three-card spade support still bid the spade raise (priority 1, listed
+  first); four clubs only still bids 3NT.
+- **Opener's 2M** (eight boards: 1S-2D-2S and 1H-2D-2H): responder bid 3NT or
+  the major support. Now `3C` ("second suit, 5+ clubs after five-five in the
+  minors, game forcing", `C>=5, D>=5, y<=2`, priority 1, forcing): BBA's call
+  on eight of the boards. Three or more cards in opener's major keep the
+  support rules.
+
+Not done (Rick, 2026-12-15): the diamond slam judgment, which waits for the
+slam-odds benchmark. Opener's reading of the new 3C (opener bid 3NT over it
+in the probes with four clubs) is the next piece; it is not part of this change.
+
+Standard practice, not yet cited; the BBA boards above are the evidence.
+
 ## Sources
 
 - **Fast arrival** (2026-12-14): Grant and Rodwell, "Two Over One Game
