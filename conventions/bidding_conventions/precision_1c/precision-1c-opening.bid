@@ -62,6 +62,6 @@ when opening
   1D  "natural, good 10-15, 0-1 diamonds, a shape no other opening takes"
       shows hcp=10..15, D<=1, S<=4, H<=4, C<=5
       priority -1
-  2C  "natural, 6+ clubs, good 10-15, may have a four- or five-card side suit"
+  2C  "natural, 6+ clubs, good 10-15, may have a four- or five-card side suit"  alert
       shows hcp=10..15, C>=6
       priority 1

@@ -1964,6 +1964,15 @@ ebu = "announce"
 wbf = "none"
 note = "When 2♣ is natural. The ACBL alerts any natural 2♣; the EBU announces its strength band; the WBF does not alert a natural opening."
 
+# Precision natural 2♣ opening
+[[alert]]
+fields = ["bidding_conventions/precision_1c"]
+call = "2♣"
+after = "opening"
+by = "opener"
+rule = "alert"
+note = "Precision's 2♣ is natural but limited (six or more clubs, good 10-15), so it is alerted; Neill p. 74 alerts it. The WBF alerts it as a special understanding."
+
 # Weak twos that may be 12+ HCP
 [[alert]]
 fields = ["two_level.two_diamonds.max_hcp", "two_level.two_hearts.max_hcp", "two_level.two_spades.max_hcp"]

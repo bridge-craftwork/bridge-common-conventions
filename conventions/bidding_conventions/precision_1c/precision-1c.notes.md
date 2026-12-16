@@ -259,6 +259,25 @@ over 1D (P3).
   exactly 4315 opener takes a 2H sign-off to 2S. The 4C/4D/RKC puppets after the
   relays and the mixed raises 3M (p. 83-84) are not written.
 
+## The stock SMP card (2026-12-16)
+
+SMP queue item a; the card is rusty-bidding-bot's `cards/json/Standard-Modern-Precision.json`, a separate small PR there. The book audit
+(pages 13-91) found the card out of step with the book. Fixed on the card: 2NT opening
+`smp` (already explicit since the 12-13 card commit; the audit had read the `.bbsa`,
+whose import has no key for it and says `bba`, so the JSON is the card to use),
+`rebid_ladder = smp` written out (1NT 17-19, 2NT 22-24, 3NT 25-27: Neill p. 15),
+`transfers_over_clubs` on (p. 153), Serious 3NT on (Rick 12-09, Part 2; the book's
+slam section), XYZ on (it already ran; now explicit, with checkback and two-way NMF turned off because `rbb card check` reported all three claiming the same slot). In this pack:
+the natural 2C opening carries the `alert` flag (Neill p. 74) and has an `alerts.toml`
+entry (`bidding_conventions/precision_1c`, rule alert), so the ACBL regulator alerts it
+as well (it left natural calls unalerted before); the weak-two rule texts quote the
+card's minimum length (`{d_len}+ diamonds`) instead of "six", which was wrong whenever
+`min_length` was 5 (third seat, the SMP card). No bidding changes in the pack.
+Open: the stock `.bbsa` (`cards/bbsa/Standard-Modern-Precision.bbsa`) cannot carry the
+precision fields; a client that reads the `.bbsa` instead of the JSON gets
+`two_nt_opening = bba` and none of the above. Rick: should the JSON always win for the
+stock name?
+
 ## P3: competition (2026-12-13)
 
 Files: `precision-1c-interference.bid` (responder), `precision-1c-interference-opener.bid`
