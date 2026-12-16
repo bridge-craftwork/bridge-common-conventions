@@ -58,7 +58,7 @@ after 1C:strong_club (P) 1H (1x) | 1C:strong_club (P) 1H (2x)
   2N  "22-24 HCP, balanced, a stopper in their suit"   shows balanced, hcp=22..24, stop(x)
       when  tno is smp
 # 22-24 balanced with no stopper over a two-level overcall: double, as after
-# 1C-1D (Neill p. 30: "with 22-23 balanced double first and then rebid NT"; the
+# 1C-1D (Neill p. 30: the balanced 22-23 hand doubles before showing notrump; the
 # double is any hand of 21+). Without it the generic game fallback bid 3NT.
 after 1C:strong_club (P) 1H (2x)
   X   "22-24 HCP, balanced, no stopper in their suit, forcing"
