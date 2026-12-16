@@ -41,6 +41,27 @@ after 1C:strong_club (P) 1H (P)
   3N  "25-27 HCP, balanced"   shows balanced, hcp=25..27
       when  tno is smp | tno is smp_19_20
 
+# The same ladder over their call after the 1H response, where there is room
+# (Rick 2026-12-16; our judgment: the book gives the ladder only uncontested,
+# pp. 15 and 36, and says the auction after a positive response to an overcall or
+# a double develops as uncontested, pp. 46-47). Only on the `smp` ladder. NT
+# names their suit, so it needs a stopper there (Rick 2026-10-16); their double
+# names none (our 1H is artificial) and asks for none. 1NT only over a
+# one-level overcall, 2NT over a one- or two-level one or over the double. NOT
+# written: 3NT 25-27 (partner then read every 3NT, the stopperless fallback
+# too, as 25-27 and went to slam; measured worse, see the notes) and 1NT over a
+# two-level overcall (no room): today's rules.
+after 1C:strong_club (P) 1H (1x) | 1C:strong_club (P) 1H (2x)
+  1N  "17-19 HCP, balanced, a stopper in their suit"   shows balanced, hcp=17..19, stop(x)
+      when  tno is smp, they.level=1
+  2N  "22-24 HCP, balanced, a stopper in their suit"   shows balanced, hcp=22..24, stop(x)
+      when  tno is smp
+after 1C:strong_club (P) 1H (X)
+  1N  "17-19 HCP, balanced"   shows balanced, hcp=17..19
+      when  tno is smp
+  2N  "22-24 HCP, balanced"   shows balanced, hcp=22..24
+      when  tno is smp
+
 # The primary suit (Neill p. 36): five or more cards; of two five-card suits the
 # higher, of a longer and a shorter the longer.
 after 1C:strong_club (P) 1H (P)

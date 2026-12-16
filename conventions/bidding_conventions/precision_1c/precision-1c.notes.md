@@ -296,6 +296,60 @@ precision fields; a client that reads the `.bbsa` instead of the JSON gets
 `two_nt_opening = bba` and none of the above. Rick: should the JSON always win for the
 stock name?
 
+## Opener's notrump ladder after 1C-1H in contested auctions (Rick 2026-12-16)
+
+Rick, 2026-12-16 (fast lane): on the SMP card (`rebid_ladder = smp`) the 1C-1H ladder
+(1NT 17-19, 2NT 22-24) also applies when they come in, where there is room.
+`precision-1c-after-1h.bid`, `.test` (nine cases). **Written:** after 1C P 1H (1S): 1NT
+17-19 and 2NT 22-24, balanced with a spade stopper (`stop(x)`: NT names their suit,
+Rick 2026-10-16); after a two-level overcall (2C, 2D, 2H): 2NT 22-24 with a stopper (1NT
+has no room, 17-19 keeps today's rules); after 1C P 1H X: 1NT 17-19 and 2NT 22-24, no
+stopper asked (the double names no suit and our 1H is artificial; 1C itself is exempt
+the same way). Only `two_nt_opening = smp`; `smp_19_20` and `bba` ladders are as before.
+**Not written:** 3NT 25-27 in contested auctions and 1NT over a two-level overcall (no
+room). Our judgment; the book gives the ladder only uncontested (pp. 15, 36) and says
+a positive response to a double or an overcall develops "just like over a 1C-1H
+auction" (pp. 46-47); it has nothing on opener's NT in these exact auctions.
+
+**Measurement** (branch against `origin/bottom-review`, one binary, `--rules-at`; the
+opponents never overcall an artificial 1H on their own (no rule), so the call is forced
+with `bid-pbn --auction-prefix`). Deals from dealer scripts, North balanced 17-19 or
+22-24 (25-27 only in the first pass), South 8-11, West the overcaller: 1S (5+ spades 8-16
+HCP, 1,400 deals), 2C/2D (5+, 11-16, 500 each), 2H (400), X (4+ hearts, 11+, 1,000),
+plus a second set of 22-24 hands (West 6+ suit 7-10 HCP, or X; 46/42/32/144/158 deals:
+22+ opposite 8+ leaves 10 HCP to the defenders, so these are rare, one deal in about
+200,000). The scripts are `lad`-style: `dealer north`, `shape(north, any 4333+any
+4432+any 5332)`, `hcp(north)` in the band, `hcp(south)>=8 and <=11`, the West
+condition. Each pack: `rbb bid-pbn -i F.pbn --ns-card Standard-Modern-Precision
+--ew-card 21GF-GIB --auction-prefix "1C Pass 1H 1S" --json --par --rules . [--rules-at
+origin/bottom-review]` through `cpu-gate.sh -c 4`; paired by board; NS contract errors
+(`errors_p.errors`, the `errors_diff.py` p-weighting, profile `default`), the side that
+made the first differing call, the doubling errors unchanged (0.0).
+
+| group | boards | changed | NS contract-error gain (IMPs) | halves (even / odd) |
+|---|---|---|---|---|
+| A: West 1S, 17-19 and 22-27 | 1,400 | 1,126 | +512 (p = 1: +492) | +139 / +374 |
+| A: West 2C, 2D, 2H | 1,400 | 0 | 0 | none: 1NT has no room, 22+ hands rare |
+| A: West X | 1,000 | 1,000 | +292 | +191 / +101 |
+| B: 22-24 only, 2C / 2D / 2H / 1S / X | 46 / 42 / 32 / 144 / 158 | 406 | +116 / +93 / +39 / +251 / +222 = +720 | +357 / +363 (2H odd -2) |
+| total | 2,532 changed | | **+1,525** (p = 1: +1,492), 451 better, 154 worse | **+686 / +838** |
+
+Mostly 3NT replaced by 1NT then a natural continuation, which finds 4M fits the
+3NT fallback skipped. A subgroup is worse: a balanced 17-19 hand with a five-card suit
+that used to bid the suit now bids 1NT after the double (2D -26, 1S -30, 2C +2, 2H +19
+over 320 boards); kept, because the uncontested ladder does the same (1NT first) and
+the total is far ahead.
+**Dropped after measuring:** the 3NT 25-27 rule over 2H and 2D (-11 and -1.4, one board
+each, the first pass). Partner read *every* 3NT from opener, the stopperless 22-24
+fallback too, as 25-27 and bid 5NT and 6NT. 3NT does not change a call anyway
+(the generic game fallback bids it), so it is gone; 25-27 opposite 8+ leaves the
+defenders at most 7 HCP, so the auction rarely arises. Gap: a stopper-less 22-24 hand
+over a two-level overcall still bids 3NT by the generic fallback.
+Other open points: the opponents' own overcalls of 1C-P-1H have no rule at 21GF-GIB
+when we play Precision (the artificial 1H gives them no suit to overcall over, so
+the contested auctions never arise in `compare` and the SCS corpus); the tripwire
+below can therefore see the change only where the corpus has such auctions.
+
 ## P3: competition (2026-12-13)
 
 Files: `precision-1c-interference.bid` (responder), `precision-1c-interference-opener.bid`
@@ -597,3 +651,5 @@ private copy, cited by chapter and page, no text or example hand taken. The
 natural-2C defence is our own judgment (the book has no defender's side).
 
 Responses to 1M (2026-12-16): Neill, Standard Modern Precision 2nd ed., Part 1 "1H and 1S Openings" p. 69; Part 2 "2/1 auctions" pp. 134-135; "Taking full advantage of limited openers" pp. 125-126 checked for the 1M-4M and found nothing on it. Rick 2026-12-16 (play 2/1 game force, 1M-4M wide and alerted, opener passes).
+
+Opener's ladder in contested auctions after 1C-1H (2026-12-16): Rick 2026-12-16 (fast lane), Rick 2026-10-16 (NT needs a stopper in their suit); Neill, SMP 2nd ed., pp. 15 and 36 (the uncontested ladder) and pp. 46-47 (positive responses over interference develop as uncontested), paraphrased: the book has nothing on opener's notrump rebid in these exact auctions, so the extension is ours.
