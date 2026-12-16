@@ -23,6 +23,7 @@ module precision-1c-responses "Precision 1♣: responses"
   kind   convention
   convention  bidding_conventions/precision_1c
   needs  precision-1c-opening
+  param  kk = bidding_conventions/kk_relay default false
   param  resp = bidding_conventions/precision_1c:responses default strength
   param  phpos = bidding_conventions/precision_1c:passed_hand default true
 
@@ -38,7 +39,7 @@ define prim_d = D>=5, D>S, D>H, D>=C
 define prim_c = C>=5, C>S, C>H, C>D
 
 # ── strength (and the hands of a passed responder when passed hands play them)
-after 1C:strong_club (P)
+after 1C:strong_club (P) when !kk
   1D  "negative, 0-7 HCP, any shape"  alert
       shows hcp<=6 | (hcp=7, !upgrade7)
       when  resp is strength | resp is natural
@@ -72,7 +73,7 @@ after 1C:strong_club (P)
       sets  forcing=game
 
 # A passed hand: 8-10 and game forcing, the suits and notrump natural (p. 45).
-after 1C:strong_club (P) when passed_hand
+after 1C:strong_club (P) when passed_hand, !kk
   1H  "game forcing, 8-10 HCP, five or more hearts"   shows hcp=8..10, prim_h
       when  resp is strength, phpos
       sets  forcing=game
@@ -102,7 +103,7 @@ after 1C:strong_club (P) when passed_hand
       priority -1
 
 # ── natural: a suit or notrump at 8+, the classic positives
-after 1C:strong_club (P)
+after 1C:strong_club (P) when !kk
   1H  "positive, five or more hearts, 8+ HCP"   shows hcp>=8, prim_h
       when  resp is natural
       sets  forcing=game

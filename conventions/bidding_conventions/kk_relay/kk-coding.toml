@@ -1,0 +1,274 @@
+# KK Relay coding table, our own wording and layout. Source of the generated
+# kk-relay-shape.bid (scripts/gen_kk_relay.py) and of its .test cases.
+#
+# System: Karen McCallum and Kit Woolsey, KK Relay (Bridge Winners Press,
+# 2021); chapter and printed page in each `page`. Nothing is quoted and no
+# example hand is used (CONTRACT.md Part 2, notes Sources).
+#
+# Reading it. The teller (the 1C positive) describes his hand; the asker (the
+# 1C opener) relays with the cheapest call every time. A node is a list of the
+# teller's possible answers, each at a fixed call. An answer either
+#   go    = "node"   the asker relays (`relay` names the call, checked against
+#                    "cheapest legal call") and the teller answers from `node`
+#   merge = "node"   the answers of `node` are this node's own calls (no relay
+#                    between): the book's "and higher: continuations as with ..."
+#   leaf  = {...}    an exact pattern (the end of this branch)
+# `ctx` is what the answer settles about the hand and passes down: the first
+# suit F and second suit G, the type, the reverser flag (the first-shown suit
+# is the four-card one), for the three-suiters which kind of short suit.
+# Lengths are always written in suit order S H D C. Suits rank S > H > D > C
+# ("high" and "low" among a hand's side suits follow that rank).
+#
+# Generic patterns (pp. 145-149): the long suit(s) first, then the side suits
+# in rank order, so which side suit is the short one is the node's business.
+# A `short` of high, mid or low names where the unique shortness sits among
+# the side suits (the pair of long suits for a two-suiter is not a side suit).
+
+[meta]
+source = "McCallum and Woolsey, KK Relay (Bridge Winners Press, 2021), Ch. 4-10, 12"
+relay_rule = "the asker's relay is the cheapest legal call after the teller's answer"
+
+# ---- the first response and the second round -------------------------------
+# first shown suit F: spades first, then hearts, clubs, diamonds (MAFIA, pp. 23-25)
+[first.S]
+call = "1H"
+relay = "1S"
+node = "second_S"
+page = "pp. 23-24, 134"
+
+[first.H]
+call = "1S"
+relay = "1N"
+node = "second_H"
+page = "pp. 23-24, 136-137"
+
+[first.C]
+call = "1N"
+relay = "2C"
+node = "second_C"
+page = "pp. 23-24, 138"
+
+[first.D]
+call = "2C"
+relay = "2D"
+node = "second_D"
+page = "pp. 23-24, 138"
+
+[node.second_S]
+page = "pp. 134-136"
+answer = [
+  { call = "1N", means = "spades with hearts, or three suits with a short minor", ctx = { G = "H" }, go = "pair_H", relay = "2C" },
+  { call = "2C", means = "spades with clubs", ctx = { G = "C" }, go = "pair_C", relay = "2D" },
+  { call = "2D", means = "spades with diamonds, spades the longer or equal", ctx = { G = "D" }, go = "pair_D", relay = "2H" },
+  { call = "2H", means = "spades (four) with five or more diamonds, a reverser", ctx = { G = "D", type = "short2", rev = true }, go = "short2", relay = "2S" },
+  { call = "2S", means = "one-suiter", ctx = { type = "one" }, merge = "one" },
+]
+
+[node.second_H]
+page = "pp. 136-137"
+answer = [
+  { call = "2C", means = "hearts with clubs", ctx = { G = "C" }, go = "pair_C", relay = "2D" },
+  { call = "2D", means = "hearts with diamonds, hearts the longer or equal", ctx = { G = "D" }, go = "pair_D", relay = "2H" },
+  { call = "2H", means = "hearts (four) with five or more diamonds, a reverser", ctx = { G = "D", type = "short2", rev = true }, go = "short2", relay = "2S" },
+  { call = "2S", means = "one-suiter", ctx = { type = "one" }, merge = "one" },
+]
+
+[node.second_C]
+page = "p. 138"
+answer = [
+  { call = "2D", means = "clubs with diamonds", ctx = { G = "D" }, go = "pair_D", relay = "2H" },
+  { call = "2H", means = "three suits with a short major", ctx = { type = "three", short_kind = "major" }, go = "three", relay = "2S" },
+  { call = "2S", means = "one-suiter", ctx = { type = "one" }, merge = "one" },
+]
+
+[node.second_D]
+page = "p. 138"
+answer = [
+  { call = "2H", means = "five or more diamonds with four clubs", ctx = { G = "C", type = "short2", rev = false }, go = "short2", relay = "2S" },
+  { call = "2S", means = "one-suiter", ctx = { type = "one" }, merge = "one" },
+]
+
+# ---- two-suiters: which kind -------------------------------------------------
+[node.pair_H]
+page = "pp. 135, 134"
+answer = [
+  { call = "2D", means = "three suits with a short minor", ctx = { type = "three", short_kind = "minor" }, go = "three", relay = "2H" },
+  { call = "2H", means = "spades (four) with five or more hearts, a reverser", ctx = { type = "short2", rev = true }, go = "short2", relay = "2S" },
+  { call = "2S", means = "long two-suiter", ctx = { type = "long2" }, go = "long2", relay = "2N" },
+  { call = "2N", means = "spades with four hearts, the first suit longer", ctx = { type = "short2", rev = false }, merge = "short2" },
+]
+
+[node.pair_C]
+page = "p. 136"
+answer = [
+  { call = "2H", means = "the four-card first suit with five or more clubs, a reverser", ctx = { type = "short2", rev = true }, go = "short2", relay = "2S" },
+  { call = "2S", means = "long two-suiter", ctx = { type = "long2" }, go = "long2", relay = "2N" },
+  { call = "2N", means = "five or more first-suit cards with four clubs", ctx = { type = "short2", rev = false }, merge = "short2" },
+]
+
+[node.pair_D]
+page = "pp. 136, 138"
+answer = [
+  { call = "2S", means = "long two-suiter", ctx = { type = "long2" }, go = "long2", relay = "2N" },
+  { call = "2N", means = "five or more first-suit cards with four diamonds", ctx = { type = "short2", rev = false }, merge = "short2" },
+]
+
+# ---- shortness nodes (the "pivot" is the low-short call, usually 3D) ----------
+# one-suiter: 2S high-short (and the 6-2-x-x family), 2N middle, 3C equal, 3D up low
+[node.one]
+page = "pp. 136-137, 145, 148"
+answer = [
+  { call = "2S", means = "high-short, or six with a high doubleton", go = "one_hs", relay = "2N" },
+  { call = "2N", means = "middle-short", go = "one_ms", relay = "3C" },
+  { call = "3C", means = "equal shortness, seven-2-2-2 or 6-3-2-2", go = "one_eq", relay = "3D" },
+  { call = "3D", means = "low-short", pattern_node = "one_pat", short = "low" },
+]
+[node.one_hs]
+answer = [
+  { call = "3C", means = "six with a high doubleton and a second doubleton", go = "one_hd", relay = "3D" },
+  { call = "3D", means = "high-short", pattern_node = "one_pat", short = "high" },
+]
+[node.one_ms]
+answer = [
+  { call = "3D", means = "middle-short", pattern_node = "one_pat", short = "mid" },
+]
+[node.one_hd]
+answer = [
+  { call = "3H", means = "six with doubletons in the two highest side suits", leaf = { generic = "6223" } },
+  { call = "3S", means = "six with doubletons in the highest and lowest side suits", leaf = { generic = "6232", eol = "3S" } },
+]
+[node.one_eq]
+answer = [
+  { call = "3H", means = "seven with three doubletons", leaf = { generic = "7222" } },
+  { call = "3S", means = "six with doubletons in the two lowest side suits", leaf = { generic = "6322", eol = "3S" } },
+]
+# exact patterns for a one-suiter with a unique shortness (pp. 145, 136)
+[pattern_node.one_pat]
+generics = [
+  { call = "3D", generic = "5332" },
+  { call = "3H", generic = "6331" },
+  { call = "3S", generic = "7231" },
+  { call = "3N", generic = "7321" },
+  { call = "4C", generic = "7330" },
+]
+eol = "4C"
+
+# short two-suiter: 2N high-short, 3C equal, 3D up low (pp. 135, 146, 149)
+[node.short2]
+page = "pp. 135, 146"
+answer = [
+  { call = "2N", means = "high-short", go = "short2_hs", relay = "3C" },
+  { call = "3C", means = "equal shortness, 5-4-2-2 or 7-4-1-1", leaf = { generic = "5422" } },
+  { call = "3D", means = "low-short", pattern_node = "short2_pat", short = "low" },
+]
+[node.short2_hs]
+answer = [
+  { call = "3D", means = "high-short", pattern_node = "short2_pat", short = "high" },
+]
+[pattern_node.short2_pat]
+generics = [
+  { call = "3D", generic = "5431" },
+  { call = "3H", generic = "6421" },
+  { call = "3S", generic = "6430" },
+  { call = "3N", generic = "7420" },
+]
+eol = "3N"
+
+# long two-suiter: 3C high-short, 3D equal, 3H up low (pp. 135, 146, 149)
+[node.long2]
+page = "pp. 135, 146, 149"
+answer = [
+  { call = "3C", means = "high-short", go = "long2_hs", relay = "3D" },
+  { call = "3D", means = "equal shortness, two singletons", go = "long2_eq", relay = "3H" },
+  { call = "3H", means = "low-short", pattern_node = "long2_pat", short = "low" },
+]
+[node.long2_hs]
+answer = [
+  { call = "3H", means = "high-short", pattern_node = "long2_pat", short = "high" },
+]
+[node.long2_eq]
+answer = [
+  { call = "3S", means = "five and six, the higher-ranking suit the five", leaf = { generic = "5611" } },
+  { call = "3N", means = "six and five, the higher-ranking suit the six", leaf = { generic = "6511", eol = "3N" } },
+]
+[pattern_node.long2_pat]
+generics = [
+  { call = "3H", generic = "5521" },
+  { call = "3S", generic = "5530" },
+  { call = "3N", generic = "5620" },
+  { call = "4C", generic = "6520" },
+]
+eol = "4C"
+
+# three-suiter: 2N high-short, 3C four-four-four-one with a singleton honour,
+# 3D up low-short (pp. 134, 138, 146-149)
+[node.three]
+page = "pp. 134, 138, 147, 149"
+answer = [
+  { call = "2N", means = "high-short", go = "three_hs", relay = "3C" },
+  { call = "3C", means = "4-4-4-1 with a singleton honour", go = "three_hon", relay = "3D" },
+  { call = "3D", means = "low-short", pattern_node = "three_pat", short = "low" },
+]
+[node.three_hs]
+answer = [
+  { call = "3D", means = "high-short", pattern_node = "three_pat", short = "high" },
+]
+[node.three_hon]
+answer = [
+  { call = "3H", means = "4-4-4-1, honour singleton in the higher short suit", leaf = { generic = "4441h", short = "high" } },
+  { call = "3S", means = "4-4-4-1, honour singleton in the lower short suit", leaf = { generic = "4441h", short = "low", eol = "3S" } },
+]
+[pattern_node.three_pat]
+generics = [
+  { call = "3D", generic = "4441" },
+  { call = "3H", generic = "4450" },
+  { call = "3S", generic = "4540" },
+  { call = "3N", generic = "5440" },
+]
+eol = "3N"
+
+# ---- balanced hands (pp. 29-39, 139) -------------------------------------------
+# 9-11 (or 15+ with four controls) bids 2D and is relayed 2H; 12-14 answers
+# the same node at once (so its first call is one of these).
+[first.B]
+call = "2D"
+relay = "2H"
+node = "balanced"
+page = "pp. 29-39, 139"
+
+[node.balanced]
+page = "pp. 29-30, 139"
+answer = [
+  { call = "2S", means = "4-4-3-2 with two four-card suits of one colour, or 4-3-3-3 with a four-card major", go = "bal_colour", relay = "2N" },
+  { call = "2N", means = "4-4-3-2 with two four-card suits of one rank", go = "bal_rank", relay = "3C" },
+  { call = "3C", means = "4-3-3-3 with a four-card minor", go = "bal_minor", relay = "3D" },
+  { call = "3D", means = "4-4-3-2, two four-card suits of one shape, doubleton diamond", leaf = { balanced = "shape", dbl = "D" } },
+  { call = "3H", means = "4-4-3-2, two four-card suits of one shape, doubleton heart", leaf = { balanced = "shape", dbl = "H" } },
+  { call = "3S", means = "4-4-3-2, two four-card suits of one shape, doubleton spade", leaf = { balanced = "shape", dbl = "S" } },
+  { call = "3N", means = "4-4-3-2, two four-card suits of one shape, doubleton club", leaf = { balanced = "shape", dbl = "C", eol = "3N" } },
+]
+[node.bal_colour]
+answer = [
+  { call = "3C", means = "4-3-3-3 with a four-card major", go = "bal_major", relay = "3D" },
+  { call = "3D", means = "four-card suits of one colour, doubleton diamond", leaf = { balanced = "colour", dbl = "D" } },
+  { call = "3H", means = "four-card suits of one colour, doubleton heart", leaf = { balanced = "colour", dbl = "H" } },
+  { call = "3S", means = "four-card suits of one colour, doubleton spade", leaf = { balanced = "colour", dbl = "S" } },
+  { call = "3N", means = "four-card suits of one colour, doubleton club", leaf = { balanced = "colour", dbl = "C", eol = "3N" } },
+]
+[node.bal_rank]
+answer = [
+  { call = "3D", means = "four-card suits of one rank, doubleton diamond", leaf = { balanced = "rank", dbl = "D" } },
+  { call = "3H", means = "four-card suits of one rank, doubleton heart", leaf = { balanced = "rank", dbl = "H" } },
+  { call = "3S", means = "four-card suits of one rank, doubleton spade", leaf = { balanced = "rank", dbl = "S" } },
+  { call = "3N", means = "four-card suits of one rank, doubleton club", leaf = { balanced = "rank", dbl = "C", eol = "3N" } },
+]
+[node.bal_major]
+answer = [
+  { call = "3H", means = "4-3-3-3 with four hearts", leaf = { balanced = "4333", four = "H" } },
+  { call = "3S", means = "4-3-3-3 with four spades", leaf = { balanced = "4333", four = "S", eol = "3S" } },
+]
+[node.bal_minor]
+answer = [
+  { call = "3H", means = "4-3-3-3 with four clubs", leaf = { balanced = "4333", four = "C" } },
+  { call = "3S", means = "4-3-3-3 with four diamonds", leaf = { balanced = "4333", four = "D", eol = "3S" } },
+]

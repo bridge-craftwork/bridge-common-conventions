@@ -1,0 +1,66 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Responses to the strong 1C under KK Relay (McCallum and Woolsey, KK Relay,
+# 2021, Ch. 4-5, pp. 21-27, 29-39, 133-139). With the convention on they
+# replace precision_1c's responses wholesale, a passed hand's included
+# (Rick, 2026-12-16): those rules carry `!kk`.
+#
+# Our wording of the structure:
+#   1D   0-8 HCP, any shape (the negative; opener's continuations stay precision_1c's)
+#   9+ HCP, by the first suit shown (majors first, spades before hearts, whatever the
+#   lengths; clubs before diamonds, MAFIA, pp. 23-24):
+#   1H   four or more spades (not balanced), or three suits with a short minor
+#   1S   four or more hearts, fewer than four spades (not balanced)
+#   1NT  five or more clubs and no four-card major, or three suits with a short major
+#   2C   five or more diamonds, no four-card major, at most four clubs
+#   2D   balanced 9-11, or balanced 15+ with four or more controls (opener relays 2H)
+#   12-14 balanced (and 15+ with fewer than four controls) answer at once with the
+#   second-round calls of the balanced node: kk-relay-shape.bid.
+# A hand is balanced with no singleton and no five-card suit (4-3-3-3, 4-4-3-2); a
+# five-card suit or a 4-4-4-1 is not (Introduction p. vi). A three-suiter has three
+# suits of four or more and a singleton or void: its first call is spades' (1H) when the
+# short suit is a minor and clubs' (1NT) when it is a major, the one exception to
+# "spades first" (p. 26). No control floor on any positive (p. vi note, p. 239).
+# 2H, the solid-suit sequence (Ch. 16), is not played in v1.
+
+module kk-relay-responses "KK Relay: responses to the strong 1♣"
+  kind   convention
+  convention  bidding_conventions/kk_relay
+  skill  bidding_conventions/kk_relay
+  needs  precision-1c-opening
+
+define kk_bal = S>=2, H>=2, D>=2, C>=2, S<=4, H<=4, D<=4, C<=4
+define kk_three_minor = S>=4, H>=4, (C>=4, D<=1) | (D>=4, C<=1)
+define kk_three_major = C>=4, D>=4, (S>=4, H<=1) | (H>=4, S<=1)
+
+after 1C:strong_club (P)
+  1D  "KK Relay: negative, 0-8 HCP, any shape"  alert
+      shows hcp<=8
+      artificial
+      sets  forcing=none
+      priority 0
+  1H  "KK Relay: four or more spades, or three suits with a short minor, 9 or more HCP"  alert
+      shows hcp>=9, kk_three_minor | (S>=4, !kk_bal, !kk_three_major)
+      artificial
+      sets  forcing=game
+      priority 6
+  1S  "KK Relay: four or more hearts and fewer than four spades, 9 or more HCP"  alert
+      shows hcp>=9, H>=4, S<=3, !kk_bal, !kk_three_major
+      artificial
+      sets  forcing=game
+      priority 6
+  1N  "KK Relay: five or more clubs and no four-card major, or three suits with a short major, 9 or more HCP"  alert
+      shows hcp>=9, kk_three_major | (C>=5, S<=3, H<=3)
+      artificial
+      sets  forcing=game
+      priority 6
+  2C  "KK Relay: five or more diamonds, no four-card major, at most four clubs, 9 or more HCP"  alert
+      shows hcp>=9, D>=5, C<=4, S<=3, H<=3
+      artificial
+      sets  forcing=game
+      priority 6
+  2D  "KK Relay: balanced, 9-11 HCP or 15 or more HCP with four or more controls"  alert
+      shows kk_bal, (hcp=9..11 | (hcp>=15, controls>=4))
+      artificial
+      sets  forcing=game
+      priority 6

@@ -16,11 +16,12 @@ module precision-1c-beta "Precision 1♣: asking bids (Dubois)"
   kind   convention
   convention  bidding_conventions/precision_1c
   needs  precision-1c-asking-lh
+  param  kk = bidding_conventions/kk_relay default false
   param  ab = bidding_conventions/precision_1c:asking_bids default none
 
 # ── Beta: opener's raise of responder's 12+ suit asks for controls ──────
 
-after 1C:strong_club (P) 1S (P)
+after 1C:strong_club (P) 1S (P) when !kk
   2S  "beta, asks for controls in steps"  alert  artificial
       shows S>=3
       when  ab is beta, ask_interest(S)
@@ -31,7 +32,7 @@ after 1C:strong_club (P) 1S (P)
       sets  trump=S
       priority 5
 
-after 1C:strong_club (P) 2H (P)
+after 1C:strong_club (P) 2H (P) when !kk
   3H  "beta, asks for controls in steps"  alert  artificial
       shows H>=3
       when  ab is beta, ask_interest(H)
@@ -42,7 +43,7 @@ after 1C:strong_club (P) 2H (P)
       sets  trump=H
       priority 5
 
-after 1C:strong_club (P) 2C (P)
+after 1C:strong_club (P) 2C (P) when !kk
   3C  "beta, asks for controls in steps"  alert  artificial
       shows C>=4
       when  ab is beta, ask_interest(C)
@@ -53,7 +54,7 @@ after 1C:strong_club (P) 2C (P)
       
       priority 5
 
-after 1C:strong_club (P) 2D (P)
+after 1C:strong_club (P) 2D (P) when !kk
   3D  "beta, asks for controls in steps"  alert  artificial
       shows D>=4
       when  ab is beta, ask_interest(D)
@@ -253,7 +254,7 @@ when ab is beta, answered cab(x), rho.last = P, we.trump is C, !above_game
 # honours and the jack; the jack is not tracked, so the steps with it are
 # not used: none, one, two, three of the top three (steps 1, 2, 4, 6).
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) when !kk
   cheapest(S)  "ETA, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is beta, ask_interest(S)
@@ -288,7 +289,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
       prefer D
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3D (P) when !kk
   cheapest(S)  "ETA, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is beta, ask_interest(S)
@@ -323,7 +324,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3D (P)
       prefer C
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3H (P) when !kk
   cheapest(S)  "ETA, ♠ is trump, asks for the honours"  alert  artificial
       shows S>=4
       when  ab is beta, ask_interest(S)
@@ -358,7 +359,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3H (P)
       prefer C
       priority 5
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3S (P)
+after 1C:strong_club (P) 2S (P) 2N (P) 3S (P) when !kk
   cheapest(H)  "ETA, ♥ is trump, asks for the honours"  alert  artificial
       shows H>=4
       when  ab is beta, ask_interest(H)
