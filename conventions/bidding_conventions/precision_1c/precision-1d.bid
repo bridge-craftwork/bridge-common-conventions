@@ -64,11 +64,11 @@ after 1D (P)
       shows C>=6, hcp>=12
       sets  forcing=round
       priority 3
-  2C  "invitational: six or more clubs, 11 HCP"
+  2C  "invitational, six or more clubs, 11 HCP"
       shows C>=6, S<=3, H<=3, hcp=11..11
       sets  forcing=round
       priority 3
-  2D  "forcing raise: game forcing, or invitational with both minors, no four-card major"  alert
+  2D  "forcing raise, game forcing, or invitational with both minors, no four-card major"  alert
       shows D>=4, !balanced, hcp>=12, S<=3, H<=3
       sets  forcing=round
       priority 3
@@ -76,7 +76,7 @@ after 1D (P)
       shows D>=6, hcp>=12
       sets  forcing=round
       priority 3
-  2D  "invitational: both minors, at least nine cards, 11-12 HCP"  alert
+  2D  "invitational, both minors, at least nine cards, 11-12 HCP"  alert
       shows C>=4, D>=4, C+D>=9, S<=3, H<=3, hcp=11..12
       sets  forcing=round
       priority 3
@@ -103,11 +103,11 @@ after 1D (P) 1y (P) when y is H | y is S
       priority 2
   # Four trumps (Neill p. 56): balanced 11-13 and unbalanced 10-12 raise to the
   # two level, unbalanced 13-15 to the three level.
-  2y  "raise: four {y}, 11-13 balanced or 10-12 unbalanced"
+  2y  "raise, four {y}, 11-13 balanced or 10-12 unbalanced"
       shows y>=4, (balanced, hcp=11..13) | (!balanced, hcp=10..12)
       sets  trump=y
       priority 2
-  3y  "raise: four {y}, 13-15 HCP, unbalanced"
+  3y  "raise, four {y}, 13-15 HCP, unbalanced"
       shows y>=4, !balanced, hcp=13..15
       sets  trump=y
       priority 2
@@ -195,13 +195,13 @@ after 1D (P) 2D (P)
 # in the other minor and a four-card major, unbalanced, game forcing; responder's
 # 3D asks which major, and opener names it (3H hearts, 3S spades).
 after 1D (P) 2C (P)
-  3C  "artificial: three clubs, five diamonds, a four-card major, game forcing"  alert
+  3C  "artificial, three clubs, five diamonds, a four-card major, game forcing"  alert
       shows C=3, D>=5, (S>=4) | (H>=4), !balanced
       artificial
       sets  forcing=game
       priority 3
 after 1D (P) 2D (P)
-  3C  "artificial: three diamonds, five clubs, a four-card major, game forcing"  alert
+  3C  "artificial, three diamonds, five clubs, a four-card major, game forcing"  alert
       shows D=3, C>=5, (S>=4) | (H>=4), !balanced
       artificial
       sets  forcing=game
