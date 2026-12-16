@@ -762,7 +762,7 @@ board 90000102; standard practice.
 
 ## The Unusual 4NT over their weak 2S, checked (Rick, 2026-12-15)
 
-Asked to restore the Unusual 4NT over their 2S as dead. It is not: the rule
+The post-release report (2026-12-15) called the Unusual 4NT over their 2S "dead on cards that play it". It came from one board, Leaping_Michaels board 3, where #271's 4S both-minors cue replaced 4NT and the stronger cue was right; the report generalised that board. It is not dead: the rule
 at `two-suited-overcalls.bid` "after (2x) | (3x)" (both minors, five-five,
 four losers) fires on 21GF-DEFAULT, 21GF-GIB and Brill. In a sample of 400
 random hands with five-five or six-five minors facing 2S, 4NT was the call
@@ -775,10 +775,7 @@ split is the intended one, so no priority changed and no call moved.
 Seven `.test` cases now lock it: the direct 4NT, a void-heart six-five, the
 4S at 20+, the balancing seat bidding naturally, the seat after a pass, and
 advancer's preference. BBA does not bid it over 2S in the corpus (its only
-2S 4NT, Leaping_Michaels 52, is Blackwood). If the claim came from another
-card or a hand that does not reach it, name the position and the rule needs
-looking at there.
-
+2S 4NT, Leaping_Michaels 52, is Blackwood). 
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
