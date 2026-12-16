@@ -627,6 +627,17 @@ after 1y (P) 2x (P) 2z (P) when x is not y, !two_level_jump(x, y)
   2y  "preference, 2+ {y}, game forcing"   shows y>=2
       when  we.gf
       priority -3
+  # Five-five in the minors (the 2/1 bid diamonds first, responses.bid)
+  # and opener rebid his major: the second minor now, at the three level
+  # (Rick 2026-12-15, #331 losers: BBA bid 3C in 8 of the 22 boards that
+  # lost IMPs; 3NT, opener's major, or a pass of 2M never found the club
+  # fit). Up the line, forcing; the major fit and notrump rules for a
+  # doubleton in opener's six-card suit keep their own calls.
+  3C  "second suit, 5+ clubs after five-five in the minors, game forcing"
+      shows C>=5, D>=5, y<=2
+      when  we.gf, x is D, y is H | y is S, z is y
+      sets  forcing=game
+      priority 1
 # Fast arrival (2026-09-30, slam entry, slam-entry.notes.md): the jump to
 # game is the minimum; with slam interest agree the suit below game and
 # force, so control bids and the keycard ask can follow. Random deals:
@@ -699,6 +710,15 @@ after 1y (P) 2x (P) 3z (P) when x is not y, z is not y, z is not x, !two_level_j
   # that would have bid 3NT were it not for three spades: "3+ spades".
   3N  "Game, no fit, no slam interest"     shows points>=10, strength(points, points) < slam_invite, y<=2 | y is C | y is D, z+partner.z.min<=7 | z is C | z is D, x+partner.x.min<=7 | x is C | x is D
       when  we.gf
+  # Opener's 3C shows four or more clubs; five of them and five
+  # diamonds is a nine-card club fit, so agree it at the four level
+  # instead of signing off in 3NT (Rick 2026-12-15, #331 losers: 3NT lost
+  # 3 to 12 IMPs on nine boards where six clubs or a club slam was there).
+  # Forcing: opener bids on with a control, or settles in 5C.
+  4z  "agrees clubs, 5+ clubs, forcing"    shows z>=5, x>=5
+      when  we.gf, z is C, x is D
+      sets  trump=z, forcing=game
+      priority 1
 # Opener's new suit at the three level: 3M agrees and is forcing with
 # 13 or more, 4M is the minimum (BBA: 3S 13+ total points, 4S 11-12,
 # probes/slam-1S-2D-3C-resp.toml; we had no 3M, 2026-10-01). Opener
