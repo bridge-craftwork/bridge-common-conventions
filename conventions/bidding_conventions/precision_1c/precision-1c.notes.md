@@ -366,24 +366,6 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
-**The 1D opener's second call over interference (2026-12-16, SMP queue item b; Neill pp.
-141-142).** Written: after 1D (1H) 1S (P): 1NT 11-13 with at most two spades (no stopper
-promised), 2C both minors, 2D six diamonds; after 1D (P) 1H (1S): 1NT with a spade
-stopper and at most two hearts, 2C both minors (the support double with three hearts
-keeps priority over the minors). **Left out after measuring** (1,000 random deals per
-auction, bid-pbn, SMP card against 21GF-GIB, DD scores, branch minus base over the changed
-boards): the book's raises over 1D (1H) 1S (2S a minimum three-card raise, the 2H cue
-bid for a maximum three-card or balanced four-card raise, 3S a maximum unbalanced
-four-card raise) and 2D over 1D (P) 1H (1S) scored -193 IMPs over 135 boards and -284
-over 313 (the cue bid is artificial with no follow-up of ours, responder passes the
-limited 3S that the generic jump raise used to push to game, and responder passes a 2D
-that the generic rules treated as forcing); with only the calls above: 1D (P) 1H (1S)
-+285 over 191 changed boards, 1D (1H) 1S -43 over 67 (23 better, 24 worse: noise, kept
-as the book's own definition). The generic raises (2S, 3S 16-18) therefore still answer
-there. **Open for Rick:** write the cue-bid raise with its follow-ups later. Not written:
-responder's later calls in competition (pp. 145-146: the scrambling 2NT, the penalty
-double), the 1NT-response structure (p. 142), the reopening double over a pass.
-
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
@@ -514,6 +496,24 @@ here.
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
 fields exist so they can be answered by a card setting.
+
+**The 1D opener's second call over interference (2026-12-16, SMP queue item b; Neill pp.
+141-142).** Written: after 1D (1H) 1S (P): 1NT 11-13 with at most two spades (no stopper
+promised), 2C both minors, 2D six diamonds; after 1D (P) 1H (1S): 1NT with a spade
+stopper and at most two hearts, 2C both minors (the support double with three hearts
+keeps priority over the minors). **Left out after measuring** (1,000 random deals per
+auction, bid-pbn, SMP card against 21GF-GIB, DD scores, branch minus base over the changed
+boards): the book's raises over 1D (1H) 1S (2S a minimum three-card raise, the 2H cue
+bid for a maximum three-card or balanced four-card raise, 3S a maximum unbalanced
+four-card raise) and 2D over 1D (P) 1H (1S) scored -193 IMPs over 135 boards and -284
+over 313 (the cue bid is artificial with no follow-up of ours, responder passes the
+limited 3S that the generic jump raise used to push to game, and responder passes a 2D
+that the generic rules treated as forcing); with only the calls above: 1D (P) 1H (1S)
++285 over 191 changed boards, 1D (1H) 1S -43 over 67 (23 better, 24 worse: noise, kept
+as the book's own definition). The generic raises (2S, 3S 16-18) therefore still answer
+there. **Open for Rick:** write the cue-bid raise with its follow-ups later. Not written:
+responder's later calls in competition (pp. 145-146: the scrambling 2NT, the penalty
+double), the 1NT-response structure (p. 142), the reopening double over a pass.
 
 ## Sources
 
