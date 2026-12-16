@@ -138,35 +138,35 @@ after 1D (1M)
 after 1D (1H) 1S (P)
   1N  "11-13 HCP, balanced, at most two spades"
       shows balanced, hcp=11..13, S<=2
-      priority 2
+      priority 3
   2C  "both minors, five and four or better"  alert
       shows C>=4, D>=4, C+D>=9, S<=2, !balanced
-      priority 2
+      priority 3
   2D  "six or more diamonds"
       shows D>=6, S<=2
-      priority 2
+      priority 3
   2H  "cue bid: a maximum raise with three spades, or balanced 11-13 with four spades"  alert
       shows S>=3, (S=3, !balanced, hcp>=13) | (S>=4, balanced, hcp=11..13)
       artificial
-      priority 2
+      priority 3
   2S  "raise: a minimum with three spades, or an unbalanced four"
       shows (S=3, hcp<=12) | (S>=4, !balanced, hcp<=12)
       sets  trump=S
-      priority 2
+      priority 3
   3S  "raise: four spades, maximum, unbalanced"
       shows S>=4, !balanced, hcp>=13
       sets  trump=S
-      priority 2
+      priority 3
 
 # Over their overcall of the response, 1D (P) 1H (1S) (p. 142): 1NT with a
 # spade stopper and a doubleton heart, 2C both minors, 2D six diamonds.
 after 1D (P) 1H (1S)
   1N  "11-13 HCP, balanced, a spade stopper, at most two hearts"
       shows balanced, hcp=11..13, H<=2, stop(S)
-      priority 2
+      priority 3
   2C  "both minors, five and four or better"  alert
       shows C>=4, D>=4, C+D>=9, H<=3, !balanced
-      priority 2
+      priority 3
   2D  "six or more diamonds"
       shows D>=6, H<=3
-      priority 2
+      priority 3
