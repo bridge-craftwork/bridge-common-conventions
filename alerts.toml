@@ -2099,6 +2099,15 @@ ebu = "none"
 wbf = "alert"
 note = "Shows a control in the suit bid. The ACBL always delays it; the EBU does not alert it above 3NT after the first round (it does below); the WBF alerts it."
 
+# Precision: the jump to game over a major opening is wide-ranging
+[[alert]]
+fields = ["bidding_conventions/precision_1c"]
+call = "4♥/4♠"
+after = "1♥/1♠"
+by = "responder"
+rule = "alert"
+note = "In Standard Modern Precision (Neill p. 69) the jump to game over 1M covers a preempt and game values with support where slam is remote; the opponents expect a preempt, so it is alerted. Opener, at most 15, passes."
+
 # Precision 1♣: asking bids after a 12+ positive (precision_1c:asking_bids)
 [[alert]]
 fields = ["bidding_conventions/precision_1c:asking_bids"]

@@ -36,7 +36,14 @@ module responses "Responses to one-level suit openings"
   param  inverted    = bidding_conventions/inverted_minors default false
   param  drury       = bidding_conventions/drury default false
   param  drury_rev   = bidding_conventions/drury:reverse default false
-  param  gf21        = bidding_conventions/two_over_one default false
+  param  gf21c       = bidding_conventions/two_over_one default false
+  # Standard Modern Precision plays 2/1 game force over 1M though the book
+  # leaves it open (Neill p. 69 leaves it to the partnership; Rick 2026-12-16): the card
+  # says so in the precision_1c treatment, and gf21p below is then on without
+  # the 2/1 convention's own field (so system_category, the 1NT's
+  # forcing/semi-forcing and the other cards stay as they are).
+  param  prec        = bidding_conventions/precision_1c default false
+  param  smp21       = bidding_conventions/precision_1c:major_responses default standard
   param  f1n         = major_openings.one_nt_response.forcing default false
   param  twalsh      = bidding_conventions/transfer_walsh default false
   param  semi        = major_openings.one_nt_response.semi_forcing default false   # opener's pass: rebids.bid
@@ -98,6 +105,12 @@ module responses "Responses to one-level suit openings"
 # the jump to 3M for a preemptive raise: a three-card limit raise then
 # goes through 2M, as on a card without the limit raise.
 define inv_jump_raise = limit_raise, !bergen, !rbergen
+
+# 2/1 game force is played: the card has the convention, or it is a
+# Precision card whose major responses are two_over_one (Standard Modern
+# Precision). The rules, opener's rebids and responder's continuations
+# read this name; weak-jump-shifts.bid keeps the card's own field.
+define gf21p = gf21c | (prec, smp21 is two_over_one)
 
 # ── Over 1♣ / 1♦ ───────────────────────────────────────────────────────
 after 1C (P) when over_1c is up_the_line, !twalsh   # Transfer Walsh: transfer-walsh.bid
@@ -162,28 +175,28 @@ after 1C (P)
 
 after 1D (P)
   1H  "4+ hearts, {resp_min}+ HCP"           shows H>=4, hcp>=resp_min, H>=S, H>S | H=4
-      when  hcp<=10 | H>=C | (gf21, hcp<=11 | points<=12)   # 11+ HCP with longer clubs: 2C first (a 2/1 card: only with game values)
+      when  hcp<=10 | H>=C | (gf21p, hcp<=11 | points<=12)   # 11+ HCP with longer clubs: 2C first (a 2/1 card: only with game values)
       when  !passed_hand
       sets forcing=round
   # passed hand: a one-level new suit is not forcing (Rick 2026-12-11)
   1H  "4+ hearts, {resp_min}+ HCP"           shows H>=4, hcp>=resp_min, H>=S, H>S | H=4
-      when  hcp<=10 | H>=C | (gf21, hcp<=11 | points<=12)   # 11+ HCP with longer clubs: 2C first (a 2/1 card: only with game values)
+      when  hcp<=10 | H>=C | (gf21p, hcp<=11 | points<=12)   # 11+ HCP with longer clubs: 2C first (a 2/1 card: only with game values)
       when  passed_hand
   1S  "4+ spades, {resp_min}+ HCP"           shows S>=4, hcp>=resp_min, S>H | S>=5, S>=H
-      when  hcp<=10 | S>=C | (gf21, hcp<=11 | points<=12)
+      when  hcp<=10 | S>=C | (gf21p, hcp<=11 | points<=12)
       when  !passed_hand
       sets forcing=round
   # passed hand: a one-level new suit is not forcing (Rick 2026-12-11)
   1S  "4+ spades, {resp_min}+ HCP"           shows S>=4, hcp>=resp_min, S>H | S>=5, S>=H
-      when  hcp<=10 | S>=C | (gf21, hcp<=11 | points<=12)
+      when  hcp<=10 | S>=C | (gf21p, hcp<=11 | points<=12)
       when  passed_hand
   1N  "{d1n_min}-{d1n_max} HCP, no 4-card major"          shows hcp=d1n_min..d1n_max, H<=3, S<=3
       when  !inverted | D<=4           # with inverted minors five diamonds raise
   2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6, suit_points>=t_band_suit_points_min, H<=3 | C>H, S<=3 | C>S
-      when  !gf21
+      when  !gf21p
       sets forcing=round
   2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), H<=3 | C>H, S<=3 | C>S
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       sets forcing=game
   3C  "invitational jump shift, {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"  shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, H<=3, S<=3  when inv_js, !weak_js3, !js_hcp
   3C  "invitational jump shift, {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ clubs"  shows C>=6, hcp=t_invitational_jump_shift_total_points_min..12, H<=3, S<=3  when inv_js, !weak_js3, js_hcp
@@ -225,7 +238,7 @@ after 1m (P)
 # no major bids the invitational 2NT, as BBA (probe 2026-09-30:
 # 72.K84.K73.AQ952 bids 2NT). Same priority as the balanced 2NT: partner
 # reads them together.
-after 1D (P) when gf21, nt2 is invitational
+after 1D (P) when gf21p, nt2 is invitational
   2N  "invitational, 11-12, 4+ clubs, no 4-card major"   shows points=d2n_inv_min..d2n_inv_max, C>=4, H<=3, S<=3, D<=3
       priority -1
 #
@@ -236,7 +249,7 @@ after 1D (P) when gf21, nt2 is invitational
 after 1D (P) when !inverted
   3D  "limit raise, {t_limit_raise_major_hcp_min}-12 HCP, four diamonds, no 4-card major"  shows D=4, hcp=t_limit_raise_major_hcp_min..t_over_13_hcp_min-1, H<=3, S<=3, !balanced
       priority -2
-after 1D (P) when gf21
+after 1D (P) when gf21p
   3C  "invitational jump shift, {t_limit_raise_major_hcp_min}-12 points, 6+ clubs"   shows C>=6, hcp>=t_limit_raise_major_hcp_min, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, H<=3, S<=3
       when  !weak_js3                  # with weak jump shifts 3C is weak (weak-jump-shifts.bid)
       priority -1
@@ -254,29 +267,29 @@ after 1C (P) when nt2 is game_forcing, !twalsh
 # ── Over 1♥ / 1♠ ───────────────────────────────────────────────────────
 after 1H (P)
   1S  "4+ spades, {resp_min}+ HCP"           shows S>=4, hcp>=resp_min
-      when  H<=2 | (!rhcp, (H=3, tp(H)>=11) | tp(H)>=13 | !inv_jump_raise) | (rhcp, H=3, hcp>=11 | S>=6 | (hcp>=10, S>=5 | shortest<=2)), hcp<=10 | (S>=C, S>=D) | (hcp<=12, C<=5, D<=5) | (gf21, hcp<=11 | points<=12)
+      when  H<=2 | (!rhcp, (H=3, tp(H)>=11) | tp(H)>=13 | !inv_jump_raise) | (rhcp, H=3, hcp>=11 | S>=6 | (hcp>=10, S>=5 | shortest<=2)), hcp<=10 | (S>=C, S>=D) | (hcp<=12, C<=5, D<=5) | (gf21p, hcp<=11 | points<=12)
       # 6-10 with 3+ hearts: raise; 11-12 with 4+: limit raise; 11+ with a longer minor: 2m first
       # (bba: with three hearts 1S from 11 HCP, or 10 with five spades or a doubleton; never with four hearts)
       when  !passed_hand
       sets forcing=round
   # passed hand: a one-level new suit is not forcing (Rick 2026-12-11)
   1S  "4+ spades, {resp_min}+ HCP"           shows S>=4, hcp>=resp_min
-      when  H<=2 | (!rhcp, (H=3, tp(H)>=11) | tp(H)>=13 | !inv_jump_raise) | (rhcp, H=3, hcp>=11 | S>=6 | (hcp>=10, S>=5 | shortest<=2)), hcp<=10 | (S>=C, S>=D) | (hcp<=12, C<=5, D<=5) | (gf21, hcp<=11 | points<=12)
+      when  H<=2 | (!rhcp, (H=3, tp(H)>=11) | tp(H)>=13 | !inv_jump_raise) | (rhcp, H=3, hcp>=11 | S>=6 | (hcp>=10, S>=5 | shortest<=2)), hcp<=10 | (S>=C, S>=D) | (hcp<=12, C<=5, D<=5) | (gf21p, hcp<=11 | points<=12)
       # 6-10 with 3+ hearts: raise; 11-12 with 4+: limit raise; 11+ with a longer minor: 2m first
       # (bba: with three hearts 1S from 11 HCP, or 10 with five spades or a doubleton; never with four hearts)
       when  passed_hand
   1N  "{resp_min}-10 HCP, no heart fit, no 4 spades"   shows hcp=resp_min..t_band_11_hcp_min-1, H<=2, S<=3
-      when  !gf21
+      when  !gf21p
   # 2/1 cards: a weak three-card raise (5-7 support points) may bid
   # 1NT; a 12-count with 13 points bids its 2/1 (Rick, 2026-11-07, #87;
   # responder-rebids.notes.md).
   1N  "Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, f1n
+      when  gf21p, f1n
       sets forcing=round
   1N  "{resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (lr is four_trumps, H=3, tp(H)>=t_limit_raise_support_support_points_min) | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, !f1n, !semi             # brill: a three-card limit raise starts here (3H below)
+      when  gf21p, !f1n, !semi             # brill: a three-card limit raise starts here (3H below)
   1N  "Semi-forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, !f1n, semi
+      when  gf21p, !f1n, semi
   # What partner reads from the 1NT above: also at most 13 declarer
   # points (GIB's tree: 12- total points; Rick 2026-11-25). An 11-count
   # with a six-card suit is 13 and rebids it at three; a longer suit or
@@ -285,37 +298,37 @@ after 1H (P)
   # judge it), and above the rules for the call, so the 1NT is read by
   # these alone (docs/LANGUAGE.md section 8; rkcb-1430.bid's idiom).
   1N  "Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, f1n
+      when  gf21p, f1n
       sets forcing=round
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   1N  "{resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (lr is four_trumps, H=3, tp(H)>=t_limit_raise_support_support_points_min) | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, !f1n, !semi
+      when  gf21p, !f1n, !semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   1N  "Semi-forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"   shows hcp=resp_min..t_over_13_hcp_min-1, H<=2 | (H=3, tp(H)<=t_raise_8_support_points_min-1, !passed_hand, weak3), S<=3, hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, !f1n, semi
+      when  gf21p, !f1n, semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   2S  "Strong jump shift: good six-card suit, a fit, or balanced 18+"  shows strong_jump_shift_major(S, H, D, C)  when strong_js, !wjs_on, !soloway, !passed_hand
       sets forcing=game
       sets forcing=game
   2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>D | (C=D, C<=4), S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
-      when  !gf21
+      when  !gf21p
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
       sets forcing=round               # with 4 spades and no longer minor: 1S first
   2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>D | (C=D, C<=4), S<=3 | (C>S, hcp>=t_over_13_hcp_min | C>=6)
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))   # limit values and a fit: raise first
       sets forcing=game               # with 4 spades and no longer minor: 1S first
   2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (H>=3, tp(H)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C | (D=C, D>=5), S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
-      when  !gf21
+      when  !gf21p
       when  H<=2 | (!rhcp, H=3 | tp(H)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
       sets forcing=round
   2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C | (D=C, D>=5), S<=3 | (D>S, hcp>=t_over_13_hcp_min | D>=6)
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       when  H<=2 | (!rhcp, H=3 | strength(tp(H), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, H>=4))
       sets forcing=game
   3H  "limit raise, {t_band_support_points_min}-12 support points, 3+ hearts"  shows H>=3, tp(H)=t_band_support_points_min..t_band_13_support_points_min-1 | (H>=4, tp(H)=t_limit_raise_support_support_points_min, shortest<=2), hcp<=t_over_13_hcp_min-1
@@ -337,17 +350,17 @@ after 1H (P)
 
 after 1S (P)
   1N  "{resp_min}-10 HCP, no spade fit"             shows hcp=resp_min..t_band_11_hcp_min-1, S<=2
-      when  !gf21
+      when  !gf21p
   # 2/1 cards: a weak three-card raise (5-7 support points) may bid
   # 1NT; a 12-count with 13 points bids its 2/1 (Rick, 2026-11-07, #87;
   # responder-rebids.notes.md).
   1N  "Forcing 1NT: {resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, f1n
+      when  gf21p, f1n
       sets forcing=round
   1N  "{resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (lr is four_trumps, S=3, tp(S)>=t_limit_raise_support_support_points_min) | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, !f1n, !semi             # brill: a three-card limit raise starts here (3S below)
+      when  gf21p, !f1n, !semi             # brill: a three-card limit raise starts here (3S below)
   1N  "Semi-forcing 1NT: {resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1
-      when  gf21, !f1n, semi
+      when  gf21p, !f1n, semi
   # What partner reads from the 1NT above: also at most 13 declarer
   # points (GIB's tree: 12- total points; Rick 2026-11-25). An 11-count
   # with a six-card suit is 13 and rebids it at three; a longer suit or
@@ -356,42 +369,42 @@ after 1S (P)
   # judge it), and above the rules for the call, so the 1NT is read by
   # these alone (docs/LANGUAGE.md section 8; rkcb-1430.bid's idiom).
   1N  "Forcing 1NT: {resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, f1n
+      when  gf21p, f1n
       sets forcing=round
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   1N  "{resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (lr is four_trumps, S=3, tp(S)>=t_limit_raise_support_support_points_min) | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, !f1n, !semi
+      when  gf21p, !f1n, !semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   1N  "Semi-forcing 1NT: {resp_min}-12 HCP, no spade fit or a weak three-card raise"   shows hcp=resp_min..t_over_13_hcp_min-1, S<=2 | (S=3, tp(S)<=t_raise_8_support_points_min-1, !passed_hand, weak3), hcp<=t_over_hcp_min-1 | points<=t_over_total_points_min-1, hcp+length_points<=t_heart_fit_weak_points_max
-      when  gf21, !f1n, semi
+      when  gf21p, !f1n, semi
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   2C  "{t_band_total_points_min}+ points, 4+ clubs"           shows C>=4, points>=t_band_total_points_min | C>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, C>D | (C=D, C<=4), C>=H
-      when  !gf21
+      when  !gf21p
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
       sets forcing=round
   2C  "Two over one: game forcing, 4+ clubs"           shows C>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), C>D | (C=D, C<=4), C>=H
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       when  !passed_hand | (!drury, !drury_rev)   # Drury (drury.bid) takes a passed hand's 2♣
       when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))   # limit values and a fit: raise first
       sets forcing=game
   2D  "{t_band_total_points_min}+ points, 4+ diamonds"        shows D>=4, points>=t_band_total_points_min | D>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min, D>C | (D=C, D>=5), D>=H
-      when  !gf21
+      when  !gf21p
       when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=round
   2D  "Two over one: game forcing, 4+ diamonds"        shows D>=4, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min), D>C | (D=C, D>=5), D>=H
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=game
   2H  "{t_band_total_points_min}+ points, 5+ hearts"          shows H>=5, points>=t_band_total_points_min | H>=6 | (S>=3, tp(S)>=t_band_support_points_min), suit_points>=t_band_suit_points_min
-      when  !gf21
+      when  !gf21p
       when  S<=2 | (!rhcp, S=3 | tp(S)>=13) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=round
   2H  "Two over one: game forcing, 5+ hearts"          shows H>=5, (!gf13, hcp>=t_over_hcp_min, points>=t_over_total_points_min) | (gf13, hcp>=t_over_13_hcp_min)
-      when  gf21, !passed_hand
+      when  gf21p, !passed_hand
       when  S<=2 | (!rhcp, S=3 | strength(tp(S), hcp, min_open)>=game) | (rhcp, hcp>=13 | (hcp>=12, shortest<=2) | (hcp>=11, S>=4))
       sets forcing=game
   3S  "limit raise, {t_band_support_points_min}-12 support points, 3+ spades"  shows S>=3, tp(S)=t_band_support_points_min..t_band_13_support_points_min-1 | (S>=4, tp(S)=t_limit_raise_support_support_points_min, shortest<=2), hcp<=t_over_13_hcp_min-1
@@ -406,7 +419,7 @@ after 1S (P)
       when inv_jump_raise, lr is four_trumps
       sets trump=S
   2H  "{t_band_hcp_min}+ points, 5+ hearts"       shows H>=5, hcp>=t_limit_raise_major_hcp_min, S<=2 | hcp>=t_over_13_hcp_min | (hcp>=t_over_hcp_min, shortest<=2) | (hcp>=t_band_hcp_min, S>=4)
-      when  h10, !gf21          # BBA: ten HCP and five hearts are enough (not a 2/1 game force)
+      when  h10, !gf21p          # BBA: ten HCP and five hearts are enough (not a 2/1 game force)
       sets forcing=round
   3C  "invitational jump shift, {t_invitational_jump_shift_total_points_min}-12 points, 6+ clubs"     shows C>=6, points=t_invitational_jump_shift_total_points_min..t_over_total_points_min-1, S<=2  when inv_js, !weak_js3, !js_hcp
   3C  "invitational jump shift, {t_invitational_jump_shift_total_points_min}-12 HCP, 6+ clubs"     shows C>=6, hcp=t_invitational_jump_shift_total_points_min..12, S<=2  when inv_js, !weak_js3, js_hcp
@@ -431,11 +444,16 @@ after 1M (P)
   # whose raises are Brill's.
   2M  "raise, 3+ {M}"
       shows M>=3, hcp>=resp_min, (tp(M)=t_raise_support_points_min..t_band_support_points_min-1, M=3 | tp(M)<=t_limit_raise_support_support_points_min-1 | shortest>=3) | (!inv_jump_raise, tp(M)<=t_band_13_support_points_min-1)
-      shows M>=4 | tp(M)>=t_raise_8_support_points_min | (M is H, S>=4) | !gf21 | passed_hand | !constr
+      shows M>=4 | tp(M)>=t_raise_8_support_points_min | (M is H, S>=4) | !gf21p | passed_hand | !constr
       when  !rhcp
       sets trump=M
   4M  "preemptive raise, 5+ {M}, weak" shows M>=5, hcp=t_preemptive_raise_weak_hcp_min..t_limit_raise_major_hcp_min-1
-      when  !rhcp
+      when  !rhcp, !prec
+      sets trump=M, limit=preempt
+  # Precision: the same call, alerted (it may hold game values; see the
+  # reader below and alerts.toml).
+  4M  "preemptive raise, 5+ {M}, weak" alert shows M>=5, hcp=t_preemptive_raise_weak_hcp_min..t_limit_raise_major_hcp_min-1
+      when  !rhcp, prec
       sets trump=M, limit=preempt
   2C  "game values with a fit, a three-card minor to start"
       when  !passed_hand | (!drury, !drury_rev)
@@ -481,12 +499,30 @@ after 1M (P)
       priority -2
   4M  "game in the fit, 13+ support points"
       shows M>=3, tp(M)>=13
+      when  !prec
       priority -3                      # no three-card minor either
+  4M  "game in the fit, 13+ support points" alert
+      shows M>=3, tp(M)>=13
+      when  prec                       # alerted: the wide 1M-4M below
+      priority -3
   2N  "11-12, balanced, no fit"        shows balanced, points=m2n_min..m2n_max, M<=2
       priority -1                      # a new suit first when there is one
   # Three-card support plays the 5-3 fit: 4M (2026-12-06, below).
   3N  "{t_over_total_points_min}-15, balanced, no fit"        shows balanced, points=t_over_total_points_min..t_major_total_points_min-1, M<=2
       priority -1
+  # Precision (Standard Modern Precision, Neill p. 69; Rick 2026-12-16): the
+  # 1M-4M is wide-ranging: a preempt, or game values with support when
+  # slam is remote, and opener has at most 15. Read by this one
+  # rule, as the other rules above make the call (the preempt, the 13+ game raise, the
+  # raises on hand points): the idiom of the 1NT readers earlier. Alerted
+  # (alerts.toml). Opener passes (rebids.bid).
+  4M  "to play: a preempt or game values with a fit, no slam interest"
+      alert
+      shows M>=5, hcp>=t_preemptive_raise_weak_hcp_min, hcp<=t_over_13_hcp_min+2 | M>=3, tp(M)>=t_band_13_support_points_min, hcp<=t_over_13_hcp_min+2
+      sets  trump=M, limit=preempt
+      when  prec
+      when  bare(C), !bare(C)          # never chosen: described only
+      priority 1
 
 # ── Weak jump shifts (general.jump_shifts.weak_2, weak_3) ─────────────
 # Bridge Bum: at the two level 2-5 HCP and six cards, at the three level

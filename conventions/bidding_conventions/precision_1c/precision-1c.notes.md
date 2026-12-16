@@ -437,6 +437,61 @@ agree), p = 1 +47, distance from par +60. Calls agreeing with BBA unchanged
 BBA's positions. Losses: 3M -> 4M with two weak raises (10 and 14 boards,
 -24 each) and 3H -> 4C (12, -21); gains over 3D and the 2NT wait.
 
+## Responses to 1M: 2/1 game force and 1M-4M (Rick 2026-12-16)
+
+`precision_1c:major_responses` (`standard`, default; `two_over_one`). The
+stock Standard-Modern-Precision card plays `two_over_one` and a forcing 1NT
+(set in the card repo, with this pack); BBA's Precision cards and every
+other card are unchanged. Implementation: `rules/base/responses.bid` reads
+`gf21p` = the 2/1 convention's own field, or a Precision card with
+`two_over_one`, so the 2/1 modules (responses, opener's rebids in
+`rebids.bid`, `game-force.bid` through `sets forcing=game`) are reused, not
+copied. `system_category` and the card's `two_over_one` field are not
+touched; weak-jump-shifts.bid keeps reading the card's field alone (so the SMP
+jump shifts stay as they were). Tests: `rules/base/smp-major-responses.test`.
+
+Where each part comes from:
+
+- **From the book (Neill):** responses to 1M are the partnership's
+  normal ones, and the book names a forcing 1NT and 2/1 game force as
+  options; a game force is 13+ HCP in value, a constructive raise about 8 to
+  a poor 11 HCP, and opener has exactly 11-15 (Part 1, chapter "1H and 1S
+  Openings", p. 69). Opener's two 2/1 rebid styles are in Part 2, "2/1
+  auctions": game forcing unless a suit is rebid (Lawrence style) p. 134,
+  and natural, every 2/1 a full game force, p. 135 (it points to Grant and
+  Rodwell). The book does not choose between them or define the 1NT
+  further.
+- **From the 2/1 cards (where the book is silent):** the 2/1 ranges
+  (12 HCP with 13 points or 13 HCP; read as the book's 13+ in value), the
+  forcing 1NT 6-12 and what opener does over it, the constructive raise
+  from 8 support points, and the continuations after a 2/1. The default
+  `rebid_style = bergen` is the closer fit to the book's second style (p.
+  135: 2M promises six, 2NT is 5332 and shows nothing special, a new suit
+  shows no extras); `lawrence` is the first style (p. 134). The card does
+  not set it.
+- **1M-4M (Rick 2026-12-16; book p. 69):** a preempt, or any hand with
+  three-card support and game values that sees slam as remote; the book
+  says it must be alerted, and that a double after they compete over it
+  shows the power raise with three-card support. Read
+  by one rule (`responses.bid`, the reader after `3N`): 5+ trumps from 5
+  HCP, or 3+ trumps with 13+ support points, up to 15 HCP (opener
+  cannot have more than 15, so responder's slam interest is the one
+  case it is not for); chosen as before (the preempt rule, the 13+ game
+  raise at priority -3), both now alerted on a Precision card;
+  `alerts.toml` has the entry. Opener passes (`rebids.bid`, priority 30,
+  above the keycard asks): the book gives opener no slam try over it, not
+  even with a maximum (checked pp. 69, 125-135), so there is no maximum
+  exception. The double after interference is not built (gap).
+- **Not in the book, ours:** the 2/1 1NT being non-forcing on a card that
+  sets neither field (the stock card sets `forcing`).
+
+**Open question for Rick (1D).** Over 1D the 2C response is left as it was:
+natural, 11+, forcing one round, not a 2/1 game force. The book's 1D
+responses (p. 59, a known gap in the page-by-page audit) are a separate
+structure, and a 1D opener may be short. Should 1D-2C/2H become game-forcing
+when `major_responses = two_over_one`, or follow the book there? Not changed
+here.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
@@ -458,3 +513,5 @@ our 1C opening" (pp. 147-149), "Negative free bids at the 2-level" (pp. 150-152)
 "Transfers after 1D-(2C) and 1D-(3C)" (p. 153). Everything read from the
 private copy, cited by chapter and page, no text or example hand taken. The
 natural-2C defence is our own judgment (the book has no defender's side).
+
+Responses to 1M (2026-12-16): Neill, Standard Modern Precision 2nd ed., Part 1 "1H and 1S Openings" p. 69; Part 2 "2/1 auctions" pp. 134-135; "Taking full advantage of limited openers" pp. 125-126 checked for the 1M-4M and found nothing on it. Rick 2026-12-16 (play 2/1 game force, 1M-4M wide and alerted, opener passes).
