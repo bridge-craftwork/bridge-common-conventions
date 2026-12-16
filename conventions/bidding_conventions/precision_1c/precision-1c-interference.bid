@@ -286,7 +286,7 @@ after 1C:strong_club (P) 1D (1x) 1y (P) | 1C:strong_club (P) 1D (1x) 2y (P) | 1C
 # whose 4th seat opponent bids on shows the full game force by a cue bid or
 # 2NT: not written.)
 after 1C:strong_club (1x) P (P) X (P) | 1C:strong_club (2x) P (P) X (P) when vi is smp
-  P   "penalty pass: five or more good cards in their suit"
+  P   "penalty pass, five or more good cards in their suit"
       shows x>=5, top5(x)>=3
       when  x is not C
       priority 3
