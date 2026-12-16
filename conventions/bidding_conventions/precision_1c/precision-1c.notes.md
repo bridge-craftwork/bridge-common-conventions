@@ -403,6 +403,33 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
+**Opener after a game-forcing response to interference, and responder after the
+reopening double (2026-12-16, SMP queue item b; Neill pp. 46-48, 53-54).** (1) The
+natural game-force development of `precision-1c-gf.bid` required that the opponents
+have been silent, so after 1C (1H) 1S or 1C (X) 1S nothing but the game fallbacks of
+base.bid answered (a jump to 3NT or 4M). A second block now runs the new-suit and
+long-suit part of the ladder when they have bid (a new suit of five, a long suit again,
+never their own suit: that would be a cue bid), one rung below the uncontested ladder so
+total tricks, the penalty double and every convention rule outrank it. The book says only
+that the auction develops as after 1C-1H. **Measured and left out:** the three-card raise
+of a five-card major and notrump with their suit stopped lost to the generic game
+fallbacks on random deals (bid-pbn, SMP card against 21GF-GIB, 1,000 deals each, DD
+scores, branch minus base over the changed boards: with both, 1C (1H) -318 IMPs over 777
+changed boards and 1C (2D) +584 over 579; without the notrump, -87 over 543 and +642 over
+554; without either, +221 over 500 and +510 over 456): the raise cost 246 IMPs over 96 boards (a direct 4M beat 2M followed by a
+slam try), the notrump 256 over 215 (a direct 3NT beat 2NT). So the generic game
+fallbacks answer those hands. **Open question for Rick:** the 1C-1H opener rules (1NT
+17-19, 2NT 22-24 and so on, written for the uncontested auctions) are not repeated for the
+contested ones. (2) 1C (1x) P (P) X P and 1C (2x) P (P) X P: responder, who passed 0-5
+or trapped, converts the takeout double to penalty with five or more cards headed by
+three of the top five in their suit, otherwise bids the best side suit of four or more
+cards with 0-5 HCP, or 1NT with 4-5 HCP and their suit stopped. Measured on 1,000 deals
+(opener with a takeout shape, East a six-card diamond overcall, responder 0-5): +5,096
+IMPs over 974 changed boards against passing every hand (a pass of the double with
+no diamond stack leaves them in a making 2D doubled). Not written: the trap-passer's cue
+bid or 2NT after the fourth hand bids another suit (p. 54), and the jump or 1NT with a
+good five-card suit (the book gives no hand type beyond "very good for the pass").
+
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
