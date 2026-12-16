@@ -366,6 +366,24 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
+**The stock SMP card (2026-12-16, SMP queue item a; rusty-bidding-bot
+`cards/json/Standard-Modern-Precision.json`, a separate small PR there).** The book audit
+(pages 13-91) found the card out of step with the book. Fixed on the card: 2NT opening
+`smp` (already explicit since the 12-13 card commit; the audit had read the `.bbsa`,
+whose import has no key for it and says `bba`, so the JSON is the card to use),
+`rebid_ladder = smp` written out (1NT 17-19, 2NT 22-24, 3NT 25-27: Neill p. 15),
+`transfers_over_clubs` on (p. 153), Serious 3NT on (Rick 12-09, Part 2; the book's
+slam section), XYZ on (it already ran through checkback; now explicit). In this pack:
+the natural 2C opening carries the `alert` flag (Neill p. 74) and has an `alerts.toml`
+entry (`bidding_conventions/precision_1c`, rule alert), so the ACBL regulator alerts it
+as well (it left natural calls unalerted before); the weak-two rule texts quote the
+card's minimum length (`{d_len}+ diamonds`) instead of "six", which was wrong whenever
+`min_length` was 5 (third seat, the SMP card). No bidding changes in the pack.
+Open: the stock `.bbsa` (`cards/bbsa/Standard-Modern-Precision.bbsa`) cannot carry the
+precision fields; a client that reads the `.bbsa` instead of the JSON gets
+`two_nt_opening = bba` and none of the above. Rick: should the JSON always win for the
+stock name?
+
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
