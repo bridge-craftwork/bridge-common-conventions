@@ -1,0 +1,35 @@
+card    Standard-Modern-Precision bidding_conventions/precision_1c:major_responses=two_over_one major_openings.one_nt_response.forcing=true
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# Standard Modern Precision, responses to 1M (Neill p. 69; 2/1 auctions
+# pp. 134-135). The book leaves 2/1 game force and a forcing 1NT to the
+# partnership; Rick (2026-12-16) plays both. Hands are our own.
+# ── 1M-4M: a preempt up to game values with a fit, no slam interest (p. 69)
+S 52.KQ97432.5.942       | 1H P | 4H | seven hearts: a preempt
+S KJ9753.4.52.J932       | 1S P | 4S | six spades: a preempt
+# Opener has at most 15 and passes, whatever the maximum: the book gives
+# him no slam try over it (p. 69).
+N KQ872.K5.Q94.J52       | 1S P 4S P | P | a minimum
+N AKQ872.K5.KQ4.J5       | 1S P 4S P | P | a 15-count maximum with a six-card suit
+N AKQ92.A5.KQ4.J52       | 1S P 4S P | P | a maximum with a keycard
+N AQJ973.A5.KQ4.Q5       | 1S P 4S P | P | a maximum, controls everywhere
+# ── 2/1 game force, as the 2/1 cards play it (pp. 69, 134-135)
+S K52.J74.AJ63.Q75        | 1S P | 2S | three-card support, 11 HCP: a constructive raise
+S Q5.K72.A98.KJ652       | 1S P | 2C | game values, clubs: a 2/1
+S AK5.Q72.KJ8.A965       | 1S P | 2C | game values, clubs: a 2/1
+S Q5.A97.K98.QJ652       | 1S P | 2C | game values, clubs: a 2/1
+S K5.QJ763.A98.Q52       | 1S P | 2H | game values, hearts: a 2/1
+S KQ9.A7.Q98.K6543       | 1H P | 2C | game values, no fit: a 2/1
+S K52.J7.Q9.AJ6532       | 1H P | 1NT | 11 HCP, no 2/1 values: a forcing 1NT
+S Q52.J7.Q98.K6543       | 1H P | 1NT | 6-9 HCP, no fit: a forcing 1NT
+# opener after the 2/1 (the 2/1 cards' continuations): the game is forced
+N AQ872.K5.Q94.J52       | 1S P 2C P | 2NT | five spades, no second suit: the waiting 2NT
+N AQ872.K5.Q94.J52       | 1S P 2D P | 2NT | five spades, no second suit: the waiting 2NT
+N AQ872.K5.Q94.J52       | 1S P 1N P | 2C | forcing 1NT: a three-card club suit
+# ── the card without the field plays 2C as 11+, forcing one round
+card    Standard-Modern-Precision
+S Q5.K72.A98.KJ652       | 1S P | 2C | 12 HCP: natural, forcing one round
+S 52.KQ97432.5.942       | 1H P | 4H | the preempt is the same
+N AKQ872.K5.KQ4.J5       | 1S P 4S P | P | opener passes on a Precision card either way

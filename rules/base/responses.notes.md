@@ -742,6 +742,15 @@ boards of 6,885 on each of 21GF-DEFAULT, 21GF-GIB and Brill (all at the 2/1
 response, as intended). Adopted as standard practice on a neutral DD result (Rick to
 confirm).
 
+## Standard Modern Precision over 1M (Rick 2026-12-16)
+
+The SMP card plays the 2/1 game force and a forcing 1NT over 1M through
+`gf21p` (the define after `inv_jump_raise`), not through `system_category`;
+1M-4M is read wide on a Precision card and opener passes. The reasons, the
+split between the book and the 2/1 cards, and the open question over 1D are
+in `conventions/bidding_conventions/precision_1c/precision-1c.notes.md`,
+"Responses to 1M".
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -806,3 +815,4 @@ confirm).
     secondary. The suit-quality bar (two of A K Q) is Walker's phrase and
     the nearest numeric reading of "good" in the others.
 - **Strong one-level path (2026-12-13):** `docs/strong-one-level-path.md` (design, sources) and `rules/slam/relay-continuations.notes.md` (decisions, measurement, sources): Cohen, Bridge World Standard, ACBL fourth-suit forcing, Dubois, Walker.
+- **Standard Modern Precision over 1M (2026-12-16):** Neill, Standard Modern Precision 2nd ed., p. 69 (responses to 1H and 1S, the jump to game), pp. 134-135 (2/1 auctions); read from the private copy, cited by page, no text taken.

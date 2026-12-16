@@ -134,6 +134,21 @@ options = ["smp", "smp_19_20", "bba"]
 default = "smp"
 level = 8
 
+# Responses to a one-level major opening (11-15 in Precision). standard:
+# new suits at the two level are natural, 11+, forcing one round, and 1NT
+# is 6-10. two_over_one: 2/1 game force as the 2/1 cards play it, with their
+# continuations and 1NT (Neill p. 69 leaves the choice to the partnership:
+# the partnership may play a forcing 1NT and 2/1 game force; Rick 2026-12-16, the stock
+# Standard-Modern-Precision card plays it). Over 1D the 2C is left as it
+# was (open question, precision-1c.notes.md).
+[treatments.major_responses]
+kind = "enum"
+label = "Responses to 1M"
+desc = "standard: 2C/2D/2H natural, 11+, forcing one round, 1NT 6-10; two_over_one: 2/1 game force with the 2/1 cards' continuations and 1NT"
+options = ["standard", "two_over_one"]
+default = "standard"
+level = 8
+
 [[deals]]
 name = "Strong 1C, unbalanced"
 file = "deals-opening-1c-unbalanced.dlr"
