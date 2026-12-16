@@ -123,3 +123,50 @@ after 1D (1M)
   3D  "Six or more diamonds, less than invitational"
       shows D>=6, hcp=5..9
       priority 4
+
+# ── Opener's second call after 1D (1H) 1S (Neill p. 141): the responder's 1S
+# promises five spades, so three spades raise, and the call is limited:
+#   1NT  11-13, denies three spades, no promise of a stopper in their suit
+#   2C   both minors, five and four or better (a hand too strong for 1NT)
+#   2D   six or more diamonds
+#   2H   the cue bid: maximum unbalanced with three spades, or balanced 11-13
+#        with four spades ("two and a half spades")
+#   2S   a minimum raise with three spades (or four, unbalanced)
+#   3S   a maximum unbalanced raise with four
+# The book gives the shapes, not the HCP bands, for the raises: the
+# 13 and 12 splits are ours.
+after 1D (1H) 1S (P)
+  1N  "11-13 HCP, balanced, at most two spades"
+      shows balanced, hcp=11..13, S<=2
+      priority 2
+  2C  "both minors, five and four or better"  alert
+      shows C>=4, D>=4, C+D>=9, S<=2, !balanced
+      priority 2
+  2D  "six or more diamonds"
+      shows D>=6, S<=2
+      priority 2
+  2H  "cue bid: a maximum raise with three spades, or balanced 11-13 with four spades"  alert
+      shows S>=3, (S=3, !balanced, hcp>=13) | (S>=4, balanced, hcp=11..13)
+      artificial
+      priority 2
+  2S  "raise: a minimum with three spades, or an unbalanced four"
+      shows (S=3, hcp<=12) | (S>=4, !balanced, hcp<=12)
+      sets  trump=S
+      priority 2
+  3S  "raise: four spades, maximum, unbalanced"
+      shows S>=4, !balanced, hcp>=13
+      sets  trump=S
+      priority 2
+
+# Over their overcall of the response, 1D (P) 1H (1S) (p. 142): 1NT with a
+# spade stopper and a doubleton heart, 2C both minors, 2D six diamonds.
+after 1D (P) 1H (1S)
+  1N  "11-13 HCP, balanced, a spade stopper, at most two hearts"
+      shows balanced, hcp=11..13, H<=2, stop(S)
+      priority 2
+  2C  "both minors, five and four or better"  alert
+      shows C>=4, D>=4, C+D>=9, H<=3, !balanced
+      priority 2
+  2D  "six or more diamonds"
+      shows D>=6, H<=3
+      priority 2

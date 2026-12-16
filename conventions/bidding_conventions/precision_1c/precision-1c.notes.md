@@ -366,6 +366,18 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
+**The 1D opener's second call over interference (2026-12-16, SMP queue item b; Neill pp.
+141-142).** After 1D (1H) 1S (P): 1NT 11-13 with at most two spades (no stopper promised),
+2C both minors, 2D six diamonds, 2H the cue bid (a maximum unbalanced three-card raise or
+a balanced 11-13 four-card raise), 2S a minimum three-card raise, 3S a maximum unbalanced
+four-card raise; after 1D (P) 1H (1S): 1NT with a spade stopper and at most two hearts,
+2C both minors, 2D six diamonds (the support double is the generic one). Before, the
+generic rebids answered with a 12-14 notrump and a five-card diamond rebid. The HCP
+splits of the raises are ours; a balanced 13 with exactly three spades has no call
+of its own (the book's table is silent) and falls to the generic rules. Not written:
+responder's later calls in competition (pp. 145-146: the scrambling 2NT, the penalty
+double), the 1NT-response structure (p. 142), the reopening double over a pass.
+
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
