@@ -70,3 +70,47 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked
   # Nothing else: notrump.
   cheapest(N) "no fit, no suit to show, notrump"
       priority -29
+
+# ── The same development over their interference (Neill pp. 46-48: after a
+# game-forcing response to an overcall or a double the auction develops just
+# like uncontested, doubles are penalty). Opener's call after 1C (1H) 1S, 1C (X)
+# 1S, the responder's own second call: the same ladder, never in their suit
+# (that would be a cue bid), notrump only with their suit stopped. The
+# uncontested rules above stay as the model; these sit one rung lower so the
+# competitive rules (total tricks, penalty doubles) and every convention rule
+# outrank them (SMP queue item b, 2026-12-16).
+when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !asked, !pass_forcing
+  cheapest(S) "raise, three or more spades, sets the suit"
+      shows S>=3
+      when  partner.S.min>=5, they.strain is not S
+      sets  trump=S
+      priority -21
+  cheapest(H) "raise, three or more hearts, sets the suit"
+      shows H>=3
+      when  partner.H.min>=5, they.strain is not H
+      sets  trump=H
+      priority -21
+  cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
+      when  partner.S.min<=4, !me.named(S), they.strain is not S
+      priority -24
+  cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
+      when  partner.H.min<=4, !me.named(H), they.strain is not H
+      priority -24
+  cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
+      when  partner.D.min<=4, !me.named(D), they.strain is not D
+      priority -24
+  cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
+      when  partner.C.min<=4, !me.named(C), they.strain is not C
+      priority -24
+  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), they.strain is not S
+      priority -26
+  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), they.strain is not H
+      priority -26
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), they.strain is not D
+      priority -26
+  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), they.strain is not C
+      priority -26
+  cheapest(N) "no suit to show, notrump, their suit stopped"
+      shows stop(they.strain)
+      priority -30
+

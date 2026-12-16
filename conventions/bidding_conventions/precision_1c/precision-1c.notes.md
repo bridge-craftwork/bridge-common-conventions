@@ -366,6 +366,26 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
+**Opener after a game-forcing response to interference, and responder after the
+reopening double (2026-12-16, SMP queue item b; Neill pp. 46-48, 53-54).** (1) The
+natural game-force development of `precision-1c-gf.bid` required that the opponents
+have been silent, so after 1C (1H) 1S or 1C (X) 1S nothing but the game fallbacks of
+base.bid answered (a jump to 3NT or 4M). A second block now runs the same ladder when
+they have bid: a raise of a five-card major with three cards, a new suit of five, a
+long suit again, notrump only with their suit stopped; never their own suit (that would
+be a cue bid), one rung below the uncontested ladder so that total-tricks, the penalty
+double and every convention rule outrank it. The book says only that the auction
+develops as after 1C-1H, so the block is the generic ladder, not the 1C-1H opener rules
+(1NT 17-19, 2NT 22-24 and so on, which are written for the uncontested auctions):
+**open question for Rick:** should those rebids be repeated for the contested auctions
+with the same ranges? (2) 1C (1x) P (P) X P and 1C (2x) P (P) X P: responder, who
+passed 0-5 or trapped, converts the takeout double to penalty with five or more cards
+headed by three of the top five in their suit, otherwise bids the best side suit of four
+or more cards with 0-5 HCP, or 1NT with 4-5 HCP and their suit stopped. Not written: the
+trap-passer's cue bid or 2NT after the fourth hand bids another suit (p. 54), and the
+jump or 1NT with a good five-card suit (the book gives no hand type beyond "very
+good for the pass"). Before this the pass was every hand's choice.
+
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
