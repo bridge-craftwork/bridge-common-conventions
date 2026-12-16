@@ -26,7 +26,11 @@ side that made the first differing call, p-weighted errors (`errors_p`, profile 
 392 boards changed; EW **contract errors +42 IMPs** (p = 1: +44), halves **+20 / +22**, 10 better
 and 7 worse beyond 0.05 IMP; EW **doubling errors 256 IMPs lower** (fewer missed doubles
 of their failing contracts). Modest, but both halves agree and both verdicts point the same
-way. Tripwire in the PR.
+way. **Tripwire** (`compare --limit 50`, all scenarios, branch against `--rules-at origin/bottom-review`): 22 of 17,205
+boards changed, every one a 1C-1H auction where the corpus opponent is a 2/1 card acting in the fourth seat
+(Mathe 2, SCS16_1C_3-Suit_Resp and neighbours 20); the "(no rule)" count is 17 before and after.
+Our partner reads the new X and overcalls by the same rules (`explain-auction`: no "(no rule)" on them).
+`bid test` 6,029 / 6,029; `bid check`, `desc_lint.py` clean.
 
 ## Sources
 
