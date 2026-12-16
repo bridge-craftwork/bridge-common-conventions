@@ -378,8 +378,8 @@ that the auction develops as after 1C-1H. **Measured and left out:** the three-c
 of a five-card major and notrump with their suit stopped lost to the generic game
 fallbacks on random deals (bid-pbn, SMP card against 21GF-GIB, 1,000 deals each, DD
 scores, branch minus base over the changed boards: with both, 1C (1H) -318 IMPs over 777
-boards and 1C (2D) +584 over 435; without the notrump, -87 and +642; without either, +221
-and +510): the raise cost 246 IMPs over 96 boards (a direct 4M beat 2M followed by a
+changed boards and 1C (2D) +584 over 579; without the notrump, -87 over 543 and +642 over
+554; without either, +221 over 500 and +510 over 456): the raise cost 246 IMPs over 96 boards (a direct 4M beat 2M followed by a
 slam try), the notrump 256 over 215 (a direct 3NT beat 2NT). So the generic game
 fallbacks answer those hands. **Open question for Rick:** the 1C-1H opener rules (1NT
 17-19, 2NT 22-24 and so on, written for the uncontested auctions) are not repeated for the
