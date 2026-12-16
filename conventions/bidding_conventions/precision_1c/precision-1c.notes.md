@@ -226,10 +226,28 @@ the reverse 2H 14-15 non-forcing (p. 57), jump 3C five-five 13-15, 3D a long goo
 or more diamonds, 2H 11-13 balanced (says nothing about hearts), 2S the
 undisclosed splinter, 2NT/3NT exactly 4-4-4-1 (over 2C) or six diamonds balanced
 (over 2D), 3D/3H/3S the diamond hands; responder after 2H: 3NT, the 2S puppet,
-3 of the minor invitational. **Not written**: the 2NT that asks which splinter,
-the 3C "three cards in your minor, five in the other, four of a major" call and its
-3D ask, responder's 2NT slam try after 2H, the passed-hand variant, interference
-over 1D (P3).
+3 of the minor invitational. **Not written**: responder's 2NT slam try after 2H, the
+passed-hand variant, interference over 1D (P3).
+
+**1D structure, SMP queue item b (2026-12-16; Rick: over 1D follow the book's own
+structure, not 2/1).** Added in `precision-1d.bid` (priority 3, above the generic 2/1-style
+rules, which still answer on the cards that do not play SMP):
+- Responder: 2C game forcing or invitational with a long club suit, no four-card major
+  unless six clubs and game forcing; 2D the forcing raise, alerted, including the
+  invitational both-minors hand (then 3C after opener's 2H); a four-card major is bid first
+  even with a five-card minor and game values (p. 56, 59). Passed hands keep the generic rules.
+- Opener over 2C/2D: 3C artificial (exactly three cards in responder's minor, five in the
+  other, a four-card major, unbalanced, game forcing), responder's 3D asks, 3H/3S answers
+  (pp. 60-62); the splinter 2S is answered to responder's 2NT by steps (3C spades, 3D
+  hearts, 3H the other minor; a splinter is never in diamonds). Opener's 2D over 2C no
+  longer includes the 3C hand.
+- Responder after 2H: 3H/3S six of the minor, five of the major, game forcing (the generic
+  "raise, 4+H, slam interest" had misread it).
+- After a one-of-a-major response (p. 56): four trumps raise (2M with balanced 11-13 or
+  unbalanced 10-12, 3M with unbalanced 13-15); 1NT now denies four-card support.
+  Deviations: the HCP thresholds of 2C/2D (12+ game forcing, 11 or 11-12 invitational) are
+  ours, the book gives no numbers; steps of the splinter answer are ours where the book
+  leaves the suit set open.
 
 ## P2d: the 2C opening and the 2D opening (pp. 74-84)
 

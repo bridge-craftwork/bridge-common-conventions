@@ -18,8 +18,14 @@
 #   2C    both minors, or 1-4-4-4 / 1-4-5-3 / 1-4-3-5 after 1S: the "no spade
 #         fit" call, p. 57; responder takes a preference or bids the major
 #   2H    the reverse over 1S: 14-15, five diamonds, four hearts: not forcing
-# Not written: Part 2's 1D-2C/2D structure (the 2H puppet, the 2S splinter,
-# opener's 3C three-card call), which waits for the transfers after 1D-(2C).
+# After a major response with four trumps (pp. 56-57): balanced 11-13 raises to
+# 2M, unbalanced 10-12 raises to 2M, unbalanced 13-15 to 3M; three trumps never
+# raise, and 1NT is for the hand without four-card support.
+# Responder's 2C and 2D, the opener's 3C three-card call with its 3D major
+# ask and the 2NT splinter ask follow the book's table (pp. 59-62, SMP
+# queue item b, Rick 2026-12-16: over 1D the book's own structure, not 2/1).
+# Not written: the 2NT slam ask after 2H, a passed hand's nonforcing 2m, the
+# 2D-2NT puppet continuations.
 
 module precision-1d "Precision 1♦: responses and rebids of the limited opening"
   kind   convention
@@ -45,12 +51,67 @@ after 1D (P)
   3S  "Seven spades, 6-9 HCP"  alert  shows S>=7, hcp=6..9
       priority 2
 
+# Responder's 2C and 2D (Neill p. 59): game forcing, or invitational with a long
+# minor or both minors; no four-card major unless six of the minor and game
+# forcing. A balanced hand bids notrump (above), so these are unbalanced or
+# long-minor hands. 2D is the forcing raise (alerted); 2C is not.
+after 1D (P)
+  2C  "game forcing, or invitational with six or more clubs or both minors, no four-card major"
+      shows C>=4, !balanced, hcp>=12, S<=3, H<=3
+      sets  forcing=round
+      priority 3
+  2C  "game forcing with six or more clubs, a four-card major allowed"
+      shows C>=6, hcp>=12
+      sets  forcing=round
+      priority 3
+  2C  "invitational: six or more clubs, 11 HCP"
+      shows C>=6, S<=3, H<=3, hcp=11..11
+      sets  forcing=round
+      priority 3
+  2D  "forcing raise: game forcing, or invitational with both minors, no four-card major"  alert
+      shows D>=4, !balanced, hcp>=12, S<=3, H<=3
+      sets  forcing=round
+      priority 3
+  2D  "forcing raise with six or more diamonds, game forcing, a four-card major allowed"  alert
+      shows D>=6, hcp>=12
+      sets  forcing=round
+      priority 3
+  2D  "invitational: both minors, at least nine cards, 11-12 HCP"  alert
+      shows C>=4, D>=4, C+D>=9, S<=3, H<=3, hcp=11..12
+      sets  forcing=round
+      priority 3
+
+# A four-card major is bid first, even with a five-card minor and game values;
+# only a game-forcing hand with six of the minor starts there (p. 56).
+after 1D (P)
+  1H  "4+ hearts, 6+ HCP"
+      shows H>=4, hcp>=6, H>=S, H>S | H=4, (C<=5) | (D<=5) | (hcp<=11), H<=6 | hcp>=10
+      when  !passed_hand
+      sets  forcing=round
+      priority 3
+  1S  "4+ spades, 6+ HCP"
+      shows S>=4, hcp>=6, S>H | S>=5, S>=H, (C<=5) | (D<=5) | (hcp<=11), S<=6 | hcp>=10
+      when  !passed_hand
+      sets  forcing=round
+      priority 3
+
 # Opener's notrump rebid is 11-13 whatever the base says: this opening never has
 # 14-16 balanced (that is the 1NT opening).
-after 1D (P) 1H (P) | 1D (P) 1S (P)
-  1N  "11-13 HCP, balanced"
-      shows balanced, hcp=11..13
+after 1D (P) 1y (P) when y is H | y is S
+  1N  "11-13 HCP, balanced, no four-card support"
+      shows balanced, hcp=11..13, y<=3
       priority 2
+  # Four trumps (Neill p. 56): balanced 11-13 and unbalanced 10-12 raise to the
+  # two level, unbalanced 13-15 to the three level.
+  2y  "raise: four {y}, 11-13 balanced or 10-12 unbalanced"
+      shows y>=4, (balanced, hcp=11..13) | (!balanced, hcp=10..12)
+      sets  trump=y
+      priority 2
+  3y  "raise: four {y}, 13-15 HCP, unbalanced"
+      shows y>=4, !balanced, hcp=13..15
+      sets  trump=y
+      priority 2
+after 1D (P) 1H (P) | 1D (P) 1S (P)
   2N  "six diamonds, balanced, 14-15 HCP, not forcing"
       shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp=14..15
       priority 2
@@ -94,7 +155,7 @@ after 1D (P) 1S (P)
 # major. 2NT, slam interest asking for a four-card minor, is not written.
 after 1D (P) 2C (P)
   2D  "five or more diamonds, unbalanced, fewer than four clubs, not game forcing"  alert
-      shows D>=5, !balanced, C<=3
+      shows D>=5, !balanced, C<=3, (C<=2) | (S<=3, H<=3)
       artificial
       priority 2
 after 1D (P) 2y (P) when y is C | y is D
@@ -130,6 +191,57 @@ after 1D (P) 2D (P)
   3N  "Six diamonds, balanced, maximum"  alert  shows D>=6, S<=3, H<=3, C<=3, shortest>=2, hcp>=13
       artificial
       priority 2
+# Opener's 3C (Neill pp. 60, 61): exactly three cards in responder's minor, five
+# in the other minor and a four-card major, unbalanced, game forcing; responder's
+# 3D asks which major, and opener names it (3H hearts, 3S spades).
+after 1D (P) 2C (P)
+  3C  "artificial: three clubs, five diamonds, a four-card major, game forcing"  alert
+      shows C=3, D>=5, (S>=4) | (H>=4), !balanced
+      artificial
+      sets  forcing=game
+      priority 3
+after 1D (P) 2D (P)
+  3C  "artificial: three diamonds, five clubs, a four-card major, game forcing"  alert
+      shows D=3, C>=5, (S>=4) | (H>=4), !balanced
+      artificial
+      sets  forcing=game
+      priority 3
+after 1D (P) 2y (P) 3C (P) when y is C | y is D
+  3D  "asks which major opener holds"  alert
+      shows hcp>=12, (S>=3) | (H>=3)
+      artificial
+      priority 3
+after 1D (P) 2y (P) 3C (P) 3D (P) when y is C | y is D
+  3H  "four hearts"  alert  shows H>=4
+      priority 3
+  3S  "four spades"  alert  shows S>=4
+      priority 2
+# The 2S splinter (undisclosed singleton) and responder's 2NT ask: the answer is
+# the step of the short suit, spades first, then hearts, then the other minor
+# (a splinter is never in diamonds).
+after 1D (P) 2y (P) 2S (P) when y is C | y is D
+  2N  "asks which suit is short"  alert
+      shows hcp>=12
+      artificial
+      priority 3
+after 1D (P) 2C (P) 2S (P) 2N (P)
+  3C  "singleton or void in spades"  alert  shows S<=1
+      artificial
+      priority 3
+  3D  "singleton or void in hearts"  alert  shows H<=1
+      artificial
+      priority 2
+after 1D (P) 2D (P) 2S (P) 2N (P)
+  3C  "singleton or void in spades"  alert  shows S<=1
+      artificial
+      priority 3
+  3D  "singleton or void in hearts"  alert  shows H<=1
+      artificial
+      priority 2
+  3H  "singleton or void in clubs"  alert  shows C<=1
+      artificial
+      priority 1
+
 after 1D (P) 2y (P) 2H (P) when y is C | y is D
   3N  "to play, opener's hearts and spades unknown"  shows hcp>=13
       priority 1
@@ -141,6 +253,20 @@ after 1D (P) 2y (P) 2H (P) when y is C | y is D
   3y  "invitation, 11-12 HCP, a long minor"   shows hcp=11..12, y>=6
       priority 1
   P   "Nothing"  priority -5
+# Six of the minor and five of a major, game forcing (p. 60).
+after 1D (P) 2y (P) 2H (P) when y is C | y is D
+  3H  "six {y} and five hearts, game forcing"  alert
+      shows y>=6, H>=5, hcp>=12
+      sets  forcing=game
+      priority 2
+  3S  "six {y} and five spades, game forcing"  alert
+      shows y>=6, S>=5, hcp>=12
+      sets  forcing=game
+      priority 2
+after 1D (P) 2D (P) 2H (P)
+  3C  "invitation, 11-12 HCP, both minors, at least nine cards"
+      shows C>=4, D>=4, C+D>=9, hcp=11..12
+      priority 1
 after 1D (P) 2y (P) 2H (P) 2S (P) when y is C | y is D
   2N  "forced, opener declares"  alert  artificial
       priority 2
