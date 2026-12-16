@@ -295,3 +295,17 @@ N AQ752.K43.J84.62         | 2C 3C P | P | the same, four hearts only
 card    21GF-DEFAULT competitive_bidding/michaels=true competitive_bidding/michaels:over_major=true
 ew-card Standard-Modern-Precision
 N KQ52.AJ973.43.62         | 2C 3C P | P | their natural 2C: no two-suiter advance either
+
+# The Unusual 4NT over their weak 2S (Rick, 2026-12-15): both minors, five-five,
+# short of 20 total points; with 20+ the 4S cue (vs-preempts.bid) is the call, GIB's
+# 4S / 4NT split. Locked here after a sweep read 4NT as unreachable over 2S.
+card    21GF-DEFAULT
+dealer  N
+vul     None
+E 4.Q.AQJ765.AQJ53         | 2S | 4NT | five-five minors, 16 HCP, short of 20 total points: Unusual 4NT
+E K..AQ9543.AQ5432         | 2S | 4NT | six-five, a void in hearts: 4NT
+E 4.4.AKQ72.AKQ963         | 2S | 4S  | 20+ total points: the cue bid, not 4NT
+W 4.A5.KQ972.KQ963         | 2S P P | 3D | balancing seat: natural, not the direct-seat 4NT
+S 4.Q.AQJ765.AQJ53         | P 2S | 4NT | the same hand in third seat after a pass: Unusual 4NT
+W 72.Q92.J654.KJ72         | 2S 4NT P | 5C | advancer: clubs when the minors are equal
+W 8.QJ2.KJ653.K765         | 2S 4NT P | 5D | advancer prefers the longer diamonds
