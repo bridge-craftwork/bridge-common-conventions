@@ -48,6 +48,16 @@ in the major and in notrump (13 and 12), so 6M costs 10 points at
 matchpoints and nothing at IMPs. Kept as written; question for Rick: at
 matchpoints should a balanced answerer with only a 4-4 fit prefer 6NT?
 
+**Ruling (Rick, 2026-12-15): keep 6M.** With a 4-4 major fit the answer is six of
+the major, not 6NT, at matchpoints as at IMPs, even though the two make alike
+at double dummy and notrump can score a little better at matchpoints. No rule
+change was needed: the suit answers (priority 5) already outrank 6NT
+(priority 4) once the answerer sees the fit. Locked by three `.test` cases on
+21GF-GIB (`scoring MP`: Ned_3-Level_Resp_to_1N 11 gives 6S and
+Optimistic_Minimum 18 gives 6H; the heart board again at IMPs). The
+jacoby-transfers 4NT answers keep their own matchpoint preference for 6NT
+(`jacoby-transfers.test`); this ruling is about the 5NT choice of slams only.
+
 ## Sources
 
 - **The convention:** Robert S. Todd, "Slam Bidding: 5NT Choice of
@@ -56,3 +66,4 @@ matchpoints should a balanced answerer with only a 4-4 fit prefer 6NT?
   Convention-card `bidding_conventions/pick_a_slam_5nt.toml` (Kantar, *25
   More Bridge Conventions You Should Know*, ch. 23).
 - **Where we differ:** we require two eight-card fits before asking.
+- **Matchpoint choice of 6M over 6NT:** Rick's ruling, 2026-12-15 (above).

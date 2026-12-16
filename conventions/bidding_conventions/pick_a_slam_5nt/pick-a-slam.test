@@ -8,3 +8,16 @@ N KJ987.K5.AJ5.Q64      | 1S P 2D P 3D P 5NT P     | !5NT   | a choice, never a 
 S KQ5.A4.AKQ932.A4      | 1S P 2D P 3D P 5NT P 6D P | P     | partner has picked
 card    21GF-SPECIALS2 bidding_conventions/pick_a_slam_5nt=false
 S KQ5.A4.AKQ932.A4      | 1S P 2D P 3D P           | !5NT   | off the card
+
+# Matchpoints (Rick, 2026-12-15): with a 4-4 major fit the answer is six of
+# the major, not 6NT, at matchpoints as at IMPs. At double dummy the two
+# make alike and 6M can cost a few matchpoints; the ruling keeps 6M anyway.
+# The boards are Ned_3-Level_Resp_to_1N 11 and Optimistic_Minimum 18.
+card    21GF-GIB
+dealer  S
+scoring MP
+S AQ95.63.A96.AJ95      | 1NT P 2C P 2S P 5NT P   | 6S     | 4-4 spades at matchpoints: 6S, not 6NT (Ned_3-Level_Resp_to_1N 11)
+dealer  N
+N KJ43.AQ83.A9.Q92      | 1NT P 2C P 2H P 5NT P   | 6H     | 4-4 hearts at matchpoints: 6H, not 6NT (Optimistic_Minimum 18)
+scoring IMP
+N KJ43.AQ83.A9.Q92      | 1NT P 2C P 2H P 5NT P   | 6H     | the same at IMPs

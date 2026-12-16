@@ -31,6 +31,8 @@ when !asked | asked stoppers, partner_bid, partner.last <= 4S, rho.last = P | (r
 #
 # Six of the suit where we hold the most cards between us (the
 # higher suit on a tie), or 6NT with no eight-card fit of mine to show.
+# A 4-4 major fit counts: six of the major, not 6NT, at matchpoints too
+# (Rick, 2026-12-15; notes). 6NT ranks below every suit answer.
 when asked pick_slam
   6S  "Pick a slam: spades"     when we.fit(S).min >= 8   prefer we.fit(S).min   priority 5
   6H  "Pick a slam: hearts"     when we.fit(H).min >= 8   prefer we.fit(H).min   priority 5
