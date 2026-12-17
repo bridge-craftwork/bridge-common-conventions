@@ -657,11 +657,15 @@ def py_dcb(hand, lens, m, bucket):
                 answers.append(1)
                 continue
             steps = 1
+        started = pos
         while True:
             if pos >= len(items):
                 answers.append(steps + 1)
                 break
             kind, x = items[pos]
+            if kind == "sk" and pos > started and items[pos - 1][0] != "sk":
+                answers.append(steps + 1)  # the singleton-king scan is its own ask (p. 254)
+                break
             if kind == "ak":
                 a, k = "A" in hand[x], "K" in hand[x]
                 yes = a != k
