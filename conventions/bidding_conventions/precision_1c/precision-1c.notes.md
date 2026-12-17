@@ -343,8 +343,21 @@ the total is far ahead.
 each, the first pass). Partner read *every* 3NT from opener, the stopperless 22-24
 fallback too, as 25-27 and bid 5NT and 6NT. 3NT does not change a call anyway
 (the generic game fallback bids it), so it is gone; 25-27 opposite 8+ leaves the
-defenders at most 7 HCP, so the auction rarely arises. Gap: a stopper-less 22-24 hand
-over a two-level overcall still bids 3NT by the generic fallback.
+defenders at most 7 HCP, so the auction rarely arises. Gap (closed below): a stopper-less 22-24 hand
+over a two-level overcall bid 3NT by the generic fallback.
+**Gap closed, and Rick's rulings (Rick 2026-12-16, answers on #345).** (2) Kept as built:
+after their double, 17-19 with a five-card major bids 1NT first (the uncontested ladder's
+order). (3) A balanced 22-24 hand with no stopper over a two-level overcall (1C P 1H
+(2C/2D/2H/2S)) now doubles, as after 1C-1D (the same file's opener rules; Neill p. 30:
+the balanced 22-23 hand doubles before showing notrump, the double being any hand of 21+),
+instead of the generic 3NT; `precision-1c-after-1h.bid`, three more `.test` cases. The
+continuation after the double is the generic one (partner bids 3NT with a stopper or his suit
+naturally). **Measurement** as above (forced prefix `1C Pass 1H 2x`, SMP vs 21GF-GIB, base
+`--rules-at origin/bottom-review`, one binary, paired; four dealer scripts, North balanced
+22-24 with at most 1 HCP in their suit, South 8-11, West 5+ in the suit and 6-10 HCP,
+300 deals each, seed 7): 1,200 boards, 1,168 changed, NS contract errors **+888 IMPs**
+(p = 1: +881; by suit 2C +325, 2D +317, 2H +142, 2S +103), doubling errors 0, halves
+**+395 / +493**, 155 better / 36 worse (the rest within 0.05 IMP).
 Other open points: the opponents' own overcalls of 1C-P-1H have no rule at 21GF-GIB
 when we play Precision (the artificial 1H gives them no suit to overcall over, so
 the contested auctions never arise in `compare` and the SCS corpus); the tripwire
