@@ -40,10 +40,10 @@ module rebids "Opener's rebid"
   param  walsh = bidding_conventions/walsh default true
   param  inverted = bidding_conventions/inverted_minors default false
   param  weak_js3 = bidding_conventions/weak_jump_shifts:three_level default false
-  param  gf21 = bidding_conventions/two_over_one default false
   param  style21 = bidding_conventions/two_over_one:rebid_style default bergen
   param  semi = major_openings.one_nt_response.semi_forcing default false
   param  twalsh = bidding_conventions/transfer_walsh default false
+  param  prec = bidding_conventions/precision_1c default false
   param  rkcb = bidding_conventions/roman_keycard default false
   param  nmf1 = bidding_conventions/new_minor_forcing:after_1nt_rebid default false
   param  nmfmr = bidding_conventions/new_minor_forcing:after_minor_rebid default false   # new-minor-forcing.bid answers 1m-1M-2m-new suit
@@ -137,9 +137,9 @@ define hides_sp = w1n_sp, walsh, !weak_nt, balanced, hcp+length_points>=min_open
 # Bulletin, September 2026, p. 70; Rick, 2026-10-16: Bergen the
 # default). Outside the game force (a round-forcing 2/1, a passed hand)
 # none applies: 2M is six or more there (d24a9f6).
-define bergen21 = gf21, we.gf, style21 is bergen
-define lawrence21 = gf21, we.gf, style21 is lawrence
-define schuler21 = gf21, we.gf, style21 is schuler
+define bergen21 = gf21p, we.gf, style21 is bergen
+define lawrence21 = gf21p, we.gf, style21 is lawrence
+define schuler21 = gf21p, we.gf, style21 is schuler
 
 # ── After a one-level new-suit response ───────────────────────────────
 after 1x (P) 1y (P) when !tw(x)
@@ -455,7 +455,7 @@ after 1m (P) 1N (P)
 # A semi-forcing 1NT (2/1 cards with `one_nt_response.semi_forcing`,
 # 6-12; Todd, Adventures in Bridge #375): opener passes only a balanced
 # minimum and otherwise rebids as over the forcing 1NT below.
-define semi_1nt(x) = semi, gf21, x is H | x is S
+define semi_1nt(x) = semi, gf21p, x is H | x is S
 after 1M (P) 1N (P) when semi_1nt(M)
   P   "Semi-forcing 1NT: balanced minimum, to play"   shows balanced, hcp<=14
 
@@ -741,11 +741,11 @@ after 1M (P) 2x (P) when x is not M, !partner.jumped   # a jump shift, weak (wea
   # it, the least lie, read by the six-card rule (a read-as call by
   # design); until then it was read as 5+.
   2M  "rebids {M}, 6+, minimum"            shows M>=6, suit_points<=t_jump_rebid_suit_points_min-1
-      when  !(gf21, we.gf)
+      when  !(gf21p, we.gf)
       priority -1                          # the default minimum rebid
   2M  "rebids {M}, 6+, minimum"
       shows M>=5, suit_points<=t_cue_bid_19_suit_points_min-1
-      when  !(gf21, we.gf)
+      when  !(gf21p, we.gf)
       priority -2
   3M  "jump rebid, 6+ {M}, {t_jump_rebid_suit_points_min}-18"          shows M>=6, suit_points=t_jump_rebid_suit_points_min..t_cue_bid_19_suit_points_min-1
       when  !bergen21
@@ -753,7 +753,7 @@ after 1M (P) 2x (P) when x is not M, !partner.jumped   # a jump shift, weak (wea
       when  !(we.gf, x is H)               # 1S-2H in a game force: fast arrival (below)
       sets  trump=x                        # agreed: keycard and the fit follow (ticket b173)
   2N  "{t_band_15_hcp_min}-17 HCP, balanced"                shows balanced, hcp=t_band_15_hcp_min..t_band_18_hcp_min-1
-      when  !(gf21, we.gf)
+      when  !(gf21p, we.gf)
       priority -3                          # a 5-3-3-2 rebids its major (below every 2M)
   3N  "{t_band_18_hcp_min}-{t_band_hcp_max} HCP, balanced"                shows balanced, hcp=t_band_18_hcp_min..t_band_hcp_max
 after 1S (P) 2C (P)
@@ -2040,6 +2040,53 @@ when asked nt_invite, !partner.opened
   4H  "six or more hearts, accepts"         shows H>=6, S<=3, strength>=game
       priority 1
 
+# ── Opener repeats his second suit, or completes his pattern, over 2NT ──
+# (reveal inventory 2026-12-15, Rick: the knowledge should carry what these
+# calls show; they were no-rule positions, so the engine read them as
+# nothing). All four are natural. The reverse's 3S is below every rule that
+# claims the call; the other three are priority 1 (follow-up, Rick 2026-12-15):
+# a 5-5 opener makes them instead of passing or bidding 3NT, and the notrump
+# slam rules (priority 1, more descriptive) and the six-card rules stay ahead.
+#
+# The second suit again after a new suit and responder's 2NT (1H-1S-2C-2NT-3C,
+# 1D-1S-2H-2NT-3H) or after a reverse and the minimum 2NT (1H-1NT-2S-2NT-3S):
+# five-five or six-five. Standard practice, not yet cited.
+after 1x (P) 1y (P) 2z (P) 2N (P) when y is not x, z is not x, z is not y
+  cheapest(z)  "second suit again, five or more {x} and five or more {z}"
+      shows z>=5, x>=5
+      priority -8
+# Chosen (priority 1) where the paired errors test (2026-12-15, 2,000 deals)
+# gains: the reverse's suit again over the minimum 2NT (1D-1S-2H-2NT-3H,
+# +14 over 3NT), and a non-maximum 5-5 (1H-1S-2C-2NT-3C instead of a pass,
+# +6). With a maximum 3NT stays (3C there lost 51 over 19 boards), and
+# 1S-2C-2H-2NT-3D stays unchosen (3D lost 98 over 39 boards).
+after 1x (P) 1y (P) 2z (P) 2N (P) when y is not x, z is not x, z is not y, z is H | z is S
+  cheapest(z)  "second suit again, five or more {x} and five or more {z}"
+      shows z>=5, x>=5
+      priority 1
+after 1x (P) 1y (P) 2z (P) 2N (P) when y is not x, z is not x, z is not y, z is C | z is D
+  cheapest(z)  "second suit again, five or more {x} and five or more {z}, not a maximum"
+      shows z>=5, x>=5, strength<=invite
+      priority 1
+after 1x (P) 1N (P) 2z (P) 2N (P) when z is not x
+  cheapest(z)  "second suit again, five or more {x} and five or more {z}"
+      shows z>=5, x>=5
+      priority -8
+# The jump shift repeated at the four level (1D-1S-3C-3D-4C): both suits
+# five or more. Standard practice, not yet cited.
+after 1x (P) 1y (P) 3z (P) 3x (P) when y is not x, z is not x, z is not y
+  4{z}  "second suit again, five or more {x} and five or more {z}"
+      shows z>=5, x>=5
+      priority 1
+# Opener's pattern after a 2/1 and responder's 2NT (1S-2C-2H-2NT-3D): the
+# other three-card suit with a singleton or void in responder's suit, the
+# 5-4-3-1 completed. Standard practice, not yet cited.
+after 1y (P) 2x (P) 2z (P) 2N (P) when x is not y, z is not x, z is not y, we.gf
+  cheapest(w)  "completes the pattern with three or more {w}, short in {x}"
+      shows w>=3, x<=1
+      when  w is not x, w is not y, w is not z, cheapest_rank(w) <= 18
+      priority -8
+
 # ── Holes from the call grid (2026-11-28): opener's answers ──────────
 # Responder's new suit after opener's rebid of his suit, below
 # responder's suit, forces one round (responder-rebids.bid). Opener
@@ -2095,3 +2142,13 @@ after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, we.gf, partn
       priority 2
   3N  "no fit, notrump"                   shows M<=2, z<=3
       priority 1
+
+# ── Precision: opener passes the jump to game over 1M ─────────────────
+# Responder's 4M is a preempt or game values with the fit and no slam
+# interest (Neill p. 69, Standard Modern Precision, chapter "1H and 1S
+# Openings"); opener has at most 15. The book gives opener no slam try
+# over it, not even with a maximum, so the pass is unconditional (Rick
+# 2026-12-16). Above the slam rules' asks (priority 11-12, 2).
+after 1M (P) 4M (P) when prec
+  P   "partner's game raise ends the auction, no slam interest"
+      priority 30

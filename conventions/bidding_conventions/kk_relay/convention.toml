@@ -5,10 +5,11 @@ level = 10
 contexts = ["minor_openings"]
 names = ["KK Relay", "Kit Woolsey relay", "McCallum Woolsey relay"]
 summary = """
-A symmetric-style relay system over a Precision 1♣ positive. The
-relayer asks, the other hand describes its hand type (balanced, one-suited,
-two-suited, three-suited) and then its exact shape by steps, and the
-auction ends with a control ask and denial cue bids before slam.
+A relay system over a strong 1♣ opening: every response of 9 or more points
+describes the hand type (balanced, one-suited, two-suited, three-suited) and
+then its exact shape by steps, the 1♣ opener relaying with the cheapest call.
+The auction ends with a control ask and denial cue bids before slam. Replaces
+the card's 1♣ responses while it is on.
 """
 see = [
   { title = "KK Relay", by = "Karen McCallum and Kit Woolsey", site = "Bridge Winners Press", kind = "book" },
@@ -26,4 +27,60 @@ kind = "bool"
 label = "Denial cue bids"
 desc = "Once the shape is known, a cue bid shows no control there"
 default = true
+level = 10
+
+[treatments.room_check]
+kind = "bool"
+label = "Death Response check"
+desc = "Before a relay the asker checks that the worst answer still lets him stop in game in a known fit; if not, he signs off there"
+default = false
+level = 10
+
+[treatments.weak_relay]
+kind = "bool"
+label = "Weak relay"
+desc = "With the shape finished at 3♦ or lower, skipping the control-ask step asks only whether the teller is super-positive"
+default = false
+level = 10
+
+[treatments.queen_shortcut]
+kind = "bool"
+label = "4NT queen shortcut"
+desc = "After a control ask answered at the four level with four or more controls, 4NT goes straight to the queen scan"
+default = true
+level = 10
+
+[treatments.mulberry]
+kind = "bool"
+label = "Mulberry"
+desc = "4♣ after the shape is a puppet to 4♦, then a keycard ask in one of the teller's suits by length"
+default = true
+level = 10
+
+[treatments.jack_scan]
+kind = "bool"
+label = "Jack scan"
+desc = "The denial cue bids go on to the jacks after the queens"
+default = true
+level = 10
+
+[treatments.slide_over_1h]
+kind = "bool"
+label = "Slide over a 1♥ overcall"
+desc = "Over a 1♥ overcall of the 1♣ opening the responses slide down one step"
+default = false
+level = 10
+
+[treatments.solid_suit]
+kind = "bool"
+label = "Solid-suit 2♥"
+desc = "The 2♥ response is a special sequence for solid suits"
+default = false
+level = 10
+
+[treatments.super_positive]
+kind = "bool"
+label = "Super-positive"
+desc = "A teller too strong to be left in 3NT bids past it with the shape and his control count"
+default = false
 level = 10

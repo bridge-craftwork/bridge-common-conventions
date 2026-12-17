@@ -201,6 +201,27 @@ contract errors with us passing. By default the double ends the transfers.
 ## GIB gap scan, 2026-12-14
 
 Rick, 2026-12-14: the minor-suit structure over 1NT follows GIB's tree on the GIB card only: 2S Minor Stayman, 2NT a transfer to clubs, 3C a transfer to diamonds (GIB: `1N-P` 2N "Minor transfer -- 6+ C", 2S "Minor Stayman -- 4+ C; 4+ D; 10+ total points"). That is the existing `style = two_nt_three_c` with `bidding_conventions/minor_suit_stayman` on; no new rule. The default card keeps `two_s_three_c`. The GIB card's setting is in `cards/json/21GF-GIB.json` (rusty-bidding-bot).
+## After opener's control bid (release check, 2026-12-15)
+
+The v0.26.0 release check found responder passing opener's artificial
+4H after `1NT 2S 3C 4C 4H` (MST_or_MSS 7 on 21GF-DEFAULT and 21GF-GIB:
+K5.KQ2.T6.AKQ952 opposite AT64.AJ.AK97.JT7, 4H in a 2-2 fit, 13 tricks
+in clubs). Two holes, both in this module:
+
+- Opener's acceptance had only the heart and spade control bids, so with
+  the diamond ace opener skipped 4D and responder, with no diamond
+  control, could not ask. Opener now bids 4D first when clubs are trumps
+  (up the line, priority 3 above the major control bids).
+- Responder had no call after a control bid when the keycard ask's
+  control gate failed. v0.25.0 bid 5C by the generic runout; pack #294
+  (c8a1c73, "not when partner's artificial bid asked me something") took
+  that away, rightly, since a convention's follow-ups belong to it. So
+  the module now has its own: five of the minor at priority -5, below
+  the keycard ask and the direct slam.
+
+With both, 21GF-DEFAULT bids 4D, 4NT and reaches 7C; 21GF-GIB 4D, 6C.
+Tests in minor-transfers.test.
+
 ## Sources
 
 - **The treatments:** `relay`, `four_way` and `four_way_reversed` as Rick

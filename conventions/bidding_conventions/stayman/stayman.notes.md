@@ -754,6 +754,22 @@ Stayman shares the 1NT invitation's floor and answer (one-nt.notes.md,
 - The minimum / cooperating answers to the slam tries read `minimum`,
   the hand-quality middle point.
 
+## The 4-4-4-1 with slam values (release check, 2026-12-15)
+
+`1NT 2C 2D` with KJT6.3.AK52.KJT8 (NT_Splinter 6, 21GF-DEFAULT) passed
+2D by no rule in v0.26.0: the quantitative 4NT here asks for `balanced`,
+the natural 3m tries need five cards, and the generic quantitative 4NT
+(slam-entry) that bid it in v0.25.0 also asks for `balanced` since pack
+#290 (no six-card suit after 1D-1H-1NT-2C-2D-4NT). A 4-4-4-1 has no
+other call, so each "Quantitative, no fit found" rule has a 4-4-4-1
+twin at priority -61, a last resort below the runout. A first try
+widened the rules themselves to `balanced | shape 4441` at -1; the
+tripwire showed that taking 4-4-4-1 hands from Smolen and the fit games
+after Precision's 1C-1H-2NT-3C-3D (8 boards) and from the runout after
+1NT-2C-(X)-P-P (1 board), so the twin stays below every other call. Standard
+practice (no fit, a singleton in partner's denied major, invite in
+notrump); not yet cited.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.

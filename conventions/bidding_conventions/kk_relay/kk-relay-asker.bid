@@ -1,0 +1,111 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The asker once the shape is exact: the control ask and the denial cue-bid asks
+# (McCallum and Woolsey, KK Relay, 2021, Ch. 13-14, pp. 189-192, 225-229; the 4NT
+# queen shortcut Ch. 15, pp. 313-317). Each ask says which question it is (`sets
+# relay=`); the teller's answers are kk-relay-answers.bid, read through the engine's
+# `relay.answer`. Every ask also says `sets captain=me` (engine E4): the relay makes the
+# asker the captain, so the teller makes no slam move of his own. The relay steps over
+# the calls that place the contract (E6, `step(1 skip 3N long6)`): 3NT, and game and
+# above in a suit the teller has shown six or more of (Ch. 14, pp. 225-229; Ch. 17,
+# p. 379). With the `room_check` treatment (off) the asker also asks the Death Response
+# question before relaying (E5, `relay.room`; Ch. 13 p. 193, Ch. 14 pp. 226-227): when
+# some answer would leave no room to stop in game in a fit, he signs off there instead.
+# Not here yet (the placement of section 6 of docs/kk-relay-design.md): 3NT to play, the
+# 4D puppet and the natural slam tries.
+
+module kk-relay-asker "KK Relay: control and denial asks"
+  kind   convention
+  convention  bidding_conventions/kk_relay
+  skill  bidding_conventions/kk_relay
+  needs  precision-1c-opening
+  param  control_ask = bidding_conventions/kk_relay:control_ask default true
+  param  denial_cuebids = bidding_conventions/kk_relay:denial_cuebids default true
+  param  queen_shortcut = bidding_conventions/kk_relay:queen_shortcut default true
+  param  room_check = bidding_conventions/kk_relay:room_check default false
+
+# The Death Response check, per suit with a known eight-card fit: the asker can stop in
+# the game of that suit (4 in a major, 5 in a minor) after any answer partner may give
+# to his next relay, and the game is not itself that relay. A suit with no known fit
+# asks nothing (3NT, the puppet and slam tries are placement, not here).
+define kk_room_ok = ((we.fit(S).min < 8) | relay.room(4S)), ((we.fit(H).min < 8) | relay.room(4H)), ((we.fit(D).min < 8) | relay.room(5D)), ((we.fit(C).min < 8) | relay.room(5C))
+
+# The shape is exact and the count is not settled: the next step, 3NT skipped (p. 189).
+when me.opened, !they.bid, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+  step(1 skip 3N long6)  "KK Relay: control ask"  alert
+      artificial
+      when !room_check | kk_room_ok
+      sets relay=controls, captain=me
+      priority 6
+
+# The count is settled and some item is still open: the next step asks the next
+# denial item (p. 228). Once the walk has nothing left the asker places the contract.
+when me.opened, !they.bid, denial_cuebids, answered relay, partner.relay.counted, maybe partner.relay.more
+  step(1 skip 3N long6)  "KK Relay: denial ask"  alert
+      artificial
+      when !room_check | kk_room_ok
+      sets relay=denial, captain=me
+      priority 6
+
+when me.opened, !they.bid, denial_cuebids, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
+  step(1 skip 3N long6)  "KK Relay: denial ask, the count is shown"  alert
+      artificial
+      when !room_check | kk_room_ok
+      sets relay=denial, captain=me
+      priority 6
+
+# The 4NT queen shortcut (Ch. 15, pp. 313-317): after a control ask answered at the four
+# level with four or more controls by a teller who is not balanced, 4NT goes straight to the
+# queen scan, passing the ace-king items. 4NT is not the denial step there (the answer was
+# above 4C), and no denial ask has been made yet.
+when me.opened, !they.bid, queen_shortcut, answered relay, !partner.relay.denial, partner.relay.counted, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H
+  4N  "KK Relay: queen shortcut, show the queens"  alert
+      artificial
+      sets relay=queens, captain=me
+      priority 7
+
+# The Death Response check, off by default (`room_check`): where some answer to the next relay
+# would leave no room to stop in game in a known fit, the asker signs off there, the major first
+# (the strain choice is the placement work of section 6, not here). One context for each place
+# an ask may stand, as above.
+when me.opened, !they.bid, control_ask, room_check, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+  4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
+      when we.fit(S).min >= 8, !relay.room(4S)
+      priority 5
+  4H  "KK Relay: sign off in 4H, a relay answer could leave no room"
+      when we.fit(H).min >= 8, !relay.room(4H)
+      priority 4
+  5D  "KK Relay: sign off in 5D, a relay answer could leave no room"
+      when we.fit(D).min >= 8, !relay.room(5D)
+      priority 3
+  5C  "KK Relay: sign off in 5C, a relay answer could leave no room"
+      when we.fit(C).min >= 8, !relay.room(5C)
+      priority 2
+
+when me.opened, !they.bid, denial_cuebids, room_check, answered relay, partner.relay.counted, maybe partner.relay.more
+  4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
+      when we.fit(S).min >= 8, !relay.room(4S)
+      priority 5
+  4H  "KK Relay: sign off in 4H, a relay answer could leave no room"
+      when we.fit(H).min >= 8, !relay.room(4H)
+      priority 4
+  5D  "KK Relay: sign off in 5D, a relay answer could leave no room"
+      when we.fit(D).min >= 8, !relay.room(5D)
+      priority 3
+  5C  "KK Relay: sign off in 5C, a relay answer could leave no room"
+      when we.fit(C).min >= 8, !relay.room(5C)
+      priority 2
+
+when me.opened, !they.bid, denial_cuebids, room_check, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
+  4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
+      when we.fit(S).min >= 8, !relay.room(4S)
+      priority 5
+  4H  "KK Relay: sign off in 4H, a relay answer could leave no room"
+      when we.fit(H).min >= 8, !relay.room(4H)
+      priority 4
+  5D  "KK Relay: sign off in 5D, a relay answer could leave no room"
+      when we.fit(D).min >= 8, !relay.room(5D)
+      priority 3
+  5C  "KK Relay: sign off in 5C, a relay answer could leave no room"
+      when we.fit(C).min >= 8, !relay.room(5C)
+      priority 2

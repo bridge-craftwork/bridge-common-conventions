@@ -717,3 +717,24 @@ W J98.KQJ6.J7.KJ98          | 1C 1D 1S P | 2S | three spades, four clubs: raise,
 card    Brill
 dealer  W
 N J85.K43.AT953.K3          | P 1D P 1S P | 1N | 11 HCP balanced: the minimum 1NT rebid
+
+# ── Opener's repeats and pattern completion over 2NT (reveal inventory
+# 2026-12-15; natural; standard practice, not yet cited).
+card    21GF-DEFAULT
+dealer  N
+N AKQ54.AKJ976.3.2      | 1H P 1N P 2S P 2N P      | 3S | reverse, 6-5: spades again
+# The 5-5 repeats are chosen (Rick 2026-12-15, follow-up): a 5-5 opener makes
+# them, so partner reads two suits; hands that are not 5-5 keep their 3NT,
+# pass or six-card call.
+N 3.AQJ54.32.KQJ54      | 1H P 1S P 2C P 2N P      | 3NT | 5-5 hearts and clubs, a maximum: accepts as before
+N 3.AJ954.32.KQ854      | 1H P 1S P 2C P 2N P      | 3C  | 5-5, 10 HCP, not a maximum: the second suit again, not a pass
+N 32.AQJ54.32.AQ54      | 1H P 1S P 2C P 2N P      | 3NT | five hearts, four clubs: accepts as before
+N 3.AKQJ54.2.K9854      | 1H P 1S P 2C P 2N P      | 4H  | six hearts and five clubs, a maximum: the six-card rule
+N 2.KQJ954.32.KQ54      | 1H P 1S P 2C P 2N P      | 3H  | six hearts, four clubs: the six-card rule
+N 3.KQJ54.AKJ54.A2      | 1D P 1S P 2H P 2N P      | 3H  | reverse 5-5 diamonds and hearts: hearts again
+N 3.AK.AKQ54.AJ543      | 1D P 1S P 3C P 3D P      | 4C  | jump shift 5-5: clubs again
+N 32.A5.AKQ4.AKJ54      | 1D P 1S P 3C P 3D P      | 3NT | four diamonds, five clubs: 3NT as before
+N AQ854.KJ53.Q76.4      | 1S P 2C P 2H P 2N P      | 3NT | 5-4-3-1, short in responder's clubs: 3NT as before (3D lost in the paired test)
+N AQ854.KJ53.Q762.-     | 1S P 2C P 2H P 2N P      | 3NT | 5-4-4-0, a club void: 3NT as before
+N AQ854.KJ5.Q76.K4      | 1S P 2C P 2H P 2N P      | 3NT | a club stopper: 3NT as before
+N AKJ54.AQ53.KQ7.4      | 1S P 2C P 2H P 2N P      | 6NT | slam values: the notrump slam stays ahead

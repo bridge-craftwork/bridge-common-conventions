@@ -46,9 +46,16 @@ after 1M (P) 2N (P) when seat<=2   # a passed hand's 2NT is natural (responses.b
   3H  "{t_step_hcp_min}+, 5-4-2-2, 3♠ asks for the four-card suit"  alert
       shows hcp>=t_step_hcp_min, shape 5-4-2-2, M=5
       artificial
+  # Six or seven trumps and no singleton or void: 6-3-2-2 or 7-2-2-2, so
+  # each side suit is two or three (Rick 2026-12-15).
   3S  "{t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
-      shows hcp>=t_step_hcp_min, M>=6, shortest>=2
+      shows hcp>=t_step_hcp_min, M=6..7, shortest>=2, H=2..3, D=2..3, C=2..3
       artificial
+      when  M is S
+  3S  "{t_step_hcp_min}+, six or more trumps, no singleton or void"  alert
+      shows hcp>=t_step_hcp_min, M=6..7, shortest>=2, S=2..3, D=2..3, C=2..3
+      artificial
+      when  M is H
   3N  "{t_step_hcp_min}+, 5-3-3-2"
       shows hcp>=t_step_hcp_min, shape 5-3-3-2, M=5
   4x  "{t_step_hcp_min}+, a good five-card side suit"

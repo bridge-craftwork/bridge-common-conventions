@@ -235,3 +235,10 @@ card    Brill
 dealer  W
 vul     All
 S Q43.T9542.95.T63      | 1C 1NT X 2D X P P    | 2H     | five hearts, 2 HCP: the transfer's suit, to play (not "16+, six hearts")
+
+# The slam after the transfer is the transfers' own 6NT, read as theirs:
+# slam-entry's "33 between us" stays out of the notrump systems
+# (conv-priority baseline review, 2026-12-15).
+card    21GF-GIB
+dealer  N
+S KQ.AQJ32.KQ4.Q32          | 1NT P 2D P 2H P | 6NT | 19 with five hearts: slam in notrump

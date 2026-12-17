@@ -37,7 +37,7 @@ define three_suiter = (longest=4, shortest=1) | (longest=5, second_longest=4, sh
 # Priority 1: it takes these hands from the one-level openings.
 when opening
   2D  "Mini-Roman: {t_open_2d_hcp_min}-{t_open_2d_hcp_max}, 4-4-4-1 or 5-4-4-0"   alert
-      shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, three_suiter
+      shows hcp=t_open_2d_hcp_min..t_open_2d_hcp_max, three_suiter, S<=4, H<=4, D<=5, C<=5
       artificial
       priority 1
 
@@ -97,10 +97,12 @@ after 2D (P) 3S (P)
 
 # ── Opener answers 2NT: the short suit ───────────────────────────────
 when asked mini_roman
-  3C  "Short clubs"       shows C<=1
-  3D  "Short diamonds"    shows D<=1
-  3H  "Short hearts"      shows H<=1
-  3S  "Short spades"      shows S<=1
+  # The short suit x is 0-1 and the other three are 4-5 (4-4-4-1 or
+  # 5-4-4-0), so each answer says the three-suiter's shape suit by suit.
+  3C  "Short clubs, the other three suits four or five"       shows C<=1, S=4..5, H=4..5, D=4..5
+  3D  "Short diamonds, the other three suits four or five"    shows D<=1, S=4..5, H=4..5, C=4..5
+  3H  "Short hearts, the other three suits four or five"      shows H<=1, S=4..5, D=4..5, C=4..5
+  3S  "Short spades, the other three suits four or five"      shows S<=1, H=4..5, D=4..5, C=4..5
 
 # ── Responder places the contract ────────────────────────────────────
 # Game in a major with four (opener holds four of it unless short there),

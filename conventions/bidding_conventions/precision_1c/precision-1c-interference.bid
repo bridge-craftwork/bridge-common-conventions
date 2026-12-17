@@ -278,3 +278,35 @@ after 1C:strong_club (P) 1D (1x) 1y (P) | 1C:strong_club (P) 1D (1x) 2y (P) | 1C
       when  cheapest_rank(y)<=14
       sets  trump=y
       priority 1
+
+# ── Their suit overcall, responder's pass, opener's reopening takeout double
+# (Neill pp. 53-54): the pass was 0-5 HCP or a trap. A stack behind the
+# overcaller passes the double for penalty; the rest bids the best side suit
+# as over any takeout double; 4-5 HCP with a stopper bids 1NT. (A trap-passer
+# whose 4th seat opponent bids on shows the full game force by a cue bid or
+# 2NT: not written.)
+after 1C:strong_club (1x) P (P) X (P) | 1C:strong_club (2x) P (P) X (P) when vi is smp
+  P   "penalty pass, five or more good cards in their suit"
+      shows x>=5, top5(x)>=3
+      when  x is not C
+      priority 3
+  cheapest(S) "best side suit, four or more spades"
+      shows S>=4, hcp<=5, H<=S | x is H, D<=S | x is D, C<=S | x is C
+      when  x is not S
+      priority 1
+  cheapest(H) "best side suit, four or more hearts"
+      shows H>=4, hcp<=5, S<H | x is S, D<=H | x is D, C<=H | x is C
+      when  x is not H
+      priority 1
+  cheapest(D) "best side suit, four or more diamonds"
+      shows D>=4, hcp<=5, S<D | x is S, H<D | x is H, C<=D | x is C
+      when  x is not D
+      priority 1
+  cheapest(C) "best side suit, four or more clubs"
+      shows C>=4, hcp<=5, S<C | x is S, H<C | x is H, D<C | x is D
+      when  x is not C
+      priority 1
+  cheapest(N) "4-5 HCP, a stopper in their suit"
+      shows hcp=4..5, stop(x)
+      priority 0
+

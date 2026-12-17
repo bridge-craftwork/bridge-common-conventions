@@ -1,0 +1,51 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# Our side's call in the fourth seat after their strong, artificial 1C, our
+# partner's pass and their artificial 1H: (1C) P (1H) (Rick, 2026-12-16, on
+# #345; our judgment: the books on strong-club defences give the direct seat
+# over 1C, not this one). Their 1H shows 8-11 HCP and any shape (Standard
+# Modern Precision, Neill p. 36), so it names no suit: a heart bid is
+# natural and a double asks for the lead in the suit THEY seem to bid.
+#
+#   X    lead-directing, a good five-card heart suit, too weak to overcall 2H
+#        (Rick: X = lead-directing, showing hearts)
+#   1S   overcall, five spades, 8-16 total points (the one-level overcall)
+#   2C 2D 2H  overcall, five or more cards, 12-17 total points (the two-level one)
+#
+# On the 2/1 game-force cards only (`two_over_one`); the card's own Mathe or
+# Suction over the strong 1C takes the direct seat and is left alone here.
+# Each side's pass is the default (advances.bid).
+
+module vs-strong-1c-1h "Defence after their strong 1C and artificial 1H"
+  kind   system
+  needs  base
+  skill  competitive_bidding/overcalls
+  param  gf21c = bidding_conventions/two_over_one default false
+  param  s1c   = defence_to_strong_openings.strong_1c
+  param  one_min = overcalls.one_level_min default 8
+  param  one_max = overcalls.one_level_max default 16
+  param  two_min = overcalls.two_level_min default 12
+  param  two_max = overcalls.two_level_max default 17
+
+define s1c1h_lead_hcp_min = 6   # the floor of a lead-directing double over their artificial 1H; rule-level default, no card field (as vs-1nt's transfer double)
+
+after (1C:strong_club) P (1H) when gf21c, s1c is none
+  X   "lead-directing, a good five-card heart suit"
+      shows H>=5, quality(H)>=good, hcp>=s1c1h_lead_hcp_min, hcp+length_points<two_min
+      priority 1
+  1S  "overcall, five spades, {one_min}-{one_max} total points"
+      shows S>=5, S>=H, S>=D, S>=C
+      shows hcp+length_points>=one_min, hcp>=one_min-1, hcp<=one_max
+      when  quality(S)>=good | top5(S)>=3 | hcp+length_points>=12
+  2H  "overcall, five hearts, {two_min}-{two_max} total points"
+      shows H>=5, H>S, H>=D, H>=C
+      shows hcp>=two_min | (H>=6, hcp>=two_min-1), hcp+length_points<=two_max | hcp<=one_max
+      when  H>=6 | quality(H)>=good | top5(H)>=4
+  2D  "overcall, five diamonds, {two_min}-{two_max} total points"
+      shows D>=5, D>S, D>H, D>=C
+      shows hcp>=two_min | (D>=6, hcp>=two_min-1), hcp+length_points<=two_max | hcp<=one_max
+      when  D>=6 | quality(D)>=good | top5(D)>=4
+  2C  "overcall, five clubs, {two_min}-{two_max} total points"
+      shows C>=5, C>S, C>H, C>D
+      shows hcp>=two_min | (C>=6, hcp>=two_min-1), hcp+length_points<=two_max | hcp<=one_max
+      when  C>=6 | quality(C)>=good | top5(C)>=4

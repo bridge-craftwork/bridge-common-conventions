@@ -1,0 +1,46 @@
+# KK Relay: the responses to the strong 1C (McCallum and Woolsey, KK Relay, 2021,
+# Ch. 4-5, pp. 21-27, 29-39, 133-139). Hands are our own. The shape tree's cases
+# are generated: kk-relay-shape.test.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand             | auction | expect | why
+# 1D: 0-8, any shape (a 7 with two aces and a king stays negative, no upgrade)
+S Q8542.K83.J74.J6      | 1C P    | 1D     | 7 HCP: the negative
+S A542.987.K64.T92      | 1C P    | 1D     | 7 HCP with an ace and a king: no upgrade under KK
+S KT52.J83.QJ4.J63      | 1C P    | 1D     | 8 HCP balanced: still negative
+# the first suit shown, majors first, spades before hearts (pp. 23-24)
+S AQ842.83.K74.J62      | 1C P    | 1H     | five spades: 1H shows spades
+S KQ72.5.Q83.AJ962      | 1C P    | 1H     | four spades and five clubs: spades are shown first
+S K5.AJ98.J7.Q8642     | 1C P    | 1S     | four hearts, five clubs: hearts first (1S shows hearts)
+S 82.AQJ63.K74.J62      | 1C P    | 1S     | five hearts, two spades
+S 73.KQ92.AJ864.J2      | 1C P    | 1S     | four hearts and five diamonds: hearts are shown first
+S 83.Q72.K84.AJ962      | 1C P    | 1N     | five clubs, no four-card major: 1NT shows clubs
+S 73.2.AQ842.KJ963      | 1C P    | 1N     | five-five minors: clubs before diamonds
+S J3.842.AQJ72.K93      | 1C P    | 2C     | five diamonds, no major, three clubs: 2C shows diamonds
+S 98.K42.AQJ863.T7      | 1C P    | 2C     | six diamonds
+# three suits: a short minor starts with spades, a short major with clubs (p. 26)
+S AQ84.KJ63.9.K984      | 1C P    | 1H     | 4-4-1-4: short minor, spades first
+S 5.KQ84.AJ93.Q962      | 1C P    | 1N     | 1-4-4-4: short major starts with clubs
+S AJ853.KQ84.Q962.-     | 1C P    | 1H     | 5-4-4-0, void club: short minor, spades first
+# balanced hands (pp. 29-39)
+S KJ42.Q73.A84.J93      | 1C P    | 2D     | balanced 11: 2D, opener relays
+S AK42.KQ3.AJ4.Q93      | 1C P    | 2D     | balanced 19 with six controls: 2D (15+, four controls)
+S AQ42.Q73.QJ4.KJ9      | 1C P    | 2S     | balanced 15 with three controls: answers as 12-14, 4333 with a four-card major
+S K83.Q72.AJ96.KJ5      | 1C P    | 3C     | balanced 14, four diamonds: 12-14 answers at once, 3C is the 4-3-3-3 minor
+S KJ53.Q7.A84.KJ96      | 1C P    | 2S     | 4-2-3-4, 14: two four-card suits of one colour
+# a passed hand answers in the same structure (Rick, 2026-12-16; p. 389)
+dealer  S
+S AQ842.83.K74.J62      | P P 1C P | 1H     | passed hand, ten HCP: the same structure
+S 83.Q72.K84.AJ962      | P P 1C P | 1N     | passed hand, clubs
+# the first relays
+dealer  N
+N AKQ63.AK4.KQ2.A7      | 1C P 2D P | 2H    | the relay after the balanced 2D
+N AKQ63.AK4.KQ2.A7      | 1C P 2C P | 2D    | the relay after diamonds
+
+# Off: precision_1c's own responses (strength first) stand.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=false general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+S 85.KQ3.AQ6.J9742      | 1C P    | 2C     | 12 HCP five clubs: precision_1c's natural 2C
+S A542.987.K64.T92      | 1C P    | 1H     | 7 HCP with an ace and a king: precision_1c upgrades

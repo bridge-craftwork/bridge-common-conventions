@@ -226,10 +226,28 @@ the reverse 2H 14-15 non-forcing (p. 57), jump 3C five-five 13-15, 3D a long goo
 or more diamonds, 2H 11-13 balanced (says nothing about hearts), 2S the
 undisclosed splinter, 2NT/3NT exactly 4-4-4-1 (over 2C) or six diamonds balanced
 (over 2D), 3D/3H/3S the diamond hands; responder after 2H: 3NT, the 2S puppet,
-3 of the minor invitational. **Not written**: the 2NT that asks which splinter,
-the 3C "three cards in your minor, five in the other, four of a major" call and its
-3D ask, responder's 2NT slam try after 2H, the passed-hand variant, interference
-over 1D (P3).
+3 of the minor invitational. **Not written**: responder's 2NT slam try after 2H, the
+passed-hand variant, interference over 1D (P3).
+
+**1D structure, SMP queue item b (2026-12-16; Rick: over 1D follow the book's own
+structure, not 2/1).** Added in `precision-1d.bid` (priority 3, above the generic 2/1-style
+rules, which still answer on the cards that do not play SMP):
+- Responder: 2C game forcing or invitational with a long club suit, no four-card major
+  unless six clubs and game forcing; 2D the forcing raise, alerted, including the
+  invitational both-minors hand (then 3C after opener's 2H); a four-card major is bid first
+  even with a five-card minor and game values (p. 56, 59). Passed hands keep the generic rules.
+- Opener over 2C/2D: 3C artificial (exactly three cards in responder's minor, five in the
+  other, a four-card major, unbalanced, game forcing), responder's 3D asks, 3H/3S answers
+  (pp. 60-62); the splinter 2S is answered to responder's 2NT by steps (3C spades, 3D
+  hearts, 3H the other minor; a splinter is never in diamonds). Opener's 2D over 2C no
+  longer includes the 3C hand.
+- Responder after 2H: 3H/3S six of the minor, five of the major, game forcing (the generic
+  "raise, 4+H, slam interest" had misread it).
+- After a one-of-a-major response (p. 56): four trumps raise (2M with balanced 11-13 or
+  unbalanced 10-12, 3M with unbalanced 13-15); 1NT now denies four-card support.
+  Deviations: the HCP thresholds of 2C/2D (12+ game forcing, 11 or 11-12 invitational) are
+  ours, the book gives no numbers; steps of the splinter answer are ours where the book
+  leaves the suit set open.
 
 ## P2d: the 2C opening and the 2D opening (pp. 74-84)
 
@@ -258,6 +276,92 @@ over 1D (P3).
   maximum 4315, 3S maximum 3415, then 3D asks a three-card major after 3C; with
   exactly 4315 opener takes a 2H sign-off to 2S. The 4C/4D/RKC puppets after the
   relays and the mixed raises 3M (p. 83-84) are not written.
+
+## The stock SMP card (2026-12-16)
+
+SMP queue item a; the card is rusty-bidding-bot's `cards/json/Standard-Modern-Precision.json`, a separate small PR there. The book audit
+(pages 13-91) found the card out of step with the book. Fixed on the card: 2NT opening
+`smp` (already explicit since the 12-13 card commit; the audit had read the `.bbsa`,
+whose import has no key for it and says `bba`, so the JSON is the card to use),
+`rebid_ladder = smp` written out (1NT 17-19, 2NT 22-24, 3NT 25-27: Neill p. 15),
+`transfers_over_clubs` on (p. 153), Serious 3NT on (Rick 12-09, Part 2; the book's
+slam section), XYZ on (it already ran; now explicit, with checkback and two-way NMF turned off because `rbb card check` reported all three claiming the same slot). In this pack:
+the natural 2C opening carries the `alert` flag (Neill p. 74) and has an `alerts.toml`
+entry (`bidding_conventions/precision_1c`, rule alert), so the ACBL regulator alerts it
+as well (it left natural calls unalerted before); the weak-two rule texts quote the
+card's minimum length (`{d_len}+ diamonds`) instead of "six", which was wrong whenever
+`min_length` was 5 (third seat, the SMP card). No bidding changes in the pack.
+Open: the stock `.bbsa` (`cards/bbsa/Standard-Modern-Precision.bbsa`) cannot carry the
+precision fields; a client that reads the `.bbsa` instead of the JSON gets
+`two_nt_opening = bba` and none of the above. Rick: should the JSON always win for the
+stock name?
+
+## Opener's notrump ladder after 1C-1H in contested auctions (Rick 2026-12-16)
+
+Rick, 2026-12-16 (fast lane): on the SMP card (`rebid_ladder = smp`) the 1C-1H ladder
+(1NT 17-19, 2NT 22-24) also applies when they come in, where there is room.
+`precision-1c-after-1h.bid`, `.test` (nine cases). **Written:** after 1C P 1H (1S): 1NT
+17-19 and 2NT 22-24, balanced with a spade stopper (`stop(x)`: NT names their suit,
+Rick 2026-10-16); after a two-level overcall (2C, 2D, 2H): 2NT 22-24 with a stopper (1NT
+has no room, 17-19 keeps today's rules); after 1C P 1H X: 1NT 17-19 and 2NT 22-24, no
+stopper asked (the double names no suit and our 1H is artificial; 1C itself is exempt
+the same way). Only `two_nt_opening = smp`; `smp_19_20` and `bba` ladders are as before.
+**Not written:** 3NT 25-27 in contested auctions and 1NT over a two-level overcall (no
+room). Our judgment; the book gives the ladder only uncontested (pp. 15, 36) and says
+a positive response to a double or an overcall develops "just like over a 1C-1H
+auction" (pp. 46-47); it has nothing on opener's NT in these exact auctions.
+
+**Measurement** (branch against `origin/bottom-review`, one binary, `--rules-at`; the
+opponents never overcall an artificial 1H on their own (no rule), so the call is forced
+with `bid-pbn --auction-prefix`). Deals from dealer scripts, North balanced 17-19 or
+22-24 (25-27 only in the first pass), South 8-11, West the overcaller: 1S (5+ spades 8-16
+HCP, 1,400 deals), 2C/2D (5+, 11-16, 500 each), 2H (400), X (4+ hearts, 11+, 1,000),
+plus a second set of 22-24 hands (West 6+ suit 7-10 HCP, or X; 46/42/32/144/158 deals:
+22+ opposite 8+ leaves 10 HCP to the defenders, so these are rare, one deal in about
+200,000). The scripts are `lad`-style: `dealer north`, `shape(north, any 4333+any
+4432+any 5332)`, `hcp(north)` in the band, `hcp(south)>=8 and <=11`, the West
+condition. Each pack: `rbb bid-pbn -i F.pbn --ns-card Standard-Modern-Precision
+--ew-card 21GF-GIB --auction-prefix "1C Pass 1H 1S" --json --par --rules . [--rules-at
+origin/bottom-review]` through `cpu-gate.sh -c 4`; paired by board; NS contract errors
+(`errors_p.errors`, the `errors_diff.py` p-weighting, profile `default`), the side that
+made the first differing call, the doubling errors unchanged (0.0).
+
+| group | boards | changed | NS contract-error gain (IMPs) | halves (even / odd) |
+|---|---|---|---|---|
+| A: West 1S, 17-19 and 22-27 | 1,400 | 1,126 | +512 (p = 1: +492) | +139 / +374 |
+| A: West 2C, 2D, 2H | 1,400 | 0 | 0 | none: 1NT has no room, 22+ hands rare |
+| A: West X | 1,000 | 1,000 | +292 | +191 / +101 |
+| B: 22-24 only, 2C / 2D / 2H / 1S / X | 46 / 42 / 32 / 144 / 158 | 406 | +116 / +93 / +39 / +251 / +222 = +720 | +357 / +363 (2H odd -2) |
+| total | 2,532 changed | | **+1,525** (p = 1: +1,492), 451 better, 154 worse | **+686 / +838** |
+
+Mostly 3NT replaced by 1NT then a natural continuation, which finds 4M fits the
+3NT fallback skipped. A subgroup is worse: a balanced 17-19 hand with a five-card suit
+that used to bid the suit now bids 1NT after the double (2D -26, 1S -30, 2C +2, 2H +19
+over 320 boards); kept, because the uncontested ladder does the same (1NT first) and
+the total is far ahead.
+**Dropped after measuring:** the 3NT 25-27 rule over 2H and 2D (-11 and -1.4, one board
+each, the first pass). Partner read *every* 3NT from opener, the stopperless 22-24
+fallback too, as 25-27 and bid 5NT and 6NT. 3NT does not change a call anyway
+(the generic game fallback bids it), so it is gone; 25-27 opposite 8+ leaves the
+defenders at most 7 HCP, so the auction rarely arises. Gap (closed below): a stopper-less 22-24 hand
+over a two-level overcall bid 3NT by the generic fallback.
+**Gap closed, and Rick's rulings (Rick 2026-12-16, answers on #345).** (2) Kept as built:
+after their double, 17-19 with a five-card major bids 1NT first (the uncontested ladder's
+order). (3) A balanced 22-24 hand with no stopper over a two-level overcall (1C P 1H
+(2C/2D/2H/2S)) now doubles, as after 1C-1D (the same file's opener rules; Neill p. 30:
+the balanced 22-23 hand doubles before showing notrump, the double being any hand of 21+),
+instead of the generic 3NT; `precision-1c-after-1h.bid`, three more `.test` cases. The
+continuation after the double is the generic one (partner bids 3NT with a stopper or his suit
+naturally). **Measurement** as above (forced prefix `1C Pass 1H 2x`, SMP vs 21GF-GIB, base
+`--rules-at origin/bottom-review`, one binary, paired; four dealer scripts, North balanced
+22-24 with at most 1 HCP in their suit, South 8-11, West 5+ in the suit and 6-10 HCP,
+300 deals each, seed 7): 1,200 boards, 1,168 changed, NS contract errors **+888 IMPs**
+(p = 1: +881; by suit 2C +325, 2D +317, 2H +142, 2S +103), doubling errors 0, halves
+**+395 / +493**, 155 better / 36 worse (the rest within 0.05 IMP).
+Other open points: the opponents' own overcalls of 1C-P-1H have no rule at 21GF-GIB
+when we play Precision (the artificial 1H gives them no suit to overcall over, so
+the contested auctions never arise in `compare` and the SCS corpus); the tripwire
+below can therefore see the change only where the corpus has such auctions.
 
 ## P3: competition (2026-12-13)
 
@@ -366,6 +470,33 @@ not written).
 
 **Rick's rulings (2026-12-13).** `transfers_over_clubs`: Neill plays them (Part 2, p. 153), so the stock SMP card sets it (engine card change, once a pack snapshot declaring the field is synced); BBA's profiles stay off. The redouble over 2C X is 10+ HCP with at most two clubs: our reading (Rick 2026-12-13). Four-level overcalls of 1C stay generic. Opener's 5-4 minors and 4-4 Michaels reading after 1C-1D-(overcall) is accepted.
 
+**Opener after a game-forcing response to interference, and responder after the
+reopening double (2026-12-16, SMP queue item b; Neill pp. 46-48, 53-54).** (1) The
+natural game-force development of `precision-1c-gf.bid` required that the opponents
+have been silent, so after 1C (1H) 1S or 1C (X) 1S nothing but the game fallbacks of
+base.bid answered (a jump to 3NT or 4M). A second block now runs the new-suit and
+long-suit part of the ladder when they have bid (a new suit of five, a long suit again,
+never their own suit: that would be a cue bid), one rung below the uncontested ladder so
+total tricks, the penalty double and every convention rule outrank it. The book says only
+that the auction develops as after 1C-1H. **Measured and left out:** the three-card raise
+of a five-card major and notrump with their suit stopped lost to the generic game
+fallbacks on random deals (bid-pbn, SMP card against 21GF-GIB, 1,000 deals each, DD
+scores, branch minus base over the changed boards: with both, 1C (1H) -318 IMPs over 777
+changed boards and 1C (2D) +584 over 579; without the notrump, -87 over 543 and +642 over
+554; without either, +221 over 500 and +510 over 456): the raise cost 246 IMPs over 96 boards (a direct 4M beat 2M followed by a
+slam try), the notrump 256 over 215 (a direct 3NT beat 2NT). So the generic game
+fallbacks answer those hands. **Open question for Rick:** the 1C-1H opener rules (1NT
+17-19, 2NT 22-24 and so on, written for the uncontested auctions) are not repeated for the
+contested ones. (2) 1C (1x) P (P) X P and 1C (2x) P (P) X P: responder, who passed 0-5
+or trapped, converts the takeout double to penalty with five or more cards headed by
+three of the top five in their suit, otherwise bids the best side suit of four or more
+cards with 0-5 HCP, or 1NT with 4-5 HCP and their suit stopped. Measured on 1,000 deals
+(opener with a takeout shape, East a six-card diamond overcall, responder 0-5): +5,096
+IMPs over 974 changed boards against passing every hand (a pass of the double with
+no diamond stack leaves them in a making 2D doubled). Not written: the trap-passer's cue
+bid or 2NT after the fourth hand bids another suit (p. 54), and the jump or 1NT with a
+good five-card suit (the book gives no hand type beyond "very good for the pass").
+
 **Open questions for Rick (answered above).**
 0. The stock SMP card (engine, cards/json/Standard-Modern-Precision.json) cannot
    set `transfers_over_clubs` until the pack snapshot that declares it is
@@ -416,10 +547,104 @@ A 15 may upgrade to 1C or be a 1NT, and 5332 hands with 14 are 1NT, so the
 major scripts leave them out. Third-seat lighter openings (p. 131) are not
 dealt here.
 
+## Responder after opener's game-forcing jumps over 1C-1D (2026-12-15)
+
+`precision-1c-after-1d.bid`, end of file; `.test` (12 cases, own hands). Before,
+no Precision rule answered 1C-1D-2H/2S/3C/3D, so base's game fallbacks chose
+(4M, 3NT, 5m; the convention-over-generic sweep of #321). Neill p. 15 says the
+2M jump goes on "as over a standard 2C-2D-2M"; pp. 16-17 make the 3m jump the
+game-forcing form of the minor rebid. Responder's calls are ours, in that
+standard style: 3M three trumps with some values (4+ HCP or an ace), 4M three
+trumps and nothing (fast arrival), a five-card suit of one's own, 2NT the
+waiting bid with no fit; over 3m, 4m with three, a five-card major, else 3NT.
+Under Kokish the 2H block stays off (2H is the relay). Not written: the
+"cheaper minor second negative" (Neill: optional).
+
+Measurement (rbb v0.27.0 676ba05, compare SCS*, Mathe, Weak_NT_* with
+`--par-all`, bottom-review via `--rules-at` vs this): 104 boards changed,
+errors_diff VERDICT **+72.2 IMPs** (+0.69 a changed board; halves +19 / +53,
+agree), p = 1 +47, distance from par +60. Calls agreeing with BBA unchanged
+(77.3%); "no rule in a live auction" unchanged (473): no new reading gaps at
+BBA's positions. Losses: 3M -> 4M with two weak raises (10 and 14 boards,
+-24 each) and 3H -> 4C (12, -21); gains over 3D and the 2NT wait.
+
+## Responses to 1M: 2/1 game force and 1M-4M (Rick 2026-12-16)
+
+`precision_1c:major_responses` (`standard`, default; `two_over_one`). The
+stock Standard-Modern-Precision card plays `two_over_one` and a forcing 1NT
+(set in the card repo, with this pack); BBA's Precision cards and every
+other card are unchanged. Implementation: `rules/base/responses.bid` reads
+`gf21p` = the 2/1 convention's own field, or a Precision card with
+`two_over_one`, so the 2/1 modules (responses, opener's rebids in
+`rebids.bid`, `game-force.bid` through `sets forcing=game`) are reused, not
+copied. `system_category` and the card's `two_over_one` field are not
+touched; weak-jump-shifts.bid keeps reading the card's field alone (so the SMP
+jump shifts stay as they were). Tests: `rules/base/smp-major-responses.test`.
+
+Where each part comes from:
+
+- **From the book (Neill):** responses to 1M are the partnership's
+  normal ones, and the book names a forcing 1NT and 2/1 game force as
+  options; a game force is 13+ HCP in value, a constructive raise about 8 to
+  a poor 11 HCP, and opener has exactly 11-15 (Part 1, chapter "1H and 1S
+  Openings", p. 69). Opener's two 2/1 rebid styles are in Part 2, "2/1
+  auctions": game forcing unless a suit is rebid (Lawrence style) p. 134,
+  and natural, every 2/1 a full game force, p. 135 (it points to Grant and
+  Rodwell). The book does not choose between them or define the 1NT
+  further.
+- **From the 2/1 cards (where the book is silent):** the 2/1 ranges
+  (12 HCP with 13 points or 13 HCP; read as the book's 13+ in value), the
+  forcing 1NT 6-12 and what opener does over it, the constructive raise
+  from 8 support points, and the continuations after a 2/1. The default
+  `rebid_style = bergen` is the closer fit to the book's second style (p.
+  135: 2M promises six, 2NT is 5332 and shows nothing special, a new suit
+  shows no extras); `lawrence` is the first style (p. 134). The card does
+  not set it.
+- **1M-4M (Rick 2026-12-16; book p. 69):** a preempt, or any hand with
+  three-card support and game values that sees slam as remote; the book
+  says it must be alerted, and that a double after they compete over it
+  shows the power raise with three-card support. Read
+  by one rule (`responses.bid`, the reader after `3N`): 5+ trumps from 5
+  HCP, or 3+ trumps with 13+ support points, up to 15 HCP (opener
+  cannot have more than 15, so responder's slam interest is the one
+  case it is not for); chosen as before (the preempt rule, the 13+ game
+  raise at priority -3), both now alerted on a Precision card;
+  `alerts.toml` has the entry. Opener passes (`rebids.bid`, priority 30,
+  above the keycard asks): the book gives opener no slam try over it, not
+  even with a maximum (checked pp. 69, 125-135), so there is no maximum
+  exception. The double after interference is not built (gap).
+- **Not in the book, ours:** the 2/1 1NT being non-forcing on a card that
+  sets neither field (the stock card sets `forcing`).
+
+**Open question for Rick (1D).** Over 1D the 2C response is left as it was:
+natural, 11+, forcing one round, not a 2/1 game force. The book's 1D
+responses (p. 59, a known gap in the page-by-page audit) are a separate
+structure, and a 1D opener may be short. Should 1D-2C/2H become game-forcing
+when `major_responses = two_over_one`, or follow the book there? Not changed
+here.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
 fields exist so they can be answered by a card setting.
+
+**The 1D opener's second call over interference (2026-12-16, SMP queue item b; Neill pp.
+141-142).** Written: after 1D (1H) 1S (P): 1NT 11-13 with at most two spades (no stopper
+promised), 2C both minors, 2D six diamonds; after 1D (P) 1H (1S): 1NT with a spade
+stopper and at most two hearts, 2C both minors (the support double with three hearts
+keeps priority over the minors). **Left out after measuring** (1,000 random deals per
+auction, bid-pbn, SMP card against 21GF-GIB, DD scores, branch minus base over the changed
+boards): the book's raises over 1D (1H) 1S (2S a minimum three-card raise, the 2H cue
+bid for a maximum three-card or balanced four-card raise, 3S a maximum unbalanced
+four-card raise) and 2D over 1D (P) 1H (1S) scored -193 IMPs over 135 boards and -284
+over 313 (the cue bid is artificial with no follow-up of ours, responder passes the
+limited 3S that the generic jump raise used to push to game, and responder passes a 2D
+that the generic rules treated as forcing); with only the calls above: 1D (P) 1H (1S)
++285 over 191 changed boards, 1D (1H) 1S -43 over 67 (23 better, 24 worse: noise, kept
+as the book's own definition). The generic raises (2S, 3S 16-18) therefore still answer
+there. **Open for Rick:** write the cue-bid raise with its follow-ups later. Not written:
+responder's later calls in competition (pp. 145-146: the scrambling 2NT, the penalty
+double), the 1NT-response structure (p. 142), the reopening double over a pass.
 
 ## Sources
 
@@ -437,3 +662,7 @@ our 1C opening" (pp. 147-149), "Negative free bids at the 2-level" (pp. 150-152)
 "Transfers after 1D-(2C) and 1D-(3C)" (p. 153). Everything read from the
 private copy, cited by chapter and page, no text or example hand taken. The
 natural-2C defence is our own judgment (the book has no defender's side).
+
+Responses to 1M (2026-12-16): Neill, Standard Modern Precision 2nd ed., Part 1 "1H and 1S Openings" p. 69; Part 2 "2/1 auctions" pp. 134-135; "Taking full advantage of limited openers" pp. 125-126 checked for the 1M-4M and found nothing on it. Rick 2026-12-16 (play 2/1 game force, 1M-4M wide and alerted, opener passes).
+
+Opener's ladder in contested auctions after 1C-1H (2026-12-16): Rick 2026-12-16 (fast lane), Rick 2026-10-16 (NT needs a stopper in their suit); Neill, SMP 2nd ed., pp. 15 and 36 (the uncontested ladder) and pp. 46-47 (positive responses over interference develop as uncontested), paraphrased: the book has nothing on opener's notrump rebid in these exact auctions, so the extension is ours.

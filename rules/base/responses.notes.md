@@ -722,6 +722,35 @@ What stays lost against A is the balanced 15-17 hand with a five-card suit
 ## GIB gap scan, 2026-12-14
 
 Rick, 2026-12-14: the passed-hand two-over-one (GIB `P-P-1D-P 2C`, "Non-game-forcing two-over-one, 5+ C, 3- D, 9-11 HCP") follows GIB on the GIB card. **Not built:** it needs a field and a rule, two clusters and 495 PBS boards in the scan; left on the gap list.
+## Two minors in a two-over-one: five-five bids 2D first (2026-12-15)
+
+A 2/1 response with both minors used to show clubs on any equal length
+(`C>=D`). Now five-five or longer equal minors bid 2D (the higher-ranking
+first, so a 2C rebid shows the second suit cheaply) and four-four still bids
+2C; unequal lengths bid the longer, as before. The eight 2C/2D rules after
+1H and 1S (`!gf21` and game-forcing). Standard practice, not yet cited. Seen
+in the Precision fast lane of 2026-12-14 (27 calls where BBA bid 2D,
+SCS16_Major_Open_2-Suit_Resp and SCS16_Major_with_2nd_Suit). `.test`: seven
+cases.
+
+Measurement (rbb v0.27.0 676ba05, compare of all scenarios, 500 boards each,
+bottom-review via `--rules-at`): 376 boards changed; calls agreeing with BBA
++339 (81.5% both, rounded); errors_diff VERDICT -51.5 IMPs (-0.14 a changed
+board; halves +14.5 / -66.0, **disagree**: noise), distance from par -51. "No
+rule in a live auction" 6,286 before and after. Precision tripwire: 12 changed
+boards of 6,885 on each of 21GF-DEFAULT, 21GF-GIB and Brill (all at the 2/1
+response, as intended). Adopted as standard practice on a neutral DD result (Rick to
+confirm).
+
+## Standard Modern Precision over 1M (Rick 2026-12-16)
+
+The SMP card plays the 2/1 game force and a forcing 1NT over 1M through
+`gf21p` (the define after `inv_jump_raise`), not through `system_category`;
+1M-4M is read wide on a Precision card and opener passes. The reasons, the
+split between the book and the 2/1 cards, and the open question over 1D are
+in `conventions/bidding_conventions/precision_1c/precision-1c.notes.md`,
+"Responses to 1M".
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -786,3 +815,4 @@ Rick, 2026-12-14: the passed-hand two-over-one (GIB `P-P-1D-P 2C`, "Non-game-for
     secondary. The suit-quality bar (two of A K Q) is Walker's phrase and
     the nearest numeric reading of "good" in the others.
 - **Strong one-level path (2026-12-13):** `docs/strong-one-level-path.md` (design, sources) and `rules/slam/relay-continuations.notes.md` (decisions, measurement, sources): Cohen, Bridge World Standard, ACBL fourth-suit forcing, Dubois, Walker.
+- **Standard Modern Precision over 1M (2026-12-16):** Neill, Standard Modern Precision 2nd ed., p. 69 (responses to 1H and 1S, the jump to game), pp. 134-135 (2/1 auctions); read from the private copy, cited by page, no text taken.

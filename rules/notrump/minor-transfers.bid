@@ -201,6 +201,15 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2S (P) 3C (P) 3M
   P   "Partner's choice"
       priority -5
 after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) when mtp, style is two_s_three_c
+  # Up the line: over 4C the diamond control comes first (4D). Without it
+  # opener skipped 4D with the ace and responder, missing a diamond
+  # control, could not ask (MST_or_MSS 7, release check 2026-12-15).
+  cheapest(D)  "accepts the slam try, control in ♦"
+      shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(D)
+      when  trump is C
+      sets  ask=control(D), ladder=control
+      artificial
+      priority 3   # the cheapest control first
   cheapest(H)  "accepts the slam try, control in ♥"
       shows trump>=3, maximum | has(A,trump) | has(K,trump) | has(Q,trump), controlled(H)
       sets  ask=control(H), ladder=control
@@ -213,6 +222,15 @@ after nt1_undoubled 3C (P) 3D (P) 4D (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) wh
       priority 2
   5{trump}  "Declines the slam try"
       priority 1
+# Responder over opener's control bid: the keycard ask when every suit is
+# covered (rkcb-1430.bid), else five of the minor. The control bid asks
+# (ask=control), and since pack #294 the generic runout no longer answers
+# asks, so a responder with a suit nobody controls had no call and passed
+# the artificial 4H in a 2-2 fit (MST_or_MSS 7, release check of v0.26.0;
+# v0.25.0 bid 5C by the runout).
+after nt1_undoubled 3C (P) 3D (P) 4D (P) 4x (P) | nt1_undoubled 2S (P) 3C (P) 4C (P) 4x (P) when mtp, style is two_s_three_c
+  5{trump}  "Signoff, no slam opposite this control bid"
+      priority -5
 after nt1_undoubled 3C (P) 3D (P) 3M (P) 3N (P) | nt1_undoubled 2N (P) 3C (P) 3M (P) 3N (P) when mtp, style is two_nt_three_c
   P   "Partner's choice"
       priority -5
