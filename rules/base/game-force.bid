@@ -75,3 +75,127 @@ when we.gf, !game_reached, !they.bid
   4S  "Game"                               priority -76
   5C  "Game"                               priority -77
   5D  "Game"                               priority -77
+
+# ── Game values and nothing else to say: place the game ──────────────
+# Rick, 2026-12-17 (Brill daily, Brill-GIB-BBO: 1C P 1S P 2C P 2H P 3C P,
+# South KQJ952.AKT5.A.96 passed with "No rule applies"): with clear game
+# values there should be one common rule, the same from every path that
+# reaches such a position, not a structure for each sequence. Two halves:
+# (a) the hand with game values whose strain is still open patterns out
+# with a forcing call below game (here 3H: 6-4 or 5-5 in the two suits it
+# has bid), and does not jump to game itself; (b) the hand that must then
+# place (or any hand with game values and partner's natural call to go
+# on) chooses: a known 8-card major fit; its own six-card major; 3NT with
+# every suit we have not bid stopped; without a stopper, the best 7-card
+# major fit (the longer fit we know of, spades on a tie); a minor game
+# in an 8-card fit when not forced (forced, base.bid keeps 3NT).
+#
+# Bounds. No strain agreed yet (`we.trump is none`: an agreed suit has
+# its own raises and base.bid's game in it, and a convention's game in
+# an agreed minor, 3NT declining a slam try, reads otherwise); partner's
+# last call is a natural bid our system reads (Rick,
+# 2026-11-27: an unread call is not forcing, and is not answered here);
+# no pending question of partner's (`!asked`: his ask or sign-off has its
+# own answers) and no answer to my invitation (`answered invite`: he
+# declined it, or the invitation's own rules place it); RHO passed (a
+# call over their bid is the competitive judgment's). It does not fight
+# the captain: a hand whose partner is the captain (it limited first)
+# places only when partner's last call forced it; the gate is OR-ed with
+# `gp_reader`, as slam-entry.bid's are, so it restricts what we choose,
+# never how partner reads the call. Below every convention's follow-ups
+# (Rick, 2026-12-14) and above base.bid's game-force fallback (-38 to
+# -41), whose 3NT takes no account of stoppers: in a game force with
+# partner's natural call, this placement now decides.
+define gp_reader = bare(C), !bare(C)
+define gp_may_place = we.gf | we.forcing = round | !(we.captain is partner) | gp_reader
+define gp_stopped = (we.named(C) | stop(C)), (we.named(D) | stop(D)), (we.named(H) | stop(H)), (we.named(S) | stop(S))
+define gp_open = we.fit(S).min <= 7, we.fit(H).min <= 7
+# Two suits I have bid (y and z), ten cards or more between them; z the
+# shorter, or at 5-5 the cheaper to bid again. The bids are public (the
+# rule's `when`), the lengths what the call shows.
+define gp_pair(y, z) = y >= 5, z >= 4, y + z >= 10, y > z | (y >= z, cheapest_rank(z) < cheapest_rank(y))
+
+when we.trump is none, !game_reached, !asked, !answered invite, !partner.unread, !partner.last_artificial, !partner.last=P, !partner.last=X, !partner.last=XX, rho.last=P
+  # (a) Pattern out: the strain is open (no 8-card major fit known) and I
+  # have bid two suits with ten cards or more: the shorter again, below
+  # game, forcing; partner places. 3NT is not mine to bid with this shape.
+  cheapest(S)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(H, S)
+      when  me.named(H), me.named(S), !we.gf, under_game(S), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(S)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(D, S)
+      when  me.named(D), me.named(S), !we.gf, under_game(S), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(S)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(C, S)
+      when  me.named(C), me.named(S), !we.gf, under_game(S), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(H)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(S, H)
+      when  me.named(S), me.named(H), !we.gf, under_game(H), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(H)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(D, H)
+      when  me.named(D), me.named(H), !we.gf, under_game(H), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(H)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(C, H)
+      when  me.named(C), me.named(H), !we.gf, under_game(H), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(D)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(S, D)
+      when  me.named(S), me.named(D), !we.gf, under_game(D), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(D)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(H, D)
+      when  me.named(H), me.named(D), !we.gf, under_game(D), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(D)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(C, D)
+      when  me.named(C), me.named(D), !we.gf, under_game(D), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(C)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(S, C)
+      when  me.named(S), me.named(C), !we.gf, under_game(C), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(C)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(H, C)
+      when  me.named(H), me.named(C), !we.gf, under_game(C), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  cheapest(C)  "second suit again, 6-4 or 5-5, game forcing"   shows gp_pair(D, C)
+      when  me.named(D), me.named(C), !we.gf, under_game(C), gp_open, we.game(N) is bid, gp_may_place
+      sets  forcing=game
+      priority -33
+  # (b) Place the game.
+  4S  "game in the spade fit"                 shows we.fit(S).min >= 8
+      when  shown.S.max + partner.S.min >= 8, we.gf | we.game(S) is bid, gp_may_place
+      priority -34
+  4H  "game in the heart fit"                 shows we.fit(H).min >= 8, we.fit(S).min <= 7
+      when  shown.H.max + partner.H.min >= 8, we.gf | we.game(H) is bid, gp_may_place
+      priority -34
+  4S  "game, six or more spades"              shows S >= 6, we.fit(H).min <= 7
+      when  shown.S.max >= 6, S >= 7 | partner.S.max >= 2, partner.S.max >= 1, we.gf | we.game(S) is bid, gp_may_place
+      priority -35
+  4H  "game, six or more hearts"              shows H >= 6, we.fit(S).min <= 7
+      when  shown.H.max >= 6, H >= 7 | partner.H.max >= 2, partner.H.max >= 1, we.gf | we.game(H) is bid, gp_may_place
+      priority -35
+  3N  "game in notrump, the unbid suits stopped"   shows gp_open
+      when  gp_stopped, we.gf | we.game(N) is bid, gp_may_place
+      priority -36
+  # No stopper: a 7-card major fit plays game better than notrump.
+  # The minor game only without a force: in a game force without a
+  # stopper notrump still beat it (corpus, 2026-12-17: 3NT -> 5m lost on
+  # 24 boards), so base.bid's fallback keeps its 3NT there.
+  4S  "game in the spade fit, seven cards or more"   shows we.fit(S).min >= 7, we.fit(S).min >= we.fit(H).min
+      when  shown.S.max + partner.S.min >= 7, !gp_stopped, we.gf | we.game(S) is bid, gp_may_place
+      priority -37
+  4H  "game in the heart fit, seven cards or more"   shows we.fit(H).min >= 7, we.fit(H).min > we.fit(S).min
+      when  shown.H.max + partner.H.min >= 7, !gp_stopped, we.gf | we.game(H) is bid, gp_may_place
+      priority -37
+  5D  "game in the diamond fit"               shows we.fit(D).min >= 8, gp_open
+      when  shown.D.max + partner.D.min >= 8, !we.gf, we.game(D) is bid, gp_may_place
+      priority -37
+  5C  "game in the club fit"                  shows we.fit(C).min >= 8, gp_open
+      when  shown.C.max + partner.C.min >= 8, !we.gf, we.game(C) is bid, gp_may_place
+      priority -37

@@ -16,3 +16,27 @@ S AK763.43.K63.AKQ      | P 1S P 1N P 2N P 3H P    | 3S  | 2026-11-24 MP-strong 
 card    21GF-GIB
 dealer  N
 S A4.AKJ7.K3.AKQ84      | P P 2C P 2D P 3C P 4C P  | 5C/4NT | the same on 21GF-GIB
+
+# ── Game values and nothing else to say: place the game (Rick, 2026-12-17)
+# One common rule, the same from every path: the hand with game values and
+# the strain open patterns out below game (forcing); the hand that then
+# places bids 3NT with the unbid suits stopped, else the best major fit,
+# seven cards counting. Hands made for the cases, the first from the Brill
+# daily that raised it.
+card    Brill-GIB-BBO
+dealer  N
+S KQJ952.AKT5.A.96      | 1C P 1S P 2C P 2H P 3C P            | 3H  | the Brill board: 17 HCP, 6-4, no fit yet: pattern out, forcing
+N 4.QJ2.J73.AKJ874      | 1C P 1S P 2C P 2H P 3C P 3H P       | 4H  | the Brill board's North: no diamond stopper; hearts are seven cards for sure (Hxx opposite four), spades only six (3H may be 5-5)
+N 4.QJ2.KT3.AKJ874      | 1C P 1S P 2C P 2H P 3C P 3H P       | 3NT | the same with diamonds stopped: notrump
+N 43.Q2.J73.AKJ874      | 1C P 1S P 2C P 2H P 3C P 3H P       | 4S  | two spades: the spade fit is the seven-card one
+S AQJ95.KQJ84.A2.6      | 1C P 1S P 2C P 2H P 3C P            | 3H  | 5-5: the cheaper of the two suits again
+S AKQJ952.A54.4.96      | 1C P 1S P 2C P 2H P 3C P            | 4S  | a one-suiter, seven spades: game in it
+S KQJ952.AKT5.6.A9      | 1D P 1S P 2D P 2H P 3D P            | 3H  | another path, the same pattern-out
+S 4.AKJ853.AQJ5.K9      | 1C P 1H P 2C P 2D P 3C P            | 3D  | 6-4 in hearts and diamonds: diamonds again
+S KQ2.AKJ85.Q5.K92      | 1C P 1H P 2C P 2D P 3C P            | 3NT | balanced enough, every unbid suit stopped
+S 82.AKJ85.K75.K92      | 1C P 1H P 2C P 2D P 3C P            | 5C  | no spade stopper, no major fit: the club game
+# Where it must not fire.
+S 82.AKJ85.KJ5.Q92      | 1D P 1H P 2D P 2S P 3D P            | 3NT | partner's 3D is unread (Rick 2026-11-27): not ours; the game-force fallback's 3NT stands
+S KQJ952.AKT5.A.96      | 1C 1D 1S P 2C P 2H P 3C P           | P   | contested, partner's 3C unread: no placement
+N KQ74.AK852.A3.92      | 1H P 2H P 3C P 3H P                 | P   | partner declined my game try: no game
+N AQ3.K42.AQ75.Q92      | 1D P 1S P 1N P 2S P                 | !4S | partner signed off: no game from here
