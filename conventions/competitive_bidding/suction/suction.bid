@@ -546,7 +546,7 @@ when asked suc_keep(a, b), rho.last=P
 when asked suc_keep(a, b), rho.last=X
   P            "Keeps {a}, to play"                   shows a>=b, a>=3
   cheapest(b)  "Prefers {b}"                          shows b>a, b>=3
-  XX           "SOS, no preference: partner runs"     shows a<=2, b<=2
+  XX           "SOS with no preference, partner runs"     shows a<=2, b<=2
       alert
       artificial
       sets  ask=suc_run(a, b)
