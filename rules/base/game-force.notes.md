@@ -125,7 +125,7 @@ check, now decides; base.bid's fallback keeps the unread, contested and
 agreed-strain cases, and its 3NT where we have no stopper and no 7-card
 major fit (the 5m it would otherwise lose to; below).
 
-**Choices made without Rick (questions for him).**
+**Choices made without Rick (answered 2026-12-17, below).**
 - Direct game, not a forcing 3M, with a one-suited six-card major: a
   forcing 3M would need opener's answers, and none exist off the
   structured sequences.
@@ -133,6 +133,21 @@ major fit (the 5m it would otherwise lose to; below).
   stopper, 3NT beat 5m on the corpus (first run: 3NT -> 5m on 24 boards,
   -25 IMPs to the bidding side), so base.bid's 3NT stays there.
 - A 6-4 hand bids the four-card suit again (Rick's 3H), not the six.
+
+**Rulings, Rick 2026-12-17** (on the six questions of PR #354, paraphrased):
+1. 3H covering 6-4 or 5-5, so partner reads 5+ and 4+ only: fine, for a
+   6-4 hand that rebids the four-card suit.
+2. After a 2C opening, this rule's 7-card 4S read as strong-openings'
+   three-card support (partner may drive to slam): keep it; it gained
+   (8 corpus boards, net +21).
+3. The minor game only without a force (3NT without the stopper beats 5m
+   in a game force): accepted.
+4. No need to bar the rule from convention auctions; ranking below their
+   own follow-ups is enough.
+5. 7-card heart fits (-25 IMPs on 18 corpus boards, against +69 on 36 for
+   spades): watch, no action now.
+6. Contested auctions (the rule is off when RHO bid): to be covered later,
+   as a follow-up task.
 
 ### Measured (2026-12-17, rbb v0.27.0 at main, rules at bottom-review)
 
