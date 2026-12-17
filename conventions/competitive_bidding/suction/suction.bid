@@ -481,7 +481,9 @@ define suc_natural_ceiling = 13     # the two level (level x 5 + the suit's plac
 # A two-suiter shown directly: preference, the longer (the higher when equal).
 when asked suc_pick(a, b), rho.last=P | rho.last=X | rho.last=XX
   cheapest(a)  "preference, {a}"                      shows a>b
+      sets  ask=suc_picked(a)
   cheapest(b)  "preference, {b}"                      shows b>=a
+      sets  ask=suc_picked(b)
 
 # Rotated: the pair or the suit above it. Advancer names the better of the
 # pair; the overcaller passes with the pair, or bids the suit he declares.
@@ -533,9 +535,35 @@ when asked suc_correct_g(C), rho.last=P | rho.last=X
       sets  ask=suc_keep(D, H)
 
 # Advancer: keep the first suit, or correct to the second.
-when asked suc_keep(a, b), rho.last=P | rho.last=X
+when asked suc_keep(a, b), rho.last=P
   P            "Keeps {a}"                            shows a>=b
   cheapest(b)  "Prefers {b}"                          shows b>a
+
+# Over their double of the pair (the runout, 2026-12-16): the pass is to play, so it
+# needs three cards in the doubled first suit; the correction needs three in the
+# second; with two or fewer of both the redouble is SOS and the overcaller runs to
+# his second suit (`suc_run`). The same three calls in every context.
+when asked suc_keep(a, b), rho.last=X
+  P            "Keeps {a}, to play"                   shows a>=b, a>=3
+  cheapest(b)  "Prefers {b}"                          shows b>a, b>=3
+  XX           "SOS with no preference, partner runs"     shows a<=2, b<=2
+      alert
+      artificial
+      sets  ask=suc_run(a, b)
+      priority 1
+
+# The overcaller after the SOS: his pair showed both suits at four or more, so he
+# runs to the second (not the doubled first).
+when asked suc_run(a, b), rho.last=P | rho.last=X
+  cheapest(b)  "Runs to {b}"                          shows b>=4
+      priority 1
+
+# Advancer's natural pick of a suit of the pair (X, 2NT and the pair-shown calls):
+# the pair showed four or more in both, so a fit is known. The overcaller
+# leaves their double in; nothing is said otherwise (no development for game).
+when asked suc_picked(x), rho.last=X
+  P            "Leaves the double in, four or more {x}"  shows x>=4
+      priority 1
 
 # ── Backstop: never pass out our own artificial bid ──────────────────
 # base.bid's `passes_out_artificial` (our artificial bid, passed by RHO) keeps
