@@ -71,18 +71,12 @@ Ch. 18 p. 389, so no passed-hand rule of SMP's is kept). Opener's continuations 
 
 - None known in the structure. The control count differs for a singleton king (above).
 
-## Blocked on the engine (design note section 3)
+## Not built yet
 
-The asker's moves after the exact pattern need engine work and are not built:
-
-- the control ask, its answers, the denial cue bids and scans: E1 (the relay answer
-  function and state), E2 (`relay.controls`), E3 (jacks in the honour set, now ahead of E1);
-- the 4D puppet, the natural tries and Mulberry (v1.1): E1, E5 (`relay.room`);
-- placement at the end of the relay with today's slam terms: E4 (`sets captain=me`);
-- the 6+ suit skip of the DCB relay: E6.
-
-Until then the asker's calls after the exact pattern come from the generic fallbacks
-(`precision_1c`'s natural game-force rules at priority -20, the slam machinery); that
+The placement work of the design's section 6 (3NT to play, the 4D puppet, the natural slam tries,
+the strain choice and the slam decision at the end of the relay). The engine side is in (E1-E6).
+Until the placement rules exist the asker's calls that are not asks come from the generic
+fallbacks (`precision_1c`'s natural game-force rules at priority -20, the slam machinery); that
 is not KK and is measured in the evaluation as the off-by-default baseline.
 
 Interference (design 4.4, Rick: a double ignored, a bid ends the relay) is not built:
@@ -100,10 +94,8 @@ Python walk written from the design note (section 10.2), so `bid test` compares 
 The generator's cases: every control and denial answer of a seeded sample of exact leaves, run
 to the end of each hand's walk, plus the equal-short node.
 
-Not built yet (stays with E5/E6 and the placement work of the design's section 6): 3NT to play,
-the room check of the worst answer (`relay.room`), the skip over a teller's six-card suit at game
-(`skip long6`: the denial ask is a plain `step(1)` for now, and the generated cases keep to calls
-that skip nothing), the 4D puppet, the natural slam tries, `{relay.says}` in the descriptions.
+Not built yet (the placement work of the design's section 6): 3NT to play, the 4D puppet, the
+natural slam tries, `{relay.says}` in the descriptions. (E4-E6 below.)
 The queen shortcut is a rule at priority 7 that fires whenever its stated conditions hold
 (four or more controls shown, an unbalanced teller, answered at 4C-4H, no denial ask yet);
 `queen_shortcut=false` turns it off, which the generated answer cases do.
@@ -141,6 +133,53 @@ before the singleton-king item) and `bid test` was rerun: 6464 cases pass.
   the Python walk and the engine's agree on every case.
 - Identity with `kk_relay` off (`compare --limit 50`, main against the branch): see the rbb PR.
 
+## E4, E5, E6: captaincy, room, the six-card suit skip (rbb PR kk-e456, rule language 10)
+
+- **E4, `sets captain=me`.** Every ask of the asker (control ask, both denial asks, the 4NT queen
+  shortcut, and the literal control ask of the equal-short node) says `sets relay=..., captain=me`.
+  The asker is the captain from his first relay and the teller, who limits nothing, makes no slam
+  move through `may_start_slam` (the pack's slam-entry gate); the system's own overrides (zoom,
+  super-positive, balanced 15+) are his own rules and do not read it. Sticky like a limit: a hand
+  that had limited earlier keeps it. Gate rule: it changes who may START a slam move, never how a
+  call is read; the reading check below. Book basis: the asker's next relay is a command, the
+  teller answers (Ch. 13 pp. 189-194, Ch. 17 p. 380 tip 25); the engine text of the design, section 3, E4.
+- **E6, `step(1 skip 3N long6)`.** The relay steps over 3NT and over game and above in every suit
+  the teller has shown six or more of (Ch. 14 pp. 225-229: 4, 5 or 6 of a long major, 5 or 6 of a
+  long minor, 6NT and 7 of anything are sign-offs and not eligible for DCB; Ch. 17 p. 379 tip 23).
+  The form is a strain word of the skip list, not a `define`: a skip list is read as part of the
+  call, and the level cut with a possible 6-6 teller does not fit one strain, so the smaller change is
+  one word in the parser plus one case in the engine. The generator knows the same rule
+  (`relay_call`), so the generated denial asks and the teller's answers after them follow it.
+- **E5, `relay.room(<call>)` and the `room_check` treatment (off).** The Death Response (Ch. 13
+  p. 193, Ch. 14 pp. 226-227, Ch. 17 p. 378): before relaying, the asker asks whether the worst
+  answer still lets him stop. With `room_check` the relays carry `kk_room_ok` (for each suit with a
+  known eight-card fit, `relay.room` of its game: 4 in a major, 5 in a minor) and the asker signs
+  off in the first fit suit without room, major first. Our choices, not the book's: the strain is the
+  best fit by suit order, not by length (strain choice is the placement work of section 6), and
+  with no known fit nothing is checked. Off by default, so the generated cases and every other
+  auction are unchanged; measured by `.test` only (kk-relay-room.test), not yet A/B'd.
+  The engine's reading of "room": the answer is the call or a cheaper bid in its strain (pass),
+  or the call is above the answer and not the next relay. The 4D puppet adds nothing: while it is
+  on the next relay is at most 4C, below every sign-off the puppet reaches.
+- **Tests.** `kk-relay-room.test` (E6 with the six-card heart suit and its controls; E5 on and off a
+  room); the generated answer cases were regenerated (the asker's denial ask over a long suit skips
+  it, the teller's steps count from the ask actually made). No `.test` case for E4 alone: the key
+  moves no call by itself here (the sign-off machinery that would meet it is placement); the engine's
+  `captain_by_agreement` integration test covers both seats.
+
+### Reading check (E4)
+
+Same positions for every run: 417 auctions (every post-shape case of the pack's tests, with its
+expected call), `explain-auction --json` on a card with KK Relay on.
+- engine alone: the kk-e1 pack's rules read by the main engine and by this branch: identical
+  output (see the PR);
+- the key alone: this pack's rules with and without `, captain=me` on the branch's engine:
+  identical output, so the key moves no reading (it moves only `we.captain`, which no `shows`
+  reads, and the slam-entry gates read it behind `gate_reader`);
+- identity with `kk_relay` off: `compare --limit 50 --json` of main and this branch, byte-identical.
+The `relay.room` term is unknown to a reader (no hand), so a rule that carries it stays possible
+whatever the room: a gate cannot change how the asker's call is read.
+
 ## Open questions for Rick
 
 0. (E1) None: all six questions of design 10.9 are settled (table above).
@@ -160,6 +199,7 @@ before the singleton-king item) and `bid test` was rerun: 6464 cases pass.
   v1 scope; super-positive after the core): rusty-bidding-bot PR #211.
 - Cases: our own hands (hand-made for the responses, dealt and seeded by the generator
   for the shape tree).
+- E4-E6: Ch. 13 pp. 189-194, Ch. 14 pp. 225-229, Ch. 17 pp. 378-380 (our wording, no quotation).
 - E1: Ch. 13 pp. 189-192, Ch. 14 pp. 225-255 (the walk, our wording), Ch. 15 pp. 313-317 (the
   queen shortcut); the open readings and their page citations as in the design note section 10;
   example counts from the private cache, counts only.

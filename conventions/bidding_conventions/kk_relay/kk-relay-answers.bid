@@ -90,7 +90,7 @@ when asked relay, relay.ready
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
@@ -134,7 +134,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P) 3D (P)
@@ -178,7 +178,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
@@ -222,7 +222,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P) 3D (P)
@@ -266,7 +266,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P) 3D (P)
@@ -310,7 +310,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P) 3D (P)
@@ -354,7 +354,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
@@ -398,7 +398,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P) 3D (P)
@@ -442,7 +442,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P) 3D (P)
@@ -486,7 +486,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P) 3D (P)
@@ -530,7 +530,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
@@ -574,7 +574,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
 after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
   3D  "KK Relay: control ask"  alert
       artificial
-      sets relay=controls
+      sets relay=controls, captain=me
       priority 6
 
 after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
