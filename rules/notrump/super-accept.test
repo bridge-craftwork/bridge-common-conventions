@@ -4,7 +4,7 @@ dealer  S
 # seat hand             | auction    | expect | why
 S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 2NT    | four hearts, 17, 3-4-3-3 (Rick's doubleton scheme: 2NT is 4-3-3-3)
 card    21GF-GIB
-S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 3H     | GIB: four hearts, 17, the jump
+S AK5.KJ72.Q94.KQ3      | 1NT P 2D P | 2NT    | GIB: four hearts, maximum, 4-3-3-3 (GIB's tree, 2NT)
 card    21GF-DEFAULT
 
 # ── The Brill card's treatments (general.system = brill; notes, "Brill").
@@ -17,7 +17,7 @@ N AQ32.KJ3.KQ4.Q43      | 1NT P 2H P | 2NT    | brill: a maximum 4-3-3-3 bids 2N
 N KQ3.AJ32.KQ5.A43      | 1NT P 2D P | 2NT    | brill: a maximum 3-4-3-3 bids 2NT
 N 83.AJ32.KQ54.AQ3      | 1NT P 2D P | 2S     | brill: a maximum with a doubleton spade
 card    21GF-GIB
-N AQ32.KJ3.KQ4.Q43      | 1NT P 2H P | 3S     | default: the jump is the maximum
+N AQ32.KJ3.KQ4.Q43      | 1NT P 2H P | 2NT    | GIB: a maximum 4-3-3-3 bids 2NT (GIB's tree)
 
 # ── The Brill card names the doubleton (brill-conv, 2026-12-02) ──────
 card    Brill
