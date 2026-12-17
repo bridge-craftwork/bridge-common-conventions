@@ -208,6 +208,7 @@ class Gen:
         self.tests = []         # dicts: auction calls, leaf info
         self.leaf_count = 0
         self.relay_count = 0
+        self.node7411 = []      # the equal-short leaves, 5-4-2-2 or 7-4-1-1
 
     # -- leaves under a node (for the teller's `shows` of an interior answer)
     def leaves(self, node_id, ctx):
@@ -279,6 +280,8 @@ class Gen:
 
     def leaf(self, prefix, call, means, pats, ctx, eol, extra_shows, spec, node_eol):
         self.leaf_count += 1
+        if spec.get("generic") == "5422":
+            self.node7411.append(dict(prefix=prefix, call=call, pats=pats))
         unions = cond_union(pats)
         entry = dict(prefix=prefix, call=call, means=means, pats=pats, shows=unions, eol=eol,
                      node_eol=node_eol, ctx=dict(ctx), extra=extra_shows, spec=spec)
@@ -565,11 +568,201 @@ def test_text(g):
             "\n\n# The super-positive calls past 3NT (treatment on).\n" + sp_card + "\ndealer  N\n" + "\n".join(sp) + "\n")
 
 
+# ---------------------------------------------------------------- the answers after the shape
+BIDS = ["%d%s" % (lv, st) for lv in range(1, 8) for st in LEVEL_STRAINS]  # 1C 1D ... 7N
+MAX_STEPS = 17  # a denial ask low in the auction has 7C as its 17th step (design 10.5.3)
+
+
+def ask_call(call):
+    """The control ask after a teller's call: the next step, 3NT skipped (p. 189)."""
+    c = cheapest_after(call)
+    return cheapest_after(c) if c == "3N" else c
+
+
+def step_call(call, n):
+    return BIDS[BIDS.index(call) + n]
+
+
+def answers_text(g):
+    out = [HEADER.format(
+        what=("The teller's answers to a relay ask once the shape is exact: the control ask and the "
+              "denial cue-bid asks. One rule a step; the step is the engine's `relay.answer` (the walk of "
+              "Ch. 13-14, pp. 189-192, 225-255, in rbb_engine::relay), and partner reads it by keeping the "
+              "honour holdings that give that step. The 7-4-1-1 node is written out below it (p. 191)."),
+        name="kk-relay-answers", title="answers to the control and denial asks", params="")]
+    out.append("when asked relay, relay.ready\n")
+    for n in range(1, MAX_STEPS + 1):
+        out.append('  step(%d)  "KK Relay: answer to the relay ask, step %d"  alert\n'
+                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n, n))
+    out.append("\n# The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control\n"
+               "# answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once\n"
+               "# 4C is bid the pattern is exact and the generic rules above take over.\n")
+    for e in g.node7411:
+        five, seven = e["pats"][0], e["pats"][1]
+        c, ask = e["call"], ask_call(e["call"])
+        pre = e["prefix"] + [c]
+        out.append("\n%s\n  %s  \"KK Relay: control ask\"  alert\n      artificial\n      sets relay=controls\n"
+                   "      priority 6\n" % (after(pre), ask))
+        out.append("\n%s\n" % after(pre + [ask]))
+        out.append('  4C  "KK Relay: 7-4-1-1, the reserved step"  alert\n      shows %s\n      artificial\n'
+                   "      priority 8\n" % cond(seven))
+        for n in range(1, 9):
+            ctl = "relay.controls<=2" if n == 1 else "relay.controls=%d" % (n + 1)
+            out.append('  step(%d skip 4C)  "KK Relay: 5-4-2-2, %s"  alert\n      shows %s, %s\n'
+                       "      artificial\n      priority 8\n" % (
+                           n, "0-2 controls" if n == 1 else "%d controls" % (n + 1), cond(five), ctl))
+    return "".join(out)
+
+
+# The walk of the design (docs/kk-relay-design.md 10.2), written again here from the text
+# so that `bid test` compares two codings.
+def py_total(hand, lens):
+    t = 0
+    for s in SUITS:
+        for r in hand[s]:
+            if r == "A":
+                t += 2
+            elif r == "K" and lens[s] != 1:
+                t += 1
+    return t
+
+
+def py_items(lens):
+    order = sorted(SUITS, key=lambda s: (-lens[s], SUITS.index(s)))
+    long = [s for s in order if lens[s] >= 2]
+    items = [("ak", s) for s in long[:-1]] + [("q", s) for s in long] + [("j", s) for s in long]
+    single = [s for s in SUITS if lens[s] == 1]
+    if single:
+        items.append(("sk", single))
+    return items
+
+
+def py_dcb(hand, lens, m, bucket):
+    """The answers to the first m denial asks, one entry an ask."""
+    items = py_items(lens)
+    total = py_total(hand, lens)
+    first_q = next((i for i, it in enumerate(items) if it[0] == "q"), len(items))
+    pos, acc, answers = 0, 0, []
+
+    def settle():
+        nonlocal pos
+        if pos < len(items) and items[pos][0] == "ak" and acc == total:
+            pos = first_q
+
+    settle()
+    for ask in range(1, m + 1):
+        steps = 0
+        if bucket and ask == 1:
+            if total <= 1:
+                answers.append(1)
+                continue
+            steps = 1
+        while True:
+            if pos >= len(items):
+                answers.append(steps + 1)
+                break
+            kind, x = items[pos]
+            if kind == "ak":
+                a, k = "A" in hand[x], "K" in hand[x]
+                yes = a != k
+                acc += 3 if (a and k) else 2 if a else 1 if k else 0
+            elif kind == "q":
+                yes = "Q" in hand[x]
+            elif kind == "j":
+                yes = "J" in hand[x]
+            else:
+                yes = any("K" in hand[t] for t in x)
+            pos += 1
+            settle()
+            if yes:
+                steps += 1
+            else:
+                answers.append(steps + 1)
+                break
+    return answers, pos < len(items)
+
+
+def parse_hand(h):
+    return {s: ("" if su == "-" else su) for s, su in zip(SUITS, h.split("."))}
+
+
+def answer_tests(g, per=1):
+    """Cases for the control and denial answers: a seeded sample of exact leaves, each hand taken
+    through the control ask and every denial ask to the end of its walk."""
+    rng = random.Random(20261217)
+    lines = []
+    leaves = [t[1] for t in g.shape_rules if t[0] == "leaf" and len(t[1]["pats"]) == 1
+              and "_hon" not in t[1]["pats"][0] and "balanced" not in t[1]["spec"]]
+    rng.shuffle(leaves)
+    for e in leaves[:36]:
+        pat = e["pats"][0]
+        h, hc, c = make_hand(pat, rng, (9, 24))
+        hand = parse_hand(h)
+        lens = {s: pat[s] for s in SUITS}
+        total = py_total(hand, lens)
+        pre = e["prefix"] + [e["call"]]
+        ask = ask_call(e["call"])
+        lines.append("N %s | %s | %s | the control ask after %s" % (OPENER, auction_text(pre), ask, e["means"]))
+        pre = pre + [ask]
+        step = max(total, 2) - 1
+        ans = step_call(ask, step)
+        if BIDS.index(ans) > BIDS.index("7C"):
+            continue
+        lines.append("S %s | %s | %s | %d controls: step %d" % (h, auction_text(pre), ans, total, step))
+        pre = pre + [ans]
+        bucket = total <= 2
+        m = 0
+        while True:
+            m += 1
+            dask = step_call(pre[-1], 1)
+            if BIDS.index(dask) > BIDS.index("6S"):
+                break
+            answers, more_left = py_dcb(hand, lens, m, bucket)
+            lines.append("N %s | %s | %s | denial ask %d" % (OPENER, auction_text(pre), dask, m))
+            a = answers[-1]
+            call = step_call(dask, a)
+            if BIDS.index(call) > BIDS.index("7C"):
+                break
+            lines.append("S %s | %s | %s | denial answer %d: step %d" % (h, auction_text(pre + [dask]), call, m, a))
+            pre = pre + [dask, call]
+            if not more_left:
+                break
+    # the equal-short node: the reserved 4C step for 7-4-1-1, the counts skipping it (p. 191)
+    for e in g.node7411[:8]:
+        five, seven = e["pats"][0], e["pats"][1]
+        ask = ask_call(e["call"])
+        pre = e["prefix"] + [e["call"]]
+        lines.append("N %s | %s | %s | the control ask over the equal-short answer" % (OPENER, auction_text(pre), ask))
+        h, hc, c = make_hand(seven, rng, (9, 24))
+        lines.append("S %s | %s | 4C | seven-four-one-one: the reserved step" % (h, auction_text(pre + [ask])))
+        for lo, hi in ((0, 2), (3, 6)):
+            h, hc, c = make_hand(five, rng, (9, 24), (lo, hi))
+            ctl = py_total(parse_hand(h), {x: five[x] for x in SUITS})
+            n = max(ctl, 2) - 1
+            calls = [b for b in BIDS[BIDS.index(ask) + 1:] if b != "4C"]
+            lines.append("S %s | %s | %s | five-four-two-two with %d controls" % (
+                h, auction_text(pre + [ask]), calls[n - 1], ctl))
+    return lines
+
+
+def answers_test_text(g):
+    head = ("# GENERATED by scripts/gen_kk_relay.py from kk-coding.toml: edit the table, not this file.\n"
+            "# The teller's control and denial answers (Ch. 13-14, pp. 189-192, 225-255). Own hands,\n"
+            "# dealt for the purpose (seeded); the expected calls come from the generator's own walk,\n"
+            "# written from the design note (docs/kk-relay-design.md 10.2) and not from the engine's.\n")
+    head += ("# The queen shortcut (4NT over a four-level control answer) is off here: these cases ask the\n"
+             "# denial steps in order; the shortcut's own cases are in kk-relay-asker.test.\n")
+    return (head + TEST_CARD + " bidding_conventions/kk_relay:queen_shortcut=false"
+            + "\ndealer  N\nvul     None\n\n# seat hand | auction | expect | why\n"
+            + "\n".join(answer_tests(g)) + "\n")
+
+
 if __name__ == "__main__":
     t = load()
     g = build(t)
     shape, eol = render(g)
-    outs = {"kk-relay-shape.bid": shape, "kk-relay-eol.bid": eol, "kk-relay-shape.test": test_text(g)}
+    outs = {"kk-relay-shape.bid": shape, "kk-relay-eol.bid": eol, "kk-relay-shape.test": test_text(g),
+            "kk-relay-answers.bid": answers_text(g), "kk-relay-answers.test": answers_test_text(g)}
     if "--check" in sys.argv:
         bad = [n for n, s in outs.items() if not (DIR / n).exists() or (DIR / n).read_text() != s]
         if bad:

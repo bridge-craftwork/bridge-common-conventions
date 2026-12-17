@@ -90,7 +90,63 @@ every rule here is for an uncontested auction; the relay's contexts do not match
 an opponent bids, so the generic competitive rules take over, which is the ruling's
 "bidding turns natural" for the bid, and a double is not yet ignored.
 
+## E1: the answers after the shape (rbb PR kk-e1, rule language 10)
+
+Built: `kk-relay-answers.bid` (generated: 17 rules `step(n)` on `relay.answer = n`, and the
+7-4-1-1 node written out literally, Ch. 13 p. 191), `kk-relay-asker.bid` (the control ask,
+the denial ask, the 4NT queen shortcut), `kk-relay-answers.test` (generated, 423 cases) and
+`kk-relay-asker.test`. The engine's function is `rbb_engine::relay`; the generator carries its own
+Python walk written from the design note (section 10.2), so `bid test` compares two codings.
+The generator's cases: every control and denial answer of a seeded sample of exact leaves, run
+to the end of each hand's walk, plus the equal-short node.
+
+Not built yet (stays with E5/E6 and the placement work of the design's section 6): 3NT to play,
+the room check of the worst answer (`relay.room`), the skip over a teller's six-card suit at game
+(`skip long6`: the denial ask is a plain `step(1)` for now, and the generated cases keep to calls
+that skip nothing), the 4D puppet, the natural slam tries, `{relay.says}` in the descriptions.
+The queen shortcut is a rule at priority 7 that fires whenever its stated conditions hold
+(four or more controls shown, an unbalanced teller, answered at 4C-4H, no denial ask yet);
+`queen_shortcut=false` turns it off, which the generated answer cases do.
+A new term beyond the design: `partner.relay.denial` (a denial ask has been made in this relay),
+which the shortcut needs to tell the control answer from a denial answer.
+
+### The six open questions of design 10.9
+
+The book is Rick's private copy and this run read only the design note's page citations of it, not
+the book itself; for each question the engine keeps both readings behind a switch
+(`RBB_KK_VARIANT=q1=b,...`, `relay::Variant`), and `kk_examples.py --only ch13,ch14,ch15` ran
+on the engine with each switched (calls the book shows a hand for, our call matches, of 678):
+
+| Q | Reading adopted (a) | Alternative (b) | Matches (a) / (b) | Result |
+|---|---|---|---|---|
+| 1 | two singletons: one singleton-king item (a king in either), p. 239 and p. 254 say nothing of two | one item a singleton, higher suit first | 558 / 558 | tie |
+| 2 | no control after a 0-2 answer: step 1 like one control (p. 239 sets the hand aside) | the walk from the queens | 558 / 558 | tie |
+| 3 | tied shortest suits: the lowest-ranking is left out of the ace-king scan, so the higher doubleton is scanned (p. 229) | the highest-ranking is left out | 558 / 549 | (a) adopted |
+| 4 | a "no" with both ace and king counts both as shown (pp. 242-243), for every suit | counts neither | 558 / 552 | (a) adopted |
+| 5 | a run of yeses through the last jack goes on into the singleton king | the answer ends after the jacks (p. 254 shows the singleton-king scan as its own ask) | 558 / 558 | tie; the page points to (b), the design chose (a): to Rick |
+| 6 | no distorted shapes in v1 (Rick, 2026-12-16): the function supports a shape shown with a singleton king as a doubleton, nothing uses it | | | decided |
+
+Questions 3 and 4 are settled by the example counts (matches by chapter, 13 / 14 / 15 with (a):
+24 / 36 / 29 of 32 / 81 / 79 examples, against 24 / 4 / 26 before the answers existed). Questions 1,
+2 and 5 are **true ties for Rick**: no example separates the readings (the examples that reach them
+are too few or agree both ways), so (a) stays as written until he rules; the switch makes the other a
+one-word change.
+
+### Checks (E1)
+
+- `kk_examples.py --only ch13,ch14,ch15`, example matches before (rbb main 57a83c1 with this
+  pack's base, bottom-review 96b20808) and after: 54 and 89 of 192 (mismatch 87 and 52; the rest
+  no hand shown, unseated or invalid and unchanged); our call matches 455 and 558 of the 678 calls
+  with a hand; by chapter 13: 24 and 24, 14: 4 and 36, 15: 26 and 29.
+- `bid test` over the module's folder: 1093 cases (423 generated answers, 5 hand-made), all pass;
+  the Python walk and the engine's agree on every case.
+- Identity with `kk_relay` off (`compare --limit 50`, main against the branch): see the rbb PR.
+
 ## Open questions for Rick
+
+0. (E1) Questions 1, 2 and 5 of design 10.9 are true ties between readings (table above): two
+   singletons' king item, no controls after a 0-2 answer, and whether a run of yeses zooms into the
+   singleton king. Ours stand until he rules.
 
 1. The jack as a singleton honour in the 4-4-4-1 (3C): we say ace, king, queen only.
 2. The cap of the super-positive ladder: we stop at 7 controls (4S, or 4S from 4D when
@@ -107,3 +163,6 @@ an opponent bids, so the generic competitive rules take over, which is the rulin
   v1 scope; super-positive after the core): rusty-bidding-bot PR #211.
 - Cases: our own hands (hand-made for the responses, dealt and seeded by the generator
   for the shape tree).
+- E1: Ch. 13 pp. 189-192, Ch. 14 pp. 225-255 (the walk, our wording), Ch. 15 pp. 313-317 (the
+  queen shortcut); the open readings and their page citations as in the design note section 10;
+  example counts from the private cache, counts only.
