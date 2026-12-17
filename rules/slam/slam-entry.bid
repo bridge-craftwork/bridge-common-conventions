@@ -486,7 +486,16 @@ when we.trump is none, !they.bid, !asked, no_ask, !(shown.hcp.max - shown.hcp.mi
 # where no call of mine is natural yet either, keeps the 6NT; dropping it
 # there moved 6NT to a positive on both sides of par: +46 on the
 # scenarios, -32 on strong responders with a six-card suit.)
-define bid_naturally = me.named(C) | me.named(D) | me.named(H) | me.named(S) | me.named(N) | !partner.named(N)
+# The gate restricts which 6NT we CHOOSE. For the READER it holds only
+# where a convention has a 6NT of its own: it is OR-ed with `gate_reader`
+# (as the captaincy gates above) only after partner's strong notrump that
+# no system follows, a wide range from 22 up (2C-2D-4NT, 28+; release E
+# check, 2026-12-17: that 6NT went unread). A plain `| gate_reader` would
+# give the reader this rule over the transfers', Stayman's and Gambling
+# 3NT's own calls (priority 1 over 0), which is what the gate is for
+# (the conv-priority sweep flags it).
+define nt_systems_off = partner.hcp.min >= 22, partner.hcp.max - partner.hcp.min >= 5
+define bid_naturally = me.named(C) | me.named(D) | me.named(H) | me.named(S) | me.named(N) | !partner.named(N) | (nt_systems_off, gate_reader)
 when !(we.trump is suit), !they.bid, !asked, no_shown_eight, !(shown.hcp.max - shown.hcp.min <= 4), !partner_nt_opener, !partner_strong_nt_rebid, !(me.opened, shown.hcp.min >= 18), !(f1c, me.bids = 0, partner.opened)
   7N  "grand slam in notrump, 37 between us"
       shows hcp + partner.hcp.min >= 37, S <= 4, H <= 4, S + partner.S.min <= 7, H + partner.H.min <= 7
