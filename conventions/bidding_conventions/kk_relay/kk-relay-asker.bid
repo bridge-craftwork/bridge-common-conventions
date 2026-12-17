@@ -1,0 +1,49 @@
+# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
+#
+# The asker once the shape is exact: the control ask and the denial cue-bid asks
+# (McCallum and Woolsey, KK Relay, 2021, Ch. 13-14, pp. 189-192, 225-229; the 4NT
+# queen shortcut Ch. 15, pp. 313-317). Each ask says which question it is (`sets
+# relay=`); the teller's answers are kk-relay-answers.bid, read through the engine's
+# `relay.answer`. Not here yet (engine gaps E5 and E6, and the placement of section 6
+# of docs/kk-relay-design.md): 3NT to play, the room check of the worst answer, the
+# skip over a six-card suit at game, the 4D puppet and the natural slam tries.
+
+module kk-relay-asker "KK Relay: control and denial asks"
+  kind   convention
+  convention  bidding_conventions/kk_relay
+  skill  bidding_conventions/kk_relay
+  needs  precision-1c-opening
+  param  control_ask = bidding_conventions/kk_relay:control_ask default true
+  param  denial_cuebids = bidding_conventions/kk_relay:denial_cuebids default true
+  param  queen_shortcut = bidding_conventions/kk_relay:queen_shortcut default true
+
+# The shape is exact and the count is not settled: the next step, 3NT skipped (p. 189).
+when me.opened, !they.bid, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+  step(1 skip 3N)  "KK Relay: control ask"  alert
+      artificial
+      sets relay=controls
+      priority 6
+
+# The count is settled and some item is still open: the next step asks the next
+# denial item (p. 228). Once the walk has nothing left the asker places the contract.
+when me.opened, !they.bid, denial_cuebids, answered relay, partner.relay.counted, maybe partner.relay.more
+  step(1)  "KK Relay: denial ask"  alert
+      artificial
+      sets relay=denial
+      priority 6
+
+when me.opened, !they.bid, denial_cuebids, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
+  step(1)  "KK Relay: denial ask, the count is shown"  alert
+      artificial
+      sets relay=denial
+      priority 6
+
+# The 4NT queen shortcut (Ch. 15, pp. 313-317): after a control ask answered at the four
+# level with four or more controls by a teller who is not balanced, 4NT goes straight to the
+# queen scan, passing the ace-king items. 4NT is not the denial step there (the answer was
+# above 4C), and no denial ask has been made yet.
+when me.opened, !they.bid, queen_shortcut, answered relay, !partner.relay.denial, partner.relay.counted, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H
+  4N  "KK Relay: queen shortcut, show the queens"  alert
+      artificial
+      sets relay=queens
+      priority 7

@@ -1,0 +1,18 @@
+# KK Relay: the asker's control and denial asks and the teller's answers in the
+# auctions the generator does not cover (McCallum and Woolsey, KK Relay, 2021,
+# Ch. 13-15, pp. 189-192, 313-317). Hands are our own.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# the control ask after a 4441 low-shortness leaf (3D), the next step above it
+N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P | 3H | control ask
+# four controls (A, K, K): the third step above the ask (p. 190)
+S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P | 4C | four controls
+# a double of the ask changes nothing: the same step
+S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H X | 4C | a double takes no step
+# four controls answered at the four level by an unbalanced teller: 4NT skips to the queens (Ch. 15)
+N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P | 4N | the queen shortcut
+# the queens: no spade queen is the first no, step 1 (5C above 4NT)
+S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P 4N P | 5C | no spade queen
