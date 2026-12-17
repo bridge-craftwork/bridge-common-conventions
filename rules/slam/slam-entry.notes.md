@@ -1048,6 +1048,21 @@ the reading); scenario tripwire `--limit 50`, 2 of 17,205 boards changed,
 -4.0 IMPs (two Precision 1C boards, halves differ); BBA replay: no new
 "(no rule)" (212 positions, 623 calls, before and after).
 
+## The gate on the notrump slam is the chooser's (2026-12-17)
+
+The rbb v0.28.0 release check (BBA's auctions, read by v0.27.0 and
+v0.28.0) found partner's 6NT after 2C-2D-4NT (balanced 28+) read by no rule
+on every stock card: `bid_naturally` sat in the 6NT's public `when`, and
+after his notrump rebid I have named nothing. The gate now holds for the
+reader only where a convention has a 6NT of its own; after partner's
+strong notrump that no system follows (`nt_systems_off`: 22 or more, a
+range five or more wide) it is OR-ed with `gate_reader`, as the captaincy
+gates are. A plain `| gate_reader` gave the generic 6NT (priority 1) the
+reading over the transfers' 6NT (priority 0) after 1NT-2D-2H, and the
+conv-priority sweep flagged it over Gambling 3NT's follow-ups. Calls we
+choose are unchanged. Open: responder with 5-8 after 2C-2D-4NT passes,
+because the chooser's gate leaves him no 6NT.
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
