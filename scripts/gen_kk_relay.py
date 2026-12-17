@@ -583,6 +583,21 @@ def step_call(call, n):
     return BIDS[BIDS.index(call) + n]
 
 
+def relay_call(last, lens):
+    """The asker's relay after `last`: the cheapest call above it that is not a sign-off. 3NT
+    places the contract, and so does a game bid or higher in a suit the teller has shown six or
+    more of (Ch. 14, pp. 225-229; Ch. 17, p. 379); the rules say `step(1 skip 3N long6)`."""
+    i = BIDS.index(last) + 1
+    while True:
+        b = BIDS[i]
+        level, strain = int(b[0]), b[1]
+        game = 4 if strain in "HS" else 5
+        if b == "3N" or (strain in "CDHS" and lens[strain] >= 6 and level >= game):
+            i += 1
+            continue
+        return b
+
+
 def answers_text(g):
     out = [HEADER.format(
         what=("The teller's answers to a relay ask once the shape is exact: the control ask and the "
@@ -601,7 +616,7 @@ def answers_text(g):
         five, seven = e["pats"][0], e["pats"][1]
         c, ask = e["call"], ask_call(e["call"])
         pre = e["prefix"] + [c]
-        out.append("\n%s\n  %s  \"KK Relay: control ask\"  alert\n      artificial\n      sets relay=controls\n"
+        out.append("\n%s\n  %s  \"KK Relay: control ask\"  alert\n      artificial\n      sets relay=controls, captain=me\n"
                    "      priority 6\n" % (after(pre), ask))
         out.append("\n%s\n" % after(pre + [ask]))
         out.append('  4C  "KK Relay: 7-4-1-1, the reserved step"  alert\n      shows %s\n      artificial\n'
@@ -718,7 +733,7 @@ def answer_tests(g, per=1):
         m = 0
         while True:
             m += 1
-            dask = step_call(pre[-1], 1)
+            dask = relay_call(pre[-1], lens)
             if BIDS.index(dask) > BIDS.index("6S"):
                 break
             answers, more_left = py_dcb(hand, lens, m, bucket)

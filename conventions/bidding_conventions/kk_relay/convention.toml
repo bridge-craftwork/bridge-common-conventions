@@ -29,6 +29,13 @@ desc = "Once the shape is known, a cue bid shows no control there"
 default = true
 level = 10
 
+[treatments.room_check]
+kind = "bool"
+label = "Death Response check"
+desc = "Before a relay the asker checks that the worst answer still lets him stop in game in a known fit; if not, he signs off there"
+default = false
+level = 10
+
 [treatments.weak_relay]
 kind = "bool"
 label = "Weak relay"
