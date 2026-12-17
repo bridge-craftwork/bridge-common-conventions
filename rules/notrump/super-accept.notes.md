@@ -46,12 +46,14 @@ Measured with `probes/tools/brill_probe.py report --card Brill` over the top 200
 
 ## Rick's doubleton scheme (2026-12-14)
 
-The jump to 3M ("4+ trumps, a maximum") is the old scheme's call. With the default `super_accept_style = doubleton` it is not bid: 3H over 2D and 3S over 2H name the transfer suit's own doubleton, 2NT is 4-3-3-3. GIB's card (no doubleton bids) and `extended` keep the jump. Design, responder's retransfer, measurement and questions: superaccept-doubleton.notes.md, "Rick's doubleton scheme".
+The jump to 3M ("4+ trumps, a maximum") is the old scheme's call. With the default `super_accept_style = doubleton` it is not bid: 3H over 2D and 3S over 2H name the transfer suit's own doubleton, 2NT is 4-3-3-3. `extended` keeps the jump; so did GIB's card until 2026-12-17 (see "GIB gap scan"). Design, responder's retransfer, measurement and questions: superaccept-doubleton.notes.md, "Rick's doubleton scheme".
 
 
 ## GIB gap scan, 2026-12-14
 
-Rick, 2026-12-14: superaccepts follow GIB's tree on the GIB card. GIB's doubleton superaccepts (1N-P-2D-P 2S/3C "Superaccept; doubleton; support") are the existing `jacoby_transfers.super_accept_doubleton`, now on in `cards/json/21GF-GIB.json` (rusty-bidding-bot); the default card keeps it off. GIB's 2NT ("max, 4333") has no field and is not written.
+Rick, 2026-12-14: superaccepts follow GIB's tree on the GIB card. GIB's doubleton superaccepts (1N-P-2D-P 2S/3C "Superaccept; doubleton; support") are the existing `jacoby_transfers.super_accept_doubleton`, now on in `cards/json/21GF-GIB.json` (rusty-bidding-bot); the default card keeps it off. GIB's 2NT (max, 4-3-3-3) is the doubleton scheme's own 2NT.
+
+2026-12-17 (rbb v0.28.0 release check): with the field on in the GIB card, three `.test` lines that still expected the old jump on 21GF-GIB (super-accept.test, two; jacoby-transfers.test, one: all maximum 4-3-3-3 hands) now expect 2NT. Evidence: our archived answers from GIB's tree (rusty-bidding-bot `.rbb-cache/gib-tree/xml/`, `1N-P-2D-P` and `1N-P-2H-P`, fetched earlier; no new fetch) list 2NT as the super-accept with a maximum 4-3-3-3, the doubleton calls beside it, and 3M as the super-accept with other shapes; ruling Rick, 2026-12-14 (above).
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
