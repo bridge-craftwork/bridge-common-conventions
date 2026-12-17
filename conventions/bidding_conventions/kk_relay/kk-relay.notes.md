@@ -50,8 +50,11 @@ Ch. 18 p. 389, so no passed-hand rule of SMP's is kept). Opener's continuations 
 - **Jacks** (E3, rule language 10): the engine's honour set holds the jacks, so `has(J,x)`
   is read for a seat and its HCP is exact. The pack names language 10; the KK rules do not
   read a jack yet (the jack scan comes with the relay answer function, E1).
-- **Controls** use the engine's `controls` (ace 2, king 1), which counts a singleton king;
-  the book does not (p. 189). Differs only for a hand with a singleton king; to be switched to `relay.controls` (E2).
+- **Controls** use the engine's `relay.controls` (ace 2, king 1, a king alone in its
+  suit not counted, p. 189; engine E2, rule language 10). The general `controls` counts
+  a singleton king and stays as it was for every other module. Read from a call, the
+  count uses the lengths the same call showed; a suit that may or may not be a singleton
+  is read either way (a hand is never excluded by what the lengths leave open).
 - **Super-positive** (4 controls and 13+ HCP, or 5+ controls; pp. 165-167) is behind the
   `super_positive` treatment, off (Rick: after the v1 core). Without it a strong
   teller at the end of the line bids like any other with three or more controls.
