@@ -56,6 +56,140 @@ Ruling: Rick, 2026-11-27 (after Thorvald's mail of 2026-11-25 on Brill daily 202
 - Round forces are not caught: a round-forcing call no rule answers
   still passes. None of the nine Brill boards needed it.
 
+## Game values and nothing else to say: place the game (2026-12-17)
+
+Ruling, Rick, 2026-12-17 (paraphrased): a hand with clear game values
+should not pass below game for want of a rule; the position can be
+reached from many paths and the logic should be the same from all of
+them, so one generic rule rather than a structure for each sequence.
+Raised by a Brill daily (Brill-GIB-BBO, dealer N): 1C P 1S P 2C P 2H P
+3C P, South KQJ952.AKT5.A.96 passed with "No rule applies". Rick's
+addition the same day, on the full deal (North 4.QJ2.J73.AKJ874): the
+best spot is the 7-card heart fit; South patterns out with 3H, and
+North, with no diamond stopper, chooses 4H.
+
+The 11-27 boundary holds: partner's unread call is not forcing and is
+not answered (two such hands once ran to 7NT). This rule reads only
+partner's natural, read calls; it is not a "never pass an unknown call"
+rule.
+
+### Design
+
+One context in game-force.bid, beside the game-force fallback, in two
+halves:
+
+- **(a) Pattern out.** The strain is open (no strain agreed; no 8-card
+  major fit known, `we.fit(M).min <= 7`), `we.game(N) is bid`, no game
+  force yet, and I have bid two suits (`me.named`, public) with ten
+  cards or more between them: the shorter again (at 5-5 the cheaper),
+  below game (`under_game`), `sets forcing=game`. One rule per pair of
+  suits, so the reading is exact: 4+ in the suit bid again, 5+ in the
+  other and at least as many. It does not jump to game itself: partner
+  places.
+- **(b) Place.** In a game force, or with `we.game(x) is bid`: a known
+  8-card major fit (4M); my own six-card major (seven opposite anything
+  but a shown void); 3NT with every suit we have not bid stopped
+  (`stop`; Rick 2026-10-16: notrump after they show a suit needs a
+  stopper); without a stopper, the best 7-card major fit; a minor game
+  in an 8-card fit, only without a force (below).
+
+**Which 7-card fit.** The longer *known* fit, `we.fit(x).min`, spades on
+a tie. On the Brill board North holds QJ2 opposite four hearts known
+(3H shows 4+) and one spade opposite five known (3H may be 5-5): hearts
+7, spades 6, so 4H, as Rick chose. With two spades and two hearts it is
+4S (7 against 6). No new primitive was needed: "a 7-card fit counts when
+the unbid suit is unstopped" is `!gp_stopped` with `we.fit(x).min >= 7`.
+
+**Bounds.** No strain agreed (`we.trump is none`: an agreed suit has its
+own raises and base.bid's game in it, and in an agreed minor a 3NT of
+ours was read as a convention's "declines the slam try");
+`!game_reached`; partner's last call a bid, natural
+(`!partner.last_artificial`) and read (`!partner.unread`); no pending
+question of partner's (`!asked`: an ask, an invitation or a sign-off has
+its own answers); not after partner answered my invitation (`answered
+invite`: he declined it, or the invitation's rules place it); RHO
+passed (a call over their bid is the competitive judgment's).
+
+**Captain.** A hand whose partner is the captain (`we.captain is
+partner`: I limited first) places only when partner's last call forced
+me (`we.forcing` round or game). The gate is OR-ed with `gp_reader`, as
+slam-entry.bid's gates are (2026-12-15), so it restricts what we choose,
+never how partner reads the call. After partner's sign-off, `!asked`
+holds the rule off too.
+
+**Priority.** -33 (pattern out) to -37: below every convention's
+follow-ups (Rick 2026-12-14), above base.bid's game-force fallback (-38
+to -41) and this file's (-70 to -77). So in a game force with partner's
+natural call and no agreed strain, this placement, with its stopper
+check, now decides; base.bid's fallback keeps the unread, contested and
+agreed-strain cases, and its 3NT where we have no stopper and no 7-card
+major fit (the 5m it would otherwise lose to; below).
+
+**Choices made without Rick (questions for him).**
+- Direct game, not a forcing 3M, with a one-suited six-card major: a
+  forcing 3M would need opener's answers, and none exist off the
+  structured sequences.
+- The minor game only without a force. In a game force without a
+  stopper, 3NT beat 5m on the corpus (first run: 3NT -> 5m on 24 boards,
+  -25 IMPs to the bidding side), so base.bid's 3NT stays there.
+- A 6-4 hand bids the four-card suit again (Rick's 3H), not the six.
+
+### Measured (2026-12-17, rbb v0.27.0 at main, rules at bottom-review)
+
+Before/after with one binary (`--rules-at origin/bottom-review` against
+the branch). The verdict is the bidding side's p-weighted contract
+errors (`errors_diff.py`, p default); halves are even/odd boards.
+
+| set | boards | changed | VERDICT | halves | p = 1 | distance from par |
+|---|---|---|---|---|---|---|
+| corpus, `--limit 50`, all scenarios | 17,205 | 92 | +130.1 IMPs (+1.46/bd) | +95.9 / +34.2 | +107 | +162 |
+| random, 21GF-DEFAULT vs 21GF-GIB (first 20k of the 100k) | 20,000 | 92 | +167.5 (+1.82/bd) | +70.9 / +96.7 | +152 | +153 |
+| random, Brill-GIB-BBO both sides (same deals) | 20,000 | 98 | +190.8 (+1.95/bd) | +86.1 / +104.7 | +177 | +170 |
+
+The rule fires rarely (about one board in 200), so the targeted set is
+every deal of the 20k on which it fired, not 2,000.
+
+**The class** ("No rule applies" passes below game with partner's bid
+holding the contract, RHO passed, the caller 13+ HCP): corpus 43 -> 31
+positions, random 21GF 21 -> 7, random Brill-GIB-BBO 21 -> 8. What is
+left is mostly contested (their overcall, our 2NT, Lebensohl-like
+relays: `1N 2S 2N P 3C P 3H P`), or after an unread call.
+
+**By rule** (corpus, the bidding side's errors at p = 1): a 7-card
+spade fit +69 on 36 boards, a 7-card heart fit -25 on 18, six spades
++51 on 11, the rest small. A first version also bid 5m in a game force
+without a stopper; 3NT beat it there (-25 on 24 boards), so the minor
+game is now for unforced hands only.
+
+**Identity.** On the corpus, every board whose auction did not change
+has the same knowledge and problems (17,113 boards). Every changed board
+changes at a call of this rule, or later at a call that reads it.
+
+**Reading** (the foreign-partner check, 2026-12-15). `explain-auction
+--json` on 424 BBA auctions (300 drawn at random, 124 from the changed
+boards), with and without `--deal`: 383 identical, 41 differ, all at
+calls this rule now reads. 27 were read by base.bid's game-force
+fallback before (the same game, another explanation); 11 were unread
+and are now read as a game placement; 3 changed only in the denial text
+of a lower rule. A first version read the pattern-out on calls where
+it could not apply (a DONT 3H, a 3S after Michaels), which widened what
+was known; the bids are now public
+conditions, one rule per pair of suits, and those readings are gone.
+
+**read_as.** Calls read as a higher rule than chose them: corpus 6,198
+-> 6,290, random 8,622 -> 8,724. Most are this rule's own 7-card fit
+read as its 8-card fit (the same game). The rest are a game that a
+convention reads otherwise: after 2C, a 7-card 4S read as
+strong-openings.bid's "support, three or more spades" (partner then
+drove to slam on 8 corpus boards, +21 there), and 3NT read as soloway's
+balanced type.
+
+**Priority sweep** (`conv_priority_sweep.py --check` against the
+baseline): passes, no new priority offender. The rule shows up as a
+leak, a fallback below a convention's own calls in its auctions (after
+a transfer is completed, after fourth suit forcing), and it never
+outranks those calls.
+
 ## Sources
 
 - Rick's rulings, 2026-09-30 (quoted above).
@@ -64,3 +198,10 @@ Ruling: Rick, 2026-11-27 (after Thorvald's mail of 2026-11-25 on Brill daily 202
 - Rick's ruling of 2026-11-27 quoted above; Thorvald Aagaard's mail
   "Bidding misunderstanding" (2026-11-25); the round-3 "No rule applies"
   list in rusty-bidding-bot docs/reviews/2026-11-27-brill-gaps.md, (d).
+- Rick's ruling of 2026-12-17 (paraphrased above) and his reading of the
+  Brill daily board; the 11-27 ruling for the boundary; Rick 2026-10-16
+  for the stopper; Rick 2026-12-14 for the convention priority; the
+  captaincy rulings (2026-11-25, 2026-12-14). The placement order (a
+  major fit, notrump with the suits stopped, a 7-card major fit without
+  a stopper, a minor game) and the pattern-out with a 6-4 or 5-5:
+  standard practice, not yet cited.
