@@ -178,3 +178,25 @@ S 5.AKJ975.Q74.Q87         | 1NT     | 2H     | weak part Suction with natural: 
 # The default value is unchanged: Suction over the weak 1NT.
 card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction
 S 5.AKJ975.Q74.Q87         | 1NT     | 2D     | weak_nt_double unset: Suction over a weak 1NT too
+
+# ── Their double of our Suction calls: the runout (2026-12-16) ───────
+# Advancer over their double of the overcaller's pair: pass to play with three in the doubled suit,
+# the correction with three in the other, the SOS redouble with two or fewer of both; the overcaller runs.
+card    21GF-DEFAULT defence_to_1nt.strong=competitive_bidding/suction
+ew-card 21GF-DEFAULT
+dealer  E
+N Q98.A875.K32.J94           | 1NT 2D P 2H P 2S X            | P      | doubled: three spades, to play
+N 98.A875.K32.J943           | 1NT 2D P 2H P 2S X            | 3C     | doubled: two spades, three clubs, prefers clubs
+N 92.AKJ73.Q876.94           | 1NT 2D P 2H P 2S X            | XX     | SOS: two spades and two clubs
+S KQ975.4.Q42.AJ98           | 1NT 2D P 2H P 2S X XX P       | 3C     | the overcaller runs to clubs, not the doubled spades
+N 98.A875.K32.J943           | 1NT 2D P 2H P 2S P            | 3C     | undoubled: clubs over spades, unchanged (b > a)
+N 98.A875.K32.J943           | 1NT 2D P 2H P 2S X            | 3C     | repeat: the preference needs three
+# The pick of a pair is natural: the overcaller leaves their double in.
+S 5.KQJ75.4.AQ8762           | 1NT X P 2H X                  | P      | clubs and hearts, partner picked hearts: pass
+# The same over a strong 1C (Standard-Modern-Precision East-West): 1D relays 1H, 1S shows spades and clubs.
+card    21GF-DEFAULT defence_to_strong_openings.strong_1c=competitive_bidding/suction defence_to_strong_openings.1c_1d=competitive_bidding/suction
+ew-card Standard-Modern-Precision
+N 92.AKJ73.Q876.94           | 1C 1D P 1H P 1S X             | XX     | SOS over their double of the pair
+S KQ975.4.Q42.AJ98           | 1C 1D P 1H P 1S X XX P        | 2C     | the overcaller runs to clubs
+N Q98.A875.K32.J94           | 1C 1D P 1H P 1S X             | P      | three spades: to play
+N 98.A875.K32.J943           | 1C X P                        | 1H     | pick over a pass: unchanged

@@ -24,11 +24,14 @@ Suction's own calls).
 
 ## Gaps and questions for Rick
 
-- Advancer never raises or jumps with a fit or values; game is found only
-  through the generic rules. Decision: the relay first, as Bridge Bum
-  ("advancer usually assumes a one-suited hand, and bids that suit").
-- Our side after their double or redouble of a Suction call: not built
-  (the problems seen in the scenario).
+- **Ruling (Rick, 2026-12-16): no advancer development for game.** Suction
+  is meant to interfere, not to find our own game, so advancer neither raises
+  nor jumps with a fit or values; game is found only through the generic
+  rules. (This replaces the gap "Advancer never raises or jumps".) The relay
+  comes first, as Bridge Bum ("advancer usually assumes a one-suited hand,
+  and bids that suit").
+- Our side after their double or redouble of a Suction call: built
+  2026-12-16, see "After their double" below.
 - `weak` is read now (vs-1nt.bid `nt_weak_part`).
 
 ## Across contexts (2026-12-13, Rick's ruling and the design note, pack #242)
@@ -312,6 +315,45 @@ doubles our defending engine fails to make. Against opponents who double,
 the real loss is probably larger than the verdict shows. Suction is done
 apart from whatever comes back on the 1C card defaults.
 
+## After their double (2026-12-16, Rick: yes to the runouts, low priority)
+
+What already stood (2026-10-05, tests in `suction.test`): every answer rule
+allows their P, X and XX, so over a double of a Suction call advancer still
+relays (`suc_relay`, `suc_relay_g`) or picks (`suc_pick`, `suc_rot`), and the
+overcaller still passes or corrects (`suc_correct`, `suc_correct_g`). Every
+Suction call is artificial, so there is no "pass = to play" on the first round:
+the relay is the runout, and no SOS redouble is needed there.
+
+Added, the same in every context (the defines are the module's own):
+
+- **The pair, doubled** (`suc_keep(a, b)`, their X after the overcaller's
+  correction): pass is to play and needs three cards in the doubled first suit
+  `a`; the correction to `b` needs three there; with two or fewer of both the
+  redouble is **SOS** (alert, artificial) and the overcaller runs to his
+  second suit (`suc_run`, four or more by the pair's own meaning). Over their
+  pass nothing changes (keep `a` when a >= b).
+- **A pick, doubled** (`suc_pick` now sets `suc_picked(x)`): the pair showed
+  four or more in both suits, so the pick is a known fit and the overcaller
+  leaves their double in. Over anything but their double nothing is said.
+- No advancer development for game (ruling above).
+
+**Measured: no effect.** 12,000 targeted boards (the 2,000-deal sets of the
+2026-12-13 measurements, strong 1C, 1C-1D, strong 2C, 2C-2D, strong and weak
+NT; East-West on Standard-Modern-Precision over 1C, 21GF-DEFAULT elsewhere,
+the weak NT on 21GF-WeakNT), North-South playing Suction, rules at
+`96a3d807` (bottom-review) against the working tree, one binary, `errors_diff.py`:
+**0 boards changed in every context**, so the verdict is +0 IMPs, both halves
++0. The new calls never arise: of the boards, 420 (strong 1C), 146 (strong NT),
+259 (weak NT) and 90 (strong 2C) have the first Suction call doubled, 14-61
+a second (relay or pick) call doubled, and **none** a third call (the pair's
+correction) doubled. The frequent doubled endings are another shape:
+`1N 2D X 2H P 2S P P X P P P` (their balancing double after advancer kept the
+pair, or after a pick that two passes left in), 7-14 boards of 2,000 in each
+context; a runout there needs the overcaller to know whether partner's pass
+promised a fit, which the keep-pass (`a >= b`, any length) does not say. Open
+question for Rick: tighten the keep-pass to three cards, and let the overcaller
+run after a late double.
+
 ## Self A/B (2026-10-05)
 
 BBA does not play it, so it is judged against ourselves (CLAUDE.md,
@@ -343,6 +385,9 @@ doubling +84; other side doubling -238; double-dummy +238; halves +60/-8
   the convention chart's wording is still to be quoted (the PDF refused an
   automated fetch). Over 1NT the ACBL disallows Suction in Basic and Basic+
   and allows it in Open and Open+ (Bridge Bum).
+- **Runout after their double (2026-12-16)**: standard practice for SOS
+  redoubles and runouts of a doubled two-suiter (not cited to a text); Rick's
+  ruling of 12-16 (yes, low priority; no advancer development for game).
 - **Our own choices, not cited**: the tier rule and its jump bump, the light
   tier's 4-4 at favourable, the 6-14 HCP band, the rotation's advancer rules,
   `suc_natural_ceiling`, the backstop.
