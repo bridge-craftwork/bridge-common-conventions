@@ -26,14 +26,17 @@ module minor-transfers "Minor-suit responses to 1NT"
 # (with one, transfer to the major first). With game values, bid 3NT.
 
 # ── relay (the default): 2S relays to 3C; pass with clubs, 3D with diamonds.
+# The ask kind is `mt_relay`, not `relay`: the KK Relay asks set the kind `relay`, and
+# `when answered relay` below read every KK answer, passing 7D in clubs (Rick's report
+# 2026-12-17; kk-relay.notes.md, the slam stop).
 after nt1 when (!they.bid | systems_on), mtp, style is relay
   2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
-      sets forcing=round, ask=relay
+      sets forcing=round, ask=mt_relay
       artificial
 after nt1 2S (P) when mtp, style is relay
   3C  "Completes the relay"  artificial
-when answered relay
+when answered mt_relay
   P   "clubs, play here"       shows C>=6
   3D  "diamonds, play here"    shows D>=6
 
@@ -245,7 +248,7 @@ after nt1_undoubled 3C (P) 3D (P) 3M (P) 5D (P) | nt1_undoubled 2N (P) 3C (P) 3M
 after 1N (2C) when vs_2c, mtp, style is relay
   2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, hcp>=t_transfer_5_hcp_min, strength=signoff
-      sets forcing=round, ask=relay
+      sets forcing=round, ask=mt_relay
       artificial
 after 1N (2C) 2S (P) when vs_2c, mtp, style is relay
   3C  "Completes the relay"  artificial
@@ -285,7 +288,7 @@ after 1N (2C) 3C (P) when vs_2c, mtp, style is two_s_three_c
 after 1N (X) when mt_x, vs_double, mtp, style is relay
   2S  "relay to 3♣, a weak hand with a long minor"  alert
       shows C>=6 | D>=6, H<=4, S<=4, strength=signoff
-      sets forcing=round, ask=relay
+      sets forcing=round, ask=mt_relay
       artificial
       priority 1
 after 1N (X) when mt_x, vs_double, mtp, style is two_nt_three_c
@@ -300,7 +303,7 @@ after 1N (X) when mt_x, vs_double, mtp, style is two_s_three_c
 
 # Opener completes only a transfer our own rules made (the card may play
 # a natural 2S over the double, which opener passes).
-when asked relay, partner.last=2S, they.bid, mt_x, vs_double, mtp, style is relay
+when asked mt_relay, partner.last=2S, they.bid, mt_x, vs_double, mtp, style is relay
   3C  "Completes the relay"  artificial
 when asked transfer(C), partner.last=2S, they.bid, mt_x, vs_double, mtp, style is two_s_three_c
   3C  "Completes the transfer"

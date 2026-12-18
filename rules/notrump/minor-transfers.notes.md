@@ -120,6 +120,15 @@ Measured (Minor_Suit_Transfer, 2N_and_1_Minor): **+0.60 IMPs per
 changed board** (Rusty's gain +378, BBA's +59; 528 changed boards, 499
 of ours; halves +54/+265, agree): good.
 
+## The relay's ask kind is `mt_relay` (2026-12-17)
+
+The 2S relay to 3C set the pending ask kind `relay`, which is also the kind of the KK Relay
+asks (`sets relay=`), so `when answered relay` ("clubs, play here") was live after every KK
+answer and passed 7D in a KK auction (Rick's report, Strong_Club_&_8+_Resp board 1;
+kk-relay.notes.md, the slam stop). The kind is now `mt_relay`, as modified-jacoby-2nt's
+asks became `mj_relay` for the same reason. Nothing else reads it; the explanation text
+treats any kind containing "relay" alike.
+
 ## Card schema 2.0
 
 - (2026-10-30) Card schema 2.0 (convention-card ADR-0002): the enum became

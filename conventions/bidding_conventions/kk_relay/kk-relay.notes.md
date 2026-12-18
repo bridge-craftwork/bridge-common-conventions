@@ -180,6 +180,59 @@ expected call), `explain-auction --json` on a card with KK Relay on.
 The `relay.room` term is unknown to a reader (no hand), so a rule that carries it stays possible
 whatever the room: a gate cannot change how the asker's call is read.
 
+## The slam stop (bug fix, 2026-12-17; treatment `slam_stop`, on)
+
+Rick's report: Practice-Bidding-Scenarios Strong_Club_&_8+_Resp board 1 (v0.28.0, rules 48).
+South (asker) K5.KQ.A98.AQJT95, North 2=3=7=1 with the heart ace and the diamond king. After
+North's 4H (three controls) South knows one ace is missing (with his kings, North's three
+controls can only be an ace and the diamond king), yet the denial asks ran 4S, 5S, 6C, 6S, 7C
+and South passed 7D, one off. BBA bid 6D; par 6NT.
+
+Diagnosis, the three findings:
+
+1. **No stop on the asker.** The denial ask (`kk-relay-asker.bid`) had no condition but "some
+   item is still open": no keycard check, no level ceiling. With E6 the relay steps over game
+   and slam in the teller's six-card suit, so after an answer at the five or six level the next
+   step lies above six of that suit, and any answer to it puts the side in a grand.
+2. **The foreign Pass of 7D** came from `rules/notrump/minor-transfers.bid` ("clubs, play
+   here", `when answered relay`). Its relay to 3C set the pending ask kind `relay`, the same kind
+   the engine gives the KK asks (`sets relay=`), so in every KK auction after an answer its rule
+   was live (the same collision `modified-jacoby-2nt` met and fixed by renaming its kind
+   `mj_relay`). Fix: the minor-transfer relay's kind is now `mt_relay`. No engine change: the
+   engine's explanation reads any kind containing "relay" as a relay, so the text is unchanged.
+3. **"aces 0|1" after 4H** is the public reading, and it is right for a reader who does not see
+   South's hand: three controls are an ace and a king or three kings (the spade, heart and
+   diamond kings are all possible publicly; the singleton club king is not counted). The asker's
+   own view is exact: with his cards `we.keycards(N)` is 3 after 4H (checked with a probe rule).
+   The step reading is precise enough; nothing to change.
+
+The fix (`kk-relay-asker.bid`, our design; the book's principle is the Death Response, Ch. 13
+p. 193 and Ch. 14 pp. 226-227, here applied at the six level):
+
+- A trump is a longest known fit of eight or more (two at equal length are both candidates).
+- The denial ask goes on while the worst answer to it still leaves six of a trump
+  (`relay.room(6x)`), even with an ace missing (our choice: an earlier draft that signed off at
+  once moved seven of the book examples' calls; this one moves none); without that room, only
+  with no ace missing and every keycard and the queen of a trump ours (the grand then being the
+  aim).
+- Otherwise the asker places six of the trump (one keycard missing), passes an answer that is
+  itself six of the trump, signs off in game with two keycards missing, and once past six with
+  the keys bids the grand at once (or 7NT over an answer above it; 6NT when past six without the
+  keys). Every placing call is a sign-off (`sets ask=signoff`), which ends the relay.
+- A placing call that is itself the next relay step would be read as the relay, so each carries
+  a guard: it is a game or slam in the teller's six-card suit (stepped over), or some call the
+  relay does not step over lies between partner's last bid and it. With the stop on, every
+  generated teller case still passes (212 of 212), so the guard keeps the readings.
+- With no fit of eight the stop does not apply (strain choice is the placement work of the
+  design's section 6), and the end of the walk with no ace missing still falls to the generic
+  placement, as before.
+- `slam_stop=false` restores the old relay. The generated answer cases run with it off: their
+  asker's hand is fixed and not dealt with the teller's, so his keycard view is not a real one.
+
+Measurements: see the PR (bridge-common-conventions, branch kk-asker-stop) and below.
+
+MEASUREMENTS_PLACEHOLDER
+
 ## Open questions for Rick
 
 0. (E1) None: all six questions of design 10.9 are settled (table above).
@@ -189,6 +242,11 @@ whatever the room: a gate cannot change how the asker's call is read.
    the 3NT shape is the one past 4C).
 3. A hand with a singleton king: keep `controls` as is until E2, or exclude the king
    now with an explicit definition?
+4. (Slam stop) With an ace missing and room below six, the asker relays on (the book's way,
+   and the scan could tell 6NT from six of the suit); the strain choice that would use it is not
+   built, so today the relay ends in six of the trump. Sign off at once instead?
+5. (Slam stop) Two equal fits: both count as trumps for the room and grand checks; the placing
+   call takes the major first. The trump with the better keys first instead?
 
 ## Sources
 
@@ -203,3 +261,6 @@ whatever the room: a gate cannot change how the asker's call is read.
 - E1: Ch. 13 pp. 189-192, Ch. 14 pp. 225-255 (the walk, our wording), Ch. 15 pp. 313-317 (the
   queen shortcut); the open readings and their page citations as in the design note section 10;
   example counts from the private cache, counts only.
+- Slam stop: Rick's bug report 2026-12-17 (the board above, from the public Practice-Bidding-Scenarios
+  corpus); Ch. 13 p. 193 and Ch. 14 pp. 226-227 (the Death Response), Ch. 17 p. 379 (the teller passes the asker's placing calls); the ceiling at six of
+  the trump and the keycard checks are ours. Cases: our own hands, and the report's board.
