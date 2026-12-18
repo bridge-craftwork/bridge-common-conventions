@@ -28,6 +28,13 @@ module kk-relay-asker "KK Relay: control and denial asks"
   param  nt_over_suit = tuning.slam.kk_relay.nt_over_suit   # see tuning/common.toml
   param  grand_floor = tuning.slam.kk_relay.grand_floor   # 20
 
+# The relay is not interrupted: no bid of theirs since the opening, or only their 1D overcall of
+# the 1C opening (the responses 1H and up stand over it, precision-1c-responses and p. 610). Their
+# doubles are not bids here: they change nothing, at every stage of the relay (`they.bid`
+# counts a double, `they.level` does not). A bid of theirs ends the relay, as before. The
+# generated contexts (shape, answers, end of the line) carry the same condition.
+define kk_quiet = !(maybe they.level >= 1) | (they.level = 1, they.strain is D)
+
 # The Death Response check, per suit with a known eight-card fit: the asker can stop in
 # the game of that suit (4 in a major, 5 in a minor) after any answer partner may give
 # to his next relay, and the game is not itself that relay. A suit with no known fit
@@ -35,7 +42,7 @@ module kk-relay-asker "KK Relay: control and denial asks"
 define kk_room_ok = ((we.fit(S).min < 8) | relay.room(4S)), ((we.fit(H).min < 8) | relay.room(4H)), ((we.fit(D).min < 8) | relay.room(5D)), ((we.fit(C).min < 8) | relay.room(5C))
 
 # The shape is exact and the count is not settled: the next step, 3NT skipped (p. 189).
-when me.opened, !they.bid, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+when me.opened, kk_quiet, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
   step(1 skip 3N long6)  "KK Relay: control ask"  alert
       artificial
       when !room_check | kk_room_ok
@@ -96,7 +103,7 @@ define kk_on_game_c = kk_trump(C), partner.last = 5C
 # The count is settled and some item is still open: the next step asks the next
 # denial item (p. 228), while the slam stop above lets him. Once the walk has nothing
 # left the asker places the contract.
-when me.opened, !they.bid, denial_cuebids, answered relay, partner.relay.counted, maybe partner.relay.more
+when me.opened, kk_quiet, denial_cuebids, answered relay, partner.relay.counted, maybe partner.relay.more
   step(1 skip 3N long6)  "KK Relay: denial ask"  alert
       artificial
       when !room_check | kk_room_ok
@@ -104,7 +111,7 @@ when me.opened, !they.bid, denial_cuebids, answered relay, partner.relay.counted
       sets relay=denial, captain=me
       priority 6
 
-when me.opened, !they.bid, denial_cuebids, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
+when me.opened, kk_quiet, denial_cuebids, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
   step(1 skip 3N long6)  "KK Relay: denial ask, the count is shown"  alert
       artificial
       when !room_check | kk_room_ok
@@ -121,7 +128,7 @@ when me.opened, !they.bid, denial_cuebids, !asked relay, !answered relay, partne
 # (partner would answer it): each call is a game or slam in his six-card suit, which the
 # relay steps over (E6), or some call the relay does not step over lies between partner's
 # last bid and it.
-when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted, answered relay | (!asked relay, !answered relay)
+when me.opened, kk_quiet, slam_stop, partner.relay.ready, partner.relay.counted, answered relay | (!asked relay, !answered relay)
   6N  "KK Relay: small slam in notrump, an ace missing and no other weak suit"
       when kk_has_trump, kk_place_six, kk_nt_better, (partner.last <= 6H, partner.S < 6) | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6)
       sets ask=signoff
@@ -238,7 +245,7 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
 # The last resort: the stop has ended the relay (some item is still open, the next ask
 # is not allowed) and no placing call above applies; the asker still places the contract,
 # never leaves an artificial answer to a rule of another module.
-when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted, answered relay | (!asked relay, !answered relay), maybe partner.relay.more
+when me.opened, kk_quiet, slam_stop, partner.relay.ready, partner.relay.counted, answered relay | (!asked relay, !answered relay), maybe partner.relay.more
   6S  "KK Relay: the relay stops, small slam in spades"
       when kk_trump(S), partner.S >= 6 | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6) | (partner.last <= 5N, partner.C < 6)
       when maybe !kk_relay_on
@@ -270,7 +277,7 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
 # relay at the seven level, passes an answer that is the grand in the trump, and bids 7NT
 # over an answer above it. With no trump holding the keys, 6NT while it is still below.
 # With no fit, past 6NT: 7NT, or pass an answer of 7NT.
-when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted, answered relay
+when me.opened, kk_quiet, slam_stop, partner.relay.ready, partner.relay.counted, answered relay
   7N  "KK Relay: grand slam in notrump, no fit and the relay has passed 6NT"
       when !kk_has_trump, partner.last > 6N
       sets ask=signoff
@@ -330,7 +337,7 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
 # level with four or more controls by a teller who is not balanced, 4NT goes straight to the
 # queen scan, passing the ace-king items. 4NT is not the denial step there (the answer was
 # above 4C), and no denial ask has been made yet.
-when me.opened, !they.bid, queen_shortcut, answered relay, !partner.relay.denial, partner.relay.counted, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H
+when me.opened, kk_quiet, queen_shortcut, answered relay, !partner.relay.denial, partner.relay.counted, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H
   4N  "KK Relay: queen shortcut, show the queens"  alert
       artificial
       sets relay=queens, captain=me
@@ -340,7 +347,7 @@ when me.opened, !they.bid, queen_shortcut, answered relay, !partner.relay.denial
 # would leave no room to stop in game in a known fit, the asker signs off there, the major first
 # (the strain choice is the placement work of section 6, not here). One context for each place
 # an ask may stand, as above.
-when me.opened, !they.bid, control_ask, room_check, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+when me.opened, kk_quiet, control_ask, room_check, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
   4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
       when we.fit(S).min >= 8, !relay.room(4S)
       priority 5
@@ -354,7 +361,7 @@ when me.opened, !they.bid, control_ask, room_check, partner.relay.ready, !partne
       when we.fit(C).min >= 8, !relay.room(5C)
       priority 2
 
-when me.opened, !they.bid, denial_cuebids, room_check, answered relay, partner.relay.counted, maybe partner.relay.more
+when me.opened, kk_quiet, denial_cuebids, room_check, answered relay, partner.relay.counted, maybe partner.relay.more
   4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
       when we.fit(S).min >= 8, !relay.room(4S)
       priority 5
@@ -368,7 +375,7 @@ when me.opened, !they.bid, denial_cuebids, room_check, answered relay, partner.r
       when we.fit(C).min >= 8, !relay.room(5C)
       priority 2
 
-when me.opened, !they.bid, denial_cuebids, room_check, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
+when me.opened, kk_quiet, denial_cuebids, room_check, !asked relay, !answered relay, partner.relay.ready, partner.relay.counted, maybe partner.relay.more
   4S  "KK Relay: sign off in 4S, a relay answer could leave no room"
       when we.fit(S).min >= 8, !relay.room(4S)
       priority 5

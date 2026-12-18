@@ -161,15 +161,16 @@ when asked relay, relay.ready, partner.relay.denial
 
 # The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control
 # answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once
-# 4C is bid the pattern is exact and the generic rules above take over.
+# 4C is bid the pattern is exact: the asker then asks the controls with the next step, 4D, and
+# the generic rules above take over.
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=4,H=7,D=1,C=1
       artificial
@@ -207,13 +208,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=7,H=4,D=1,C=1
       artificial
@@ -251,13 +258,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=4,H=1,D=1,C=7
       artificial
@@ -295,13 +308,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=7,H=1,D=1,C=4
       artificial
@@ -339,13 +358,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=7,H=1,D=4,C=1
       artificial
@@ -383,13 +408,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=4,H=1,D=7,C=1
       artificial
@@ -427,13 +458,19 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=4,D=1,C=7
       artificial
@@ -471,13 +508,19 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=7,D=1,C=4
       artificial
@@ -515,13 +558,19 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=7,D=4,C=1
       artificial
@@ -559,13 +608,19 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=4,D=7,C=1
       artificial
@@ -603,13 +658,19 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=1,D=4,C=7
       artificial
@@ -647,13 +708,19 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
       artificial
       priority 8
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6
+
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: control ask"  alert
       artificial
       sets relay=controls, captain=me
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   4C  "KK Relay: 7-4-1-1, the reserved step"  alert
       shows S=1,H=1,D=7,C=4
       artificial
@@ -690,3 +757,9 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 3C (P) 3D (P)
       shows S=2,H=2,D=5,C=4, relay.controls=9
       artificial
       priority 8
+
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 3C (*) 3D (*) 4C (*) when kk_quiet
+  4D  "KK Relay: control ask after the 7-4-1-1 answer"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 6

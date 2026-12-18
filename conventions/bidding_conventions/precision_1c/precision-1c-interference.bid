@@ -43,8 +43,16 @@ module precision-1c-interference "Precision 1♣: responder over interference"
   skill  bidding_conventions/precision_1c
   needs  precision-1c-responses
   param  vi = bidding_conventions/precision_1c:vs_interference default smp
+  param  kk = bidding_conventions/kk_relay default false
 
 # prim_s .. prim_c and no5 are precision-1c-responses.bid's.
+
+# KK Relay (bidding_conventions/kk_relay) over their double and over their 1D overcall of
+# the 1C opening: its responses 1H and up (precision-1c-responses.bid and the relay's own
+# files, McCallum and Woolsey, KK Relay, 2021, p. 610) replace the positives and the jump
+# shifts below; pass, the redouble and the double, and 1D over a double, stay (Rick's plan
+# of 2026-12-18). Over their other overcalls the positives stand as written.
+define kk_over_1d = kk, they.level = 1, they.strain is D
 
 # ── Their double ─────────────────────────────────────────────────────
 after 1C:strong_club (X) when vi is smp
@@ -57,25 +65,32 @@ after 1C:strong_club (X) when vi is smp
       sets  forcing=round
   cheapest(S) "8+ HCP, five or more spades, game forcing"
       shows hcp>=8, prim_s
+      when  !kk
       sets  forcing=game
   cheapest(H) "8+ HCP, five or more hearts, game forcing"
       shows hcp>=8, prim_h
+      when  !kk
       sets  forcing=game
   cheapest(D) "8+ HCP, five or more diamonds, game forcing"
       shows hcp>=8, prim_d
       sets  forcing=game
   cheapest(C) "8+ HCP, five or more clubs, game forcing"
       shows hcp>=8, prim_c
+      when  !kk
       sets  forcing=game
   1N  "8+ HCP, balanced, game forcing"
       shows hcp>=8, balanced, no5
+      when  !kk
       sets  forcing=game
   jump(S) "jump shift, 5-7 HCP, six or more good spades"
       shows hcp=5..7, S>=6, quality(S)>=good
+      when  !kk
   jump(H) "jump shift, 5-7 HCP, six or more good hearts"
       shows hcp=5..7, H>=6, quality(H)>=good
+      when  !kk
   jump(D) "jump shift, 5-7 HCP, six or more good diamonds"
       shows hcp=5..7, D>=6, quality(D)>=good
+      when  !kk
 
 # ── Their suit overcall at the one or two level ──────────────────────
 after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
@@ -97,6 +112,7 @@ after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
       priority -2
   cheapest(x) "cue bid, game force, balanced, no stopper in their suit"  alert
       shows hcp>=8, balanced, !stop(x)
+      when  !kk_over_1d
       when  they.level=1
       artificial
       sets  forcing=game
@@ -106,41 +122,51 @@ after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
   # "none of the above" cue bid, p. 137).
   cheapest(x) "cue bid, game force, no suit of five and no notrump bid"  alert
       shows hcp>=8, !(S>=5 | H>=5 | D>=5 | C>=5), !(balanced, stop(x))
+      when  !kk_over_1d
       when  they.level=1
       artificial
       sets  forcing=game
       priority -2
   3x  "cue bid, game force, three suits, short in their suit"  alert
       shows hcp>=8, x<=1, shortest<=1, longest<=5
+      when  !kk_over_1d
       artificial
       sets  forcing=game
   cheapest(N) "game force, balanced, a stopper in their suit"
       shows hcp>=8, balanced, stop(x)
+      when  !kk_over_1d
       sets  forcing=game
   cheapest(S) "8+ HCP, five or more spades, game forcing"
       shows hcp>=8, prim_s
+      when  !kk_over_1d
       when  x is not S
       sets  forcing=game
   cheapest(H) "8+ HCP, five or more hearts, game forcing"
       shows hcp>=8, prim_h
+      when  !kk_over_1d
       when  x is not H
       sets  forcing=game
   cheapest(D) "8+ HCP, five or more diamonds, game forcing"
       shows hcp>=8, prim_d
+      when  !kk_over_1d
       when  x is not D
       sets  forcing=game
   cheapest(C) "8+ HCP, five or more clubs, game forcing"
       shows hcp>=8, prim_c
+      when  !kk_over_1d
       when  x is not C
       sets  forcing=game
   jump(S) "jump shift, 5-7 HCP, a long good spade suit"
       shows hcp=5..7, S>=6, quality(S)>=good
+      when  !kk_over_1d
       when  x is not S, S>=7 | they.level=1
   jump(H) "jump shift, 5-7 HCP, a long good heart suit"
       shows hcp=5..7, H>=6, quality(H)>=good
+      when  !kk_over_1d
       when  x is not H, H>=7 | they.level=1
   jump(D) "jump shift, 5-7 HCP, a long good diamond suit"
       shows hcp=5..7, D>=6, quality(D)>=good
+      when  !kk_over_1d
       when  x is not D, D>=7 | they.level=1
 
 # ── Their notrump overcall (a natural one, or a two-suiter we ignore) ──

@@ -16,12 +16,12 @@ module kk-relay-eol "KK Relay: end of the line"
   needs  precision-1c-opening
   param  sp = bidding_conventions/kk_relay:super_positive default false
 
-after 1C:strong_club (P)
+after 1C:strong_club (*) when kk_quiet
   3N  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, not a super-positive"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=4,C=2, hcp>=9
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
       shows S=7,H=3,D=2,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -42,7 +42,7 @@ after 1C:strong_club (P) 1H (P) 1S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) when kk_quiet
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
       shows S=3,H=7,D=2,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -63,7 +63,7 @@ after 1C:strong_club (P) 1S (P) 1N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) when kk_quiet
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
       shows S=3,H=2,D=1,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -84,7 +84,7 @@ after 1C:strong_club (P) 1N (P) 2C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) when kk_quiet
   3N  "KK Relay: low shortness, 7321, not a super-positive"  alert
       shows S=3,H=2,D=7,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -105,7 +105,7 @@ after 1C:strong_club (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 2D (*) 2H (*) when kk_quiet
   3N  "KK Relay: 4-4-3-2, two four-card suits of one shape, doubleton club, not a super-positive"  alert
       shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=4,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
@@ -126,17 +126,17 @@ after 1C:strong_club (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: four-card suits of one colour, doubleton club, not a super-positive"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=4,D=4,C=2, hcp>=9
       priority 6
 
-after 1C:strong_club (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: four-card suits of one rank, doubleton club, not a super-positive"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=4,D=3,C=2, hcp>=9
       priority 6
 
-after 1C:strong_club (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-3-3-3 with four diamonds, 0-2 controls"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=4,C=3, relay.controls<=2
       artificial
@@ -145,7 +145,7 @@ after 1C:strong_club (P) 3C (P) 3D (P)
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=4,C=3, relay.controls>=3, hcp>=9
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=7,H=4,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -166,7 +166,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=7,H=2,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -187,7 +187,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=7,H=2,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -208,7 +208,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=4,H=2,D=7,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -229,7 +229,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
       shows S=7,H=1,D=3,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -250,7 +250,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
       shows S=7,H=3,D=1,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -271,7 +271,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
       shows S=6,H=3,D=2,C=2, relay.controls<=2
       artificial
@@ -296,7 +296,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=7,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -317,7 +317,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=7,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -338,7 +338,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=4,D=7,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -359,7 +359,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
       shows S=1,H=7,D=3,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -380,7 +380,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
       shows S=3,H=7,D=1,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -401,7 +401,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
       shows S=3,H=6,D=2,C=2, relay.controls<=2
       artificial
@@ -426,7 +426,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=0,D=4,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -447,7 +447,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 5440, not a super-positive"  alert
       shows S=5,H=0,D=4,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -468,7 +468,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
       shows S=1,H=3,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -489,7 +489,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
       shows S=3,H=1,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -510,7 +510,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
       shows S=3,H=2,D=2,C=6, relay.controls<=2
       artificial
@@ -535,7 +535,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=0,D=7,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -556,7 +556,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: high shortness, 7321, not a super-positive"  alert
       shows S=1,H=3,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -577,7 +577,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: middle shortness, 7321, not a super-positive"  alert
       shows S=3,H=1,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -598,7 +598,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the two lowest side suits, 0-2 controls"  alert
       shows S=3,H=2,D=6,C=2, relay.controls<=2
       artificial
@@ -623,7 +623,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: four-card suits of one colour, doubleton club, not a super-positive"  alert
       shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=4,D=4,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
@@ -644,7 +644,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: four-card suits of one rank, doubleton club, not a super-positive"  alert
       shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=4,D=3,C=2, !(hcp>=15, relay.controls>=4)
       priority 6
@@ -665,7 +665,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-3-3-3 with four diamonds, 0-2 controls"  alert
       shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=3,H=3,D=4,C=3, relay.controls<=2
       artificial
@@ -690,7 +690,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-3-3-3 with four spades, 0-2 controls"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=3,C=3, relay.controls<=2
       artificial
@@ -699,7 +699,7 @@ after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) 3D (P)
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=3,D=3,C=3, relay.controls>=3, hcp>=9
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   3N  "KK Relay: low shortness, 5440, not a super-positive"  alert
       shows S=5,H=4,D=4,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -720,7 +720,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=4,H=7,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -741,7 +741,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=5,H=6,D=2,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -762,7 +762,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=7,H=4,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -783,7 +783,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=4,H=2,D=0,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -804,7 +804,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=5,H=2,D=0,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -825,7 +825,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=7,H=0,D=2,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -846,7 +846,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=5,H=2,D=6,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -867,7 +867,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=7,H=0,D=4,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -888,7 +888,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=4,H=0,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -909,7 +909,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
       shows S=6,H=2,D=3,C=2, relay.controls<=2
       artificial
@@ -934,7 +934,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   3N  "KK Relay: low shortness, 7420, not a super-positive"  alert
       shows S=2,H=4,D=0,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -955,7 +955,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=2,H=5,D=0,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -976,7 +976,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=7,D=2,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -997,7 +997,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=2,H=5,D=6,C=0, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1018,7 +1018,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=7,D=4,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1039,7 +1039,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=4,D=7,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1060,7 +1060,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
       shows S=2,H=6,D=3,C=2, relay.controls<=2
       artificial
@@ -1085,7 +1085,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3N  "KK Relay: low shortness, 5620, not a super-positive"  alert
       shows S=2,H=0,D=5,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1106,7 +1106,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=2,D=4,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1127,7 +1127,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 5440, not a super-positive"  alert
       shows S=0,H=5,D=4,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1148,7 +1148,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 0-2 controls"  alert
       shows (S=4,H=1,D=4,C=4,(has(A,H) | has(K,H) | has(Q,H))), relay.controls<=2
       artificial
@@ -1173,7 +1173,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
       shows S=2,H=3,D=2,C=6, relay.controls<=2
       artificial
@@ -1198,7 +1198,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=2,D=7,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1219,7 +1219,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: six with doubletons in the highest and lowest side suits, 0-2 controls"  alert
       shows S=2,H=3,D=6,C=2, relay.controls<=2
       artificial
@@ -1244,7 +1244,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-3-3-3 with four spades, 0-2 controls"  alert
       shows (hcp=9..11 | (hcp>=15, relay.controls>=4)), S=4,H=3,D=3,C=3, relay.controls<=2
       artificial
@@ -1269,7 +1269,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 5440, not a super-positive"  alert
       shows S=5,H=4,D=0,C=4, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1290,7 +1290,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   3S  "KK Relay: 4-4-4-1, honour singleton in the lower short suit, 0-2 controls"  alert
       shows (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))), relay.controls<=2
       artificial
@@ -1315,7 +1315,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=4,H=7,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1336,7 +1336,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=5,H=6,D=0,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1357,7 +1357,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=6,H=5,D=1,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1378,7 +1378,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=4,H=0,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1399,7 +1399,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=5,H=0,D=2,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1420,7 +1420,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=6,H=1,D=1,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1441,7 +1441,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=5,H=0,D=6,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1462,7 +1462,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=6,H=1,D=5,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1483,7 +1483,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3N  "KK Relay: high shortness, 7420, not a super-positive"  alert
       shows S=0,H=4,D=2,C=7, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1504,7 +1504,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=0,H=5,D=2,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1525,7 +1525,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=1,H=6,D=1,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1546,7 +1546,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=0,H=5,D=6,C=2, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1567,7 +1567,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=1,H=6,D=5,C=1, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1588,7 +1588,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3N  "KK Relay: high shortness, 5620, not a super-positive"  alert
       shows S=0,H=2,D=5,C=6, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6
@@ -1609,7 +1609,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3N  "KK Relay: six and five, the higher-ranking suit the six, not a super-positive"  alert
       shows S=1,H=1,D=6,C=5, !(sp, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
       priority 6

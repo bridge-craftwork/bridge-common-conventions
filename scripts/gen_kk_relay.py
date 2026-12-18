@@ -314,10 +314,13 @@ def build(table):
 
 # ---------------------------------------------------------------- .bid output
 def after(prefix):
-    parts = [ROOT, "(P)"]
+    """A context: the opponents' calls are any call (`(*)`) and `kk_quiet` (kk-relay-asker.bid)
+    lets the relay go on through a double, and through their 1D overcall of the 1C opening,
+    while a bid of theirs ends it."""
+    parts = [ROOT, "(*)"]
     for c in prefix:
-        parts += [c, "(P)"]
-    return "after " + " ".join(parts)
+        parts += [c, "(*)"]
+    return "after " + " ".join(parts) + " when kk_quiet"
 
 
 HEADER = """# Syntax: docs/LANGUAGE.md. Check with `rbb bid check`.
@@ -624,7 +627,8 @@ def answers_text(g):
                    "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n))
     out.append("\n# The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control\n"
                "# answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once\n"
-               "# 4C is bid the pattern is exact and the generic rules above take over.\n")
+               "# 4C is bid the pattern is exact: the asker then asks the controls with the next step, 4D, and\n"
+               "# the generic rules above take over.\n")
     for e in g.node7411:
         five, seven = e["pats"][0], e["pats"][1]
         c, ask = e["call"], ask_call(e["call"])
@@ -639,6 +643,11 @@ def answers_text(g):
             out.append('  step(%d skip 4C)  "KK Relay: 5-4-2-2, %s"  alert\n      shows %s, %s\n'
                        "      artificial\n      priority 8\n" % (
                            n, "0-2 controls" if n == 1 else "%d controls" % (n + 1), cond(five), ctl))
+        # 4C made the pattern exact (7-4-1-1) and asked nothing about controls: the asker asks
+        # them with the next step, 4D, and the generic answers above take over (p. 191).
+        ask2 = ask_call("4C")
+        out.append("\n%s\n  %s  \"KK Relay: control ask after the 7-4-1-1 answer\"  alert\n      artificial\n"
+                   "      sets relay=controls, captain=me\n      priority 6\n" % (after(pre + [ask, "4C"]), ask2))
     return "".join(out)
 
 
