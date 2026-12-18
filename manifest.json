@@ -1,12 +1,12 @@
 {
  "schema": "pack-manifest/v1",
- "source_commit": "7e1e13af511f80fdcc891ea7b0be373db907d219",
- "rules_number": 50,
+ "source_commit": "88e9fe66558703745f4a8d495cd89beb401ed4ad",
+ "rules_number": 51,
  "name": "bridge-common-conventions",
  "pack_format_version": 1,
  "card_schema_version": 3,
- "rule_language_version": 10,
- "checked_with": "rbb 0.29.0 (rule language 10)",
+ "rule_language_version": 11,
+ "checked_with": "rbb 0.29.0 (rule language 11)",
  "files": {
   "alerts.toml": {
    "sha256": "bb854fea98b9b8385f5ceeb033e1f52f7b19c483d5bb49f1edb6d7ad4a130bbf",
@@ -17,8 +17,8 @@
    "changed": "2026-11-29T09:11:12-08:00"
   },
   "bridge-pack.toml": {
-   "sha256": "0017c4058a1d5195ac94e82113b7dc2df56ecbdc63513a2805b2c57bbe0a72c8",
-   "changed": "2026-12-16T11:55:11-08:00"
+   "sha256": "99e0e6b43ec2d1c490424ca709966b2cabf7682bb028edb2819ce6812ee1cc22",
+   "changed": "2026-12-18T12:47:06-08:00"
   },
   "contexts.toml": {
    "sha256": "61c8a486a945751fe85a76ef278b2850cf49566fbcd0af2271d8398ea24dc7df",
@@ -337,12 +337,12 @@
    "changed": "2026-12-17T17:00:53-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-answers.bid": {
-   "sha256": "5101c89a51ae0ed6f53fdae7310559fdb7c8908bcf48cf65b390ea5b3936ce47",
-   "changed": "2026-12-18T08:08:42-08:00"
+   "sha256": "7bd3e4f744a780d9380b67520e94277b71534724983d35b787485edd998cf3e1",
+   "changed": "2026-12-18T12:47:06-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-answers.test": {
-   "sha256": "6bee96c4cb203a345d0f4faa16c762be95483c6567d23b4d8d774cb57829b4fb",
-   "changed": "2026-12-17T17:00:53-08:00"
+   "sha256": "54e16ad9efec80eb0e460f575e3625d0d5ef652980cdf3b73c57e3a3ee3ba1c2",
+   "changed": "2026-12-18T12:47:06-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-asker.bid": {
    "sha256": "aa5212a5586f09f527f2494c67d420aa2d0ebb342ed2cdc634dcad936533f0f4",
@@ -376,9 +376,17 @@
    "sha256": "da47209dd02958bb29f4d9a873bfa627b344a3fa8a27ff251cf837a6c2d03010",
    "changed": "2026-12-16T13:59:35-08:00"
   },
+  "conventions/bidding_conventions/kk_relay/kk-relay-texts.test": {
+   "sha256": "8ffbcd830a12b4522630d95e0c21139f3320ab553d4ab2aa40c46bbedae62d2c",
+   "changed": "2026-12-18T12:47:06-08:00"
+  },
   "conventions/bidding_conventions/kk_relay/kk-relay.notes.md": {
-   "sha256": "d983e31ae038448db45999843d22f50299be43962e59b95a932882f0b0a53ce2",
-   "changed": "2026-12-18T08:08:42-08:00"
+   "sha256": "0f8736b865c36330a116173b462a403e63505892c3bd558e9ef4edf3bcca7ed7",
+   "changed": "2026-12-18T12:47:06-08:00"
+  },
+  "conventions/bidding_conventions/kk_relay/kk-relay.scheme.toml": {
+   "sha256": "43af94773bdcdc036e92bbee7187035521b749a542c062500ae1e46c133592fb",
+   "changed": "2026-12-18T12:47:06-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay.test": {
    "sha256": "0ad2ae328a26e31e2111791eb38770a84d9ff2dfa08673398eb69e20b3262816",
@@ -2517,5 +2525,5 @@
    "changed": "2026-12-05T21:15:35-08:00"
   }
  },
- "pack_sha256": "55e0da2c7f462e95354978d0ac82c9605af2156615668c3951288bc883050407"
+ "pack_sha256": "f60997f630a7a5308e956e27f450390a4c3a26a89e0298bd7b0a5d4e4fe8b4c6"
 }
