@@ -13,72 +13,148 @@ module kk-relay-answers "KK Relay: answers to the control and denial asks"
   skill  bidding_conventions/kk_relay
   needs  precision-1c-opening
 
-when asked relay, relay.ready
-  step(1)  "KK Relay: answer to the relay ask, step 1"  alert
+# What a step shows depends on the ask it answers (Ch. 13-14, pp. 189-192, 225-255). The control
+# ask: step 1 is 0-2 controls, step n is n+1 controls (ace 2, king 1, a bare king not counted),
+# counted from the floor 0; a public floor of 3 or more (a zoom) would shift them, and no
+# auction of this pack reaches a control ask with one. The denial asks: each asks the next
+# holdings of the teller's scan in turn (ace or king of a suit, queens, jacks, the bare king);
+# step n is yes to the first n-1 asked and no to the next (or nothing more to say).
+when asked relay, relay.ready, !partner.relay.denial
+  step(1)  "KK Relay: 0-2 controls"  alert
       shows relay.answer = 1
       artificial
       priority 8
-  step(2)  "KK Relay: answer to the relay ask, step 2"  alert
+  step(2)  "KK Relay: 3 controls"  alert
       shows relay.answer = 2
       artificial
       priority 8
-  step(3)  "KK Relay: answer to the relay ask, step 3"  alert
+  step(3)  "KK Relay: 4 controls"  alert
       shows relay.answer = 3
       artificial
       priority 8
-  step(4)  "KK Relay: answer to the relay ask, step 4"  alert
+  step(4)  "KK Relay: 5 controls"  alert
       shows relay.answer = 4
       artificial
       priority 8
-  step(5)  "KK Relay: answer to the relay ask, step 5"  alert
+  step(5)  "KK Relay: 6 controls"  alert
       shows relay.answer = 5
       artificial
       priority 8
-  step(6)  "KK Relay: answer to the relay ask, step 6"  alert
+  step(6)  "KK Relay: 7 controls"  alert
       shows relay.answer = 6
       artificial
       priority 8
-  step(7)  "KK Relay: answer to the relay ask, step 7"  alert
+  step(7)  "KK Relay: 8 controls"  alert
       shows relay.answer = 7
       artificial
       priority 8
-  step(8)  "KK Relay: answer to the relay ask, step 8"  alert
+  step(8)  "KK Relay: 9 controls"  alert
       shows relay.answer = 8
       artificial
       priority 8
-  step(9)  "KK Relay: answer to the relay ask, step 9"  alert
+  step(9)  "KK Relay: 10 controls"  alert
       shows relay.answer = 9
       artificial
       priority 8
-  step(10)  "KK Relay: answer to the relay ask, step 10"  alert
+  step(10)  "KK Relay: 11 controls"  alert
       shows relay.answer = 10
       artificial
       priority 8
-  step(11)  "KK Relay: answer to the relay ask, step 11"  alert
+  step(11)  "KK Relay: 12 controls"  alert
       shows relay.answer = 11
       artificial
       priority 8
-  step(12)  "KK Relay: answer to the relay ask, step 12"  alert
+  step(12)  "KK Relay: 13 controls"  alert
       shows relay.answer = 12
       artificial
       priority 8
-  step(13)  "KK Relay: answer to the relay ask, step 13"  alert
+  step(13)  "KK Relay: 14 controls"  alert
       shows relay.answer = 13
       artificial
       priority 8
-  step(14)  "KK Relay: answer to the relay ask, step 14"  alert
+  step(14)  "KK Relay: 15 controls"  alert
       shows relay.answer = 14
       artificial
       priority 8
-  step(15)  "KK Relay: answer to the relay ask, step 15"  alert
+  step(15)  "KK Relay: 16 controls"  alert
       shows relay.answer = 15
       artificial
       priority 8
-  step(16)  "KK Relay: answer to the relay ask, step 16"  alert
+  step(16)  "KK Relay: 17 controls"  alert
       shows relay.answer = 16
       artificial
       priority 8
-  step(17)  "KK Relay: answer to the relay ask, step 17"  alert
+  step(17)  "KK Relay: 18 controls"  alert
+      shows relay.answer = 17
+      artificial
+      priority 8
+
+when asked relay, relay.ready, partner.relay.denial
+  step(1)  "KK Relay: denial answer, no to the first holding asked"  alert
+      shows relay.answer = 1
+      artificial
+      priority 8
+  step(2)  "KK Relay: denial answer, yes to the first holding asked, no to the next"  alert
+      shows relay.answer = 2
+      artificial
+      priority 8
+  step(3)  "KK Relay: denial answer, yes to the first 2 holdings asked, no to the next"  alert
+      shows relay.answer = 3
+      artificial
+      priority 8
+  step(4)  "KK Relay: denial answer, yes to the first 3 holdings asked, no to the next"  alert
+      shows relay.answer = 4
+      artificial
+      priority 8
+  step(5)  "KK Relay: denial answer, yes to the first 4 holdings asked, no to the next"  alert
+      shows relay.answer = 5
+      artificial
+      priority 8
+  step(6)  "KK Relay: denial answer, yes to the first 5 holdings asked, no to the next"  alert
+      shows relay.answer = 6
+      artificial
+      priority 8
+  step(7)  "KK Relay: denial answer, yes to the first 6 holdings asked, no to the next"  alert
+      shows relay.answer = 7
+      artificial
+      priority 8
+  step(8)  "KK Relay: denial answer, yes to the first 7 holdings asked, no to the next"  alert
+      shows relay.answer = 8
+      artificial
+      priority 8
+  step(9)  "KK Relay: denial answer, yes to the first 8 holdings asked, no to the next"  alert
+      shows relay.answer = 9
+      artificial
+      priority 8
+  step(10)  "KK Relay: denial answer, yes to the first 9 holdings asked, no to the next"  alert
+      shows relay.answer = 10
+      artificial
+      priority 8
+  step(11)  "KK Relay: denial answer, yes to the first 10 holdings asked, no to the next"  alert
+      shows relay.answer = 11
+      artificial
+      priority 8
+  step(12)  "KK Relay: denial answer, yes to the first 11 holdings asked, no to the next"  alert
+      shows relay.answer = 12
+      artificial
+      priority 8
+  step(13)  "KK Relay: denial answer, yes to the first 12 holdings asked, no to the next"  alert
+      shows relay.answer = 13
+      artificial
+      priority 8
+  step(14)  "KK Relay: denial answer, yes to the first 13 holdings asked, no to the next"  alert
+      shows relay.answer = 14
+      artificial
+      priority 8
+  step(15)  "KK Relay: denial answer, yes to the first 14 holdings asked, no to the next"  alert
+      shows relay.answer = 15
+      artificial
+      priority 8
+  step(16)  "KK Relay: denial answer, yes to the first 15 holdings asked, no to the next"  alert
+      shows relay.answer = 16
+      artificial
+      priority 8
+  step(17)  "KK Relay: denial answer, yes to the first 16 holdings asked, no to the next"  alert
       shows relay.answer = 17
       artificial
       priority 8

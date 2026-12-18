@@ -605,10 +605,25 @@ def answers_text(g):
               "Ch. 13-14, pp. 189-192, 225-255, in rbb_engine::relay), and partner reads it by keeping the "
               "honour holdings that give that step. The 7-4-1-1 node is written out below it (p. 191)."),
         name="kk-relay-answers", title="answers to the control and denial asks", params="")]
-    out.append("when asked relay, relay.ready\n")
+    out.append(
+        "# What a step shows depends on the ask it answers (Ch. 13-14, pp. 189-192, 225-255). The control\n"
+        "# ask: step 1 is 0-2 controls, step n is n+1 controls (ace 2, king 1, a bare king not counted),\n"
+        "# counted from the floor 0; a public floor of 3 or more (a zoom) would shift them, and no\n"
+        "# auction of this pack reaches a control ask with one. The denial asks: each asks the next\n"
+        "# holdings of the teller's scan in turn (ace or king of a suit, queens, jacks, the bare king);\n"
+        "# step n is yes to the first n-1 asked and no to the next (or nothing more to say).\n")
+    out.append("when asked relay, relay.ready, !partner.relay.denial\n")
     for n in range(1, MAX_STEPS + 1):
-        out.append('  step(%d)  "KK Relay: answer to the relay ask, step %d"  alert\n'
-                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n, n))
+        means = "0-2 controls" if n == 1 else "%d controls" % (n + 1)
+        out.append('  step(%d)  "KK Relay: %s"  alert\n'
+                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, means, n))
+    out.append("\nwhen asked relay, relay.ready, partner.relay.denial\n")
+    for n in range(1, MAX_STEPS + 1):
+        means = "no to the first holding asked" if n == 1 else (
+            "yes to the first holding asked, no to the next" if n == 2 else
+            "yes to the first %d holdings asked, no to the next" % (n - 1))
+        out.append('  step(%d)  "KK Relay: denial answer, %s"  alert\n'
+                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, means, n))
     out.append("\n# The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control\n"
                "# answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once\n"
                "# 4C is bid the pattern is exact and the generic rules above take over.\n")
