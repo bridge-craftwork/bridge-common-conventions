@@ -86,6 +86,12 @@ define kk_nt_keys = we.keycards(N).min = 4, controls + partner.controls.min >= 1
 define kk_relay_on = !slam_stop | (kk_has_trump, kk_grand_go | kk_nt_go) | (!kk_has_trump, we.keycards(N).max >= 3, relay.room(6N) | kk_nt_keys)
 define kk_place_nt = (!relay.room(6N), kk_ace_missing | !kk_nt_keys) | (kk_ace_missing, !(maybe partner.relay.more))
 define kk_place_six = (maybe !kk_relay_on) | (kk_ace_missing, !(maybe partner.relay.more))
+# Partner's artificial answer may itself be game (or five) in our trump: then the sign-off is
+# a pass (Rick's bug report, 2026-12-18: 4H, three controls, hearts trump, went on to 5H).
+define kk_on_game_s = kk_trump(S), partner.last = 4S | partner.last = 5S
+define kk_on_game_h = kk_trump(H), partner.last = 4H | partner.last = 5H
+define kk_on_game_d = kk_trump(D), partner.last = 5D
+define kk_on_game_c = kk_trump(C), partner.last = 5C
 
 # The count is settled and some item is still open: the next step asks the next
 # denial item (p. 228), while the slam stop above lets him. Once the walk has nothing
@@ -139,6 +145,9 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
   P   "KK Relay: the answer is six of our trump, play it"
       when (kk_trump(S), partner.last = 6S) | (kk_trump(H), partner.last = 6H) | (kk_trump(D), partner.last = 6D) | (kk_trump(C), partner.last = 6C), kk_place_six
       priority 9
+  P   "KK Relay: two keycards missing, the answer is game in our trump, play it"
+      when (kk_on_game_s, we.keycards(S).max <= 3) | (kk_on_game_h, we.keycards(H).max <= 3) | (kk_on_game_d, we.keycards(D).max <= 3) | (kk_on_game_c, we.keycards(C).max <= 3)
+      priority 10
   4S  "KK Relay: two keycards missing, sign off in 4S"
       when kk_trump(S), we.keycards(S).max <= 3, partner.S >= 6 | (partner.last <= 4D, partner.H < 6) | partner.last <= 4C
       sets ask=signoff
@@ -180,6 +189,9 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
       when kk_trump(C), we.keycards(C).min <= 3, we.keycards(C).max >= 4, kk_place_six, we.slam(C) >= t_open_slam, partner.C >= 6 | partner.last <= 5S
       sets ask=signoff
       priority 8
+  P   "KK Relay: the relay stops, slam is not the better bet: the answer is game in our trump, play it"
+      when kk_place_six, (kk_on_game_s, we.keycards(S).min <= 3, we.keycards(S).max >= 4, we.slam(S) < t_open_slam) | (kk_on_game_h, we.keycards(H).min <= 3, we.keycards(H).max >= 4, we.slam(H) < t_open_slam) | (kk_on_game_d, we.keycards(D).min <= 3, we.keycards(D).max >= 4, we.slam(D) < t_open_slam) | (kk_on_game_c, we.keycards(C).min <= 3, we.keycards(C).max >= 4, we.slam(C) < t_open_slam)
+      priority 8
   4S  "KK Relay: the relay stops, slam is not the better bet: 4S"
       when kk_trump(S), we.keycards(S).min <= 3, we.keycards(S).max >= 4, kk_place_six, we.slam(S) < t_open_slam, partner.S >= 6 | (partner.last <= 4D, partner.H < 6) | partner.last <= 4C
       sets ask=signoff
@@ -211,6 +223,9 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
   P   "KK Relay: no fit, the answer is 6NT, play it"
       when !kk_has_trump, partner.last = 6N, kk_place_nt
       priority 9
+  P   "KK Relay: no fit, two aces missing, the answer is notrump, play it"
+      when !kk_has_trump, we.keycards(N).max <= 2, partner.last = 3N | partner.last = 4N | partner.last = 5N
+      priority 10
   3N  "KK Relay: no fit, two aces missing: 3NT"
       when !kk_has_trump, we.keycards(N).max <= 2
       sets ask=signoff
