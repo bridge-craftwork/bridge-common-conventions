@@ -117,6 +117,11 @@ def build(root):
         # Rusty's tuning values and profiles (rule language 3): not card
         # vocabulary; an engine that does not read it ignores the key.
         "tuning": tuning(root, read),
+        # The relay answer schemes (rule language 11): each
+        # conventions/**/*.scheme.toml as JSON, keyed by path. An engine
+        # that does not read it ignores the key.
+        "relay_schemes": {f.relative_to(root).as_posix(): read(f)
+                          for f in sorted((root / "conventions").rglob("*.scheme.toml"))},
         "files": files,
     }
     return pack, sources

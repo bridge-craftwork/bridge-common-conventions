@@ -1,0 +1,82 @@
+# The KK Relay teller's answer scheme, read by the engine's generic relay
+# walker (rule language 11). Book: Ch. 13-15, pp. 189-192, 225-255, 313-317;
+# the open readings and their basis in kk-relay.notes.md.
+schema = 1
+convention = "bidding_conventions/kk_relay"
+cap = "7C"
+
+[count]
+weight = { A = 2, K = 1 }
+not_in_singleton = ["K"]     # a king alone in its suit is not counted
+lump = 2                     # 0, 1 and 2 share the first step
+
+[scan]
+order = "length_then_rank"
+long_min = 2
+
+[[group]]                    # one of ace and king, long suits but one
+kind = "ak"
+suits = "long"
+leave_out = "last"
+test = { one_of = ["A", "K"] }
+tally = "count"
+when_tallied = "q"           # every control placed: on to the queens
+
+[[group]]
+kind = "q"
+suits = "long"
+test = { has = "Q" }
+
+[[group]]
+kind = "j"
+suits = "long"
+test = { has = "J" }
+
+[[group]]                    # a king in a singleton: its own ask (p. 254)
+kind = "sk"
+suits = "singletons"
+one_item = true
+test = { any = "K" }
+own_ask = true
+
+[flow]
+count = "controls"
+walk = "denial"
+
+[[stage]]
+word = "ctl"
+on = "controls"
+answer = "count"
+floor_from = 3
+
+[[stage]]                    # after a 0-2 answer (p. 239); listed first, so tried first
+word = "dcb02"
+on = "denial"
+answer = "walk"
+enter_if = "count_open_within_lump"
+first_step = "lump_top"
+
+[[stage]]
+word = "dcb"
+on = "denial"
+answer = "walk"
+
+[[stage]]                    # the 4NT shortcut into the queens (Ch. 15)
+word = "queens"
+on = "queens"
+answer = "walk"
+start = "q"
+
+[stepover]
+calls = ["3N"]
+long_games = true
+
+# The readings the book leaves open (kk-relay.notes.md). The file's own
+# values are the adopted ones; RBB_RELAY_VARIANT=q1=b,q5=a switches them for
+# an experiment (probes/tools/kk_examples.py).
+[variants]
+q1 = { field = "group.sk.one_item", a = true, b = false }
+q2 = { field = "stage.dcb02.zero_like_one", a = true, b = false }
+q3 = { field = "group.ak.leave_out", a = "last", b = "first_shortest" }
+q4 = { field = "group.ak.tally", a = "count", b = "count_unless_all" }
+q5 = { field = "group.sk.own_ask", a = false, b = true }   # the adopted reading is b

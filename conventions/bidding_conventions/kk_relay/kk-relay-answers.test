@@ -12,7 +12,7 @@ vul     None
 
 # seat hand | auction | expect | why
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P | 4C | the control ask after low shortness, 4540
-S T954.-.AKQ98.Q832 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P | 4H | 3 controls: step 2
+S T954.-.AKQ98.Q832 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P | 4S | denial ask 1
 S T954.-.AKQ98.Q832 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P | 4N | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 4N P | 5C | denial ask 2
@@ -24,7 +24,7 @@ S T954.-.AKQ98.Q832 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 4N P 5C P 5H 
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 4N P 5C P 5H P 5S P 6C P 6D P 6H P | 6S | denial ask 5
 S T954.-.AKQ98.Q832 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 4N P 5C P 5H P 5S P 6C P 6D P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3H P | 3S | the control ask after low shortness, 6421
-S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P | 4C | 3 controls: step 2
+S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P | 4C ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P | 4D | denial ask 1
 S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P | 4N | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P 4N P | 5C | denial ask 2
@@ -34,7 +34,7 @@ S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P 4N P 5C P 5D P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P 4N P 5C P 5D P 5H P 6C P | 6H | denial ask 4
 S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P 4N P 5C P 5D P 5H P 6C P 6H P | 6N | denial answer 4: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2N P 3C P 3H P | 3S | the control ask after middle shortness, 6331
-S AJ2.K76542.A.KJ6 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P | 4S | 6 controls: step 5
+S AJ2.K76542.A.KJ6 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P | 4S ~ "6 controls" | 6 controls: step 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P | 4N | denial ask 1
 S AJ2.K76542.A.KJ6 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P 4N P | 5H | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P 4N P 5H P | 5S | denial ask 2
@@ -44,7 +44,7 @@ S AJ2.K76542.A.KJ6 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P 4N P 5H P 5S P 5N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P 4N P 5H P 5S P 5N P 6C P 6D P | 6S | denial ask 4
 S AJ2.K76542.A.KJ6 | 1C P 1S P 1N P 2N P 3C P 3H P 3S P 4S P 4N P 5H P 5S P 5N P 6C P 6D P 6S P | 6N | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P | 3S | the control ask after low shortness, 6331
-S QT7.A98742.QJT.4 | 1C P 1S P 1N P 3H P 3S P | 3N | 2 controls: step 1
+S QT7.A98742.QJT.4 | 1C P 1S P 1N P 3H P 3S P | 3N ~ "0-2 controls" | 2 controls: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P 3S P 3N P | 4C | denial ask 1
 S QT7.A98742.QJT.4 | 1C P 1S P 1N P 3H P 3S P 3N P 4C P | 4S | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P 3S P 3N P 4C P 4S P | 4N | denial ask 2
@@ -56,7 +56,7 @@ S QT7.A98742.QJT.4 | 1C P 1S P 1N P 3H P 3S P 3N P 4C P 4S P 4N P 5H P 5S P 5N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P 3S P 3N P 4C P 4S P 4N P 5H P 5S P 5N P 6C P 6H P | 6S | denial ask 5
 S QT7.A98742.QJT.4 | 1C P 1S P 1N P 3H P 3S P 3N P 4C P 4S P 4N P 5H P 5S P 5N P 6C P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3D P | 3H | the control ask after low shortness, 5332
-S KT3.AJT95.432.K7 | 1C P 1S P 1N P 3D P 3H P | 4C | 4 controls: step 3
+S KT3.AJT95.432.K7 | 1C P 1S P 1N P 3D P 3H P | 4C ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3D P 3H P 4C P | 4D | denial ask 1
 S KT3.AJT95.432.K7 | 1C P 1S P 1N P 3D P 3H P 4C P 4D P | 4N | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3D P 3H P 4C P 4D P 4N P | 5C | denial ask 2
@@ -70,7 +70,7 @@ S KT3.AJT95.432.K7 | 1C P 1S P 1N P 3D P 3H P 4C P 4D P 4N P 5C P 5D P 5H P 5S P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3D P 3H P 4C P 4D P 4N P 5C P 5D P 5H P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 6
 S KT3.AJT95.432.K7 | 1C P 1S P 1N P 3D P 3H P 4C P 4D P 4N P 5C P 5D P 5H P 5S P 5N P 6C P 6D P 6H P 6S P | 7C | denial answer 6: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P | 4D | 4 controls: step 3
+S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P | 4D ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P | 4H | denial ask 1
 S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P | 5D | denial answer 1: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P | 5H | denial ask 2
@@ -78,7 +78,7 @@ S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P | 5N | denial ask 3
 S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P 5N P | 6H | denial answer 3: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P | 4C | 3 controls: step 2
+S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P | 4C ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P | 4D | denial ask 1
 S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P | 4H | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P 4H P | 4S | denial ask 2
@@ -92,7 +92,7 @@ S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P 4H P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P 4H P 4S P 4N P 5C P 5H P 5S P 5N P 6C P 6H P | 6S | denial ask 6
 S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P 4H P 4S P 4N P 5C P 5H P 5S P 5N P 6C P 6H P 6S P | 6N | denial answer 6: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S A862.4.A8.AK9763 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P | 4N | 7 controls: step 6
+S A862.4.A8.AK9763 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P | 4N ~ "7 controls" | 7 controls: step 6
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P | 5D | denial ask 1
 S A862.4.A8.AK9763 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P 5D P | 5H | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P 5D P 5H P | 5S | denial ask 2
@@ -102,7 +102,7 @@ S A862.4.A8.AK9763 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P 5D P 5H P 5S P 6C P 6D P 6H P | 6S | denial ask 4
 S A862.4.A8.AK9763 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4N P 5D P 5H P 5S P 6C P 6D P 6H P 6S P | 6N | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P | 4C | the control ask after five and six, the higher-ranking suit the five
-S 9.AK832.Q.AJT742 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P | 4N | 5 controls: step 4
+S 9.AK832.Q.AJT742 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P | 4N ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P | 5D | denial ask 1
 S 9.AK832.Q.AJT742 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5D P | 5S | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5D P 5S P | 5N | denial ask 2
@@ -110,7 +110,7 @@ S 9.AK832.Q.AJT742 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5D P 5S P 5N P 6C P | 6D | denial ask 3
 S 9.AK832.Q.AJT742 | 1C P 1S P 1N P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5D P 5S P 5N P 6C P 6D P | 6S | denial answer 3: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P | 4C | the control ask after high shortness, 5530
-S -.QT8.KT762.A8642 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P | 4H | 3 controls: step 2
+S -.QT8.KT762.A8642 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H P | 4S | denial ask 1
 S -.QT8.KT762.A8642 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H P 4S P | 5D | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H P 4S P 5D P | 5H | denial ask 2
@@ -120,7 +120,7 @@ S -.QT8.KT762.A8642 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H 
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H P 4S P 5D P 5H P 5S P 5N P 6D P | 6H | denial ask 4
 S -.QT8.KT762.A8642 | 1C P 1N P 2C P 2D P 2H P 2S P 2N P 3C P 3D P 3S P 4C P 4H P 4S P 5D P 5H P 5S P 5N P 6D P 6H P | 6S | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2S P 2N P 3D P | 3H | the control ask after high shortness, 5332
-S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P | 4C | 4 controls: step 3
+S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P | 4C ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P | 4D | denial ask 1
 S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P | 4S | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P 4S P | 4N | denial ask 2
@@ -132,7 +132,7 @@ S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P 4S P 4N P 5C P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P 4S P 4N P 5C P 5D P 5H P 5S P 6D P | 6H | denial ask 5
 S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P 4S P 4N P 5C P 5D P 5H P 5S P 6D P 6H P | 6S | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2N P 3C P 3H P | 3S | the control ask after middle shortness, 6331
-S A62.2.843.AQ9532 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P | 4D | 4 controls: step 3
+S A62.2.843.AQ9532 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P | 4D ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P | 4H | denial ask 1
 S A62.2.843.AQ9532 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P | 5D | denial answer 1: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P | 5H | denial ask 2
@@ -144,7 +144,7 @@ S A62.2.843.AQ9532 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 5
 S A62.2.843.AQ9532 | 1C P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P 5N P 6C P 6D P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P | 4C | the control ask after five and six, the higher-ranking suit the five
-S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P | 5D | 7 controls: step 6
+S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P | 5D ~ "7 controls" | 7 controls: step 6
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P | 5H | denial ask 1
 S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P 5H P | 5S | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P 5H P 5S P | 5N | denial ask 2
@@ -152,7 +152,7 @@ S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P 5H P 5S P 5N P 6H P | 6S | denial ask 3
 S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P 5H P 5S P 5N P 6H P 6S P | 6N | denial answer 3: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2N P 3C P 3D P | 3H | the control ask after middle shortness, 5332
-S KQJT5.A64.54.KQ7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P | 4C | 4 controls: step 3
+S KQJT5.A64.54.KQ7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P | 4C ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P | 4D | denial ask 1
 S KQJT5.A64.54.KQ7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P 4D P | 5D | denial answer 1: step 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P 4D P 5D P | 5H | denial ask 2
@@ -162,7 +162,7 @@ S KQJT5.A64.54.KQ7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P 4D P 5D P 5H P 5N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P 4D P 5D P 5H P 5N P 6C P 6H P | 6S | denial ask 4
 S KQJT5.A64.54.KQ7 | 1C P 1H P 1S P 2N P 3C P 3D P 3H P 4C P 4D P 5D P 5H P 5N P 6C P 6H P 6S P | 6N | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P | 4D | 4 controls: step 3
+S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P | 4D ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P | 4H | denial ask 1
 S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P | 4S | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 4S P | 4N | denial ask 2
@@ -174,7 +174,7 @@ S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 4S P
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 4S P 4N P 5C P 5H P 5N P 6C P 6D P | 6H | denial ask 5
 S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 4S P 4N P 5C P 5H P 5N P 6C P 6D P 6H P | 6S | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P | 3H | the control ask after high shortness, 5431
-S 4.AJ873.872.AKT5 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P | 4D | 5 controls: step 4
+S 4.AJ873.872.AKT5 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P | 4D ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P | 4H | denial ask 1
 S 4.AJ873.872.AKT5 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P 4H P | 4N | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P 4H P 4N P | 5C | denial ask 2
@@ -186,7 +186,7 @@ S 4.AJ873.872.AKT5 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P 4H P 4N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P 4H P 4N P 5C P 5D P 5H P 5S P 5N P 6C P | 6D | denial ask 5
 S 4.AJ873.872.AKT5 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3D P 3H P 4D P 4H P 4N P 5C P 5D P 5H P 5S P 5N P 6C P 6D P | 6S | denial answer 5: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P | 4C | the control ask after low shortness, 4540
-S 7642.KQJ52.K764.- | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P | 4D | 2 controls: step 1
+S 7642.KQJ52.K764.- | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P | 4D ~ "0-2 controls" | 2 controls: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P | 4H | denial ask 1
 S 7642.KQJ52.K764.- | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P | 5C | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P 5C P | 5D | denial ask 2
@@ -196,7 +196,7 @@ S 7642.KQJ52.K764.- | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P 5C 
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P 5C P 5D P 5S P 5N P 6C P | 6D | denial ask 4
 S 7642.KQJ52.K764.- | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P 5C P 5D P 5S P 5N P 6C P 6D P | 6S | denial answer 4: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S K.KQJ6.AJT752.K4 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P | 4D | 4 controls: step 3
+S K.KQJ6.AJT752.K4 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P | 4D ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P | 4H | denial ask 1
 S K.KQJ6.AJT752.K4 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P | 5C | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 5C P | 5H | denial ask 2
@@ -204,7 +204,7 @@ S K.KQJ6.AJT752.K4 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 5C P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 5C P 5H P 5N P | 6C | denial ask 3
 S K.KQJ6.AJT752.K4 | 1C P 1S P 1N P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 5C P 5H P 5N P 6C P | 6S | denial answer 3: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P | 3H | the control ask after high shortness, 5431
-S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P | 4H | 6 controls: step 5
+S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P | 4H ~ "6 controls" | 6 controls: step 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P | 4S | denial ask 1
 S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P | 5D | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P 5D P | 5H | denial ask 2
@@ -214,7 +214,7 @@ S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P 5D P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P 5D P 5H P 5S P 5N P 6C P | 6D | denial ask 4
 S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P 5D P 5H P 5S P 5N P 6C P 6D P | 6S | denial answer 4: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P | 4C | the control ask after low shortness, 5530
-S AJ764.AJ754.Q42.- | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P | 4S | 4 controls: step 3
+S AJ764.AJ754.Q42.- | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P | 4S ~ "4 controls" | 4 controls: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P | 4N | denial ask 1
 S AJ764.AJ754.Q42.- | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P | 5H | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P 5H P | 5S | denial ask 2
@@ -222,7 +222,7 @@ S AJ764.AJ754.Q42.- | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P 5H 
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P 5H P 5S P 5N P | 6C | denial ask 3
 S AJ764.AJ754.Q42.- | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P 5H P 5S P 5N P 6C P | 6N | denial answer 3: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P | 3S | the control ask after high shortness, 6421
-S A842.AK7532.4.52 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P | 4H | 5 controls: step 4
+S A842.AK7532.4.52 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P | 4H ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P | 4S | denial ask 1
 S A842.AK7532.4.52 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P 4S P | 4N | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P 4S P 4N P | 5C | denial ask 2
@@ -234,7 +234,7 @@ S A842.AK7532.4.52 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P 4S P 4N P 5C P 5H P 5S P 5N P 6C P 6D P | 6S | denial ask 5
 S A842.AK7532.4.52 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P 4S P 4N P 5C P 5H P 5S P 5N P 6C P 6D P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3H P | 3S | the control ask after low shortness, 4450
-S AK94.-.KQJ6.K9862 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P | 4H | 5 controls: step 4
+S AK94.-.KQJ6.K9862 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P | 4H ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P | 4S | denial ask 1
 S AK94.-.KQJ6.K9862 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P 4S P | 5C | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P 4S P 5C P | 5D | denial ask 2
@@ -246,7 +246,7 @@ S AK94.-.KQJ6.K9862 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P 4S P 5C P 5D P 5H 
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P 4S P 5C P 5D P 5H P 5S P 5N P 6C P 6H P | 6S | denial ask 5
 S AK94.-.KQJ6.K9862 | 1C P 1N P 2C P 2H P 2S P 3H P 3S P 4H P 4S P 5C P 5D P 5H P 5S P 5N P 6C P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 3S P | 4C | the control ask after low shortness, 7231
-S Q2.874.AKT8763.4 | 1C P 2C P 2D P 3S P 4C P | 4H | 3 controls: step 2
+S Q2.874.AKT8763.4 | 1C P 2C P 2D P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 3S P 4C P 4H P | 4S | denial ask 1
 S Q2.874.AKT8763.4 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P | 4N | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 4N P | 5C | denial ask 2
@@ -258,7 +258,7 @@ S Q2.874.AKT8763.4 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 4N P 5C P 5D P 5H P 5S P
 N AKQ63.AK4.KQ2.A7 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 4N P 5C P 5D P 5H P 5S P 5N P 6D P | 6H | denial ask 5
 S Q2.874.AKT8763.4 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 4N P 5C P 5D P 5H P 5S P 5N P 6D P 6H P | 6S | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3D P | 3H | the control ask after low shortness, 5431
-S Q72.K632.KQ876.5 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P | 3S | 2 controls: step 1
+S Q72.K632.KQ876.5 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P | 3S ~ "0-2 controls" | 2 controls: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P | 4C | denial ask 1
 S Q72.K632.KQ876.5 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P 4C P | 5C | denial answer 1: step 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P 4C P 5C P | 5D | denial ask 2
@@ -270,7 +270,7 @@ S Q72.K632.KQ876.5 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P 4C P 5C P 5D P 5S P
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P 4C P 5C P 5D P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 5
 S Q72.K632.KQ876.5 | 1C P 1S P 1N P 2H P 2S P 3D P 3H P 3S P 4C P 5C P 5D P 5S P 5N P 6C P 6D P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3D P | 3H | the control ask after low shortness, 5431
-S A8763.AK53.K98.3 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P | 4H | 6 controls: step 5
+S A8763.AK53.K98.3 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P | 4H ~ "6 controls" | 6 controls: step 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P | 4S | denial ask 1
 S A8763.AK53.K98.3 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P 4S P | 5C | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P 4S P 5C P | 5D | denial ask 2
@@ -282,13 +282,13 @@ S A8763.AK53.K98.3 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P 4S P 5C P 5D P 5H P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P 4S P 5C P 5D P 5H P 5S P 5N P 6C P 6D P | 6H | denial ask 5
 S A8763.AK53.K98.3 | 1C P 1H P 1S P 1N P 2C P 3D P 3H P 4H P 4S P 5C P 5D P 5H P 5S P 5N P 6C P 6D P 6H P | 6S | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P | 4C | the control ask after low shortness, 6430
-S AQJ7.KQJ.-.QJT962 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P | 4H | 3 controls: step 2
+S AQJ7.KQJ.-.QJT962 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P 4H P | 4S | denial ask 1
 S AQJ7.KQJ.-.QJT962 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P 4H P 4S P | 4N | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P 4H P 4S P 4N P | 5D | denial ask 2
 S AQJ7.KQJ.-.QJT962 | 1C P 1H P 1S P 2C P 2D P 2H P 2S P 3S P 4C P 4H P 4S P 4N P 5D P | 6N | denial answer 2: step 8
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P | 4C | the control ask after low shortness, 6430
-S KJ82.AJT972.842.- | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P | 4H | 3 controls: step 2
+S KJ82.AJT972.842.- | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P | 4S | denial ask 1
 S KJ82.AJT972.842.- | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P | 5D | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 5D P | 5S | denial ask 2
@@ -297,7 +297,7 @@ N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 5D P
 S KJ82.AJT972.842.- | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 5D P 5S P 5N P 6C P | 6D | denial answer 3: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3S P 4C P 4H P 4S P 5D P 5S P 5N P 6C P 6D P | 6S | denial ask 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P | 3S | the control ask after six with doubletons in the two highest side suits
-S AK8754.A3.Q4.543 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P | 4H | 5 controls: step 4
+S AK8754.A3.Q4.543 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P | 4H ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P | 4N | denial ask 1
 S AK8754.A3.Q4.543 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P | 5C | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P 5C P | 5D | denial ask 2
@@ -307,7 +307,7 @@ S AK8754.A3.Q4.543 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P 5C P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P 5C P 5D P 5H P 5N P 6D P | 6H | denial ask 4
 S AK8754.A3.Q4.543 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P 5C P 5D P 5H P 5N P 6D P 6H P | 6S | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P | 4C | the control ask after five and six, the higher-ranking suit the five
-S AQT86.T.AKQJ42.Q | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P | 4N | 5 controls: step 4
+S AQT86.T.AKQJ42.Q | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P | 4N ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P | 5C | denial ask 1
 S AQT86.T.AKQJ42.Q | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5C P | 5D | denial answer 1: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5C P 5D P | 5H | denial ask 2
@@ -315,7 +315,7 @@ S AQT86.T.AKQJ42.Q | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5C P 5D P 5H P 6D P | 6H | denial ask 3
 S AQT86.T.AKQJ42.Q | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4N P 5C P 5D P 5H P 6D P 6H P | 6S | denial answer 3: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P | 3H | the control ask after high shortness, 5431
-S A9764.KQ92.Q.AT9 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P | 4D | 5 controls: step 4
+S A9764.KQ92.Q.AT9 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P | 4D ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P | 4H | denial ask 1
 S A9764.KQ92.Q.AT9 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P 4H P | 5C | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P 4H P 5C P | 5D | denial ask 2
@@ -327,7 +327,7 @@ S A9764.KQ92.Q.AT9 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P 4H P 5C P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P 4H P 5C P 5D P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 5
 S A9764.KQ92.Q.AT9 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3D P 3H P 4D P 4H P 5C P 5D P 5S P 5N P 6C P 6D P 6H P 6S P | 6N | denial answer 5: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P | 3H | the control ask after high shortness, 5431
-S 4.KJT.9764.KQT92 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P | 3S | 2 controls: step 1
+S 4.KJT.9764.KQT92 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P | 3S ~ "0-2 controls" | 2 controls: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P | 4C | denial ask 1
 S 4.KJT.9764.KQT92 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P 4C P | 4S | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P 4C P 4S P | 4N | denial ask 2
@@ -341,7 +341,7 @@ S 4.KJT.9764.KQT92 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P 4C P 4S P
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P 4C P 4S P 4N P 5D P 5H P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 6
 S 4.KJT.9764.KQT92 | 1C P 1N P 2C P 2D P 2H P 2N P 3C P 3D P 3H P 3S P 4C P 4S P 4N P 5D P 5H P 5S P 5N P 6C P 6D P 6H P 6S P | 7C | denial answer 6: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P | 4C | the control ask after low shortness, 5530
-S KT854.964.-.AQJT7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P | 4H | 3 controls: step 2
+S KT854.964.-.AQJT7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P | 4H ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P | 4S | denial ask 1
 S KT854.964.-.AQJT7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P 4S P | 5D | denial answer 1: step 3
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P 4S P 5D P | 5H | denial ask 2
@@ -351,7 +351,7 @@ S KT854.964.-.AQJT7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P 4S P 5D 
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P 4S P 5D P 5H P 5N P 6C P 6D P | 6H | denial ask 4
 S KT854.964.-.AQJT7 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3S P 4C P 4H P 4S P 5D P 5H P 5N P 6C P 6D P 6H P | 6N | denial answer 4: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P | 3H | the control ask after low shortness, 5431
-S J876.KJ432.A73.3 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P | 3N | 3 controls: step 2
+S J876.KJ432.A73.3 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P | 3N ~ "3 controls" | 3 controls: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P | 4C | denial ask 1
 S J876.KJ432.A73.3 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P 4C P | 4H | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P 4C P 4H P | 4S | denial ask 2
@@ -365,7 +365,7 @@ S J876.KJ432.A73.3 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P 4C P 4H P
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P 4C P 4H P 4S P 4N P 5C P 5D P 5H P 5S P 5N P 6H P | 6S | denial ask 6
 S J876.KJ432.A73.3 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 3N P 4C P 4H P 4S P 4N P 5C P 5D P 5H P 5S P 5N P 6H P 6S P | 6N | denial answer 6: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3H P | 3S | the control ask after low shortness, 6421
-S AQT974.QJ87.AK.T | 1C P 1H P 1S P 1N P 2C P 3H P 3S P | 4H | 5 controls: step 4
+S AQT974.QJ87.AK.T | 1C P 1H P 1S P 1N P 2C P 3H P 3S P | 4H ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P | 4N | denial ask 1
 S AQT974.QJ87.AK.T | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P 4N P | 5D | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P 4N P 5D P | 5H | denial ask 2
@@ -373,7 +373,7 @@ S AQT974.QJ87.AK.T | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P 4N P 5D P 5H P | 6C
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P 4N P 5D P 5H P 6C P | 6D | denial ask 3
 S AQT974.QJ87.AK.T | 1C P 1H P 1S P 1N P 2C P 3H P 3S P 4H P 4N P 5D P 5H P 6C P 6D P | 6H | denial answer 3: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P | 3S | the control ask after low shortness, 5521
-S AQT85.J2.AKJ42.K | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P | 4H | 5 controls: step 4
+S AQT85.J2.AKJ42.K | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P | 4H ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P | 4S | denial ask 1
 S AQT85.J2.AKJ42.K | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P 4S P | 5C | denial answer 1: step 2
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P 4S P 5C P | 5D | denial ask 2
@@ -384,7 +384,7 @@ N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P 4S P 5C P
 S AQT85.J2.AKJ42.K | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P 4S P 5C P 5D P 5S P 5N P 6C P 6D P | 6H | denial answer 4: step 1
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2D P 2H P 2S P 2N P 3H P 3S P 4H P 4S P 5C P 5D P 5S P 5N P 6C P 6D P 6H P | 6S | denial ask 5
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3S P | 4C | the control ask after low shortness, 6430
-S KQT853.K765.AKQ.- | 1C P 1H P 1S P 1N P 2C P 3S P 4C P | 4N | 5 controls: step 4
+S KQT853.K765.AKQ.- | 1C P 1H P 1S P 1N P 2C P 3S P 4C P | 4N ~ "5 controls" | 5 controls: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3S P 4C P 4N P | 5C | denial ask 1
 S KQT853.K765.AKQ.- | 1C P 1H P 1S P 1N P 2C P 3S P 4C P 4N P 5C P | 5N | denial answer 1: step 4
 N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 3S P 4C P 4N P 5C P 5N P | 6C | denial ask 2

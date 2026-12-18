@@ -1,0 +1,17 @@
+# Hand-written meaning checks of the denial answers' texts (rule language 11: {known(honours)}).
+# The facts are what the call made known of the holdings asked, as the reader sees them.
+# Hands are our own (dealt for kk-relay-answers.test); the expected words are read off the
+# facts printed by the engine (docs/CONTRACT.md "Explanations: known()") and read against each hand.
+
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16 bidding_conventions/kk_relay:queen_shortcut=false bidding_conventions/kk_relay:slam_stop=false
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+S AJT96.K.A43.AT63 | 1C P 1H P 1S P 2C P 2D P 2N P 3C P 3D P 3H P 4H P 4S P | 5D ~ "KK Relay: denial answer, ♠A/K, no ♠Q, ♣A/K" | the denial answer says what it made known
+S QJ.A852.KJT765.6 | 1C P 1S P 1N P 2H P 2S P 3H P 3S P 4C P 4D P 4N P 5C P | 5D ~ "KK Relay: denial answer, no ♥Q" | the denial answer says what it made known
+S 2.AK9874.52.QJ54 | 1C P 1S P 1N P 2C P 2D P 2N P 3C P 3H P 3S P 4C P 4D P | 4H ~ "KK Relay: denial answer, ♥AK or none" | the denial answer says what it made known
+S A6.A9872.Q42.Q54 | 1C P 1S P 1N P 2S P 2N P 3D P 3H P 4C P 4D P | 4S ~ "KK Relay: denial answer, ♥A/K, ♦AK or none" | the denial answer says what it made known
+S Q.K9.AKQT96.JT65 | 1C P 2C P 2D P 2H P 2S P 2N P 3C P 3H P 3S P 4D P 4H P 4S P 4N P 5C P 5H P | 5N ~ "KK Relay: denial answer, ♦Q, no ♣Q" | the denial answer says what it made known
+S AQJT82.AJ42.Q.64 | 1C P 1H P 1S P 1N P 2C P 2N P 3C P 3H P 3S P 4D P 4H P 5D P 5H P 5S P 5N P | 6H ~ "KK Relay: denial answer, ♠J, ♥J, no ♣J" | the denial answer says what it made known
+S AQ872.J.A.AKQT75 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3D P 3H P 3S P 4C P 5D P 5H P | 5S ~ "KK Relay: denial answer, ♠K/♣A, ♣AK or none" | the denial answer says what it made known

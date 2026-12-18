@@ -602,7 +602,7 @@ def answers_text(g):
     out = [HEADER.format(
         what=("The teller's answers to a relay ask once the shape is exact: the control ask and the "
               "denial cue-bid asks. One rule a step; the step is the engine's `relay.answer` (the walk of "
-              "Ch. 13-14, pp. 189-192, 225-255, in rbb_engine::relay), and partner reads it by keeping the "
+              "Ch. 13-14, pp. 189-192, 225-255, read from kk-relay.scheme.toml), and partner reads it by keeping the "
               "honour holdings that give that step. The 7-4-1-1 node is written out below it (p. 191)."),
         name="kk-relay-answers", title="answers to the control and denial asks", params="")]
     out.append(
@@ -614,16 +614,14 @@ def answers_text(g):
         "# step n is yes to the first n-1 asked and no to the next (or nothing more to say).\n")
     out.append("when asked relay, relay.ready, !partner.relay.denial\n")
     for n in range(1, MAX_STEPS + 1):
-        means = "0-2 controls" if n == 1 else "%d controls" % (n + 1)
-        out.append('  step(%d)  "KK Relay: %s"  alert\n'
-                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, means, n))
+        # The text says the controls the call made known (`known()`, rule language 11).
+        out.append('  step(%d)  "KK Relay: {known(relay.controls)} controls"  alert\n'
+                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n))
     out.append("\nwhen asked relay, relay.ready, partner.relay.denial\n")
     for n in range(1, MAX_STEPS + 1):
-        means = "no to the first holding asked" if n == 1 else (
-            "yes to the first holding asked, no to the next" if n == 2 else
-            "yes to the first %d holdings asked, no to the next" % (n - 1))
-        out.append('  step(%d)  "KK Relay: denial answer, %s"  alert\n'
-                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, means, n))
+        # The text says the honours the call made known (`known(honours)`).
+        out.append('  step(%d)  "KK Relay: denial answer, {known(honours)}"  alert\n'
+                   "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n))
     out.append("\n# The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control\n"
                "# answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once\n"
                "# 4C is bid the pattern is exact and the generic rules above take over.\n")
@@ -742,7 +740,10 @@ def answer_tests(g, per=1):
         ans = step_call(ask, step)
         if BIDS.index(ans) > BIDS.index("7C"):
             continue
-        lines.append("S %s | %s | %s | %d controls: step %d" % (h, auction_text(pre), ans, total, step))
+        # The alert text says the controls the answer made known: the exact count from step 2,
+        # the lump "0-2" for step 1.
+        said = "0-2 controls" if step == 1 else "%d controls" % (step + 1)
+        lines.append('S %s | %s | %s ~ "%s" | %d controls: step %d' % (h, auction_text(pre), ans, said, total, step))
         pre = pre + [ans]
         bucket = total <= 2
         m = 0
