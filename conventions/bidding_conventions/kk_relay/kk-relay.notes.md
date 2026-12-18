@@ -302,6 +302,21 @@ book-example drop (92 to 90 of 192, 565 to 562 calls) is accepted until the stra
 - `bid check`, `check.py`, `desc_lint.py`, `gen_kk_relay.py --check` clean; the conv-priority
   sweep `--check` against the baseline passes.
 
+## The answer is already our game (bug fix, 2026-12-18)
+
+Rick's report (Practice-Bidding-Scenarios SCS_1C_any_8plus_Resp, board 7): partner's 4H, three
+controls, was game in our trump; the asker wanted no slam and bid 5H, one off. The sign-off list
+held bids only. Now the asker passes an answer that is game (or five) in our trump when two
+keycards are missing or slam is not the better bet; with no fit and two aces missing he passes
+an answer of 3NT, 4NT or 5NT (he used to bid 5NT).
+
+Measured on 2,000 boards of four SCS_1C scenarios (Standard-Modern-Precision-KK against
+21GF-DEFAULT, rbb v0.30.0, before against after, double dummy): the asker's rules bid on 873,
+12 auctions change, 7 gain (+80 IMPs in all), 5 are level, none lose.
+
+Still open: a game that is itself the next relay cannot be a sign-off (spades trump after a 4H
+answer: 4S asks, so he signs off in 5S). That is the placement work of the design's section 6.
+
 ## Open questions for Rick
 
 0. (E1) None: all six questions of design 10.9 are settled (table above).
