@@ -26,8 +26,9 @@ vul     None
 
 # seat hand | auction | expect | why
 # 4H, three controls: with South's kings the only king North can hold is the diamond king,
-# so he has exactly one ace and one is missing. The worst answer to 4S still leaves 6D: relay on.
-S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 4S | an ace missing, room for six: the denial ask
+# so he has exactly one ace and one is missing. Seven is out, six is on: go that far (Rick
+# 2026-12-17: relay on only while it can change the contract).
+S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 6D | an ace missing: seven is out, six at once
 # 5H: the next relay (5S) could be answered past 6D. An ace is missing: place 6D, never 7.
 S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P | 6D | an ace missing, no room: six of the trump
 N T2.AT8.KQJT763.K | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 6D P | P | the teller passes the sign-off
@@ -41,8 +42,7 @@ S A5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 5N P 6C P 6H P
 # controls; the asker holds both black kings, both red kings but the diamond, two aces: the
 # teller has one ace with the diamond king, so one ace is missing.
 dealer  N
-N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P | 4D | an ace missing, room for six: the denial ask
-N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P 4D P 4S P 4N P 5D P 5H P 5S P | 5N | still room: the answer stays at or below 6S
+N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P | 6S | an ace missing: six of the trump at once
 N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P 4D P 4S P 4N P 5D P 5H P 5S P 5N P 6H P | 6S | an ace missing, no room: six of the trump
 S AQJ852.J95.K74.5 | 1C P 1H P 1S P 3H P 3S P 4C P 4D P 4S P 4N P 5D P 5H P 5S P 5N P 6H P 6S P | P | the teller passes the sign-off
 # Hearts, the teller 3=6=3=1 (1S hearts): when the answer is itself six of the trump the asker passes it.
@@ -56,3 +56,9 @@ N KQ3.KQ4.KQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 3N P | 4H | two keycards missing: 
 card    Standard-Modern-Precision-KK bidding_conventions/kk_relay:slam_stop=false
 dealer  S
 S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P | 5S | slam stop off: the denial ask
+
+# With `tuning.slam.kk_relay.nt_over_suit` (off by default: measured, it did not gain) the
+# asker relays on with one ace missing while 6NT might still beat six of the suit.
+card    Standard-Modern-Precision-KK tuning.slam.kk_relay.nt_over_suit=true
+dealer  S
+S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 4S | one ace missing, 6NT still possible: relay on

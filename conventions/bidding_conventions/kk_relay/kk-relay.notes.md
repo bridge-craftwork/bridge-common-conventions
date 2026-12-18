@@ -209,17 +209,34 @@ Diagnosis, the three findings:
 The fix (`kk-relay-asker.bid`, our design; the book's principle is the Death Response, Ch. 13
 p. 193 and Ch. 14 pp. 226-227, here applied at the six level):
 
-- A trump is a longest known fit of eight or more (two at equal length are both candidates).
-- The denial ask goes on while the worst answer to it still leaves six of a trump
-  (`relay.room(6x)`), even with an ace missing (our choice: an earlier draft that signed off at
-  once moved seven of the book examples' calls; this one moves none); without that room, only
-  with no ace missing and every keycard and the queen of a trump ours (the grand then being the
-  aim).
+**Rick's rulings, 2026-12-17** (on the first version of this fix):
+1. Frame it as when to CONTINUE relaying, not when to stop, built from primitives: is seven still
+   possible, is six; can we ask again and still stop where we want. The relay goes on until
+   seven is no longer an option but six may be, and then goes that far. With a suit found
+   missing its ace (no void) it may go on while 6NT might beat six of the suit.
+2. Equal fits: keep the major (it scores higher, and the second suit still has to win tricks).
+3. The open-keycards threshold is a tuning value.
+The 6NT question and the grand floor were left to the measurement (par decides).
+
+The composed conditions (defines in `kk-relay-asker.bid`; no engine change):
+
+- A trump is a longest known fit of eight or more (equal fits: the major first, by priority).
+- **Grand possible** (`kk_grand_possible(x)`): no ace known missing (`we.keycards(N).max = 4`),
+  all five keycards not ruled out (`we.keycards(x).max = 5`), the trump queen not known absent,
+  and, with `tuning.slam.kk_relay.grand_floor` above 0, `we.grand(x)` at least that floor.
+- **Room to ask again**: `relay.room(6x)`, the Death Response at the six level.
+- **Continue for the grand** (`kk_grand_go`): grand possible, and room, or every keycard and the
+  queen known ours (seven is then the target).
+- **Continue for 6NT** (`kk_nt_go`, behind `tuning.slam.kk_relay.nt_over_suit`): exactly one ace
+  missing, no void, six still possible, 33 HCP between us not ruled out, and room for six. The
+  final choice (`kk_nt_better`) is a proxy: 6NT when the suit missing its ace is the only suit
+  without a known ace or king of ours, and 33 HCP between us.
+- Otherwise the relay stops (`kk_place_six`) and the asker places the contract.
 - Otherwise the asker places six of the trump (one keycard missing), passes an answer that is
   itself six of the trump, signs off in game with two keycards missing, and once past six with
   the keys bids the grand at once (or 7NT over an answer above it; 6NT when past six without the
   keys). With the keycards still open (the control count leaves aces and kings mixed) he bids
-  six when `we.slam(x)` is 50 or more, else game. Every placing call is a sign-off
+  six when `we.slam(x)` reaches `tuning.slam.kk_relay.open_keycards_slam_min` (50), else game. Every placing call is a sign-off
   (`sets ask=signoff`), which ends the relay. A last-resort six (or 6NT) at priority 1 makes sure
   that once the stop ends the relay the asker places the contract himself.
 - "Known" means known: the trump queen counts for the grand only when the scan has shown it
@@ -238,28 +255,44 @@ p. 193 and Ch. 14 pp. 226-227, here applied at the six level):
 - `slam_stop=false` restores the old relay. The generated answer cases run with it off: their
   asker's hand is fixed and not dealt with the teller's, so his keycard view is not a real one.
 
-Checks (2026-12-17; rbb v0.28.0 release build, base = pack main f21b77c6, same binary):
+Checks (2026-12-17; rbb v0.28.0 release build, the same binary for every arm; base = pack
+main f21b77c6; "v1" = this branch's first version, 30b0503c). Two sets, N/S on
+Standard-Modern-Precision-KK, E/W on Standard-Modern-Precision, `bid-pbn --par`, DD scores,
+IMPs to N/S on the boards whose contract changed, halves even/odd:
 
-- **Paired run, slam zone**: 4,000 deals from `rbb select --from pavlicek:1M@3 --rotate`, North
-  16+ HCP, South 9+, 28+ together (stored DD tables), N/S on Standard-Modern-Precision-KK, E/W
-  Standard-Modern-Precision, `bid-pbn --par`; 1,717 boards reach a KK rule. Auctions differ on
-  1,679, contracts on 1,614. At double dummy, IMPs to N/S on the changed boards: **+13,143
-  (+3.29 a board), halves even/odd +6,548 / +6,595**. Grands bid and failed 1,213 to 112; grands
-  made 258 to 233; small slams made 513 to 1,172, failed 394 to 711; below slam made 1,468 to
-  1,573, failed 154 to 199.
-- **Paired run, grand set** (`.rbb-cache/kk-relay/grand-set/grand-set.pbn`, the 8,987 silent
-  boards where N/S make thirteen tricks, design 7.4): **+36,697 IMPs (+4.08 a board), halves
-  +19,264 / +17,433**. Grands made 4,268 to 3,653, failed 3,701 to 260; small slams made 647 to
-  4,837. The cost is the grands the stop now leaves at six (2,157 boards, grand made to small slam
-  made): the walk that would have shown the last queen or king is cut off at six.
-- Both runs score DD results (not p-weighted contract errors: at the slam levels the doubling
-  model hardly moves a failing grand); the side scored is the one that bid the change.
-- **Book examples** (`kk_examples.py --only ch13,ch14,ch15`): identical before and after: 92 of 192
-  examples, 565 of the 678 calls with a hand; by chapter 13: 24, 14: 39, 15: 29.
-- **`bid test`**, the whole pack: 6,493 cases, all pass (the module: 1,136, 14 of them new); the
-  generated teller cases rerun with `slam_stop` on: 212 of 212.
-- **Tripwire**, `compare --limit 50` over every scenario (17,205 boards), `--rules-at` main against
-  the branch: no auction and no contract changes; only the rule line numbers of minor-transfers
+- **slam zone**: 4,000 deals from `rbb select --from pavlicek:1M@3 --rotate`, North 16+ HCP, South
+  9+, 28+ together (1,717 reach a KK rule): the representative sample;
+- **grand set**: `.rbb-cache/kk-relay/grand-set/grand-set.pbn`, 8,987 boards where N/S make
+  thirteen tricks (design 7.4): conditional on the grand, so it can only show what a stop costs.
+
+| Arm (against the shipped arm's neighbours) | slam zone | grand set |
+|---|---|---|
+| v1 against main | +13,143 (+6,548 / +6,595) | +36,697 (+19,264 / +17,433) |
+| continue framing, no floor, 6NT off, against main | +13,592 (+6,768 / +6,824) | +36,469 (+19,152 / +17,317) |
+| 6NT proxy on, against off | -15 (-18 / +3) | +2 (+2 / 0) |
+| relay on while six is open (`kk_six_go`), against off | -348 (-140 / -208) | +1,288 (+673 / +615) |
+| grand floor 20, against no floor | +182 (+120 / +62) | -2,889 (-1,530 / -1,359) |
+| grand floor 40, against no floor | +196 (+78 / +118) | -11,587 (-6,024 / -5,563) |
+| **shipped** (floor 20, 6NT off, no `kk_six_go`) against main | **+13,765 (+6,877 / +6,888)** | **+34,744 (+18,229 / +16,515)** |
+| shipped against v1 | +595 (+297 / +298) | -4,018 (-2,115 / -1,903) |
+
+Decisions, by the measurement (par decides): the 6NT proxy does not win on either set, so it ships
+off (`tuning.slam.kk_relay.nt_over_suit = false`) and the relay does not go on for it. Relaying on
+while six is open and the grand floor split the two sets; the slam zone is the unbiased sample of
+the auctions KK meets, so it decides: no `kk_six_go`, floor 20 (20 and 40 tie on the slam zone,
+20 costs far less on the grand set). Shipped, slam zone: grands bid and failed 1,213 to 88, made
+258 to 226; small slams made 513 to 1,159, failed 394 to 642. Grand set: grands made 4,268 to
+3,364, failed 3,701 to 226; small slams made 647 to 5,055.
+
+Book examples (`kk_examples.py --only ch13,ch14,ch15`): main and v1 92 of 192, 565 of the 678 calls
+with a hand; shipped 90 of 192, 562 calls (by chapter 13: 24, 14: 37, 15: 29). The asker now places six at once with an ace missing where
+the book's relayer goes on (the strain choice that would use the extra asks is not built), so a
+few book calls move.
+
+- **`bid test`**, the whole pack: 6,493 cases, all pass; the generated teller cases rerun with the
+  stop on: 212 of 212.
+- **Tripwire**, `compare --limit 50` over every scenario (17,205 boards), main against the
+  shipped branch: no auction and no contract changes; only the rule line numbers of minor-transfers
   moved (the comment above its relay).
 - `bid check`, `check.py`, `desc_lint.py`, `gen_kk_relay.py --check` clean; the conv-priority
   sweep `--check` against the baseline passes.
@@ -273,11 +306,10 @@ Checks (2026-12-17; rbb v0.28.0 release build, base = pack main f21b77c6, same b
    the 3NT shape is the one past 4C).
 3. A hand with a singleton king: keep `controls` as is until E2, or exclude the king
    now with an explicit definition?
-4. (Slam stop) With an ace missing and room below six, the asker relays on (the book's way,
-   and the scan could tell 6NT from six of the suit); the strain choice that would use it is not
-   built, so today the relay ends in six of the trump. Sign off at once instead?
-5. (Slam stop) Two equal fits: both count as trumps for the room and grand checks; the placing
-   call takes the major first. The trump with the better keys first instead?
+4. (Slam stop) Settled by Rick's rulings of 2026-12-17 above (the continue framing, the major
+   with equal fits, the tuning value) and by the measurement (6NT question, grand floor).
+5. (Slam stop) A real 6NT-versus-six-of-the-suit trick comparison would replace the proxy; it
+   needs an engine primitive (a separate design).
 
 ## Sources
 
