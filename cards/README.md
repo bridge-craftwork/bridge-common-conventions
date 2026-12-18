@@ -1,8 +1,13 @@
 # Stock cards
 
-`bbsa/*.bbsa` are the stock cards: embedded by `crates/assets`
-(`rbb_assets::card("SAYC")`), listed by the WASM build (`stock_cards`), named
-by `rbb ... -c`/`--ns-card` and `.test` `card` lines, and valid BBA cards.
+`bbsa/*.bbsa` are the stock cards. They live in this pack (moved here from
+rusty-bidding-bot, 2026-12-18) and are published in its snapshot as
+`stock_cards` (`{name: {bbsa, json?}}`): rusty-bidding-bot reads a stock card
+from the pack it is given first and its built-in copy second
+(`rbb_assets::card("SAYC")`), lists them in the WASM build (`stock_cards`), and
+they are named by `rbb ... -c`/`--ns-card` and `.test` `card` lines. They are
+valid BBA cards. A change to one moves the pack's rules number.
+`scripts/check_cards.py` checks every card.
 They are read with the names of the rules in use (the pack's conventions and
 settings) and convention-card's `.bbsa` map (`spec/formats/bbsa-map.toml`). The BBA ones (`21GF-*`, `Basic-Bridge`,
 `Precision*`) are copies of `Practice-Bidding-Scenarios/bbsa/`.

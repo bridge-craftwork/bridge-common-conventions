@@ -20,6 +20,10 @@ lands.
 - **Nothing is committed back to `main` by CI.** The built snapshot goes to
   the `published` branch.
 - **Rules are published as source text**, never compiled.
+- **The stock cards live here** (`cards/`, moved from rusty-bidding-bot
+  2026-12-18) and are published in the snapshot as `stock_cards`; the engine
+  plays them ahead of its built-in copies. A card change moves the rules
+  number. `python3 scripts/check_cards.py --rbb PATH` checks them.
 - **Cite sources, never copy them.** References are citations with the date
   used; entries are not deleted when a link dies.
 - **Generated examples name their bidder.** They show what one bidder does;

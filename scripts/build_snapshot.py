@@ -37,13 +37,16 @@ import tomllib
 HERE = pathlib.Path(__file__).resolve().parent.parent
 TEXT = (".bid", ".test", ".notes.md", ".dlr")
 # What a pack is made of. A commit that touches none of these does not
-# change the snapshot.
+# change the snapshot. `cards` holds the stock convention cards: a changed
+# card changes the snapshot and bumps the rules number (a host that has
+# the older number does not see the new card), but cards/README.md and
+# cards/stock-cards.test do not bid (NOT_RULES).
 SOURCES = ["bridge-pack.toml", "conventions", "skills", "rules", "settings", "contexts.toml",
            "functions.toml", "levels.toml", "alerts.toml", "announced-names.toml", "deals.toml",
-           "migrations", "tuning"]
+           "migrations", "tuning", "cards"]
 # Source files that cannot change a bid. A commit that changes only these
 # changes the snapshot but not the rules number.
-NOT_RULES = [":(exclude,glob)**/*.notes.md", ":(exclude,glob)**/*.test"]
+NOT_RULES = [":(exclude,glob)**/*.notes.md", ":(exclude,glob)**/*.test", ":(exclude)cards/README.md"]
 
 
 def git(root, *args):
@@ -75,6 +78,25 @@ def tuning(root, read):
         return {}
     return {"common": read(d / "common.toml"),
             "profiles": {f.stem: read(f) for f in sorted(d.glob("*.toml")) if f.name != "common.toml"}}
+
+
+def stock_cards(root, sources):
+    """`cards/`: every stock card as {name: {"bbsa": text, "json": text?}}.
+
+    `cards/bbsa/NAME.bbsa` is the card as BBA reads it, and what a name is
+    listed by; `cards/json/NAME.json`, where a card has one, is the card as
+    the engine plays it (it says more than the .bbsa can). Old engines do not
+    read the key. {} when the pack has no cards/ folder.
+    """
+    cards = {}
+    for f in sorted((root / "cards" / "bbsa").glob("*.bbsa")):
+        sources.append(f)
+        cards[f.stem] = {"bbsa": f.read_text()}
+    for f in sorted((root / "cards" / "json").glob("*.json")):
+        sources.append(f)
+        # A card JSON with no .bbsa is a mistake (scripts/check_cards.py).
+        cards.setdefault(f.stem, {})["json"] = f.read_text()
+    return cards
 
 
 def build(root):
@@ -122,6 +144,9 @@ def build(root):
         # that does not read it ignores the key.
         "relay_schemes": {f.relative_to(root).as_posix(): read(f)
                           for f in sorted((root / "conventions").rglob("*.scheme.toml"))},
+        # The stock convention cards (cards/): name -> {bbsa, json?}. An
+        # engine that does not read it ignores the key and plays its own.
+        "stock_cards": stock_cards(root, sources),
         "files": files,
     }
     return pack, sources

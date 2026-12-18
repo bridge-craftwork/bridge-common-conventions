@@ -38,6 +38,16 @@ lately. Its source is [site/index.html](site/index.html); it reads
     cp site/index.html /tmp/snapshot/
     python3 -m http.server --bind 127.0.0.1 --directory /tmp/snapshot
 
+## Stock cards
+
+`cards/` holds the stock convention cards (`21GF-DEFAULT`, `SAYC`,
+`Standard-Modern-Precision-KK`, ...): `bbsa/` as BBA reads them, `json/` as the
+engine plays them, `stock-cards.test`, and a README that says where each comes
+from. They are published in `pack.json` as `stock_cards`, so a host that loads
+the snapshot gets a card fix with the rules, under the one rules number (a card
+change moves it). An engine reads a stock card from the pack it is given first
+and its built-in copy second.
+
 ## Changing it
 
 Open a pull request. The [Publish workflow](.github/workflows/publish.yml)
@@ -47,7 +57,8 @@ and line. To run the same locally:
 
     python3 scripts/check.py
     rbb bid check . --rules .
-    git ls-files '*.test' | xargs rbb bid test --rules . --cards PATH/TO/rusty-bidding-bot/cards/bbsa
+    python3 scripts/check_cards.py --rbb $(command -v rbb)
+    git ls-files '*.test' | xargs rbb bid test --rules . --cards cards/bbsa
     python3 scripts/build_snapshot.py --out /tmp/snapshot
 
 ## Licence
