@@ -333,3 +333,13 @@ book-example drop (92 to 90 of 192, 565 to 562 calls) is accepted until the stra
 - Slam stop: Rick's bug report 2026-12-17 (the board above, from the public Practice-Bidding-Scenarios
   corpus); Ch. 13 p. 193 and Ch. 14 pp. 226-227 (the Death Response), Ch. 17 p. 379 (the teller passes the asker's placing calls); the ceiling at six of
   the trump and the keycard checks are ours. Cases: our own hands, and the report's board.
+
+## Answer alert texts (Rick, ticket 2026-12-18/02)
+
+An answer's alert says what it shows, not "answer to the relay ask, step n" (the ask before it
+already says what was asked). `kk-relay-answers.bid` is generated with one rule set per ask kind
+(`partner.relay.denial` tells them apart): the control ask reads "0-2 controls", "3 controls", ...
+and a denial answer reads "denial answer, yes to the first n holdings asked, no to the next".
+Open: the control texts assume a public floor of 0 (no auction of this pack reaches a control ask
+with a floor of 3 or more); the denial texts cannot name the suit or honour asked, which depend
+on the teller's lengths and the earlier asks. Both need engine terms (the floor, the item asked).
