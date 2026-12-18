@@ -3,8 +3,10 @@
 # dealt for the purpose (seeded); the expected calls come from the generator's own walk,
 # written from the design note (docs/kk-relay-design.md 10.2) and not from the engine's.
 # The queen shortcut (4NT over a four-level control answer) is off here: these cases ask the
-# denial steps in order; the shortcut's own cases are in kk-relay-asker.test.
-card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16 bidding_conventions/kk_relay:queen_shortcut=false
+# denial steps in order; the shortcut's own cases are in kk-relay-asker.test. The slam stop
+# is off too: the asker's hand is fixed and not dealt with the teller's, so his view of the
+# keycards is not a real one; its own cases are in kk-relay-asker.test.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16 bidding_conventions/kk_relay:queen_shortcut=false bidding_conventions/kk_relay:slam_stop=false
 dealer  N
 vul     None
 

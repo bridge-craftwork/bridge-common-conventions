@@ -770,8 +770,10 @@ def answers_test_text(g):
             "# dealt for the purpose (seeded); the expected calls come from the generator's own walk,\n"
             "# written from the design note (docs/kk-relay-design.md 10.2) and not from the engine's.\n")
     head += ("# The queen shortcut (4NT over a four-level control answer) is off here: these cases ask the\n"
-             "# denial steps in order; the shortcut's own cases are in kk-relay-asker.test.\n")
-    return (head + TEST_CARD + " bidding_conventions/kk_relay:queen_shortcut=false"
+             "# denial steps in order; the shortcut's own cases are in kk-relay-asker.test. The slam stop\n"
+             "# is off too: the asker's hand is fixed and not dealt with the teller's, so his view of the\n"
+             "# keycards is not a real one; its own cases are in kk-relay-asker.test.\n")
+    return (head + TEST_CARD + " bidding_conventions/kk_relay:queen_shortcut=false bidding_conventions/kk_relay:slam_stop=false"
             + "\ndealer  N\nvul     None\n\n# seat hand | auction | expect | why\n"
             + "\n".join(answer_tests(g)) + "\n")
 

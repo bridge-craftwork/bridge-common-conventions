@@ -36,6 +36,13 @@ desc = "Before a relay the asker checks that the worst answer still lets him sto
 default = false
 level = 10
 
+[treatments.slam_stop]
+kind = "bool"
+label = "Slam stop"
+desc = "After the control count the asker stops relaying where an ace is missing or the next answer could pass six of the trump suit without the keys for a grand, and places the contract"
+default = true
+level = 10
+
 [treatments.weak_relay]
 kind = "bool"
 label = "Weak relay"
