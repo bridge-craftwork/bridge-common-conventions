@@ -289,6 +289,11 @@ with a hand; shipped 90 of 192, 562 calls (by chapter 13: 24, 14: 37, 15: 29). T
 the book's relayer goes on (the strain choice that would use the extra asks is not built), so a
 few book calls move.
 
+**Rick's rulings, 2026-12-17** (on the measured version, after the decisions above): all three
+accepted. The 6NT proxy stays off (`nt_over_suit = false`); `grand_floor = 20` (fewer grands
+bid and made on the grand set is the accepted cost; 0 restores them as a tuning change); and the
+book-example drop (92 to 90 of 192, 565 to 562 calls) is accepted until the strain choice is built.
+
 - **`bid test`**, the whole pack: 6,493 cases, all pass; the generated teller cases rerun with the
   stop on: 212 of 212.
 - **Tripwire**, `compare --limit 50` over every scenario (17,205 boards), main against the
@@ -307,7 +312,8 @@ few book calls move.
 3. A hand with a singleton king: keep `controls` as is until E2, or exclude the king
    now with an explicit definition?
 4. (Slam stop) Settled by Rick's rulings of 2026-12-17 above (the continue framing, the major
-   with equal fits, the tuning value) and by the measurement (6NT question, grand floor).
+   with equal fits, the tuning value) and by the measurement (6NT question, grand floor), which
+   Rick accepted the same day.
 5. (Slam stop) A real 6NT-versus-six-of-the-suit trick comparison would replace the proxy; it
    needs an engine primitive (a separate design).
 
