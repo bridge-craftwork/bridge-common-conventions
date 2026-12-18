@@ -57,12 +57,14 @@ when me.opened, !they.bid, control_ask, partner.relay.ready, !partner.relay.coun
 # aces missing 3NT or 5NT where it is not the relay (4NT is left to the queen shortcut).
 define kk_trump(x) = we.fit(x).min >= 8, we.fit(x).min >= we.fit(S).min, we.fit(x).min >= we.fit(H).min, we.fit(x).min >= we.fit(D).min, we.fit(x).min >= we.fit(C).min
 define kk_has_trump = kk_trump(S) | kk_trump(H) | kk_trump(D) | kk_trump(C)
-define kk_grand_keys(x) = we.keycards(x).min = 5, has(Q,x) | partner.has(Q,x)
+# The queen counts when it is known: `partner.has(Q,x)` is unknown until the scan reaches it,
+# and an unknown must not read as "no grand" nor as "grand" (`!(maybe !...)` is "surely").
+define kk_grand_keys(x) = we.keycards(x).min = 5, has(Q,x) | !(maybe !partner.has(Q,x))
 define kk_any_grand = (kk_trump(S), kk_grand_keys(S)) | (kk_trump(H), kk_grand_keys(H)) | (kk_trump(D), kk_grand_keys(D)) | (kk_trump(C), kk_grand_keys(C))
 define kk_room_six = (kk_trump(S), relay.room(6S)) | (kk_trump(H), relay.room(6H)) | (kk_trump(D), relay.room(6D)) | (kk_trump(C), relay.room(6C))
 define kk_ace_missing = we.keycards(N).max <= 3
 define kk_nt_keys = we.keycards(N).min = 4, controls + partner.controls.min >= 12
-define kk_relay_on = !slam_stop | (kk_has_trump, kk_room_six | (!kk_ace_missing, kk_any_grand)) | (!kk_has_trump, we.keycards(N).min >= 3, relay.room(6N) | kk_nt_keys)
+define kk_relay_on = !slam_stop | (kk_has_trump, kk_room_six | (!kk_ace_missing, kk_any_grand)) | (!kk_has_trump, we.keycards(N).max >= 3, relay.room(6N) | kk_nt_keys)
 define kk_place_nt = (!relay.room(6N), kk_ace_missing | !kk_nt_keys) | (kk_ace_missing, !(maybe partner.relay.more))
 define kk_place_six = (!kk_room_six, kk_ace_missing | !kk_any_grand) | (kk_ace_missing, !(maybe partner.relay.more))
 
@@ -139,8 +141,48 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
       sets ask=signoff
       priority 9
 
+  6S  "KK Relay: small slam in spades, the relay stops and slam is the better bet"
+      when kk_trump(S), we.keycards(S).min <= 3, we.keycards(S).max >= 4, kk_place_six, we.slam(S) >= 50, partner.S >= 6 | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6) | (partner.last <= 5N, partner.C < 6)
+      sets ask=signoff
+      priority 8
+  6H  "KK Relay: small slam in hearts, the relay stops and slam is the better bet"
+      when kk_trump(H), we.keycards(H).min <= 3, we.keycards(H).max >= 4, kk_place_six, we.slam(H) >= 50, partner.H >= 6 | (partner.last <= 6C, partner.D < 6) | (partner.last <= 5N, partner.C < 6) | partner.last <= 5S
+      sets ask=signoff
+      priority 8
+  6D  "KK Relay: small slam in diamonds, the relay stops and slam is the better bet"
+      when kk_trump(D), we.keycards(D).min <= 3, we.keycards(D).max >= 4, kk_place_six, we.slam(D) >= 50, partner.D >= 6 | (partner.last <= 5N, partner.C < 6) | partner.last <= 5S
+      sets ask=signoff
+      priority 8
+  6C  "KK Relay: small slam in clubs, the relay stops and slam is the better bet"
+      when kk_trump(C), we.keycards(C).min <= 3, we.keycards(C).max >= 4, kk_place_six, we.slam(C) >= 50, partner.C >= 6 | partner.last <= 5S
+      sets ask=signoff
+      priority 8
+  4S  "KK Relay: the relay stops, slam is not the better bet: 4S"
+      when kk_trump(S), we.keycards(S).min <= 3, we.keycards(S).max >= 4, kk_place_six, we.slam(S) < 50, partner.S >= 6 | (partner.last <= 4D, partner.H < 6) | partner.last <= 4C
+      sets ask=signoff
+      priority 8
+  4H  "KK Relay: the relay stops, slam is not the better bet: 4H"
+      when kk_trump(H), we.keycards(H).min <= 3, we.keycards(H).max >= 4, kk_place_six, we.slam(H) < 50, partner.H >= 6 | partner.last <= 4C
+      sets ask=signoff
+      priority 8
+  5S  "KK Relay: the relay stops, slam is not the better bet: 5S"
+      when kk_trump(S), we.keycards(S).min <= 3, we.keycards(S).max >= 4, kk_place_six, we.slam(S) < 50, partner.S >= 6 | (partner.last <= 5D, partner.H < 6) | (partner.last <= 5C, partner.D < 6) | (partner.last <= 4N, partner.C < 6)
+      sets ask=signoff
+      priority 7
+  5H  "KK Relay: the relay stops, slam is not the better bet: 5H"
+      when kk_trump(H), we.keycards(H).min <= 3, we.keycards(H).max >= 4, kk_place_six, we.slam(H) < 50, partner.H >= 6 | (partner.last <= 5C, partner.D < 6) | (partner.last <= 4N, partner.C < 6) | partner.last <= 4S
+      sets ask=signoff
+      priority 7
+  5D  "KK Relay: the relay stops, slam is not the better bet: 5D"
+      when kk_trump(D), we.keycards(D).min <= 3, we.keycards(D).max >= 4, kk_place_six, we.slam(D) < 50, partner.D >= 6 | (partner.last <= 4N, partner.C < 6) | partner.last <= 4S
+      sets ask=signoff
+      priority 7
+  5C  "KK Relay: the relay stops, slam is not the better bet: 5C"
+      when kk_trump(C), we.keycards(C).min <= 3, we.keycards(C).max >= 4, kk_place_six, we.slam(C) < 50, partner.C >= 6 | partner.last <= 4S
+      sets ask=signoff
+      priority 7
   6N  "KK Relay: small slam in notrump, no fit and the relay stops"
-      when !kk_has_trump, we.keycards(N).min >= 3, kk_place_nt, (partner.last <= 6H, partner.S < 6) | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6)
+      when !kk_has_trump, we.keycards(N).min >= 3 | (we.keycards(N).max >= 3, hcp + partner.hcp.min >= 33), kk_place_nt, (partner.last <= 6H, partner.S < 6) | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6)
       sets ask=signoff
       priority 9
   P   "KK Relay: no fit, the answer is 6NT, play it"
@@ -154,6 +196,36 @@ when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted
       when !kk_has_trump, we.keycards(N).max <= 2, (partner.last <= 5H, partner.S < 6) | (partner.last <= 5D, partner.H < 6) | (partner.last <= 5C, partner.D < 6)
       sets ask=signoff
       priority 8
+
+# The last resort: the stop has ended the relay (some item is still open, the next ask
+# is not allowed) and no placing call above applies; the asker still places the contract,
+# never leaves an artificial answer to a rule of another module.
+when me.opened, !they.bid, slam_stop, partner.relay.ready, partner.relay.counted, answered relay | (!asked relay, !answered relay), maybe partner.relay.more
+  6S  "KK Relay: the relay stops, small slam in spades"
+      when kk_trump(S), partner.S >= 6 | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6) | (partner.last <= 5N, partner.C < 6)
+      when maybe !kk_relay_on
+      sets ask=signoff
+      priority 1
+  6H  "KK Relay: the relay stops, small slam in hearts"
+      when kk_trump(H), partner.H >= 6 | (partner.last <= 6C, partner.D < 6) | (partner.last <= 5N, partner.C < 6) | partner.last <= 5S
+      when maybe !kk_relay_on
+      sets ask=signoff
+      priority 1
+  6D  "KK Relay: the relay stops, small slam in diamonds"
+      when kk_trump(D), partner.D >= 6 | (partner.last <= 5N, partner.C < 6) | partner.last <= 5S
+      when maybe !kk_relay_on
+      sets ask=signoff
+      priority 1
+  6C  "KK Relay: the relay stops, small slam in clubs"
+      when kk_trump(C), partner.C >= 6 | partner.last <= 5S
+      when maybe !kk_relay_on
+      sets ask=signoff
+      priority 1
+  6N  "KK Relay: the relay stops, small slam in notrump"
+      when (partner.last <= 6H, partner.S < 6) | (partner.last <= 6D, partner.H < 6) | (partner.last <= 6C, partner.D < 6)
+      when maybe !kk_relay_on
+      sets ask=signoff
+      priority 0
 
 # Past six of the trump (the relay went on with every keycard and the trump queen ours, or
 # an answer jumped past it) the side is in a grand: the asker places it at once rather than

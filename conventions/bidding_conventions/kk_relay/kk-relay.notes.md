@@ -218,20 +218,51 @@ p. 193 and Ch. 14 pp. 226-227, here applied at the six level):
 - Otherwise the asker places six of the trump (one keycard missing), passes an answer that is
   itself six of the trump, signs off in game with two keycards missing, and once past six with
   the keys bids the grand at once (or 7NT over an answer above it; 6NT when past six without the
-  keys). Every placing call is a sign-off (`sets ask=signoff`), which ends the relay.
+  keys). With the keycards still open (the control count leaves aces and kings mixed) he bids
+  six when `we.slam(x)` is 50 or more, else game. Every placing call is a sign-off
+  (`sets ask=signoff`), which ends the relay. A last-resort six (or 6NT) at priority 1 makes sure
+  that once the stop ends the relay the asker places the contract himself.
+- "Known" means known: the trump queen counts for the grand only when the scan has shown it
+  (`!(maybe !partner.has(Q,x))`); an unknown queen left both the ask and the placements
+  undecided in a first draft, and the asker passed an artificial answer by `base.bid`.
 - A placing call that is itself the next relay step would be read as the relay, so each carries
   a guard: it is a game or slam in the teller's six-card suit (stepped over), or some call the
   relay does not step over lies between partner's last bid and it. With the stop on, every
   generated teller case still passes (212 of 212), so the guard keeps the readings.
-- With no fit of eight the stop does not apply (strain choice is the placement work of the
-  design's section 6), and the end of the walk with no ace missing still falls to the generic
-  placement, as before.
+- With no fit of eight the strain is notrump for the stop (the strain choice proper is the
+  placement work of the design's section 6): the relay goes on while 6NT has room or with every
+  ace and king ours; otherwise 6NT (with three aces, or 33 HCP between us when the aces are still
+  open), and with two aces missing 3NT or 5NT where that is not the relay (4NT stays the queen
+  shortcut's). The end of the walk with nothing missing still falls to the generic placement, as
+  before.
 - `slam_stop=false` restores the old relay. The generated answer cases run with it off: their
   asker's hand is fixed and not dealt with the teller's, so his keycard view is not a real one.
 
-Measurements: see the PR (bridge-common-conventions, branch kk-asker-stop) and below.
+Checks (2026-12-17; rbb v0.28.0 release build, base = pack main f21b77c6, same binary):
 
-MEASUREMENTS_PLACEHOLDER
+- **Paired run, slam zone**: 4,000 deals from `rbb select --from pavlicek:1M@3 --rotate`, North
+  16+ HCP, South 9+, 28+ together (stored DD tables), N/S on Standard-Modern-Precision-KK, E/W
+  Standard-Modern-Precision, `bid-pbn --par`; 1,717 boards reach a KK rule. Auctions differ on
+  1,679, contracts on 1,614. At double dummy, IMPs to N/S on the changed boards: **+13,143
+  (+3.29 a board), halves even/odd +6,548 / +6,595**. Grands bid and failed 1,213 to 112; grands
+  made 258 to 233; small slams made 513 to 1,172, failed 394 to 711; below slam made 1,468 to
+  1,573, failed 154 to 199.
+- **Paired run, grand set** (`.rbb-cache/kk-relay/grand-set/grand-set.pbn`, the 8,987 silent
+  boards where N/S make thirteen tricks, design 7.4): **+36,697 IMPs (+4.08 a board), halves
+  +19,264 / +17,433**. Grands made 4,268 to 3,653, failed 3,701 to 260; small slams made 647 to
+  4,837. The cost is the grands the stop now leaves at six (2,157 boards, grand made to small slam
+  made): the walk that would have shown the last queen or king is cut off at six.
+- Both runs score DD results (not p-weighted contract errors: at the slam levels the doubling
+  model hardly moves a failing grand); the side scored is the one that bid the change.
+- **Book examples** (`kk_examples.py --only ch13,ch14,ch15`): identical before and after: 92 of 192
+  examples, 565 of the 678 calls with a hand; by chapter 13: 24, 14: 39, 15: 29.
+- **`bid test`**, the whole pack: 6,493 cases, all pass (the module: 1,136, 14 of them new); the
+  generated teller cases rerun with `slam_stop` on: 212 of 212.
+- **Tripwire**, `compare --limit 50` over every scenario (17,205 boards), `--rules-at` main against
+  the branch: no auction and no contract changes; only the rule line numbers of minor-transfers
+  moved (the comment above its relay).
+- `bid check`, `check.py`, `desc_lint.py`, `gen_kk_relay.py --check` clean; the conv-priority
+  sweep `--check` against the baseline passes.
 
 ## Open questions for Rick
 
