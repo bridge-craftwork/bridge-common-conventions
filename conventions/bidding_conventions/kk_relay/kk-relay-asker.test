@@ -13,58 +13,74 @@ S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P | 4C | four co
 # a double of the ask changes nothing: the same step
 S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H X | 4C | a double takes no step
 # four controls answered at the four level by an unbalanced teller: 4NT skips to the queens (Ch. 15)
-N AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P | 4N | the queen shortcut
+scoring IMP
+N KJ84.A98.AJ.AKJ7 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P | 4N | the queen shortcut
+scoring MP
 # the queens: no spade queen is the first no, step 1 (5C above 4NT)
 S A752.KQ72.K873.5 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P 4N P | 5C | no spade queen
 
-# The slam stop (`slam_stop`, on). Hands are our own, except the first block's, which is
-# the board of Rick's report (Practice-Bidding-Scenarios Strong_Club_&_8+_Resp, board 1,
-# 2026-12-17): the relay ran on with an ace missing, through six of the trump, to 7D one off.
+# The placement (`slam_stop`, on): the relay goes on while the next question is worth more than the
+# best contract now, and never past a likelier contract (Rick, 2026-12-18; kk-relay.notes.md). The
+# first block is the board of Rick's report (Practice-Bidding-Scenarios Strong_Club_&_8+_Resp,
+# board 1, 2026-12-17): the relay ran on with an ace missing, through six of the trump, to 7D one
+# off. The other hands are dealt.
 card    Standard-Modern-Precision-KK
 dealer  S
 vul     None
+scoring IMP
 
 # seat hand | auction | expect | why
-# 4H, three controls: with South's kings the only king North can hold is the diamond king,
-# so he has exactly one ace and one is missing. Seven is out, six is on: go that far (Rick
-# 2026-12-17: relay on only while it can change the contract).
+# 4H, three controls: one ace is missing, so seven is out, and no question is worth more than six.
 S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 6D | an ace missing: seven is out, six at once
-# The answer is itself game in our trump and slam is not the better bet: pass it (Rick's bug
-# report, 2026-12-18, Practice-Bidding-Scenarios SCS_1C_any_8plus_Resp board 7: 5H, one off).
+N T2.AT8.KQJT763.K | 1C P 2C P 2D P 3S P 4C P 4H P 6D P | P | the teller passes the contract
+# Wherever the relay stands, six is the limit with an ace missing.
+S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5D P | 6N | an ace missing: six, not seven
+S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 5N P | 6D | an ace missing: six, not seven
+S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 6H P | 6N | an ace missing, 6D gone: 6NT, not seven
+# With every ace and the trump queen known the grand is bid as soon as no question is worth more.
+S A5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 5N P | 7D | every keycard and the queen: the grand
+# The answer is game in our trump and the likeliest contract: pass it (Rick's report, 2026-12-18,
+# Practice-Bidding-Scenarios SCS_1C_any_8plus_Resp board 7: 5H, one off).
 S QT4.AQJ964.Q.AJ3 | 1C P 2D P 2H P 2N P 3C P 3S P 4C P 4H P | P | three controls, the answer is 4H, our game
-# 5H: the next relay (5S) could be answered past 6D. An ace is missing: place 6D, never 7.
-S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P | 6D | an ace missing, no room: six of the trump
-N T2.AT8.KQJT763.K | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 6D P | P | the teller passes the sign-off
-# The same diamonds without the queen anywhere in our hands, every ace ours: the ceiling stops at six.
-S A5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5D P 5H P 5S P | 6D | every keycard but no trump queen: no relay past six
-# With the queen too (North KQJT763) the relay may pass six, and once past it the asker bids the grand.
-S A5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 5N P | 6C | every keycard and the queen: relay on past six
-S A5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P 5S P 5N P 6C P 6H P | 7D | past six with the keys: the grand at once
 
-# The generic stop: the teller shows 6=3=3=1 (1H spades, 3H the low-shortness 6331) and three
-# controls; the asker holds both black kings, both red kings but the diamond, two aces: the
-# teller has one ace with the diamond king, so one ace is missing.
 dealer  N
-N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P | 6S | an ace missing: six of the trump at once
-N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P 4D P 4S P 4N P 5D P 5H P 5S P 5N P 6H P | 6S | an ace missing, no room: six of the trump
-S AQJ852.J95.K74.5 | 1C P 1H P 1S P 3H P 3S P 4C P 4D P 4S P 4N P 5D P 5H P 5S P 5N P 6H P 6S P | P | the teller passes the sign-off
-# Hearts, the teller 3=6=3=1 (1S hearts): when the answer is itself six of the trump the asker passes it.
-N K63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P 4D P 4S P 4N P 5C P 5D P 5S P 5N P 6H P | P | the answer is six of our trump: play it
-# Every ace ours (the teller's three controls are the heart ace and a king): relay on.
-N A63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P | 4D | no ace missing: the denial ask
-# Two aces missing (the teller's 0-2 controls hold at most one): game at once.
-N KQ3.KQ4.KQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 3N P | 4H | two keycards missing: sign off in game
+# A likely 3NT is not given up for an unlikely slam: the answer is 3NT, pass it.
+N K5.AQJ6.KQJ4.A82 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 3N P | P | the answer is 3NT, the likeliest contract
+# Two controls at most: two keycards are missing, game in the fit at once.
+N KQ3.KQ4.KQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 3N P | 4H | two keycards missing: game
+S 8762.AJ9862.A94. | 1C P 1S P 1N P 3H P 3S P 3N P 4H P | P | the teller passes the contract
+# An ace missing and the teller 6=3=3=1 or 3=6=3=1: six, never seven.
+N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P | 6N | an ace missing: six at once
+N K63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P 4D P 4S P 4N P 5C P 5D P 5S P 5N P 6H P | 6N | an ace missing: six, not seven
+# The ace instead of the king: three controls must be the heart ace and a king, every keycard is ours.
+N A63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P | 7H | every keycard and the queen known: the grand
+# No grand, and no slam, on a fit of seven while anything else is left: 4-3 spades, every ace ours.
+dealer  S
+S KQT.J.AKT.AKQT72 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P | 6N | seven spades between us: 6NT, not 7S
+
+# Partner reads a relay ask as the question at every level, also where it names a strain in which
+# we have a fit, or notrump: he answers it and never passes it. The dealer is the asker.
+N .Q532.A975.AKJ82 | 1C P 1N P 2C P 2H P 2S P 2N P 3C P 3H P 3S P 4H P 4N P | 5C | 4NT is the queen shortcut, not a contract
+N K954.3.J854.AK52 | 1C P 1N P 2C P 2H P 2S P 3D P 3H P 4C P 4D P | 4S | 4D is the ask
+N T865.AQ874.AKT.A | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3D P 3H P 4S P 4N P 5D P 5H P | 5N | 5H, our fit, is the ask
+N KQT2.KJ982.8732. | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3S P 4C P 4D P 4H P | 5D | 4H, our game, is the ask
+N A952.AT52.T643.Q | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3C P 3D P 3N P 4C P 4H P 4S P | 5D | 4S, our game, is the ask
+N QT97.AKJ97..AT84 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 2N P 3C P 3S P 4C P 4N P 5C P | 5D | 5C, our fit, is the ask
+N A987.5.JT84.AK98 | 1C P 1N P 2C P 2H P 2S P 3D P 3H P 4D P 4N P 5C P 5D P | 5H | 5D, our fit, is the ask
+N AJ542.AQT96.842. | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3S P 4C P 4S P 4N P 5H P 5S P | 6C | 5S, our fit, is the ask
+N 7.KQ863.KQJ752.9 | 1C P 1S P 1N P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4D P 4H P 5S P 5N P | 6C | 5NT is the ask
+N 53.AQT5.QJ.QT963 | 1C P 1S P 1N P 2C P 2D P 2H P 2S P 3C P 3D P 3H P 3S P 4C P 4D P 5C P 5D P 5S P 5N P 6C P 6D P | 6H | 6D, our fit, is the ask
+N Q9876.AT654.A.Q6 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3C P 3D P 3H P 3S P 4D P 4N P 5D P 5H P 5N P 6C P 6D P 6H P | 6S | 6H, our fit, is the ask
+N J8.AK93.K976.953 | 1C P 2D P 2H P 2S P 2N P 3S P 4C P 4S P 4N P 5C P 5D P 5S P 5N P 6C P 6D P 6H P 6S P | 6N | 6S, our fit, is the ask
+N KJT9653.K75.KT.J | 1C P 1H P 1S P 3N P 4C P 4H P 4N P 5H P 5N P 6C P 6D P 6H P 6N P | 7C | 6NT is the ask
+dealer  N
+S AQ653..AT2.KT842 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3C P 3D P 3S P 4C P 4N P 5C P 5N P 6C P | 6D | 6C, our fit, is the ask
 
 # Off: the relay runs on as before.
 card    Standard-Modern-Precision-KK bidding_conventions/kk_relay:slam_stop=false
 dealer  S
 S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P | 5S | slam stop off: the denial ask
-
-# With `tuning.slam.kk_relay.nt_over_suit` (off by default: measured, it did not gain) the
-# asker relays on with one ace missing while 6NT might still beat six of the suit.
-card    Standard-Modern-Precision-KK tuning.slam.kk_relay.nt_over_suit=true
-dealer  S
-S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 4S | one ace missing, 6NT still possible: relay on
+scoring MP
 
 # 7-4-1-1 (p. 191): the teller's 4C answer to the control ask names the shape and gives no control
 # count, so the asker asks the controls with the next step, 4D (it was 4NT, a keycard ask in hearts)
