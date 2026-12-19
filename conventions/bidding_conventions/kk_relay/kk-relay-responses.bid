@@ -5,6 +5,9 @@
 # replace precision_1c's responses wholesale, a passed hand's included
 # (Rick, 2026-12-16): those rules carry `!kk`.
 #
+# Over their double and over their 1D overcall of the 1C (p. 610) the responses 1H and up
+# stand (see below); 1D, pass, double and redouble there stay SMP's.
+#
 # Our wording of the structure:
 #   1D   0-8 HCP, any shape (the negative; opener's continuations stay precision_1c's)
 #   9+ HCP, by the first suit shown (majors first, spades before hearts, whatever the
@@ -39,6 +42,13 @@ after 1C:strong_club (P)
       artificial
       sets  forcing=none
       priority 0
+
+# The positives are also bid over their double of the 1C and over their 1D overcall (p. 610,
+# Rick's plan of 2026-12-18): the same calls, 1H and up, with the same meanings; the negative
+# 1D, pass, the double and the redouble there are SMP's (precision-1c-interference.bid, which
+# gives its positives and jump shifts up while this convention is on). The shape tree follows
+# in the generated files, whose contexts take any call of theirs that is not a bid.
+after 1C:strong_club (P) | 1C:strong_club (X) | 1C:strong_club (1D)
   1H  "KK Relay: four or more spades, or three suits with a short minor, 9 or more HCP"  alert
       shows hcp>=9, kk_three_minor | (S>=4, !kk_bal, !kk_three_major)
       artificial

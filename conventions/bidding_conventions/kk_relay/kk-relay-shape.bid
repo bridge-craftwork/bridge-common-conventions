@@ -14,7 +14,7 @@ module kk-relay-shape "KK Relay: shape phase"
   skill  bidding_conventions/kk_relay
   needs  precision-1c-opening
 
-after 1C:strong_club (P)
+after 1C:strong_club (*) when kk_quiet
   2S  "KK Relay: 4-4-3-2 with two four-card suits of one colour, or 4-3-3-3 with a four-card major"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3) | (S=4,H=3,D=2,C=4) | (S=4,H=2,D=3,C=4) | (S=2,H=4,D=4,C=3) | (S=3,H=4,D=4,C=2)
       artificial
@@ -40,47 +40,47 @@ after 1C:strong_club (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P)
+after 1C:strong_club (*) 1H (*) when kk_quiet
   1S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P)
+after 1C:strong_club (*) 1S (*) when kk_quiet
   1N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P)
+after 1C:strong_club (*) 1N (*) when kk_quiet
   2C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P)
+after 1C:strong_club (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P)
+after 1C:strong_club (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P)
+after 1C:strong_club (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2N (P)
+after 1C:strong_club (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 3C (P)
+after 1C:strong_club (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) when kk_quiet
   1N  "KK Relay: spades with hearts, or three suits with a short minor"  alert
       shows (S=4,H=4,D=1,C=4,!has(A,D),!has(K,D),!has(Q,D)) | (S=4,H=4,D=0,C=5) | (S=4,H=5,D=0,C=4) | (S=5,H=4,D=0,C=4) | (S=4,H=4,D=1,C=4,(has(A,D) | has(K,D) | has(Q,D))) | (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))) | (S=4,H=4,D=4,C=1,!has(A,C),!has(K,C),!has(Q,C)) | (S=4,H=4,D=5,C=0) | (S=4,H=5,D=4,C=0) | (S=5,H=4,D=4,C=0) | (S=4,H=5,D=1,C=3) | (S=4,H=6,D=1,C=2) | (S=4,H=6,D=0,C=3) | (S=4,H=7,D=0,C=2) | (S=4,H=5,D=2,C=2) | (S=4,H=7,D=1,C=1) | (S=4,H=5,D=3,C=1) | (S=4,H=6,D=2,C=1) | (S=4,H=6,D=3,C=0) | (S=4,H=7,D=2,C=0) | (S=5,H=5,D=1,C=2) | (S=5,H=5,D=0,C=3) | (S=5,H=6,D=0,C=2) | (S=6,H=5,D=0,C=2) | (S=5,H=6,D=1,C=1) | (S=6,H=5,D=1,C=1) | (S=5,H=5,D=2,C=1) | (S=5,H=5,D=3,C=0) | (S=5,H=6,D=2,C=0) | (S=6,H=5,D=2,C=0) | (S=5,H=4,D=1,C=3) | (S=6,H=4,D=1,C=2) | (S=6,H=4,D=0,C=3) | (S=7,H=4,D=0,C=2) | (S=5,H=4,D=2,C=2) | (S=7,H=4,D=1,C=1) | (S=5,H=4,D=3,C=1) | (S=6,H=4,D=2,C=1) | (S=6,H=4,D=3,C=0) | (S=7,H=4,D=2,C=0)
       artificial
@@ -122,7 +122,7 @@ after 1C:strong_club (P) 1H (P) 1S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) when kk_quiet
   2C  "KK Relay: hearts with clubs"  alert
       shows (S=1,H=4,D=3,C=5) | (S=1,H=4,D=2,C=6) | (S=0,H=4,D=3,C=6) | (S=0,H=4,D=2,C=7) | (S=2,H=4,D=2,C=5) | (S=1,H=4,D=1,C=7) | (S=3,H=4,D=1,C=5) | (S=2,H=4,D=1,C=6) | (S=3,H=4,D=0,C=6) | (S=2,H=4,D=0,C=7) | (S=1,H=5,D=2,C=5) | (S=0,H=5,D=3,C=5) | (S=0,H=5,D=2,C=6) | (S=0,H=6,D=2,C=5) | (S=1,H=5,D=1,C=6) | (S=1,H=6,D=1,C=5) | (S=2,H=5,D=1,C=5) | (S=3,H=5,D=0,C=5) | (S=2,H=5,D=0,C=6) | (S=2,H=6,D=0,C=5) | (S=1,H=5,D=3,C=4) | (S=1,H=6,D=2,C=4) | (S=0,H=6,D=3,C=4) | (S=0,H=7,D=2,C=4) | (S=2,H=5,D=2,C=4) | (S=1,H=7,D=1,C=4) | (S=3,H=5,D=1,C=4) | (S=2,H=6,D=1,C=4) | (S=3,H=6,D=0,C=4) | (S=2,H=7,D=0,C=4)
       artificial
@@ -160,7 +160,7 @@ after 1C:strong_club (P) 1S (P) 1N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) when kk_quiet
   2D  "KK Relay: clubs with diamonds"  alert
       shows (S=1,H=2,D=5,C=5) | (S=0,H=3,D=5,C=5) | (S=0,H=2,D=5,C=6) | (S=0,H=2,D=6,C=5) | (S=1,H=1,D=5,C=6) | (S=1,H=1,D=6,C=5) | (S=2,H=1,D=5,C=5) | (S=3,H=0,D=5,C=5) | (S=2,H=0,D=5,C=6) | (S=2,H=0,D=6,C=5) | (S=1,H=3,D=4,C=5) | (S=1,H=2,D=4,C=6) | (S=0,H=3,D=4,C=6) | (S=0,H=2,D=4,C=7) | (S=2,H=2,D=4,C=5) | (S=1,H=1,D=4,C=7) | (S=3,H=1,D=4,C=5) | (S=2,H=1,D=4,C=6) | (S=3,H=0,D=4,C=6) | (S=2,H=0,D=4,C=7)
       artificial
@@ -194,7 +194,7 @@ after 1C:strong_club (P) 1N (P) 2C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: five or more diamonds with four clubs"  alert
       shows (S=1,H=3,D=5,C=4) | (S=1,H=2,D=6,C=4) | (S=0,H=3,D=6,C=4) | (S=0,H=2,D=7,C=4) | (S=2,H=2,D=5,C=4) | (S=1,H=1,D=7,C=4) | (S=3,H=1,D=5,C=4) | (S=2,H=1,D=6,C=4) | (S=3,H=0,D=6,C=4) | (S=2,H=0,D=7,C=4)
       artificial
@@ -224,7 +224,7 @@ after 1C:strong_club (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: 4-4-3-2 with two four-card suits of one colour, or 4-3-3-3 with a four-card major"  alert
       shows (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3) | (S=4,H=3,D=2,C=4) | (S=4,H=2,D=3,C=4) | (S=2,H=4,D=4,C=3) | (S=3,H=4,D=4,C=2)
       artificial
@@ -250,7 +250,7 @@ after 1C:strong_club (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: 4-3-3-3 with a four-card major"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3)
       artificial
@@ -268,7 +268,7 @@ after 1C:strong_club (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: four-card suits of one rank, doubleton diamond"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=4,H=4,D=2,C=3
       artificial
@@ -282,143 +282,143 @@ after 1C:strong_club (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-3-3-3 with four clubs"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=3,D=3,C=4
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) when kk_quiet
   2C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2N (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2N (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 3C (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) when kk_quiet
   2D  "KK Relay: three suits with a short minor"  alert
       shows (S=4,H=4,D=1,C=4,!has(A,D),!has(K,D),!has(Q,D)) | (S=4,H=4,D=0,C=5) | (S=4,H=5,D=0,C=4) | (S=5,H=4,D=0,C=4) | (S=4,H=4,D=1,C=4,(has(A,D) | has(K,D) | has(Q,D))) | (S=4,H=4,D=4,C=1,(has(A,C) | has(K,C) | has(Q,C))) | (S=4,H=4,D=4,C=1,!has(A,C),!has(K,C),!has(Q,C)) | (S=4,H=4,D=5,C=0) | (S=4,H=5,D=4,C=0) | (S=5,H=4,D=4,C=0)
       artificial
@@ -452,7 +452,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: the four-card first suit with five or more clubs, a reverser"  alert
       shows (S=4,H=1,D=3,C=5) | (S=4,H=1,D=2,C=6) | (S=4,H=0,D=3,C=6) | (S=4,H=0,D=2,C=7) | (S=4,H=2,D=2,C=5) | (S=4,H=1,D=1,C=7) | (S=4,H=3,D=1,C=5) | (S=4,H=2,D=1,C=6) | (S=4,H=3,D=0,C=6) | (S=4,H=2,D=0,C=7)
       artificial
@@ -482,7 +482,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: long two-suiter"  alert
       shows (S=5,H=1,D=5,C=2) | (S=5,H=0,D=5,C=3) | (S=5,H=0,D=6,C=2) | (S=6,H=0,D=5,C=2) | (S=5,H=1,D=6,C=1) | (S=6,H=1,D=5,C=1) | (S=5,H=2,D=5,C=1) | (S=5,H=3,D=5,C=0) | (S=5,H=2,D=6,C=0) | (S=6,H=2,D=5,C=0)
       artificial
@@ -508,7 +508,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=4,H=1,D=5,C=3) | (S=4,H=1,D=6,C=2) | (S=4,H=0,D=6,C=3) | (S=4,H=0,D=7,C=2)
       artificial
@@ -530,7 +530,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: six with a high doubleton and a second doubleton"  alert
       shows (S=6,H=2,D=2,C=3) | (S=6,H=2,D=3,C=2)
       artificial
@@ -548,7 +548,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: middle shortness, 5332"  alert
       shows S=5,H=3,D=2,C=3
       artificial
@@ -562,13 +562,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: seven with three doubletons"  alert
       shows S=7,H=2,D=2,C=2
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: the four-card first suit with five or more clubs, a reverser"  alert
       shows (S=1,H=4,D=3,C=5) | (S=1,H=4,D=2,C=6) | (S=0,H=4,D=3,C=6) | (S=0,H=4,D=2,C=7) | (S=2,H=4,D=2,C=5) | (S=1,H=4,D=1,C=7) | (S=3,H=4,D=1,C=5) | (S=2,H=4,D=1,C=6) | (S=3,H=4,D=0,C=6) | (S=2,H=4,D=0,C=7)
       artificial
@@ -598,7 +598,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: long two-suiter"  alert
       shows (S=1,H=5,D=5,C=2) | (S=0,H=5,D=5,C=3) | (S=0,H=5,D=6,C=2) | (S=0,H=6,D=5,C=2) | (S=1,H=5,D=6,C=1) | (S=1,H=6,D=5,C=1) | (S=2,H=5,D=5,C=1) | (S=3,H=5,D=5,C=0) | (S=2,H=5,D=6,C=0) | (S=2,H=6,D=5,C=0)
       artificial
@@ -624,7 +624,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=1,H=4,D=5,C=3) | (S=1,H=4,D=6,C=2) | (S=0,H=4,D=6,C=3) | (S=0,H=4,D=7,C=2)
       artificial
@@ -646,7 +646,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: six with a high doubleton and a second doubleton"  alert
       shows (S=2,H=6,D=2,C=3) | (S=2,H=6,D=3,C=2)
       artificial
@@ -664,7 +664,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: middle shortness, 5332"  alert
       shows S=3,H=5,D=2,C=3
       artificial
@@ -678,13 +678,13 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: seven with three doubletons"  alert
       shows S=2,H=7,D=2,C=2
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: long two-suiter"  alert
       shows (S=1,H=2,D=5,C=5) | (S=0,H=3,D=5,C=5) | (S=0,H=2,D=5,C=6) | (S=0,H=2,D=6,C=5) | (S=1,H=1,D=5,C=6) | (S=1,H=1,D=6,C=5) | (S=2,H=1,D=5,C=5) | (S=3,H=0,D=5,C=5) | (S=2,H=0,D=5,C=6) | (S=2,H=0,D=6,C=5)
       artificial
@@ -710,7 +710,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=1,H=4,D=4,C=4,!has(A,S),!has(K,S),!has(Q,S)) | (S=0,H=4,D=4,C=5) | (S=0,H=4,D=5,C=4) | (S=0,H=5,D=4,C=4)
       artificial
@@ -732,7 +732,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: six with a high doubleton and a second doubleton"  alert
       shows (S=2,H=2,D=3,C=6) | (S=2,H=3,D=2,C=6)
       artificial
@@ -750,7 +750,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: middle shortness, 5332"  alert
       shows S=3,H=2,D=3,C=5
       artificial
@@ -764,13 +764,13 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: seven with three doubletons"  alert
       shows S=2,H=2,D=2,C=7
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=1,H=3,D=5,C=4) | (S=1,H=2,D=6,C=4) | (S=0,H=3,D=6,C=4) | (S=0,H=2,D=7,C=4)
       artificial
@@ -792,7 +792,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: six with a high doubleton and a second doubleton"  alert
       shows (S=2,H=2,D=6,C=3) | (S=2,H=3,D=6,C=2)
       artificial
@@ -810,7 +810,7 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: middle shortness, 5332"  alert
       shows S=3,H=2,D=5,C=3
       artificial
@@ -824,13 +824,13 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: seven with three doubletons"  alert
       shows S=2,H=2,D=7,C=2
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: 4-3-3-3 with a four-card major"  alert
       shows (S=3,H=4,D=3,C=3) | (S=4,H=3,D=3,C=3)
       artificial
@@ -848,7 +848,7 @@ after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: four-card suits of one rank, doubleton diamond"  alert
       shows S=4,H=4,D=2,C=3
       artificial
@@ -862,149 +862,149 @@ after 1C:strong_club (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-3-3-3 with four clubs"  alert
       shows S=3,H=3,D=3,C=4
       artificial
       priority 6
 
-after 1C:strong_club (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-3-3-3 with four hearts"  alert
       shows (hcp=12..14 | (hcp>=15, relay.controls<=3)), S=3,H=4,D=3,C=3
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=4,H=4,D=1,C=4,!has(A,D),!has(K,D),!has(Q,D)) | (S=4,H=4,D=0,C=5) | (S=4,H=5,D=0,C=4) | (S=5,H=4,D=0,C=4)
       artificial
@@ -1026,7 +1026,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=4,H=5,D=1,C=3) | (S=4,H=6,D=1,C=2) | (S=4,H=6,D=0,C=3) | (S=4,H=7,D=0,C=2)
       artificial
@@ -1048,7 +1048,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=5,H=5,D=1,C=2) | (S=5,H=5,D=0,C=3) | (S=5,H=6,D=0,C=2) | (S=6,H=5,D=0,C=2)
       artificial
@@ -1066,7 +1066,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=5,H=4,D=1,C=3
       artificial
@@ -1080,7 +1080,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=4,H=1,D=3,C=5) | (S=4,H=1,D=2,C=6) | (S=4,H=0,D=3,C=6) | (S=4,H=0,D=2,C=7)
       artificial
@@ -1102,7 +1102,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=5,H=1,D=2,C=5) | (S=5,H=0,D=3,C=5) | (S=5,H=0,D=2,C=6) | (S=6,H=0,D=2,C=5)
       artificial
@@ -1120,7 +1120,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=5,H=1,D=3,C=4
       artificial
@@ -1134,7 +1134,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=5,H=1,D=5,C=2) | (S=5,H=0,D=5,C=3) | (S=5,H=0,D=6,C=2) | (S=6,H=0,D=5,C=2)
       artificial
@@ -1152,7 +1152,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=5,H=1,D=4,C=3
       artificial
@@ -1166,7 +1166,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=4,H=1,D=5,C=3
       artificial
@@ -1180,13 +1180,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: six with doubletons in the two highest side suits"  alert
       shows S=6,H=2,D=2,C=3
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
       shows (S=1,H=4,D=3,C=5) | (S=1,H=4,D=2,C=6) | (S=0,H=4,D=3,C=6) | (S=0,H=4,D=2,C=7)
       artificial
@@ -1208,7 +1208,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=1,H=5,D=2,C=5) | (S=0,H=5,D=3,C=5) | (S=0,H=5,D=2,C=6) | (S=0,H=6,D=2,C=5)
       artificial
@@ -1226,7 +1226,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=5,D=3,C=4
       artificial
@@ -1240,7 +1240,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=1,H=5,D=5,C=2) | (S=0,H=5,D=5,C=3) | (S=0,H=5,D=6,C=2) | (S=0,H=6,D=5,C=2)
       artificial
@@ -1258,7 +1258,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=5,D=4,C=3
       artificial
@@ -1272,7 +1272,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=4,D=5,C=3
       artificial
@@ -1286,13 +1286,13 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: six with doubletons in the two highest side suits"  alert
       shows S=2,H=6,D=2,C=3
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: high-short"  alert
       shows (S=1,H=2,D=5,C=5) | (S=0,H=3,D=5,C=5) | (S=0,H=2,D=5,C=6) | (S=0,H=2,D=6,C=5)
       artificial
@@ -1310,7 +1310,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=3,D=4,C=5
       artificial
@@ -1324,7 +1324,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 4441"  alert
       shows S=1,H=4,D=4,C=4,!has(A,S),!has(K,S),!has(Q,S)
       artificial
@@ -1338,19 +1338,19 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2H (P) 2S (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-4-4-1, honour singleton in the higher short suit"  alert
       shows S=1,H=4,D=4,C=4,(has(A,S) | has(K,S) | has(Q,S))
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: six with doubletons in the two highest side suits"  alert
       shows S=2,H=2,D=3,C=6
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=3,D=5,C=4
       artificial
@@ -1364,104 +1364,104 @@ after 1C:strong_club (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: six with doubletons in the two highest side suits"  alert
       shows S=2,H=2,D=6,C=3
       artificial
       priority 6
 
-after 1C:strong_club (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-3-3-3 with four hearts"  alert
       shows S=3,H=4,D=3,C=3
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 4441"  alert
       shows S=4,H=4,D=1,C=4,!has(A,D),!has(K,D),!has(Q,D)
       artificial
@@ -1475,13 +1475,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: 4-4-4-1, honour singleton in the higher short suit"  alert
       shows S=4,H=4,D=1,C=4,(has(A,D) | has(K,D) | has(Q,D))
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=4,H=5,D=1,C=3
       artificial
@@ -1495,7 +1495,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=5,H=5,D=1,C=2
       artificial
@@ -1505,13 +1505,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 1N (P) 2C (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=5,H=6,D=1,C=1
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=4,H=1,D=3,C=5
       artificial
@@ -1525,7 +1525,7 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=5,H=1,D=2,C=5
       artificial
@@ -1535,13 +1535,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=5,H=1,D=1,C=6
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=5,H=1,D=5,C=2
       artificial
@@ -1551,13 +1551,13 @@ after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1H (P) 1S (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=5,H=1,D=6,C=1
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 5431"  alert
       shows S=1,H=4,D=3,C=5
       artificial
@@ -1571,7 +1571,7 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=1,H=5,D=2,C=5
       artificial
@@ -1581,13 +1581,13 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2C (P) 2D (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=1,H=5,D=1,C=6
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=1,H=5,D=5,C=2
       artificial
@@ -1597,13 +1597,13 @@ after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1S (P) 1N (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=1,H=5,D=6,C=1
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
   3H  "KK Relay: high shortness, 5521"  alert
       shows S=1,H=2,D=5,C=5
       artificial
@@ -1613,7 +1613,7 @@ after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3C (P) 3D (P)
       artificial
       priority 6
 
-after 1C:strong_club (P) 1N (P) 2C (P) 2D (P) 2H (P) 2S (P) 2N (P) 3D (P) 3H (P)
+after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) 3H (*) when kk_quiet
   3S  "KK Relay: five and six, the higher-ranking suit the five"  alert
       shows S=1,H=1,D=5,C=6
       artificial

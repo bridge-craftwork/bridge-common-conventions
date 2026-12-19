@@ -79,10 +79,8 @@ Until the placement rules exist the asker's calls that are not asks come from th
 fallbacks (`precision_1c`'s natural game-force rules at priority -20, the slam machinery); that
 is not KK and is measured in the evaluation as the off-by-default baseline.
 
-Interference (design 4.4, Rick: a double ignored, a bid ends the relay) is not built:
-every rule here is for an uncontested auction; the relay's contexts do not match once
-an opponent bids, so the generic competitive rules take over, which is the ruling's
-"bidding turns natural" for the bid, and a double is not yet ignored.
+Interference (design 4.4, Rick: a double ignored, a bid ends the relay) is built, see "Interference"
+at the end of these notes.
 
 ## E1: the answers after the shape (rbb PR kk-e1, rule language 10)
 
@@ -317,6 +315,92 @@ Measured on 2,000 boards of four SCS_1C scenarios (Standard-Modern-Precision-KK 
 Still open: a game that is itself the next relay cannot be a sign-off (spades trump after a 4H
 answer: 4S asks, so he signs off in 5S). That is the placement work of the design's section 6.
 
+## Interference: doubles ignored, 1C doubled and 1C (1D) (2026-12-18)
+
+Rick's rulings (design 4.4 and ruling 4): a double by the opponents is ignored at every stage of
+the relay, a bid of theirs ends it. The relay used to survive only a double of the control ask:
+`they.bid` also counts a double, and the generated contexts spelled the opponents' calls as passes,
+so a doubled response, relay or shape answer fell to the natural rules, a doubled last shape answer
+got a natural 4C, and a doubled control answer was passed out (4H doubled, found 2026-12-18).
+
+| Position | Before | Now |
+|---|---|---|
+| shape response, relay or answer doubled | a natural call | the relay goes on |
+| last shape answer doubled | natural | the control ask |
+| control ask doubled | right | right |
+| control answer doubled | passed (4H doubled) | the asker places the contract, as undoubled |
+| denial asks and answers, placing calls | not covered | as undoubled |
+| a sign-off doubled | the asker bid again (first version of this change) | pass, both seats |
+| they bid | natural | natural (a bid ends the relay; unchanged) |
+| 1C doubled, 1C (1D) | SMP's responses | KK's 1H, 1S, 1NT, 2C, 2D; SMP's pass, redouble, double and 1D |
+
+How: every generated context (shape, answers, end of the line) is written with `(*)` for the
+opponents' calls and `when kk_quiet` (kk-relay-asker.bid): no bid of theirs, or only their 1D overcall
+of the 1C. `kk_quiet` replaces `!they.bid` in the asker's rules. `they.level` is the level of their
+last bid, a double does not move it. The rule files carry no other change; no engine change.
+
+Over their double and their 1D overcall of the 1C the responses 1H and up are the same calls with the
+same meanings (the book gives them at p. 610; the rest of the tree is the uncontested one, every call
+being above 1D). Pass, the redouble and the double (over 1D) stay SMP's, and so does SMP's 1D over a
+double (eight HCP and five diamonds: KK's 2C needs nine, the negative 1D is not played over a double).
+`precision-1c-interference.bid` gives up its positives and jump shifts at those two positions while
+`kk_relay` is on (the two `when !kk` groups); over their other overcalls and over notrump it is
+unchanged. Redouble by either side during the relay stays undefined (our reading: not a bid, so also ignored,
+but no case covers it). Our wording; the book's page is 610 for the opening only.
+
+A placed contract that is doubled is not placed again (review of the first version of this change,
+SCS_1C_55_Resp board 66: the asker signed off in 5D, it was doubled, and he bid 6D when the turn came
+round to him in the passout seat). The relay is over once the contract is placed, for both sides: the
+asker's rules read `kk_asking` (`kk_quiet`, and partner's last call is a bid, never the pass of a
+sign-off that has been doubled), and the teller has no relay or answer rule for a sign-off (it sets
+`ask=signoff`), so he passes. Checked on all 67 placing calls found in the asker's own tests (3NT up
+to seven, both branches: no fit and a fit, 6NT, grands): the asker in the passout seat after
+`X P P` passes, and the teller over the double passes with two different hands; the cases are in
+kk-relay-interference.test. A bid of theirs over the relay ends it, as before; the penalty double of
+their 4S (partner's control answer 4H, their 4S) is made by the generic rules and is a test case.
+
+## Shapes the tree does not cover (found 2026-12-18, not fixed here)
+
+SCS_1C_55_Resp board 66: the responder is 5=7=1=0 and the answers read as 6-4-2-1 (low shortness), so the
+asker thought he had six diamonds. Enumeration: all 560 shapes, each with a positive hand at 10, 13 and 17
+HCP (1,660 hands; the opener a fixed strong hand, the opponents passing), bid with `bid-pbn` on
+Standard-Modern-Precision-KK, then the final shape answer read with `explain-auction` and compared with the real
+shape. 288 shapes read right; **272 read wrong, 0.61% of hands by their natural frequency** (about one
+in 160). They are exactly the shapes the table `kk-coding.toml` has no leaf for:
+
+| Family (orderings) | share of hands | read as |
+|---|---|---|
+| a suit of eight or more cards: 8-2-2-1, 8-3-1-1, 8-3-2-0, 8-4-1-0, 9-x-x-x, ... (224 orderings) | 0.43% | the last leaf of the one-suiter node (six, with doubletons in the two lowest side suits, 6-3-2-2) after the reserved 4C, then 7NT as super-positive |
+| 7-5-1-0 (24) | 0.10% | the same one-suiter leaf, or a two-suiter's |
+| 6-6-1-0 (12) | 0.07% | low shortness 5-4-3-1 |
+| 7-6-0-0 (12) | 0.005% | the one-suiter leaf |
+
+The answers fire although the hand does not match the call's `shows`: the engine picks the closest rule when
+none matches, and the teller never passes in a relay. Not a generator slip: the book's table has nothing for
+these shapes and the table is the generator's input. Fixes are a table change (an "other" answer after which
+the teller just says so, or the exact shapes) and need Rick's choice; reported, not changed here. 7-6-0-0 and
+the eight-card suits are about 4 hands in 1,000, and 7-5-1-0 and 6-6-1-0 are ordinary hands (0.17% together).
+
+## 7-4-1-1: the control ask (2026-12-18)
+
+After the teller's reserved 4C (p. 191) the pattern is exact and no control count has been given, but the
+asker had no control ask: the generic keycard ask in hearts (4NT) took it. The generator now writes
+the ask, the next step 4D, after that 4C (`kk-relay-answers.bid`); the generic answers (`relay.answer`) follow:
+AJ54.KQJ7653.2.4 answers 4S, three controls. Cases in kk-relay-asker.test. The 5-4-2-2 hand's
+answers there are unchanged.
+
+## Mulberry off by default
+
+The `mulberry` treatment (4C after the shape as a puppet to 4D, then a keycard ask by length,
+pp. 196-198) is read by no rule: the default was on while it did nothing, so a card claimed a
+convention it did not play. Now off by default; nothing reads it, so no auction changes. The stock cards name
+only `bidding_conventions/kk_relay: play`, so they follow the default and Mulberry shows off.
+
+Measured (Standard-Modern-Precision-KK against 21GF-DEFAULT, rbb v0.30.0, the four SCS_1C files,
+2,000 boards, before = origin/main, after = this branch): see the pull request; auctions without a
+double or their 1D overcall are identical, every difference is explained by a double, a 1D overcall
+or a 7-4-1-1 (the generic keycard ask became the control ask).
+
 ## Open questions for Rick
 
 0. (E1) None: all six questions of design 10.9 are settled (table above).
@@ -341,6 +425,8 @@ answer: 4S asks, so he signs off in 5S). That is the placement work of the desig
   v1 scope; super-positive after the core): rusty-bidding-bot PR #211.
 - Cases: our own hands (hand-made for the responses, dealt and seeded by the generator
   for the shape tree).
+- Interference, 7-4-1-1 control ask: Rick's rulings in design 4.4 and the plan of 2026-12-18 (kk-finish-plan);
+  Ch. 4-5 p. 610 for the responses over 1C doubled and 1C (1D) (our wording), Ch. 13 p. 191 for 7-4-1-1.
 - E4-E6: Ch. 13 pp. 189-194, Ch. 14 pp. 225-229, Ch. 17 pp. 378-380 (our wording, no quotation).
 - E1: Ch. 13 pp. 189-192, Ch. 14 pp. 225-255 (the walk, our wording), Ch. 15 pp. 313-317 (the
   queen shortcut); the open readings and their page citations as in the design note section 10;

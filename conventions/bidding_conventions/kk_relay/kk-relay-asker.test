@@ -65,3 +65,14 @@ S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P 4S P 5H P | 5S | slam stop of
 card    Standard-Modern-Precision-KK tuning.slam.kk_relay.nt_over_suit=true
 dealer  S
 S K5.KQ.A98.AQJT95 | 1C P 2C P 2D P 3S P 4C P 4H P | 4S | one ace missing, 6NT still possible: relay on
+
+# 7-4-1-1 (p. 191): the teller's 4C answer to the control ask names the shape and gives no control
+# count, so the asker asks the controls with the next step, 4D (it was 4NT, a keycard ask in hearts)
+card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+N AQ5.A4.KQ53.KQ62 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P | 4D | the control ask after the 7-4-1-1 answer
+# the teller: two aces and the heart king are three controls, the second step of the answers
+S AJ54.KQJ7653.2.4 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P 4D P | 4S | three controls
+# a double of the ask changes nothing
+S AJ54.KQJ7653.2.4 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P 4D X | 4S | a double takes no step
