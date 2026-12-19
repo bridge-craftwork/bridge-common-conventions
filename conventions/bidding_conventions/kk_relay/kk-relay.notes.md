@@ -359,6 +359,28 @@ to seven, both branches: no fit and a fit, 6NT, grands): the asker in the passou
 kk-relay-interference.test. A bid of theirs over the relay ends it, as before; the penalty double of
 their 4S (partner's control answer 4H, their 4S) is made by the generic rules and is a test case.
 
+## Shapes the tree does not cover (found 2026-12-18, not fixed here)
+
+SCS_1C_55_Resp board 66: the responder is 5=7=1=0 and the answers read as 6-4-2-1 (low shortness), so the
+asker thought he had six diamonds. Enumeration: all 560 shapes, each with a positive hand at 10, 13 and 17
+HCP (1,660 hands; the opener a fixed strong hand, the opponents passing), bid with `bid-pbn` on
+Standard-Modern-Precision-KK, then the final shape answer read with `explain-auction` and compared with the real
+shape. 288 shapes read right; **272 read wrong, 0.61% of hands by their natural frequency** (about one
+in 160). They are exactly the shapes the table `kk-coding.toml` has no leaf for:
+
+| Family (orderings) | share of hands | read as |
+|---|---|---|
+| a suit of eight or more cards: 8-2-2-1, 8-3-1-1, 8-3-2-0, 8-4-1-0, 9-x-x-x, ... (224 orderings) | 0.43% | the last leaf of the one-suiter node (six, with doubletons in the two lowest side suits, 6-3-2-2) after the reserved 4C, then 7NT as super-positive |
+| 7-5-1-0 (24) | 0.10% | the same one-suiter leaf, or a two-suiter's |
+| 6-6-1-0 (12) | 0.07% | low shortness 5-4-3-1 |
+| 7-6-0-0 (12) | 0.005% | the one-suiter leaf |
+
+The answers fire although the hand does not match the call's `shows`: the engine picks the closest rule when
+none matches, and the teller never passes in a relay. Not a generator slip: the book's table has nothing for
+these shapes and the table is the generator's input. Fixes are a table change (an "other" answer after which
+the teller just says so, or the exact shapes) and need Rick's choice; reported, not changed here. 7-6-0-0 and
+the eight-card suits are a handful of boards in 10,000, but 7-5-1-0 and 6-6-1-0 are ordinary hands (0.17% together).
+
 ## 7-4-1-1: the control ask (2026-12-18)
 
 After the teller's reserved 4C (p. 191) the pattern is exact and no control count has been given, but the
