@@ -12,7 +12,8 @@
 # question before relaying (E5, `relay.room`; Ch. 13 p. 193, Ch. 14 pp. 226-227): when
 # some answer would leave no room to stop in game in a fit, he signs off there instead.
 # Once the count is settled the asker places the contract by the odds (Rick, 2026-12-18; below).
-# Not here yet: sign-offs before the count, the 4D puppet and the natural slam tries.
+# Before it he signs off in game, 3NT or through the 4D puppet, when the ask is not worth its
+# price (p. 189). Not here yet: the natural slam tries.
 
 module kk-relay-asker "KK Relay: control and denial asks"
   kind   convention
@@ -34,7 +35,11 @@ define kk_quiet = !(maybe they.level >= 1) | (they.level = 1, they.strain is D)
 # The asker's turn is an answer to be read: partner's last call is a bid. After the asker's own
 # placing call (a sign-off) has been doubled, partner passes and the turn comes round again, with
 # the old state: the contract is placed and nothing here may place it twice.
-define kk_asking = kk_quiet, !(partner.last = P)
+define kk_asking = kk_quiet, !(partner.last = P), !kk_puppet_done
+# The 4D puppet came back as 4H: the asker names the contract (below), and nothing is an ask.
+define kk_puppet_done = answered kk_puppet, partner.last = 4H
+# Spades are the game the puppet leads to: a known fit of eight, no longer one in hearts.
+define kk_spades = we.fit(S).min >= 8, we.fit(S).min >= we.fit(H).min
 
 # The Death Response check, per suit with a known eight-card fit: the asker can stop in
 # the game of that suit (4 in a major, 5 in a minor) after any answer partner may give
@@ -46,9 +51,80 @@ define kk_room_ok = ((we.fit(S).min < 8) | relay.room(4S)), ((we.fit(H).min < 8)
 when me.opened, kk_asking, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
   step(1 skip 3N long6)  "KK Relay: control ask"  alert
       artificial
-      when !room_check | kk_room_ok
+      when !room_check | kk_room_ok, !slam_stop | we.worth_ask(controls, !4N, !5N, !5S, !5H)
       sets relay=controls, captain=me
       priority 6
+
+# Before the count (p. 189): the same judgment. When the controls are not worth asking for, the
+# asker signs off: 3NT, or over 3NT and below the 4D puppet, after which he passes 4H or names the
+# game. Once partner's last call is above 3NT there is no puppet and every game is to play. Direct
+# 4H to 5D while the puppet is open are the natural slam tries, not built, so he never bids them.
+# 4NT, 5NT and five of a major are no contracts here: whoever wants them asks or stops lower. A
+# slam is not placed here either: where six is the best contract the ask costs little and may find
+# seven, so he asks (the last rule of this part).
+# Partner may bid on over 3NT and over the puppet (kk-relay-answers.bid).
+when me.opened, kk_asking, slam_stop, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay, partner.last <= 3N
+  P   "KK Relay: 3NT is the contract, play it"
+      when partner.last = 3N, we.place(P, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      priority 5
+  3N  "KK Relay: to play, no need to ask"
+      when we.place(3N, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=kk_stop, captain=me
+      priority 5
+  4D  "KK Relay: puppet to 4H, then the game to play"  alert
+      artificial
+      when we.place(4H, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N) | (kk_spades, we.place(4S, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)) | we.place(5D, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N) | we.place(5C, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=kk_puppet, captain=me
+      priority 5
+
+when me.opened, kk_asking, slam_stop, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay, partner.last > 3N
+  P   "KK Relay: the answer is the contract, play it"
+      when we.place(P, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      priority 5
+  4S  "KK Relay: to play, no need to ask"
+      when we.place(4S, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 5
+  4H  "KK Relay: to play, no need to ask"
+      when we.place(4H, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 5
+  5D  "KK Relay: to play, no need to ask"
+      when we.place(5D, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 5
+  5C  "KK Relay: to play, no need to ask"
+      when we.place(5C, !4N, !5N, !5S, !5H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 5
+
+# The puppet is completed: pass, or the game to play. Not an ask, whatever step it is. Over 4H
+# the next relay step is 4S, which `we.place` therefore never names: spades are told by the fit.
+when me.opened, kk_quiet, slam_stop, kk_puppet_done
+  4S  "KK Relay: to play, after the puppet"
+      when kk_spades
+      sets ask=signoff, captain=me
+      priority 9
+  P   "KK Relay: 4H to play"
+      when !kk_spades, we.place(P, !4N, !5N, !5S, !5H, !6C, !6D, !6H, !6S, !6N, !7C, !7D, !7H, !7S, !7N)
+      priority 9
+  5D  "KK Relay: to play, after the puppet"
+      when !kk_spades, we.place(5D, !4N, !5N, !5S, !5H, !6C, !6D, !6H, !6S, !6N, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 9
+  5C  "KK Relay: to play, after the puppet"
+      when !kk_spades, we.place(5C, !4N, !5N, !5S, !5H, !6C, !6D, !6H, !6S, !6N, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff, captain=me
+      priority 9
+  P   "KK Relay: 4H to play"
+      priority 8
+
+# The best contract is a slam, or nothing can be weighed: ask. Above the generic game bids (2).
+when me.opened, kk_asking, slam_stop, control_ask, partner.relay.ready, !partner.relay.counted, !asked relay, !answered relay
+  step(1 skip 3N long6)  "KK Relay: control ask"  alert
+      artificial
+      sets relay=controls, captain=me
+      priority 4
 
 # When to go on relaying, and where to stop (Rick's ruling, 2026-12-18, rusty-bidding-bot
 # docs/kk-relay-finish.md sections 8 and 9; it replaces the keycard tests of 2026-12-17). Once the
