@@ -138,11 +138,17 @@ jobs:
             echo "no rule file, baseline or workflow changed"
             exit 0
           fi
-          if [ ! -f _engine/bin/conv_priority_sweep.py ] || ! _engine/bin/rbb bid rules --help 2>/dev/null | grep -q -- '--batch'; then
+          tool=_engine/bin/conv_priority_sweep.py
+          if [ -n "$RBB_TOOLS_REF" ]; then
+            mkdir -p _tools
+            curl -fsSL "https://raw.githubusercontent.com/$RBB_REPO/$RBB_TOOLS_REF/probes/tools/conv_priority_sweep.py" -o _tools/conv_priority_sweep.py
+            tool=_tools/conv_priority_sweep.py
+          fi
+          if [ ! -f "$tool" ] || ! _engine/bin/rbb bid rules --help 2>/dev/null | grep -q -- '--batch'; then
             echo "::notice::rbb $(_engine/bin/rbb --version 2>/dev/null) has no 'bid rules --batch' or no sweep script; skipped until the engine pin moves"
             exit 0
           fi
-          python3 _engine/bin/conv_priority_sweep.py --rbb "$PWD/_engine/bin/rbb" --rules . \
+          python3 "$tool" --rbb "$PWD/_engine/bin/rbb" --rules . \
             --out _sweep --workers 4 --baseline measurements/conv-priority-baseline.json --check
 
       - name: Build the snapshot
