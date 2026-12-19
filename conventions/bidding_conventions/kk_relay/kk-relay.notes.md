@@ -73,11 +73,9 @@ Ch. 18 p. 389, so no passed-hand rule of SMP's is kept). Opener's continuations 
 
 ## Not built yet
 
-The placement work of the design's section 6 (3NT to play, the 4D puppet, the natural slam tries,
-the strain choice and the slam decision at the end of the relay). The engine side is in (E1-E6).
-Until the placement rules exist the asker's calls that are not asks come from the generic
-fallbacks (`precision_1c`'s natural game-force rules at priority -20, the slam machinery); that
-is not KK and is measured in the evaluation as the off-by-default baseline.
+The sign-offs before the control count (the control ask itself is always made), the teller's
+overrides, the 4D puppet, the weak relay and the natural slam tries. The placement after the count is
+built, see "The placement by the odds" at the end of these notes.
 
 Interference (design 4.4, Rick: a double ignored, a bid ends the relay) is built, see "Interference"
 at the end of these notes.
@@ -179,6 +177,10 @@ The `relay.room` term is unknown to a reader (no hand), so a rule that carries i
 whatever the room: a gate cannot change how the asker's call is read.
 
 ## The slam stop (bug fix, 2026-12-17; treatment `slam_stop`, on)
+
+Superseded 2026-12-18 by "The placement by the odds" at the end: the keycard conditions, the
+placing rules and the three `tuning.slam.kk_relay` values described here are gone. Kept for the report,
+the diagnosis and the measurements.
 
 Rick's report: Practice-Bidding-Scenarios Strong_Club_&_8+_Resp board 1 (v0.28.0, rules 48).
 South (asker) K5.KQ.A98.AQJT95, North 2=3=7=1 with the heart ace and the diamond king. After
@@ -302,6 +304,8 @@ book-example drop (92 to 90 of 192, 565 to 562 calls) is accepted until the stra
 
 ## The answer is already our game (bug fix, 2026-12-18)
 
+Superseded the same day by "The placement by the odds": the pass is now `we.place(P)`.
+
 Rick's report (Practice-Bidding-Scenarios SCS_1C_any_8plus_Resp, board 7): partner's 4H, three
 controls, was game in our trump; the asker wanted no slam and bid 5H, one off. The sign-off list
 held bids only. Now the asker passes an answer that is game (or five) in our trump when two
@@ -414,7 +418,7 @@ or a 7-4-1-1 (the generic keycard ask became the control ask).
    with equal fits, the tuning value) and by the measurement (6NT question, grand floor), which
    Rick accepted the same day.
 5. (Slam stop) A real 6NT-versus-six-of-the-suit trick comparison would replace the proxy; it
-   needs an engine primitive (a separate design).
+   needs an engine primitive (a separate design). Done: `we.place` compares every strain.
 
 ## Sources
 
@@ -434,6 +438,9 @@ or a 7-4-1-1 (the generic keycard ask became the control ask).
 - Answer scheme and texts: Rick's ticket 2026-12-18/02 and rulings of the same day; the walk
   and the control counts are the E1 sources above (Ch. 13 pp. 189-192, Ch. 14 pp. 225-255, our
   wording); the texts are ours.
+- The placement: Rick's rulings of 2026-12-17 and 2026-12-18 (the rule above, equal fits to the
+  major, answers to asks as data); the order, the fit of eight and the rest are ours, by the
+  measurements above. Ch. 13 p. 193 and Ch. 14 pp. 226-227 for the principle.
 - Slam stop: Rick's bug report 2026-12-17 (the board above, from the public Practice-Bidding-Scenarios
   corpus); Ch. 13 p. 193 and Ch. 14 pp. 226-227 (the Death Response), Ch. 17 p. 379 (the teller passes the asker's placing calls); the ceiling at six of
   the trump and the keycard checks are ours. Cases: our own hands, and the report's board.
@@ -465,3 +472,65 @@ cap and holding (rbb PR relay-scheme).
 
 Open: the denial texts say what the answer made known, not which holding was asked; a text that
 names the suit asked would need the ask's item as a term. Not needed for the ticket.
+
+## The placement by the odds (rule language 12, Rick 2026-12-18)
+
+Rick's rule: keep relaying until the right strain and level are known, but never go past the most
+likely contract in search of a less likely one (not past an 80% 3NT for a 20% 6H); equal fits go to
+the major. Once the count is settled the asker relays while `we.worth_ask(denial)` says the next question is worth
+more than the best contract he can place now, and otherwise bids the contract `we.place` names
+(rusty-bidding-bot #236, docs/kk-relay-finish.md sections 8 and 9). What each answer shows comes from
+`kk-relay.scheme.toml`; the rules name no answer.
+
+The order (`kk-relay-asker.bid`): the grand when its keys are known ours and the answer is past six
+(9), the 4NT queen shortcut (7), the asks (6), the contracts (5, then 4), a last resort (3-2).
+The odds are hidden from partner, so he reads a call by the highest rule that may have made it.
+With the contracts above the asks he passed relay asks as if they were contracts.
+
+Decisions (ours, by measurement; they can be taken back one by one):
+
+- **Six and seven of a suit need a known fit of eight.** On a fit of seven the count of tricks is
+  too hopeful: of 11 grands and 66 small slams placed on seven trumps in the first 2,500 boards, 3 and
+  32 made. With the condition the asker takes the best of the rest (mostly 6NT): +272 IMPs (halves
+  +130 / +142) on 5,500 further boards for the six level. 3-Suit board 389, the 4-3 grand
+  of the trial, is now 6NT, made.
+- **Seven waits while a question is still worth more.** It ranks above the asks only when the
+  answer is past six of that suit.
+- **No question at the seven level.** Above 6S every answer leaves us in seven, so a bid of seven is
+  always a contract.
+- **The queen shortcut is asked when it is worth it** (`we.worth_ask(queens, 4N)`). Where it is
+  available 4NT is never a contract, now or after the next answer.
+- **The control ask is still unconditional.** A version with sign-offs before the count measured
+  -65 IMPs (SE 196, halves +77 / -142) on the same 5,500 boards, so nothing is lost by leaving it for
+  its own step. `room_check` (off) keeps its check before the count; after it, the odds replace it.
+- **The last resort** is for answers no hand fits (one of us has misbid): nothing can be weighed, so
+  the answer is passed when it is our game, else the cheapest game is bid.
+- **`slam_stop=false`** still restores the unconditional relay; the generated teller cases use it.
+- **Retired tuning values:** `tuning.slam.kk_relay.open_keycards_slam_min`, `nt_over_suit` and
+  `grand_floor`. New: `tuning.slam.place.tie` (30) and `tuning.slam.place.ask_margin` (0).
+
+Measured 2026-12-18 (rbb main 177f4d2, language 12; N/S Standard-Modern-Precision-KK, E/W
+21GF-DEFAULT, scoring IMP, double dummy, IMPs to N/S against pack main 7fd0c9f):
+
+| Boards | IMPs (SE) | halves | better / worse | failing contracts |
+|---|---|---|---|---|
+| 2,000, four SCS_1C scenarios (tuned on) | +1,447 (207) | +647 / +800 | 276 / 104 | 305 to 203 |
+| 500, SCS16_1C_any_8plus (tuned on) | +595 (131) | +171 / +424 | 110 / 40 | 122 to 68 |
+| 1,500, the other SCS16_1C scenarios | +1,637 (210) | +785 / +852 | 290 / 98 | 294 to 198 |
+| 4,000 dealt, North 16+, South 9+ | +6,363 (402) | +3,247 / +3,116 | 1,133 / 394 | 1,244 to 712 |
+| 2,000 dealt, bid once with the final rules | +3,021 (286) | +1,685 / +1,336 | 568 / 209 | 645 to 378 |
+
+The last row is the clean one: the choice of the six-level condition was confirmed on the two rows
+above it. On it and the 1,500: grands made 157 to 179, failed 86 to 69; small slams made 801 to 734,
+failed 679 to 302. Partner passed none of 8,265 relay asks (10,000 boards), and no generic rule
+bid for the asker.
+
+What it costs (the same two sets): 114 made slams now stop in a making game (-1,330), 49 games became failing
+slams (-555), 22 made small slams became failing grands (-342). The gain is 351 failing slams that
+stop in a making game (+4,216).
+
+Open:
+
+- **Odd contracts.** 4NT, 5NT or five of a major is the final contract on 159 boards of the last set (was 53): the asker
+  learns too late that slam is off. Sign-offs before the count cut it by more than half at no gain in IMPs.
+- The count of tricks is still too hopeful on a fit of seven; that is the engine's, not a rule's.

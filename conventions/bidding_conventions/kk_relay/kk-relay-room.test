@@ -7,13 +7,15 @@ card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/k
 dealer  N
 vul     None
 
+scoring IMP
+
 # seat hand | auction | expect | why
 # E6. The teller showed 3=6=3=1 (1S is hearts, 3H the one-suiter with low shortness), the
 # control ask is 3S and 4D says four controls. The next step 4H is a game bid in his six-card
 # suit, which is to play, so the denial ask slides up to 4S.
-N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P 3S P 4D P | 4S | the denial ask steps over 4H in his six-card suit
+N K642.Q9.AQ.AK432 | 1C P 1S P 1N P 3H P 3S P 4D P | 4S | the denial ask steps over 4H in his six-card suit
 # The same ask after an answer one step lower (4C, three controls): 4D is not a game bid, nothing is skipped.
-N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P 3S P 4C P | 4D | no game bid to step over: the next step
+N AKJ92.KQ.Q82.KQ4 | 1C P 1S P 1N P 3H P 3S P 4C P | 4D | no game bid to step over: the next step
 # Five hearts only (the 4=5=4=0 leaf, the ask is 4C): 4D is a count of 0-2 controls and the next step
 # 4H is the denial ask, nothing to step over.
 N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4D P | 4H | five hearts: 4H is a relay
@@ -24,6 +26,7 @@ N AKQ63.AK4.KQ2.A7 | 1C P 1N P 2C P 2H P 2S P 3S P 4C P 4D P | 4H | five hearts:
 card    21GF-DEFAULT bidding_conventions/precision_1c=true bidding_conventions/kk_relay=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16 bidding_conventions/kk_relay:room_check=true
 dealer  N
 vul     None
+scoring MP
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P | 3S | room for the worst answer: the control ask
 # Asker B holds only three controls: the teller may have up to nine, answers run past 4S.
 N KQJ63.Q94.Q92.AJ | 1C P 1S P 1N P 3H P | 4S | no room to stop after every answer: sign off in game

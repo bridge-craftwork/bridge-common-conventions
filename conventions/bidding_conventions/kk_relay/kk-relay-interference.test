@@ -33,10 +33,12 @@ S AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S X | 3D | a double of the relay: the answer
 # the last shape answer doubled: the control ask, not a natural bid
 N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D X | 3H | the control ask through the double
 # the control answer doubled: the asker places the contract (4H doubled was passed out)
-N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4H X | 4S | the denial ask goes on through the double
-N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4H P | 4S | the same calls undoubled
-N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C X | 6S | the same placement through the double
-N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C P | 6S | the same placement undoubled
+scoring IMP
+N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C X | 4D | the denial ask goes on through the double
+N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C P | 4D | the same ask undoubled
+N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4H X | 6S | the same placement through the double
+N KQ4.KQ7.AQ52.K83 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4H P | 6S | the same placement undoubled
+scoring MP
 # a double of a sign-off: the teller passes it (nothing in the relay answers a double)
 S AKQ63.AK4.KQ2.A7 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C P 4S X | P | the sign-off doubled: pass
 # a placing call that is doubled is not placed again: the asker in the passout seat passes, for a
