@@ -73,9 +73,9 @@ Ch. 18 p. 389, so no passed-hand rule of SMP's is kept). Opener's continuations 
 
 ## Not built yet
 
-The sign-offs before the control count (the control ask itself is always made), the teller's
-overrides, the 4D puppet, the weak relay and the natural slam tries. The placement after the count is
-built, see "The placement by the odds" at the end of these notes.
+The weak relay and the natural slam tries (a direct 4H to 5D while the 4D puppet is open). The placement
+after the count and the sign-offs before it are built, see "The placement by the odds" and "Signing off
+before the control ask" at the end of these notes.
 
 Interference (design 4.4, Rick: a double ignored, a bid ends the relay) is built, see "Interference"
 at the end of these notes.
@@ -500,7 +500,7 @@ Decisions (ours, by measurement; they can be taken back one by one):
   always a contract.
 - **The queen shortcut is asked when it is worth it** (`we.worth_ask(queens, 4N)`). Where it is
   available 4NT is never a contract, now or after the next answer.
-- **The control ask is still unconditional.** A version with sign-offs before the count measured
+- **The control ask is still unconditional** (changed 2026-12-19, next section). A version with sign-offs before the count measured
   -65 IMPs (SE 196, halves +77 / -142) on the same 5,500 boards, so nothing is lost by leaving it for
   its own step. `room_check` (off) keeps its check before the count; after it, the odds replace it.
 - **The last resort** is for answers no hand fits (one of us has misbid): nothing can be weighed, so
@@ -534,3 +534,52 @@ Open:
 - **Odd contracts.** 4NT, 5NT or five of a major is the final contract on 159 boards of the last set (was 53): the asker
   learns too late that slam is off. Sign-offs before the count cut it by more than half at no gain in IMPs.
 - The count of tricks is still too hopeful on a fit of seven; that is the engine's, not a rule's.
+
+## Signing off before the control ask, and the teller's overrides (2026-12-19)
+
+Once the shape is known and before any count, the asker asks for controls only when the ask is
+worth its price (`we.worth_ask(controls, ...)`). Otherwise he signs off in the best game
+(Ch. 13, p. 189): 3NT, a pass of partner's 3NT, or the 4D puppet, which partner turns into 4H for him to
+pass or to correct to 4S, 5C or 5D. When partner's last call is above 3NT there is no puppet and a game
+is to play. The teller bids on over 3NT and over the puppet with a hand too strong to be signed off
+on, showing his count at once, four controls on the first step (pp. 200-205). From
+there the asker's rules after the count take over.
+
+Who overrides: a balanced hand (4-4-3-2, 4-3-3-3) with 15 HCP and four controls; any other with five controls, or four
+and 13 HCP. These are the hands the end of the line already calls too strong for 3NT; the
+generator writes both from one definition (`SUPER_BAL`, `SUPER_UNBAL`).
+
+Reading: the sign-offs set `ask=kk_stop` and `ask=kk_puppet`, not `relay`, so the teller's ask answers
+cannot apply to them, and a step is never a sign-off. 4D over 4C is still the control ask.
+After the puppet 4S is to play although it is the next step.
+
+Decisions (ours):
+
+- **A slam is never placed before the count.** Where six is the best contract now, the asker asks. An
+  earlier version placed six at once and lost 441 IMPs on the 499 boards where it did: the ask costs little there,
+  and may find seven.
+- **4NT, 5NT and five of a major are not contracts before the count**, nor endings that make the ask worth
+  while (`!4N, !5N, !5S, !5H` in the terms). Counting them in the ask's value left 246 of
+  them on the tuning boards instead of 216, for the same IMPs (30 apart, SE 54).
+- **The override is kept over the puppet by unbalanced hands too**, which the book leaves to judgement.
+- **No override after the count**, over a game at 4S or above, or after the puppet is completed
+  (Ch. 14, pp. 225-228).
+- Doubles change nothing: 3NT doubled is passed or overridden as before, the puppet doubled is completed. A bid of
+  theirs ends the relay.
+- **The major after the puppet is chosen by the fit**: 4S with a known spade fit of eight no shorter than the
+  heart fit. `we.place(4S)` cannot say it, because the engine always takes the next relay step (4S over 4H) as an ask.
+
+Measured 2026-12-19 (as above, against the placement alone):
+
+| Boards | IMPs (SE) | halves | better / worse | failing | 4NT, 5NT, 5M final |
+|---|---|---|---|---|---|
+| 6,500 of the last section (tuned on) | +978 (135) | +556 / +422 | 160 / 48 | 983 to 892 | 420 to 216 |
+| 2,000 dealt, untouched by the tuning | +512 (86) | +250 / +262 | 70 / 17 | 378 to 332 | 159 to 77 |
+| 2,000 dealt, new | +360 (82) | +211 / +149 | 57 / 14 | 327 to 296 | 174 to 92 |
+
+On the last two rows 12 tricks were there in a contract below slam on 354 boards (350 before); ten made small slams became
+games, six games became made slams. Grands are unchanged. The teller overrode 67 of 541 sign-offs.
+Taking the overrides out of an earlier version cost 295 IMPs on the 6,500. Partner passed none of 3,146 asks.
+
+Open: after a bid of theirs over a sign-off nothing in the pack describes the teller's maximum, so he passes
+and the asker acts. The remaining odd contracts mostly follow an ask that was worth making.

@@ -430,8 +430,8 @@ def eol_texts(e):
         shp = "%s, %s" % (BAL_NINE, shp)
     node_eol = e["node_eol"]
     is_eol_leaf = e["eol"] is not None
-    sp_bal = "hcp>=15, %s>=4" % CTL
-    sp_unbal = "sp, (%s>=5 | (%s=4, hcp>=13))" % (CTL, CTL)
+    sp_bal = SUPER_BAL
+    sp_unbal = "sp, (%s)" % SUPER_UNBAL
     spc = sp_bal if balanced else sp_unbal
     nospc = ("!(%s)" % sp_bal) if balanced else "!(%s)" % sp_unbal
     direct = e["extra"] == "bal_direct"
@@ -601,6 +601,35 @@ def relay_call(last, lens):
         return b
 
 
+# Who bids on over the asker's sign-off before the count: the hands `eol_texts` calls past 3NT.
+# The exact lengths are public, so the balanced ones are told by shape
+# (`kk_bal`, kk-relay-responses.bid).
+SUPER_BAL = "hcp>=15, %s>=4" % CTL
+SUPER_UNBAL = "%s>=5 | (%s=4, hcp>=13)" % (CTL, CTL)
+SUPER_FROM, SUPER_TOP = 4, 9
+
+
+def override_text():
+    """The teller over a sign-off before the count: 3NT and the 4D puppet (pp. 200-205)."""
+    out = ["\n# The asker signed off before asking the controls (pp. 189, 200-205). 3NT is passed and the 4D\n"
+           "# puppet completed with 4H, unless the hand is too strong to have been signed off on: then the\n"
+           "# count at once, four controls on the first step. The count is settled by it, and the asker\n"
+           "# goes on from there. No other sign-off is overridden.\n"
+           "define kk_super = (kk_bal, %s) | (!kk_bal, (%s))\n" % (SUPER_BAL, SUPER_UNBAL)]
+    for kind, first, low in (("kk_stop", 1, ('P', "passes 3NT, not a maximum", False)),
+                             ("kk_puppet", 2, ('4H', "completes the puppet, not a maximum", True))):
+        out.append("\nwhen kk_quiet, asked %s, relay.ready\n" % kind)
+        c, what, art = low
+        out.append('  %s  "KK Relay: %s"%s\n      shows !kk_super\n%s      priority 10\n' % (
+            c, what, "  alert" if art else "", "      artificial\n" if art else ""))
+        for n in range(SUPER_FROM, SUPER_TOP + 1):
+            last = n == SUPER_TOP
+            out.append('  step(%d)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert\n'
+                       "      shows kk_super, %s%s%d\n      artificial\n      priority 10\n" % (
+                           first + n - SUPER_FROM, CTL, ">=" if last else "=", n))
+    return "".join(out)
+
+
 def answers_text(g):
     out = [HEADER.format(
         what=("The teller's answers to a relay ask once the shape is exact: the control ask and the "
@@ -625,6 +654,7 @@ def answers_text(g):
         # The text says the honours the call made known (`known(honours)`).
         out.append('  step(%d)  "KK Relay: denial answer, {known(honours)}"  alert\n'
                    "      shows relay.answer = %d\n      artificial\n      priority 8\n" % (n, n))
+    out.append(override_text())
     out.append("\n# The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control\n"
                "# answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once\n"
                "# 4C is bid the pattern is exact: the asker then asks the controls with the next step, 4D, and\n"
