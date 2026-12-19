@@ -379,7 +379,7 @@ The answers fire although the hand does not match the call's `shows`: the engine
 none matches, and the teller never passes in a relay. Not a generator slip: the book's table has nothing for
 these shapes and the table is the generator's input. Fixes are a table change (an "other" answer after which
 the teller just says so, or the exact shapes) and need Rick's choice; reported, not changed here. 7-6-0-0 and
-the eight-card suits are a handful of boards in 10,000, but 7-5-1-0 and 6-6-1-0 are ordinary hands (0.17% together).
+the eight-card suits are about 4 hands in 1,000, and 7-5-1-0 and 6-6-1-0 are ordinary hands (0.17% together).
 
 ## 7-4-1-1: the control ask (2026-12-18)
 
