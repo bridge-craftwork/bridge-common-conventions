@@ -56,8 +56,8 @@ jobs:
           path: _engine
           key: rbb-${{ runner.os }}-${{ env.RBB_RELEASE || env.RBB_REF }}
 
-      # The engine's stock cards come with it: the rule tests name them
-      # (`card 21GF-DEFAULT`).
+      # The stock cards the rule tests name (`card 21GF-DEFAULT`) are the
+      # pack's own (cards/), not the engine's.
       - name: Engine from a release
         if: steps.engine.outputs.cache-hit != 'true' && env.RBB_RELEASE != ''
         env:
@@ -70,7 +70,7 @@ jobs:
           gh api "repos/$RBB_REPO/tarball/$RBB_RELEASE" | tar -xz -C _engine/src --strip-components=1
           # The convention-priority sweep, where the engine has it.
           cp _engine/src/probes/tools/conv_priority_sweep.py _engine/bin/ 2>/dev/null || true
-          mv _engine/src/cards _engine/cards && rm -rf _engine/src
+          rm -rf _engine/src
 
       - name: Engine from source
         if: steps.engine.outputs.cache-hit != 'true' && env.RBB_RELEASE == ''
@@ -82,7 +82,12 @@ jobs:
           mkdir -p _engine/bin
           cp _engine/src/target/release/rbb _engine/bin/rbb
           cp _engine/src/probes/tools/conv_priority_sweep.py _engine/bin/ 2>/dev/null || true
-          mv _engine/src/cards _engine/cards && rm -rf _engine/src
+          rm -rf _engine/src
+
+      # The stock cards (cards/) are published in the snapshot: each must
+      # parse, name only fields this pack defines, and agree with its JSON.
+      - name: Stock cards
+        run: python3 scripts/check_cards.py --rbb "$PWD/_engine/bin/rbb" --rules .
 
       # A problem is reported with its file and line, here and beside the
       # line in a pull request.
@@ -100,7 +105,7 @@ jobs:
           # Twenty files a process: one run over all of them peaks near the
           # runner's 16 GB (the engine keeps each file's cards), and the
           # tuning conversions pushed it over (the job was killed, exit 143).
-          git ls-files '*.test' | xargs -n 20 _engine/bin/rbb bid test --rules . --cards _engine/cards/bbsa 2>&1 | tee test.log || status=$?
+          git ls-files '*.test' | xargs -n 20 _engine/bin/rbb bid test --rules . --cards cards/bbsa 2>&1 | tee test.log || status=$?
           sed -nE 's/^FAIL (\.\/)?([^ :]+\.test):([0-9]+): (.*)$/::error file=\2,line=\3::\4/p' test.log
           grep -E '^[0-9]+ files, [0-9]+ cases' test.log | awk '{f+=$1; c+=$3; p+=$5; x+=$7} END {print f" files, "c" cases: "p" passed, "x" failed"}'
           exit ${status:-0}
