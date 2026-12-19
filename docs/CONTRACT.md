@@ -517,6 +517,14 @@ committed back to `main`.
 - **Tuning** (`tuning`): `{"common": <common.toml>, "profiles": {<name>:
   <profile file>}}`, each file as its TOML reads, or `{}` for a pack without
   `tuning/`.
+- **Stock cards** (`stock_cards`): the convention cards in `cards/`, as
+  `{name: {"bbsa": text, "json": text?}}`. `cards/bbsa/NAME.bbsa` is a card as
+  BBA reads it and lists the name; `cards/json/NAME.json`, where a card has
+  one, is the card as the engine plays it (it carries settings a `.bbsa`
+  cannot). A reader that finds a card of the name it is asked for here plays
+  it ahead of any copy of its own, so the card changes with the rules; a
+  reader that does not know the key ignores it, and a pack without it (an
+  older snapshot) has no cards. `scripts/check_cards.py` checks them.
 - **Rules are published as source text**, never compiled.
 - **The snapshot is all or nothing.** A rule file that fails its check, a
   failing `.test` case, or a definition that breaks this contract blocks the
@@ -524,7 +532,9 @@ committed back to `main`.
 - **The rules number** identifies the rules a result was produced with. It
   only increases. It is the count of commits on `main`'s first-parent
   history that changed a source file of the pack, leaving out notes
-  (`.notes.md`) and tests (`.test`), which cannot change a bid. A commit to
+  (`.notes.md`), tests (`.test`) and `cards/README.md`, which cannot change a
+  bid. A change to a stock card (`cards/bbsa`, `cards/json`) does move it: a
+  host that holds a snapshot with the older number has the older card. A commit to
   the docs, the scripts, a notes file or a test does not move it, and two
   snapshots with the same number bid the same. Descriptive text inside a
   definition (a summary, a reference) does move it: the file also holds
@@ -689,6 +699,7 @@ None changes a decision.
 | 10 | The rules number is a count of first-parent commits on `main` that changed a source file other than a notes or test file (Rick, 2026-11-14); the manifest gains `rules_number` and `checked_with`, and each file's entry is `{ sha256, changed }` | Settled in Phase 4, as the section promised. A count is readable beside an engine version and cannot go backwards while `main` is not rewritten |
 | 6, 10 | `announced-names.toml`, carried in `pack.json` as `announced_names`: announced convention names to card fields (#133) | In the Brill robot events the opponents' methods reach us as their announcements, mostly a convention's name. Seeded from the definitions' names and Brill's convention files; optional, so an older engine loads a snapshot that has it (2026-11-19) |
 | 10 | `pack.json` has the keys `schema`, `pack`, `categories`, `conventions`, `settings`, `contexts`, `functions`, `levels`, `alerts`, `migrations` and `files` | The section said "one JSON document" without naming its parts. `scripts/build_snapshot.py` builds it; the manifest's rules number and per-file dates wait for Phase 4 |
+| 10 | `stock_cards` in `pack.json`: the stock convention cards (`cards/bbsa`, `cards/json`, moved from rusty-bidding-bot), `{name: {bbsa, json?}}`; a card change moves the rules number (Rick, 2026-12-18) | One version number covers rules and cards: a site or Bridge-Classroom that loads the published snapshot gets a card fix without an engine release, and Classroom links no `.bbsa` by engine tag. Optional and additive: engine 0.30.0 ignores the key and loads the snapshot unchanged, so no rule language bump |
 | 2, 3, 10 | `skills/<category>/<name>/skill.toml`, and a `skills` key in `pack.json`: the 14 skills and 4 judgement entries, with the keys a definition has. Their IDs are unchanged; they are no longer under `conventions` | Bridge skills are generic, so they are this repo's, but they are not agreements, so they are their own list (Rick, 2026-11-16). A reader that looks an ID up reads both keys; one written before the split finds the 18 missing from `conventions`. The engine at v0.16.0 bids the same from either shape (measured) |
 | 3, 4, 11 | A set of lessons is not defined here. The 20 marked `kind = "lesson"` are removed and recorded in `migrations/lesson-sets.toml`; `lesson` is no longer a kind. A rule module names the convention, natural method or skill it bids, never a lesson set; `taught_under` and a treatment's `skill` no longer name one | A lesson set is a collection's: the collection says what its lessons cover, in its own manifest, with IDs from here (Baker-Bridge does; Practice-Bidding-Scenarios tags its scenarios the same way). Michaels & Unusual 2NT's summary, references and names went to the Michaels and Unusual Notrump definitions (Rick, 2026-11-16) |
 | 2, 4, 10 | `deals.toml`: the collections that keep dealer scripts tagged with this pack's IDs (Practice-Bidding-Scenarios is the one source). The snapshot carries it under `deals`, and a `.dlr` file kept in a definition's folder among its `files`. The checker holds a definition's `[[deals]]` entries to the form section 4 gives | Scripts exist already, 214 of them tagged with a convention, and whether keeping scripts per convention is worth it has not been tried. So the pack points at what is there, allows a script of its own, and writes none (Rick, 2026-11-16) |
