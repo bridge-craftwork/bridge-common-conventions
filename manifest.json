@@ -1,12 +1,12 @@
 {
  "schema": "pack-manifest/v1",
- "source_commit": "792ef3ff7b8cc9acfc368da76df863fadae00cdf",
- "rules_number": 54,
+ "source_commit": "71cfb307c735b58617e4c146e914ce852f9b8809",
+ "rules_number": 55,
  "name": "bridge-common-conventions",
  "pack_format_version": 1,
  "card_schema_version": 3,
- "rule_language_version": 11,
- "checked_with": "rbb 0.30.0 (rule language 11)",
+ "rule_language_version": 12,
+ "checked_with": "rbb 0.31.0 (rule language 12)",
  "files": {
   "alerts.toml": {
    "sha256": "bb854fea98b9b8385f5ceeb033e1f52f7b19c483d5bb49f1edb6d7ad4a130bbf",
@@ -17,8 +17,8 @@
    "changed": "2026-11-29T09:11:12-08:00"
   },
   "bridge-pack.toml": {
-   "sha256": "99e0e6b43ec2d1c490424ca709966b2cabf7682bb028edb2819ce6812ee1cc22",
-   "changed": "2026-12-18T12:47:06-08:00"
+   "sha256": "e7058a3ffd695b19e468fcbad1fcad3d4f9a244a27d66045765703adda4ac912",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "cards/bbsa/21GF-DEFAULT.bbsa": {
    "sha256": "d2dc479cdbd9e94c060009812f3f3d8ee0702f5778870fad7652cc848de13961",
@@ -473,8 +473,8 @@
    "changed": "2026-11-14T15:21:15-08:00"
   },
   "conventions/bidding_conventions/kk_relay/convention.toml": {
-   "sha256": "2cdbf305b761ca0c6f56856dfd6e902620199e72e6fa949917f73ffa4ad3e33b",
-   "changed": "2026-12-18T15:16:44-08:00"
+   "sha256": "f4691ee4583ee39f24b66f578c8bf46c6dacfa6c8b3c625ea47d237ec3884a7b",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-answers.bid": {
    "sha256": "3c5e71d9bbfbcaa44e5d3955c7fc5d33d1dfb8a4e2dd2dbdd9bb85c5b671c80e",
@@ -485,12 +485,12 @@
    "changed": "2026-12-18T12:47:06-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-asker.bid": {
-   "sha256": "dd03f8ebda946f475bdfb0213920ccc9c00e14461a38102c414c5d4e33cb38aa",
-   "changed": "2026-12-18T16:41:10-08:00"
+   "sha256": "eb702320daefc62e641eb95c455e922062c50a829ba524f26e53e7b9dd48771e",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-asker.test": {
-   "sha256": "f47b9a965c193d7953546a38883865c2b8a40db72368053de9beae96553ca7bb",
-   "changed": "2026-12-18T15:16:44-08:00"
+   "sha256": "751f71e683fbfab71d37732b407f1786c9bd755b34294f5ccb85b79d59bd249d",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-controls.test": {
    "sha256": "6eb2cebf142a7a5d581f4873649a824c2a4ef7e7b6e2dc026b0417019e9f575b",
@@ -501,16 +501,16 @@
    "changed": "2026-12-18T15:16:44-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-interference.test": {
-   "sha256": "8d4e4f93688a49d9e312ad6f3caa5155bf06eb135cbdbe45a2de38e0044b7a34",
-   "changed": "2026-12-18T16:41:10-08:00"
+   "sha256": "8d4ba2b29924852d37f20cc32f8f4536a4ad60a2548b8c7142fce706d7c96b17",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-responses.bid": {
    "sha256": "597c41b214e864596c8ab874fa955bd0f5b5f2e2fdbddf71480b45f8ca7a2f75",
    "changed": "2026-12-18T15:16:44-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-room.test": {
-   "sha256": "eb029d1b680e72b76dbd3664d3efe50a5ee6849ee865d1669184b6ef3327e624",
-   "changed": "2026-12-16T19:29:16-08:00"
+   "sha256": "4c470d9b193461302f18eab31b99ae8e358a0cab923d36e5d8aeff9b28327c06",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay-shape.bid": {
    "sha256": "835382753343739e29e43b3fbbdfa9dffbb3c63d8ea627b5e5a2e6c87500847b",
@@ -525,8 +525,8 @@
    "changed": "2026-12-18T12:47:06-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay.notes.md": {
-   "sha256": "974e39cae7ef662a144e5974a4620fc81119c9213742837c7a16915800b65846",
-   "changed": "2026-12-18T17:08:26-08:00"
+   "sha256": "85a91156abff53e4db7ea9091edee47bee81604a42933b5583a70bf09a56a366",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "conventions/bidding_conventions/kk_relay/kk-relay.scheme.toml": {
    "sha256": "43af94773bdcdc036e92bbee7187035521b749a542c062500ae1e46c133592fb",
@@ -2657,8 +2657,8 @@
    "changed": "2026-12-14T14:34:57-08:00"
   },
   "tuning/common.toml": {
-   "sha256": "511e493f21ff4bd7cc38dcad41bb16ff49bc840bcb3bd98c859eb8ddff74fea6",
-   "changed": "2026-12-17T19:14:16-08:00"
+   "sha256": "a6bfcf03384b3beb0971a4e10cde80d6318d11c1de3b198da3b1ef1faf04a16a",
+   "changed": "2026-12-18T21:54:39-08:00"
   },
   "tuning/gib.toml": {
    "sha256": "5b5a56cb4f5e17d58cff69fcbe17bc148fd7e4ce5d9b5c92a1e1bd18be3e970a",
@@ -2669,5 +2669,5 @@
    "changed": "2026-12-05T21:15:35-08:00"
   }
  },
- "pack_sha256": "42eecba8f2a9234b9c4c36100883b29ffc0757fd5e041a1c8e75d17df1201038"
+ "pack_sha256": "39d4aac78bb17d516aa401939460c4de05d0b5041ac8d94d457db9e970622d53"
 }
