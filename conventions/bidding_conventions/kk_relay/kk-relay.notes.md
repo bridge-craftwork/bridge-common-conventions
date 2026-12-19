@@ -329,7 +329,8 @@ got a natural 4C, and a doubled control answer was passed out (4H doubled, found
 | last shape answer doubled | natural | the control ask |
 | control ask doubled | right | right |
 | control answer doubled | passed (4H doubled) | the asker places the contract, as undoubled |
-| denial asks and answers, placing calls, a sign-off doubled | not covered | as undoubled (the teller passes the sign-off) |
+| denial asks and answers, placing calls | not covered | as undoubled |
+| a sign-off doubled | the asker bid again (first version of this change) | pass, both seats |
 | they bid | natural | natural (a bid ends the relay; unchanged) |
 | 1C doubled, 1C (1D) | SMP's responses | KK's 1H, 1S, 1NT, 2C, 2D; SMP's pass, redouble, double and 1D |
 
@@ -347,9 +348,16 @@ double (eight HCP and five diamonds: KK's 2C needs nine, the negative 1D is not 
 unchanged. Redouble by either side during the relay stays undefined (our reading: not a bid, so also ignored,
 but no case covers it). Our wording; the book's page is 610 for the opening only.
 
-Not covered: the penalty double of their 4S over the relay (no rule here makes it; the cases tried
-found none that doubles, before or after). A double of a sign-off is passed by the teller; the case is
-in kk-relay-interference.test.
+A placed contract that is doubled is not placed again (review of the first version of this change,
+SCS_1C_55_Resp board 66: the asker signed off in 5D, it was doubled, and he bid 6D when the turn came
+round to him in the passout seat). The relay is over once the contract is placed, for both sides: the
+asker's rules read `kk_asking` (`kk_quiet`, and partner's last call is a bid, never the pass of a
+sign-off that has been doubled), and the teller has no relay or answer rule for a sign-off (it sets
+`ask=signoff`), so he passes. Checked on all 67 placing calls found in the asker's own tests (3NT up
+to seven, both branches: no fit and a fit, 6NT, grands): the asker in the passout seat after
+`X P P` passes, and the teller over the double passes with two different hands; the cases are in
+kk-relay-interference.test. A bid of theirs over the relay ends it, as before; the penalty double of
+their 4S (partner's control answer 4H, their 4S) is made by the generic rules and is a test case.
 
 ## 7-4-1-1: the control ask (2026-12-18)
 
