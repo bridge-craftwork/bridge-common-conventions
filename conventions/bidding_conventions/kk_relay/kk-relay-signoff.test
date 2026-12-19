@@ -1,0 +1,61 @@
+# KK Relay: the asker's sign-offs before the control ask and the teller's overrides (McCallum and
+# Woolsey, KK Relay, 2021, Ch. 13, pp. 189, 200-205). Hands are dealt, not from the book.
+card    Standard-Modern-Precision-KK
+dealer  N
+vul     None
+scoring IMP
+
+# seat hand | auction | expect | why
+# The asker. The controls are not worth asking for: the game at once, 3NT or the 4D puppet.
+N Q43.AQ2.K86.KQJ5 | 1C P 1H P 1S P 3D P | 3N | to play
+N QT82.A3.AQJT32.K | 1C P 1N P 2C P 2S P 2N P 3C P 3D P 3N P | P | the last shape answer is 3NT, the contract
+N KQ862.K76.AJ4.A5 | 1C P 1N P 2C P 2H P 2S P 2N P 3C P 3D P | 4D | puppet to 4H
+N AQJ6.K6.KQT83.J5 | 1C P 2D P 2H P 2S P 2N P 3H P | 4D | the puppet, on the way to 4S
+# They are worth asking for, or the best contract is a slam: the ask.
+N Q98.KQ6.Q52.AK73 | 1C P 1H P 1S P 3D P | 3H | control ask
+N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P | 3S | a slam is the best contract: ask, seven may be on
+# After the puppet: pass, or the game.
+N KQ862.K76.AJ4.A5 | 1C P 1N P 2C P 2H P 2S P 2N P 3C P 3D P 4D P 4H P | P | hearts
+N AQJ6.K6.KQT83.J5 | 1C P 2D P 2H P 2S P 2N P 3H P 4D P 4H P | 4S | spades
+N 86.AK3.QJ7.KQJ76 | 1C P 1H P 1S P 3D P 4D P 4H P | 5C | clubs
+# Partner's last call is above 3NT: there is no puppet, a game is to play.
+N 642.K83.AK7.AQ65 | 1C P 1N P 2C P 2N P 3C P 4C P | 5C | to play
+N AQ3.AKJ94.QJT7.8 | 1C P 1N P 2C P 2N P 3C P 4C P | 4D | after 4C, 4D is the control ask, not the puppet
+
+# The teller passes 3NT and completes the puppet.
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3N P | P | passes 3NT
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D P | 4H | completes the puppet, never a pass
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D P 4H P 4S P | P | 4S after the puppet is to play, not the control ask
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D P 4H P 5C P | P | 5C after the puppet is to play
+S KQ762.AQ4.75.QJ6 | 1C P 1H P 1S P 2N P 3C P 3D P 3N P | P | three controls: passes
+# Too strong to be signed off on: the count at once, four on the first step (a balanced hand from
+# 15 HCP; another with four controls and 13 HCP, or five).
+S AQ.Q92.AT3.QJT73 | 1C P 1N P 2C P 2S P 2N P 3D P 3N P | 4C | four controls
+S KJ7.KT4.K87.AJT6 | 1C P 2D P 2H P 3C P 3D P 3H P 3N P | 4D | balanced 15, five controls
+S AKT32.43.8.AK854 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3H P 3N P | 4H | six controls
+S AKJ85.A54.A63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3N P | 4S | seven controls
+S JT.KJ84.AK97.QJ5 | 1C P 2D P 2H P 2S P 2N P 3S P 4D P | 4S | over the puppet, four controls: above 4H
+S AJ652.A74.J5.K94 | 1C P 1H P 1S P 2N P 3C P 3D P 4D P | 4N | over the puppet, five controls
+S A973.KJ53.KQ5.Q2 | 1C P 2D P 2H P 2N P 3C P 4C P 4D P | 5C | after 4C, 4D is the control ask: four controls, 0-2 on the first step
+# The asker goes on from the count: a contract or an ask, and partner answers the ask.
+N Q94.KQ7.KQ52.AK3 | 1C P 1H P 1S P 2S P 2N P 3D P 3N P 4S P | 7N | seven controls: every ace and king is ours
+N KJ642.KT8.KJ4.AK | 1C P 1N P 2C P 2S P 2N P 3D P 3N P 4C P | 4N | four controls are not enough: 4NT to play
+N KQ.A732.65.AK764 | 1C P 2D P 2H P 2S P 2N P 3S P 4D P 4S P | 6H | a slam after the override
+# A sign-off after the count is not overridden (pp. 225-228).
+S KQ852.A54.K63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C P 4S P | P | the count was shown: pass
+
+# Interference. A double changes nothing.
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3N X | P | 3NT doubled: passes as before
+S AKJ85.A54.A63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3N X | 4S | 3NT doubled: the override as before
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D X | 4H | the puppet doubled: completed, not passed
+N AQJ6.K6.KQT83.J5 | 1C P 2D P 2H P 2S P 2N P 3H P 4D P 4H X | 4S | the answer doubled: the game as before
+N Q43.AQ2.K86.KQJ5 | 1C P 1H P 1S P 3D P 3N X P P | P | 3NT doubled and passed round: placed already
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D P 4H P 4S X | P | the game doubled: pass
+# A bid of theirs ends the relay: no override and no completion, and the asker is there to act.
+S AKJ85.A54.A63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3N 4C | P | 3NT overcalled: no count
+S KQ852.A54.J63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 4D 4H | P | the puppet overcalled: nothing to complete
+N Q94.KQ7.KQ52.AK3 | 1C P 1H P 1S P 2S P 2N P 3D P 4D 4H P P | X | the puppet overcalled and passed round
+
+# The old relay (`slam_stop` off) never signs off before the count.
+card    Standard-Modern-Precision-KK bidding_conventions/kk_relay:slam_stop=false
+N Q43.AQ2.K86.KQJ5 | 1C P 1H P 1S P 3D P | 3H | the control ask, always

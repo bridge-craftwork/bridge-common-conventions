@@ -159,6 +159,71 @@ when asked relay, relay.ready, partner.relay.denial
       artificial
       priority 8
 
+# The asker signed off before asking the controls (pp. 189, 200-205). 3NT is passed and the 4D
+# puppet completed with 4H, unless the hand is too strong to have been signed off on: then the
+# count at once, four controls on the first step. The count is settled by it, and the asker
+# goes on from there. No other sign-off is overridden.
+define kk_super = (kk_bal, hcp>=15, relay.controls>=4) | (!kk_bal, (relay.controls>=5 | (relay.controls=4, hcp>=13)))
+
+when kk_quiet, asked kk_stop, relay.ready
+  P  "KK Relay: passes 3NT, not a maximum"
+      shows !kk_super
+      priority 10
+  step(1)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=4
+      artificial
+      priority 10
+  step(2)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=5
+      artificial
+      priority 10
+  step(3)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=6
+      artificial
+      priority 10
+  step(4)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=7
+      artificial
+      priority 10
+  step(5)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=8
+      artificial
+      priority 10
+  step(6)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls>=9
+      artificial
+      priority 10
+
+when kk_quiet, asked kk_puppet, relay.ready
+  4H  "KK Relay: completes the puppet, not a maximum"  alert
+      shows !kk_super
+      artificial
+      priority 10
+  step(2)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=4
+      artificial
+      priority 10
+  step(3)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=5
+      artificial
+      priority 10
+  step(4)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=6
+      artificial
+      priority 10
+  step(5)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=7
+      artificial
+      priority 10
+  step(6)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls=8
+      artificial
+      priority 10
+  step(7)  "KK Relay: too strong for the sign-off, {known(relay.controls)} controls"  alert
+      shows kk_super, relay.controls>=9
+      artificial
+      priority 10
+
 # The equal-short short two-suiter shows 5-4-2-2 or 7-4-1-1: the 4C step of the control
 # answers is the 7-4-1-1 hand's and the counts above it skip it (Ch. 13, p. 191). Once
 # 4C is bid the pattern is exact: the asker then asks the controls with the next step, 4D, and
