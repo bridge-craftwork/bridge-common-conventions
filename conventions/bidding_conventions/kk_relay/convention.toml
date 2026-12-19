@@ -32,14 +32,14 @@ level = 10
 [treatments.room_check]
 kind = "bool"
 label = "Death Response check"
-desc = "Before a relay the asker checks that the worst answer still lets him stop in game in a known fit; if not, he signs off there"
+desc = "Before the control ask the asker checks that the worst answer still lets him stop in game in a known fit; if not, he signs off there"
 default = false
 level = 10
 
 [treatments.slam_stop]
 kind = "bool"
 label = "Slam stop"
-desc = "After the control count the asker stops relaying where an ace is missing or the next answer could pass six of the trump suit without the keys for a grand, and places the contract"
+desc = "After the control count the asker relays only while the next question is worth more than the best contract he can place now, and then places that contract"
 default = true
 level = 10
 
