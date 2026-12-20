@@ -583,3 +583,52 @@ Taking the overrides out of an earlier version cost 295 IMPs on the 6,500. Partn
 
 Open: after a bid of theirs over a sign-off nothing in the pack describes the teller's maximum, so he passes
 and the asker acts. The remaining odd contracts mostly follow an ask that was worth making.
+
+## The reading check and the foreign-partner check (step 7 of the finish plan, 2026-12-19)
+
+**Does partner read each call as it was meant?** `rbb bid-pbn --json --check-readings` compares, call by call,
+the rule that chose a call with the rule partner reads it by, and the caller's hand with what the reading
+allows. 4,000 deals at IMPs and again at matchpoints: 6,132 relay auctions, about 65,000
+calls of ours. All placements, 3NT sign-offs, puppets, corrections after the puppet and overrides were read as
+meant. Four things were not, or should not have happened, and are fixed:
+
+| Found | How often | Fix |
+|---|---|---|
+| The denial ask over 4H from a teller with six spades is 4NT (the step goes over 4S), read as the queen shortcut: he showed queens | 6 of the 8,000 boards | the shortcut is off there (`kk_shortcut_now`) |
+| 6NT to play over 6H (teller with six spades) read as a denial ask: he bid seven. Over 6S, 6NT was an ask by rule, and every answer to it is at the seven level | 1 board misread; 7 auctions change with both fixes | 6NT is never an ask (`kk_go`) |
+| Teller a passed hand (9-10 HCP): his range can leave one exact shape before the tree is done, and the next shape relay was read as the control ask | 24 of 4,000 boards with the responder dealer | a shape relay outranks the control ask (priority 7) |
+| No relay at all: partner's lengths were exact from natural bidding (1C - 1D, or a 1D, 1H or 2C opening) and the asker's rules took over. He answered a quantitative 4NT or Exclusion with a "control ask", and "puppeted" with 4D after 1C - 1D | 2 of 2,145 void deals at each scoring; 3 of 3,200 SCS boards | `kk_running`: a positive response, and the opener is not the limited hand. The shape relays now say `sets captain=me` |
+
+Against the rules before, same deals: at IMPs 7 auctions change, +28 (3 boards better, 0 worse); at matchpoints
+7, two better and two worse; void deals 6 at each scoring, one better and one worse. The fixes are for meaning, not score.
+
+**A partner who is not Rusty.** With KK off, nothing changed: BBA's auctions, 20 boards a scenario, 6,885 boards and
+66,218 calls, read the same by the rules before the placement and after it. With KK on for North-South over
+BBA's SCS 1C auctions (3,200 boards, 35,616 calls; BBA does not play KK, so this is a partner who leaves the
+system), 17 calls lost their reading and 48 gained one. 14 of the 17 follow one change of meaning:
+
+- **Once the count is shown, the asker's 4NT is to play** unless it is the step or the queen shortcut. Before, the
+  generic keycard ask had it, and the teller answered keycards. It is the definition of the placements: every call
+  of the asker that is not an ask is a contract. A partner who means it as keycard will be passed.
+
+The others: one 4D that was read as a KK answer after a 2C opening (the last row of the table), 5NT over a 3NT
+sign-off, and 6C over 5C to play.
+Our own call changed on 122 of BBA's positions: placements, sign-offs and overrides, or the leaks above.
+
+**A KK partner who decides by other rules**: the 4,583 relay auctions of our own rules before the placement
+(52,309 calls), read by today's rules. 93 asks are read as something else, and 78 answers to them have no reading:
+
+- 67 times 6NT over 6S or 6H. It was the next denial ask and is now to play, so a partner who relays on with 6NT
+  is passed there. Ours, not from the book: every answer is at the seven level, so the ask cannot stop in six, and
+  by our own odds it was worth asking on 1 of the 8,000 boards above.
+- 15 times the old 4NT shortcut over 4H, the fault in the first row of the table.
+- 11 times a relay at the seven level, which has been a contract since the placement.
+
+Not fixed, all known or outside KK:
+
+- **Shapes the tree does not cover** (above): 19 deals of the 4,000, all the remaining misreads in relays
+  but two openers with a nine-card suit (read as at most eight). The
+  19 end 10.5 IMPs a board below par, the other relay auctions 4.5. Still Rick's choice.
+- After 1C - 1H and interference opener's jump to 4S (15 HCP or more, six spades) is read as merely competing: 18 boards. The
+  rules are `rules/base/base.bid` and `rules/competitive/total-tricks.bid`, not KK.
+- A `.bbsa` cannot hold `kk_relay`: a corpus check on such a file plays plain Precision and passes. Use the JSON card.

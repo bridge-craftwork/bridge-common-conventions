@@ -358,7 +358,10 @@ def render(g):
         kind = item[0]
         if kind == "relay":
             _, prefix, rc = item
-            add(prefix, '  %s  "KK Relay: relay, asks for the next step of the shape"  alert\n      artificial\n      priority 6\n' % rc)
+            # Above the control ask (6): a passed hand's range may leave one shape before the tree is done,
+            # and the step is still the shape's, whose answer the teller gives.
+            # The first relay makes the asker the captain; the asker's rules read a running relay by it.
+            add(prefix, '  %s  "KK Relay: relay, asks for the next step of the shape"  alert\n      artificial\n      sets captain=me\n      priority 7\n' % rc)
         elif kind == "go":
             _, prefix, call, means, shows, extra = item
             add(prefix, teller_text(call, means, shows, extra, artificial=True))

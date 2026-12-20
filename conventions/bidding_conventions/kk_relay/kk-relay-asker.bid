@@ -32,10 +32,16 @@ module kk-relay-asker "KK Relay: control and denial asks"
 # counts a double, `they.level` does not). A bid of theirs ends the relay, as before. The
 # generated contexts (shape, answers, end of the line) carry the same condition.
 define kk_quiet = !(maybe they.level >= 1) | (they.level = 1, they.strain is D)
+# A relay is running: the response was positive (9 or more HCP; 1D is the negative, and opener's rebids
+# over it are precision_1c's) and the opener is not the limited hand: the shape relays, the asks and the
+# sign-offs make him the captain, and after a natural opening, which is limited, the responder is. Exact
+# lengths alone are not a relay: natural bidding can show them too. (The direct 3H, 3S and 3NT responses
+# show the exact shape before any relay: nobody is captain yet.)
+define kk_running = !(we.captain is partner), partner.hcp.min >= 9
 # The asker's turn is an answer to be read: partner's last call is a bid. After the asker's own
 # placing call (a sign-off) has been doubled, partner passes and the turn comes round again, with
 # the old state: the contract is placed and nothing here may place it twice.
-define kk_asking = kk_quiet, !(partner.last = P), !kk_puppet_done
+define kk_asking = kk_quiet, kk_running, !(partner.last = P), !kk_puppet_done
 # The 4D puppet came back as 4H: the asker names the contract (below), and nothing is an ask.
 define kk_puppet_done = answered kk_puppet, partner.last = 4H
 # Spades are the game the puppet leads to: a known fit of eight, no longer one in hearts.
@@ -147,10 +153,14 @@ when me.opened, kk_asking, slam_stop, control_ask, partner.relay.ready, !partner
 # (notrump: every ace and king). It must also be in a known fit of eight.
 # Once the answer is above 6NT there is nothing else.
 #
-# Above 6S the next step is at the seven level, where every answer leaves us in seven: no more
-# questions, so a bid of seven is always a contract.
-define kk_go = !slam_stop | (partner.last <= 6S, we.worth_ask(denial))
-define kk_shortcut_now = queen_shortcut, answered relay, !partner.relay.denial, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H
+# 6NT is never an ask: every answer to it is at the seven level, so it would commit us to a grand on
+# the count of tricks alone. It is the step over 6S, and over 6H when the teller has six spades (the
+# step goes over 6S). There, and higher, there are no more questions: 6NT and seven are contracts.
+#
+# The shortcut is a jump past the step. Over 4H from a teller with six spades the step goes over 4S
+# and is 4NT itself: there it is the denial ask.
+define kk_go = !slam_stop | (partner.last <= 6H, !(partner.last = 6H, partner.S.min >= 6), we.worth_ask(denial))
+define kk_shortcut_now = queen_shortcut, answered relay, !partner.relay.denial, partner.relay.controls >= 4, !partner.balanced, partner.last >= 4C, partner.last <= 4H, !(partner.last = 4H, partner.S.min >= 6)
 
 # The count is settled and some item is still open: the next step asks the next
 # denial item (p. 228), while it is worth asking. Once the walk has nothing left the asker
