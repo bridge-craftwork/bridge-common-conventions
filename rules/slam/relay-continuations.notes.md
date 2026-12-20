@@ -412,6 +412,8 @@ not 3M (a control bid at the four level) might win back the 4M losses.
 
 - 2026-12-14 (the 15-16 responder): Rick's ruling (option b) via the coordinator; `we.worth_yes` gate after rkcb-1430.notes.md "1x P 1M P 4M: the ask on `worth_yes` only"; the 4m slam try past 3NT after the fourth suit is standard practice, not yet cited; sets S-SOLN, S-SOLU (rusty-bidding-bot bcc-worktrees/sol-unb/sets.sh), S-SJS, S-SJS2, S-SJS3.
 
+- 2026-12-20 (Rick, board 37 of Strong Club & 8+ Resp, SMP + KK): the pass of opener's sign-off moved from priority 5 to 12, above Kickback's ask (11). At 5 it lost to 4S over hearts, whose point count (30 on opener's floor) asked with 12 opposite 14-15 and played 5H. On 200 layouts fitting the auction, double dummy: 4H makes 80%, 5H 44%, 6H 7%. To come: the keycard asks on `we.worth_ask` with answer lists, which also weighs what the answers cost.
+
 Read 2026-12-13, as in `docs/strong-one-level-path.md` "Sources":
 
 - Larry Cohen, "1-level Wrap-up (Part 1)", https://larryco.com/bridge-articles/1-level-wrap-up-part-1 : jumps invitational, fourth suit forcing game forcing, a natural forcing bid next turn.

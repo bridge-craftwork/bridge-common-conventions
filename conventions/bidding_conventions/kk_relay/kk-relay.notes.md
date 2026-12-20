@@ -508,6 +508,12 @@ Decisions (ours, by measurement; they can be taken back one by one):
 - **`slam_stop=false`** still restores the unconditional relay; the generated teller cases use it.
 - **Retired tuning values:** `tuning.slam.kk_relay.open_keycards_slam_min`, `nt_over_suit` and
   `grand_floor`. New: `tuning.slam.place.tie` (30) and `tuning.slam.place.ask_margin` (0).
+- **`tuning.slam.place.ask_depth`** (3) and **`ask_depth_level`** (6; Rick, 2026-12-20): how many questions ahead an
+  ask is valued, and the lowest level of the best contract now at which it looks further than one. The relay looks
+  three ahead only when it has a slam already: there it finds more grands. 17,000 fresh boards on the corrected trick
+  count, against one ahead: +1,857 IMPs (SE 249); matchpoints +188 boards net (SE 25). Below slam the deeper look
+  only added asks and odd contracts (rusty-bidding-bot docs/kk-relay-finish.md 10.3). Needs engine v0.32.0; older
+  ones look one ahead (v0.31.3 and before ignore both keys).
 
 Measured 2026-12-18 (rbb main 177f4d2, language 12; N/S Standard-Modern-Precision-KK, E/W
 21GF-DEFAULT, scoring IMP, double dummy, IMPs to N/S against pack main 7fd0c9f):
