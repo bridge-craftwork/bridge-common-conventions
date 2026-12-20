@@ -72,7 +72,7 @@ N 7.KQ863.KQJ752.9 | 1C P 1S P 1N P 2D P 2H P 2S P 2N P 3D P 3H P 3S P 4C P 4D P
 N 53.AQT5.QJ.QT963 | 1C P 1S P 1N P 2C P 2D P 2H P 2S P 3C P 3D P 3H P 3S P 4C P 4D P 5C P 5D P 5S P 5N P 6C P 6D P | 6H | 6D, our fit, is the ask
 N Q9876.AT654.A.Q6 | 1C P 1H P 1S P 1N P 2C P 2S P 2N P 3C P 3D P 3H P 3S P 4D P 4N P 5D P 5H P 5N P 6C P 6D P 6H P | 6S | 6H, our fit, is the ask
 N J8.AK93.K976.953 | 1C P 2D P 2H P 2S P 2N P 3S P 4C P 4S P 4N P 5C P 5D P 5S P 5N P 6C P 6D P 6H P 6S P | 6N | 6S, our fit, is the ask
-N KJT9653.K75.KT.J | 1C P 1H P 1S P 3N P 4C P 4H P 4N P 5H P 5N P 6C P 6D P 6H P 6N P | 7C | 6NT is the ask
+N KJT9653.K75.KT.J | 1C P 1H P 1S P 3N P 4C P 4H P 4N P 5H P 5N P 6C P 6D P 6H P 6N P | P | 6NT is never an ask: it is to play
 dealer  N
 S AQ653..AT2.KT842 | 1C P 1H P 1S P 2C P 2D P 2S P 2N P 3C P 3D P 3S P 4C P 4N P 5C P 5N P 6C P | 6D | 6C, our fit, is the ask
 
@@ -92,3 +92,29 @@ N AQ5.A4.KQ53.KQ62 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P | 4D | th
 S AJ54.KQJ7653.2.4 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P 4D P | 4S | three controls
 # a double of the ask changes nothing
 S AJ54.KQJ7653.2.4 | 1C P 1H P 1S P 1N P 2C P 2H P 2S P 3C P 3D P 4C P 4D X | 4S | a double takes no step
+
+# The reading check (2026-12-19): the asker and the teller take a call the same way. The teller has six
+# spades, so the step over his 4H goes over 4S to 4NT: the denial ask, not the queen shortcut. He goes on
+# with the ace-king items, and shows the heart king and no diamond honour or both over 5D.
+card    Standard-Modern-Precision-KK
+dealer  N
+vul     None
+scoring IMP
+S AK7643.KQ7.Q4.53 | 1C P 1H P 1S P 3C P 3D P 3N P 4C P 4H P 4N P 5C P 5D P | 5S | 4NT was the denial ask: aces and kings, not queens
+# Over 6H the step would be 6NT, and every answer at the seven level: 6NT is to play, over 6S too.
+S KQ8532.J4.A8.AJ6 | 1C P 1H P 1S P 2S P 2N P 3C P 3D P 3H P 3S P 4H P 4N P 5D P 5H P 5S P 5N P 6C P 6D P 6H P 6N P | P | 6NT over 6H is to play
+# A teller who passed first has 9 or 10 HCP, and that may leave one shape before the tree is done. The step
+# is still the next shape relay, not the control ask: he finishes his shape.
+dealer  S
+S KT632.J7.J75.KJ6 | P P 1C P 1H P 1S P 2S P 2N P | 3D | 2NT still asks for shape
+# No relay is running: natural bidding has made partner's four lengths exact, and that is not a KK
+# auction. His 4NT is quantitative, his 5C Exclusion (opener took both as his turn to ask for controls).
+dealer  S
+vul     EW
+S 3.AKQJT962.J54.5 | 1H P 1S P 2H P 3N P 4H P 4N P | !5C | quantitative 4NT, no control ask
+vul     NS
+N AQ984.AJ6.AQT42. | 1D P 1S P 1N P 2D P 2N P 3D P 3N P 5C P 5D P | !6D | 5D is the keycard answer, not an ask for controls
+# 1D is the negative: opener's rebids are natural, and his own 4D over 3NT is not the puppet.
+dealer  N
+vul     None
+N AK2.AKJ76.5.AQ64 | 1C P 1D P 1H P 1N P 3C P 3N P | !4D | no relay after the negative

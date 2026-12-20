@@ -43,42 +43,50 @@ after 1C:strong_club (*) when kk_quiet
 after 1C:strong_club (*) 1H (*) when kk_quiet
   1S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) when kk_quiet
   1N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) when kk_quiet
   2C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) when kk_quiet
   1N  "KK Relay: spades with hearts, or three suits with a short minor"  alert
@@ -291,132 +299,158 @@ after 1C:strong_club (*) 3C (*) 3D (*) when kk_quiet
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) when kk_quiet
   2C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) when kk_quiet
   2D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) when kk_quiet
   2D  "KK Relay: three suits with a short minor"  alert
@@ -877,132 +911,158 @@ after 1C:strong_club (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) when kk_quiet
   2H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2S  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) when kk_quiet
   2N  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2H (*) 2S (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) when kk_quiet
   2N  "KK Relay: high-short"  alert
@@ -1379,87 +1439,104 @@ after 1C:strong_club (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) 3D (*) when kk_quiet
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) when kk_quiet
   3C  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2C (*) 2D (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1S (*) 1N (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1N (*) 2C (*) 2D (*) 2H (*) 2S (*) 2N (*) 3D (*) when kk_quiet
   3H  "KK Relay: relay, asks for the next step of the shape"  alert
       artificial
-      priority 6
+      sets captain=me
+      priority 7
 
 after 1C:strong_club (*) 1H (*) 1S (*) 1N (*) 2C (*) 2D (*) 2H (*) 2N (*) 3C (*) when kk_quiet
   3D  "KK Relay: high shortness, 4441"  alert
