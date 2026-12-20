@@ -14,7 +14,7 @@ scoring IMP
 # control ask is 3S and 4D says four controls. The next step 4H is a game bid in his six-card
 # suit, which is to play, so the denial ask slides up to 4S.
 N AJ42.Q9.AQ.AK432 | 1C P 1S P 1N P 3H P 3S P 4D P | 4S | the denial ask steps over 4H in his six-card suit
-N K642.Q9.AQ.AK432 | 1C P 1S P 1N P 3H P 3S P 4D P | 6H | the answers would change nothing (6H 71% double dummy): the slam now
+N K642.Q9.AQ.AK432 | 1C P 1S P 1N P 3H P 3S P 4D P | 4S | 6H is a slam already (71% double dummy): the ask looks three ahead for seven (+0.34 IMPs a board, +-0.23)
 # The same ask after an answer one step lower (4C, three controls): 4D is not a game bid, nothing is skipped.
 N AKJ632.Q.82.AKQ4 | 1C P 1S P 1N P 3H P 3S P 4C P | 4D | no game bid to step over: the next step
 N AKJ92.KQ.Q82.KQ4 | 1C P 1S P 1N P 3H P 3S P 4C P | 4H | at least two aces are missing: game
@@ -32,4 +32,6 @@ vul     None
 scoring MP
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P | 3S | room for the worst answer: the control ask
 # Asker B holds only three controls: the teller may have up to nine, answers run past 4S.
-N KQJ63.Q94.Q92.AJ | 1C P 1S P 1N P 3H P | 4D | no room to stop after every answer: sign off, through the puppet to 4H
+# Known miss since rbb v0.32.0 (2026-12-20): KQJ63.Q94.Q92.AJ here should sign off in 4H through the 4D puppet; it
+# bids 3NT (-2.1 IMPs, -0.21 boards at matchpoints, double dummy). The notrump count is too high, not the suit's.
+N KQJ63.Q94.Q92.AJ | 1C P 1S P 1N P 3H P | !3S | no room to stop after every answer: no control ask

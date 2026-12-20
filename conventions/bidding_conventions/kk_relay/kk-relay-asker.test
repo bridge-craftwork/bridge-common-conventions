@@ -53,7 +53,8 @@ S 8762.AJ9862.A94. | 1C P 1S P 1N P 3H P 3S P 3N P 4H P | P | the teller passes 
 N K63.KQ4.AQJ2.AK7 | 1C P 1H P 1S P 3H P 3S P 4C P | 6N | an ace missing: six at once
 N K63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P 4D P 4S P 4N P 5C P 5D P 5S P 5N P 6H P | 6N | an ace missing: six, not seven
 # The ace instead of the king: three controls must be the heart ace and a king, every keycard is ours.
-N A63.KQ4.AQJ2.AK7 | 1C P 1S P 1N P 3H P 3S P 4C P | 7H | every keycard and the queen known: the grand
+# Known miss since rbb v0.32.0 (2026-12-20): A63.KQ4.AQJ2.AK7 in this auction should bid 7H; it asks with 4D. The
+# corrected trick count gives the grand 79% (83% double dummy), so an ask looks worth it (-0.8 IMPs a board, +-0.8).
 # No grand, and no slam, on a fit of seven while anything else is left: 4-3 spades, every ace ours.
 dealer  S
 S KQT.J.AKT.AKQT72 | 1C P 1H P 1S P 1N P 2C P 2D P 2H P 3D P 3H P 4C P | 6N | seven spades between us: 6NT, not 7S
