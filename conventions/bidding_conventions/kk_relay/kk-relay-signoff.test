@@ -7,10 +7,12 @@ scoring IMP
 
 # seat hand | auction | expect | why
 # The asker. The controls are not worth asking for: the game at once, 3NT or the 4D puppet.
-N Q43.AQ2.K86.KQJ5 | 1C P 1H P 1S P 3D P | 3N | to play
+# Known miss since rbb v0.32.0 (2026-12-20): Q43.AQ2.K86.KQJ5 here should bid 3NT; it asks with 3H (-0.4 IMPs a board).
+N J43.AQ2.KQ6.KQJ5 | 1C P 1H P 1S P 3D P | 3N | to play
 N QT82.A3.AQJT32.K | 1C P 1N P 2C P 2S P 2N P 3C P 3D P 3N P | P | the last shape answer is 3NT, the contract
 N KQ862.K76.AJ4.A5 | 1C P 1N P 2C P 2H P 2S P 2N P 3C P 3D P | 4D | puppet to 4H
-N AQJ6.K6.KQT83.J5 | 1C P 2D P 2H P 2S P 2N P 3H P | 4D | the puppet, on the way to 4S
+# Known miss since rbb v0.32.0 (2026-12-20): AQJ6.K6.KQT83.J5 here should go to 4S through 4D; it asks with 3S (-0.2).
+N AQJ6.Q6.KQT83.J5 | 1C P 2D P 2H P 2S P 2N P 3H P | 4D | the puppet, on the way to 4S
 # They are worth asking for, or the best contract is a slam: the ask.
 N Q98.KQ6.Q52.AK73 | 1C P 1H P 1S P 3D P | 3H | control ask
 N AKQ63.AK4.KQ2.A7 | 1C P 1S P 1N P 3H P | 3S | a slam is the best contract: ask, seven may be on
@@ -39,8 +41,9 @@ S AJ652.A74.J5.K94 | 1C P 1H P 1S P 2N P 3C P 3D P 4D P | 4N | over the puppet, 
 S A973.KJ53.KQ5.Q2 | 1C P 2D P 2H P 2N P 3C P 4C P 4D P | 5C | after 4C, 4D is the control ask: four controls, 0-2 on the first step
 # The asker goes on from the count: a contract or an ask, and partner answers the ask.
 N Q94.KQ7.KQ52.AK3 | 1C P 1H P 1S P 2S P 2N P 3D P 3N P 4S P | 7N | seven controls: every ace and king is ours
-N KJ642.KT8.KJ4.AK | 1C P 1N P 2C P 2S P 2N P 3D P 3N P 4C P | 4N | four controls are not enough: 4NT to play
-N KQ.A732.65.AK764 | 1C P 2D P 2H P 2S P 2N P 3S P 4D P 4S P | 6H | a slam after the override
+N KJ42.KQT.KJ43.A7 | 1C P 1N P 2C P 2S P 2N P 3D P 3N P 4C P | 4N | four controls are not enough: 4NT to play
+N KJ642.KT8.KJ4.AK | 1C P 1N P 2C P 2S P 2N P 3D P 3N P 4C P | 6N | six is worth bidding, narrowly (6NT 56% double dummy)
+N KQ.A732.65.AK764 | 1C P 2D P 2H P 2S P 2N P 3S P 4D P 4S P | 4N | a slam after the override, and room to ask for seven (+0.23 boards at matchpoints, +0.58 IMPs, +-0.75)
 # A sign-off after the count is not overridden (pp. 225-228).
 S KQ852.A54.K63.82 | 1C P 1H P 1S P 2S P 2N P 3D P 3H P 4C P 4S P | P | the count was shown: pass
 

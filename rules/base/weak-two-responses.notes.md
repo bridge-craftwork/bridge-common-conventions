@@ -382,6 +382,13 @@ twelve tricks made) need either the solid suit or responder's own suit.
   found that says otherwise (bridgebum's Ogust page only says "rebids
   by the Ogust bidder are natural"; Neil Timm's Ogust handout covers
   game only).
+  **Gap (2026-12-20):** the general quantitative 4NT over a 3NT rebid
+  (rules/slam/over-3nt.bid) is still offered here, after 2NT - 3NT
+  showing AKQ. A responder with a five-card major of his own and 22 or
+  more HCP bids it as an invitation, opener reads keycard in his minor, and
+  they play six of the minor opposite a singleton (6D 57% double dummy where
+  6NT is cold). Reading strength and honours together
+  (rusty-bidding-bot#243) makes it more frequent; not fixed here.
 - **With two or more trumps** the ask needs slam-entry's count
   (`fit_slam_values`: 31 on opener's floor for the support hand, or 32
   on his maximum with four losers or fewer, his range seven wide or
