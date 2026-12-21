@@ -205,6 +205,22 @@ leak, a fallback below a convention's own calls in its auctions (after
 a transfer is completed, after fourth suit forcing), and it never
 outranks those calls.
 
+## Stoppers: their suits only (Rick 2026-12-20)
+
+`gp_stopped` asked every suit we had not bid to be stopped, so with
+partner's 2NT in 1H 2D P 2NT P and clubs held without a stopper, the 3NT
+placement failed (Brill daily board 2). Rick's ruling: where the
+opponents have bid a suit, the first notrump bidder on our side promises
+a stopper in that suit (their suits only), partner's notrump covers
+them (raising 2NT, like 1NT-3NT, needs none), and suits nobody has bid
+never need one. Done in `gp_stopped` for contested auctions
+(`gp_contested`). **Open question for Rick:** the 2026-12-17 tests in
+game-force.test (uncontested; 4H/4S/5C chosen over 3NT with an unbid
+suit unstopped) read the other way, and so does Stayman's quantitative
+4NT; read literally, "suits nobody bid need none" would flip them to
+3NT. They are left as they were (uncontested auctions keep the old
+condition) until he rules.
+
 ## Sources
 
 - Rick's rulings, 2026-09-30 (quoted above).
@@ -220,3 +236,4 @@ outranks those calls.
   major fit, notrump with the suits stopped, a 7-card major fit without
   a stopper, a minor game) and the pattern-out with a 6-4 or 5-5:
   standard practice, not yet cited.
+- Stoppers in their suits only (2026-12-20): Rick 2026-12-20 ruling.

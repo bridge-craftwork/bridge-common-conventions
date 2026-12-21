@@ -248,3 +248,21 @@ E  AQJ2.K72.Q542.QJ         | 1S P P 2H P        | 4H     | 14 HCP, three hearts
 E  KQJ2.A72.6542.QJ         | 1S P P 2H X        | 3H     | over their double too
 W  5.AKJ72.K54.A642         | 1S P P 2H P 3H P   | 4H     | the balancer with the top of his range accepts
 W  5.KJ972.Q54.K642         | 1S P P 2H P 3H P   | P      | a minimum declines
+
+# ── Answering advancer's invitation: one family, not one rule per sequence
+# (Rick 2026-12-20 ruling; Brill daily board 2, 1H 2D P 2NT P). Advancer's
+# 2NT sets `ask=nt_invite`, so the overcaller answers with the shared
+# notrump answer (one-nt.bid) instead of the defender's pass fallback.
+card    21GF-GIB
+dealer  E
+vul     NS
+S KQ96..AKJT873.T5          | 1H 2D P 2N P       | 3NT    | Brill board 2 (13 HCP, 5D 7-0 shape): accepts the 2NT invitation; clubs need no stopper, partner's 2NT promised the heart one
+S AJ96.2.KJT87.Q54          | 1H 2D P 2N P       | P      | 11 HCP: a minimum declines
+S AKJ96.2.KQT87.54          | 1H 2D P 2N P       | 3NT    | another accepting hand, same family
+# The suit invitation after an overcall raise: the same answer family.
+N AQ963.K5.84.Q982          | 1D 1S P 2S P 3S P  | 4S     | advancer accepts the overcaller's try (rebids.bid: asked invite)
+S KQ963.K5.84.Q982          | 1D 1S P 2S P       | P      | the overcaller declines to try with a minimum
+# The first notrump bidder over their suit holds a stopper in it (Rick
+# 2026-12-20); suits nobody bid need none.
+N AQ42.KJ3.K5.Q982          | 1H 2D P            | 3NT    | the first notrump: a heart stopper
+N AQ42.J83.K5.AQ82          | 1H 2D P            | !3NT   | no heart stopper: no notrump

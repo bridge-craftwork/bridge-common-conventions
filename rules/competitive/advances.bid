@@ -324,6 +324,7 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is S | (x is H
   2N  "{t_stopper_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_stopper_points_max
       when  stop(x), y<=2
+      sets  ask=nt_invite
   3N  "13+ total points, balanced, a stopper in {x}"
       shows balanced, strength(hcp+length_points, hcp, two_min)>=game
       when  stop(x), y<=2

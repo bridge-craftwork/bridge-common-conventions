@@ -108,7 +108,9 @@ when we.gf, !game_reached, !they.bid
 # partner's natural call, this placement now decides.
 define gp_reader = bare(C), !bare(C)
 define gp_may_place = we.gf | we.forcing = round | !(we.captain is partner) | gp_reader
-define gp_stopped = (we.named(C) | stop(C)), (we.named(D) | stop(D)), (we.named(H) | stop(H)), (we.named(S) | stop(S))
+define gp_theirs(x) = lho.named(x) | rho.named(x)
+define gp_contested = gp_theirs(C) | gp_theirs(D) | gp_theirs(H) | gp_theirs(S)
+define gp_stopped = (!gp_contested, (we.named(C) | stop(C)), (we.named(D) | stop(D)), (we.named(H) | stop(H)), (we.named(S) | stop(S))) | (gp_contested, partner.named(N) | ((!gp_theirs(C) | stop(C)), (!gp_theirs(D) | stop(D)), (!gp_theirs(H) | stop(H)), (!gp_theirs(S) | stop(S))))
 define gp_open = we.fit(S).min <= 7, we.fit(H).min <= 7
 # Two suits I have bid (y and z), ten cards or more between them; z the
 # shorter, or at 5-5 the cheaper to bid again. The bids are public (the

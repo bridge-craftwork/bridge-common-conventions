@@ -700,6 +700,29 @@ Sources: standard practice for the balancing seat (the advancer
 discounts the borrowed king, `after (1x) P (P) 1y (P)` above), not yet
 cited; the real hands are in advances.test.
 
+## Advancer's 2NT invitation is answered (Rick 2026-12-20)
+
+Brill daily board 2 (1H 2D P 2NT P, overcaller 13 HCP, ♠KQ96 ♥- ♦AKJT873
+♣T5) passed: advancer's 2NT (11-12, balanced, a heart stopper) read
+correctly but set no ask, so the only candidates were generic fallbacks
+and the defender's "No further bid" pass outranked them. Rick's ruling:
+accepting an invitation is one general mechanism, not a rule per
+sequence. The mechanism already existed: an invitation `sets
+ask=nt_invite` (or `ask=invite(x)`) and the answer rules read it
+(`one-nt.bid` "when asked nt_invite", `rebids.bid` "Answering an
+invitation"). The 2NT after an overcall was the one competitive invite
+that did not set it; it does now. No new answer rule: 3NT with the game
+band, pass below it, a major fit by the shared rules. The invitations
+after an overcall raise (3y try) already set `ask=invite(y)`.
+
+The notrump stopper rule (the same ruling, `game-force.bid`
+`gp_stopped`): when the opponents have bid a suit, the first notrump
+bidder on our side holds a stopper in that suit only; raising partner's
+notrump asks for none; suits nobody bid need none. Where the opponents
+have bid nothing the old condition (every suit we have not bid is
+stopped) stays: it is what the 2026-12-17 placement tests encode
+(see the open question in game-force.notes.md).
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,
@@ -748,3 +771,4 @@ cited; the real hands are in advances.test.
   `.rbb-cache/rr-2026-12/report.md` section 6 item 4 and worst25.md
   (boards 1 and 4); the field's calls at board 1 (2S at 5 of 5 tables in
   the pass-out seat).
+- Advancer's 2NT answered, the stopper rule (2026-12-20): Rick 2026-12-20 ruling (Brill daily, board 2); the answer family is one-nt.bid and rebids.bid, unchanged.
