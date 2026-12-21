@@ -22,7 +22,7 @@ dealer  S
 
 # ── Answering: the next control up the line ───────────────────────────
 S AKJ54.K852.K2.A3      | 1S P 2NT P 3S P 4C P             | 4D     | ♦K over partner's club control
-S KJ.AJ864.Q7.AJ72      | 1H P 2NT P 3H P 4D P             | 4NT    | every suit covered (♣A, partner's ♦, ♠K): ask. 4S past game would promise first-round control (Rick)
+S KJ.AJ864.Q7.AJ72      | 1H P 2NT P 3H P 4D P             | 4H     | my 3♥ minimum limited me: partner is captain and asks, I tell (Rick 2026-12-20; was 4NT). 4S past game would promise first-round control
 S AQT32.5.864.AQJ6      | 1S P 2NT P 3H P 4D P             | 4H     | the singleton heart is a second-round control
 S KQ982.AQ73.96.AQ      | 1S P 2NT P 3S P 4D P             | 4H     | ♥AQ over partner's diamond control
 N KQ73.T92.KQJ872.      | 1S P 3S P 4C P                   | 4D     | a limit raise, then opener's control bid: ♦KQJ and a club void
@@ -83,29 +83,49 @@ S AKQT6.K5.K8732.4      | 1S P 2NT P 3S P 4C P             | 5C     | partner's 
 
 # ── 1x P 1M P 2M/3M P: responder's slam try (2026-12-14) ─────────────
 #
-# Constructed hands. Responder one loser short of the control bid's own
-# values tries with the cheapest control; opener signs off with a
-# minimum for the raise, and responder passes the sign-off.
+# Constructed hands. Rick 2026-12-20: the captain decides by the survey
+# of partner's hands (`captain_slam_pays`, slam-entry.bid), not a loser
+# count, and the limited hand cooperates whatever its strength inside
+# the raise. With the default slam odds (the table) the survey says game
+# on these; the four survey hands are in the block below.
 card    21GF-DEFAULT
 dealer  N
-S A9873.K3.KQ72.A9      | 1C P 1S P 2S P                   | 3C     | five losers, 33 on partner's maximum: a slam try, not 4♠
+S A9873.K3.KQ72.A9      | 1C P 1S P 2S P                   | 4S     | the survey says game (was a five-loser try, 2026-12-14)
 S Q9873.KJ3.QJ7.K9      | 1C P 1S P 2S P                   | 4S     | 13 HCP, seven losers: game
 S A9873.A3.QJT7.A9      | 1C P 1S P 2S P                   | 4S     | six losers: no try (S-SJS3 board 700 made 6♠ opposite a minimum; 4♠ stands)
-N KQJ6.852.A.QT742      | 1C P 1S P 2S P 3C P              | 4S     | 12 HCP, a minimum for the raise: sign off
+N KQJ6.852.A.QT742      | 1C P 1S P 2S P 3C P              | 3D     | 12 HCP, a minimum, still cooperates: cooperation shows no extras (Rick 2026-12-20)
 N KJ62.A52.A.QT742      | 1C P 1S P 2S P 3C P              | 3D     | 14 HCP, not a minimum: cooperate with the ♦A
-S A9873.K3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | P      | partner's sign-off: the try was not an ask
+S A9873.K3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | 4NT    | partner has no control to show, every side suit is mine: the captain asks
 S AQ873.A3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | 4NT    | four losers: my own slam values, the ask over the sign-off stands
 
-# ── 1M P 2M P: opener's slam try (2026-12-14) ───────────────────────────
+# ── 1M P 2M P: opener is the captain (Rick 2026-12-20) ────────────────
 #
-# The same try for opener over the single raise (targeted set, board
-# 450: 6♠ made). Not after the limit raise 1M-3M, which lost.
+# The same rules by role: opener's control bid is the captain's, on the
+# survey; responder tells.
 card    21GF-DEFAULT
 dealer  N
-N AK8642.K3.QJ.AQ3      | 1S P 2S P                        | 3C     | five losers, the count on partner's maximum: a slam try, not 4♠
-S 953.QT86.K64.KT9      | 1S P 2S P 3C P                   | 3D     | 9 HCP, not a minimum for the raise: cooperate with the ♦K
-S 953.QT86.864.QT9      | 1S P 2S P 3C P                   | 4S     | 5 HCP, a minimum: sign off
-N AK8642.K3.QJ.AQ3      | 1S P 2S P 3C P 4S P              | P      | partner's sign-off: the try was not an ask
+N AK8642.K3.QJ.AQ3      | 1S P 2S P                        | 4S     | the survey says game (was a five-loser try, 2026-12-14)
+S 953.QT86.K64.KT9      | 1S P 2S P 3C P                   | 3D     | cooperate with the ♦K
+S 953.QT86.864.QT9      | 1S P 2S P 3C P                   | 4S     | no control to show: game
+N AK8642.K3.QJ.AQ3      | 1S P 2S P 3C P 4S P              | P      | partner has nothing to show and ♦QJ is bare: game
+
+# ── The captain's survey (Rick, 2026-12-20) ───────────────────────────
+# 1C-1S-2S, 12-15 support points. Under the trick counter's slam odds
+# (`tuning.slam.odds = counter`; partner dealt from his ranges, double
+# dummy) the survey matches the sims of 2026-12-20 (400 deals each): AKT86 6S
+# 62%, every side suit controlled -> ask; KQJT9752 6S 15% -> game;
+# K983 54%, close -> game; AKQ93 (board 861) a diamond unprotected -> the
+# control bid, then the ask once 3D covers diamonds. The default slam
+# odds (the table) say game on all four: see control-bids.notes.md.
+card    21GF-DEFAULT tuning.slam.odds=counter
+dealer  N
+S AKT86.AJ762.K6.7      | 1C P 1S P 2S P                   | 4NT    | every side suit controlled in my hand, slam worth it: ask
+S KQJT9752.J.Q.K63      | 1C P 1S P 2S P                   | 4S     | the survey says game
+S K983.KQ5.A3.AQ72      | 1C P 1S P 2S P                   | 4S     | 54%, short of the break-even: game
+S AKQ93.8.QJ842.KJ      | 1C P 1S P 2S P                   | 3C     | ♦QJ842 unprotected: the cheapest control
+N J742.QJ4.KT9.AQ3      | 1C P 1S P 2S P 3C P              | 3D     | the limited hand tells: ♦K
+S AKQ93.8.QJ842.KJ      | 1C P 1S P 2S P 3C P 3D P         | 4NT    | every side suit covered: the captain asks, no more control bids
+N J742.QJ4.KT9.AQ3      | 1C P 1S P 2S P 3C P 3D P 3H P    | 4S     | board 861: the limited hand never asks (was 4NT); nothing more to show
 
 # ── Captaincy gates our choice, not our reading (2026-12-15) ──────────
 # The limited hand never starts a control bid (slam-entry.bid), but when
@@ -121,3 +141,25 @@ N KQ3.AQ932.6.AQ75      | P P 1H P 2C P 3D P 4C P          | 4D     | partner's 
 N 2.KJT82.AQ3.AJT4      | P P 1H P 2C P 3S P 4C P          | 4D     | the same over my 3♠ (Drury b19)
 S AK952.4.KQJ.KT84      | 1S P 2S P 2NT P 3C P             | 3D     | partner's single raise limited him; his 3♣ over my try is a control bid (Help_Suit_Game_Try b11)
 N QJT5.T8.932.AKQT      | 1D P 1S P 3S P 3NT P 4C P        | 4S     | opener's jump raise limited him; his 4♣ is a control bid, and I have nothing more to show (Splinters_By_Opener b20)
+
+# ── The notrump opener tells, the captain asks (Rick, 2026-12-20) ─────
+# 1NT limited opener; responder's 3S control bid after the transfer and
+# 3D is an ask, and opener tells: the cheapest control below game, else
+# game, denying the club and diamond controls. Once every side suit is
+# covered the captain asks instead of going on with control bids.
+card    21GF-DEFAULT
+dealer  N
+N AKQ.KJ5.97.Q8642      | 1N P 2D P 2H P 3D P 3H P 3S P    | 4H     | no club or diamond control to show: game
+S .AQ932.KQJ862.75      | 1N P 2D P 2H P 3D P 3H P 3S P 4H P | P    | clubs unprotected in both hands
+N AQ732.652.T7.AKQ      | 1N P 2D P 2H P 3D P 3H P 3S P    | 4C     | the club control, cheapest below game
+S KJ.AKJ87.AQ85.J6      | 1N P 2D P 2H P 3D P 3H P 3S P 4C P | 4NT  | every side suit covered (my ♠ and ♦, partner's ♣): the captain asks, no 4D (was 4D)
+
+# ── Jacoby 2NT: responder asks, opener tells (Rick, 2026-12-20) ───────
+# 3C (shortness) does not limit opener. Responder's jump to game is his
+# minimum; with the values and every side suit controlled he asks.
+# (Rick's third hand, Q642.Q84.K.KJ763, would make the cheap 3D control
+# bid facing the unlimited opener and then 4S: a follow-up, today 4S.)
+card    21GF-DEFAULT
+dealer  N
+S AK85.64.982.KQ98      | 1S P 2N P 3C P                   | 4S     | 12-15 opposite the shortness: game
+S QJ74.A543.K.A983      | 1S P 2N P 3C P                   | 4NT    | 17 support points, every side suit controlled: ask

@@ -1023,6 +1023,13 @@ v0.27.0 left unread. The 12 that keep v0.27.0's call are our own limited
 hand not starting (Jacoby_2N_4x_void, Gavin_Strong_Splinter, ...). Tests:
 the 7 keycard positions (rkcb-1430.test) and 1H-2H-3H-3S (control-bids.test).
 
+**Superseded (Rick, 2026-12-20).** The limited hand no longer asks for
+keycards after the captain's control bids: it tells, the captain asks
+(`may_ask_keycards = may_start_slam`). Facing a limited hand the captain
+in a major decides by the survey (`captain_slam_pays`, `captain_survey`),
+not the count. Rulings, rules and measurements:
+control-bids.notes.md, "Captain and limited hand, by role".
+
 ## The notrump slam on the count stays out of the notrump systems (2026-12-15)
 
 The conv-priority baseline review (Rick, 2026-12-14: a convention's

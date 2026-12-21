@@ -93,15 +93,17 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.
       prefer 0 - cheapest_rank(S)
       priority 12
 
-# Over a limited raise: partner has shown a top as well as a bottom, so
-# 33 is measured against partner's maximum, and the control bid forces
-# to game itself.
+# Facing a limited hand: the control bid forces to game itself. The
+# captain with a major agreed tries on the survey of partner's hands
+# (`captain_slam_pays`, slam-entry.bid; Rick 2026-12-20), whoever opened;
+# with captaincy uncertain or a minor, 33 against partner's maximum and
+# four losers (`slam_values_limited`).
 
 when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round)   # the limited hand never starts: chooser_may_start_slam in each rule (captaincy, slam-entry.bid)
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
       when  chooser_may_start_slam
-      when  slam_values_limited, side_suit_uncontrolled, controlled(C), denials_promised
+      when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(C)
@@ -109,7 +111,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
   cheapest(D)  "Control bid in ♦"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
       when  chooser_may_start_slam
-      when  slam_values_limited, side_suit_uncontrolled, controlled(D), denials_promised
+      when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(D)
@@ -117,7 +119,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
   cheapest(H)  "Control bid in ♥"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
       when  chooser_may_start_slam
-      when  slam_values_limited, side_suit_uncontrolled, controlled(H), denials_promised
+      when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(H)
@@ -125,72 +127,22 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
   cheapest(S)  "Control bid in ♠"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
       when  chooser_may_start_slam
-      when  slam_values_limited, side_suit_uncontrolled, controlled(S), denials_promised
+      when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control, forcing=game
       artificial
       prefer 0 - cheapest_rank(S)
       priority 12
 
-# ── 1x P 1M P 2M/3M P, responder's slam try (2026-12-14) ─────────────
+# ── After a raise: the captain's try is the control bid above ────────
 #
-# Partner raised my major and is limited; I am unlimited and the captain.
-# The control bid above wants slam values of my own (four losers or
-# fewer). A hand one loser short of that, with the count on partner's
-# maximum (`raise_slam_try`, slam-entry.bid), tries with its cheapest
-# control instead of bidding 4M: partner signs off in game with a
-# minimum for the raise (below) and cooperates otherwise. Not with the
-# values to ask on partner's floor (rkcb-1430.bid asks directly).
-# Measured on targeted deals (control-bids.notes.md, 2026-12-14).
-#
-# Opener tries the same way over the single raise 1M-2M (2026-12-14,
-# measured on its own targeted set); not over the limit raise 1M-3M,
-# where the try lost (control-bids.notes.md).
-
-after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 3M (P) | 1M (P) 2M (P) when !asked, !answered control
-  cheapest(C)  "Control bid in ♣, slam try"  alert
-      when  M is not C, !partner.cued(C), !me.cued(C), under_game(C)
-      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(C), denials_promised
-      sets  ask=control(C), ladder=control, forcing=game
-      artificial
-      prefer 0 - cheapest_rank(C)
-      priority 12
-  cheapest(D)  "Control bid in ♦, slam try"  alert
-      when  M is not D, !partner.cued(D), !me.cued(D), under_game(D)
-      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(D), denials_promised
-      sets  ask=control(D), ladder=control, forcing=game
-      artificial
-      prefer 0 - cheapest_rank(D)
-      priority 12
-  cheapest(H)  "Control bid in ♥, slam try"  alert
-      when  M is not H, !partner.cued(H), !me.cued(H), under_game(H)
-      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(H), denials_promised
-      sets  ask=control(H), ladder=control, forcing=game
-      artificial
-      prefer 0 - cheapest_rank(H)
-      priority 12
-  cheapest(S)  "Control bid in ♠, slam try"  alert
-      when  M is not S, !partner.cued(S), !me.cued(S), under_game(S)
-      when  !slam_values_limited, !slam_count(trump), raise_slam_try, controlled(S), denials_promised
-      sets  ask=control(S), ladder=control, forcing=game
-      artificial
-      prefer 0 - cheapest_rank(S)
-      priority 12
-
-# Partner's slam try over my raise: with a minimum for the raise I sign
-# off in game; otherwise I cooperate with the control bids below.
-after 1x (P) 1M (P) 2M (P) 2y (P) | 1x (P) 1M (P) 2M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 3y (P) | 1x (P) 1M (P) 3M (P) 4y (P) | 1M (P) 2M (P) 2y (P) | 1M (P) 2M (P) 3y (P) when asked control(t)
-  4M  "signoff, minimum for the raise"
-      when  minimum
-      sets  ladder=control
-      priority 13
-
-# Partner's sign-off over my try: a try is not an ask, so I pass. Only
-# for the try (`!slam_values_limited`); with slam values of my own the
-# keycard ask over the sign-off stands (rkcb-1430.bid).
-after 1x (P) 1M (P) 2M (P) 2y (P) 4M (P) | 1x (P) 1M (P) 2M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 3y (P) 4M (P) | 1x (P) 1M (P) 3M (P) 4y (P) 4M (P) | 1M (P) 2M (P) 2y (P) 4M (P) | 1M (P) 2M (P) 3y (P) 4M (P) when answered control(t)
-  P   "no further bid, partner has a minimum"
-      when  !slam_values_limited
-      priority 16
+# The slam try of 2026-12-14 (responder after 1x-1M-2M/3M, opener after
+# 1M-2M, on `raise_slam_try`), the raiser's sign-off with a `minimum` and
+# the pass of it are gone (Rick, 2026-12-20): the captain decides by the
+# survey (above), and the limited hand cooperates with his control bids
+# whatever its strength inside the raise. Cooperation shows no extra
+# values, since the captain may hold 20 and only want controls; it is
+# the answering ladder below (the cheapest control, or game with none to
+# show). control-bids.notes.md.
 
 # ── The one-level route: responder's slam try with a major fit ─────────
 #
@@ -246,11 +198,18 @@ after 1x (P) 1M (P) 1N (P) 2y (P) 2M (P) 4z (P) 4M (P) | 1M (P) 1y (P) 2M (P) 4z
 # off in game: that is also where a suit denied by both hands leaves us.
 # When every side suit is covered the keycard ask comes first
 # (blackwood.bid, rkcb-1430.bid).
+#
+# The limited hand answering the captain tells and never decides (Rick,
+# 2026-12-20): its control bids promise no more than its limiting call
+# (slam may rest on two kings of its), and with nothing to show it bids
+# game. The captain makes no further control bid once every side suit
+# is covered (`chooser_not_captain_covered`): he asks, or signs off.
 
 when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(C)  "Control bid in ♣"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
       when  controlled(C), denials_promised
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(C), ladder=control
       artificial
       prefer 0 - cheapest_rank(C)
@@ -258,6 +217,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(D)  "Control bid in ♦"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
       when  controlled(D), denials_promised
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(D), ladder=control
       artificial
       prefer 0 - cheapest_rank(D)
@@ -265,6 +225,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(H)  "Control bid in ♥"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
       when  controlled(H), denials_promised
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(H), ladder=control
       artificial
       prefer 0 - cheapest_rank(H)
@@ -272,6 +233,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(S)  "Control bid in ♠"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
       when  controlled(S), denials_promised
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(S), ladder=control
       artificial
       prefer 0 - cheapest_rank(S)
@@ -279,6 +241,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(C)  "control bid in ♣, first-round control"  alert
       when  trump is not C, !partner.cued(C), !me.cued(C), !under_game(C), (trump is H, cheapest_rank(C) < 27) | (trump is S, cheapest_rank(C) < 28)
       when  first_round(C), denials_promised_first
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(C), ladder=control
       artificial
       prefer 0 - cheapest_rank(C)
@@ -286,6 +249,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(D)  "control bid in ♦, first-round control"  alert
       when  trump is not D, !partner.cued(D), !me.cued(D), !under_game(D), (trump is H, cheapest_rank(D) < 27) | (trump is S, cheapest_rank(D) < 28)
       when  first_round(D), denials_promised_first
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(D), ladder=control
       artificial
       prefer 0 - cheapest_rank(D)
@@ -293,6 +257,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(H)  "control bid in ♥, first-round control"  alert
       when  trump is not H, !partner.cued(H), !me.cued(H), !under_game(H), (trump is H, cheapest_rank(H) < 27) | (trump is S, cheapest_rank(H) < 28)
       when  first_round(H), denials_promised_first
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(H), ladder=control
       artificial
       prefer 0 - cheapest_rank(H)
@@ -300,6 +265,7 @@ when we.trump is suit, asked control(t), (trump is H | trump is S)
   cheapest(S)  "control bid in ♠, first-round control"  alert
       when  trump is not S, !partner.cued(S), !me.cued(S), !under_game(S), !kb_spade_ask, (trump is H, cheapest_rank(S) < 27) | (trump is S, cheapest_rank(S) < 28)
       when  first_round(S), denials_promised_first
+      when  chooser_not_captain_covered   # the captain asks once every side suit is covered (Rick 2026-12-20)
       sets  ask=control(S), ladder=control
       artificial
       prefer 0 - cheapest_rank(S)
