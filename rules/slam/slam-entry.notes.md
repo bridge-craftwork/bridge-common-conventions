@@ -1070,6 +1070,28 @@ conv-priority sweep flagged it over Gambling 3NT's follow-ups. Calls we
 choose are unchanged. Open: responder with 5-8 after 2C-2D-4NT passes,
 because the chooser's gate leaves him no 6NT.
 
+## The slam odds as played: `slam.make`, `slam.make_rate.*` (2026-12-21)
+
+Both sources of the slam odds (the table and the trick counter, `slam.odds`) estimate
+double-dummy (DD) tricks, and real declarers fall short of DD near the line. Rick approved a
+tuning value for the chance that the slam makes as played, by the DD margin (DD tricks minus
+tricks needed): `slam.make` (`dd`, today, or `played`) and the rates `slam.make_rate.m2`
+(margin -2 or worse), `.m1` (-1), `.m0` (0) and `.p1` (+1), in percent; two or more over always
+makes. The engine applies them where the odds are formed, so `we.slam`, `we.grand`,
+`we.worth_*` and the ask's expected value read them under both sources
+(rusty-bidding-bot docs/TRICK-COUNTER.md section 18, PRIMITIVES.md 5.3).
+
+- Common file: the experts' rates, 5, 21, 84 and 97. Expert play from an internal deal
+  database, double-dummy tricks from bridge-solver, 2026-12-21 (summary rates only; the data is
+  not committed).
+- `brill` profile: CardBot's, 7, 18 and 81 (97 as the experts'): CardBot played the deals with
+  the expert lead and defence until declarer's play diverged (rbb `.rbb-cache/expert-vs-cardbot`,
+  2026-12-21; summary rates only). The seat's default card, Brill-GIB-BBO, plays
+  `general.system = brill`, which picks this profile.
+- Notrump rows (experts 80, CardBot 75 at margin 0) are not read: the odds are for a suit.
+- `slam.make` stays `dd` until the A/B is read; the rates are declared so a side can play them
+  (`--set tuning.slam.make=played`).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -1126,3 +1148,7 @@ because the chooser's gate leaves him no 6NT.
   and 2026-12-14 (engine state; uncertain as a third state; the limited
   hand may keycard once the captain starts control bidding); the
   measurement above.
+- **The slam odds as played (2026-12-21):** Rick's approval of the tuning value; make rates by
+  DD margin, experts from an internal deal database (bridge-solver, 2026-12-21), CardBot from
+  rbb `.rbb-cache/expert-vs-cardbot/2026-12-21` (expert lead and defence until declarer diverges);
+  summary rates only, no data.
