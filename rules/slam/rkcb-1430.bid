@@ -35,10 +35,45 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 #      "0 or 3"; 0314: 5♦, "1 or 4"): that one too must leave four.
 #   The majors: no test (a hearts test measured as noise,
 #   rkcb-1430.notes.md).
+#
+# Since 2026-12-20 this count test decides only where the answer list
+# below has no value: in a minor the list judges the ask (`kc_safe`).
 define kc_floor30 = hcp + partner.hcp.min >= 30
 define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
 define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
-define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
+define kc_safe_by_count(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
+
+# ── The ask judged on its answers, as data (Rick, 2026-12-18) ─────────
+#
+# Whether an ask is worth making depends on how high the answer can go and
+# whether that passes the contract we most likely want: over 4NT with clubs
+# an answer above 5♣ has lost 5♣ and is good only if six (or something
+# else) is. `we.worth_ask(<list>, 4N, t)` deals partner's hands, answers
+# each from the answer list (conventions/bidding_conventions/roman_keycard,
+# `*.scheme.toml`), and compares the best contract left after each answer
+# with the best one now (rbb docs/kk-relay-finish.md sections 9-10). The
+# list is the one these rules answer by: the card's first step
+# (`kc_first_14`) and the ten-trump queen, which the 5♠ answer counts in
+# spades and clubs only (`q10`, the answers below). 4NT is the ask and 5NT
+# the king ask, so neither is a contract here.
+define kc_ask_4n(t) = (kc_first_14(t), t is S | t is C, we.worth_ask(rkc_1430_q10, 4N, t, !4N, !5N)) | (kc_first_14(t), t is H | t is D, we.worth_ask(rkc_1430, 4N, t, !4N, !5N)) | (!kc_first_14(t), t is S | t is C, we.worth_ask(rkc_0314_q10, 4N, t, !4N, !5N)) | (!kc_first_14(t), t is H | t is D, we.worth_ask(rkc_0314, 4N, t, !4N, !5N))
+# No value (fewer than seven trumps between us for certain, too few
+# layouts, a reader): the count test above decides, as before.
+define kc_ask_open(t) = maybe kc_ask_4n(t), maybe !kc_ask_4n(t)
+#
+# In a minor the list decides (2026-12-20, rbb docs/kk-relay-finish.md
+# section 11; rkcb-1430.notes.md "The ask judged on its answers"): it
+# replaces the count test, which guessed what the answers do. In a major
+# the count test stays (no test): judged on the list the ask was almost
+# never worth it there and the six direct lost (-66, -64 IMPs on 2,000
+# major-fit deals), and with no six beside it the slams were lost.
+define kc_safe(t) = t is S | t is H | (!kc_ask_open(t), kc_ask_4n(t)) | (kc_ask_open(t), kc_safe_by_count(t))
+# Neither the ask nor a stop: six of the minor on the ask's values (Rick
+# 2026-12-09), now wherever the ask is not worth making. Six only where the
+# count test also said no room lost (-158, -206): the list declines many
+# asks because six is already the best contract, and those hands stopped
+# in five.
+define kc_no_room(t) = !kc_safe(t), t is C | t is D
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -120,7 +155,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       artificial
       priority 1
   6{trump}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(trump)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       priority 1
@@ -137,7 +172,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       artificial
       priority 1
   6{trump}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(trump)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       priority 1
@@ -150,7 +185,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       sets  ask=keycards(trump)
       artificial
   6{trump}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(trump)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  slam_values  # 33 on partner's floor, or 18 of my own
 
 # A minor fit I can see, not agreed, and no major fit: the hand that
@@ -234,7 +269,7 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
       artificial
       priority -1
   6D  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(D)   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(D)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  kc_open(D), !shown_fit(S), !shown_fit(H), we.fit(D).min >= 8, fit_slam_values(D), !two_bare_beside(D)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=D
@@ -247,7 +282,7 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
       artificial
       priority -1
   6C  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(C)   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(C)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  kc_open(C), !shown_fit(S), !shown_fit(H), we.fit(C).min >= 8, fit_slam_values(C), !two_bare_beside(C)
       when  hcp + partner.hcp.min >= 30   # a minor slam needs the high cards (rebids.test: 17 facing a preference)
       sets  trump=C
@@ -334,7 +369,7 @@ when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trum
       artificial
       priority 11
   6{trump}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(trump)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  all_covered
       priority 11
   # Partner's control bid has passed 4NT (a first-round control past
@@ -353,7 +388,7 @@ when rkcb, we.trump is suit, answered control(t), partner.last = 4{trump}, !nt_o
       artificial
       priority 15
   6{trump}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(trump)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  all_covered_by_us
       priority 15
 

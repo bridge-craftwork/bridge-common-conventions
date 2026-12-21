@@ -46,6 +46,11 @@ jobs:
       - name: Description prefixes
         run: python3 scripts/desc_lint.py
 
+      # The keycard answer lists and their answering rules are checked by
+      # rules/slam/keycard-lists.test; the file must be the lists' own.
+      - name: Keycard list cases are current
+        run: python3 scripts/gen_keycard_list_tests.py --check
+
       - name: Which engine
         run: grep -E '^[A-Z_]+=' .github/engine.env >> "$GITHUB_ENV"
 

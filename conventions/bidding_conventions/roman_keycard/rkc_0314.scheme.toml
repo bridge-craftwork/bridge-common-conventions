@@ -1,0 +1,20 @@
+# Keycard answers as data (schema 2, rule language 12; rbb docs/CONTRACT.md
+# "Answer lists"): the steps above the ask, no calls, so one list serves
+# 4NT, Minorwood and Kickback. The asker's `we.worth_ask(rkc_0314, <ask>, <trump>)`
+# reads it; the answering rules (rkcb-1430.bid, minorwood.bid, kickback.bid)
+# give the same answers, checked by rules/slam/keycard-lists.test
+# (scripts/gen_keycard_list_tests.py writes it from these files).
+#
+# 0314, the queen only when held (hearts and diamonds after 4NT).
+schema = 2
+ask = "rkc_0314"
+[[answer]]                  # step 1
+keycards = [0, 3]
+[[answer]]                  # step 2
+keycards = [1, 4]
+[[answer]]                  # step 3: five keycards answer as two
+keycards = [2, 5]
+queen = false
+[[answer]]                  # step 4
+keycards = [2, 5]
+queen = true

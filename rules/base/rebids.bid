@@ -1896,7 +1896,7 @@ when answered rev(w, m, y, z), partner.last!=3N, partner.last!=4H, partner.last!
       artificial
       priority 3
   6{m}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(m)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  rkcb, we.trump is m, partner.last=4{m}
       shows points + partner.hcp.min >= 30
       priority 3
@@ -1934,7 +1934,7 @@ when answered js(w, m, z), partner.last!=3N, partner.last!=4H, partner.last!=4S,
       artificial
       priority 3
   6{m}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(m)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  rkcb, we.trump is m, partner.last=4{m}
       shows points + partner.hcp.min >= 30
       priority 3
