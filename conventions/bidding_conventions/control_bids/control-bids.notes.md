@@ -623,6 +623,34 @@ Findings:
   is covered) changes nothing on this set (F against the arm without it:
   0 boards).
 
+**The shown-fit ask in competition (Rick, 2026-12-20).** Brill daily,
+dealer E, NS vul: (2H) X (P) 4S (P), South J862.AJ.A.AKQT52 passed
+opposite AKT97.Q95.K.J843; 6S makes. Rick: "4NT only not in competition
+is wrong, particularly when the opponents preempt"; there is no clear
+captain, but the ask is safe (5S makes facing no keycard), which is what
+the survey decides, not captaincy alone.
+- `rbb sim` (400 deals, DD, IMPs, Brill-GIB-BBO and 21GF-DEFAULT alike):
+  6S +11.2 IMPs over 4S (SE 0.3), 6C +6.4, 6NT +5.1; 5S scores as 4S on
+  every deal (it never fails).
+- rkcb-1430.bid: the shown-fit ask loses `!they.bid` ("uncontested for
+  now: in competition it cost"; the cost is recorded only in words,
+  slam-entry.notes.md Phase 1: "the first version asked on the wrong
+  side"; the related last-suit fallback in competition cost -95 on 24
+  corpus boards, this file's "Tried and dropped"). Now it never asks as
+  the limited hand (`chooser_may_ask_keycards`), asks on the count or the
+  survey (`captain_survey`), and not over partner's one-round force or
+  artificial call (1H (2H) P (3H): the Michaels bidder tells).
+- vs-preempts.bid: the advancer's 4M over the takeout double (Lebensohl
+  block) shows 15 HCP at most (was 7-26; Brill 9-14); a stronger
+  five-card major borrows it at a lower priority.
+- Measured: 4,000 Pavlicek deals, dealer East with a six-card suit and
+  5-10 HCP, NS 25+ HCP and an eight-card major fit; base the branch
+  before this change (48c4dc07): **+488.7 IMPs on 221 changed boards
+  (halves +189.2 / +299.5, agree)**, p = 1 +444, distance from par +441;
+  slams on the changed boards 10 bid / 4 made -> 172 / 119; 193 of the
+  221 contested. The losses: after `... 2S P` a 3S invitation now 4NT (5 boards,
+  -29), single boards of -12/-13. The old cost does not come back.
+
 **Reading findings and follow-ups** (Rick 2026-12-20, from the same
 report; not built here):
 - 1M-2M on 21GF-DEFAULT reads 6-10 HCP, 3-4 trumps, no support-point
@@ -651,17 +679,6 @@ report; not built here):
   becomes captain. Facing the unlimited opener a cheap control below
   game costs nothing (1S-2NT-3C: Q642.Q84.K.KJ763 bids 3D, then 4S;
   today 4S). Pinned: 4S and 4NT on Rick's other two hands.
-- Competition (Brill daily, Rick 2026-12-20): (2H) X (P) 4S (P), South
-  J862.AJ.A.AKQT52 passed; North AKT97.Q95.K.J843; 6S makes, 7S does
-  not. Two causes, neither fixed here: (1) the shown-fit keycard asks
-  are uncontested only (rkcb-1430.bid, `!they.bid`, "in competition it
-  cost": slam-entry.notes.md records that the first version asked on the
-  wrong side, the limited hand, which the captain gate now prevents);
-  (2) our reading of the advancer's 4S (vs-preempts.bid, Lebensohl block)
-  has no top (7-26 HCP; Brill 9-14), so North never limits and South is
-  not captain. A top needs a home for the stronger five-card hands (the
-  cue bid takes only four-card majors today) and a competitive targeted
-  set to measure it with the lifted gate.
 - Hand patterns as knowledge (Rick): partner's shape read as a
   distribution over patterns by frequency, not independent 0-8 lengths.
 
