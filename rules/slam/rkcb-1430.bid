@@ -35,6 +35,9 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 #      "0 or 3"; 0314: 5♦, "1 or 4"): that one too must leave four.
 #   The majors: no test (a hearts test measured as noise,
 #   rkcb-1430.notes.md).
+#
+# Since 2026-12-20 this count test decides only where the answer list
+# below has no value: in a minor the list judges the ask (`kc_safe`).
 define kc_floor30 = hcp + partner.hcp.min >= 30
 define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
 define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
@@ -57,8 +60,19 @@ define kc_ask_4n(t) = (kc_first_14(t), t is S | t is C, we.worth_ask(rkc_1430_q1
 # No value (fewer than seven trumps between us for certain, too few
 # layouts, a reader): the count test above decides, as before.
 define kc_ask_open(t) = maybe kc_ask_4n(t), maybe !kc_ask_4n(t)
-define kc_safe(t) = kc_safe_by_count(t)
-# Neither the ask nor a stop: six of the minor (Rick 2026-12-09).
+#
+# In a minor the list decides (2026-12-20, rbb docs/kk-relay-finish.md
+# section 11; rkcb-1430.notes.md "The ask judged on its answers"): it
+# replaces the count test, which guessed what the answers do. In a major
+# the count test stays (no test): judged on the list the ask was almost
+# never worth it there and the six direct lost (-66, -64 IMPs on 2,000
+# major-fit deals), and with no six beside it the slams were lost.
+define kc_safe(t) = t is S | t is H | (!kc_ask_open(t), kc_ask_4n(t)) | (kc_ask_open(t), kc_safe_by_count(t))
+# Neither the ask nor a stop: six of the minor on the ask's values (Rick
+# 2026-12-09), now wherever the ask is not worth making. Six only where the
+# count test also said no room lost (-158, -206): the list declines many
+# asks because six is already the best contract, and those hands stopped
+# in five.
 define kc_no_room(t) = !kc_safe(t), t is C | t is D
 
 # ── The ask ───────────────────────────────────────────────────────────
