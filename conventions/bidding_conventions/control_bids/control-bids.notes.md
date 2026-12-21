@@ -632,24 +632,29 @@ the survey decides, not captaincy alone.
 - `rbb sim` (400 deals, DD, IMPs, Brill-GIB-BBO and 21GF-DEFAULT alike):
   6S +11.2 IMPs over 4S (SE 0.3), 6C +6.4, 6NT +5.1; 5S scores as 4S on
   every deal (it never fails).
-- rkcb-1430.bid: the shown-fit ask loses `!they.bid` ("uncontested for
-  now: in competition it cost"; the cost is recorded only in words,
-  slam-entry.notes.md Phase 1: "the first version asked on the wrong
-  side"; the related last-suit fallback in competition cost -95 on 24
-  corpus boards, this file's "Tried and dropped"). Now it never asks as
-  the limited hand (`chooser_may_ask_keycards`), asks on the count or the
-  survey (`captain_survey`), and not over partner's one-round force or
-  artificial call (1H (2H) P (3H): the Michaels bidder tells).
+- rkcb-1430.bid: the shown-fit ask gets a second block for competition
+  (the uncontested one, `!they.bid`, "uncontested for now: in competition
+  it cost", is unchanged). Its cost is recorded only in words
+  (slam-entry.notes.md, Phase 1: "the first version asked on the wrong
+  side"); the related last-suit fallback in competition cost -95 on 24
+  corpus boards (rkcb-1430.notes.md, "Tried and dropped"). The new block
+  never asks as the limited hand (`chooser_may_ask_keycards`), asks on
+  the count or the survey (`captain_survey`), and not over partner's
+  one-round force or artificial call (1H (2H) P (3H): the Michaels bidder
+  tells) or his pass of my own game (KK relay, 4H doubled). Loosening the
+  uncontested block the same way broke five pack tests (Jacoby transfer
+  and responder-rebid slam tries, KK relay); not done.
 - vs-preempts.bid: the advancer's 4M over the takeout double (Lebensohl
   block) shows 15 HCP at most (was 7-26; Brill 9-14); a stronger
   five-card major borrows it at a lower priority.
 - Measured: 4,000 Pavlicek deals, dealer East with a six-card suit and
   5-10 HCP, NS 25+ HCP and an eight-card major fit; base the branch
-  before this change (48c4dc07): **+488.7 IMPs on 221 changed boards
-  (halves +189.2 / +299.5, agree)**, p = 1 +444, distance from par +441;
-  slams on the changed boards 10 bid / 4 made -> 172 / 119; 193 of the
-  221 contested. The losses: after `... 2S P` a 3S invitation now 4NT (5 boards,
-  -29), single boards of -12/-13. The old cost does not come back.
+  before this change (48c4dc07): **+487.0 IMPs on 190 changed boards
+  (halves +169.3 / +317.6, agree)**, p = 1 +446, distance from par +442;
+  slams on the changed boards 0 bid -> 155 bid / 110 made. The other
+  side's doubling errors -192 (our failing slams they did not double;
+  not the actor's). Losses: single boards of -13/-12, `2S 4H P` P -> 4NT
+  (5 boards, -8). The old cost does not come back on this set.
 
 **Reading findings and follow-ups** (Rick 2026-12-20, from the same
 report; not built here):
