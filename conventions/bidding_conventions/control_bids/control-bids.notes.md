@@ -641,20 +641,26 @@ the survey decides, not captaincy alone.
   never asks as the limited hand (`chooser_may_ask_keycards`), asks on
   the count or the survey (`captain_survey`), and not over partner's
   one-round force or artificial call (1H (2H) P (3H): the Michaels bidder
-  tells) or his pass of my own game (KK relay, 4H doubled). Loosening the
-  uncontested block the same way broke five pack tests (Jacoby transfer
-  and responder-rebid slam tries, KK relay); not done.
+  tells) or his pass of my own game (KK relay, 4H doubled), and only with
+  every side suit beside the fit controlled as far as I can see
+  (`uncontrolled_beside`, slam-entry.bid). Loosening the uncontested
+  block the same way broke five pack tests (Jacoby transfer and
+  responder-rebid slam tries, KK relay); not done.
 - vs-preempts.bid: the advancer's 4M over the takeout double (Lebensohl
   block) shows 15 HCP at most (was 7-26; Brill 9-14); a stronger
   five-card major borrows it at a lower priority.
-- Measured: 4,000 Pavlicek deals, dealer East with a six-card suit and
+- Measured on 4,000 Pavlicek deals, dealer East with a six-card suit and
   5-10 HCP, NS 25+ HCP and an eight-card major fit; base the branch
-  before this change (48c4dc07): **+487.0 IMPs on 190 changed boards
-  (halves +169.3 / +317.6, agree)**, p = 1 +446, distance from par +442;
-  slams on the changed boards 0 bid -> 155 bid / 110 made. The other
-  side's doubling errors -192 (our failing slams they did not double;
-  not the actor's). Losses: single boards of -13/-12, `2S 4H P` P -> 4NT
-  (5 boards, -8). The old cost does not come back on this set.
+  before this change (48c4dc07). Without the control condition: +487.0
+  IMPs on 190 changed boards (halves agree), but the corpus tripwire
+  (`compare --limit 50`) lost 71.5 on 127 boards (halves -62.6 / -8.9,
+  agree), mostly 4M+1 -> 6M-1 off two quick losers: that is the old
+  cost coming back. With it: **+343.6 IMPs on 102 changed boards (halves
+  +196.8 / +146.7, agree)**, p = 1 +330, distance from par +309; and the
+  tripwire on those 57 scenarios -7.1 (halves +1.0 / -8.1, differ,
+  single boards). Slams on the changed boards 0 -> 83 bid, 64 made. The
+  other side's doubling errors -77 (our failing
+  slams they did not double; not the actor's).
 
 **Reading findings and follow-ups** (Rick 2026-12-20, from the same
 report; not built here):
