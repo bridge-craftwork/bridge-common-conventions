@@ -219,20 +219,22 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
 # the first competitive version had the wrong hand ask (slam-entry.notes.md,
 # Phase 1); the limited hand no longer asks (`chooser_may_ask_keycards`).
 # Besides the count, the survey: is the slam worth asking for
-# (`captain_survey`). Not over partner's one-round force or artificial
+# (`captain_survey`), and every side suit controlled as far as I can
+# see (the tripwire's losses were 4M+1 -> 6M-1 off two quick losers).
+# Not over partner's one-round force or artificial
 # call: his cue bid asks me to tell (1H (2H) P (3H): the Michaels bidder
 # names his minor), nor when partner passed my own game (KK relay: 4H X). The
 # uncontested block above is unchanged.
 when rkcb, we.trump is none, !asked, they.bid, !nt_opener_limited, !(we.forcing = round), !partner.last_artificial, !(partner.last=P)
   4N  "Keycard ask in ♠"
       when  chooser_may_ask_keycards
-      when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S) | captain_survey(S), !two_bare_beside(S)
+      when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S) | captain_survey(S), !two_bare_beside(S), !uncontrolled_beside(S)
       sets  trump=S, ask=keycards(S)
       artificial
       priority 1
   4N  "Keycard ask in ♥"
       when  chooser_may_ask_keycards
-      when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H) | captain_survey(H), !two_bare_beside(H)
+      when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H) | captain_survey(H), !two_bare_beside(H), !uncontrolled_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
       priority 1

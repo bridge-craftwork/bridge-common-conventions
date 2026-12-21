@@ -175,6 +175,8 @@ define first_round(x) = has(A,x) | (x<=0, partner.x.min<=3)
 # A side suit I cannot control on my own: what sends a hand to control
 # bids rather than straight to the keycard ask.
 define side_suit_uncontrolled = (trump is not C, !controlled(C)) | (trump is not D, !controlled(D)) | (trump is not H, !controlled(H)) | (trump is not S, !controlled(S))
+# The same before a trump is set, beside the suit x.
+define uncontrolled_beside(x) = (x is not C, !controlled(C)) | (x is not D, !controlled(D)) | (x is not H, !controlled(H)) | (x is not S, !controlled(S))
 
 # Rick's rule for the ask: no two bare side suits (2+ cards, neither the
 # ace nor the king).
