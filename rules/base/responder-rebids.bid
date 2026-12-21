@@ -1363,7 +1363,7 @@ when asked rev(w, m, y, z)
       artificial
       priority 2
   6{m}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(m)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  rkcb
       shows m>=3, hcp + partner.points.min >= 32
       sets  trump=m
@@ -1416,7 +1416,7 @@ when asked js(w, m, z)
       artificial
       priority 3
   6{m}  "small slam, no room to ask for keycards in the minor"
-      when  !kc_safe(m), m is C | m is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  kc_no_room(m)   # out of room in a minor: bid the slam (Rick 2026-12-09)
       when  rkcb
       shows m>=4, hcp + partner.points.min >= 32   # opener's minor may be three cards
       sets  trump=m

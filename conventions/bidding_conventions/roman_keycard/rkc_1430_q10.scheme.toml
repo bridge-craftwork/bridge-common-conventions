@@ -1,0 +1,21 @@
+# Keycard answers as data (schema 2, rule language 12; rbb docs/CONTRACT.md
+# "Answer lists"): the steps above the ask, no calls, so one list serves
+# 4NT, Minorwood and Kickback. The asker's `we.worth_ask(rkc_1430_q10, <ask>, <trump>)`
+# reads it; the answering rules (rkcb-1430.bid, minorwood.bid, kickback.bid)
+# give the same answers, checked by rules/slam/keycard-lists.test
+# (scripts/gen_keycard_list_tests.py writes it from these files).
+#
+# 1430, ten trumps between us count as the queen: spades and clubs after 4NT, and every Minorwood and Kickback ask.
+schema = 2
+ask = "rkc_1430_q10"
+queen_from_length = 10      # ten trumps between us show the queen (Rick 2026-12-09)
+[[answer]]                  # step 1
+keycards = [1, 4]
+[[answer]]                  # step 2
+keycards = [0, 3]
+[[answer]]                  # step 3: five keycards answer as two
+keycards = [2, 5]
+queen = false
+[[answer]]                  # step 4
+keycards = [2, 5]
+queen = true
