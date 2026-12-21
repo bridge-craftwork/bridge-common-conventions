@@ -584,11 +584,28 @@ errors, p default. Runs in `bcc-worktrees/captain-survey-runs/`.
 | **F: all (table odds, the default)** | 777 | **+130.9 (+45.7 / +85.2, agree)** | +186 | +76 | 499 / 309 -> 280 / 198 |
 | of which responder captain | 408 | +54.9 (-63.8 / +118.7) | | | 254 / 178 -> 228 / 167 |
 | of which opener captain | 369 | +76.0 (+109.5 / -33.6) | | | 245 / 131 -> 52 / 31 |
-COUNTER_ROWS
+| **FC: all, `tuning.slam.odds = counter`** (base with the counter changes nothing on this set) | 768 | **+540.8 (+261.0 / +279.8, agree)** | +565 | +460 | 426 / 263 -> 356 / 256 |
+| of which responder captain | 428 | +279.8 (+50.2 / +229.6, agree) | | | 246 / 173 -> 269 / 201 |
+| of which opener captain | 340 | +261.0 (+210.8 / +50.2, agree) | | | 180 / 90 -> 87 / 55 |
+| FC, the MP copy (10 auctions differ from IMP) | 767 | +533.9 (+241.0 / +292.8, agree) | +560 | +453 | 428 / 264 -> 353 / 254 |
 
 The MP copy of the set (the same deals, `[Scoring "MP"]`) bids the same
-auctions on all but one board, so its verdicts equal the IMP ones: the
-table survey barely reads the scoring here.
+auctions as the IMP copy on all but one board under the table (F's
+verdict there is identical) and all but ten under the counter: the
+survey barely reads the scoring here. The verdicts are in IMPs either
+way (errors_diff.py).
+
+With the counter the survey finds more of the good slams (the
+responder-captain family bids 23 more and makes 28 more) and drops the
+bad ones (opener captain: 180 bid, 90 made -> 87, 55). The largest
+losses by first differing call: 1H-2H-2S as a control bid where the base
+bid 4H (15 boards, -62; 2S after 1H-2H is the cheapest control, the
+same call as the help-suit try), 1x-1H-2H-4H where the base tried 3C (21,
+-31); the largest gains: 1M-3M-4NT where the base bid 4M (23, +104),
+1x-1S-2S-4S over the base's 3D (13, +71), 1x-1S-2S-4NT over 4S (29,
++67). **Question for Rick:** adopting the survey with its full gain needs
+the counter as the slam odds (native only; WASM falls back on the
+table, where the gain is +131).
 
 Findings:
 - Ruling 2 alone (cooperation without the minimum sign-off) loses on the
