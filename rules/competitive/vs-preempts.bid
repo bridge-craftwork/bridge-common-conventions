@@ -555,14 +555,27 @@ after (2x) X (P) | (2x) P (P) X (P) when x is not C, leb, !rub
       when  x is not C, cheapest_rank(C) >= 15
       priority 1
   # A five-card unbid major and game values: bid the game (BBA too).
+  # Limited (Rick 2026-12-20, the (2H) X (P) 4S board: Brill reads it
+  # 9-14): 15 HCP at most, so the doubler can take charge; a stronger
+  # hand borrows it.
   4S  "game, five or more spades"
-      shows S>=5, S>=H, hcp+length_points>=11
+      shows S>=5, S>=H, hcp+length_points>=11, hcp<=15
       when  x is not S
       priority 1
   4H  "game, five or more hearts"
-      shows H>=5, H>S, hcp+length_points>=11
+      shows H>=5, H>S, hcp+length_points>=11, hcp<=15
       when  x is not H
       priority 1
+  # A stronger five-card major borrows the game (read as the limited
+  # one above: the doubler takes charge).
+  4S  "game, five or more spades, 16+ (borrowed)"
+      shows S>=5, S>=H, hcp>=16
+      when  x is not S
+      priority 0
+  4H  "game, five or more hearts, 16+ (borrowed)"
+      shows H>=5, H>S, hcp>=16
+      when  x is not H
+      priority 0
   # Five of their suit and a weak hand: nowhere to go, pass (BBA).
   P   "leaves the double in, five or more {x}"
       shows x>=5, hcp<=8

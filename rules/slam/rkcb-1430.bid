@@ -199,14 +199,26 @@ when rkcb, we.trump is none, !asked, !they.bid, !me.opened, partner.opened, me.b
 # the asks above never saw it. The ask agrees the major on the way.
 # Majors only for now: the sign-offs after an answer are awkward in a
 # minor.
-when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontested for now: in competition it cost
+#
+# In competition too (Rick, 2026-12-20: "4NT only not in competition is
+# wrong, particularly when the opponents preempt"; (2H) X (P) 4S (P),
+# J862.AJ.A.AKQT52 asks: even facing no keycard 5S is safe, and the
+# 400-deal sim puts 6S 11 IMPs over 4S). The first competitive version
+# had the wrong hand ask (slam-entry.notes.md, Phase 1); the limited hand
+# no longer asks (`chooser_may_ask_keycards`). Besides the count, the
+# survey: is the slam worth asking for (`captain_survey`). Not over
+# partner's one-round force or artificial call: his cue bid asks me to tell
+# (1H (2H) P (3H): the Michaels bidder names his minor).
+when rkcb, we.trump is none, !asked, !nt_opener_limited, !(we.forcing = round), !partner.last_artificial
   4N  "Keycard ask in ♠"
-      when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
+      when  chooser_may_ask_keycards
+      when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S) | captain_survey(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
       artificial
       priority 1
   4N  "Keycard ask in ♥"
-      when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
+      when  chooser_may_ask_keycards
+      when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H) | captain_survey(H), !two_bare_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
       priority 1

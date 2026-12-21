@@ -651,6 +651,17 @@ report; not built here):
   becomes captain. Facing the unlimited opener a cheap control below
   game costs nothing (1S-2NT-3C: Q642.Q84.K.KJ763 bids 3D, then 4S;
   today 4S). Pinned: 4S and 4NT on Rick's other two hands.
+- Competition (Brill daily, Rick 2026-12-20): (2H) X (P) 4S (P), South
+  J862.AJ.A.AKQT52 passed; North AKT97.Q95.K.J843; 6S makes, 7S does
+  not. Two causes, neither fixed here: (1) the shown-fit keycard asks
+  are uncontested only (rkcb-1430.bid, `!they.bid`, "in competition it
+  cost": slam-entry.notes.md records that the first version asked on the
+  wrong side, the limited hand, which the captain gate now prevents);
+  (2) our reading of the advancer's 4S (vs-preempts.bid, Lebensohl block)
+  has no top (7-26 HCP; Brill 9-14), so North never limits and South is
+  not captain. A top needs a home for the stronger five-card hands (the
+  cue bid takes only four-card majors today) and a competitive targeted
+  set to measure it with the lifted gate.
 - Hand patterns as knowledge (Rick): partner's shape read as a
   distribution over patterns by frequency, not independent 0-8 lengths.
 
