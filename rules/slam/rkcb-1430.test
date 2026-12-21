@@ -289,12 +289,12 @@ S AQJ43.K872.KQ4.5      | 1D P 1S P 2C P 2H P 3D P             | 4NT    | KQx fa
 S QT8.AKJ73.AQ5.Q4      | 1D P 1H P 3D P                       | 4NT    | 17 facing his jump rebid (16-18, six diamonds): ask
 
 # ── Captaincy (rbb we.captain, Rick 2026-12-14) ───────────────────────
-# The limited hand never starts the keycard ask; once the captain has
-# started control bidding it may go on to it.
+# The limited hand never asks keycards, not even after the captain's
+# control bids (Rick 2026-12-20, superseding 2026-12-14).
 card    21GF-DEFAULT
 dealer  N
 N .K643.KQJT962.A7      | 1D P 1H P 3H P 4H P              | P      | my jump raise limited me: partner is captain and 4H is his decision (S-RST board 1257)
-S A8.975.Q976.A865      | 1H P 3H P 4D P                   | 4NT    | the limit raise limited me, but the captain's control bid started the dialogue and every side suit is covered
+S A8.975.Q976.A865      | 1H P 3H P 4D P                   | 4S     | the limit raise limited me: I tell (♠A past game), the captain asks (Rick 2026-12-20; was 4NT)
 # A weak two limits the preemptor (`sets limit=preempt`): partner is the
 # captain, and the preemptor never starts a slam move.
 N AKQJT98.A2.K3.32      | 2S P 4S P                        | P      | partner placed the contract; the preemptor does not ask
@@ -326,3 +326,12 @@ dealer  S
 N QJ85.AKQ87.J432.      | 1H P 4C P 4H P                   | P      | my splinter limited me: 4H is the captain's sign-off (Jacoby_2N_4x_void b4)
 dealer  N
 S KJ72.7.A854.AKT3      | 1S P 4H P 4S P                   | P      | the same over 1S (Gavin_Strong_Splinter b12)
+
+# ── The shown-fit ask in competition (Rick, 2026-12-20) ───────────────
+# Brill daily: (2H) X (P) 4S (P); 6S makes. The advancer's 4S is limited
+# (vs-preempts.bid, 15 HCP at most) and 5S is safe facing no keycard; the
+# 400-deal sim: 6S +11.2 IMPs over 4S (SE 0.3), 5S never fails.
+card    21GF-DEFAULT
+dealer  E
+S J862.AJ.A.AKQT52      | 2H X P 4S P                      | 4NT    | a fit shown, in competition: ask (was Pass)
+S J862.AJ.A.AKQT52      | 2H X P 4S P 4NT P 5H P           | 6S     | two keycards and no queen opposite my three: six

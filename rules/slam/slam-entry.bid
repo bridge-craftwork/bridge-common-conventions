@@ -92,18 +92,52 @@ define slam_values_limited = slam_count_max(trump), losers <= 4
 # still lost, alone (-172 IMPs) and as a filter on the loser count (-55).
 define raise_slam_try = slam_count_max(trump), losers <= 5
 
+# ── The captain facing a limited hand (Rick, 2026-12-20) ─────────────
+#
+# The captain decides by a survey of partner's hands, not by a point
+# count: is the slam worth bidding (`we.worth_yes`) or worth asking for
+# (`we.worth_ask`), over the hands partner's calls allow (5.3-5.4 of the
+# engine's PRIMITIVES.md; under `tuning.slam.odds = counter` partner's
+# hands are dealt and counted double dummy). He usually explores because
+# he is strong enough and worried about a side suit he cannot protect;
+# once every side suit is protected, the worry is missing keycards. So,
+# with a major agreed and partner limited (`captain_major`):
+#   - the survey says no: game;
+#   - it says yes and a side suit of mine is unprotected: the cheapest
+#     control bid (control-bids.bid), partner tells, and the dialogue
+#     ends once every side suit is covered (`captain_covered`);
+#   - every side suit protected: the keycard ask while partner may leave
+#     us two keycards short, otherwise the slam (rkcb-1430.bid). No
+#     further control bids: a grand is out opposite a limited hand.
+# Where captaincy is uncertain, or the trump is a minor, the count stays
+# (`slam_values_limited`). Same for both families: the responder captain
+# (1x-1M-2M, 1x-1M-3M) and the opener captain (1M-2M, 1M-3M); who opened
+# does not matter once a hand has limited.
+define captain_major = we.captain is me, trump is H | trump is S
+define captain_survey(t) = we.worth_yes(6, t, 0) | we.worth_ask(6, t, 0)
+define captain_slam_pays(t) = (captain_major, captain_survey(t)) | (!captain_major, slam_values_limited)
+# In a game force the captain's own control bid already said slam
+# (1NT-2D-2H-3D-3H-3S: after opener's 4C he asks, not 4D).
+define captain_cued = me.cued(C) | me.cued(D) | me.cued(H) | me.cued(S)
+define captain_covered = captain_major, all_covered, captain_survey(trump) | (we.forcing = game, captain_cued)
+
 # ── Captaincy (Rick 2026-11-25, 2026-12-14; rbb `we.captain`) ────────
 #
 # The captain is the partner of the first of us to limit his hand (a
 # narrow range, a sign-off, a free pass): the engine keeps it as auction
-# state. The limited hand never starts a slam move (a control bid, a
-# keycard ask). Once the captain has started control bidding, the limited
-# hand may go on to the keycard ask: the captain's control bid promised
-# the values. While neither of us has limited, captaincy is uncertain and
+# state. While neither of us has limited, captaincy is uncertain and
 # either may start.
-define captain_started = partner.cued(C) | partner.cued(D) | partner.cued(H) | partner.cued(S)
+#
+# Asker and teller (Rick, 2026-12-20, superseding the 2026-12-14
+# permission to ask after the captain's control bids): one hand asks, the
+# other tells. The limited hand never starts a slam move (a control bid,
+# a keycard ask) and never makes the game-or-slam decision, not even
+# after the captain has control-bid: it cannot judge the captain's hand
+# (a control bid shows a control, not a range), while the captain's view
+# of it is narrow. It answers the captain's control bids (control-bids.bid)
+# and his ask, and the captain decides.
 define may_start_slam = !(we.captain is partner)
-define may_ask_keycards = may_start_slam | captain_started
+define may_ask_keycards = may_start_slam
 # In a game force the limited hand may still cooperate (the captain's slam
 # try need not be a control bid), but not over the captain's sign-off in
 # game: after a splinter, 1H-3S-4H, responder passes (Rick 2026-12-14).
@@ -123,6 +157,10 @@ define gate_reader = bare(C), !bare(C)
 define chooser_may_start_slam = may_start_slam | gate_reader
 define chooser_may_ask_keycards = may_ask_keycards | gate_reader
 define chooser_not_signed_off = !captain_signed_off | gate_reader
+# The captain's own gates: the old count asks stand aside for him in a
+# major, and his control bids stop once every side suit is covered.
+define chooser_not_captain_major = !captain_major | gate_reader
+define chooser_not_captain_covered = !captain_covered | gate_reader
 
 # ── Controls ──────────────────────────────────────────────────────────
 
@@ -137,6 +175,8 @@ define first_round(x) = has(A,x) | (x<=0, partner.x.min<=3)
 # A side suit I cannot control on my own: what sends a hand to control
 # bids rather than straight to the keycard ask.
 define side_suit_uncontrolled = (trump is not C, !controlled(C)) | (trump is not D, !controlled(D)) | (trump is not H, !controlled(H)) | (trump is not S, !controlled(S))
+# The same before a trump is set, beside the suit x.
+define uncontrolled_beside(x) = (x is not C, !controlled(C)) | (x is not D, !controlled(D)) | (x is not H, !controlled(H)) | (x is not S, !controlled(S))
 
 # Rick's rule for the ask: no two bare side suits (2+ cards, neither the
 # ace nor the king).

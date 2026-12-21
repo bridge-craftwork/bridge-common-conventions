@@ -111,9 +111,26 @@ after 1x (P) 1M (P) 4M (P) when rkcb, we.trump is suit, !asked, !minor_given_way
       priority 2
 
 when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.forcing = none | we.forcing = round, !kb_asks(trump), !mw_asks(trump)   # Kickback, Minorwood: their own ask
+  # The captain facing a limited hand, a major agreed (Rick, 2026-12-20;
+  # slam-entry.bid `captain_slam_pays`): with every side suit protected
+  # in my own hand and the survey for slam, ask while a keycard may be
+  # missing; holding all five, bid the slam (a grand is out opposite a
+  # limited hand). With a side suit unprotected the control bid comes
+  # first (control-bids.bid). Before any ask (`partner.last < 4N`).
+  4N  "Keycard ask in {trump}"
+      when  captain_major, partner.last < 4N, captain_survey(trump), !side_suit_uncontrolled
+      when  we.keycards(trump).min <= 4
+      sets  ask=keycards(trump)
+      artificial
+      priority 1
+  6{trump}  "small slam, every side suit controlled and every keycard mine"
+      when  captain_major, partner.last < 4N, captain_survey(trump), !side_suit_uncontrolled
+      when  we.keycards(trump).min >= 5
+      priority 1
   4N  "Keycard ask in {trump}"
       when  chooser_may_ask_keycards   # the limited hand never starts the ask; partner's ask is still read (captaincy, slam-entry.bid)
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
+      when  chooser_not_captain_major   # the captain in a major decides by the survey (below)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       sets  ask=keycards(trump)
@@ -121,6 +138,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       priority 1
   6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  chooser_not_captain_major   # the captain in a major decides by the survey (below)
       when  slam_values_limited     # 33 facing partner's maximum
       when  !two_bare_suits  # and no two bare side suits
       priority 1
@@ -131,6 +149,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   4N  "Keycard ask in {trump}"
       when  chooser_may_ask_keycards   # the limited hand never starts the ask; partner's ask is still read (captaincy, slam-entry.bid)
       when  kc_safe(trump)   # a minor: every answer leaves a contract we can stand (rkcb-1430.bid, Rick 2026-12-09)
+      when  chooser_not_captain_major   # the captain in a major decides by the survey (below)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       sets  ask=keycards(trump)
@@ -138,6 +157,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
       priority 1
   6{trump}  "small slam, no room to ask for keycards in the minor"
       when  !kc_safe(trump), trump is C | trump is D   # out of room in a minor: bid the slam (Rick 2026-12-09)
+      when  chooser_not_captain_major   # the captain in a major decides by the survey (below)
       when  slam_count(trump), !(shown.hcp.max - shown.hcp.min <= 4), partner.tp(trump).max - partner.tp(trump).min <= 7
       when  !two_bare_suits
       priority 1
@@ -179,7 +199,8 @@ when rkcb, we.trump is none, !asked, !they.bid, !me.opened, partner.opened, me.b
 # the asks above never saw it. The ask agrees the major on the way.
 # Majors only for now: the sign-offs after an answer are awkward in a
 # minor.
-when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontested for now: in competition it cost
+#
+when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited
   4N  "Keycard ask in ♠"
       when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S), !two_bare_beside(S)
       sets  trump=S, ask=keycards(S)
@@ -187,6 +208,33 @@ when rkcb, we.trump is none, !asked, !they.bid, !nt_opener_limited   # uncontest
       priority 1
   4N  "Keycard ask in ♥"
       when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H), !two_bare_beside(H)
+      sets  trump=H, ask=keycards(H)
+      artificial
+      priority 1
+
+# In competition too (Rick, 2026-12-20: "4NT only not in competition is
+# wrong, particularly when the opponents preempt"; (2H) X (P) 4S (P),
+# J862.AJ.A.AKQT52 asks: even facing no keycard 5S is safe, and the
+# 400-deal sim puts 6S 11 IMPs over 4S). It was uncontested only because
+# the first competitive version had the wrong hand ask (slam-entry.notes.md,
+# Phase 1); the limited hand no longer asks (`chooser_may_ask_keycards`).
+# Besides the count, the survey: is the slam worth asking for
+# (`captain_survey`), and every side suit controlled as far as I can
+# see (the tripwire's losses were 4M+1 -> 6M-1 off two quick losers).
+# Not over partner's one-round force or artificial
+# call: his cue bid asks me to tell (1H (2H) P (3H): the Michaels bidder
+# names his minor), nor when partner passed my own game (KK relay: 4H X). The
+# uncontested block above is unchanged.
+when rkcb, we.trump is none, !asked, they.bid, !nt_opener_limited, !(we.forcing = round), !partner.last_artificial, !(partner.last=P)
+  4N  "Keycard ask in ♠"
+      when  chooser_may_ask_keycards
+      when  shown_fit(S), we.fit(S).min >= 8, fit_slam_values(S) | captain_survey(S), !two_bare_beside(S), !uncontrolled_beside(S)
+      sets  trump=S, ask=keycards(S)
+      artificial
+      priority 1
+  4N  "Keycard ask in ♥"
+      when  chooser_may_ask_keycards
+      when  shown_fit(H), we.fit(H).min >= 8, fit_slam_values(H) | captain_survey(H), !two_bare_beside(H), !uncontrolled_beside(H)
       sets  trump=H, ask=keycards(H)
       artificial
       priority 1
@@ -342,6 +390,7 @@ when rkcb, we.trump is suit, asked control(t), !nt_opener_limited, !kb_asks(trum
   # covered and the values, bid the slam rather than go on cueing and
   # stop in five (2026-10-05, Serious boards 17 and 47).
   6{trump}  "Small slam"
+      when  chooser_may_ask_keycards   # the captain's decision, not the limited hand's (Rick 2026-12-20)
       when  all_covered, slam_values, partner.last >= 5C
       priority 11
 

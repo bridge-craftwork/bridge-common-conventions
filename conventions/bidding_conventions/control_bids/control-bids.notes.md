@@ -330,6 +330,9 @@ unmapped in convention-card's bbsa map; a card sets it in its JSON.
 
 ## The slam try after 1x-1M-2M/3M (2026-12-14)
 
+*Superseded 2026-12-20: the captain's survey and the cooperating
+limited hand ("Captain and limited hand, by role" below).*
+
 **Problem.** After 1x-1M-2M (and 1x-1M-3M) responder is unlimited and the
 captain, but every control bid and the 4NT ask over the raise needed
 `slam_values_limited` (the count on partner's maximum and four losers or
@@ -494,7 +497,208 @@ Weak jump shifts on the 2/1 card left the strong responder with no slam try betw
 
 Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN **+28.0 on 20 changed boards (+1.40 a board; halves +22.0 / +6.0, agree)**, S-SOLU 0.0 on 3, S-OL12 +23.0 on 15 (+1.53; halves +23.0 / +0.0, differ), tripwire `compare --limit 50` 0.0 on 3. bid test 4861/4861 (responses.test's 16-count after the three-card answer now tries with 4D instead of 4H).
 
+## Captain and limited hand, by role (Rick, 2026-12-20)
+
+**Rulings** (Rick, 2026-12-20, on board 861 and the auction-understanding
+report's control-bid positions; asker-teller):
+1. One hand asks, the other tells. A limited hand (almost) never asks for
+   keycards or makes the game-or-slam decision, not even after the
+   captain's control bids (supersedes the 2026-12-14 permission,
+   slam-entry.bid `may_ask_keycards`). The limited hand cannot read the
+   captain's hand (a control bid shows a control, not a range); the
+   captain's view of the limited hand is narrow.
+2. The limited hand cooperates with the captain's control bids, and
+   cooperation shows no extra values: the captain may hold 20 and only
+   want controls, and a slam may rest on two kings of the limited hand.
+   Its answers: the cheapest control, else game. The 2026-12-14 "4M with
+   a minimum for the raise" and the pass of it are gone.
+3. After the raise the captain decides by a survey of partner's hands,
+   not a count: no slam -> game; slam and a side suit of his unprotected
+   -> the cheapest control bid; every side suit protected -> the keycard
+   ask (the slam outright when all five keycards are his). Once every
+   side suit is covered, no further control bids: a grand is out
+   opposite a minimum raise.
+4. Captain vs limited hand, not opener vs responder: 1x-1M-2M/3M
+   (opener limited, responder captain), 1M-2M/3M (responder limited,
+   opener captain), 1NT-...-3S (the notrump opener tells) are one set of
+   rules. The engine already keeps the captain (`we.captain`, rbb rule
+   language 8, values `me`, `partner`, `uncertain`); no engine change.
+
+**The rules** (slam-entry.bid "The captain facing a limited hand"):
+- `captain_major`: I am captain (`we.captain is me`) and a major is trump.
+- `captain_survey(t)`: `we.worth_yes(6, t, 0) | we.worth_ask(6, t, 0)`.
+  `we.place` was the brief's first choice, but it is unknown unless
+  partner's four lengths are exact (relay positions), so the level form
+  of the slam layer stands for the survey.
+- Facing a limited hand (control-bids.bid, `we.forcing` none or round):
+  the control bid's gate is `captain_slam_pays(trump)`: the survey for
+  the captain in a major, `slam_values_limited` (the count) where
+  captaincy is uncertain or the trump a minor. The per-sequence try
+  block of 2026-12-14 (`raise_slam_try`, five losers) is removed.
+- rkcb-1430.bid: the captain in a major with no unprotected side suit
+  and the survey for slam asks 4NT (6M with all five keycards), before
+  any ask (`partner.last < 4N`); the old count asks stand aside for him
+  (`chooser_not_captain_major`).
+- Answering (control-bids.bid): the captain makes no further control
+  bid once every side suit is covered and either the survey says slam
+  or, in a game force, he has already control-bid himself
+  (`chooser_not_captain_covered`); rkcb-1430.bid's all-covered 4NT then
+  asks. The limited hand's 6M over a control bid past 4NT is gated like
+  the ask.
+- Every gate is the chooser's, OR-ed with `gate_reader`: a partner who
+  asks as the limited hand is still read and answered.
+
+**The survey's source.** Under the default slam odds (`tuning.slam.odds =
+table`, the double-dummy table keyed by the role count) the survey says
+"game" on all four of the brief's hands; under the trick counter
+(`counter`: partner dealt from his ranges, double dummy, the native
+engine only) it matches the coordinator's 400-deal sims of 2026-12-20:
+
+| South after 1C-1S-2S | sim (DD, 400) | table | counter | call, table | call, counter | Rick |
+|---|---|---|---|---|---|---|
+| AKT86.AJ762.K6.7 | 6S 62% | no | yes | 4S | 4NT | 4NT |
+| KQJT9752.J.Q.K63 | 6S 15% | no | try | 4S | 4S | 4S |
+| K983.KQ5.A3.AQ72 | 6S 54% | try | try | 4S | 4S | close: 4S or 6S |
+| AKQ93.8.QJ842.KJ (board 861) | | try | ask | 4H (splinter) | 3C, 3D, 4NT, 5C, 5S | 3C, then 4NT |
+
+Before (rules 60): 3C on all four (the five-loser try or the four-loser
+control bid); board 861 went 3C 3D 3H and North asked 4NT. Now North
+over 3H bids 4S (`.test`), and South never bids 3H: after 3D every side
+suit is covered and he asks. The `.test` cases for the four hands run
+with `tuning.slam.odds=counter` on the card line.
+
+**Measurement.** 2,832 deals from the Pavlicek index (dealer North,
+rotated: NS 26-35 HCP, each 6+, an eight-card major fit; 10,000 from
+`pavlicek:1M@3` and 20,000 from `pavlicek:1M@5` with NS 27+), kept where
+the base bids 1x-1M-2M/3M (responder captain, 1,404 boards) or
+1M-2M/3M (opener captain, 1,428) uncontested; base = origin/main
+4e2554fc (rules 60), every arm by `--rules-at` with one binary (rbb
+0.32.0, rule language 12); `errors_diff.py`, the actor's contract
+errors, p default. Runs in `bcc-worktrees/captain-survey-runs/`.
+
+| arm | changed | verdict (halves) | p = 1 | distance from par | slams on changed boards, bid / made |
+|---|---|---|---|---|---|
+| A: rulings 1-2 only (limited hand never asks, cooperates; the 12-14 try kept) | 166 | +15.4 (-0.4 / +15.8) | +3 | 0 | 91 / 53 -> 125 / 74 |
+| of which responder captain | 78 | +91.8 (+36.9 / +54.9) | | | 37 / 25 -> 60 / 43 |
+| of which opener captain | 88 | -76.4 (-37.3 / -39.1) | | | 54 / 28 -> 65 / 31 |
+| **F: all (table odds, the default)** | 777 | **+130.9 (+45.7 / +85.2, agree)** | +186 | +76 | 499 / 309 -> 280 / 198 |
+| of which responder captain | 408 | +54.9 (-63.8 / +118.7) | | | 254 / 178 -> 228 / 167 |
+| of which opener captain | 369 | +76.0 (+109.5 / -33.6) | | | 245 / 131 -> 52 / 31 |
+| **FC: all, `tuning.slam.odds = counter`** (base with the counter changes nothing on this set) | 768 | **+540.8 (+261.0 / +279.8, agree)** | +565 | +460 | 426 / 263 -> 356 / 256 |
+| of which responder captain | 428 | +279.8 (+50.2 / +229.6, agree) | | | 246 / 173 -> 269 / 201 |
+| of which opener captain | 340 | +261.0 (+210.8 / +50.2, agree) | | | 180 / 90 -> 87 / 55 |
+| FC, the MP copy (10 auctions differ from IMP) | 767 | +533.9 (+241.0 / +292.8, agree) | +560 | +453 | 428 / 264 -> 353 / 254 |
+
+The MP copy of the set (the same deals, `[Scoring "MP"]`) bids the same
+auctions as the IMP copy on all but one board under the table (F's
+verdict there is identical) and all but ten under the counter: the
+survey barely reads the scoring here. The verdicts are in IMPs either
+way (errors_diff.py).
+
+With the counter the survey finds more of the good slams (the
+responder-captain family bids 23 more and makes 28 more) and drops the
+bad ones (opener captain: 180 bid, 90 made -> 87, 55). The largest
+losses by first differing call: 1H-2H-2S as a control bid where the base
+bid 4H (15 boards, -62; 2S after 1H-2H is the cheapest control, the
+same call as the help-suit try), 1x-1H-2H-4H where the base tried 3C (21,
+-31); the largest gains: 1M-3M-4NT where the base bid 4M (23, +104),
+1x-1S-2S-4S over the base's 3D (13, +71), 1x-1S-2S-4NT over 4S (29,
++67). **Question for Rick:** adopting the survey with its full gain needs
+the counter as the slam odds (native only; WASM falls back on the
+table, where the gain is +131).
+
+Findings:
+- Ruling 2 alone (cooperation without the minimum sign-off) loses on the
+  opener-captain family (-76, both halves), as the 2026-12-14 arm W did:
+  with the old count-based try the captain reaches slam through a
+  cooperating partner too often. With the survey as the captain's gate
+  (F) that family gains (+76): the captain tries far less (slams 245 ->
+  52 on the changed boards, 53% made -> 60%), and the 12-14 opener gates
+  are no better than the role-based ones on this set.
+- The responder-captain family gains with F as well (+55, halves
+  differ). The largest losses by first differing call: 1x-1M-3M-4NT now
+  4M (35 boards, -121), 1M-2M-4NT now 4M (101, -111); the largest gains:
+  1x-1M-2M-3D now 4M (14, +71), 3M-4NT now 4M (45, +57).
+- F's game-force clause (the captain who cued asks once every side suit
+  is covered) changes nothing on this set (F against the arm without it:
+  0 boards).
+
+**The shown-fit ask in competition (Rick, 2026-12-20).** Brill daily,
+dealer E, NS vul: (2H) X (P) 4S (P), South J862.AJ.A.AKQT52 passed
+opposite AKT97.Q95.K.J843; 6S makes. Rick: "4NT only not in competition
+is wrong, particularly when the opponents preempt"; there is no clear
+captain, but the ask is safe (5S makes facing no keycard), which is what
+the survey decides, not captaincy alone.
+- `rbb sim` (400 deals, DD, IMPs, Brill-GIB-BBO and 21GF-DEFAULT alike):
+  6S +11.2 IMPs over 4S (SE 0.3), 6C +6.4, 6NT +5.1; 5S scores as 4S on
+  every deal (it never fails).
+- rkcb-1430.bid: the shown-fit ask gets a second block for competition
+  (the uncontested one, `!they.bid`, "uncontested for now: in competition
+  it cost", is unchanged). Its cost is recorded only in words
+  (slam-entry.notes.md, Phase 1: "the first version asked on the wrong
+  side"); the related last-suit fallback in competition cost -95 on 24
+  corpus boards (rkcb-1430.notes.md, "Tried and dropped"). The new block
+  never asks as the limited hand (`chooser_may_ask_keycards`), asks on
+  the count or the survey (`captain_survey`), and not over partner's
+  one-round force or artificial call (1H (2H) P (3H): the Michaels bidder
+  tells) or his pass of my own game (KK relay, 4H doubled), and only with
+  every side suit beside the fit controlled as far as I can see
+  (`uncontrolled_beside`, slam-entry.bid). Loosening the uncontested
+  block the same way broke five pack tests (Jacoby transfer and
+  responder-rebid slam tries, KK relay); not done.
+- vs-preempts.bid: the advancer's 4M over the takeout double (Lebensohl
+  block) shows 15 HCP at most (was 7-26; Brill 9-14); a stronger
+  five-card major borrows it at a lower priority.
+- Measured on 4,000 Pavlicek deals, dealer East with a six-card suit and
+  5-10 HCP, NS 25+ HCP and an eight-card major fit; base the branch
+  before this change (48c4dc07). Without the control condition: +487.0
+  IMPs on 190 changed boards (halves agree), but the corpus tripwire
+  (`compare --limit 50`) lost 71.5 on 127 boards (halves -62.6 / -8.9,
+  agree), mostly 4M+1 -> 6M-1 off two quick losers: that is the old
+  cost coming back. With it: **+343.6 IMPs on 102 changed boards (halves
+  +196.8 / +146.7, agree)**, p = 1 +330, distance from par +309; and the
+  tripwire on those 57 scenarios -7.1 (halves +1.0 / -8.1, differ,
+  single boards). Slams on the changed boards 0 -> 83 bid, 64 made. The
+  other side's doubling errors -77 (our failing
+  slams they did not double; not the actor's).
+
+**Reading findings and follow-ups** (Rick 2026-12-20, from the same
+report; not built here):
+- 1M-2M on 21GF-DEFAULT reads 6-10 HCP, 3-4 trumps, no support-point
+  range; Rick's constructive raise is 8-10 support points (the rule's
+  floor `tp(M) >= 8` exempts a four-card raise). The limping raise
+  1M-1NT-...-2M reads 6-10 HCP, 2-3 trumps; Rick: 5-7 support points.
+  The survey samples these ranges, so a wider range dilutes it.
+- A probe control bid: with every side suit controlled the captain may
+  still control-bid as a question (1H-2H-2S: a 3D answer is worth more
+  than a wasted club king), surveying again after the answer. Needs the
+  control bids' `shows` to carry the control (today it is in `when`, so
+  the knowledge after a cue does not see it: auction-understanding
+  report, board 861).
+- 2/1 game forces with both hands unlimited (captain uncertain) are not
+  touched: 1H-2C-2H-3H-3S (3H should show extras; with 13-15 responder
+  bids 4H, fast arrival), 1S-2C-2S-3S (opener with a minimum bids 4S;
+  with a 6-1-5-1 and every side suit controlled, 4NT), 1S-2D-2S-3S-4C,
+  and the inference from a call not made (1H-2C-2H-3H-3S-4C-4D: opener
+  could have asked and cooperated instead, so a minimum, 12-15 declarer
+  points, not 10-20). These depend on fast arrival and serious /
+  non-serious 3NT, which should become card settings (neither is today:
+  21GF-DEFAULT has no serious-3NT field; fast arrival lives in single
+  modules).
+- Jacoby 2NT: responder is captain at first (2NT asks), opener's rebid
+  tells; after a non-limiting tell and responder's jump to game opener
+  becomes captain. Facing the unlimited opener a cheap control below
+  game costs nothing (1S-2NT-3C: Q642.Q84.K.KJ763 bids 3D, then 4S;
+  today 4S). Pinned: 4S and 4NT on Rick's other two hands.
+- Hand patterns as knowledge (Rick): partner's shape read as a
+  distribution over patterns by frequency, not independent 0-8 lengths.
+
 ## Sources
+
+- **Captain and limited hand** (2026-12-20): Rick's rulings of that day
+  (asker and teller; cooperation shows no extras; the captain's survey;
+  by role, not by seat), relayed by the coordinating session; the
+  survey hands from its `rbb sim` runs (400 deals each). Measured here.
 
 - **The convention:** control (cue) bids once a suit is agreed in a game
   force, as Rick described them on 2026-09-25 ("Rewritten to Rick's
