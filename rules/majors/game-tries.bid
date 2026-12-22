@@ -44,12 +44,16 @@ define try_values(M) = hcp+length_points=16, hcp>=14
 define small_short(x) = x=0 | (x=1, !has(K,x), !has(Q,x), !has(J,x))
 define short_side(M) = (M is not C, small_short(C)) | (M is not D, small_short(D)) | (M is not H, small_short(H)) | (M is not S, small_short(S))
 # A suit that needs help: three or more cards with two or three losers.
-# The slam route (Rick, 2026-12-21): the captain who wants slam and has a
-# side suit nobody has shown a control in tries it as a help suit, whatever
-# his strength; partner's acceptance (4M) shows the help, and the captain
-# asks for keycards (below).
+# The slam route (Rick, 2026-12-21): the captain who wants slam (the
+# survey, `captain_slam_pays`) may use the try as a slam try in any suit,
+# whatever he holds there; partner answers it as a normal help-suit try
+# and the captain goes on (keycard) whatever the answer. The suit is the
+# cheapest side suit he cannot control himself (a minor first suit of
+# opener's is fine: trumps never move from a major to a minor).
+define cov(M,y) = y is M | controlled(y)
+define first_unctl(M,x) = x is C | cov(M,C), x is C | x is D | cov(M,D), x is C | x is D | x is H | cov(M,H)
+define slam_help_try(M,x) = captain_slam_pays(M), x is not M, !controlled(x), first_unctl(M,x)
 define resp_try_values(M) = tp(M)>=invite_points-14, tp(M)<=game_points-13
-define slam_help_try(M,x) = captain_slam_pays(M), !controlled(x)
 define needs_help(x) = x>=3, !(has(A,x), has(K,x)), !(has(A,x), has(Q,x)), !(has(K,x), has(Q,x))
 # A two-way long-suit try (GIB): three or more cards with some honours.
 define long_try(x) = x>=3, has(A,x) | has(K,x) | has(Q,x)
@@ -99,7 +103,7 @@ after 1S (P) 2S (P) | 1S (P) 2S (X) when two_way
       priority 14
 after 1H (P) 2H (P) | 1H (P) 2H (X) when help, !two_way
   2S  "Help-suit game try: help wanted in spades, 16-17"
-      shows try_values(H) | slam_help_try(H,S), needs_help(S)
+      shows (try_values(H), needs_help(S)) | slam_help_try(H,S)
       sets  ask=help_try(S), forcing=round
       priority 13
 after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
@@ -111,7 +115,7 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
       priority 13
 after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
   3x  "Help-suit game try: help wanted in {x}, 16-17"
-      shows try_values(M) | slam_help_try(M,x), needs_help(x), first_help(M,x)
+      shows (try_values(M), needs_help(x), first_help(M,x)) | slam_help_try(M,x)
       when  x is not M, M is S | x is not S
       sets  ask=help_try(x), forcing=round
       prefer x
@@ -123,14 +127,14 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
 # invitation of responder-rebids.bid with help wanted somewhere.
 after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 2M (X) when help, !spiral
   3y  "Help-suit game try: help wanted in {y}, 11-12"
-      shows resp_try_values(M) | slam_help_try(M,y), needs_help(y)
-      when  y is not M, y is not x, M is S | y is not S
+      shows (resp_try_values(M), needs_help(y)) | slam_help_try(M,y)
+      when  y is not M, y is not x | x is C | x is D, M is S | y is not S
       sets  ask=resp_try(y), forcing=round
       prefer y
       priority 13
 after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 2M (X) when help, !spiral
   2S  "Help-suit game try: help wanted in spades, 11-12"
-      shows resp_try_values(M) | slam_help_try(M,S), needs_help(S)
+      shows (resp_try_values(M), needs_help(S)) | slam_help_try(M,S)
       when  M is H, x is not S
       sets  ask=resp_try(S), forcing=round
       priority 13
@@ -229,16 +233,17 @@ when asked help_shown(y), rho.last=P
   3{trump} "no help where I need it, sign off"
       priority 2
 
-# The slam route: partner accepted (4M), so the help is there; the
-# captain with the survey for slam asks for keycards.
-when answered help_try(x), rho.last=P, partner.last=4{trump}
-  4N  "Keycard ask: partner has the help in {x}, slam"
+# The slam route: whatever the answer (4M accepts, 3M declines), the
+# captain with the survey for slam goes on to the keycard ask; a try
+# that was only a try signs off or passes below (the survey says game).
+when answered help_try(x), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+  4N  "Keycard ask after the help-suit try in {x}, slam"
       when  captain_slam_pays(trump), we.keycards(trump).min<=4
       sets  ask=keycards(trump)
       artificial
       priority 14
-when answered resp_try(y), rho.last=P, partner.last=4{trump}
-  4N  "Keycard ask: partner has the help in {y}, slam"
+when answered resp_try(y), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+  4N  "Keycard ask after the help-suit try in {y}, slam"
       when  captain_slam_pays(trump), we.keycards(trump).min<=4
       sets  ask=keycards(trump)
       artificial

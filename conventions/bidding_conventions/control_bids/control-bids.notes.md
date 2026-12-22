@@ -784,6 +784,48 @@ to 2,263. Still lost: the captain's 3-level control bid with the suit
 controlled by neither hand and no help-suit try to make (1D-1H-2H-2S in
 opener's suit excluded, 23 boards 1S-2S-3C), now 4M.
 
+## The slam try in any suit, keycard without full controls (Rick, 2026-12-21, after CSel board 1318)
+
+Board 1318 (1D-1S-2S, responder A7653.AKT7.J8.AK, opener K942.J952.AQ2.Q2,
+par 6NT) bid 4S: the help-suit tries failed on weakness in the try suit,
+and both 4NT rules failed on `!side_suit_uncontrolled` (partner's own
+diamonds J8), so the survey was never consulted. Rulings:
+
+1. A try in opener's first suit is fine when it is a minor (1D-1S-2S-3D:
+   trumps never move from a major to a minor); not in a major
+   (1H-1S-2S-3H is ambiguous).
+2. The captain with slam interest (`captain_slam_pays`) uses the try as
+   a slam try in any suit, whatever he holds there (`slam_help_try`: the
+   cheapest side suit he cannot control); partner answers as for a
+   normal try; the captain goes on to 4NT whatever the answer (4M or 3M)
+   while the survey says slam.
+3. 4NT keycard no longer requires every side suit controlled: controls
+   are preferred, the survey (`we.worth_ask`) decides with the risk in
+   it. Where there is no room for a try the survey alone chooses between
+   keycard, game and slam.
+4. The plain "game, 13+" rule yields: the try (13) and the ask (1) now
+   outrank it where the survey favours slam. 1318 now bids 1D-1S-2S-3D,
+   4S (help), 4NT, 5H, 6S (par was 6NT; the old control-bid auction also
+   reached 6S).
+
+Measurement v5 (same arms, `hsgt-runs`), games first:
+
+| Set | boards changed | verdict | halves |
+|---|---|---|---|
+| GT1 1M-2M, combined 22-26 (2,000) | 60 | +32.9 IMPs (+0.55/bd), distance from par +34 | +12.1 / +20.8, agree |
+| GT2 1D-1H-2H, combined 22-26 (2,000) | 48 | +0.0 | |
+| HSel random 1M-2M (2,000) | | -2.4 (-0.06/bd) | -15.3 / +12.9, differ (noise) |
+| Tripwire, 17,205 boards | 66 (64 in 1M-2M auctions) | +13.9 (+0.22/bd) | +6.0 / +7.9, agree |
+
+Games bid 1,484 to 1,488, partscores 457 to 452, games missed 264 to 260
+(GT1). Slams (CSel, beside): -177 IMPs on 125 boards (-1.42/bd, halves
+-70 / -107, agree), from -345 before this round and -424 before the slam
+route; slam contracts 591 to 594. Of the 106 changed boards in
+1x-1M-2M auctions, 18 reach a different contract. The two boards outside
+1M-2M auctions that change are 4NT asks after a game raise from the
+relaxed survey rule (1S-4S-4NT, 1C-1D-1H-1S-4S-4NT). `bid test`: 6,677
+pass.
+
 ## Sources
 
 - **Captain and limited hand** (2026-12-20): Rick's rulings of that day

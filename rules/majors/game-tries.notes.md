@@ -109,6 +109,14 @@ by responder is a try too (opener answers 4M with help or 14+ support
 points, else 3M); with the slam route (control-bids.notes.md). Ordinary
 rebids tests that passed or invited now show the try.
 
+## The slam try, and a minor first suit (Rick, 2026-12-21)
+
+A try in opener's first suit is allowed when it is a minor (1D-1S-2S-3D),
+not in a major. The captain with slam interest tries the cheapest side
+suit he cannot control, whatever he holds there, and goes on to 4NT over
+either answer while the survey says slam (`slam_help_try`). Cases at the
+end of `game-tries.test`; measurement in control-bids.notes.md.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,

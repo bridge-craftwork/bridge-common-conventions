@@ -80,3 +80,15 @@ S Q85.KJ976.A4.973      | 1D P 1H P 2H P               | 2S     | 10 HCP with a 
 N A6.Q864.KJ752.K4      | 1D P 1H P 2H P 2S P          | 4H     | spade ace-doubleton: help, accept
 N T3.Q864.KJ752.A4      | 1D P 1H P 2H P 2S P          | 3H     | no spade help, a minimum raise: decline
 S Q85.KJ976.A4.973      | 1D P 1H P 2H P 2S P 3H P     | P      | declined: pass
+
+# ── The slam route and the minor first suit (Rick, 2026-12-21) ───────────
+# CSel board 1318: 1D-1S-2S, responder with the survey for slam and
+# J8 in opener's minor: the help request in diamonds (a try in opener's
+# first suit is fine when it is a minor), partner's AQ2 helps, keycard.
+card    21GF-DEFAULT
+dealer  N
+S A7653.AKT7.J8.AK      | 1D P 1S P 2S P               | 3D     | slam try: help wanted in diamonds, opener's minor first suit
+N K942.J952.AQ2.Q2      | 1D P 1S P 2S P 3D P          | 4S     | AQ2 helps
+S A7653.AKT7.J8.AK      | 1D P 1S P 2S P 3D P 4S P     | 4NT    | the help is there: keycard ask whatever the answer
+S A7653.AKT7.J8.AK      | 1D P 1S P 2S P 3D P 3S P     | 4NT    | the survey still says slam: ask over the decline too
+S A7653.J8.AKQ.AK2       | 1H P 1S P 2S P               | !3H    | a try in opener's major first suit is ambiguous: not a try
