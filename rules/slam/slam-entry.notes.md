@@ -1092,6 +1092,17 @@ makes. The engine applies them where the odds are formed, so `we.slam`, `we.gran
 - `slam.make` stays `dd` until the A/B is read; the rates are declared so a side can play them
   (`--set tuning.slam.make=played`).
 
+## Counter odds are the default (Rick, 2026-12-21)
+
+`slam.odds` defaults to `counter` (the trick counter, rusty-bidding-bot docs/TRICK-COUNTER.md
+section 18); `table` stays selectable. Basis, summary figures only: on the slam benchmark (16,935
+cases) the counter's regret is below the table's at the same information in every stratum, both
+halves (about 0.28 against 0.63 IMPs a decision; eight-card fits 0.32 against 0.50), and its
+square error on P(12+) is a quarter to a fifth of the table's; on 6,000 slam-zone deals of real
+auctions, counter against table, the bidding side's contract errors gained +186 IMPs over 105
+changed boards (halves +80 and +106). No profile overrides it: `tuning/brill.toml` does not set
+`slam.odds`. The WASM build falls back on the table (the counter is native only).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
