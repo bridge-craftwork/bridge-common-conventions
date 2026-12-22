@@ -67,3 +67,16 @@ dealer  S
 S KQ4.AQT74.T9.A43     | 1H P 2H P                    | 3C     | clubs need help: 3C, a help-suit try
 N T84.K9.A976.Q872      | 1H P 2H P 3C P               | 4H     | four clubs with the queen: help in the try suit, game
 N T84.KQ.T976.9872     | 1H P 2H P 3C P               | 3H     | four small clubs: no help, decline
+
+# ── Help-suit tries are every card's default (Rick, 2026-12-21) ──────────
+# No card field: 21GF-DEFAULT lists none and plays them.
+card    21GF-DEFAULT
+dealer  S
+S AQJ74.KQ5.K83.32      | 1S P 2S P                    | 3D     | the default card tries too: diamonds K83 need help
+S Q42.AKJ74.A5.J43      | 1H P 2H P                    | 2S     | 1H-2H-2S is a help-suit try on the default card
+# ── Responder's try after opener's raise, 1x-1M-2M ───────────────────
+dealer  N
+S Q85.KJ976.A4.973      | 1D P 1H P 2H P               | 2S     | 10 HCP with a fifth heart: spades need help
+N A6.Q864.KJ752.K4      | 1D P 1H P 2H P 2S P          | 4H     | spade ace-doubleton: help, accept
+N T3.Q864.KJ752.A4      | 1D P 1H P 2H P 2S P          | 3H     | no spade help, a minimum raise: decline
+S Q85.KJ976.A4.973      | 1D P 1H P 2H P 2S P 3H P     | P      | declined: pass

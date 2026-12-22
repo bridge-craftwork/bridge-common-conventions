@@ -103,8 +103,11 @@ Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts
 control bids: control bidding starts at the 3 level and only in a game
 force (control-bids.notes.md, same date). The control-bid rules no longer
 make or read a new suit over a single raise at the 2 or 3 level; these
-tries own it. Cases: `game-tries.test` (1H-2H-3C). Open: 1x-1M-2M-3y has
-no try rule.
+tries own it. Cases: `game-tries.test` (1H-2H-3C). Since the later rulings of the day:
+the help-suit try is on by default on every card, and 1x-1M-2M-new suit
+by responder is a try too (opener answers 4M with help or 14+ support
+points, else 3M); with the slam route (control-bids.notes.md). Ordinary
+rebids tests that passed or invited now show the try.
 
 ## Sources
 

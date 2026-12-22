@@ -745,10 +745,44 @@ test` (6,666 cases): 4 boards change, +0 IMPs: three 2/1 game-force
 auctions where the 2-level control bid 1H-2C-2D-2H-2S becomes 3D, the
 first control at the 3 level; and 1D-1H-2H-2S-3D-4NT becomes 4H.
 
-Open for Rick: a slam try after a single raise now needs another call
-(the help-suit try itself, or 4NT); 1x-1M-2M-3y (opener raised, responder
-tries) has no help-suit rule yet (`game-tries.bid` covers 1M-2M only), so
-there the new suit has no meaning on the default card.
+## Rick's answers on the first measurement (2026-12-21)
+
+1. A new suit after a single raise is a help-suit try on every card by
+   default, made and read, with no card field: `game-tries.bid` reads
+   `bidding_conventions/help_suit_game_try` with `default true`; a card
+   that plays two-way tries keeps its own scheme.
+2. 1x-1M-2M-new suit by responder is a help-suit try too (below 3M, not
+   opener's suit, 11-12; opener accepts with help in the suit or 14+
+   support points, else 3M). Not with Spiral on (its 2NT is the ask).
+3. 1M-3M-new suit stays a control bid (the limit raise invited game).
+4. Slam route: the captain who wants slam (`captain_slam_pays`) with a
+   side suit not controlled tries it as a help suit, whatever his
+   strength (`slam_help_try`); partner's 4M accepts, and the captain asks
+   for keycards (4NT). Games are measured first, slams beside them.
+
+Measurement v4 (main c8ee91a3 vs branch, rbb v0.32.0, 21GF-DEFAULT, actor
+contract errors p default; `hsgt-runs`):
+
+| Set | boards changed | verdict | halves | distance from par |
+|---|---|---|---|---|
+| GT1: 1M-2M, opener 14-18 HCP, responder 6-10, combined 22-26, 2,000 deals | 59 | +29.9 IMPs (+0.51/bd) | +12.1 / +17.8, agree | +31 |
+| GT2: 1D-1H-2H, opener 12-15, responder 9-12, combined 22-26, 2,000 deals | 45 | +0.0 (3H becomes 2S-3H, same contract) | | +0 |
+| HSel: 2,000 random 1M-2M deals | 39 | +2.9 (+0.07/bd) | -10.0 / +12.9, differ | +3 |
+| Tripwire, all 17,205 boards | 58 (all 1M-2M auctions) | +1.9 | +7.0 / -5.1, differ | |
+
+Games bid (both sides' contracts at game level), against main: GT1 1,484
+to 1,489 (made at DD 1,129 to 1,133), partscores 457 to 452, games missed
+(par a game, we in a partscore) 264 to 260; HSel 1,217 to 1,221 games,
+partscores 666 to 662, missed 311 to 308; GT2 unchanged (games 1,683,
+missed 121). The try finds games, and the gain is real but small on the
+default card, which already invited with 3M.
+
+Slams (CSel, the 2,832-board slam-enriched set), beside, not the
+verdict: -345 IMPs on 124 boards (-2.78/bd, halves -145 / -200, agree),
+from -424 before the slam route; slam contracts 591 to 527, games 2,206
+to 2,263. Still lost: the captain's 3-level control bid with the suit
+controlled by neither hand and no help-suit try to make (1D-1H-2H-2S in
+opener's suit excluded, 23 boards 1S-2S-3C), now 4M.
 
 ## Sources
 
