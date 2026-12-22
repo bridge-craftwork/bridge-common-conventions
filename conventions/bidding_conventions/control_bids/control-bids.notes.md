@@ -878,8 +878,8 @@ no alert when it shows 3+ cards. In `game-tries.bid`:
   suit); the slam try also needs 3+ cards (`slam_help_try`, `x>=3`);
   with none, the captain's other route (the survey's 4NT, or game).
 - The answer by losers in the first three cards, shortness counted:
-  `help1` (AKx, AQx, KQx, Ax, Kx, Qx, singleton, void) accepts; `help2`
-  (Kxx, Axx, Qxx, xx) accepts unless at the bottom of the range partner
+  `help1` (AKx, AQx, KQx, Ax, Kx, singleton, void) accepts; `help2`
+  (Kxx, Axx, Qxx, Qx, xx) accepts unless at the bottom of the range partner
   showed (the 1M-2M raise's 6-10: from 7 support points; the 1x-1M-2M
   raise's: from 13); xxx only at the top (9 and 14).
 - Tests: Kxx/Axx/Qxx middle and bottom, AQx and a singleton at the minimum,
@@ -895,6 +895,47 @@ games missed 264 to 260 (GT1). `bid test`: 6,692 pass. Board 1669 now bids
 1C-1S-2S-4NT-5C-5D-5H-6S (par 6NT); 1318 bids 1D-1S-2S-4NT-5H-6S (the J8
 doubleton is no try). The narrower try costs a little against v6 on the
 games set: hands that tried xxx suits now invite plainly.
+
+## Qx is two losers; the counter-odds arms (Rick, 2026-12-22, v8)
+
+Rick (2026-12-22): Qx in the try suit is two losers in the losers count, so
+the answer treats it like Kxx, Axx and Qxx: accept unless at the bottom of
+the range. `help1` is now AKx, AQx, KQx, Ax, Kx, a singleton, a void; `help2`
+holds Qxx, Kxx, Axx, Qx and a doubleton without an honour. Cutoffs unchanged
+(7 / 9 on the 6-10 raise, 13 / 14 on the 12-15 raise): nothing in the data
+below points at them, but no sweep of the cutoffs was run either.
+Tests: Qx in the middle of the range accepts, Qx at the bottom declines
+(`game-tries.test`).
+
+A cost found on the way: under `tuning.slam.odds=counter` the slam try was
+about 50 times slower on slam-heavy deals (every try candidate asks
+`captain_slam_pays`, a double-dummy draw each time). `slam_help_try` now
+tests cheap conditions first and needs `tp(M) >= 16` before it asks. The
+5-board probe went from 123 s to 22 s with the same auctions.
+
+Measurement v8: main c8ee91a3 against this branch, both arms with the PR 255
+binary (rbb 0.32.0) and `--set tuning.slam.odds=counter`, `slam.make` at dd
+(only the try differs), same sets as v7, actor's contract errors, p default:
+
+| set | v7 (default odds) | v8 (counter odds) |
+|---|---|---|
+| GT1, 2000 deals of 1M-2M | +26.9 (halves +6.0 / +20.8) | +23.9 (+0.51/bd, halves +6.0 / +17.8, agree), 47 boards |
+| GT2, 2000 deals of 1D-1H-2H | +0.0 | +0.0 (40 boards) |
+| HSel, random 1M-2M | -8.4 | -16.1 (-0.52/bd, halves -23.0 / +6.9, differ), 31 boards |
+| CSel, 2832 slam-enriched | -144 (-1.15/bd) | -91.1 (-0.62/bd, halves -17.0 / -74.1, agree), 146 boards |
+| tripwire, `--limit 50`, 55 boards changed | +15.8 | +34.8 (+0.63/bd, halves +26.9 / +7.9, agree) |
+
+`bid test`: 6,694 pass (the keycard-ask binary; with the PR 255 binary `kk-relay-signoff.test:45` fails on main c8ee91a3 as well, a binary difference, not this branch). GT1 games bid 1,470 to 1,476, made 1,115 to 1,119, games missed 264 to 260.
+HSel: one board (566, a 1NT overcall 4S auction) costs 13 of the 16 IMPs: the
+captain asks keycards over the opponents' 4S and bids 6S down one. That is the
+survey 4NT (no longer needing every side suit controlled) acting in a
+competitive auction, not the try; it is noted for the competitive follow-up.
+CSel: slams bid 716 to 722, made 541 to 540. Ten boards stop in 4M in the base
+and now bid a slam that goes down (232, 446, 490, 524, 891, 1205, 1331, 1769,
+2295, 2789); no board goes the other way. 27 boards reach the same failing
+slam in both arms. Boards 1050 and 1905 now bid the slam (1D-1S-2S-3D-4S-4NT
+and 1D-1H-2H-3D-4H-4NT); with counter odds the base also finds them by other
+routes.
 
 ## Sources
 
