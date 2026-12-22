@@ -1036,6 +1036,17 @@ when asked invite(m)
   3N  "accepts, in notrump, 14+"
       shows hcp>=14, balanced | semibalanced
   5m  "accepts in {m}, 18+ with the fit"      shows hcp>=18, m>=5
+# 1M-1NT-2z-3m, responder's long minor invitation (responder-rebids.bid):
+# a maximum with four or more of his own second major (so 2z was not a
+# stopover) takes game in it, opposite the two cards responder's 3m leaves
+# (Rick, 2026-12-22; the Brill daily 2026-12-21 board: AJT52.AKJ5.K.Q92,
+# 1S-1NT-2H-3D, 4H is double-dummy par).
+after 1x (P) 1N (P) 2z (P) 3m (P) when asked invite(m), z is H | z is S, m is not x, m is not z
+  4z  "accepts, game in {z}, four or more {z} and 18+"
+      shows z>=4, hcp>=18
+      when  partner.z.max>=2
+      sets  trump=z
+      priority 1
 
 # ══ Opener's rebid once they come in ═════════════════════════════════
 #

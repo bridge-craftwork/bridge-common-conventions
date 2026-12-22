@@ -623,3 +623,46 @@ Rick, 2026-12-14, GIB tree (the GIB treatment on every card, 21GF-DEFAULT too): 
   config, `probes/tools/match.py`), 100,000 random deals scored by
   `probes/tools/errors_diff.py`, and the paired BEN check of b4ed321; Rick's
   ruling 3c.
+
+## A passed hand's 1NT: the natural 10-12 on the Brill cards (Rick's ruling 2026-12-22)
+
+Brill daily 2026-12-21, IMP strongest hand board 3 (dealer N, none vul, P P
+P 1S 1NT): Brill's 1NT is 10-12 balanced with a stopper in their suit. We
+had only the Unusual 1NT (`two-suited-overcalls.bid`, a passed hand cannot
+hold a natural 1NT) and the 15-17 natural, so partner was read as both
+minors. New card field `nt_overcalls.passed_hand.treatment` (`unusual`,
+the default and every card but Brill's: unchanged; `natural`: Brill and
+Brill-GIB-BBO). With `natural`:
+
+- the passed hand's direct 1NT over a one-level opening is read as balanced
+  (or semi-balanced on cards with `semibalanced`), 10-12 HCP
+  (`tuning competitive.nt_overcall.passed_hand.hcp_min/hcp_max`), a stopper
+  in their suit, at most four cards in either major; the Unusual 1NT over
+  a one-level opening (direct seat, passed hand) is off;
+- advancer answers as to any natural notrump overcall: systems on
+  (`nt_overcalls.direct.systems_on`, default on), at the shown range
+  (`one-nt.bid`; Stayman, transfers, invitation and game bands count from
+  10-12); advancer's own suit preference rules for the Unusual 1NT see no
+  minors, so they do not fire. Only the direct seat is changed: the
+  passed hand's sandwich-seat 1NT (`1x P 1y 1NT`) stays the Unusual 1NT.
+- **We do not bid it ourselves** (`tuning ...passed_hand.own_call`, false):
+  targeted paired test, rbb 0.32.0, Brill-GIB-BBO both pairs, brill tuning,
+  2,000 Pavlicek boards chosen with `rbb select` (West a 12-17 one-suiter
+  opening 1S/1H in fourth seat after three passes, North 10-11 HCP
+  balanced, East and South 0-11), IMPs, every vulnerability, halves
+  independent of it: the 10-12 1NT changed 324 boards for **-307.4 IMPs (halves
+  -195.6 / -111.8, agree)**, vulnerable -247.9, non-vulnerable -59.5; the
+  first differing calls `1S: P -> 1N` -196 (128 boards) and `1H: P -> 1N` -123
+  (139). Narrowed to 11-12: 189 boards, -106.6 (-63.8 / -42.8); to 12 alone:
+  62 boards, +9.8 (+10.7 / -0.9, halves differ). The rule therefore reads
+  partner's 1NT and never chooses it by default; `own_call` true makes it
+  bid at `hcp_min`..`hcp_max`. The default-card runs are untouched (the field
+  is `unusual` there, a tripwire).
+- What GIB does is not on disk for this position (the archived tree has no
+  passed-hand notrump overcall node); not fetched.
+
+Cases: `overcalls.test`, the section of the same title. Sources: Rick's
+ruling 2026-12-22 (approval of the Brill daily 2026-12-21 fixes); Brill
+`/explain` of the 1NT on the IMP strongest hand board 3 (10-12 balanced with
+a spade stopper); the targeted test above.
+

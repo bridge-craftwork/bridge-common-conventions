@@ -6,8 +6,9 @@
 #   vulnerable it needs two of the top three or three of the top five
 #   honours (or one top honour and 6+ HCP: `preempts.vul_one_honour`,
 #   2026-12-05);
-# - third seat is looser: a five-card suit will do, and no suit-quality
-#   requirement;
+# - third seat is looser: a five-card suit will do, if it is a good suit
+#   (a six-card suit needs no quality; dropping the requirement for five
+#   cards was measured and not adopted, 2026-12-22: preempts.notes.md);
 # - fourth seat has no weak two: 2 of a suit there shows a six-card suit
 #   and the values of a minimum opening bid;
 # - with a seven-card suit open at the three level, not the two;
@@ -28,6 +29,7 @@ module preempts "Weak two-bids and preempts"
   param  nat4m = tuning.preempts.four_level.natural_minor    # false; brill true
   param  six4 = tuning.preempts.three_level.six_four_minors  # false; bba true
   param  p3_min = tuning.preempts.three_level.hcp_min        # 4
+  param  t3q = tuning.preempts.third_seat.quality_required   # always; third seat's five-card weak two needs a good suit (never: none, nonvul: only when vulnerable)
   param  p3_max = tuning.preempts.three_level.hcp_max        # 9
   param  p4_min = tuning.preempts.four_level.hcp_min         # 4
   param  p4_max = tuning.preempts.four_level.hcp_max         # 10
@@ -279,16 +281,16 @@ when opening, seat<=2
       when two_s is bidding_conventions/weak_2s, weak_2s_open, w2 is side_major_four
       sets  limit=preempt
 
-# ── Third seat: five cards will do, and no quality requirement ───────
+# ── Third seat: five cards will do, with a good suit; six need no quality ──
 when opening, seat=3
   2D  "Weak two: five or six diamonds"  shows D>=5, D<=t_open_2d_length_max, hcp=d_min..d_max3, H<=3, S<=3
-      when two_d is bidding_conventions/weak_2s, weak_2d_open, D>=6 | quality(D)>=good
+      when two_d is bidding_conventions/weak_2s, weak_2d_open, D>=6 | quality(D)>=good | t3q is never | (t3q is nonvul, !vul)
       sets  limit=preempt
   2H  "Weak two: five or six hearts"  shows H>=5, H<=t_open_2h_length_max, hcp=h_min..h_max3, S<=3
-      when two_h is bidding_conventions/weak_2s, weak_2h_open, H>=6 | quality(H)>=good
+      when two_h is bidding_conventions/weak_2s, weak_2h_open, H>=6 | quality(H)>=good | t3q is never | (t3q is nonvul, !vul)
       sets  limit=preempt
   2S  "Weak two: five or six spades"  shows S>=5, S<=t_open_2s_length_max, hcp=s_min..s_max3
-      when two_s is bidding_conventions/weak_2s, weak_2s_open, S>=6 | quality(S)>=good
+      when two_s is bidding_conventions/weak_2s, weak_2s_open, S>=6 | quality(S)>=good | t3q is never | (t3q is nonvul, !vul)
       sets  limit=preempt
   # Read with one to four cards in each side suit, as in first and
   # second seat (above): never chosen, described only.

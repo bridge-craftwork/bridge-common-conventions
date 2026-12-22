@@ -1652,3 +1652,51 @@ change, `--par-all`; errors_diff.py, 21GF-DEFAULT both sides):
   natural rules' denials); diagnosis and test plan in rusty-bidding-bot
   `docs/drafts/forcing-ask-denials.md`, sections 3 and 6.
 - Targeted test above, rbb 0.25.0, base pack a06e3f2.
+
+## 1M-1NT-2x-3m: invitational on the Brill cards, to play elsewhere (Rick's ruling 2026-12-22)
+
+Brill daily 2026-12-21, IMP strongest hand board 2 (dealer E, NS vul, P 1S
+P 1NT P 2H P 3D P): South, AJT52.AKJ5.K.Q92 (18 HCP), passed 3D, which we
+read "to play, six or more diamonds". Brill explains its 3D as invitational,
+six or more diamonds; double-dummy par is 4H. What the rule says:
+
+- `rebids.responder.after_1nt.three_minor_invitational` (tuning, default
+  false, Brill true): 3m reads and bids as invitational, six or more cards
+  and 11-12 total points (`ask=invite(m)`); false keeps "to play". BBA's and GIB's
+  readings are weak (GIB's tree at 1S-1N-2H-3D: "New suit, bad S -- 3- H;
+  2- S; 6+ HCP; twice rebiddable D; 10- total points"), so the stock BBA
+  and GIB cards stay.
+- The default card (21GF-DEFAULT, "standard 2/1 with a forcing 1NT") stays
+  to play: switched on it **lost**, -75.4 IMPs on 272 boards (halves -56.2 /
+  -19.2, agree; 21GF-DEFAULT against 21GF-GIB, 2,000 boards chosen with
+  `rbb select`, South opening 1S with four hearts, North 5-11 HCP with six
+  clubs or diamonds): the weak six-card hands that used to bid 3m now pass
+  the two-level contract (`2H: 3C/3D -> P`, -231 on 158 boards, partly
+  repaid by `3C -> 2NT` +111).
+- Brill cards (both pairs `Brill-GIB-BBO`, brill tuning, 2,000 boards, same
+  selection): 258 boards changed, **-44.2 IMPs (halves -31.0 / -13.2)** with
+  p default; expert target +41.1 on vulnerable boards, -16.7 non-vulnerable;
+  p = 1 -112. A loss in Rusty-against-Rusty play for the same reason; kept
+  because our 3m must mean to us what Brill's partner reads.
+- Opener's side is `rebids.bid`, `1M-1NT-2z-3m` (`4z "accepts, game in {z}"`):
+  18+ HCP and four or more of the second major takes game opposite the two
+  cards (par on the board).
+- South's earlier 2H (`4+ hearts, up to 18`) against a 3H jump shift with
+  18 HCP 5-4: the jump needs 19 suit points (`rebids.after_1s_1nt.
+  jump_shift_hearts_min`, 17 on BBA's card) and the hand has 18 (a singleton
+  king counts down), so 2H is what the thresholds say. The field mostly
+  jumped. Not changed; one point from the line (notes 2026-11-28, one-point
+  ranges).
+
+Cases: `responder-rebids.test`, the section of the same title.
+
+## Sources (2026-12-22)
+
+- Rick's ruling 2026-12-22 (approval of the Brill daily 2026-12-21 fixes,
+  IMP strongest hand board 2); Brill `/explain` of the 3D (invitational, six or
+  more), read in the daily.
+- GIB's bidding tree (rusty-bidding-bot `.rbb-cache/gib-tree/xml/`, the
+  archived answer at 1S-P-1N-P-2H-P-*): 3D "New suit, bad S ... 10- total points".
+- Targeted paired tests above (rbb 0.32.0, `rbb select`, `compare --par-all`,
+  `errors_diff.py`, `rbb rescore`).
+

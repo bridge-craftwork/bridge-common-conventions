@@ -5,6 +5,7 @@
 "direct.range_max"         = { kind = "int", label = "Direct 1NT: maximum", min = 0, max = 25 }
 "direct.systems_on"        = { kind = "bool", label = "Direct 1NT: systems on", level = 4 }
 "direct.runout_after_double" = { kind = "enum", label = "Direct 1NT doubled: our runout", options = ["natural", "transfers"], desc = "When they double our 1NT overcall, partner's suit bids to play (natural) or Jacoby transfers (transfers); the rest of the systems-on structure is unchanged" }
+"passed_hand.treatment"    = { kind = "enum", label = "Passed hand: direct 1NT overcall", options = ["unusual", "natural"], skill = "competitive_bidding/notrump_overcalls", desc = "A passed hand's 1NT over their one-level opening: the Unusual 1NT (both minors, or the two unbid suits) where the card plays it, or natural, a balanced 10-12 with a stopper in their suit (Brill; the range is the rules' tuning)" }
 "balance.range_min"        = { kind = "int", label = "Balancing 1NT: minimum", min = 0, max = 25 }
 "balance.range_max"        = { kind = "int", label = "Balancing 1NT: maximum", min = 0, max = 25 }
 "direct.range_min_plus"    = { kind = "bool", label = "Direct 1NT: minimum has a plus", choice = "nt_overcalls.direct.range_min_qualifier", desc = "A good hand at that end: the range written with a plus (\"14+-17\" is a good 14 to 17)" }
