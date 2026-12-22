@@ -1103,6 +1103,16 @@ auctions, counter against table, the bidding side's contract errors gained +186 
 changed boards (halves +80 and +106). No profile overrides it: `tuning/brill.toml` does not set
 `slam.odds`. The WASM build falls back on the table (the counter is native only).
 
+## Make rate: played by default, dd on the Brill card (Rick, 2026-12-22)
+
+`tuning.slam.make = played` is the common default (experts' rates 5/21/84/97). `tuning/brill.toml`
+overrides it to `dd`; its CardBot rates (7/18/81/97) stay recorded but unused.
+
+Evidence (captain-survey set, 2,832 boards, counter odds, NS play `played`, errors_diff, p default):
+21GF-DEFAULT +120 IMPs (halves +30 / +90; MP +105); Brill-GIB-BBO with the CardBot rates -37 IMPs
+(halves +32 / -69; MP -49), fewer small slams bid (711 to 695). The random slam-zone sets were
+neutral (too few boards change). Slam odds `counter` also works in WASM (about 125-145 ms a call).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
