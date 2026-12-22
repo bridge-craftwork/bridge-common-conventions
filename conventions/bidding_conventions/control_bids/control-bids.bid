@@ -65,35 +65,42 @@ module control-bids "Control bids before the keycard ask"
 
 when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.forcing = game
   cheapest(C)  "Control bid in ♣"  alert
-      when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
+      when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C), cheapest_rank(C) >= 15
       when  slam_values, side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control
       artificial
       prefer 0 - cheapest_rank(C)
       priority 12
   cheapest(D)  "Control bid in ♦"  alert
-      when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
+      when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D), cheapest_rank(D) >= 15
       when  slam_values, side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control
       artificial
       prefer 0 - cheapest_rank(D)
       priority 12
   cheapest(H)  "Control bid in ♥"  alert
-      when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
+      when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H), cheapest_rank(H) >= 15
       when  slam_values, side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control
       artificial
       prefer 0 - cheapest_rank(H)
       priority 12
   cheapest(S)  "Control bid in ♠"  alert
-      when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
+      when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S), cheapest_rank(S) >= 15
       when  slam_values, side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control
       artificial
       prefer 0 - cheapest_rank(S)
       priority 12
 
-# Facing a limited hand: the control bid forces to game itself. The
+# Facing a limited hand at the four level (Rick, 2026-12-21): control
+# bidding starts at the 3 level and only in a game-forcing auction. After
+# a single raise (1H-2H, 1S-2S) a new suit at the 2 or 3 level is a
+# help-suit game try (game-tries.bid), never a control bid, so these
+# rules start at the four level (`cheapest_rank(x) >= 20`), or answer a
+# raise to the three level (`partner.last = 3{trump}`, a limit or jump
+# raise: game is invited, so a new suit is a cue bid, not a try, and
+# forces to game itself). The
 # captain with a major agreed tries on the survey of partner's hands
 # (`captain_slam_pays`, slam-entry.bid; Rick 2026-12-20), whoever opened;
 # with captaincy uncertain or a minor, 33 against partner's maximum and
@@ -101,7 +108,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), we.
 
 when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we.forcing = none | we.forcing = round)   # the limited hand never starts: chooser_may_start_slam in each rule (captaincy, slam-entry.bid)
   cheapest(C)  "Control bid in ♣"  alert
-      when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C)
+      when  trump is not C, !partner.cued(C), !me.cued(C), under_game(C), cheapest_rank(C) >= 20 | partner.last = 3{trump}
       when  chooser_may_start_slam
       when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(C), denials_promised
       sets  ask=control(C), ladder=control, forcing=game
@@ -109,7 +116,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       prefer 0 - cheapest_rank(C)
       priority 12
   cheapest(D)  "Control bid in ♦"  alert
-      when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D)
+      when  trump is not D, !partner.cued(D), !me.cued(D), under_game(D), cheapest_rank(D) >= 20 | partner.last = 3{trump}
       when  chooser_may_start_slam
       when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(D), denials_promised
       sets  ask=control(D), ladder=control, forcing=game
@@ -117,7 +124,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       prefer 0 - cheapest_rank(D)
       priority 12
   cheapest(H)  "Control bid in ♥"  alert
-      when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H)
+      when  trump is not H, !partner.cued(H), !me.cued(H), under_game(H), cheapest_rank(H) >= 20 | partner.last = 3{trump}
       when  chooser_may_start_slam
       when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(H), denials_promised
       sets  ask=control(H), ladder=control, forcing=game
@@ -125,7 +132,7 @@ when we.trump is suit, !asked, !answered control, (trump is H | trump is S), (we
       prefer 0 - cheapest_rank(H)
       priority 12
   cheapest(S)  "Control bid in ♠"  alert
-      when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S)
+      when  trump is not S, !partner.cued(S), !me.cued(S), under_game(S), cheapest_rank(S) >= 20 | partner.last = 3{trump}
       when  chooser_may_start_slam
       when  captain_slam_pays(trump), side_suit_uncontrolled, controlled(S), denials_promised
       sets  ask=control(S), ladder=control, forcing=game

@@ -693,6 +693,63 @@ report; not built here):
 - Hand patterns as knowledge (Rick): partner's shape read as a
   distribution over patterns by frequency, not independent 0-8 lengths.
 
+## Control bids start at the 3 level, in a game force (Rick, 2026-12-21)
+
+Rick (2026-12-21): "Control bidding starts at the 3 level, and only in a
+game-forcing auction. When the auction is not forcing to game (after a
+single raise, 1H-2H or 1S-2S), a new suit is a help-suit game try, at the
+2 or 3 level: 1H-2H-2S and 1H-2H-3C are help-suit tries, never control
+bids." Both directions: the bidder chooses by that rule and partner
+reads it that way.
+
+Evidence: captain survey (#379) lost -62 IMPs on 15 boards in 1H-2H-2S
+sequences, where a control-bid rule claimed 2S (or partner read it as a
+control) against the help-suit / two-way try rules of `game-tries.bid`.
+The control-bid block for `we.forcing = none | round` (the captain's try
+after a non-forcing raise, which set `forcing=game` itself) made the
+call at priority 12 and read partner's 2S/3x as one.
+
+What changed:
+
+- The game-force block (`we.forcing = game`) makes control bids from the
+  3 level only (`cheapest_rank(x) >= 15`).
+- The non-forcing block starts at the four level, or answers a raise to
+  the three level (`partner.last = 3{trump}`: a limit or jump raise has
+  invited game, so opener's or responder's new suit is a cue bid that
+  forces to game). A new suit over a 2M raise (1M-2M, 1x-1M-2M) at the 2
+  or 3 level is no longer a control bid, made or read; with the card's
+  help-suit or two-way tries on, `game-tries.bid` owns 1M-2M-new suit.
+  The captain with slam interest bids the keycard ask or game.
+- Tests: `control-bids.test` (negative cases for 1H-2H and 1S-2S; the old
+  3-level cooperation cases after 1C-1S-2S and 1S-2S-3C removed),
+  `game-tries.test` (1H-2H-3C try, responder's answer).
+
+Measurement (rbb v0.32.0, 21GF-DEFAULT both sides, `--rules-at` main
+c8ee91a3 against the branch, `errors_diff.py`, actor contract errors,
+p default):
+
+- 2,000 random deals reaching 1M-2M (opener 13-20 and 5+ major, responder
+  5-10 with 3+ support, no long enemy suit): 1 board changed (3D -> 4S
+  over 1S-2S), +0 IMPs. On a default card with no help-suit try the
+  change is nearly invisible on ordinary deals.
+- The slam-enriched captain-survey set (CSel, 2,832 boards chosen
+  because slam moves matter): 123 boards change, -424 IMPs (-3.45/bd;
+  halves -156 / -268, agree). They are the captain's 3-level control
+  tries over 1M-2M and 1x-1M-2M (2S/3C/3D, then the ask) replaced by
+  4M or 4NT. This set is selected for slam tries, so it overstates the
+  cost on real deals, but it shows what the ruling gives up: the cheap
+  slam try below 3M.
+
+Tripwire (`compare --limit 50`, all 17,205 boards, 21GF cards) and `bid
+test` (6,666 cases): 4 boards change, +0 IMPs: three 2/1 game-force
+auctions where the 2-level control bid 1H-2C-2D-2H-2S becomes 3D, the
+first control at the 3 level; and 1D-1H-2H-2S-3D-4NT becomes 4H.
+
+Open for Rick: a slam try after a single raise now needs another call
+(the help-suit try itself, or 4NT); 1x-1M-2M-3y (opener raised, responder
+tries) has no help-suit rule yet (`game-tries.bid` covers 1M-2M only), so
+there the new suit has no meaning on the default card.
+
 ## Sources
 
 - **Captain and limited hand** (2026-12-20): Rick's rulings of that day
@@ -729,3 +786,7 @@ report; not built here):
   practice, not yet cited.
 - **The 1M-3M survey (2026-12-14):** Rick's guidance and ruling of that
   day; the S-LR measurement above.
+- **Control bids start at the 3 level, in a game force (2026-12-21):**
+  Rick's ruling of that day; the measurement above (`hsgt-controls`
+  runs); standard practice for help-suit tries versus control bids, not
+  yet cited.

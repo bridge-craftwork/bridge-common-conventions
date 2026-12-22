@@ -93,9 +93,6 @@ dealer  N
 S A9873.K3.KQ72.A9      | 1C P 1S P 2S P                   | 4S     | the survey says game (was a five-loser try, 2026-12-14)
 S Q9873.KJ3.QJ7.K9      | 1C P 1S P 2S P                   | 4S     | 13 HCP, seven losers: game
 S A9873.A3.QJT7.A9      | 1C P 1S P 2S P                   | 4S     | six losers: no try (S-SJS3 board 700 made 6♠ opposite a minimum; 4♠ stands)
-N KQJ6.852.A.QT742      | 1C P 1S P 2S P 3C P              | 3D     | 12 HCP, a minimum, still cooperates: cooperation shows no extras (Rick 2026-12-20)
-N KJ62.A52.A.QT742      | 1C P 1S P 2S P 3C P              | 3D     | 14 HCP, not a minimum: cooperate with the ♦A
-S A9873.K3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | 4NT    | partner has no control to show, every side suit is mine: the captain asks
 S AQ873.A3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | 4NT    | four losers: my own slam values, the ask over the sign-off stands
 
 # ── 1M P 2M P: opener is the captain (Rick 2026-12-20) ────────────────
@@ -105,8 +102,6 @@ S AQ873.A3.KQ72.A9      | 1C P 1S P 2S P 3C P 4S P         | 4NT    | four loser
 card    21GF-DEFAULT
 dealer  N
 N AK8642.K3.QJ.AQ3      | 1S P 2S P                        | 4S     | the survey says game (was a five-loser try, 2026-12-14)
-S 953.QT86.K64.KT9      | 1S P 2S P 3C P                   | 3D     | cooperate with the ♦K
-S 953.QT86.864.QT9      | 1S P 2S P 3C P                   | 4S     | no control to show: game
 N AK8642.K3.QJ.AQ3      | 1S P 2S P 3C P 4S P              | P      | partner has nothing to show and ♦QJ is bare: game
 
 # ── The captain's survey (Rick, 2026-12-20) ───────────────────────────
@@ -122,10 +117,6 @@ dealer  N
 S AKT86.AJ762.K6.7      | 1C P 1S P 2S P                   | 4NT    | every side suit controlled in my hand, slam worth it: ask
 S KQJT9752.J.Q.K63      | 1C P 1S P 2S P                   | 4S     | the survey says game
 S K983.KQ5.A3.AQ72      | 1C P 1S P 2S P                   | 4S     | 54%, short of the break-even: game
-S AKQ93.8.QJ842.KJ      | 1C P 1S P 2S P                   | 3C     | ♦QJ842 unprotected: the cheapest control
-N J742.QJ4.KT9.AQ3      | 1C P 1S P 2S P 3C P              | 3D     | the limited hand tells: ♦K
-S AKQ93.8.QJ842.KJ      | 1C P 1S P 2S P 3C P 3D P         | 4NT    | every side suit covered: the captain asks, no more control bids
-N J742.QJ4.KT9.AQ3      | 1C P 1S P 2S P 3C P 3D P 3H P    | 4S     | board 861: the limited hand never asks (was 4NT); nothing more to show
 
 # ── Captaincy gates our choice, not our reading (2026-12-15) ──────────
 # The limited hand never starts a control bid (slam-entry.bid), but when
@@ -133,13 +124,11 @@ N J742.QJ4.KT9.AQ3      | 1C P 1S P 2S P 3C P 3D P 3H P    | 4S     | board 861:
 # v0.27.0 left the 3♠ unread and passed it.
 card    21GF-DEFAULT
 dealer  N
-N A2.AKJ54.K32.K32      | 1H P 2H P 3H P 3S P              | 4C     | partner, limited by his raise, control-bids 3♠ over my try: show the club control
 # Corpus positions where BBA's limited hand control-bid and v0.27.0
 # passed it (21GF-DEFAULT, v0.26.0's answer).
 dealer  S
 N KQ3.AQ932.6.AQ75      | P P 1H P 2C P 3D P 4C P          | 4D     | partner's Drury raise limited him; his 4♣ is a control bid: show the diamond control (Drury b6)
 N 2.KJT82.AQ3.AJT4      | P P 1H P 2C P 3S P 4C P          | 4D     | the same over my 3♠ (Drury b19)
-S AK952.4.KQJ.KT84      | 1S P 2S P 2NT P 3C P             | 3D     | partner's single raise limited him; his 3♣ over my try is a control bid (Help_Suit_Game_Try b11)
 N QJT5.T8.932.AKQT      | 1D P 1S P 3S P 3NT P 4C P        | 4S     | opener's jump raise limited him; his 4♣ is a control bid, and I have nothing more to show (Splinters_By_Opener b20)
 
 # ── The notrump opener tells, the captain asks (Rick, 2026-12-20) ─────
@@ -163,3 +152,22 @@ card    21GF-DEFAULT
 dealer  N
 S AK85.64.982.KQ98      | 1S P 2N P 3C P                   | 4S     | 12-15 opposite the shortness: game
 S QJ74.A543.K.A983      | 1S P 2N P 3C P                   | 4NT    | 17 support points, every side suit controlled: ask
+
+# ── Control bids start at the 3 level, in a game force (Rick, 2026-12-21) ──
+#
+# After a single raise (1H-2H, 1S-2S) the auction is not forcing, and a
+# new suit at the 2 or 3 level is a help-suit game try (game-tries.bid,
+# `help_suit_game_try`), never a control bid: partner reads it so, and the
+# control-bid rules neither make nor read it. The slam hand bids on: the
+# keycard ask or game. Gone with this ruling: the captain's 3-level
+# control bid after 1C-1S-2S and 1S-2S, and the limited hand's answers.
+card    21GF-DEFAULT
+dealer  S
+S AKQ3.AKJ854.K3.4      | 1H P 2H P                        | !2S    | not a control bid in a non-forcing auction
+S AKQ3.AKJ854.K3.4      | 1H P 2H P                        | !3C    | nor 3C
+S A3.AKQJ85.KQ3.43      | 1H P 2H P                        | !3S    | nor a 3-level one
+S AKQ3.AKJ854.K3.4      | 1S P 2S P                        | !3H    | spades: no 3-level control bid either
+# Reading: partner's new suit after the raise is no control bid, so a
+# hand with the control to show does not answer it as one.
+N A2.AKJ54.K32.K32      | 1H P 2H P 2S P                   | !3D    | 2S is a help-suit try (or none on this card), not a control bid
+# A game-forcing auction keeps its 3-level control bids: the blocks above (1S-2NT-3H-3S-4D, 1H-2NT-3H-3S).

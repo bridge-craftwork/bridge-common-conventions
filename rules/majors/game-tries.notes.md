@@ -97,6 +97,15 @@ The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and 
 ## Thresholds moved (rebalance step 2, 2026-12-02)
 Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts a try from 9 support points, or 7 with help in the try suit (was 10 and 8), and asks where the shortness is with 7-8. On the 100k random deals responder with 7-8 opposite a try reached game 9-16% of the time while game was worth about +1 IMP a board at double dummy. Measured in rebids.notes.md, "Game thresholds" (V3: +28 IMPs over the opener change alone).
 
+## A new suit after the raise is a try, not a control bid (Rick, 2026-12-21)
+
+1H-2H-2S, 1H-2H-3C and the spade equivalents are help-suit tries, never
+control bids: control bidding starts at the 3 level and only in a game
+force (control-bids.notes.md, same date). The control-bid rules no longer
+make or read a new suit over a single raise at the 2 or 3 level; these
+tries own it. Cases: `game-tries.test` (1H-2H-3C). Open: 1x-1M-2M-3y has
+no try rule.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -113,3 +122,5 @@ Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 2 (2026-12-02): 100k random deals, rebids.notes.md "Game thresholds".
+- **Control bids vs tries (2026-12-21):** Rick's ruling of that day;
+  `control-bids.notes.md` for the measurement.

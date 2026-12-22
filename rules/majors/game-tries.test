@@ -56,3 +56,14 @@ dealer  N
 N AJ.KQJ75.Q82.Q52      | 1H P 2H X             | 3C     | the help-suit try keeps its meaning (16)
 S 83.A964.Q5.K9743      | 1H P 2H X 3C P        | 4H     | help in clubs
 S 983.A964.Q5.9743      | 1H P 2H X 3C P        | 3H     | no help: declines
+
+# ── A new suit after the raise is a try, not a control bid (Rick, 2026-12-21) ──
+# 1H-2H-2S and 1H-2H-3C, 1S-2S-3x: the auction is not forcing, so the
+# new suit is a help-suit game try and partner answers it as one, even
+# with the hand a control bid would suit (control-bids.bid starts at the
+# 3 level, in a game force).
+card    21GF-DEFAULT bidding_conventions/help_suit_game_try=true
+dealer  S
+S KQ4.AQT74.T9.A43     | 1H P 2H P                    | 3C     | clubs need help: 3C, a help-suit try
+N T84.K9.A976.Q872      | 1H P 2H P 3C P               | 4H     | four clubs with the queen: help in the try suit, game
+N T84.KQ.T976.9872     | 1H P 2H P 3C P               | 3H     | four small clubs: no help, decline
