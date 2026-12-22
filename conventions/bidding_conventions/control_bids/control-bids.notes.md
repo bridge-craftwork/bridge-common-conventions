@@ -826,6 +826,46 @@ route; slam contracts 591 to 594. Of the 106 changed boards in
 relaxed survey rule (1S-4S-4NT, 1C-1D-1H-1S-4S-4NT). `bid test`: 6,677
 pass.
 
+## The captain never passes the decline (Rick, 2026-12-21, after v5)
+
+v5 passed 3M when the captain's try was declined (CSel 490, 567, 1050,
+1190, 1205, 1268, 1414, 1669, 1905, 2577 ended in 3M). `game-tries.bid`:
+a try made on game or better values (the slam try, or a hand outside the
+invitational `try_values` / `resp_try_values`) bids at least 4M over the
+decline, 4NT while the survey says slam; only an invitational try passes.
+Tests: 1D-1S-2S-3D-3S and 1D-1H-2H-3D-3H with a strong responder, and an
+invitational try that still passes (`game-tries.test`); the old
+`game-force.test:41` hand was above the try range and moved into it.
+
+Measurement v6: GT1 +32.9 IMPs (+0.55/bd, halves +12.1 / +20.8 agree),
+GT2 +0.0, random 1M-2M -2.4 (halves -15.3 / +12.9, differ), tripwire
++13.9 (66 boards, halves agree), CSel -129 (-1.03/bd, halves -32 / -97,
+agree; v5 -177). `bid test` 6,680 cases, the one failure fixed above.
+
+Slams that went down after try, accept, 4NT (v5 auctions). The slam
+chance is `rbb slam-check` on the asker's hand against partner's range
+as the engine reads it after his accept (the table layer; break-even
+about 50% for 6M at IMPs, not the keycard-answer-aware `worth_ask`):
+
+| Board | Auction (to the ask) | P(12+) | DD tricks in trump |
+|---|---|---|---|
+| 524 | 1C-1S-2S-3C-3S-4NT | 58.5% | 11 |
+| 891 | 1D-1H-2H-3C-3H-4NT | 53.1% | 10 |
+| 1331 | 1C-1S-2S-3D-4S-4NT | 59.0% | 11 |
+| 1767 | 1D-1S-2S-3H-4S-4NT | 43.6% | 10 |
+| 2295 | 1H-1S-2S-3C-3S-4NT | 69.5% | 10 |
+| 2556 | 1D-1H-2H-3D-4H-4NT | 46.5% | 10 |
+| 1977 | 1C-1H-2H-3C-4H-4NT | 39.4% | 11 |
+
+Reading: 524, 891, 1331, 2295 were reasonable asks that lost on the deal
+(slam 53-70%, 10-11 tricks). 1767, 2556 and 1977 asked at 39-47%: partner's
+accept (4M) reads as 12-18 declarer points and 10-15 support points, so
+the survey prices an average hand in a wide range; the ask went ahead
+because `worth_ask` credits stopping at 5M after the answers, then bid 6M
+on keycard answers. A judgment loss (width of the accept) more than a
+misreading of the auction; narrowing what a 4M accept shows is the open
+lever.
+
 ## Sources
 
 - **Captain and limited hand** (2026-12-20): Rick's rulings of that day

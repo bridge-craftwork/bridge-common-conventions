@@ -149,6 +149,10 @@ when asked resp_try(y), rho.last=P
       priority 2
 when answered resp_try(y), rho.last=P, partner.last=3{trump}
   P   "No further bid"
+      when  resp_try_values(trump)
+      priority 13
+  4{trump}  "game: the try was made on game values, partner's decline does not stop me"
+      when  !resp_try_values(trump)
       priority 13
 
 # ── Responder after a short-suit try ─────────────────────────────────
@@ -252,8 +256,15 @@ when answered resp_try(y), rho.last=P, partner.last=3{trump} | partner.last=4{tr
 # Opener after a sign-off: the try was all opener had. Priority above
 # the control bids (12), which would otherwise read a limited hand's
 # slam values into it.
+# A try made on game or better values (the slam try, or a hand above the
+# invitational range) never passes the decline: game at least (Rick,
+# 2026-12-21); the keycard ask above outranks it while the survey says slam.
 when answered help_try(x), rho.last=P, partner.last=3{trump}
   P   "No further bid"
+      when  try_values(trump)
+      priority 13
+  4{trump}  "game: the try was made on game values, partner's decline does not stop me"
+      when  !try_values(trump)
       priority 13
 when answered help_shown(y), rho.last=P, partner.last=3{trump}
   P   "No further bid"
