@@ -866,6 +866,36 @@ on keycard answers. A judgment loss (width of the accept) more than a
 misreading of the auction; narrowing what a 4M accept shows is the open
 lever.
 
+## What the try shows, and the answer by losers (Rick, 2026-12-21, board 1669)
+
+Board 1669: opener declined South's 3H try holding K72 (Kxx counted as no
+help), and South had tried with QT doubleton. Rick cites bridgebum's
+help-suit game try page (Sources): the try suit is three or four cards with
+exactly one of the top three honours, 2 to 2.5 losers (Qxx, Kxx, KJx, Axx),
+no alert when it shows 3+ cards. In `game-tries.bid`:
+
+- `needs_help(x)`: 3+ cards with exactly one of A, K, Q (xxx is not a try
+  suit); the slam try also needs 3+ cards (`slam_help_try`, `x>=3`);
+  with none, the captain's other route (the survey's 4NT, or game).
+- The answer by losers in the first three cards, shortness counted:
+  `help1` (AKx, AQx, KQx, Ax, Kx, Qx, singleton, void) accepts; `help2`
+  (Kxx, Axx, Qxx, xx) accepts unless at the bottom of the range partner
+  showed (the 1M-2M raise's 6-10: from 7 support points; the 1x-1M-2M
+  raise's: from 13); xxx only at the top (9 and 14).
+- Tests: Kxx/Axx/Qxx middle and bottom, AQx and a singleton at the minimum,
+  xxx at the top and in the middle, a doubleton never the try suit, opener
+  answering the responder's try (`game-tries.test`); tests that tried
+  xxx suits now show the plain invitation or use one-honour suits.
+
+Measurement v7 (same arms): GT1 +26.9 IMPs (+0.56/bd, halves +6.0 / +20.8,
+agree; v6 +32.9), GT2 +0.0, random 1M-2M -8.4 (halves -15.3 / +6.9,
+differ), tripwire +15.8 (55 boards, halves +10.9 / +4.9 agree), CSel -144
+(-1.15/bd, halves -58 / -86, agree; v6 -129). Games bid 1,484 to 1,489,
+games missed 264 to 260 (GT1). `bid test`: 6,692 pass. Board 1669 now bids
+1C-1S-2S-4NT-5C-5D-5H-6S (par 6NT); 1318 bids 1D-1S-2S-4NT-5H-6S (the J8
+doubleton is no try). The narrower try costs a little against v6 on the
+games set: hands that tried xxx suits now invite plainly.
+
 ## Sources
 
 - **Captain and limited hand** (2026-12-20): Rick's rulings of that day
@@ -906,3 +936,8 @@ lever.
   Rick's ruling of that day; the measurement above (`hsgt-controls`
   runs); standard practice for help-suit tries versus control bids, not
   yet cited.
+- **What the help-suit try shows (2026-12-21):** Rick's ruling of that day;
+  bridgebum.com, "Help Suit Game Try" (page cited 2026-12-21, no text
+  copied): 3-4 cards with one of the top three honours, no alert for 3+
+  cards. We differ in the answers' bottom and top thresholds, which are
+  ours (the raise's range, measured above).

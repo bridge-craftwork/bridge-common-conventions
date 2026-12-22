@@ -117,6 +117,14 @@ suit he cannot control, whatever he holds there, and goes on to 4NT over
 either answer while the survey says slam (`slam_help_try`). Cases at the
 end of `game-tries.test`; measurement in control-bids.notes.md.
 
+## The try suit and the answers (Rick, 2026-12-21)
+
+A help-suit try shows 3+ cards with exactly one of A, K, Q (bridgebum,
+below), and is answered by losers in the suit: up to one loser accepts, two
+accept except at the bottom of the raise, three only at the top
+(control-bids.notes.md has the measurement). A doubleton is never the try
+suit.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -135,3 +143,5 @@ end of `game-tries.test`; measurement in control-bids.notes.md.
 - Rebalance step 2 (2026-12-02): 100k random deals, rebids.notes.md "Game thresholds".
 - **Control bids vs tries (2026-12-21):** Rick's ruling of that day;
   `control-bids.notes.md` for the measurement.
+- **Try suit and answers (2026-12-21):** Rick's ruling of that day; bridgebum.com,
+  "Help Suit Game Try" (cited, not copied); the answers' bottom and top are ours.
