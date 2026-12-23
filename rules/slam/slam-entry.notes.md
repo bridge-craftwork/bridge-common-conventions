@@ -1113,6 +1113,40 @@ Evidence (captain-survey set, 2,832 boards, counter odds, NS play `played`, erro
 (halves +32 / -69; MP -49), fewer small slams bid (711 to 695). The random slam-zone sets were
 neutral (too few boards change). Slam odds `counter` also works in WASM (about 125-145 ms a call).
 
+## A void in partner's suit, and no ask with a void (Rick, 2026-12-22)
+
+- `no_void`: a hand with a void rarely asks Blackwood, since the answer
+  cannot say whether partner's keycard is the ace wasted in the void
+  suit (control bids instead, or Exclusion where the card plays it).
+  Narrowed to a void in a suit partner has shown four or more of: over
+  a single or limit raise the void hand has no control bid, so any void
+  meant game (measurement below and in game-tries.notes.md).
+  Used by the captain's ask (rkcb-1430.bid) and the asks after a slam
+  help-suit try (game-tries.bid).
+- `misfit_cost`, behind `tuning.slam.misfit_void` (off): a void in a
+  suit partner has shown four of costs one point of my slam count, five
+  or more two, in every `count_*` here and in the slam try's floor
+  (game-tries.bid `slam_try_pts`). The idea is Micro Bridge's short-suit
+  valuation (Micro Bridge, JCBL, MIT licence: `asmSheval.pas`, the
+  SHEVAL routine; cited from rusty-bidding-bot `.rbb-cache/microbridge/judgment-catalogue.md`,
+  no code copied). Our counts are already by role (the long-trump hand
+  counts HCP plus length), so the discount mostly bites on the short
+  hand's support points and on the long hand facing a shown second suit.
+  On board 232 (1D-1S-2S) it does not bite: 1D shows three diamonds.
+- What the survey does with partner's honours opposite a void: under
+  `slam.odds = counter` partner's hands are dealt from what he has shown
+  and counted card by card, so a diamond K or Q opposite the void wins
+  nothing; no point rule is needed for it. On 232 the counter on the
+  actual pair gives 11 tricks (P(12+) 0); the survey's optimism came from
+  partner's range, not from wasted values.
+
+Measured 2026-12-23 (both switches on over rules 1 and 2, same sets as
+game-tries.notes.md): no change on CSel, GT1 or HSel-but-one board
+(+11), GT2 -11 on two boards. Too rare to judge here; stays off. The
+any-void ask ban cost 257 IMPs on CSel, so `no_void` is narrowed to a
+void in a suit partner has shown four or more of (game-tries.notes.md
+has the table).
+
 ## Sources
 
 - Rick's rulings, as recorded in rkcb-1430.bid ("The ask", the 33-point
@@ -1173,3 +1207,7 @@ neutral (too few boards change). Slam odds `counter` also works in WASM (about 1
   DD margin, experts from an internal deal database (bridge-solver, 2026-12-21), CardBot from
   rbb `.rbb-cache/expert-vs-cardbot/2026-12-21` (expert lead and defence until declarer diverges);
   summary rates only, no data.
+- **Rick, 2026-12-22:** no keycard ask with a void; the misfit discount
+  for a void in partner's suit, approved to be tried behind a switch,
+  from Micro Bridge (JCBL, MIT licence), `asmSheval.pas` SHEVAL, as
+  described in rusty-bidding-bot `.rbb-cache/microbridge/judgment-catalogue.md`.

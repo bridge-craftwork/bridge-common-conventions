@@ -29,6 +29,7 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
   param  help    = bidding_conventions/help_suit_game_try default true
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  spiral  = bidding_conventions/spiral default false   # its 2NT ask is responder's invitation
+  param  rkcb    = bidding_conventions/roman_keycard default false   # the keycard ask after a slam try (else Blackwood's own 4NT)
   param  t_help_help_if_support_points_max = tuning.majors.game_tries.help_help_if.support_points_max   # 8
   param  t_help_help_if_support_points_min = tuning.majors.game_tries.help_help_if.support_points_min   # 7
   param  t_partner_s_help_points_min = tuning.majors.game_tries.partner_s_help.points_min   # 17
@@ -44,15 +45,22 @@ define try_values(M) = hcp+length_points=16, hcp>=14
 define small_short(x) = x=0 | (x=1, !has(K,x), !has(Q,x), !has(J,x))
 define short_side(M) = (M is not C, small_short(C)) | (M is not D, small_short(D)) | (M is not H, small_short(H)) | (M is not S, small_short(S))
 # A suit that needs help: three or more cards with two or three losers.
-# The slam route (Rick, 2026-12-21): the captain who wants slam (the
-# survey, `captain_slam_pays`) may use the try as a slam try in any suit,
-# whatever he holds there; partner answers it as a normal help-suit try
-# and the captain goes on (keycard) whatever the answer. The suit is the
-# cheapest side suit he cannot control himself (a minor first suit of
-# opener's is fine: trumps never move from a major to a minor).
+# The slam route (Rick, 2026-12-21, 2026-12-22): the captain who wants
+# slam (the survey, `captain_slam_pays`) with a side suit he cannot
+# control makes the try in it before any keycard ask, whatever he holds
+# there, a doubleton too (65, QJ); partner answers it as a normal
+# help-suit try. His decline says the suit is open and slam stops at
+# game; over the acceptance the captain asks while the survey still says
+# slam. The suit is the cheapest side suit he cannot control himself (a
+# minor first suit of opener's is fine: trumps never move from a major
+# to a minor; opener's major is not a try suit).
+# His strength by role (Rick, 2026-12-12, slam primitive by role): the
+# long-trump hand counts HCP plus length, never shortness; the short or
+# equal hand counts support points.
 define cov(M,y) = y is M | controlled(y)
 define first_unctl(M,x) = x is C | cov(M,C), x is C | x is D | cov(M,D), x is C | x is D | x is H | cov(M,H)
-define slam_help_try(M,x) = tp(M)>=16, x is not M, x>=3, !controlled(x), first_unctl(M,x), captain_slam_pays(M)
+define slam_try_pts(M) = (M>partner.M.min, hcp+length_points-misfit_cost>=16) | (!M>partner.M.min, tp(M)-misfit_cost>=16)
+define slam_help_try(M,x) = slam_try_pts(M), x is not M, x>=2, !controlled(x), first_unctl(M,x), captain_slam_pays(M)
 define resp_try_values(M) = tp(M)>=invite_points-14, tp(M)<=game_points-13
 # What a help-suit try shows (Rick, 2026-12-21; bridgebum "Help Suit Game
 # Try", cited in the notes): three or more cards with exactly one of the
@@ -247,18 +255,20 @@ when asked help_shown(y), rho.last=P
   3{trump} "no help where I need it, sign off"
       priority 2
 
-# The slam route: whatever the answer (4M accepts, 3M declines), the
-# captain with the survey for slam goes on to the keycard ask; a try
-# that was only a try signs off or passes below (the survey says game).
-when answered help_try(x), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+# The slam route: over the acceptance (4M) the captain with the survey
+# for slam goes on to the keycard ask (not with a void in a suit he has
+# shown four of: Rick, 2026-12-22, slam-entry.bid `no_void`). Over the decline (3M) the try suit is open
+# and slam is off: game (Rick, 2026-12-22; until then he asked whatever
+# the answer). A try that was only a try signs off or passes below.
+when answered help_try(x), rho.last=P, partner.last=4{trump}, rkcb
   4N  "Keycard ask after the help-suit try in {x}, slam"
-      when  we.keycards(trump).min<=4, captain_slam_pays(trump)
+      when  we.keycards(trump).min<=4, captain_slam_pays(trump), no_void, kc_safe(trump)
       sets  ask=keycards(trump)
       artificial
       priority 14
-when answered resp_try(y), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+when answered resp_try(y), rho.last=P, partner.last=4{trump}, rkcb
   4N  "Keycard ask after the help-suit try in {y}, slam"
-      when  we.keycards(trump).min<=4, captain_slam_pays(trump)
+      when  we.keycards(trump).min<=4, captain_slam_pays(trump), no_void, kc_safe(trump)
       sets  ask=keycards(trump)
       artificial
       priority 14

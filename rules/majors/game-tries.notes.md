@@ -125,6 +125,67 @@ accept except at the bottom of the raise, three only at the top
 (control-bids.notes.md has the measurement). A doubleton is never the try
 suit.
 
+## Try before asking; the decline stops slam; no ask with a void (Rick, 2026-12-22)
+
+On the help-suit-try set (CSel) ten boards that stopped in 4M under the
+old rules bid a failing slam after the try change (232, 446, 490, 524,
+891, 1205, 1331, 1769, 2295, 2789): in each the missing ace sat in a side
+suit nobody controlled. Rick's rulings:
+
+1. The captain with an uncontrolled side suit makes the slam try in it
+   before any keycard ask ("at least try 3D"), and for the slam use the
+   suit may be a doubleton (65, QJ): `slam_help_try` now takes `x>=2`.
+   The game-try use keeps 3+ cards with one top honour (`needs_help`).
+   A minor first suit of opener's is still a try suit, his major not.
+2. Partner's decline says the suit is open: slam stops at game (the
+   4NT over the decline is gone; "Game anyway" bids 4M). Over the
+   acceptance the captain asks while the survey still says slam.
+3. A hand with a void rarely asks 4NT (`no_void`, slam-entry.bid): the
+   answer cannot say whether partner's keycard is the ace wasted in the
+   void. Here and in rkcb-1430.bid's captain ask. Narrowed by the
+   measurement below to a void in a suit partner has shown four or more
+   of (a decision for Rick to confirm).
+
+The slam try's own floor (16) counts by role (Rick 2026-12-12, slam
+primitive by role): the long-trump hand HCP plus length, never
+shortness; until now `tp(M)` counted South's void on board 232 as 5
+points (19 instead of 16). The survey itself was never role-blind (the
+counter deals partner's cards; the table uses length points for the
+long hand).
+
+Measured 2026-12-23 against pack main 878e140e with `--rules-at`, rbb
+slam-make-rate binary (counter odds, played make rates), the actor's
+contract errors, p default (errors_diff.py), on the four help-suit-try
+sets of hsgt-runs (GT1, GT2, HSel 2,000 boards each; CSel 2,832):
+
+| arm | GT1 | GT2 | HSel | CSel |
+|---|---|---|---|---|
+| rule 1 alone | 0 | 0 (2 bds) | 0 | +1 (+49 / -48) |
+| rules 1 + 2, any void | -31 (-17 / -14) | -34 (-29 / -5) | -20 (0 / -20) | -256 (-132 / -125) |
+| rules 1 + 2, void in his 3+ suit | 0 | -39 (-25 / -14) | 0 | -95 (-19 / -76) |
+| rules 1 + 2, void in his 4+ suit (adopted) | 0 | 0 (2 bds) | 0 | -12 (+36 / -48) |
+
+Rule 2 as first written (any void) gave up made slams everywhere: the
+captain with a void has no other way forward over a single or limit
+raise (no control bids there, no Exclusion on the card), so he bid
+game. Narrowed to a void in a suit partner has shown four or more of
+(his ace most likely there, and wasted), it costs nothing measurable.
+Of the ten boards, 446 and 490 (rule 1) and 1205 (rule 2) now stop in
+game; 232 still goes down (the void faces 1D, three cards shown); 524,
+891, 1331, 1769, 2295 and 2789 go down after an acceptance made at the
+top of the raise without help (Qx, QJx, Tx): the acceptance cannot tell
+help from a maximum. New losses on CSel: 1408 and 147 (void in his 1H,
+slam made), 2303 and 2453 (declined, slam made), 1813 and 929 (the
+survey no longer asks after the acceptance). Tripwire (`compare --limit
+50`, 17,205 boards): two boards changed, -24 (one half): Rabbis_Rule 30
+on the Basic-Bridge card, where the keycard ask after the try was passed
+out (the card plays plain Blackwood: the ask now needs RKCB on the card,
+else blackwood.bid's own 4NT asks; fixed after the run), and
+Soloway_Jump_Shift_Type-1 12 (21GF-SPECIALS2, Exclusion on the card): the
+void hand now tries 3D (JT open) and reaches 6S where Exclusion reached a
+making 7S. Before/after page:
+rusty-bidding-bot `.rbb-cache/hsgt-examples/2026-12-22/slam-try-fix-before-after.html`.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -145,3 +206,5 @@ suit.
   `control-bids.notes.md` for the measurement.
 - **Try suit and answers (2026-12-21):** Rick's ruling of that day; bridgebum.com,
   "Help Suit Game Try" (cited, not copied); the answers' bottom and top are ours.
+- **Try before asking, decline stops slam, no ask with a void
+  (2026-12-22):** Rick's rulings of that day; measurement above.

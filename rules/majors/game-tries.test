@@ -89,20 +89,33 @@ card    21GF-DEFAULT
 dealer  N
 S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P               | 3D     | slam try: help wanted in diamonds, opener's minor first suit
 N K942.J952.AQ2.Q2      | 1D P 1S P 2S P 3D P          | 4S     | AQ2 helps
-S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 4S P     | 4NT    | the help is there: keycard ask whatever the answer
-# Known miss since the counter slam odds (rbb main f08c8172, 2026-12-22): A7653.AKQ7.Q82.A here should ask
-# 4NT over the decline (v0.32.0 did); it bids 4S. A 200-deal double-dummy sim gives 6S +6.4 IMPs over 4S (79% MP),
-# so the counter undervalues the slam here.
-# S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 3S P     | 4NT    | the survey still says slam: ask over the decline too
+S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 4S P     | 4NT    | the help is there: keycard ask over the acceptance
+# The decline says the try suit is open and slam stops (Rick, 2026-12-22;
+# until then the captain asked over either answer).
+S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 3S P     | 4S     | declined: diamonds are open, game
 S A7653.J8.AKQ.AK2       | 1H P 1S P 2S P               | !3H    | a try in opener's major first suit is ambiguous: not a try
 # The captain's slam try declined: never a pass (CSel boards 1050, 1905).
 S AQJ72..Q32.AQJ72      | 1D P 1S P 2S P 3D P 3S P     | 4S     | a try on game values: partner's decline does not stop me
-S 9.AKQ74.QJ6.AQ83      | 1D P 1H P 2H P 3D P 3H P     | 4NT    | the same in hearts: the decline is read as xxx or the bottom, and the survey still asks (par 6H on board 1905)
+S 9.AKQ74.QJ6.AQ83      | 1D P 1H P 2H P 3D P 3H P     | 4H     | the same in hearts: declined, game (Rick 2026-12-22; par 6H on board 1905 is the price)
 # An invitational try (16 with length) still passes the decline.
 N AQJ74.KQ5.K83.32      | 1S P 2S P 3D P 3S P          | P      | the try was all I had
-# The try shows three or more cards (Rick, 2026-12-21): board 1318's J8
-# doubleton is no help-suit request; the survey asks for keycards.
-S A7653.AKT7.J8.AK      | 1D P 1S P 2S P               | 4NT    | no 3-card suit to try: keycard ask by the survey
+# The slam try may be a doubleton (Rick, 2026-12-22; until then 3+ cards
+# and a direct 4NT here): board 1318's J8 is the open suit, try it first.
+S A7653.AKT7.J8.AK      | 1D P 1S P 2S P               | 3D     | J8 open: the slam try in it before any keycard ask
+
+# ── Try before asking, a doubleton too; no ask with a void (Rick, 2026-12-22) ──
+# CSel 446-like: diamonds a doubleton and open; 4NT direct went down.
+S AKQ87.T5.65.AKJ4      | 1D P 1S P 2S P               | 3D     | the cheapest open suit, a doubleton: slam try (was 4NT)
+N J654.AKJ.JT72.Q5      | 1D P 1S P 2S P 3D P          | 3S     | JT72 is no help and a minimum: decline
+S AKQ87.T5.65.AKJ4      | 1D P 1S P 2S P 3D P 3S P     | 4S     | diamonds open: game, no keycard ask
+# CSel 490-like: QJ of clubs, opener's minor.
+S A7432.AQ8.A87.QJ      | 1C P 1S P 2S P               | 3C     | QJ doubleton in opener's minor: slam try (was 4NT)
+S A7432.AQ8.A87.QJ      | 1C P 1S P 2S P 3C P 3S P     | 4S     | declined: game
+# CSel 1205: a void in opener's five-card major never asks Blackwood,
+# even over the acceptance (his ace there is likely, and wasted).
+S AKQ98..Q54.AQJ32      | 1H P 1S P 2S P 3D P 4S P     | P      | void in partner's hearts: no 4NT, the acceptance is game
+# CSel 232 (void opposite 1D, three cards shown) still asks and goes down:
+# the rule bites only opposite four or more (slam-entry.notes.md).
 
 # ── The answer by losers in the try suit (Rick, 2026-12-21) ──────────────
 # Opener tried 3D (1S-2S-3D); responder's help in diamonds: up to one

@@ -17,6 +17,7 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
   param  kspec  = bidding_conventions/roman_keycard:king_ask_specific default false
   param  kself  = bidding_conventions/roman_keycard:self_correct default always   # always | unless_strong | never (Rick 2026-12-12); never on the GIB and Brill cards
   param  qask   = bidding_conventions/roman_keycard:queen_ask default true   # Rick 2026-12-09: on unless the card says no
+  param  k5safe = tuning.slam.keycard_five_safe   # false: hearts always safe for the ask (below)
 
 # ── A keycard ask in a minor out of room (Rick, 2026-12-09) ──────────
 #
@@ -38,7 +39,12 @@ module rkcb-1430 "Roman Keycard Blackwood (1430 or 0314, as the card says)"
 define kc_floor30 = hcp + partner.hcp.min >= 30
 define kc_stand03(t) = keycards(t) >= 4 | (keycards(t) >= 1, keycards(t) <= 2, kc_floor30)
 define kc_stand14(t) = keycards(t) >= 3 | (keycards(t) <= 1, kc_floor30)
-define kc_safe(t) = t is S | t is H | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
+# Hearts behind `tuning.slam.keycard_five_safe` (Rick, 2026-12-22, from
+# Micro Bridge's 4NT safety test, asmCalbid.pas): the 5S answer (two and
+# the queen) passes 5H, so the asker needs a first-round control (an ace
+# or a void), the heart queen, or 30 HCP on partner's floor.
+define kc_first_ctl = has(A,C) | C=0 | has(A,D) | D=0 | has(A,H) | has(A,S) | S=0
+define kc_safe(t) = t is S | (t is H, !k5safe | kc_first_ctl | has(Q,H) | kc_floor30) | (t is D, keycards(D) >= 2) | (t is C, keycards(C) >= 2, kc_stand03(C) | !kc_first_14(C), kc_first_14(C) | kc_stand14(C))
 
 # ── The ask ───────────────────────────────────────────────────────────
 #
@@ -120,6 +126,8 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   4N  "Keycard ask in {trump}"
       when  captain_major, partner.last < 4N, captain_survey(trump)   # controls preferred, not required (Rick 2026-12-21): the survey weighs the uncontrolled suit
       when  we.keycards(trump).min <= 4
+      when  no_void   # a void in his 4+ suit never asks Blackwood (Rick 2026-12-22)
+      when  kc_safe(trump)   # in hearts, every answer stops in 5H (keycard_five_safe)
       sets  ask=keycards(trump)
       artificial
       priority 1

@@ -18,6 +18,7 @@ module slam-entry "Slam entry: the conditions the slam modules share"
   param  rkcb   = bidding_conventions/roman_keycard default false
   param  q4n   = bidding_conventions/quantitative_4nt default true
   param  f1c   = general.forcing_opening_1c default false   # a strong 1C opener: the positive response comes first
+  param  misfit_void = tuning.slam.misfit_void   # false: the void-in-partner's-suit discount (below)
 
 # ── The count: declarer points and support points (2026-10-01) ───────
 #
@@ -34,6 +35,14 @@ module slam-entry "Slam entry: the conditions the slam modules share"
 # count support points (4-4, 5-5). A raiser shows the length he raised
 # with, so the raiser is the support hand unless I hold no more trumps.
 
+# A void in a suit partner has shown is a misfit (Rick, 2026-12-22, from
+# Micro Bridge's short-suit valuation, asmSheval.pas; slam-entry.notes.md):
+# one point off my slam count when he has shown four there, two when
+# five or more. Only behind `tuning.slam.misfit_void`. The long-trump
+# hand counts no shortness at all (`count_long`), the short hand's
+# support points count the void (`tp`); the discount applies to both.
+define misfit_cost = (misfit_void, C=0, partner.C.min>=4) + (misfit_void, C=0, partner.C.min>=5) + (misfit_void, D=0, partner.D.min>=4) + (misfit_void, D=0, partner.D.min>=5) + (misfit_void, H=0, partner.H.min>=4) + (misfit_void, H=0, partner.H.min>=5) + (misfit_void, S=0, partner.S.min>=4) + (misfit_void, S=0, partner.S.min>=5)
+
 define longer(t)  = t > partner.t.min
 define shorter(t) = t < partner.t.min
 
@@ -44,17 +53,17 @@ define shorter(t) = t < partner.t.min
 # the points he showed (`_p`): a call that shows total points leaves
 # his HCP floor, and so `partner.tp`, near zero (1S-2D-3C-3S: 13+
 # points). Each condition takes the better of the floors.
-define count_long(t)    = hcp + length_points + partner.tp(t).min
-define count_long_p(t)  = hcp + length_points + partner.points.min
-define count_short(t)   = tp(t) + partner.points.min
-define count_short_l(t) = tp(t) + partner.hcp.min + partner.length_points.min
-define count_equal(t)   = tp(t) + partner.tp(t).min
-define count_equal_p(t) = tp(t) + partner.points.min
+define count_long(t)    = hcp + length_points - misfit_cost + partner.tp(t).min
+define count_long_p(t)  = hcp + length_points - misfit_cost + partner.points.min
+define count_short(t)   = tp(t) - misfit_cost + partner.points.min
+define count_short_l(t) = tp(t) - misfit_cost + partner.hcp.min + partner.length_points.min
+define count_equal(t)   = tp(t) - misfit_cost + partner.tp(t).min
+define count_equal_p(t) = tp(t) - misfit_cost + partner.points.min
 
 # The same on partner's maximum.
-define count_long_max(t)  = hcp + length_points + partner.tp(t).max
-define count_short_max(t) = tp(t) + partner.points.max
-define count_equal_max(t) = tp(t) + partner.tp(t).max
+define count_long_max(t)  = hcp + length_points - misfit_cost + partner.tp(t).max
+define count_short_max(t) = tp(t) - misfit_cost + partner.points.max
+define count_equal_max(t) = tp(t) - misfit_cost + partner.tp(t).max
 
 # The count at the thresholds the slam conditions use. The textbook 33
 # (32 on partner's floor, `slam_values`) holds where both hands count
@@ -168,6 +177,14 @@ define chooser_not_captain_covered = !captain_covered | gate_reader
 # king or a singleton. Shortness counts only when partner has not shown
 # four of x (a singleton in partner's suit is not a control).
 define controlled(x) = has(A,x) | (x<=0, partner.x.min<=3) | (style is first_or_second_round, has(K,x) | (x<=1, partner.x.min<=3))
+
+# No void (Rick, 2026-12-22): a hand with a void rarely asks Blackwood,
+# since the answer cannot say whether partner's keycard is the ace
+# wasted in the void suit. Narrowed by measurement to a void in a suit
+# partner has shown four or more of, where his ace is most likely and
+# most likely wasted (slam-entry.notes.md: any void cost 257 IMPs on the
+# help-suit-try set, a void in his three-card minor 95; this costs none).
+define no_void = C>=1 | partner.C.min<=3, D>=1 | partner.D.min<=3, H>=1 | partner.H.min<=3, S>=1 | partner.S.min<=3
 
 # First-round control only: past game.
 define first_round(x) = has(A,x) | (x<=0, partner.x.min<=3)
