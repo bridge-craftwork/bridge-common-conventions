@@ -743,6 +743,8 @@
 "make_rate.m1" = { value = 21, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes one trick too few (experts 21; CardBot 18)" }
 "make_rate.m0" = { value = 84, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes exactly the tricks needed (experts 84; CardBot 81)" }
 "make_rate.p1" = { value = 97, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes one trick more than needed (experts and CardBot 97); two or more more always makes" }
+"misfit_void" = { value = false, kind = "switch", desc = "Slam entry: a void in a suit partner has shown four of costs 1 point, five or more 2, in the slam counts and the slam help-suit try (Micro Bridge's short-suit valuation, asmSheval.pas; Rick 2026-12-22). Off: no discount" }
+"keycard_five_safe" = { value = false, kind = "switch", desc = "Keycard ask in hearts only when every answer still lets us stop in 5H: an ace, a void or the heart queen in the asker's hand, or 30 HCP on partner's floor (Micro Bridge's 4NT safety test, asmCalbid.pas; Rick 2026-12-22). Off: hearts always safe, as spades" }
 "exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
 "gerber.king.controls_keycards_n_keycards_n_min" = { value = 1, kind = "agreement", desc = "5H: 1 king" }
 "gerber.kings.controls_keycards_n_keycards_n_min" = { value = 0, kind = "agreement", desc = "5D: 0 or 4 kings" }
