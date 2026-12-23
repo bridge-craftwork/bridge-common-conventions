@@ -176,7 +176,14 @@ game; 232 still goes down (the void faces 1D, three cards shown); 524,
 top of the raise without help (Qx, QJx, Tx): the acceptance cannot tell
 help from a maximum. New losses on CSel: 1408 and 147 (void in his 1H,
 slam made), 2303 and 2453 (declined, slam made), 1813 and 929 (the
-survey no longer asks after the acceptance). Before/after page:
+survey no longer asks after the acceptance). Tripwire (`compare --limit
+50`, 17,205 boards): two boards changed, -24 (one half): Rabbis_Rule 30
+on the Basic-Bridge card, where the keycard ask after the try was passed
+out (the card plays plain Blackwood: the ask now needs RKCB on the card,
+else blackwood.bid's own 4NT asks; fixed after the run), and
+Soloway_Jump_Shift_Type-1 12 (21GF-SPECIALS2, Exclusion on the card): the
+void hand now tries 3D (JT open) and reaches 6S where Exclusion reached a
+making 7S. Before/after page:
 rusty-bidding-bot `.rbb-cache/hsgt-examples/2026-12-22/slam-try-fix-before-after.html`.
 
 ## Sources

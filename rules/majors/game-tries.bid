@@ -29,6 +29,7 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
   param  help    = bidding_conventions/help_suit_game_try default true
   # Agreement values (tuning/common.toml; Phase A inventory names).
   param  spiral  = bidding_conventions/spiral default false   # its 2NT ask is responder's invitation
+  param  rkcb    = bidding_conventions/roman_keycard default false   # the keycard ask after a slam try (else Blackwood's own 4NT)
   param  t_help_help_if_support_points_max = tuning.majors.game_tries.help_help_if.support_points_max   # 8
   param  t_help_help_if_support_points_min = tuning.majors.game_tries.help_help_if.support_points_min   # 7
   param  t_partner_s_help_points_min = tuning.majors.game_tries.partner_s_help.points_min   # 17
@@ -259,13 +260,13 @@ when asked help_shown(y), rho.last=P
 # shown four of: Rick, 2026-12-22, slam-entry.bid `no_void`). Over the decline (3M) the try suit is open
 # and slam is off: game (Rick, 2026-12-22; until then he asked whatever
 # the answer). A try that was only a try signs off or passes below.
-when answered help_try(x), rho.last=P, partner.last=4{trump}
+when answered help_try(x), rho.last=P, partner.last=4{trump}, rkcb
   4N  "Keycard ask after the help-suit try in {x}, slam"
       when  we.keycards(trump).min<=4, captain_slam_pays(trump), no_void, kc_safe(trump)
       sets  ask=keycards(trump)
       artificial
       priority 14
-when answered resp_try(y), rho.last=P, partner.last=4{trump}
+when answered resp_try(y), rho.last=P, partner.last=4{trump}, rkcb
   4N  "Keycard ask after the help-suit try in {y}, slam"
       when  we.keycards(trump).min<=4, captain_slam_pays(trump), no_void, kc_safe(trump)
       sets  ask=keycards(trump)
