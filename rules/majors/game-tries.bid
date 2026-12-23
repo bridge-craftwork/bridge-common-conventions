@@ -255,8 +255,8 @@ when asked help_shown(y), rho.last=P
       priority 2
 
 # The slam route: over the acceptance (4M) the captain with the survey
-# for slam goes on to the keycard ask (not with a void: Rick, 2026-12-22,
-# slam-entry.bid `no_void`). Over the decline (3M) the try suit is open
+# for slam goes on to the keycard ask (not with a void in a suit he has
+# shown four of: Rick, 2026-12-22, slam-entry.bid `no_void`). Over the decline (3M) the try suit is open
 # and slam is off: game (Rick, 2026-12-22; until then he asked whatever
 # the answer). A try that was only a try signs off or passes below.
 when answered help_try(x), rho.last=P, partner.last=4{trump}

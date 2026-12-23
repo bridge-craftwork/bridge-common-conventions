@@ -180,9 +180,11 @@ define controlled(x) = has(A,x) | (x<=0, partner.x.min<=3) | (style is first_or_
 
 # No void (Rick, 2026-12-22): a hand with a void rarely asks Blackwood,
 # since the answer cannot say whether partner's keycard is the ace
-# wasted in the void suit. It uses control bids instead (or Exclusion
-# where the card plays it).
-define no_void = C>=1, D>=1, H>=1, S>=1
+# wasted in the void suit. Narrowed by measurement to a void in a suit
+# partner has shown four or more of, where his ace is most likely and
+# most likely wasted (slam-entry.notes.md: any void cost 257 IMPs on the
+# help-suit-try set, a void in his three-card minor 95; this costs none).
+define no_void = C>=1 | partner.C.min<=3, D>=1 | partner.D.min<=3, H>=1 | partner.H.min<=3, S>=1 | partner.S.min<=3
 
 # First-round control only: past game.
 define first_round(x) = has(A,x) | (x<=0, partner.x.min<=3)

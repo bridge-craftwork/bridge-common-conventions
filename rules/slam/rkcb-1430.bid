@@ -126,7 +126,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   4N  "Keycard ask in {trump}"
       when  captain_major, partner.last < 4N, captain_survey(trump)   # controls preferred, not required (Rick 2026-12-21): the survey weighs the uncontrolled suit
       when  we.keycards(trump).min <= 4
-      when  no_void   # a void rarely asks Blackwood (Rick 2026-12-22)
+      when  no_void   # a void in his 4+ suit never asks Blackwood (Rick 2026-12-22)
       when  kc_safe(trump)   # in hearts, every answer stops in 5H (keycard_five_safe)
       sets  ask=keycards(trump)
       artificial
