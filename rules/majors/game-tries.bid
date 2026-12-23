@@ -161,7 +161,7 @@ when answered resp_try(y), rho.last=P, partner.last=3{trump}
   P   "No further bid"
       when  resp_try_values(trump)
       priority 13
-  4{trump}  "game: the try was made on game values, partner's decline does not stop me"
+  4{trump}  "Game anyway; the try was made on game values and partner's decline does not stop me"
       when  !resp_try_values(trump)
       priority 13
 
@@ -273,7 +273,7 @@ when answered help_try(x), rho.last=P, partner.last=3{trump}
   P   "No further bid"
       when  try_values(trump)
       priority 13
-  4{trump}  "game: the try was made on game values, partner's decline does not stop me"
+  4{trump}  "Game anyway; the try was made on game values and partner's decline does not stop me"
       when  !try_values(trump)
       priority 13
 when answered help_shown(y), rho.last=P, partner.last=3{trump}
