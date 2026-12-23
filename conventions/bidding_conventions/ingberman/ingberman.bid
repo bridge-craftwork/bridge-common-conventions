@@ -19,10 +19,11 @@ module ingberman "Ingberman 2NT after opener's reverse"
   param  t_band_total_points_min = tuning.rebids.ingberman.later.band.total_points_min   # 8
   param  t_fit_hcp_min = tuning.rebids.ingberman.later.fit.hcp_min   # 19
   param  t_round_total_points_min = tuning.rebids.ingberman.later.round.total_points_min   # 6
+  param  ingberman_bypass = tuning.rebids.ingberman.opener_fit_bypass   # false; Brill true
 
 # A reverse is the one two-level new suit that forces one round: a jump
 # shift forces to game, and a new suit below the first does not force.
-after 1x (P) 1y (P) 2z (P) when z is not x, z is not y, we.forcing = round, !tw(x)
+after 1x (P) 1y (P) 2z (P) | 1x (X) 1y (P) 2z (P) when z is not x, z is not y, we.forcing = round, !tw(x)
   2N  "Ingberman: weak, relay to 3♣"   alert
       shows points<=t_band_9_total_points_min-1
       sets  ask=ingberman
@@ -52,8 +53,20 @@ when asked ingberman
   3C  "forced, 3♣ as asked"   alert
       artificial
 
+# Brill's opener bypasses the relay with three or more cards in responder's
+# suit: 3y, non-forcing, which responder passes (the weak hand's own suit
+# is the contract; Brill daily 2026-12-21, IMP strongest hand board 2, the
+# card's reading of the 2NT; Rick's ruling 2026-12-22). Off by default
+# (the book's opener always answers 3♣).
+after 1x (P) 1y (P) 2z (P) 2N (P) | 1x (X) 1y (P) 2z (P) 2N (P) when asked ingberman, z is not x, z is not y
+  3y  "three or more {y}, signs off in responder's suit"
+      shows y>=3
+      when  ingberman_bypass
+      sets  trump=y, ask=signoff
+      priority 5
+
 # Responder signs off: pass with clubs, else three of a suit.
-after 1x (P) 1y (P) 2z (P) 2N (P) 3C (P) when answered ingberman
+after 1x (P) 1y (P) 2z (P) 2N (P) 3C (P) | 1x (X) 1y (P) 2z (P) 2N (P) 3C (P) when answered ingberman
   3z  "weak, four or more {z}, invitational"   shows z>=4   sets trump=z, ask=invite(z)
       priority 3
   3y  "weak, six or more {y}, to play"         shows y>=6   sets ask=signoff
@@ -69,7 +82,7 @@ after 1x (P) 1y (P) 2z (P) 2N (P) 3C (P) when answered ingberman
       priority 2
 
 # Opener over the forcing 2y: support, a longer suit, or 2NT without.
-after 1x (P) 1y (P) 2z (P) 2y (P) when asked ing_suit
+after 1x (P) 1y (P) 2z (P) 2y (P) | 1x (X) 1y (P) 2z (P) 2y (P) when asked ing_suit
   3y  "Three-card support for {y}"         shows y>=3
       sets  trump=y
       priority 2
@@ -80,19 +93,19 @@ after 1x (P) 1y (P) 2z (P) 2y (P) when asked ing_suit
   3N  "{t_fit_hcp_min}+, no fit"                        shows hcp>=t_fit_hcp_min, y<=2
   2N  "No fit for {y}"       shows y<=2
       priority -1
-after 1x (P) 1y (P) 2z (P) 2y (P) 2N (P) when answered ing_suit
+after 1x (P) 1y (P) 2z (P) 2y (P) 2N (P) | 1x (X) 1y (P) 2z (P) 2y (P) 2N (P) when answered ing_suit
   P   "weak, no game"                      shows points<=8
       priority -5
   3y  "six or more {y}, to play"           shows y>=6, points<=8   sets ask=signoff
   3N  "game, {t_band_9_total_points_min}+"                           shows points>=t_band_9_total_points_min
-after 1x (P) 1y (P) 2z (P) 2y (P) 3y (P) when answered ing_suit
+after 1x (P) 1y (P) 2z (P) 2y (P) 3y (P) | 1x (X) 1y (P) 2z (P) 2y (P) 3y (P) when answered ing_suit
   P   "weak, no game"                      shows points<=7
       priority -5
   4y  "Game"                               shows points>=t_band_total_points_min
       when  y is H | y is S
   3N  "Game"                               shows points>=t_band_total_points_min
       when  y is C | y is D
-after 1x (P) 1y (P) 2z (P) 2y (P) 3x (P) | 1x (P) 1y (P) 2z (P) 2y (P) 3z (P) when answered ing_suit
+after 1x (P) 1y (P) 2z (P) 2y (P) 3x (P) | 1x (P) 1y (P) 2z (P) 2y (P) 3z (P) | 1x (X) 1y (P) 2z (P) 2y (P) 3x (P) | 1x (X) 1y (P) 2z (P) 2y (P) 3z (P) when answered ing_suit
   P   "weak, no game"                      shows points<=7
       priority -5
   3N  "Game"                               shows points>=t_band_total_points_min

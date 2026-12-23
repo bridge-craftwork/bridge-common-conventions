@@ -885,3 +885,12 @@ advancer's preference. BBA does not bid it over 2S in the corpus (its only
   strength is ours, set by the simulator review of 2026-12-08
   (rusty-bidding-bot `docs/reviews/2026-12-08-sim-165-166.md`).
 
+
+## A passed hand's direct 1NT is off where the card says natural (2026-12-22)
+
+`nt_overcalls.passed_hand.treatment = natural` (Brill cards, Rick's ruling
+2026-12-22, from the Brill dailies of 2026-12-21) turns the passed hand's
+direct Unusual 1NT over a one-level opening off (`after (1x) when u1n_play,
+passed_hand`); the sandwich-seat one is unchanged. The natural 10-12 1NT
+that replaces it is in `overcalls.bid` and its notes. Default `unusual`:
+nothing changes.

@@ -61,6 +61,7 @@ module responder-rebids "Responder's second call"
   param  t_invitational_support_points_max = tuning.rebids.responder.later.invitational.support_points_max   # 12
   param  t_invitational_support_points_min = tuning.rebids.responder.later.invitational.support_points_min   # 11
   param  t_invitational_total_points_min = tuning.rebids.responder.later.invitational.total_points_min   # 11
+  param  three_minor_invitational = tuning.rebids.responder.after_1nt.three_minor_invitational   # false; brill true
   param  t_limit_raise_support_support_points_min = tuning.rebids.responder.later.limit_raise_support.support_points_min   # 10
   param  t_natural_total_points_min = tuning.rebids.responder.later.natural.total_points_min   # 7
   param  t_new_suit_hcp_min = tuning.rebids.responder.later.new_suit.hcp_min   # 15
@@ -404,8 +405,19 @@ after 1y (P) 2x (P) 3y (P) when x is not y, !two_level_jump(x, y)
 after 1x (P) 1N (P) 2z (P) when z is not x
   P   "To play in {z}"   shows z>=4 | z>x
       priority -5
+  # Invitational (Rick, 2026-12-22, Brill daily 2026-12-21 IMP-strongest
+  # b2: 1S-1NT-2H-3D read "to play" and the 18-HCP opener passed; Brill
+  # explains it as invitational, six or more): a weak hand passes the
+  # two-level contract, so opener may accept with a maximum.
+  3m  "invitational, six or more {m}"   shows m>=6, x<=1, z<=2, points=t_invitational_total_points_min..t_cue_bid_stopper_total_points_min-1
+      when  m is not x, m is not z, three_minor_invitational
+      sets  ask=invite(m)
+  # BBA's, GIB's and the default card play it to play (GIB's tree at
+  # 1S-1N-2H-3D: "New suit, bad S -- 3- H; 2- S; 6+ HCP; twice rebiddable
+  # D; 10- total points"): tuning responder.after_1nt.three_minor_invitational
+  # false, Brill true (Rick 2026-12-22).
   3m  "to play, six or more {m}"   shows m>=6, x<=1, z<=2
-      when  m is not x, m is not z
+      when  m is not x, m is not z, !three_minor_invitational
       sets  ask=signoff
   2x  "preference, 2+ {x}"                 shows x>=2, x>=z | (z<=3, x is H) | (z<=3, x is S)   sets ask=signoff
       when  shown.x.max<=2 | x is C | x is D
