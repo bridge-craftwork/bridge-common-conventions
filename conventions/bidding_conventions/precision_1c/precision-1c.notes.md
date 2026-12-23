@@ -691,8 +691,8 @@ freeze:
 - **Thresholds (gap 7; Rick 2026-12-23).** After 1C-1D-2m-2NT opener accepts
   with 18+, or 17 with a running suit (board 4317). The 2C opening's transfer
   invitation (3C/3D/3H) is accepted with a doubleton or singleton in the suit,
-  a maximum and a running club suit: 4x (board 5458); "maximum" is 12+ HCP
-  here because the board's 12-count with AK and a sixth club is the case, "a
+  a maximum (14+ HCP of the 11-15, Rick 2026-12-23; board 5458's
+  12-count now completes the transfer) and a running club suit: 4x. "A
   running suit" is five cards headed by A-K-Q or six with two of them
   (`running_suit`, precision-1c-opening.bid). The cards Standard-Modern-Precision
   and -KK play the limit raise 1M-3M (the 21GF-DEFAULT field `jump_raise.inv`)
