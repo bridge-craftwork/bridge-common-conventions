@@ -143,3 +143,12 @@ dealer  N
 vul     None
 S KQ74.A852.K863.K      | 1S 2C                | X      | no_ace_king: the singleton king does not
 S KQ74.A852.J863.Q      | 1S P                 | 4C     | no_ace_king: a singleton queen splinters (13 working HCP)
+
+# The follow-ups answer a splinter, not the auction's shape (2026-12-22):
+# on the Precision card 1D-3H is natural (seven hearts, 6-9; precision-1d.bid),
+# and opener must not answer it as a diamond splinter (3NT "hearts
+# stopped" or 5D; the KK-vs-2/1 match, 27 boards).
+card    Standard-Modern-Precision-KK
+dealer  N
+N KQ5.84.QJ973.J94          | 1D P 3H P  | Pass   | Precision's weak 3H: no splinter answer
+N KQ5.A84.QJ97.K94          | 1D P 3S P  | 4S     | Precision's weak 3S, a fit and a maximum: game, not a splinter answer

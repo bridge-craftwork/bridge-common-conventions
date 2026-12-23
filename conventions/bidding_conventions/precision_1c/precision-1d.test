@@ -50,3 +50,14 @@ N 4.KQ85.AJ4.K9853      | 1D P 2C P 2S P 2N P | 3C | step one: the spade
 N AQ5.4.K832.KQ854      | 1D P 2C P 2S P 2N P | 3D | step two: the heart
 N AQ5.KJ82.K8432.4      | 1D P 2D P 2S P 2N P | 3H | step three over 2D: the club
 S 4.AK986.3.KQ9873      | 1D P 2C P 2H P | 3H | six clubs and five hearts, game forcing
+
+# ── 2026-12-22: opener after 1D-2NT, 1D-3M, 1D-3C and 1D-4C. Our hands.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+N K85.AJ9.KJ93.J94       | 1D P 2N P | 3NT | 13, the top of the balanced 1D: accepts
+N K85.Q93.KJ93.Q94       | 1D P 2N P | Pass | 11: declines
+N KQ5.84.AQJ73.K94       | 1D P 3H P | 4H | a doubleton and a maximum: game
+N KQ5.84.QJ973.J94       | 1D P 3H P | Pass | minimum: no game (not a splinter answer)
+N KQ5.A84.AQJ73.K4       | 1D P 4C P | 5D | maximum: game in diamonds
+N Q85.Q84.KJ973.Q4       | 1D P 4C P | 4D | minimum: preference below game

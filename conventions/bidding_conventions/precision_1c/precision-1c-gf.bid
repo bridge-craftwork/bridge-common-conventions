@@ -3,13 +3,32 @@
 # Natural development of a game force before a trump suit is agreed (Neill
 # pp. 36-40): the goal is a major fit; "the moment someone knows there is an
 # 8+ card major fit, they raise the major to set the suit as trumps" (p. 37).
-# The rules are fallbacks below every convention's own (priority -20 and
+# The rules are fallbacks below every convention's own (priority -18 and
 # lower, above the game fallbacks of base.bid at -40): a suit raised with
 # support, a new suit of five or more, a long suit rebid, a four-card second
 # suit, then notrump. They apply wherever the engine says we are in a game
 # force with no suit agreed and the opponents silent: after 1C-1H and the
 # positives above all, where the one-level strong club has no 2/1-style
 # machinery of its own.
+#
+# Since 2026-12-22 (the KK-vs-2/1 match, precision-gaps.md gap 2):
+# - Only after our strong 1C: the opener (me or partner) has shown 15+
+#   (`gf_1c`). It used to fire after 2D, 1D and 2C openings too (69 boards).
+# - By role (`we.captain`; Rick 2026-12-22: whoever starts a relay or an
+#   asking sequence is captain from that call on). The captain who knows
+#   partner's exact pattern places the contract (`we.place`) and never
+#   describes his own suits; the limited hand (partner is captain, or the
+#   1C-1D negative) raises, gives preference or bids 3NT, and never shows a
+#   suit at the four level or higher.
+# - A known 4-4 major fit is raised, not only five opposite three.
+# - Notrump stops at 3NT (`cheapest(N)` bid a natural 4NT above it); above
+#   3NT the cheapest call in partner's longest suit.
+# - A slam path for the hand that leads opposite a limited one (the
+#   captain, or the 1C opener opposite the negative) with slam values and
+#   no fit: 6NT on the strength bands on partner's
+#   floor, the quantitative 4NT when slam is there opposite his top (the
+#   answer is one-nt.bid's `asked quant`). A fit found goes to the slam
+#   rules (trump agreed).
 
 module precision-1c-gf "Precision 1♣: natural game-force development"
   kind   convention
@@ -17,59 +36,172 @@ module precision-1c-gf "Precision 1♣: natural game-force development"
   skill  bidding_conventions/precision_1c
   needs  precision-1c-opening
 
-when we.gf, !they.bid, we.trump is none, !game_reached, !asked
-  # The major fit first: three cards raise a five-card major, setting the suit.
+# Our strong 1C: the opener has shown 15 or more (16+, or the upgraded 15;
+# every other opening of ours stops at 15 or below: 1NT 14-16 shows 14).
+define gf_1c = (me.opened, shown.hcp.min>=15) | (partner.opened, partner.hcp.min>=15)
+# The captain who knows partner's exact pattern places; nobody else does.
+define gf_exact = partner.S.max - partner.S.min = 0, partner.H.max - partner.H.min = 0, partner.D.max - partner.D.min = 0, partner.C.max - partner.C.min = 0
+define gf_placed = we.captain is me, gf_exact
+# The limited hand: partner is the captain, or I gave the negative (0-8)
+# to partner's 1C, which the engine's four-point test does not count as
+# limiting but which leaves every decision to the 1C opener.
+define gf_limited = we.captain is partner | (partner.opened, shown.hcp.max<=8)
+# A suit shown by a natural bid: the leading hand anywhere, the limited hand
+# only below 3NT; the captain who can place never describes.
+define gf_desc(x) = !gf_placed, under_game(x) | !gf_limited
+# The leading hand opposite a limited one (partner limited first, or gave
+# the negative to my 1C): the slam path reads partner's range, which is
+# narrow only then.
+define gf_leads = we.captain is me | (me.opened, partner.hcp.max<=8)
+define gf_slam = strength(hcp, hcp)>=slam
+define gf_quant = strength(hcp, hcp, top)>=slam
+
+when we.gf, !they.bid, we.trump is none, !game_reached, !asked, gf_1c
+  # The captain with partner's pattern exact places the contract: the best of
+  # the contracts open by the trick counter over partner's possible hands
+  # (`we.place`), a suit slam only in an eight-card fit (as kk-relay-asker.bid).
+  3N  "to play, partner's pattern known"
+      when  gf_placed, we.place(3N, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  4S  "to play, partner's pattern known"
+      when  gf_placed, we.place(4S, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  4H  "to play, partner's pattern known"
+      when  gf_placed, we.place(4H, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  5D  "to play, partner's pattern known"
+      when  gf_placed, we.place(5D, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  5C  "to play, partner's pattern known"
+      when  gf_placed, we.place(5C, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  6S  "small slam, partner's pattern known"
+      when  gf_placed, we.fit(S).min>=8, we.place(6S, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  6H  "small slam, partner's pattern known"
+      when  gf_placed, we.fit(H).min>=8, we.place(6H, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  6D  "small slam, partner's pattern known"
+      when  gf_placed, we.fit(D).min>=8, we.place(6D, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  6C  "small slam, partner's pattern known"
+      when  gf_placed, we.fit(C).min>=8, we.place(6C, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  6N  "small slam, partner's pattern known"
+      when  gf_placed, we.place(6N, !4N, !5N, !7C, !7D, !7H, !7S, !7N)
+      priority -18
+  # The rest, where the counter priced a seven-card suit slam the rules above
+  # do not bid: the best game or 6NT without the six-level suits.
+  3N  "to play, partner's pattern known"
+      when  gf_placed, we.place(3N, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  4S  "to play, partner's pattern known"
+      when  gf_placed, we.place(4S, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  4H  "to play, partner's pattern known"
+      when  gf_placed, we.place(4H, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  5D  "to play, partner's pattern known"
+      when  gf_placed, we.place(5D, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  5C  "to play, partner's pattern known"
+      when  gf_placed, we.place(5C, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  6N  "small slam, partner's pattern known"
+      when  gf_placed, we.place(6N, !4N, !5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      priority -19
+  # The major fit first: three cards raise a five-card major, four a
+  # four-card one, setting the suit.
   cheapest(S) "raise, three or more spades, sets the suit"
       shows S>=3
-      when  partner.S.min>=5
+      when  partner.S.min>=5, !gf_placed
       sets  trump=S
       priority -20
   cheapest(H) "raise, three or more hearts, sets the suit"
       shows H>=3
-      when  partner.H.min>=5
+      when  partner.H.min>=5, !gf_placed
       sets  trump=H
       priority -20
+  cheapest(S) "raise, four spades, sets the suit"
+      shows S>=4
+      when  partner.S.min=4, !gf_placed
+      sets  trump=S
+      priority -20
+  cheapest(H) "raise, four hearts, sets the suit"
+      shows H>=4
+      when  partner.H.min=4, !gf_placed
+      sets  trump=H
+      priority -20
+  # Slam values and no fit, for the hand that leads opposite a limited one.
+  6N  "small slam, slam values opposite partner's minimum"
+      shows gf_slam
+      when  gf_leads, !gf_placed, partner.last < 6N
+      priority -21
+  4N  "Quantitative 4NT: invites 6NT"
+      shows gf_quant
+      when  gf_leads, !gf_placed, partner.last < 4N, !gf_slam
+      sets  ask=quant
+      priority -21
   # Then a new suit of five or more: the longer, the higher of equals.
   cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
-      when  partner.S.min<=4, !me.named(S)
+      when  partner.S.min<=4, !me.named(S), gf_desc(S)
       priority -23
   cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
-      when  partner.H.min<=4, !me.named(H)
+      when  partner.H.min<=4, !me.named(H), gf_desc(H)
       priority -23
   cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
-      when  partner.D.min<=4, !me.named(D)
+      when  partner.D.min<=4, !me.named(D), gf_desc(D)
       priority -23
   cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
-      when  partner.C.min<=4, !me.named(C)
+      when  partner.C.min<=4, !me.named(C), gf_desc(C)
       priority -23
   # A fit in a minor of four cards, when no major is in sight.
   cheapest(D) "raise, four or more diamonds"  shows D>=4
-      when  partner.D.min>=5, S<=4, H<=4
+      when  partner.D.min>=5, S<=4, H<=4, !gf_placed
       sets  trump=D
       priority -24
   cheapest(C) "raise, four or more clubs"     shows C>=4
-      when  partner.C.min>=5, S<=4, H<=4
+      when  partner.C.min>=5, S<=4, H<=4, !gf_placed
       sets  trump=C
       priority -24
   # A long suit again.
-  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S)
+  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), gf_desc(S)
       priority -25
-  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H)
+  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), gf_desc(H)
       priority -25
-  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D)
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), gf_desc(D)
       priority -25
-  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C)
+  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), gf_desc(C)
       priority -25
   # A four-card major to show.
   cheapest(S) "Four or more spades"   shows S>=4
-      when  partner.S.min<=4, !me.named(S)
+      when  partner.S.min<=4, !me.named(S), gf_desc(S)
       priority -27
   cheapest(H) "Four or more hearts"   shows H>=4
-      when  partner.H.min<=4, !me.named(H)
+      when  partner.H.min<=4, !me.named(H), gf_desc(H)
       priority -27
-  # Nothing else: notrump.
-  cheapest(N) "no fit, no suit to show, notrump"
+  # Nothing else: 3NT, never higher.
+  3N  "no fit, no suit to show, to play"
+      when  partner.last < 3N
       priority -29
+  # Past 3NT with no fit: the cheapest call in partner's longest suit
+  # (preference), the longest combined first.
+  cheapest(S) "preference, partner's spades"
+      when  partner.last > 3N, partner.S.min>=4
+      prefer S + partner.S.min
+      priority -30
+  cheapest(H) "preference, partner's hearts"
+      when  partner.last > 3N, partner.H.min>=4
+      prefer H + partner.H.min
+      priority -30
+  cheapest(D) "preference, partner's diamonds"
+      when  partner.last > 3N, partner.D.min>=4
+      prefer D + partner.D.min
+      priority -30
+  cheapest(C) "preference, partner's clubs"
+      when  partner.last > 3N, partner.C.min>=4
+      prefer C + partner.C.min
+      priority -30
 
 # ── The same development over their interference (Neill pp. 46-48: after a
 # game-forcing response to an overcall or a double the auction develops just
@@ -83,24 +215,24 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked
 # boards against the direct jump to 4M) and notrump with their suit stopped
 # (-256 over 215 boards against the direct 3NT): the generic game fallbacks
 # stay for those hands.
-when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !asked, !pass_forcing
+when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !asked, !pass_forcing, gf_1c
   cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
-      when  partner.S.min<=4, !me.named(S), they.strain is not S
+      when  partner.S.min<=4, !me.named(S), they.strain is not S, gf_desc(S)
       priority -24
   cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
-      when  partner.H.min<=4, !me.named(H), they.strain is not H
+      when  partner.H.min<=4, !me.named(H), they.strain is not H, gf_desc(H)
       priority -24
   cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
-      when  partner.D.min<=4, !me.named(D), they.strain is not D
+      when  partner.D.min<=4, !me.named(D), they.strain is not D, gf_desc(D)
       priority -24
   cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
-      when  partner.C.min<=4, !me.named(C), they.strain is not C
+      when  partner.C.min<=4, !me.named(C), they.strain is not C, gf_desc(C)
       priority -24
-  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), they.strain is not S
+  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), they.strain is not S, gf_desc(S)
       priority -26
-  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), they.strain is not H
+  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), they.strain is not H, gf_desc(H)
       priority -26
-  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), they.strain is not D
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), they.strain is not D, gf_desc(D)
       priority -26
-  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), they.strain is not C
+  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), they.strain is not C, gf_desc(C)
       priority -26

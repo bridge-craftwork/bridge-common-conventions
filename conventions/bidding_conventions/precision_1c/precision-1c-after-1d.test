@@ -75,3 +75,20 @@ S 843.972.T642.Q63       | 1C P 1D P 3C P | 4C | three clubs: raise
 S 84.Q97532.T4.763       | 1C P 1D P 3D P | 3H | six hearts, two diamonds
 S Q84.J73.T42.9763       | 1C P 1D P 3D P | 4D | three diamonds: raise
 S Q84.J973.T4.9763       | 1C P 1D P 3D P | 3NT | no diamond fit, no major to show
+
+# ── 2026-12-22: responder after opener's game-forcing 3m (four of the major,
+# five or more of the minor); the limited hand prefers or bids 3NT. Our hands.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+S Q4.J873.92.T8643       | 1C P 1D P 1S P 1N P 3D P | 3NT | two spades, no diamond fit: 3NT, no suit at the four level
+S Q84.J873.92.T864       | 1C P 1D P 1S P 1N P 3D P | 3S | three spades: preference
+S J9632.Q84.T5.743       | 1C P 1D P 1H P 1S P 3C P | 3H | three hearts: preference
+S Q8.K932.J754.J96       | 1C P 1D P 1S P 2C P 3D P | 3NT | no spade fit, no shortness: 3NT
+N AK72.A3.KQJ84.A5       | 1C P 1D P 1S P 1N P 3D P 3S P | 3NT | four spades only: 3NT over the 4-3
+# Opener after 2M-3m: a slam in notrump on the bands, else 3NT.
+N AK.AKQJ4.5.AKQ73       | 1C P 1D P 2H P 3D P | 4NT | 26: slam possible opposite his top, quantitative
+N A4.AKQ94.6.AKJ84       | 1C P 1D P 2H P 3D P | 3NT | 21: no slam opposite 4-8
+S K76.97.AJT9654.3       | 1C P 1D P 2H P 3D P 4N P | 6NT | 8 HCP and seven diamonds: accepts
+N A4.AKQ94.62.AKJ8       | 1C P 1D P 3C P 3S P | 3NT | no spade fit
+N A42.AK4.A6.AKJ84       | 1C P 1D P 3C P 3S P | 4S | three spades: raise

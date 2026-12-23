@@ -292,8 +292,10 @@ after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2S (P) | 1C:strong_club (P) 1D (X)
   P   "Raise passed"                       priority -3
 after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 2m (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 2m (P)
   P   "opener's second suit or rebid, pass"  priority -3
-after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3S (P)
-  P   "game forcing or invitation, nothing more"  priority -4
+# (Opener's 3C and 3D here are game forcing: responder's answers to them are
+# below, "Responder after opener's game-forcing 3m".)
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3H (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3S (P)
+  P   "invitation declined, nothing more"  priority -4
 # After 1S-2H (5+ hearts, 6-7, under three spades) opener passes with tolerance.
 after 1C:strong_club (P) 1D (P) 1S (P) 2H (P) | 1C:strong_club (P) 1D (X) 1S (P) 2H (P)
   P   "tolerance, pass"                    shows H>=2, hcp<=19
@@ -365,4 +367,138 @@ after 1C:strong_club (P) 1D (P) 3m (P) | 1C:strong_club (P) 1D (X) 3m (P)
       priority 1
   3N  "no fit, nothing to show, to play unless opener goes on"
       shows m<=2
+      priority 0
+
+# ── Responder after opener's game-forcing 3m (2026-12-22) ───────────────
+# Opener's 3C/3D after 1M-1NT, 1M-2C, 1H-1S and 1S-2H shows four of his
+# major (five or more over 2H) and five or more of the minor, 20+, game
+# forcing (Neill pp. 19-21). Responder is limited (0-7) and opener the
+# captain: responder gives preference or bids 3NT, never a new suit above
+# 3NT. Nothing was written here before, and the natural development of
+# precision-1c-gf.bid had the 0-5 hand show suits at the four level (the
+# KK-vs-2/1 match: 64 boards, -265 IMPs; board 1291, 4H doubled six off).
+# Our own calls, in the book's style: three of the major with three cards
+# (a 4-3 fit opener may choose), six of responder's own major, the minor
+# raised with four (or three and a shortness), else 3NT.
+after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 3m (P) | 1C:strong_club (P) 1D (X) 1M (P) 1N (P) 3m (P)
+  3M  "preference, three {M}"          shows M=3
+      priority 3
+  3H  "five or more hearts, no spade fit"   shows H>=5, S<=2
+      when  M is S
+      priority 2
+  4m  "raise, four or more {m}, no stoppers for notrump"  shows m>=4, M<=2, shortest<=1
+      sets  trump=m
+      priority 2
+  3N  "no fit, to play"                shows M<=2
+      priority 1
+  3N  "Nothing more to say, to play"
+      priority -1
+after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 3m (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P) 3m (P)
+  4m  "raise, three or more {m}, a shortness"   shows m>=3, shortest<=1
+      sets  trump=m
+      priority 2
+  3N  "no fit, to play"                shows M<=2
+      priority 1
+  3N  "Nothing more to say, to play"
+      priority -1
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3m (P)
+  3H  "preference, three hearts"       shows H=3
+      priority 3
+  3S  "six or more spades"             shows S>=6, H<=2
+      priority 2
+  4m  "raise, four or more {m}, a shortness"   shows m>=4, H<=2, shortest<=1
+      sets  trump=m
+      priority 2
+  3N  "no fit, to play"                shows H<=2
+      priority 1
+  3N  "Nothing more to say, to play"
+      priority -1
+after 1C:strong_club (P) 1D (P) 1S (P) 2H (P) 3m (P) | 1C:strong_club (P) 1D (X) 1S (P) 2H (P) 3m (P)
+  3H  "six or more hearts"             shows H>=6
+      priority 2
+  4m  "raise, three or more {m}"       shows m>=3, H<=5
+      sets  trump=m
+      priority 2
+  3N  "no fit, to play"                shows H<=5
+      priority 1
+  3N  "Nothing more to say, to play"
+      priority -1
+
+# Opener (the captain) after responder's answer: 4M with a fifth card in the
+# major, 3NT otherwise; five of the minor with six and a shortness. 3NT and
+# four of a major are game: the auction ends there unless opener has slam
+# values (`strength(hcp, hcp)` on responder's shown floor, below).
+define op_slam = strength(hcp, hcp)>=slam
+define op_quant = strength(hcp, hcp, top)>=slam
+after 1C:strong_club (P) 1D (P) 1M (P) 1N (P) 3m (P) 3M (P) | 1C:strong_club (P) 1D (X) 1M (P) 1N (P) 3m (P) 3M (P) | 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) 3H (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3m (P) 3H (P)
+  4M  "Game in the major, five or more"   shows M>=5
+      priority 2
+  5m  "game in {m}, six or more, a shortness"   shows m>=6, shortest<=1, M<=4
+      priority 1
+  3N  "game in notrump, four {M}"          shows M<=4
+      priority 0
+after 1C:strong_club (P) 1D (P) 1H (P) 1S (P) 3m (P) 3S (P) | 1C:strong_club (P) 1D (X) 1H (P) 1S (P) 3m (P) 3S (P)
+  4S  "Game in the spade fit"              shows S>=2
+      priority 2
+  3N  "Game in notrump"                    priority 0
+after 1C:strong_club (P) 1D (P) 1S (P) 1N (P) 3m (P) 3H (P) | 1C:strong_club (P) 1D (X) 1S (P) 1N (P) 3m (P) 3H (P)
+  4H  "Game in the heart fit"              shows H>=3
+      priority 2
+  3N  "Game in notrump"                    priority 0
+after 1C:strong_club (P) 1D (P) 1S (P) 2H (P) 3m (P) 3H (P) | 1C:strong_club (P) 1D (X) 1S (P) 2H (P) 3m (P) 3H (P)
+  4H  "Game in the heart fit"              shows H>=2
+      priority 2
+  3N  "Game in notrump"                    priority 0
+
+# ── Opener after responder's answer to 2M and 3m (2026-12-22) ─────────
+# 1C-1D-2M-3x (a five-card minor with values, under three trumps; or 3H
+# over 2S): raise with four, 3NT with no fit; a slam in notrump on the
+# strength bands, the quantitative 4NT when it is only possible (the
+# answer is one-nt.bid's `asked quant`). Board 4845: 26 HCP stopped in
+# 3NT opposite a seven-card diamond suit, 7NT making.
+after 1C:strong_club (P) 1D (P) 2M (P) 3x (P) | 1C:strong_club (P) 1D (X) 2M (P) 3x (P) when x is not M
+  6N  "small slam, no fit, slam values opposite his minimum"   shows op_slam, x<=3
+      priority 3
+  4N  "Quantitative 4NT: invites 6NT"   shows op_quant, x<=3
+      when  !op_slam
+      sets  ask=quant
+      priority 3
+  4x  "raise, four or more {x}"          shows x>=4
+      when  x is C | x is D
+      sets  trump=x
+      priority 2
+  4x  "raise, three or more {x}"         shows x>=3
+      when  x is H
+      sets  trump=x
+      priority 2
+  3M  "six or more {M}"                  shows M>=6, x<=3
+      priority 1
+  3N  "no fit, to play"                  shows x<=3
+      priority 0
+# 1C-1D-2M-2N (no fit, waiting) and 1C-1D-3m-3N (no fit): a slam in
+# notrump only on the bands, as above; the rest is precision-1c-gf.bid's.
+after 1C:strong_club (P) 1D (P) 2M (P) 2N (P) | 1C:strong_club (P) 1D (X) 2M (P) 2N (P)
+  6N  "small slam, slam values opposite his minimum"   shows op_slam, M<=5
+      priority 3
+  4N  "Quantitative 4NT: invites 6NT"   shows op_quant, M<=5
+      when  !op_slam
+      sets  ask=quant
+      priority 3
+# 1C-1D-3m and responder's major (five or more): raise with three, else 3NT.
+after 1C:strong_club (P) 1D (P) 3m (P) 3M (P) | 1C:strong_club (P) 1D (X) 3m (P) 3M (P)
+  4M  "raise, three or more {M}"         shows M>=3
+      sets  trump=M
+      priority 2
+  6N  "small slam, no fit, slam values opposite his minimum"   shows op_slam, M<=2
+      priority 3
+  3N  "no fit, to play"                  shows M<=2
+      priority 0
+after 1C:strong_club (P) 1D (P) 3m (P) 3N (P) | 1C:strong_club (P) 1D (X) 3m (P) 3N (P)
+  6N  "Small slam, slam values opposite his minimum"   shows op_slam
+      priority 3
+  4N  "Quantitative 4NT: invites 6NT"   shows op_quant
+      when  !op_slam
+      sets  ask=quant
+      priority 3
+  P   "To play"
       priority 0
