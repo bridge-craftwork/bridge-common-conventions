@@ -1,7 +1,7 @@
 {
  "schema": "pack-manifest/v1",
- "source_commit": "74560380cbe3fe64aefe3e938bb8044058d32ab1",
- "rules_number": 64,
+ "source_commit": "57d8ad1f19fed6a77e1e4769b7cb6bccebf6ae51",
+ "rules_number": 65,
  "name": "bridge-common-conventions",
  "pack_format_version": 1,
  "card_schema_version": 3,
@@ -237,15 +237,15 @@
    "changed": "2026-11-14T19:46:10-08:00"
   },
   "conventions/bidding_conventions/control_bids/control-bids.bid": {
-   "sha256": "279279b06be269351fdd3562b158bc4219bdc0c6fbd54c1c1b707af86b79ea91",
-   "changed": "2026-12-21T05:52:39-08:00"
+   "sha256": "331b0ea8f1294e1a98b574229ff5b20d279c9616fa711a2b0471512707cac0e7",
+   "changed": "2026-12-21T18:01:08-08:00"
   },
   "conventions/bidding_conventions/control_bids/control-bids.notes.md": {
-   "sha256": "d8b601b441d5857687aa6817d6397c5fcb4849bccb9b25352191b72212e55647",
-   "changed": "2026-12-21T05:52:39-08:00"
+   "sha256": "f9c9a21579fe1abd11c538153d41ac680b2d89fec580012b378a136ea7a92e8b",
+   "changed": "2026-12-22T11:34:15-08:00"
   },
   "conventions/bidding_conventions/control_bids/control-bids.test": {
-   "sha256": "9a7096a54e25ca434fbc0d6476ee7a4c84e3567c66862c1144e1d7dd61e82f7c",
+   "sha256": "8dbdacecc95c3a63c2ad877fdd96a74548566ed88e29185e448e592ddd66d09c",
    "changed": "2026-12-22T06:36:00-08:00"
   },
   "conventions/bidding_conventions/control_bids/convention.toml": {
@@ -1737,8 +1737,8 @@
    "changed": "2026-12-21T05:52:47-08:00"
   },
   "rules/base/game-force.test": {
-   "sha256": "88831b7b56b36bc8866feabcc62b7e3e6846f5dc75092af6dd2e233a4d0181c7",
-   "changed": "2026-12-17T08:03:46-08:00"
+   "sha256": "490df55cf8a30c33207fe467f3d48f86613b6bb39151cba6b2c2d01a15208618",
+   "changed": "2026-12-21T22:09:41-08:00"
   },
   "rules/base/nmf-after-2nt.bid": {
    "sha256": "8c2b64f29670091bc07ce88bae5e890e69520ef99f15b952327c371dab3cc03f",
@@ -1773,8 +1773,8 @@
    "changed": "2026-12-22T08:07:17-08:00"
   },
   "rules/base/rebids.test": {
-   "sha256": "959d6bb564278fbc709b00d15f804756a4b0ed54f5355f45bac0a827b57b1db5",
-   "changed": "2026-12-15T18:51:19-08:00"
+   "sha256": "a388ed9f6c9a8b8ba726e9f72e9295ccb5a3f92b8cfcc5746130b56d7eed6a3e",
+   "changed": "2026-12-21T19:42:29-08:00"
   },
   "rules/base/responder-rebids.bid": {
    "sha256": "4994637a92ced5860ec303858e75f6fdf07ad5135d879348f55749c9790ab3d3",
@@ -1785,7 +1785,7 @@
    "changed": "2026-12-22T08:07:17-08:00"
   },
   "rules/base/responder-rebids.test": {
-   "sha256": "29feab330b9cc28d277b668e65f08e35c70e3bb101be9a4c1acc33240b1bbfde",
+   "sha256": "6af66b90c9db63791b2803ee5447af06648736d888bcf3b6c64d432e18fdf57b",
    "changed": "2026-12-22T08:07:17-08:00"
   },
   "rules/base/responses.bid": {
@@ -2193,16 +2193,16 @@
    "changed": "2026-12-06T11:58:00-08:00"
   },
   "rules/majors/game-tries.bid": {
-   "sha256": "2e78ce29c80158e396c5228fa1be9110b84202d274c4e02dd9f5150da56fd3e1",
-   "changed": "2026-12-13T19:43:31-08:00"
+   "sha256": "416bcba70f1167154cb518cd7e377be30494bf1581237a3828a112b8b5ec000f",
+   "changed": "2026-12-22T17:45:48-08:00"
   },
   "rules/majors/game-tries.notes.md": {
-   "sha256": "ab70b86b497ecefefdeaeb061c20490e6d7644fb4b71b286b79d5c63a79af656",
-   "changed": "2026-12-02T21:21:39-08:00"
+   "sha256": "39bc04a1a8ac89da415abd438e925e9464ace94e19d81a30bf8c56b7a804dc14",
+   "changed": "2026-12-21T23:01:34-08:00"
   },
   "rules/majors/game-tries.test": {
-   "sha256": "ac8517b882863843e1f21282e87af7e33f8b671ac65bb047866cfa997c194db8",
-   "changed": "2026-12-02T21:21:39-08:00"
+   "sha256": "294062c2681bbbca21a29422bc1f0d17c8d9e483c514465ffab2868847322c9b",
+   "changed": "2026-12-22T18:40:42-08:00"
   },
   "rules/majors/jacoby-2nt.bid": {
    "sha256": "ec1ccc9135ae9a1b03630f206083b366071d1fc5bd9475541c61454630ad8681",
@@ -2441,8 +2441,8 @@
    "changed": "2026-12-20T08:17:41-08:00"
   },
   "rules/slam/rkcb-1430.bid": {
-   "sha256": "d2d79ec226c82787564e4b01c52aab040a3958bc64dd49237484f376e0fdae3a",
-   "changed": "2026-12-21T05:52:39-08:00"
+   "sha256": "5f1efb11f42026071f0a27397bd3e433d066b3c179b3d87415c1efcb94899748",
+   "changed": "2026-12-21T21:48:39-08:00"
   },
   "rules/slam/rkcb-1430.notes.md": {
    "sha256": "ae131aaaaae657989fefa181668de80a781edec3ef8e126455c20c10cb1f08b8",
@@ -2673,5 +2673,5 @@
    "changed": "2026-12-05T21:15:35-08:00"
   }
  },
- "pack_sha256": "7c7a59959220027b75d3de63603d0167470d2498ae87f8281e52b32cbc59423d"
+ "pack_sha256": "e19beb7f4812073560318fdf8dcb256f31c605f0c37d675cd81fcc6a41034bbc"
 }
