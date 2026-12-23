@@ -23,6 +23,8 @@ module responsive-doubles "Responsive doubles"
   param  t_responsive_both_majors_8_points_min = tuning.doubles.responsive_doubles.second_call.responsive_both_majors_8.points_min   # 8
   param  t_responsive_both_majors_points_min = tuning.doubles.responsive_doubles.second_call.responsive_both_majors.points_min   # 10
   param  t_responsive_unbid_suits_points_min = tuning.doubles.responsive_doubles.second_call.responsive_unbid_suits.points_min   # 11
+  param  t_cue_bid_asks_points_min = tuning.doubles.takeout.second_call.cue_bid_asks.points_min   # 12: the cue bid takes over
+  param  t_responsive_jump_points_min = tuning.doubles.takeout.rebid.forced_jump_raise.points_min   # 19: the doubler's jump with extras (the forced advance's jump raise)
 
 # ── After partner's takeout double ───────────────────────────────────
 # Partner has the other three suits, so the double picks the two he can
@@ -63,6 +65,59 @@ after (1x) X (4x) when x is H | x is S
       alert  artificial
       shows  D>=4, C>=4, hcp+length_points>=t_responsive_both_majors_points_min
       sets   ask=responsive
+      priority 1
+
+# ── After their jump in a new suit (Rick, 2026-12-22) ────────────────
+# 1H (X) 2S (X): their jump in a new suit over our takeout double is a
+# weak jump shift (after-interference.bid, `xjs`), so a double of that
+# suit is responsive, not penalty: the two suits neither they nor their
+# partner have bid, four cards each (the minors in this auction), with
+# the values to compete at the two or three level and short of the cue
+# bid's 12+ (Brill's own 1H-X-2S-X: "4+ D, 4+ C, 8-11 HCP", daily
+# 2026-12-22 board 8). The same 8+ floor as a responsive double of their
+# raise at the three level; the upper end is where the cue bid begins.
+after (1x) X (2y) | (1x) X (3y) when y is not x, rho.jumped
+  X   "Responsive: the two unbid suits, {t_responsive_both_majors_8_points_min}-11 total points"
+      alert  artificial
+      shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
+      shows  (D>=4 | x is D | y is D), (C>=4 | x is C | y is C)
+      shows  hcp+length_points>=t_responsive_both_majors_8_points_min, hcp+length_points<=t_cue_bid_asks_points_min-1
+      sets   ask=responsive
+      priority 1
+
+# The doubler after his partner's responsive double (the pick of the
+# better unbid suit at the cheapest level is `when asked responsive`
+# below): game in notrump with both their suits stopped and a strong
+# balanced hand; a pass for penalty only with real trumps, four or more
+# of their suit headed by two honours and an opening hand.
+after (1x) X (2y) X (P) | (1x) X (3y) X (P) when y is not x, asked responsive
+  3N  "to play, balanced, a stopper in both their suits, 15+ HCP"
+      shows balanced, hcp>=15
+      when  stop(x), stop(y)
+      priority 2
+  P   "penalty, four or more {y} with two top honours, 13+ HCP"
+      shows y>=4, quality(y)>=good, hcp>=13
+      priority 2
+after (1x) X (2y) X (P) when y is not x, asked responsive
+  jump(S) "extras, four or more spades, {t_responsive_jump_points_min}+ total points"
+      shows S>=4, hcp+length_points>=t_responsive_jump_points_min
+      when  x is not S, y is not S
+      priority 1
+  jump(H) "extras, four or more hearts, {t_responsive_jump_points_min}+ total points"
+      shows H>=4, H>S, hcp+length_points>=t_responsive_jump_points_min
+      when  x is not H, y is not H
+      priority 1
+  jump(D) "extras, four or more diamonds, {t_responsive_jump_points_min}+ total points"
+      shows D>=4, D>=C, hcp+length_points>=t_responsive_jump_points_min
+      when  x is not D, y is not D
+      priority 1
+  jump(C) "extras, four or more clubs, {t_responsive_jump_points_min}+ total points"
+      shows C>=4, C>D, hcp+length_points>=t_responsive_jump_points_min
+      when  x is not C, y is not C
+      priority 1
+  2N  "invitational, balanced, a stopper in both their suits, 12-14 HCP"
+      shows balanced, hcp=12..14
+      when  stop(x), stop(y)
       priority 1
 
 # ── After partner's overcall ─────────────────────────────────────────

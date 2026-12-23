@@ -128,9 +128,16 @@ after (1x)
 # ── Notrump overcall ─────────────────────────────────────────────────
 # With a five-card major we show the major instead, which is what BBA
 # does: every 1NT overcall in the corpus had four cards or fewer in both.
+# A singleton ace, king or queen is allowed (Rick 2026-12-22, Brill daily
+# board 8: K.AKJT.Q853.KQ62, 18 HCP, stopper in their hearts, is a 1NT
+# overcall, not a double): exactly one singleton, an honour, no suit over
+# five, never two five-card suits. The global `balanced` is unchanged.
+define lone_honour = (S=1, hcp_in(S)>=2) | (H=1, hcp_in(H)>=2) | (D=1, hcp_in(D)>=2) | (C=1, hcp_in(C)>=2)
+define nt_single = (shortest=1, longest<=5, lone_honour, !(S>=5, H>=5), !(S>=5, D>=5), !(S>=5, C>=5), !(H>=5, D>=5), !(H>=5, C>=5), !(D>=5, C>=5))
+
 after (1x)
   1N  "{nt_min}-{nt_max} balanced with a stopper in {x}"
-      shows balanced, hcp>=nt_min, hcp<=nt_max, S<=4, H<=4
+      shows balanced | (nt_single, S<=4, H<=4), hcp>=nt_min, hcp<=nt_max, S<=4, H<=4
       when  stop(x), !raptor             # Raptor 1NT shows two suits (raptor.bid)
       when  !semi_nt
 # brill (the Brill card, 15-17): balanced or semi-balanced, so a five-card
@@ -139,7 +146,7 @@ after (1x)
 # 17 and (balanced or semibalanced)`.
 after (1x) when semi_nt
   1N  "{nt_min}-{nt_max} balanced or semi-balanced with a stopper in {x}"
-      shows balanced | semibalanced, C=2..5, D=2..5, H=2..5, S=2..5, hcp>=nt_min, hcp<=nt_max
+      shows (balanced | semibalanced, C=2..5, D=2..5, H=2..5, S=2..5) | nt_single, hcp>=nt_min, hcp<=nt_max
       when  stop(x), !raptor
 
 # A passed hand's natural 1NT (`nt_overcalls.passed_hand.treatment =

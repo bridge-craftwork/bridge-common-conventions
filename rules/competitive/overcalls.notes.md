@@ -666,3 +666,18 @@ ruling 2026-12-22 (approval of the Brill daily 2026-12-21 fixes); Brill
 `/explain` of the 1NT on the IMP strongest hand board 3 (10-12 balanced with
 a spade stopper); the targeted test above.
 
+
+## 1NT overcall with a singleton honour (Rick, 2026-12-22)
+
+Brill daily 2026-12-22, board 8: K.AKJT.Q853.KQ62 over (P)(P) 1H took the
+"any 18+" takeout double; Rick: 1NT, 15-18 HCP, a stopper, balanced
+allowing a singleton A, K or Q. `nt_single` (overcalls.bid) adds exactly
+one singleton, an honour, no suit over five and never two fives (so
+4-4-4-1 and 5-4-3-1 with the honour) to both 1NT overcall rules and their
+readings; the global `balanced` is unchanged (only this call's notion).
+Open question: the Brill and Brill-GIB-BBO cards play the direct 1NT at
+15-17 (Brill `/explain`), so the 18-count on this board still doubles there;
+21GF cards bid 1NT (15-18).
+
+## Sources (addendum)
+Rick, 2026-12-22 (this ruling; board 8). Standard practice, not yet cited.
