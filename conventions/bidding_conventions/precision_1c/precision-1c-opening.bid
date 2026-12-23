@@ -41,6 +41,9 @@ opening 1C = strong_club
 # 5-5 fifteen counts bid worse as 1C than as a major).
 define strong_club = (hcp>=c_min, !balanced) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is smp, hcp<=two_nt_min-1) | (balanced, hcp>=two_nt_max+1, tno is smp) | (balanced, hcp>=nt_max+1, tno is smp_19_20, hcp<=18) | (balanced, hcp>=21, tno is smp_19_20) | (balanced, hcp>=c_min, hcp>=nt_max+1, tno is bba) | (hcp=c_min-1, !balanced, longest>=6, losers<=5, hcp+length_points>=17)
 
+# A running suit (Rick 2026-12-23): five cards headed by A-K-Q, or six or more with two of the three.
+define running_suit = (S>=5, quality(S)>=excellent) | (H>=5, quality(H)>=excellent) | (D>=5, quality(D)>=excellent) | (C>=5, quality(C)>=excellent) | (S>=6, quality(S)>=good) | (H>=6, quality(H)>=good) | (D>=6, quality(D)>=good) | (C>=6, quality(C)>=good)
+
 define four441 = (S=4, H=4, D=4, C=1) | (S=4, H=4, D=1, C=4) | (S=4, H=1, D=4, C=4) | (S=1, H=4, D=4, C=4)
 
 when opening
@@ -57,10 +60,13 @@ when opening
   # The catch-all one-level opening: 2+ diamonds, which may be a doubleton
   # in a balanced or 4-4-3-2 hand; no five-card major (opened as a major,
   # base.bid) and no six-card club suit (2C).
-  1D  "natural, 2+ diamonds, good 10-15, or balanced 11-13"  announce "Could be short"
-      shows hcp=10..15, D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
+  # "Good 10" (Rick 2026-12-23, boards 2696, 1221: a flat 10 opened 1D and became
+  # dummy): a 10 opens only with a five-card suit or a singleton or void, never
+  # balanced; 11 and more open as before.
+  1D  "natural, 2+ diamonds, good 10-15 (a 10 needs a five-card suit or a singleton), or balanced 11-13"  announce "Could be short"
+      shows (hcp=11..15) | (hcp=10, !balanced, longest>=5 | shortest<=1), D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
   1D  "natural, good 10-15, 0-1 diamonds, a shape no other opening takes"
-      shows hcp=10..15, D<=1, S<=4, H<=4, C<=5
+      shows (hcp=11..15) | (hcp=10, !balanced, longest>=5 | shortest<=1), D<=1, S<=4, H<=4, C<=5
       priority -1
   2C  "natural, 6+ clubs, good 10-15, may have a four- or five-card side suit"  alert
       shows hcp=10..15, C>=6

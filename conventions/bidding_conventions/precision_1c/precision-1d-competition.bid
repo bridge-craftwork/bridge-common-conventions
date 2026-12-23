@@ -157,3 +157,32 @@ after 1D (P) 1H (1S)
   2C  "both minors, five and four or better"  alert
       shows C>=4, D>=4, C+D>=9, H<=2, !balanced
       priority 3
+
+# ── Gaps found in the KK-vs-2/1 match (2026-12-23, precision-gaps.md gap 6) ─────
+# Responder's strong one-suiter over a one-level major overcall (board 1221: 14 HCP
+# and AKQJT72 passed 1D (1S), the generic 2H free bid being capped at 9): the other
+# major at the two level with six or more cards and 12+ HCP, forcing one round. Our
+# threshold; the generic free bids stay for the weaker hands.
+after 1D (1S)
+  2H  "six or more hearts, 12+ HCP, a strong one-suiter, forcing one round"
+      shows H>=6, hcp>=12
+      sets  forcing=round
+      priority 4
+after 1D (1H)
+  2S  "six or more spades, 12+ HCP, a strong one-suiter, forcing one round"
+      shows S>=6, hcp>=12
+      sets  forcing=round
+      priority 4
+
+# Opener over 1D (1S) 3C (4S) (board 6474: 13 HCP, five diamonds and four clubs
+# passed, partner's 5-4 minors; 5C was the save): partner has both minors, so a fit
+# in the better one; compete to the five level with a maximum, else pass. Our threshold.
+after 1D (1S) 3C (4S)
+  5D  "competes, diamonds, a fit and 13+ HCP"
+      shows D>=3, D>=C, hcp>=13
+      priority 2
+  5C  "competes, clubs, a fit and 13+ HCP"
+      shows C>=3, C>D, hcp>=13
+      priority 2
+  P   "No competing, a minimum"
+      priority 0

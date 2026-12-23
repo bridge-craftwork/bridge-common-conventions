@@ -144,16 +144,16 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked, gf_1c
       priority -21
   # Then a new suit of five or more: the longer, the higher of equals.
   cheapest(S) "Five or more spades"   shows S>=5, S>=H, S>=D, S>=C
-      when  partner.S.min<=4, !me.named(S), gf_desc(S)
+      when  !we.systems_on, partner.S.min<=4, !me.named(S), gf_desc(S)
       priority -23
   cheapest(H) "Five or more hearts"   shows H>=5, H>S, H>=D, H>=C
-      when  partner.H.min<=4, !me.named(H), gf_desc(H)
+      when  !we.systems_on, partner.H.min<=4, !me.named(H), gf_desc(H)
       priority -23
   cheapest(D) "Five or more diamonds" shows D>=5, D>S, D>H, D>=C
-      when  partner.D.min<=4, !me.named(D), gf_desc(D)
+      when  !we.systems_on, partner.D.min<=4, !me.named(D), gf_desc(D)
       priority -23
   cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
-      when  partner.C.min<=4, !me.named(C), gf_desc(C)
+      when  !we.systems_on, partner.C.min<=4, !me.named(C), gf_desc(C)
       priority -23
   # A fit in a minor of four cards, when no major is in sight.
   cheapest(D) "raise, four or more diamonds"  shows D>=4
@@ -165,20 +165,20 @@ when we.gf, !they.bid, we.trump is none, !game_reached, !asked, gf_1c
       sets  trump=C
       priority -24
   # A long suit again.
-  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), gf_desc(S)
+  cheapest(S) "Six or more spades"    shows S>=6   when  !we.systems_on, me.named(S), gf_desc(S)
       priority -25
-  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), gf_desc(H)
+  cheapest(H) "Six or more hearts"    shows H>=6   when  !we.systems_on, me.named(H), gf_desc(H)
       priority -25
-  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), gf_desc(D)
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  !we.systems_on, me.named(D), gf_desc(D)
       priority -25
-  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), gf_desc(C)
+  cheapest(C) "Six or more clubs"     shows C>=6   when  !we.systems_on, me.named(C), gf_desc(C)
       priority -25
   # A four-card major to show.
   cheapest(S) "Four or more spades"   shows S>=4
-      when  partner.S.min<=4, !me.named(S), gf_desc(S)
+      when  !we.systems_on, partner.S.min<=4, !me.named(S), gf_desc(S)
       priority -27
   cheapest(H) "Four or more hearts"   shows H>=4
-      when  partner.H.min<=4, !me.named(H), gf_desc(H)
+      when  !we.systems_on, partner.H.min<=4, !me.named(H), gf_desc(H)
       priority -27
   # Nothing else: 3NT, never higher.
   3N  "no fit, no suit to show, to play"
@@ -228,11 +228,11 @@ when we.gf, they.bid, !they.game_reached, we.trump is none, !game_reached, !aske
   cheapest(C) "Five or more clubs"    shows C>=5, C>S, C>H, C>D
       when  partner.C.min<=4, !me.named(C), they.strain is not C, gf_desc(C)
       priority -24
-  cheapest(S) "Six or more spades"    shows S>=6   when  me.named(S), they.strain is not S, gf_desc(S)
+  cheapest(S) "Six or more spades"    shows S>=6   when  !we.systems_on, me.named(S), they.strain is not S, gf_desc(S)
       priority -26
-  cheapest(H) "Six or more hearts"    shows H>=6   when  me.named(H), they.strain is not H, gf_desc(H)
+  cheapest(H) "Six or more hearts"    shows H>=6   when  !we.systems_on, me.named(H), they.strain is not H, gf_desc(H)
       priority -26
-  cheapest(D) "Six or more diamonds"  shows D>=6   when  me.named(D), they.strain is not D, gf_desc(D)
+  cheapest(D) "Six or more diamonds"  shows D>=6   when  !we.systems_on, me.named(D), they.strain is not D, gf_desc(D)
       priority -26
-  cheapest(C) "Six or more clubs"     shows C>=6   when  me.named(C), they.strain is not C, gf_desc(C)
+  cheapest(C) "Six or more clubs"     shows C>=6   when  !we.systems_on, me.named(C), they.strain is not C, gf_desc(C)
       priority -26

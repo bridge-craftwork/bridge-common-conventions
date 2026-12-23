@@ -282,7 +282,9 @@ after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) | 1C:strong_club (P) 1D (X)
 after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2D (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P) 2D (P) 2M (P)
   P   "Settles in the major"  priority -3
 after 1C:strong_club (P) 1D (P) 2m (P) 2N (P) | 1C:strong_club (P) 1D (X) 2m (P) 2N (P)
-  3N  "maximum, 19+ HCP"                   shows hcp>=19
+  # Rick 2026-12-23 (board 4317: 18 HCP and AKQJ9 passed 2NT, 3NT cold): 18+, or 17 with a
+  # running suit (opener's 2m is 16-20, responder's 2NT 6-7).
+  3N  "accepts, 18+ HCP, or 17 with a running suit"   shows hcp>=18 | (hcp=17, running_suit)
   P   "Declines the invitation"            priority -1
 
 # ── More quiet endings (the compare "no rule" list) ─────────────────────

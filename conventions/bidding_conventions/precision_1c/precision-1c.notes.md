@@ -673,6 +673,48 @@ these continuations.
   positions no convention rule answers (a report; `--check` fails on
   positions with no rule at all).
 
+## Gaps of the KK-vs-2/1 match, second round (Rick 2026-12-23)
+
+The leftover easy gaps of precision-gaps.md (gaps 4, 6 and 7, and the notrump
+rebid paths of `ask_paths.py`), one pack change before the Brill Cup card
+freeze:
+
+- **1D (competition and opening, gap 6).** Opener over 1D (1S) 3C (4S): 5D or
+  5C, the better minor, with a fit and 13+ HCP, else pass (board 6474; our
+  threshold). Responder's strong one-suiter over a one-level major overcall:
+  the other major at the two level with six or more cards and 12+ HCP,
+  forcing one round (board 1221; the generic free bid is capped at 9 and left
+  such a hand no call). "Good 10-15" is made true: a 10 opens 1D only
+  unbalanced with a five-card suit or a singleton or void; a flat 10 passes,
+  11 and more open as before (boards 2696, 1221). The SMP stock card's own
+  minimum open (11, Rick 2026-12-13) is a separate field and was not changed.
+- **Thresholds (gap 7; Rick 2026-12-23).** After 1C-1D-2m-2NT opener accepts
+  with 18+, or 17 with a running suit (board 4317). The 2C opening's transfer
+  invitation (3C/3D/3H) is accepted with a doubleton or singleton in the suit,
+  a maximum and a running club suit: 4x (board 5458); "maximum" is 12+ HCP
+  here because the board's 12-count with AK and a sixth club is the case, "a
+  running suit" is five cards headed by A-K-Q or six with two of them
+  (`running_suit`, precision-1c-opening.bid). The cards Standard-Modern-Precision
+  and -KK play the limit raise 1M-3M (the 21GF-DEFAULT field `jump_raise.inv`)
+  in place of BBA's preset Bergen and weak jump raise (board 6959: 11 HCP and
+  three trumps had no limit raise; the card README row). `smp-major-responses.test`
+  expected a constructive 2S there and says 3S now.
+- **The notrump rebid paths (ask_paths.py, Standard-Modern-Precision).** After
+  1C-xx-1NT/2NT the notrump system is on (`we.systems_on`): its transfers and
+  minor transfers answer. precision-1c-gf's suit-showing fallbacks (a new
+  suit of five, a long suit again, a four-card major) stand aside there; they
+  made calls the system read as transfers (3H over 2NT completes to spades),
+  the 14 forced positions of the report. The game force stays natural beyond
+  the system's own continuations. Ours, not the book's.
+- **Placement over a fitted suit slam (gap 4; kk-relay-asker.bid).** The
+  priority-4 group (the contracts that are not six of a suit) now gives way to
+  a six of a suit with a known fit of eight that is best once only the *other*
+  sixes are out (`kk_six_wins`), and has its own 6x rules; before it excluded
+  every six-suit, fitted ones too. On the match's boards the engine on main
+  (PR 257/258) already bids 6D on 5943; 2417, 9354 and 8174 have no eight-card
+  fit anywhere, so 6NT there is the counter's optimism over the seven-card
+  suit slam the rules forbid, which is gap 5 (relay judgment), left alone.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
@@ -718,3 +760,5 @@ Responses to 1M (2026-12-16): Neill, Standard Modern Precision 2nd ed., Part 1 "
 Opener's ladder in contested auctions after 1C-1H (2026-12-16): Rick 2026-12-16 (fast lane), Rick 2026-10-16 (NT needs a stopper in their suit); Neill, SMP 2nd ed., pp. 15 and 36 (the uncontested ladder) and pp. 46-47 (positive responses over interference develop as uncontested), paraphrased: the book has nothing on opener's notrump rebid in these exact auctions, so the extension is ours.
 
 Gaps from the KK-vs-2/1 match (2026-12-22): Rick 2026-12-22 (approval of the three fixes; captaincy: whoever starts a relay or asking sequence is captain from that call on, the captain who knows partner's pattern places, the limited hand never shows suits past 3NT); Neill, Standard Modern Precision 2nd ed., pp. 19-21 (opener's 3m after 1C-1D-1M), pp. 15-17 (the 2M and 3m jumps), pp. 55-67 (the 1D opening and its jump responses), pp. 74-80 (the 2C opening and its 2D ask): the continuations written here are not in the book and are ours. Measurement: rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-22-p3/report.md`.
+
+Gaps of the KK-vs-2/1 match, second round (2026-12-23): Rick 2026-12-23 (approval of gaps 4, 6, 7 and the notrump rebid paths; the thresholds 18+/17 with a running suit, the 2C transfer accepted with a maximum, a short suit and a running suit, the limit raise for the KK card; "good 10" meaning no flat 10); the 5-4 and 5-5 minor jumps and the 1D opening's limits follow Neill, Standard Modern Precision 2nd ed., pp. 55-67 and 141-146 (chapter and page only), the continuations written here are ours. Measurement: rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-23-p4/report.md`.
