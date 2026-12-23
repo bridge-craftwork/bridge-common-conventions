@@ -77,12 +77,12 @@ define auction suc_nt_rot = (1N) P (P)   when bal is rotated
 define auction suc_vs_1c  = (1C:strong_club)
 define auction suc_1c1d_dir = (1C:strong_club) P (1D)   when rho.last_artificial, bal is direct
 define auction suc_1c1d_rot = (1C:strong_club) P (1D)   when rho.last_artificial, bal is rotated
-# Their 2C is strong by its announced strength: a natural Precision or Benjamin
-# 2C (10-15 or eight tricks) fails the floor. The proper test is an opening
-# override on those cards (a separate pack PR); until then the floor stands.
-define auction suc_vs_2c  = (2C)   when rho.hcp.min >= their_strong_2c_min
-define auction suc_2c2d_dir = (2C) P (2D)   when lho.hcp.min >= their_strong_2c_min, rho.last_artificial, bal is direct
-define auction suc_2c2d_rot = (2C) P (2D)   when lho.hcp.min >= their_strong_2c_min, rho.last_artificial, bal is rotated
+# Their 2C is strong when it is read as artificial (a natural Precision or
+# Benjamin 2C, 10-15 or eight tricks, is not); not by an HCP floor, which a
+# heard text can lower (Brill's 16+ HCP strong 2C, Rick 2026-12-23).
+define auction suc_vs_2c  = (2C)   when rho.last_artificial
+define auction suc_2c2d_dir = (2C) P (2D)   when lho.last_artificial, rho.last_artificial, bal is direct
+define auction suc_2c2d_rot = (2C) P (2D)   when lho.last_artificial, rho.last_artificial, bal is rotated
 define auction suc_2n_dir = (2N)
   (2N) P (P)   when bal is direct
 define auction suc_2n_rot = (2N) P (P)   when bal is rotated

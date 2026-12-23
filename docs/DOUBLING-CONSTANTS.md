@@ -45,7 +45,6 @@ feature study, P(set) by feature with halves: Rick 2026-12-05);
 | `mj_business_min` | 15 | modified-jacoby-2nt.bid | modified-jacoby-2nt.bid:115 | stays a constant (the agreement) |
 | `nt_double_min` | 15 | penalty-doubles.bid | cappelletti.bid:46, penalty-doubles.bid:457, penalty-doubles.bid:488 | stays a constant (the agreement: a penalty double of their 1NT is 15+) |
 | `their_preempt_max` | 12 | vs-preempts.bid | vs-preempts.bid:102, vs-preempts.bid:166, vs-preempts.bid:215, vs-preempts.bid:266, vs-preempts.bid:298, vs-preempts.bid:307, vs-preempts.bid:315, vs-preempts.bid:342, vs-preempts.bid:353, vs-preempts.bid:379, two-suited-overcalls.bid:1142, two-suited-overcalls.bid:1158, two-suited-overcalls.bid:1174, two-suited-overcalls.bid:1244, two-suited-overcalls.bid:1260, two-suited-overcalls.bid:1276, two-suited-overcalls.bid:1297, two-suited-overcalls.bid:1334 | stays a constant (what a preempt shows; the reading of their call) |
-| `their_strong_2c_min` | 17 | vs-preempts.bid | vs-preempts.bid:79 | stays a constant (what their strong 2C shows) |
 | `w2_game_known` | 21 | weak-two-responses.bid | weak-two-responses.bid:501, weak-two-responses.bid:504 | stays a constant for now (a game cut: the strength band once the weak two's floor is settled) |
 
 75 (constant, line) pairs: the 79 survey sites, less four repeats of one constant on one line (`vs_overcall_of_preempt` tests `values_double_min` twice and `opening_values` three times; the rebids context tests `not_strong_max` twice).

@@ -286,6 +286,10 @@ X "6+ HCP; rebiddable !C; !CKQ"; Brill "Overcalling 2C Opener". 2NT and
 
 Measured on 100,000 random deals (Random_Pavlicek_21GF, the acting side's contract errors against pack 17aacbf; the whole branch -65 IMPs, halves -102 / +37, no verdict; distance from par +237): over their 2♣: -21 IMPs over 290 boards. The first run lost 168 over 20 boards on 3♣: advancer read it as Michaels over a weak two (two-suited-overcalls.bid, now `x is not C` unless 2♣ is natural) and bid 4♥.
 
+### The defence is gated on the reading, not an HCP floor (Rick, 2026-12-23)
+
+The defence (and suction's `suc_vs_2c`, `suc_2c2d_*`) used to need `rho.hcp.min >= their_strong_2c_min` (17). Brill's announced strong 2♣ text has a 16+ HCP branch ("losers <= 1 and 16+ HCP"), which the heard-text reading (rbb PR 258) turns into `hcp>=16`: the gate failed, no defence applied, South passed. Brill daily 2026-12-18, daily IMP, board 7 (South J4.T42.K987653.9, all vul): main read it by our own 17 and bid 3♦; with the text, Pass. Now the gate is `rho.last_artificial`: the 2♣ is read by a rule marked artificial (the strong 2♣), so a natural 2♣ (Precision 10-15, Benjamin eight tricks) still fails it and an announced floor does not matter. `their_strong_2c_min` is gone. `.test` cannot carry announced meanings; the heard-text check was `rbb call J4.T42.K987653.9 -a "Pass Pass Pass 2C" -d S --vul All --scoring IMP -c Brill-GIB-BBO --meanings '["","","","Strong -- losers <= 1 and 16+ HCP or 22+ HCP"]'`: Pass before, 3♦ after.
+
 
 ## The doubler of a weak two over their raise to three (Rick, 2026-12-08)
 
@@ -385,3 +389,4 @@ Rick, 2026-12-14: over their weak 2S, 4S shows both minors, five-five, 20+ total
 - The doubler over their raise to three (2026-12-08): Rick's ruling that day; sources and measurement in takeout-double.notes.md (same date).
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.
+- **Rick, 2026-12-23:** gate the strong-2♣ defence on the 2♣ being a strong artificial opening, not on its HCP floor (board 7 above).
