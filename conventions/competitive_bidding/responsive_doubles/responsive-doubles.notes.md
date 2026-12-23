@@ -74,3 +74,20 @@ system.
   still to be settled.
 - **Where we differ from BBA:** on Double_by_Advancer BBA passes 10-11
   counts with 4-4 in the unbid suits that our rule doubles.
+
+## After their jump in a new suit (Rick, 2026-12-22)
+
+1H (X) 2S (X): the jump over our takeout double is a weak jump shift
+(after-interference.bid), so partner's double is responsive: the two unbid
+suits, four each, 8-11 total points (8 = the existing three-level
+`responsive_both_majors_8` key; 12 is where the cue bid begins, the takeout
+module's `cue_bid_asks` key; Brill's own meaning is "4+ D, 4+ C, 8-11 HCP").
+It plays on every card that plays the module: 21GF-DEFAULT, 21GF-GIB,
+Brill-GIB-BBO and Standard-Modern-Precision-KK all do. The doubler picks
+the better unbid suit at the cheapest level (the existing answer to the
+question), jumps with 19+ (the forced advance's jump-raise key), bids
+2NT (12-14) or 3NT (15+) with both their suits stopped, and passes for
+penalty with four or more of their suit and two top honours, 13+ HCP.
+On the board the doubler holds 18 HCP, so 3D, not a jump (Rick: try 3D).
+Sources: Rick, 2026-12-22; Brill `/explain` on the board's auction;
+standard practice, not yet cited.

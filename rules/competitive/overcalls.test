@@ -145,3 +145,11 @@ card    21GF-DEFAULT
 dealer  N
 N 5.Q9.AJ754.KJ842      | P P P 1S               | 1NT    | the default card: a passed hand's 1NT is the Unusual 1NT
 N K82.Q96.AJ75.J84      | P P P 1S               | !1NT   | and no natural 10-12 (partner would read two minors)
+
+# A singleton ace, king or queen is allowed in the 1NT overcall (Rick,
+# 2026-12-22; Brill daily board 8): the global balanced is unchanged.
+card    21GF-DEFAULT
+dealer  W
+S K.AKJT.Q853.KQ62        | P P 1H       | 1N     | 18 HCP, 4-4-4-1 with a singleton king, stopper in hearts: 1NT, not a double
+S A.QJ72.KJ85.KQ62        | P P 1H       | 1N     | singleton ace, 4-4-4-1, 15 HCP
+S 3.AKJT.Q853.KQ62        | P P 1H       | P      | a small singleton is not balanced: no 1NT (and four hearts: no takeout double)

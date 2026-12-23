@@ -803,6 +803,35 @@ after 1x (X) when xjs is weak, !passed_hand
       when  x is not C
       priority 2
       sets  limit=preempt
+
+# Read-only (Rick 2026-12-23): how we read the opponents' jump over our takeout double on a card
+# that does not say weak, and a passed hand's. Never chosen: our own responder keeps the
+# redouble, pass and free suit bids.
+after 1x (X) when (xjs is weak, passed_hand, !fsj) | (xjs is fit, !fsj, !tfr)
+  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
+      shows S>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
+      when  x is not S
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2
+      sets  limit=preempt
+  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
+      shows H>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
+      when  x is not H
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2
+      sets  limit=preempt
+  jump(D) "Weak jump shift: six or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
+      shows D>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
+      when  x is not D
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2
+      sets  limit=preempt
+  jump(C) "Weak jump shift: six or more clubs, {t_weak_jump_shift_5_hcp_min}-9 HCP"
+      shows C>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
+      when  x is not C
+      when  bare(C), !bare(C)            # never chosen: described only
+      priority 2
+      sets  limit=preempt
 after 1x (X) 2y (P) | 1x (X) 3y (P) when partner.jumped, xjs is weak, y is not x
   P   "No further bid"             priority -5
 
