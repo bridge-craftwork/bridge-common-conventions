@@ -178,6 +178,14 @@ sign-off after an ambiguous keycard answer, so the asker settles it himself
 differences go here. `bbsa/Brill-GIB-BBO.bbsa` is a copy of `bbsa/Brill.bbsa`:
 the setting has no `.bbsa` key.
 
+Rick (2026-12-22, from the Brill dailies of 2026-12-21), both Brill cards:
+`other_conventions.ingberman_2nt.play` (2NT after a reverse is a weak relay,
+also after a takeout double of opener's one-level opening) and
+`nt_overcalls.passed_hand.treatment = natural` (a passed hand's 1NT is
+10-12 balanced with a stopper, read, never bid by us); the tuning profile
+`brill` reads 3m after 1M-1NT-2x as invitational and the Ingberman weak
+limit as 7 (tuning/brill.toml). None has a `.bbsa` key.
+
 ## BEN-GIB-BBO
 
 The card BEN (lorserker/ben, the neural-network robot) consults for its

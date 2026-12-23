@@ -9,7 +9,8 @@ Weak two-bids, three- and four-level preempts, and the seat rules in
   of the top three or three of the top five honours.
 - **Third seat is looser**: a five-card suit will do (we ask for a good one:
   BBA passes those hands, so an unqualified five-card weak two costs about
-  200 calls).
+  200 calls; re-measured 2026-12-22, below, still asked for). A six-card
+  suit needs no quality.
 - **Fourth seat has no weak two**: two of a suit there shows a six-card
   suit and the values of a minimum opening.
   Rick, 2026-11-09: the hand that would open one and rebid two of the
@@ -569,6 +570,45 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 29 cuts that do not sit at a band value against partner's shown or nominal floor: a different valuation, for the behaviour work.
 
+## Third seat: the quality requirement on five-card suits, re-measured (Rick's ruling 2026-12-22; Brill daily 2026-12-21)
+
+The block was headed "no quality requirement" but its 2D/2H/2S rules read
+`D>=6 | quality(D)>=good`: a five-card suit needs a good one. The Brill
+daily 2026-12-21 (MP strongest hand, board 4: 864.KJ754.K6.T98, third
+seat, none vulnerable) passed; eight field tables opened 2H and gained.
+Rick asked to measure dropping it; the heading was wrong, the rule is
+what the notes above say. Switch (off): `tuning preempts.third_seat.
+quality_required` = `always` (today), `nonvul` (no quality needed when not
+vulnerable) or `never`.
+
+Targeted paired test, rbb 0.32.0, rules = this branch with the switch at
+`always` against `never`, NS 21GF-DEFAULT, EW 21GF-GIB (EW `vul_one_honour`),
+Pavlicek deals chosen with `rbb select --rotate` so South, third seat after
+two passes, holds 4-9 HCP and a 5-6 card D/H/S suit (3,000 boards
+non-vulnerable, 2,000 vulnerable; board halves alternate with the
+vulnerability, so they are independent of it). Boards changed: 978
+non-vulnerable (a poor five-card suit opens a weak two), 686 vulnerable.
+`errors_diff.py` / `rbb rescore`, the opener's own contract errors,
+p default:
+
+| | dd p default (halves) | expert target (halves) | plain DD IMPs | p = 1 |
+|---|---|---|---|---|
+| non-vulnerable | -31.3 (-2.6 / -28.7) | +82.8 (+56.0 / +26.8) | +1151 | -425 |
+| vulnerable | -263.6 (-144.5 / -119.1) | -145.4 (-74.2 / -71.2) | +316 | -701 |
+
+Both halves agree on the dd verdict, and it is a loss: vulnerable clearly
+(-0.38 IMP a changed board), non-vulnerable slightly (-0.03). Only the
+expert target and the plain DD IMPs (which count a failing weak two as a
+cheap sacrifice and predate the errors yardstick) show a gain, and only
+non-vulnerable. The adoption rule needs the dd verdict positive, so **not
+adopted**; the heading and the file header are corrected. Brill itself
+does not open them: the local Brill container (image sha256:1feae960,
+`GET /bid`, ctx `P-P`, default system) passed 400 of 400 of the changed
+non-vulnerable hands (128 2H, 93 2D, 179 2S in our `never` run), so the
+field's 2H on the daily board is the other entrants', not Brill's.
+Reproduce with `rbb select` and `compare --set
+tuning.preempts.third_seat.quality_required=never`.
+
 ## Sources
 
 - Brill /explain, 2026-10-15 (Thorvald Aagaard's public Brill service, answers cached in `.rbb-cache/brill-service/explain/`): the rule text quoted in the `brill` section and in the `.bid` comments. Applies to the Brill card only (`general.system = brill`, cards/README.md "Brill").
@@ -608,3 +648,6 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - BEN match, 10,000 Pavlicek boards (rusty-bidding-bot `probes/tools/match.py`, run `s6-dblfixb31756a-meanings-vs-ben-pavlicek-5000000-10k`, 2026-12): the passes BEN opened, used to find the blocking condition only; the threshold is set by the 100,000 random deals at double dummy (section of 2026-12-03), not by BEN's calls.
 - Rick, 2026-12-06 (through the measurement session): fix the rules that bid 3NT with a known 8-card major fit; source rusty-bidding-bot 40a8e5c, docs/reviews/2026-12-06-sim-offline-check.md; measured on 100,000 random deals and the BEN match ("3NT with a known eight-card major fit" above, responder-rebids.notes.md).
+- Rick's ruling 2026-12-22 (approval of the Brill daily 2026-12-21 fixes): measure the
+  third-seat five-card weak two. Targeted test above, rbb 0.32.0; local Brill `/bid`,
+  400 hands asked, no field data kept; the daily board is MP strongest board 4.

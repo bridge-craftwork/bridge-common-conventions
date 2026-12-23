@@ -55,6 +55,7 @@
 "hand_quality.fitted.stay_game_s_imps" = { value = { any = [1000, 400, 300, 200, 100, 50] }, kind = "judgment", desc = "Engine: a fitted count, hand_quality(stay_game_s_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, spade fit: game rather than invite, IMPs. Default: HCP + 1/2 a ten from 10" }
 
 [preempts]
+"third_seat.quality_required" = { value = "always", options = ["always", "nonvul", "never"], kind = "switch", desc = "Third seat: a five-card weak two needs a good suit (always); only when vulnerable (nonvul: none at favourable colours); never" }
 "weak_two.treatment" = { value = "modern", options = ["modern", "textbook", "no_side_four", "side_major_four"], kind = "switch", desc = "Weak two, 1st/2nd seat: modern (to 10, a side major only without the jack, the ace clause; read 1-4 in each side suit), textbook (4-9 a minor, no side four-card major, a good suit vulnerable), no_side_four (no side four-card suit but clubs; read 1-3), side_major_four (5+, a four-card side major allowed, never five)" }
 "weak_two.textbook_responses" = { value = false, kind = "switch", desc = "Responses to a weak two: textbook (2NT asks from 15, raise with four, no new-suit structure) instead of the probed modern ones" }
 "weak_two.feature_answers" = { value = "ace_king", options = ["ace_king", "any_honour"], kind = "switch", desc = "Feature answers to 2NT: ace_king (an ace or king, else a queen; 3NT AKQ), any_honour (8-10 with A, Kx or Qxx; 3NT a maximum without one; responder then places the game)" }
@@ -131,6 +132,7 @@
 "two_over_one.new_suit_extras_min" = { value = 16, min = 12, max = 18, kind = "agreement", desc = "1M-2x: a new suit at the three level (1S-2D-3C, 1S-2H-3m) in the styles where it shows extras (Lawrence, Schuler): suit points from" }
 "responder.raise_minor_on_7" = { value = false, kind = "switch", desc = "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps" }
 "responder.nt_game_after_own_bid" = { value = false, kind = "switch", desc = "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own" }
+"responder.after_1nt.three_minor_invitational" = { value = false, kind = "switch", desc = "1M-1NT-2x-3m: invitational with six or more (false: to play, as BBA and GIB read it; Brill true)" }
 "after_1m_1nt_2nt.club_stop" = { value = false, kind = "switch", desc = "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)" }
 "impossible_2s.five_card_minor" = { value = false, kind = "switch", desc = "1H-1NT-2m-2S (Impossible 2S): five or more of the minor" }
 "nmf.off_after_minor_rebid" = { value = false, kind = "switch", desc = "New Minor Forcing after opener's minor rebid (1m-1M-2m) is off: the new suit is natural" }
@@ -205,6 +207,7 @@
 "ingberman.later.band_9.total_points_min" = { value = 9, kind = "agreement", desc = "2N: Ingberman: weak, relay to 3♣" }
 "ingberman.later.fit.hcp_min" = { value = 19, kind = "agreement", desc = "3N: 19+, no fit" }
 "ingberman.later.round.total_points_min" = { value = 6, kind = "agreement", desc = "2y: Five or more {y}, forcing one round" }
+"ingberman.opener_fit_bypass" = { value = false, kind = "switch", desc = "Ingberman 2NT: opener with three or more cards in responder's suit bids three of it (a sign-off) instead of the forced 3C" }
 "new_minor_forcing.later.maximum_invites.hcp_min" = { value = 14, kind = "agreement", desc = "3H: Four hearts, a maximum: invites" }
 "new_minor_forcing.later.natural.total_points_min" = { value = 6, kind = "agreement", desc = "2H: Natural: 4+ hearts, 5+ spades, not forcing" }
 "new_minor_forcing.later.new_minor_asks.total_points_min" = { value = 13, kind = "agreement", desc = "3C: New Minor Forcing: game forcing, asks for three-card support" }
@@ -336,6 +339,9 @@
 "after_double.truscott_minor" = { value = false, kind = "switch", desc = "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor" }
 "after_double.splinters" = { value = false, kind = "switch", desc = "1M (X): double jumps in a new suit are splinters (four trumps, 10-15); 1H (X) 3S is no preempt" }
 "nt_overcall.semibalanced" = { value = false, kind = "switch", desc = "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one" }
+"nt_overcall.passed_hand.hcp_min" = { value = 10, kind = "agreement", desc = "Passed hand natural 1NT overcall (nt_overcalls.passed_hand.treatment): HCP from" }
+"nt_overcall.passed_hand.hcp_max" = { value = 12, kind = "agreement", desc = "Passed hand natural 1NT overcall (nt_overcalls.passed_hand.treatment): HCP to" }
+"nt_overcall.passed_hand.own_call" = { value = false, kind = "switch", desc = "Passed hand natural 1NT overcall: we bid it ourselves (false: we read partner's, and never bid it; the 10-12 1NT lost 307 IMPs on 324 boards, 2026-12-22)" }
 "cappelletti.hcp_10" = { value = false, kind = "switch", desc = "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18" }
 "jordan.three_trumps" = { value = false, kind = "switch", desc = "Jordan 2NT over their takeout double of 1M: three trumps will do" }
 "after_interference.rebid.band.hcp_max" = { value = 18, kind = "agreement", desc = "jump(x): Six cards in {x}, 16-18" }
@@ -730,8 +736,13 @@
 "place.ask_margin" = { value = 0, min = -1000, max = 1000, kind = "judgment", desc = "Engine: we.worth_ask with an ask's word: the ask must beat the best contract now by more than this (hundredths of an IMP)" }
 "place.ask_depth" = { value = 3, min = 1, max = 4, kind = "judgment", desc = "Engine: we.worth_ask with a relay's word: how many questions it looks ahead, the one asked about included; 1 settles every answer by the best contract after it" }
 "place.ask_depth_level" = { value = 6, min = 1, max = 7, kind = "judgment", desc = "Engine: we.worth_ask with a relay's word looks further than one question only when the best contract now is at this level or higher (6: a slam already); 1 always" }
-"odds" = { value = "table", options = ["table", "counter"], kind = "switch", desc = "Engine: where the slam odds (we.slam, we.grand, worth_*) come from: table (today's double-dummy table), counter (the trick counter, rbb_engine::tricks: partner sampled from his ranges, double dummy; docs/TRICK-COUNTER.md in rusty-bidding-bot). Native only: WASM falls back on table" }
+"odds" = { value = "counter", options = ["table", "counter"], kind = "switch", desc = "Engine: where the slam odds (we.slam, we.grand, worth_*) come from: table (the double-dummy table), counter (the default since 2026-12-21: the trick counter, rbb_engine::tricks: partner sampled from his ranges, double dummy; docs/TRICK-COUNTER.md in rusty-bidding-bot). Works in WASM as well as native (about 125-145 ms a call in WASM with counter)" }
 "worth" = { value = "break_even", options = ["break_even", "menu"], kind = "switch", desc = "Engine: how we.worth_yes / worth_ask / worth_try decide: break_even (the chance of the level reaches L / (L + (1 - c) G) over the level below), menu (the menu's expected value over the trick distribution: game, five, six and seven against the other table's contract; ask when the answers' best levels beat the best now; docs/TRICK-COUNTER.md section 14 in rusty-bidding-bot). Reads the odds of slam.odds" }
+"make" = { value = "played", options = ["dd", "played"], kind = "switch", desc = "Engine: whether the slam and grand chances (we.slam, we.grand, we.worth_*, the ask's expected value) are double-dummy chances (dd) or chances of making as played (played: the double-dummy margin turned into a make rate by make_rate.*; real declarers fall short of double dummy near the line)" }
+"make_rate.m2" = { value = 5, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes two or more tricks too few. Experts as played (an internal deal database, bridge-solver, 2026-12-21); the brill profile has CardBot's" }
+"make_rate.m1" = { value = 21, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes one trick too few (experts 21; CardBot 18)" }
+"make_rate.m0" = { value = 84, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes exactly the tricks needed (experts 84; CardBot 81)" }
+"make_rate.p1" = { value = 97, min = 0, max = 100, kind = "judgment", desc = "Engine, make = played: percent chance a slam or grand makes when double dummy takes one trick more than needed (experts and CardBot 97); two or more more always makes" }
 "exclusion.answers" = { value = "steps_1430", options = ["steps_1430", "counted"], kind = "switch", desc = "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)" }
 "gerber.king.controls_keycards_n_keycards_n_min" = { value = 1, kind = "agreement", desc = "5H: 1 king" }
 "gerber.kings.controls_keycards_n_keycards_n_min" = { value = 0, kind = "agreement", desc = "5D: 0 or 4 kings" }

@@ -227,7 +227,10 @@
       "play": true
     },
     "two_way_nmf": false,
-    "two_way_nmf_by_passed_hand": false
+    "two_way_nmf_by_passed_hand": false,
+    "ingberman_2nt": {
+      "play": true
+    }
   },
   "overcalls": {
     "responses": {
@@ -355,6 +358,9 @@
     "balance": {
       "range_min": 11,
       "range_max": 15
+    },
+    "passed_hand": {
+      "treatment": "natural"
     }
   },
   "vs_to_double": {

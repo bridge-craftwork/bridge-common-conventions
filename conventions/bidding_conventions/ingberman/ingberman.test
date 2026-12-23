@@ -15,3 +15,20 @@ S A4.AK75.KQJ93.42      | 1D P 1S P 2H P 2S P      | 2NT    | no spade fit
 S A4.AK75.KQJ93.42      | 1D P 1S P 2H P 2N P 3C P 3H P | P | partner's weak raise: 17, pass
 card    Basic-Bridge
 N Q975.J5.8632.Q54      | 1D P 1S P 2H P            | 2NT    | off: the natural 2NT (forced, minimum)
+
+# ── Brill plays it, and over a takeout double of opener's 1x (Rick,
+# 2026-12-22; Brill dailies 2026-12-21, IMP-strongest board 2)
+card    Brill-GIB-BBO
+dealer  N
+# seat hand             | auction                              | expect | why
+N Q975.J5.8632.Q54      | P P 1D X 1S P 2H P                   | 2NT    | the weak relay over 1D (X) 1S (P) 2H, 5 HCP (the board's North, 3-card heart support)
+S 964.AKQ6.AKJT7.3      | P P 1D X 1S P 2H P 2N P              | 3S     | the board's South: three-card support signs off in responder's suit; not 4S (a reverse forces one round, not game)
+S 964.AKQ6.AKJT7.3      | P P 1D X 1S P 2H P 2N P              | !4S    | the relay is at most 8 points: no game in the spade fit
+S A4.AK75.KQJ93.42      | P P 1D X 1S P 2H P 2N P              | 3C     | two spades: the forced 3C as asked
+N Q975.J5.8632.Q54      | P P 1D X 1S P 2H P 2N P 3C P         | 3D     | signs off in opener's diamonds
+dealer  S
+N Q975.J5.8632.Q54      | 1D P 1S P 2H P                       | 2NT    | uncontested, Brill: the same relay
+dealer  N
+N Q975.J5.8632.Q54      | P P 1D 2C 1S P 2H P                  | !2NT   | not played over their overcall
+card    21GF-DEFAULT
+S 964.AKQ6.AKJT7.3      | P P 1D X 1S P 2H P 2N P              | 4S     | the default card does not play it: the natural forced minimum (unchanged)

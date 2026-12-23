@@ -33,6 +33,10 @@ module overcalls "Suit and notrump overcalls"
   param  nt_min  = nt_overcalls.direct.range_min default 15
   param  nt_max  = nt_overcalls.direct.range_max default 18
   param  semi_nt = tuning.competitive.nt_overcall.semibalanced   # false; brill true: balanced or semi-balanced
+  param  pht     = nt_overcalls.passed_hand.treatment default unusual
+  param  pn_min  = tuning.competitive.nt_overcall.passed_hand.hcp_min   # 10
+  param  pn_max  = tuning.competitive.nt_overcall.passed_hand.hcp_max   # 12
+  param  pn_own  = tuning.competitive.nt_overcall.passed_hand.own_call  # false: read partner's, never bid it
   param  nt_def  = defence_to_1nt.strong
   param  nt_defw = defence_to_1nt.weak
   param  suc_wnd = competitive_bidding/suction:weak_nt_double default suction
@@ -137,6 +141,28 @@ after (1x) when semi_nt
   1N  "{nt_min}-{nt_max} balanced or semi-balanced with a stopper in {x}"
       shows balanced | semibalanced, C=2..5, D=2..5, H=2..5, S=2..5, hcp>=nt_min, hcp<=nt_max
       when  stop(x), !raptor
+
+# A passed hand's natural 1NT (`nt_overcalls.passed_hand.treatment =
+# natural`; Brill: 10-12 balanced with a stopper in their suit; Brill
+# daily 2026-12-21, IMP-strongest board 3, P P P 1S 1NT; Rick's ruling
+# 2026-12-22). The default is the Unusual 1NT (two-suited-overcalls.bid).
+# Partner answers it as any natural notrump (systems on, one-nt.bid), at
+# the range this shows. We do not bid it ourselves by default (`pn_own`
+# false: read, never chosen): on the targeted test our 10-12 1NT lost
+# 307 IMPs on 324 boards, 11-12 lost 107 on 189 and 12 alone gained 10 on
+# 62 (halves differ); notes.
+after (1x) when pht is natural, passed_hand
+  1N  "passed hand, {pn_min}-{pn_max} balanced with a stopper in {x}"
+      shows balanced, hcp>=pn_min, hcp<=pn_max, S<=4, H<=4
+      when  stop(x), !raptor, !semi_nt
+      when  pn_own | (bare(C), !bare(C))           # never chosen unless the card bids it: described only
+      priority 1
+after (1x) when pht is natural, passed_hand, semi_nt
+  1N  "passed hand, {pn_min}-{pn_max} balanced or semi-balanced with a stopper in {x}"
+      shows balanced | semibalanced, C=2..5, D=2..5, H=2..5, S=2..5, hcp>=pn_min, hcp<=pn_max
+      when  stop(x), !raptor
+      when  pn_own | (bare(C), !bare(C))           # never chosen unless the card bids it: described only
+      priority 1
 
 # Advancer when their partner raises over our 1NT overcall: nothing was
 # written (~160 corpus boards). BBA, 2026-09-25: a five-card suit at the

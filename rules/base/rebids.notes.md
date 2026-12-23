@@ -2421,3 +2421,17 @@ with 19 support points. Brill board 6 (A5.AK52.KT532.A6, 1D P 1H P) still
 bids 4H. Gazzilli's 17-HCP hand stays 4S. Consequence for RKC (not edited
 here): rkcb-1430.test:115 expected 4NT on "partner's 19" (34); on 18 it is
 33 and the ask no longer fires.
+
+## 1M-1NT-2z-3m: opener accepts the long-minor invitation with game in his second major (2026-12-22)
+
+`when asked invite(m)` answered only 3NT (balanced) and 5m. With the Brill
+daily 2026-12-21 hand (AJT52.AKJ5.K.Q92, 1S-1NT-2H-3D) opener passed. New
+rule: `4z`, four or more of his second major (`z` is H or S) with 18+ HCP
+and responder's shown length at least two in it: game in the 4-2 fit,
+double-dummy par on that board. The invitation itself is read only where
+`three_minor_invitational` is on (responder-rebids.notes.md, same date).
+Measured with that reading (Brill cards, 258 changed boards, -44.2 IMPs
+for the pair of changes; the first differing calls were responder's).
+Cases: `responder-rebids.test`. Sources: Rick's ruling 2026-12-22 (approval
+of the Brill daily 2026-12-21 fixes).
+

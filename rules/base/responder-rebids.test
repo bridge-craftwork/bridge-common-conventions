@@ -648,3 +648,19 @@ card    Brill
 dealer  N
 W QJ5.KT9762.T32.3          | P 1C 1S X P 2H X | P  | six hearts opposite three or more: nine trumps, not ten
 W QJ.KT97632.T32.3          | P 1C 1S X P 2H X | 4H | seven hearts: ten trumps, compete to game
+
+# ── 1M-1NT-2x-3m: invitational, six or more (Rick, 2026-12-22; Brill
+# daily 2026-12-21, IMP-strongest board 2: it read "to play" and the
+# 18-HCP opener passed; Brill's own explanation is invitational)
+card    Brill-GIB-BBO
+dealer  E
+N 4.Q4.KQJ874.J852          | P 1S P 1NT P 2H P            | 3D | six good diamonds, 10 HCP: invites
+N 4.Q4.J87432.J852          | P 1S P 1NT P 2H P            | P  | six poor diamonds, 3 HCP: too weak to invite, passes the two-level contract
+S AJT52.AKJ5.K.Q92          | P 1S P 1NT P 2H P 3D P       | 4H | the board's South: 18 HCP and four hearts accepts the invitation
+S AJT52.AKJ5.K.Q92          | P 1S P 1NT P 2H P 3D P       | !P | never pass 3D with a maximum
+S AJ752.KQ95.K2.92          | P 1S P 1NT P 2H P 3D P       | P  | a minimum (14 HCP): declines
+# The default card keeps 3m to play (measured 2026-12-22: invitational
+# there lost 75 IMPs on 272 boards; rules/base/responder-rebids.notes.md)
+card    21GF-DEFAULT
+N 4.Q4.J87432.J852          | P 1S P 1NT P 2H P            | 3D | six poor diamonds: to play
+S AJT52.AKJ5.K.Q92          | P 1S P 1NT P 2H P 3D P       | P  | and opener passes it

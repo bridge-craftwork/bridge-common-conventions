@@ -128,3 +128,20 @@ dealer  E
 vul     All
 S 2.AKJ9876.5.QJ43          | 1D         | 4H     | vulnerable, a good seven-card suit
 S 2.J987654.5.AQJ9          | 1D         | P      | vulnerable, a poor suit: no jump
+
+# ── A passed hand's 1NT: natural on the Brill cards (nt_overcalls.
+# passed_hand.treatment; Rick, 2026-12-22; Brill daily 2026-12-21,
+# IMP-strongest board 3, P P P 1S 1NT = 10-12 balanced, spade stopper)
+card    Brill-GIB-BBO
+dealer  N
+vul     None
+# seat hand             | auction                | expect | why
+N K82.Q96.AJ75.J84      | P P P 1S               | P      | 11 balanced with the spade stopper: we read partner's 1NT as natural but never bid it (passed_hand.own_call off)
+N 82.Q9.AJ754.KJ84      | P P P 1S               | !1NT   | 5-5 minors: no Unusual 1NT on this card either
+S J5.KQ75.QJ42.AT9      | P P P 1S 1N P          | 2C     | advancer: systems on, Stayman opposite 10-12
+S Q4.KJ75.K842.T92      | P P P 1S 1N P          | P      | advancer with 10: no game
+S J5.KQ75.QJ42.AT9      | P P P 1S 1N X          | 2C     | doubled: systems stay on
+card    21GF-DEFAULT
+dealer  N
+N 5.Q9.AJ754.KJ842      | P P P 1S               | 1NT    | the default card: a passed hand's 1NT is the Unusual 1NT
+N K82.Q96.AJ75.J84      | P P P 1S               | !1NT   | and no natural 10-12 (partner would read two minors)

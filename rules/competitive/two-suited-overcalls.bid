@@ -77,6 +77,7 @@ module two-suited-overcalls "Michaels cue bids and the Unusual 2NT"
   param  u2n_jump    = competitive_bidding/unusual_notrump:at_2nt default false
   param  uvu         = competitive_bidding/unusual_vs_unusual default false
   param  u1n_play    = competitive_bidding/unusual_notrump:at_1nt default false
+  param  pht         = nt_overcalls.passed_hand.treatment default unusual
   param  u4n_play    = competitive_bidding/unusual_notrump:at_4nt default false
   param  leaping     = competitive_bidding/leaping_michaels default false
   param  nlm         = competitive_bidding/non_leaping_michaels default false
@@ -1049,7 +1050,7 @@ when asked limit_raise(t)
 # they have bid two suits, the other two (BBA's only use of it: the
 # passed hand in the sandwich seat, five-four, 10 HCP). Five-four or
 # better, a hand that did not open.
-after (1x) when u1n_play, passed_hand
+after (1x) when u1n_play, passed_hand, !(pht is natural)
   1N  "Unusual 1NT: diamonds and hearts, five-four or better"
       alert  artificial
       shows D>=4, H>=4, D>=5 | H>=5, hcp>=t_unusual_unbid_suits_hcp_min
