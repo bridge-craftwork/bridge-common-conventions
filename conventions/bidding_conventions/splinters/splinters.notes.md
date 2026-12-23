@@ -394,6 +394,21 @@ not no_honour, hcp - hcp_in(s)=a..b)`. On top of this change the floor is
 and the `when` takes the capped form of the same split. The reader reads
 `hcp - hcp_in(s)>=a` as hcp>=a, so floor-only needs no further engine work.
 
+## Follow-ups answer a splinter, not an auction shape (2026-12-22)
+
+The follow-up contexts (`after 1m (P) 3x (P)`, `after 1D (P) 4C (P)`,
+`after 1M (P) 4x (P)` and the others) matched the auction's shape, so on a
+Precision card they answered the natural 1D-3H/3S (seven cards, 6-9) and
+1D-4C (both minors) as diamond splinters: 3NT "hearts stopped" or 5D (the
+KK-vs-2/1 match, 27 boards, -159 IMPs; board 8549, 5D for 4H). Every
+splinter sets the agreed suit, so each follow-up now also needs `we.trump`
+to be the splinter's suit. On the 2/1 cards nothing changes (the splinter
+is the only rule making those calls). Swept the other generic blocks that
+follow partner's Precision calls in the same match (1D's natural responses,
+the 1NT system after 1C-1D-1NT, inverted minors and Reverse Flannery over
+1D): those follow the card's own agreements over a natural 1D and are
+meant; no other shape capture found.
+
 ## Sources
 
 - **1♠-2♦-3♣-4♥** (2026-12-14): Rick's explorer feedback; GIB's
@@ -432,3 +447,5 @@ and the `when` takes the capped form of the same split. The reader reads
   count is the engine's `wasted_hcp` since then.
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - Rick, 2026-11-28: minor splinters on the double jump. Call grid (rusty-bidding-bot branch `undefined-calls`) for the hole; GIB's tree and Brill's rule sets for the meaning; thresholds standard practice, measured on random deals.
+- Rick, 2026-12-22 (approval): follow-ups conditioned on the splinter,
+  not the auction shape.

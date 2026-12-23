@@ -32,10 +32,11 @@ module precision-2c "Precision natural 2♣"
 opening 2C = natural_clubs
 
 after 2C:natural_clubs (P) | 2C:natural_clubs (X)
+  # The asker is the captain from here on (Rick 2026-12-22).
   2D  "asks, game interest, 10+ HCP"  alert
       shows hcp>=10
       artificial
-      sets  forcing=round
+      sets  forcing=round, captain=me
   2H  "five or more hearts, 8-11 HCP, not forcing"  alert   shows H>=5, hcp=8..11
   2S  "five or more spades, 8-11 HCP, not forcing"  alert   shows S>=5, hcp=8..11
   2N  "Puppet: to 3C, preemptive raise, four clubs"  alert
@@ -179,3 +180,82 @@ after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3C (P) | 2C:natural_clubs (X) 2D
       priority -1
 after 2C:natural_clubs (P) 2H (P) 2N (P) | 2C:natural_clubs (X) 2H (P) 2N (P) | 2C:natural_clubs (P) 2S (P) 2N (P) | 2C:natural_clubs (X) 2S (P) 2N (P) | 2C:natural_clubs (P) 2H (P) 3C (P) | 2C:natural_clubs (X) 2H (P) 3C (P) | 2C:natural_clubs (P) 2S (P) 3C (P) | 2C:natural_clubs (X) 2S (P) 3C (P)
   P   "To play"  priority -3
+
+# ── The asker places the contract (2026-12-22) ───────────────────────
+# After the answers to 2D the asker (the captain) places: before, nothing
+# was written there and the natural development of precision-1c-gf.bid
+# described suits past 3NT (the KK-vs-2/1 match, board 7853: 6C one off
+# where 3NT made). Our own continuations, in the book's spirit (Neill
+# pp. 74-80 give the answers, not the asker's next call): game in a known
+# 4-4 major fit, 3NT without one, slam only on the strength bands
+# (`strength(hcp, hcp)`: combined HCP on opener's shown floor) and only
+# in notrump or the known club fit, never above the slam band's floor.
+define c2_slam = strength(hcp, hcp)>=slam
+# Opener's four-card major, a minimum (2NT hearts, 3C spades, 10-13): not
+# forcing; game with values, else the part score.
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P) 2N (P) | 2C:natural_clubs (X) 2D (P) 2H (P) 2S (P) 2N (P)
+  4H  "Game in the heart fit"         shows H>=4, strength(points, hcp)>=game
+      priority 2
+  3H  "invitation, the heart fit"     shows H>=4, strength(points, hcp)=invite
+      priority 2
+  3N  "game in notrump, no heart fit" shows H<=3, strength(points, hcp)>=game
+      priority 1
+  P   "No game, no heart fit"         shows H<=3
+      priority -1
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P) 3C (P) | 2C:natural_clubs (X) 2D (P) 2H (P) 2S (P) 3C (P)
+  4S  "Game in the spade fit"         shows S>=4, strength(points, hcp)>=game
+      priority 2
+  3S  "invitation, the spade fit"     shows S>=4, strength(points, hcp)=invite
+      priority 2
+  3N  "game in notrump, no spade fit" shows S<=3, strength(points, hcp)>=game
+      priority 1
+  P   "No game, no spade fit"         shows S<=3
+      priority -1
+# The maximum with the major (3D hearts, 3H spades, 14-15): game forcing.
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P) 3D (P) | 2C:natural_clubs (X) 2D (P) 2H (P) 2S (P) 3D (P)
+  4H  "Game in the heart fit"         shows H>=4
+      priority 2
+  6N  "small slam, no heart fit"      shows H<=3, c2_slam
+      priority 2
+  3N  "game in notrump, no heart fit" shows H<=3
+      priority 1
+after 2C:natural_clubs (P) 2D (P) 2H (P) 2S (P) 3H (P) | 2C:natural_clubs (X) 2D (P) 2H (P) 2S (P) 3H (P)
+  4S  "Game in the spade fit"         shows S>=4
+      priority 2
+  6N  "small slam, no spade fit"      shows S<=3, c2_slam
+      priority 2
+  3N  "game in notrump, no spade fit" shows S<=3
+      priority 1
+# No four-card major, a maximum with a shortness (3D 3H 3S) or without (3NT).
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3x (P) | 2C:natural_clubs (X) 2D (P) 2S (P) 2N (P) 3x (P) when x is not C
+  5C  "game in clubs, {x} not stopped"   shows C>=2, !stop(x)
+      priority 1
+  6C  "small slam in clubs"              shows C>=2, c2_slam
+      priority 2
+  3N  "game in notrump, {x} stopped"     shows stop(x)
+      priority 0
+  3N  "game in notrump"
+      priority -2
+after 2C:natural_clubs (P) 2D (P) 2S (P) 2N (P) 3N (P) | 2C:natural_clubs (X) 2D (P) 2S (P) 2N (P) 3N (P) | 2C:natural_clubs (P) 2D (P) 2N (P) | 2C:natural_clubs (X) 2D (P) 2N (P)
+  6N  "Small slam"                       shows c2_slam
+      priority 2
+  3N  "Game in notrump"
+      when  partner.last=2N
+      priority 0
+  P   "To play"
+      when  partner.last=3N
+      priority 0
+# Responder's brakes (3C) after 2S: opener passes.
+after 2C:natural_clubs (P) 2D (P) 2S (P) 3C (P) | 2C:natural_clubs (X) 2D (P) 2S (P) 3C (P)
+  P   "the brakes, pass"   priority -3
+# Opener's side five-card suit, game forcing (3D 3H 3S): raise a major with
+# three, else 3NT.
+after 2C:natural_clubs (P) 2D (P) 3y (P) | 2C:natural_clubs (X) 2D (P) 3y (P) when y is H | y is S
+  4y  "raise, three or more {y}"   shows y>=3
+      sets  trump=y
+      priority 2
+  3N  "game in notrump, no fit"    shows y<=2
+      priority 1
+after 2C:natural_clubs (P) 2D (P) 3D (P) | 2C:natural_clubs (X) 2D (P) 3D (P)
+  3N  "Game in notrump"
+      priority 1

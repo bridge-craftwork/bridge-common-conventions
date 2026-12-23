@@ -40,16 +40,76 @@ after 1D (P)
   3N  "13-16 HCP, balanced, no four-card major"
       shows balanced, hcp=13..16, S<=3, H<=3
       priority 2
+  # The jumps at priority 3 (2026-12-22): the minor splinters of
+  # splinters.bid (1D-3H/3S/4C, priority 2) took them in reading at equal
+  # priority; in Precision's 1D the book's meanings come first.
   3C  "Both minors, five and four, 6-10 HCP"  alert
       shows C>=4, D>=4, C+D>=9, C+D<=9, S<=3, H<=3, hcp=6..10
-      priority 2
+      priority 3
   4C  "Both minors, five and five or more, 6-10 HCP"  alert
       shows C>=5, D>=5, S<=3, H<=3, hcp=6..10
-      priority 2
+      priority 3
   3H  "Seven hearts, 6-9 HCP"  alert  shows H>=7, hcp=6..9
-      priority 2
+      priority 3
   3S  "Seven spades, 6-9 HCP"  alert  shows S>=7, hcp=6..9
+      priority 3
+
+# Opener answers the 2NT invitation (2026-12-22). Precision's 1D is 11-13
+# balanced or good 10-15 unbalanced, so the base rebids' standard-opening
+# thresholds (3NT from 14) declined every maximum (the KK-vs-2/1 match,
+# board 6903: 13 HCP passed 2NT, 3NT made). Ours: 3NT with 13, or 12 and a
+# five-card diamond suit (23-25 combined); three diamonds with six and a
+# minimum unbalanced hand; else pass.
+after 1D (P) 2N (P)
+  3N  "accepts, a maximum (13+ HCP, or 12 with five diamonds)"
+      shows hcp>=13 | (hcp>=12, D>=5)
       priority 2
+  3D  "six or more diamonds, a minimum, to play"
+      shows D>=6, !balanced, hcp<=12
+      priority 1
+  P   "declines, a minimum"
+      shows hcp<=12
+      priority 0
+
+# Opener over the seven-card 3H/3S (6-9 HCP): game with a doubleton and a
+# maximum, else pass (2026-12-22, our threshold; before, splinters.bid's
+# follow-up to a minor splinter answered it, board 8549: 5D for 4H).
+after 1D (P) 3M (P)
+  4M  "game, a fit and a maximum"   shows M>=2, hcp>=13
+      priority 2
+  P   "No game"
+      priority 0
+
+# Opener over 3C (both minors, five and four, 6-10): 3NT with the majors
+# stopped and a maximum, game in the better minor with a maximum, else the
+# better minor at the three level or pass.
+after 1D (P) 3C (P)
+  3N  "game, both majors stopped, a maximum"   shows hcp>=14, stop(H), stop(S)
+      priority 3
+  5D  "game in diamonds, a maximum"   shows hcp>=14, D>=C
+      priority 2
+  5C  "game in clubs, a maximum"      shows hcp>=14, C>D
+      priority 2
+  3D  "preference, diamonds, no game" shows D>=C
+      priority 1
+  P   "clubs, no game"
+      priority 0
+after 1D (P) 3C (P) 3D (P)
+  P   "preference, pass"   priority 0
+
+# Opener over 4C (both minors, five and five, 6-10): game with a maximum,
+# else the better minor below it (2026-12-22, our thresholds).
+after 1D (P) 4C (P)
+  5D  "game in diamonds, a maximum"   shows hcp>=14, D>=C
+      priority 2
+  5C  "game in clubs, a maximum"      shows hcp>=14, C>D
+      priority 2
+  4D  "preference, diamonds, no game" shows D>=C
+      priority 1
+  P   "clubs, no game"
+      priority 0
+after 1D (P) 4C (P) 4D (P)
+  P   "preference, pass"   priority 0
 
 # Responder's 2C and 2D (Neill p. 59): game forcing, or invitational with a long
 # minor or both minors; no four-card major unless six of the minor and game

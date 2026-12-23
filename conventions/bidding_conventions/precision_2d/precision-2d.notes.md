@@ -13,7 +13,12 @@
   game-forcing ask with Bridge Bum's answers; 3♦ six diamonds inviting
   3NT (opener accepts with 14-15); 3♥/3♠ preemptive.
 - After the answer responder places the contract: a known 4-4 major fit
-  (or five opposite three), 3NT with diamonds stopped, else 5♣.
+  (or five opposite three), 3NT with diamonds stopped, else 5♣. Since
+  2026-12-22 also after the minimum's answer to the 3D ask (2NT-3C-3D-3H/
+  3S/3NT): nothing was written there, and the natural development of
+  precision-1c-gf described suits at the four level (KK-vs-2/1 match, boards
+  7761 and 5267, 5C for 3NT and 4S). The 2NT asker is the captain (`sets
+  captain=me`; Rick 2026-12-22: whoever starts an asking sequence is captain).
 
 ## BBA (probes/b2-Precision-openings.toml, 2026-10-05)
 
@@ -42,3 +47,6 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - Bridge Bum, "Precision 2D", https://www.bridgebum.com/precision_2d.php:
   shapes, range, every response and the 2NT answers.
+- Rick, 2026-12-22: the placement after 3C-3D and captaincy by asking;
+  Neill, Standard Modern Precision 2nd ed., pp. 83-84 (the answers; the
+  placement is ours).

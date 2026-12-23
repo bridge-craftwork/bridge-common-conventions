@@ -623,6 +623,56 @@ structure, and a 1D opener may be short. Should 1D-2C/2H become game-forcing
 when `major_responses = two_over_one`, or follow the book there? Not changed
 here.
 
+## Gaps from the KK-vs-2/1 match (2026-12-22)
+
+The Rusty-vs-Rusty match of the Standard-Modern-Precision-KK card against
+21GF-DEFAULT (rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-22-p2`,
+`precision-gaps.md`) found holes in these modules that generic rules and the
+natural-development fallback filled. Rick approved the three fixes below
+(2026-12-22). Every threshold here is ours; the book gives the answers, not
+these continuations.
+
+- **Missing paths** (`precision-1c-after-1d.bid`, end of file; `.test`, own
+  hands). Responder after opener's game-forcing 3m over 1M-1NT, 1M-2C, 1H-1S
+  and 1S-2H (Neill pp. 19-21 define the 3m; responder's answers are ours):
+  preference to the major with three, six of responder's own major, the minor
+  raised with four and a shortness, else 3NT; never a new suit at the four
+  level (board 1291: 4H doubled six off; 64 boards on the path). Opener's
+  answer to the preference (4M with five, 3NT with four, 5m with six and a
+  shortness). Opener after 1C-1D-2M-3x, 2M-2NT, 3m-3M and 3m-3NT: the raise,
+  3NT, and a notrump slam on the strength bands (6NT on responder's floor, the
+  quantitative 4NT when slam is there opposite his top; board 4845, 26 HCP
+  stopped in 3NT, 7NT making). The pass of 1H-1S-3m (a game force) is gone;
+  the pass stays for the invitational 3H/3S.
+- **1D** (`precision-1d.bid`): opener after 1D-2NT accepts with 13, or 12 and
+  five diamonds (the base rebids' 14 was a standard-opening threshold; board
+  6903); 1D-3H/3S: game with a doubleton and 13+, else pass; 1D-3C and 1D-4C:
+  game in the better minor with 14+, else the better minor below game. The four
+  jump responses moved to priority 3: splinters.bid's minor splinters
+  (1D-3H/3S/4C, priority 2) were read instead at equal priority.
+- **2C** (`precision-2c.bid`): the 2D asker is the captain (`sets
+  captain=me`) and places after every answer: game in a known 4-4 major fit,
+  3NT, 5C with the opener's shortness unstopped, 6NT/6C only on the strength
+  bands (board 7853: 6C one off, 3NT making). The brakes (2D-2S-3C) are passed.
+- **precision-1c-gf** (gap 2): only after our strong 1C (opener's shown floor
+  15+; it fired after 2D, 1D and 2C openings, 69 boards); by role, after Rick
+  2026-12-22 ("whoever starts a relay or an asking sequence is captain from
+  that call on"): the captain with partner's exact pattern places by
+  `we.place` (a suit slam only in an eight-card fit, as the KK asker) and
+  describes nothing; the limited hand (partner the captain, or the 1C-1D
+  negative) shows no suit past 3NT; a 4-4 major fit is raised; notrump is
+  3NT only (it bid a natural 4NT); above 3NT the cheapest call in partner's
+  longest suit; a slam path (6NT, quantitative 4NT on the bands) for the
+  leading hand opposite a limited one. The 2NT opening (20-21) also passes
+  the 15+ gate: no term names the opening call, and the notrump system
+  answers there first.
+- **Captaincy by asking** (Rick 2026-12-22): `sets captain=me` on the 2D
+  opening's 2NT ask (precision-2d.bid) and the 2C opening's 2D ask.
+- A check, `scripts/ask_paths.py`, walks every path of the Precision modules
+  and the KK relay from the opening (opponents passing) and lists the forced
+  positions no convention rule answers (a report; `--check` fails on
+  positions with no rule at all).
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
@@ -666,3 +716,5 @@ natural-2C defence is our own judgment (the book has no defender's side).
 Responses to 1M (2026-12-16): Neill, Standard Modern Precision 2nd ed., Part 1 "1H and 1S Openings" p. 69; Part 2 "2/1 auctions" pp. 134-135; "Taking full advantage of limited openers" pp. 125-126 checked for the 1M-4M and found nothing on it. Rick 2026-12-16 (play 2/1 game force, 1M-4M wide and alerted, opener passes).
 
 Opener's ladder in contested auctions after 1C-1H (2026-12-16): Rick 2026-12-16 (fast lane), Rick 2026-10-16 (NT needs a stopper in their suit); Neill, SMP 2nd ed., pp. 15 and 36 (the uncontested ladder) and pp. 46-47 (positive responses over interference develop as uncontested), paraphrased: the book has nothing on opener's notrump rebid in these exact auctions, so the extension is ours.
+
+Gaps from the KK-vs-2/1 match (2026-12-22): Rick 2026-12-22 (approval of the three fixes; captaincy: whoever starts a relay or asking sequence is captain from that call on, the captain who knows partner's pattern places, the limited hand never shows suits past 3NT); Neill, Standard Modern Precision 2nd ed., pp. 19-21 (opener's 3m after 1C-1D-1M), pp. 15-17 (the 2M and 3m jumps), pp. 55-67 (the 1D opening and its jump responses), pp. 74-80 (the 2C opening and its 2D ask): the continuations written here are not in the book and are ours. Measurement: rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-22-p3/report.md`.

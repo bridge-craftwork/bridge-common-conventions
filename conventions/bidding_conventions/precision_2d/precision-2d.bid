@@ -52,9 +52,11 @@ when opening
 
 # ── Responder ────────────────────────────────────────────────────────
 after 2D (P) | 2D (X)
+  # The asker is the captain from here on (Rick 2026-12-22: whoever starts
+  # an asking sequence is captain); opener answers and never decides.
   2N  "asks for shape and strength, {t_asks_shape_strength_hcp_min}+, game forcing"   alert
       shows hcp>=t_asks_shape_strength_hcp_min
-      sets  forcing=game, ask=precision_2d
+      sets  forcing=game, ask=precision_2d, captain=me
       artificial
   P   "six or more diamonds, to play"     shows D>=6, hcp<=10
       priority 1
@@ -147,8 +149,12 @@ after 2D (P) 2N (P) 3C (P) 3D (P)
 
 # ── Responder places the contract ────────────────────────────────────
 # Opener's shape is known: game in a major with a 4-4 fit (or five
-# opposite three), 3NT with diamonds held, else five clubs.
-after 2D (P) 2N (P) 3x (P) | 2D (P) 2N (P) 4x (P) | 2D (P) 2N (P) 3N (P)
+# opposite three), 3NT with diamonds held, else five clubs. The same after
+# the minimum's answer to the 3D ask (3H, 3S, 3NT: the shape is exact
+# there too); before 2026-12-22 nothing was written after it, and the
+# natural development of precision-1c-gf.bid described suits at the four
+# level instead of placing (the KK-vs-2/1 match, boards 7761 and 5267).
+after 2D (P) 2N (P) 3x (P) | 2D (P) 2N (P) 4x (P) | 2D (P) 2N (P) 3N (P) | 2D (P) 2N (P) 3C (P) 3D (P) 3x (P) | 2D (P) 2N (P) 3C (P) 3D (P) 3N (P)
   4S  "Game in spades"    shows S>=4 | (S>=5, partner.S>=3)
       when  partner.S>=4 | (partner.S>=3, S>=5)
       priority 2

@@ -163,7 +163,7 @@ after 1x (P) 1M (P) when by_open, !(twalsh, x is C)
 # no room): 4M is still the sign-off. Without it 4M read as a Law-of-
 # total-tricks raise or a 19+ game bid (Brill daily 2026-10-11 board 1,
 # 1S P 4D X 4S; 2026-10-15).
-after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
+after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X) when we.trump is H
   4H  "game, no slam interest"
       shows !(hcp + length_points - wasted_hcp >= 14)
       priority 13                      # ahead of the control bids (12) and any natural reading
@@ -205,7 +205,7 @@ after 1H (P) 3S (P) | 1H (P) 3S (X) | 1H (P) 3S (X)
       sets  ask=keycards(trump)
       artificial
       priority 12
-after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x is not S
+after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x is not S, we.trump is M
   4M  "game, no slam interest"
       shows !(hcp + length_points - wasted_hcp >= 14)
       priority 13                      # ahead of the control bids (12) and any natural reading
@@ -251,7 +251,7 @@ after 1M (P) 4x (P) | 1M (P) 4x (X) | 1M (2x) 4x (P) when x is not M, M is S | x
 # ── Responder, over opener's splinter ────────────────────────────────
 # The same count, with 11 or more: opener has shown 17-21 HCP and
 # shortness, where the splinter by responder showed 12-15.
-after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
+after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C), we.trump is H
   4H  "game, no slam interest"
       shows !(tp(H) - wasted_hcp >= 11)
       priority 13                      # ahead of the control bids (12) and any natural reading
@@ -293,7 +293,7 @@ after 1m (P) 1H (P) 3S (P) when by_open, !(twalsh, m is C)
       sets  ask=keycards(trump)
       artificial
       priority 12
-after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is not S, !(twalsh, x is C)
+after 1x (P) 1M (P) 4y (P) when by_open, y is not M, y is not x, M is S | y is not S, !(twalsh, x is C), we.trump is M
   4M  "game, no slam interest"
       shows !(tp(M) - wasted_hcp >= 11)
       priority 13                      # ahead of the control bids (12) and any natural reading
@@ -370,7 +370,7 @@ after 1S (P) 2H (P) when by_open, seat <= 2
 # 14+ with shortness. Responder holds the long hearts (five opposite
 # four) and counts HCP plus length (Rick, 2026-11-25): 16 less waste
 # make the try, as 16 support points did.
-after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D
+after 1S (P) 2H (P) 4y (P) when by_open, y is C | y is D, we.trump is H
   4H  "game, no slam interest"
       shows !(hcp + length_points - wasted_hcp >= 16)
       priority 13
@@ -444,7 +444,7 @@ after 1x (P) 1M (P) 2M (P) when by_resp, x is not M, !(twalsh, x is C)
       sets  trump=M, forcing=game
       artificial
       priority 2
-after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
+after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C), we.trump is H
   4H  "game, no slam interest"
       shows !tp(H) - wasted_hcp >= 15
       priority 13
@@ -486,7 +486,7 @@ after 1x (P) 1H (P) 2H (P) 3S (P) when by_resp, x is not H, !(twalsh, x is C)
       sets  ask=keycards(trump)
       artificial
       priority 12
-after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not x, M is S | y is not S, !(twalsh, x is C)
+after 1x (P) 1M (P) 2M (P) 4y (P) when by_resp, x is not M, y is not M, y is not x, M is S | y is not S, !(twalsh, x is C), we.trump is M
   4M  "game, no slam interest"
       shows !tp(M) - wasted_hcp >= 15
       priority 13
@@ -542,7 +542,7 @@ after 1m (P) 1H (P) 1S (P) when by_resp, !(twalsh, m is C)
       sets  trump=S, forcing=game
       artificial
       priority 2
-after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(twalsh, m is C)
+after 1m (P) 1H (P) 1S (P) 4y (P) when by_resp, y is C | y is D, y is not m, !(twalsh, m is C), we.trump is S
   4S  "game, no slam interest"
       shows !tp(S) - wasted_hcp >= 14
       priority 13
@@ -602,7 +602,7 @@ after 1m (P) when by_resp, !passed_hand
       sets  trump=m, forcing=game, limit=splinter
       artificial
       priority 2
-after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C
+after 1m (P) 3x (P) when by_resp, x is not m, m is C | x is not C, we.trump is m
   3N  "to play, {x} stopped"   shows stop(x)
       priority 13
   5m  "Game in {m}"
@@ -625,7 +625,7 @@ after 1D (P) when by_resp, !passed_hand
       sets  trump=D, forcing=game, limit=splinter
       artificial
       priority 2
-after 1D (P) 4C (P) when by_resp
+after 1D (P) 4C (P) when by_resp, we.trump is D
   5D  "Game in diamonds"
       priority 12
 after 1C (P) 1D (P) when by_open, !twalsh
@@ -637,7 +637,7 @@ after 1C (P) 1D (P) when by_open, !twalsh
       sets  trump=D, forcing=game
       artificial
       priority 2
-after 1C (P) 1D (P) 3x (P) when by_open, !twalsh, x is H | x is S
+after 1C (P) 1D (P) 3x (P) when by_open, !twalsh, x is H | x is S, we.trump is D
   3N  "to play, {x} stopped"   shows stop(x)
       priority 13
   5D  "Game in diamonds"
@@ -669,7 +669,7 @@ after 1x (P) 1M (P) when by_open, o3, !(twalsh, x is C)
       sets  trump=S, forcing=game
       artificial
       priority 3
-after 1x (P) 1M (P) 3y (P) when by_open, o3, !(twalsh, x is C), (y is D, x is C) | (y is H, M is S)
+after 1x (P) 1M (P) 3y (P) when by_open, o3, !(twalsh, x is C), (y is D, x is C) | (y is H, M is S), we.trump is M
   4M  "game, no slam interest"
       shows !(tp(M) - wasted_hcp >= 11)
       priority 13

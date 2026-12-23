@@ -1,0 +1,13 @@
+card    Standard-Modern-Precision
+dealer  N
+vul     None
+
+# seat hand | auction | expect | why
+# The natural game-force development after our strong 1C (precision-1c-gf.bid),
+# by role (2026-12-22). Hands are our own.
+# ── The limited hand (1C-1D negative): raises a four-card major, bids 3NT,
+# never a new suit past 3NT.
+S 84.Q973.T642.J63       | 1C P 1D P 2S P 2N P 3H P | 4H | four hearts opposite four: the fit
+S 84.Q9.T64.QJ8632       | 1C P 1D P 2S P 2N P 3H P | 3NT | six clubs, no fit: 3NT, not 4C
+# ── Only after the strong 1C: not after 2D (precision-2d.bid places there).
+S AJ75.Q93.KQ853.7       | 2D P 2N P 3C P 3D P 3H P | 4S | the 4-4 spade fit, not "five diamonds"
