@@ -35,13 +35,21 @@ module slam-entry "Slam entry: the conditions the slam modules share"
 # count support points (4-4, 5-5). A raiser shows the length he raised
 # with, so the raiser is the support hand unless I hold no more trumps.
 
+# Partner has shown four or more of x. After a natural 1D opening that is
+# diamonds too: the opener has 4+ about 96% of the time and three only with
+# 4=4=3=2 (Rick, 2026-12-22), so the rules that judge without a simulation
+# play it as four. The reading itself stays "3+ diamonds" (it feeds the
+# simulation's dealer script, which builds the 4+ from the hands the
+# opener's other calls leave out), and `partner.D.min` stays 3.
+define four_shown(x) = partner.x.min>=4 | (x is D, partner.opened, partner.named(D), partner.D.min>=3)
+
 # A void in a suit partner has shown is a misfit (Rick, 2026-12-22, from
 # Micro Bridge's short-suit valuation, asmSheval.pas; slam-entry.notes.md):
 # one point off my slam count when he has shown four there, two when
 # five or more. Only behind `tuning.slam.misfit_void`. The long-trump
 # hand counts no shortness at all (`count_long`), the short hand's
 # support points count the void (`tp`); the discount applies to both.
-define misfit_cost = (misfit_void, C=0, partner.C.min>=4) + (misfit_void, C=0, partner.C.min>=5) + (misfit_void, D=0, partner.D.min>=4) + (misfit_void, D=0, partner.D.min>=5) + (misfit_void, H=0, partner.H.min>=4) + (misfit_void, H=0, partner.H.min>=5) + (misfit_void, S=0, partner.S.min>=4) + (misfit_void, S=0, partner.S.min>=5)
+define misfit_cost = (misfit_void, C=0, partner.C.min>=4) + (misfit_void, C=0, partner.C.min>=5) + (misfit_void, D=0, four_shown(D)) + (misfit_void, D=0, partner.D.min>=5) + (misfit_void, H=0, partner.H.min>=4) + (misfit_void, H=0, partner.H.min>=5) + (misfit_void, S=0, partner.S.min>=4) + (misfit_void, S=0, partner.S.min>=5)
 
 define longer(t)  = t > partner.t.min
 define shorter(t) = t < partner.t.min
@@ -176,7 +184,7 @@ define chooser_not_captain_covered = !captain_covered | gate_reader
 # A control in x: the ace or a void, or with `first_or_second_round` the
 # king or a singleton. Shortness counts only when partner has not shown
 # four of x (a singleton in partner's suit is not a control).
-define controlled(x) = has(A,x) | (x<=0, partner.x.min<=3) | (style is first_or_second_round, has(K,x) | (x<=1, partner.x.min<=3))
+define controlled(x) = has(A,x) | (x<=0, !four_shown(x)) | (style is first_or_second_round, has(K,x) | (x<=1, !four_shown(x)))
 
 # No void (Rick, 2026-12-22): a hand with a void rarely asks Blackwood,
 # since the answer cannot say whether partner's keycard is the ace
@@ -184,10 +192,10 @@ define controlled(x) = has(A,x) | (x<=0, partner.x.min<=3) | (style is first_or_
 # partner has shown four or more of, where his ace is most likely and
 # most likely wasted (slam-entry.notes.md: any void cost 257 IMPs on the
 # help-suit-try set, a void in his three-card minor 95; this costs none).
-define no_void = C>=1 | partner.C.min<=3, D>=1 | partner.D.min<=3, H>=1 | partner.H.min<=3, S>=1 | partner.S.min<=3
+define no_void = C>=1 | !four_shown(C), D>=1 | !four_shown(D), H>=1 | !four_shown(H), S>=1 | !four_shown(S)
 
 # First-round control only: past game.
-define first_round(x) = has(A,x) | (x<=0, partner.x.min<=3)
+define first_round(x) = has(A,x) | (x<=0, !four_shown(x))
 
 # A side suit I cannot control on my own: what sends a hand to control
 # bids rather than straight to the keycard ask.

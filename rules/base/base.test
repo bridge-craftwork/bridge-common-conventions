@@ -145,3 +145,13 @@ N KQ32.A32.KJ32.32      |         | 1D     | 1D 4+: four diamonds open 1D
 N KQ32.A32.K32.Q32      |         | 1C     | 1D 4+: 4-3-3-3 opens 1C
 N K32.AQ32.Q32.J32      |         | 1C     | 1D 4+: 3-4-3-3 opens 1C
 N 32.AQ32.KJ32.K32      |         | 1D     | 1D 4+: four diamonds and three clubs: 1D
+
+# 1D is 4+ diamonds, three only with 4=4=3=2 (Rick, 2026-12-22): the
+# opening rule behind it. Other three-card hands open 1C.
+card    21GF-DEFAULT
+dealer  N
+vul     None
+N AQ32.KJ32.K32.32      |         | 1D     | 1D 4+: 4-4-3-2 is the one three-card 1D
+N AQ32.KJ3.K32.J32      |         | 1C     | 1D 4+: 4-3-3-3 opens 1C
+N AQ32.K32.KJ3.J32      |         | 1C     | 1D 4+: 4-3-3-3 with the long suit clubs
+N AQ32.K32.KJ32.J3      |         | 1D     | 1D 4+: 4-3-4-2

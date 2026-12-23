@@ -310,6 +310,36 @@ fallbacks. No call changed on the `--limit 50` scenario set (the
 conventions' answers cover the hands); it cleans what the engine
 offers and how a call there could be read.
 
+## 1D is played as 4+ by the rules that judge without a simulation (Rick, 2026-12-22)
+
+Rick: "1D opener is 4+ about 96% of the time and should be played as 4+.
+It is 3 only with 4=4=3=2. Once opener supports a major the chance of 3
+rises a little but the rule should still hold." Correction the same day:
+the reading stays "3+ diamonds" (`partner.D.min` 3), because it feeds the
+simulation's dealer script, which already gets about 95% 4+ from the
+hands the opener's other calls leave out (the negations of 1NT, 1M).
+Only the rules, which do not run a full simulation, play it as 4+.
+
+- **The opening rule is right as it stands.** On the default card
+  (`one_diamond.min_length` 3) a three-card 1D is only 4=4=3=2
+  (`majors44`), every other three-card hand opens 1C (base.test, with
+  one case added); a card with a four-card 1D opens 4-4-3-2 as 1C.
+- **How the rules see it.** `four_shown(x)` (slam-entry.bid) is partner's
+  shown four or more in x, and for diamonds also an opener who named
+  them (`partner.opened`, `partner.named(D)`, min 3). It replaces
+  `partner.x.min` tests in the slam rules' controls (`controlled`,
+  `first_round`, `no_void`) and the misfit discount. Board 232 (S
+  AQT94.JT5..AK432 opposite 1D-1S-2S): the diamond void is wasted, so no
+  help-suit try and no 4NT; South bids 4S (was 3H, then the ask).
+- **Engine question.** The per-suit range is the hull of a disjunction:
+  "D>=4, or exactly 4=4=3=2" reads min 3, so no `D.min` term can say
+  "4 except 4432". A reading term such as `partner.D.likely_min` (the
+  floor at the 5% cut the strength bands already use) or a `reads`
+  clause would let every rule see it without a pack-side definition.
+- **Not done.** Other rules that test partner's diamond length after 1D
+  (total-tricks.bid `opened_minor`, the fit counts in responder-rebids)
+  still read min 3; they could take `four_shown` as they are tuned.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
@@ -345,3 +375,4 @@ offers and how a call there could be read.
   2026-12-04): the rule (and his CRIFS replacement) is for borderline
   hands, "10, 11, 12 HCP"; he does not use it to pass a normal opening.
   Where the floor sits (our `min_open` count) is ours, not his.
+- 1D played as 4+, three only 4=4=3=2, in the rules (not the reading): Rick, 2026-12-22 (the 96% is his figure). Paired targeted run and `compare --limit 50` tripwire in the PR.

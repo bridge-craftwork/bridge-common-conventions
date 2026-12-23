@@ -1132,7 +1132,7 @@ neutral (too few boards change). Slam odds `counter` also works in WASM (about 1
   no code copied). Our counts are already by role (the long-trump hand
   counts HCP plus length), so the discount mostly bites on the short
   hand's support points and on the long hand facing a shown second suit.
-  On board 232 (1D-1S-2S) it does not bite: 1D shows three diamonds.
+  On board 232 (1D-1S-2S) it did not bite while the rules took 1D as three diamonds; since Rick's 2026-12-22 ruling they play it as 4+ (`four_shown`, base.notes.md) and it does: South bids 4S.
 - What the survey does with partner's honours opposite a void: under
   `slam.odds = counter` partner's hands are dealt from what he has shown
   and counted card by card, so a diamond K or Q opposite the void wins
