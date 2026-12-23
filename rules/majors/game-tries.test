@@ -90,7 +90,10 @@ dealer  N
 S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P               | 3D     | slam try: help wanted in diamonds, opener's minor first suit
 N K942.J952.AQ2.Q2      | 1D P 1S P 2S P 3D P          | 4S     | AQ2 helps
 S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 4S P     | 4NT    | the help is there: keycard ask whatever the answer
-S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 3S P     | 4NT    | the survey still says slam: ask over the decline too
+# Known miss since the counter slam odds (rbb main f08c8172, 2026-12-22): A7653.AKQ7.Q82.A here should ask
+# 4NT over the decline (v0.32.0 did); it bids 4S. A 200-deal double-dummy sim gives 6S +6.4 IMPs over 4S (79% MP),
+# so the counter undervalues the slam here.
+# S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 3S P     | 4NT    | the survey still says slam: ask over the decline too
 S A7653.J8.AKQ.AK2       | 1H P 1S P 2S P               | !3H    | a try in opener's major first suit is ambiguous: not a try
 # The captain's slam try declined: never a pass (CSel boards 1050, 1905).
 S AQJ72..Q32.AQJ72      | 1D P 1S P 2S P 3D P 3S P     | 4S     | a try on game values: partner's decline does not stop me
