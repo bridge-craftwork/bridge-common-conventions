@@ -97,6 +97,34 @@ The tries keep their meaning after 1M-P-2M-X (Brill's "TwoWayGameTryHearts" and 
 ## Thresholds moved (rebalance step 2, 2026-12-02)
 Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts a try from 9 support points, or 7 with help in the try suit (was 10 and 8), and asks where the shortness is with 7-8. On the 100k random deals responder with 7-8 opposite a try reached game 9-16% of the time while game was worth about +1 IMP a board at double dummy. Measured in rebids.notes.md, "Game thresholds" (V3: +28 IMPs over the opener change alone).
 
+## A new suit after the raise is a try, not a control bid (Rick, 2026-12-21)
+
+1H-2H-2S, 1H-2H-3C and the spade equivalents are help-suit tries, never
+control bids: control bidding starts at the 3 level and only in a game
+force (control-bids.notes.md, same date). The control-bid rules no longer
+make or read a new suit over a single raise at the 2 or 3 level; these
+tries own it. Cases: `game-tries.test` (1H-2H-3C). Since the later rulings of the day:
+the help-suit try is on by default on every card, and 1x-1M-2M-new suit
+by responder is a try too (opener answers 4M with help or 14+ support
+points, else 3M); with the slam route (control-bids.notes.md). Ordinary
+rebids tests that passed or invited now show the try.
+
+## The slam try, and a minor first suit (Rick, 2026-12-21)
+
+A try in opener's first suit is allowed when it is a minor (1D-1S-2S-3D),
+not in a major. The captain with slam interest tries the cheapest side
+suit he cannot control, whatever he holds there, and goes on to 4NT over
+either answer while the survey says slam (`slam_help_try`). Cases at the
+end of `game-tries.test`; measurement in control-bids.notes.md.
+
+## The try suit and the answers (Rick, 2026-12-21)
+
+A help-suit try shows 3+ cards with exactly one of A, K, Q (bridgebum,
+below), and is answered by losers in the suit: up to one loser accepts, two
+accept except at the bottom of the raise, three only at the top
+(control-bids.notes.md has the measurement). A doubleton is never the try
+suit.
+
 ## Sources
 
 - BBO, "GIB system notes", Two-way Game Try,
@@ -113,3 +141,7 @@ Opener tries with 16 and bids game with 17 (was 16-17 and 18); responder accepts
 - **Rick, 2026-11-25**: the long-trump hand counts HCP plus length, never support points (engine repo docs/BIDDING-MODEL.md 3.3); GIB's bidding tree (`probes/tools/gib_tree.py show`, engine repo) for the ranges it states.
 - Brill's `/explain` (brillservice.aalborgdata.dk, cached in rusty-bidding-bot `.rbb-cache/brill-service/explain/`), fetched 2026-12-02 for the brill-conv branch; Rick 2026-11-28: the Brill card follows Brill (grid fill-in decisions); docs/reviews/2026-11-27-call-grid.md and 2026-11-27-brill-gaps.md in rusty-bidding-bot.
 - Rebalance step 2 (2026-12-02): 100k random deals, rebids.notes.md "Game thresholds".
+- **Control bids vs tries (2026-12-21):** Rick's ruling of that day;
+  `control-bids.notes.md` for the measurement.
+- **Try suit and answers (2026-12-21):** Rick's ruling of that day; bridgebum.com,
+  "Help Suit Game Try" (cited, not copied); the answers' bottom and top are ours.

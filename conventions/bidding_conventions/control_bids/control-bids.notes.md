@@ -693,6 +693,250 @@ report; not built here):
 - Hand patterns as knowledge (Rick): partner's shape read as a
   distribution over patterns by frequency, not independent 0-8 lengths.
 
+## Control bids start at the 3 level, in a game force (Rick, 2026-12-21)
+
+Rick (2026-12-21): "Control bidding starts at the 3 level, and only in a
+game-forcing auction. When the auction is not forcing to game (after a
+single raise, 1H-2H or 1S-2S), a new suit is a help-suit game try, at the
+2 or 3 level: 1H-2H-2S and 1H-2H-3C are help-suit tries, never control
+bids." Both directions: the bidder chooses by that rule and partner
+reads it that way.
+
+Evidence: captain survey (#379) lost -62 IMPs on 15 boards in 1H-2H-2S
+sequences, where a control-bid rule claimed 2S (or partner read it as a
+control) against the help-suit / two-way try rules of `game-tries.bid`.
+The control-bid block for `we.forcing = none | round` (the captain's try
+after a non-forcing raise, which set `forcing=game` itself) made the
+call at priority 12 and read partner's 2S/3x as one.
+
+What changed:
+
+- The game-force block (`we.forcing = game`) makes control bids from the
+  3 level only (`cheapest_rank(x) >= 15`).
+- The non-forcing block starts at the four level, or answers a raise to
+  the three level (`partner.last = 3{trump}`: a limit or jump raise has
+  invited game, so opener's or responder's new suit is a cue bid that
+  forces to game). A new suit over a 2M raise (1M-2M, 1x-1M-2M) at the 2
+  or 3 level is no longer a control bid, made or read; with the card's
+  help-suit or two-way tries on, `game-tries.bid` owns 1M-2M-new suit.
+  The captain with slam interest bids the keycard ask or game.
+- Tests: `control-bids.test` (negative cases for 1H-2H and 1S-2S; the old
+  3-level cooperation cases after 1C-1S-2S and 1S-2S-3C removed),
+  `game-tries.test` (1H-2H-3C try, responder's answer).
+
+Measurement (rbb v0.32.0, 21GF-DEFAULT both sides, `--rules-at` main
+c8ee91a3 against the branch, `errors_diff.py`, actor contract errors,
+p default):
+
+- 2,000 random deals reaching 1M-2M (opener 13-20 and 5+ major, responder
+  5-10 with 3+ support, no long enemy suit): 1 board changed (3D -> 4S
+  over 1S-2S), +0 IMPs. On a default card with no help-suit try the
+  change is nearly invisible on ordinary deals.
+- The slam-enriched captain-survey set (CSel, 2,832 boards chosen
+  because slam moves matter): 123 boards change, -424 IMPs (-3.45/bd;
+  halves -156 / -268, agree). They are the captain's 3-level control
+  tries over 1M-2M and 1x-1M-2M (2S/3C/3D, then the ask) replaced by
+  4M or 4NT. This set is selected for slam tries, so it overstates the
+  cost on real deals, but it shows what the ruling gives up: the cheap
+  slam try below 3M.
+
+Tripwire (`compare --limit 50`, all 17,205 boards, 21GF cards) and `bid
+test` (6,666 cases): 4 boards change, +0 IMPs: three 2/1 game-force
+auctions where the 2-level control bid 1H-2C-2D-2H-2S becomes 3D, the
+first control at the 3 level; and 1D-1H-2H-2S-3D-4NT becomes 4H.
+
+## Rick's answers on the first measurement (2026-12-21)
+
+1. A new suit after a single raise is a help-suit try on every card by
+   default, made and read, with no card field: `game-tries.bid` reads
+   `bidding_conventions/help_suit_game_try` with `default true`; a card
+   that plays two-way tries keeps its own scheme.
+2. 1x-1M-2M-new suit by responder is a help-suit try too (below 3M, not
+   opener's suit, 11-12; opener accepts with help in the suit or 14+
+   support points, else 3M). Not with Spiral on (its 2NT is the ask).
+3. 1M-3M-new suit stays a control bid (the limit raise invited game).
+4. Slam route: the captain who wants slam (`captain_slam_pays`) with a
+   side suit not controlled tries it as a help suit, whatever his
+   strength (`slam_help_try`); partner's 4M accepts, and the captain asks
+   for keycards (4NT). Games are measured first, slams beside them.
+
+Measurement v4 (main c8ee91a3 vs branch, rbb v0.32.0, 21GF-DEFAULT, actor
+contract errors p default; `hsgt-runs`):
+
+| Set | boards changed | verdict | halves | distance from par |
+|---|---|---|---|---|
+| GT1: 1M-2M, opener 14-18 HCP, responder 6-10, combined 22-26, 2,000 deals | 59 | +29.9 IMPs (+0.51/bd) | +12.1 / +17.8, agree | +31 |
+| GT2: 1D-1H-2H, opener 12-15, responder 9-12, combined 22-26, 2,000 deals | 45 | +0.0 (3H becomes 2S-3H, same contract) | | +0 |
+| HSel: 2,000 random 1M-2M deals | 39 | +2.9 (+0.07/bd) | -10.0 / +12.9, differ | +3 |
+| Tripwire, all 17,205 boards | 58 (all 1M-2M auctions) | +1.9 | +7.0 / -5.1, differ | |
+
+Games bid (both sides' contracts at game level), against main: GT1 1,484
+to 1,489 (made at DD 1,129 to 1,133), partscores 457 to 452, games missed
+(par a game, we in a partscore) 264 to 260; HSel 1,217 to 1,221 games,
+partscores 666 to 662, missed 311 to 308; GT2 unchanged (games 1,683,
+missed 121). The try finds games, and the gain is real but small on the
+default card, which already invited with 3M.
+
+Slams (CSel, the 2,832-board slam-enriched set), beside, not the
+verdict: -345 IMPs on 124 boards (-2.78/bd, halves -145 / -200, agree),
+from -424 before the slam route; slam contracts 591 to 527, games 2,206
+to 2,263. Still lost: the captain's 3-level control bid with the suit
+controlled by neither hand and no help-suit try to make (1D-1H-2H-2S in
+opener's suit excluded, 23 boards 1S-2S-3C), now 4M.
+
+## The slam try in any suit, keycard without full controls (Rick, 2026-12-21, after CSel board 1318)
+
+Board 1318 (1D-1S-2S, responder A7653.AKT7.J8.AK, opener K942.J952.AQ2.Q2,
+par 6NT) bid 4S: the help-suit tries failed on weakness in the try suit,
+and both 4NT rules failed on `!side_suit_uncontrolled` (partner's own
+diamonds J8), so the survey was never consulted. Rulings:
+
+1. A try in opener's first suit is fine when it is a minor (1D-1S-2S-3D:
+   trumps never move from a major to a minor); not in a major
+   (1H-1S-2S-3H is ambiguous).
+2. The captain with slam interest (`captain_slam_pays`) uses the try as
+   a slam try in any suit, whatever he holds there (`slam_help_try`: the
+   cheapest side suit he cannot control); partner answers as for a
+   normal try; the captain goes on to 4NT whatever the answer (4M or 3M)
+   while the survey says slam.
+3. 4NT keycard no longer requires every side suit controlled: controls
+   are preferred, the survey (`we.worth_ask`) decides with the risk in
+   it. Where there is no room for a try the survey alone chooses between
+   keycard, game and slam.
+4. The plain "game, 13+" rule yields: the try (13) and the ask (1) now
+   outrank it where the survey favours slam. 1318 now bids 1D-1S-2S-3D,
+   4S (help), 4NT, 5H, 6S (par was 6NT; the old control-bid auction also
+   reached 6S).
+
+Measurement v5 (same arms, `hsgt-runs`), games first:
+
+| Set | boards changed | verdict | halves |
+|---|---|---|---|
+| GT1 1M-2M, combined 22-26 (2,000) | 60 | +32.9 IMPs (+0.55/bd), distance from par +34 | +12.1 / +20.8, agree |
+| GT2 1D-1H-2H, combined 22-26 (2,000) | 48 | +0.0 | |
+| HSel random 1M-2M (2,000) | | -2.4 (-0.06/bd) | -15.3 / +12.9, differ (noise) |
+| Tripwire, 17,205 boards | 66 (64 in 1M-2M auctions) | +13.9 (+0.22/bd) | +6.0 / +7.9, agree |
+
+Games bid 1,484 to 1,488, partscores 457 to 452, games missed 264 to 260
+(GT1). Slams (CSel, beside): -177 IMPs on 125 boards (-1.42/bd, halves
+-70 / -107, agree), from -345 before this round and -424 before the slam
+route; slam contracts 591 to 594. Of the 106 changed boards in
+1x-1M-2M auctions, 18 reach a different contract. The two boards outside
+1M-2M auctions that change are 4NT asks after a game raise from the
+relaxed survey rule (1S-4S-4NT, 1C-1D-1H-1S-4S-4NT). `bid test`: 6,677
+pass.
+
+## The captain never passes the decline (Rick, 2026-12-21, after v5)
+
+v5 passed 3M when the captain's try was declined (CSel 490, 567, 1050,
+1190, 1205, 1268, 1414, 1669, 1905, 2577 ended in 3M). `game-tries.bid`:
+a try made on game or better values (the slam try, or a hand outside the
+invitational `try_values` / `resp_try_values`) bids at least 4M over the
+decline, 4NT while the survey says slam; only an invitational try passes.
+Tests: 1D-1S-2S-3D-3S and 1D-1H-2H-3D-3H with a strong responder, and an
+invitational try that still passes (`game-tries.test`); the old
+`game-force.test:41` hand was above the try range and moved into it.
+
+Measurement v6: GT1 +32.9 IMPs (+0.55/bd, halves +12.1 / +20.8 agree),
+GT2 +0.0, random 1M-2M -2.4 (halves -15.3 / +12.9, differ), tripwire
++13.9 (66 boards, halves agree), CSel -129 (-1.03/bd, halves -32 / -97,
+agree; v5 -177). `bid test` 6,680 cases, the one failure fixed above.
+
+Slams that went down after try, accept, 4NT (v5 auctions). The slam
+chance is `rbb slam-check` on the asker's hand against partner's range
+as the engine reads it after his accept (the table layer; break-even
+about 50% for 6M at IMPs, not the keycard-answer-aware `worth_ask`):
+
+| Board | Auction (to the ask) | P(12+) | DD tricks in trump |
+|---|---|---|---|
+| 524 | 1C-1S-2S-3C-3S-4NT | 58.5% | 11 |
+| 891 | 1D-1H-2H-3C-3H-4NT | 53.1% | 10 |
+| 1331 | 1C-1S-2S-3D-4S-4NT | 59.0% | 11 |
+| 1767 | 1D-1S-2S-3H-4S-4NT | 43.6% | 10 |
+| 2295 | 1H-1S-2S-3C-3S-4NT | 69.5% | 10 |
+| 2556 | 1D-1H-2H-3D-4H-4NT | 46.5% | 10 |
+| 1977 | 1C-1H-2H-3C-4H-4NT | 39.4% | 11 |
+
+Reading: 524, 891, 1331, 2295 were reasonable asks that lost on the deal
+(slam 53-70%, 10-11 tricks). 1767, 2556 and 1977 asked at 39-47%: partner's
+accept (4M) reads as 12-18 declarer points and 10-15 support points, so
+the survey prices an average hand in a wide range; the ask went ahead
+because `worth_ask` credits stopping at 5M after the answers, then bid 6M
+on keycard answers. A judgment loss (width of the accept) more than a
+misreading of the auction; narrowing what a 4M accept shows is the open
+lever.
+
+## What the try shows, and the answer by losers (Rick, 2026-12-21, board 1669)
+
+Board 1669: opener declined South's 3H try holding K72 (Kxx counted as no
+help), and South had tried with QT doubleton. Rick cites bridgebum's
+help-suit game try page (Sources): the try suit is three or four cards with
+exactly one of the top three honours, 2 to 2.5 losers (Qxx, Kxx, KJx, Axx),
+no alert when it shows 3+ cards. In `game-tries.bid`:
+
+- `needs_help(x)`: 3+ cards with exactly one of A, K, Q (xxx is not a try
+  suit); the slam try also needs 3+ cards (`slam_help_try`, `x>=3`);
+  with none, the captain's other route (the survey's 4NT, or game).
+- The answer by losers in the first three cards, shortness counted:
+  `help1` (AKx, AQx, KQx, Ax, Kx, singleton, void) accepts; `help2`
+  (Kxx, Axx, Qxx, Qx, xx) accepts unless at the bottom of the range partner
+  showed (the 1M-2M raise's 6-10: from 7 support points; the 1x-1M-2M
+  raise's: from 13); xxx only at the top (9 and 14).
+- Tests: Kxx/Axx/Qxx middle and bottom, AQx and a singleton at the minimum,
+  xxx at the top and in the middle, a doubleton never the try suit, opener
+  answering the responder's try (`game-tries.test`); tests that tried
+  xxx suits now show the plain invitation or use one-honour suits.
+
+Measurement v7 (same arms): GT1 +26.9 IMPs (+0.56/bd, halves +6.0 / +20.8,
+agree; v6 +32.9), GT2 +0.0, random 1M-2M -8.4 (halves -15.3 / +6.9,
+differ), tripwire +15.8 (55 boards, halves +10.9 / +4.9 agree), CSel -144
+(-1.15/bd, halves -58 / -86, agree; v6 -129). Games bid 1,484 to 1,489,
+games missed 264 to 260 (GT1). `bid test`: 6,692 pass. Board 1669 now bids
+1C-1S-2S-4NT-5C-5D-5H-6S (par 6NT); 1318 bids 1D-1S-2S-4NT-5H-6S (the J8
+doubleton is no try). The narrower try costs a little against v6 on the
+games set: hands that tried xxx suits now invite plainly.
+
+## Qx is two losers; the counter-odds arms (Rick, 2026-12-22, v8)
+
+Rick (2026-12-22): Qx in the try suit is two losers in the losers count, so
+the answer treats it like Kxx, Axx and Qxx: accept unless at the bottom of
+the range. `help1` is now AKx, AQx, KQx, Ax, Kx, a singleton, a void; `help2`
+holds Qxx, Kxx, Axx, Qx and a doubleton without an honour. Cutoffs unchanged
+(7 / 9 on the 6-10 raise, 13 / 14 on the 12-15 raise): nothing in the data
+below points at them, but no sweep of the cutoffs was run either.
+Tests: Qx in the middle of the range accepts, Qx at the bottom declines
+(`game-tries.test`).
+
+A cost found on the way: under `tuning.slam.odds=counter` the slam try was
+about 50 times slower on slam-heavy deals (every try candidate asks
+`captain_slam_pays`, a double-dummy draw each time). `slam_help_try` now
+tests cheap conditions first and needs `tp(M) >= 16` before it asks. The
+5-board probe went from 123 s to 22 s with the same auctions.
+
+Measurement v8: main c8ee91a3 against this branch, both arms with the PR 255
+binary (rbb 0.32.0) and `--set tuning.slam.odds=counter`, `slam.make` at dd
+(only the try differs), same sets as v7, actor's contract errors, p default:
+
+| set | v7 (default odds) | v8 (counter odds) |
+|---|---|---|
+| GT1, 2000 deals of 1M-2M | +26.9 (halves +6.0 / +20.8) | +23.9 (+0.51/bd, halves +6.0 / +17.8, agree), 47 boards |
+| GT2, 2000 deals of 1D-1H-2H | +0.0 | +0.0 (40 boards) |
+| HSel, random 1M-2M | -8.4 | -16.1 (-0.52/bd, halves -23.0 / +6.9, differ), 31 boards |
+| CSel, 2832 slam-enriched | -144 (-1.15/bd) | -91.1 (-0.62/bd, halves -17.0 / -74.1, agree), 146 boards |
+| tripwire, `--limit 50`, 55 boards changed | +15.8 | +34.8 (+0.63/bd, halves +26.9 / +7.9, agree) |
+
+`bid test`: 6,694 pass (the keycard-ask binary; with the PR 255 binary `kk-relay-signoff.test:45` fails on main c8ee91a3 as well, a binary difference, not this branch). GT1 games bid 1,470 to 1,476, made 1,115 to 1,119, games missed 264 to 260.
+HSel: one board (566, a 1NT overcall 4S auction) costs 13 of the 16 IMPs: the
+captain asks keycards over the opponents' 4S and bids 6S down one. That is the
+survey 4NT (no longer needing every side suit controlled) acting in a
+competitive auction, not the try; it is noted for the competitive follow-up.
+CSel: slams bid 716 to 722, made 541 to 540. Ten boards stop in 4M in the base
+and now bid a slam that goes down (232, 446, 490, 524, 891, 1205, 1331, 1769,
+2295, 2789); no board goes the other way. 27 boards reach the same failing
+slam in both arms. Boards 1050 and 1905 now bid the slam (1D-1S-2S-3D-4S-4NT
+and 1D-1H-2H-3D-4H-4NT); with counter odds the base also finds them by other
+routes.
+
 ## Sources
 
 - **Captain and limited hand** (2026-12-20): Rick's rulings of that day
@@ -729,3 +973,12 @@ report; not built here):
   practice, not yet cited.
 - **The 1M-3M survey (2026-12-14):** Rick's guidance and ruling of that
   day; the S-LR measurement above.
+- **Control bids start at the 3 level, in a game force (2026-12-21):**
+  Rick's ruling of that day; the measurement above (`hsgt-controls`
+  runs); standard practice for help-suit tries versus control bids, not
+  yet cited.
+- **What the help-suit try shows (2026-12-21):** Rick's ruling of that day;
+  bridgebum.com, "Help Suit Game Try" (page cited 2026-12-21, no text
+  copied): 3-4 cards with one of the top three honours, no alert for 3+
+  cards. We differ in the answers' bottom and top thresholds, which are
+  ours (the raise's range, measured above).

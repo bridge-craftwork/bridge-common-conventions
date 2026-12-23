@@ -3,7 +3,8 @@
 # Game tries after a single raise of a major, 1M-2M, uncontested. Without
 # a convention opener invites with 3M (rebids.bid). With
 #
-#   help-suit tries (`other_conventions.help_suit_game_tries.play`):
+#   help-suit tries (`bidding_conventions/help_suit_game_try`, on by
+#   default on every card, Rick 2026-12-21):
 #       a new suit below 3M is a long-suit try: 3+ cards that need help
 #   two-way tries (`other_conventions.two_way_game_tries.play`):
 #       the next step (1♥-2♥-2♠, 1♠-2♠-2NT) shows unspecified shortness;
@@ -23,8 +24,11 @@ module game-tries "Help-suit and two-way game tries after 1M-2M"
   skill  bidding_conventions/help_suit_game_try
   skill  bidding_conventions/two_way_game_tries
   param  two_way = bidding_conventions/two_way_game_tries default false
-  param  help    = bidding_conventions/help_suit_game_try default false
+  # Help-suit tries are the default of every card (Rick, 2026-12-21): a new
+  # suit after a single raise is a try unless the card plays two-way tries.
+  param  help    = bidding_conventions/help_suit_game_try default true
   # Agreement values (tuning/common.toml; Phase A inventory names).
+  param  spiral  = bidding_conventions/spiral default false   # its 2NT ask is responder's invitation
   param  t_help_help_if_support_points_max = tuning.majors.game_tries.help_help_if.support_points_max   # 8
   param  t_help_help_if_support_points_min = tuning.majors.game_tries.help_help_if.support_points_min   # 7
   param  t_partner_s_help_points_min = tuning.majors.game_tries.partner_s_help.points_min   # 17
@@ -40,7 +44,27 @@ define try_values(M) = hcp+length_points=16, hcp>=14
 define small_short(x) = x=0 | (x=1, !has(K,x), !has(Q,x), !has(J,x))
 define short_side(M) = (M is not C, small_short(C)) | (M is not D, small_short(D)) | (M is not H, small_short(H)) | (M is not S, small_short(S))
 # A suit that needs help: three or more cards with two or three losers.
-define needs_help(x) = x>=3, !(has(A,x), has(K,x)), !(has(A,x), has(Q,x)), !(has(K,x), has(Q,x))
+# The slam route (Rick, 2026-12-21): the captain who wants slam (the
+# survey, `captain_slam_pays`) may use the try as a slam try in any suit,
+# whatever he holds there; partner answers it as a normal help-suit try
+# and the captain goes on (keycard) whatever the answer. The suit is the
+# cheapest side suit he cannot control himself (a minor first suit of
+# opener's is fine: trumps never move from a major to a minor).
+define cov(M,y) = y is M | controlled(y)
+define first_unctl(M,x) = x is C | cov(M,C), x is C | x is D | cov(M,D), x is C | x is D | x is H | cov(M,H)
+define slam_help_try(M,x) = tp(M)>=16, x is not M, x>=3, !controlled(x), first_unctl(M,x), captain_slam_pays(M)
+define resp_try_values(M) = tp(M)>=invite_points-14, tp(M)<=game_points-13
+# What a help-suit try shows (Rick, 2026-12-21; bridgebum "Help Suit Game
+# Try", cited in the notes): three or more cards with exactly one of the
+# top three honours, two to two and a half losers (Qxx, Kxx, KJx, Axx).
+define needs_help(x) = x>=3, (has(A,x), !has(K,x), !has(Q,x)) | (has(K,x), !has(A,x), !has(Q,x)) | (has(Q,x), !has(A,x), !has(K,x))
+# What partner's holding in the try suit is worth, by losers in its first
+# three cards (shortness counts): up to one loser (AKx, AQx, KQx, Ax, Kx,
+# a singleton, a void) is help; two (Kxx, Axx, Qxx, Qx, a doubleton
+# without an honour) is help except at the bottom of the range he has
+# shown; three (xxx) only at the top.
+define help1(x) = x<=1 | (x=2, has(A,x) | has(K,x)) | (x>=3, (has(A,x), has(K,x)) | (has(A,x), has(Q,x)) | (has(K,x), has(Q,x)))
+define help2(x) = !help1(x), x=2 | has(A,x) | has(K,x) | has(Q,x)
 # A two-way long-suit try (GIB): three or more cards with some honours.
 define long_try(x) = x>=3, has(A,x) | has(K,x) | has(Q,x)
 # The cheapest suit first (Rick, 2026-11-26): needing help in more than
@@ -89,7 +113,7 @@ after 1S (P) 2S (P) | 1S (P) 2S (X) when two_way
       priority 14
 after 1H (P) 2H (P) | 1H (P) 2H (X) when help, !two_way
   2S  "Help-suit game try: help wanted in spades, 16-17"
-      shows try_values(H), needs_help(S)
+      shows (try_values(H), needs_help(S)) | slam_help_try(H,S)
       sets  ask=help_try(S), forcing=round
       priority 13
 after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
@@ -101,10 +125,44 @@ after 1M (P) 2M (P) | 1M (P) 2M (X) when two_way
       priority 13
 after 1M (P) 2M (P) | 1M (P) 2M (X) when help, !two_way
   3x  "Help-suit game try: help wanted in {x}, 16-17"
-      shows try_values(M), needs_help(x), first_help(M,x)
+      shows (try_values(M), needs_help(x), first_help(M,x)) | slam_help_try(M,x)
       when  x is not M, M is S | x is not S
       sets  ask=help_try(x), forcing=round
       prefer x
+      priority 13
+
+# ── Responder's try after opener's raise, 1x-1M-2M (Rick, 2026-12-21) ──
+# A new suit below 3M by the responder, after opener raised his major
+# (not in opener's own suit), is a help-suit game try too: the 3M
+# invitation of responder-rebids.bid with help wanted somewhere.
+after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 2M (X) when help, !spiral
+  3y  "Help-suit game try: help wanted in {y}, 11-12"
+      shows (resp_try_values(M), needs_help(y)) | slam_help_try(M,y)
+      when  y is not M, y is not x | x is C | x is D, M is S | y is not S
+      sets  ask=resp_try(y), forcing=round
+      prefer y
+      priority 13
+after 1x (P) 1M (P) 2M (P) | 1x (P) 1M (P) 2M (X) when help, !spiral
+  2S  "Help-suit game try: help wanted in spades, 11-12"
+      shows (resp_try_values(M), needs_help(S)) | slam_help_try(M,S)
+      when  M is H, x is not S
+      sets  ask=resp_try(S), forcing=round
+      priority 13
+
+# Opener answers: game with help in the suit or the top of his raise
+# (support points 14-15), else back to 3M.
+when asked resp_try(y), rho.last=P
+  4{trump} "Accepts the help-suit try"
+      shows help1(y) | tp(trump)>=14 | (tp(trump)>=13, help2(y))
+      priority 3
+  3{trump} "Declines the help-suit try"
+      priority 2
+when answered resp_try(y), rho.last=P, partner.last=3{trump}
+  P   "No further bid"
+      when  resp_try_values(trump)
+      priority 13
+  4{trump}  "Game anyway; the try was made on game values and partner's decline does not stop me"
+      when  !resp_try_values(trump)
       priority 13
 
 # ── Responder after a short-suit try ─────────────────────────────────
@@ -166,7 +224,7 @@ when answered where_short(M), rho.last=P
 when asked help_try(x), rho.last=P
   # Help in the try suit, or the top of the raise.
   4{trump} "Accepts the help-suit try"
-      shows helps(x) | tp(trump)>=game_points-16 | (tp(trump)>=game_points-18, has(A,x) | has(K,x) | x=2)
+      shows help1(x) | tp(trump)>=game_points-16 | (tp(trump)>=game_points-18, help2(x))
       priority 3
   3{trump} "Declines the help-suit try"
       priority 2
@@ -174,7 +232,7 @@ when asked help_try(x), rho.last=P
   # middle of the raise (Rick, 2026-11-26): show it. Opener tried in his
   # cheapest suit that needs help, so he may need it here too.
   3y  "no help in {x}, help in {y}, game if that is the suit"
-      shows tp(trump)=t_help_help_if_support_points_min..t_help_help_if_support_points_max, !helps(x), !has(A,x), !has(K,x), x>=3, helps(y)
+      shows tp(trump)=t_help_help_if_support_points_min..t_help_help_if_support_points_max, !help1(x), !help2(x), helps(y)
       when  y is not trump, y is not x, y is not S           # below 3M
       sets  ask=help_shown(y), forcing=round
       prefer 0 - cheapest_rank(y)
@@ -189,11 +247,34 @@ when asked help_shown(y), rho.last=P
   3{trump} "no help where I need it, sign off"
       priority 2
 
+# The slam route: whatever the answer (4M accepts, 3M declines), the
+# captain with the survey for slam goes on to the keycard ask; a try
+# that was only a try signs off or passes below (the survey says game).
+when answered help_try(x), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+  4N  "Keycard ask after the help-suit try in {x}, slam"
+      when  we.keycards(trump).min<=4, captain_slam_pays(trump)
+      sets  ask=keycards(trump)
+      artificial
+      priority 14
+when answered resp_try(y), rho.last=P, partner.last=3{trump} | partner.last=4{trump}
+  4N  "Keycard ask after the help-suit try in {y}, slam"
+      when  we.keycards(trump).min<=4, captain_slam_pays(trump)
+      sets  ask=keycards(trump)
+      artificial
+      priority 14
+
 # Opener after a sign-off: the try was all opener had. Priority above
 # the control bids (12), which would otherwise read a limited hand's
 # slam values into it.
+# A try made on game or better values (the slam try, or a hand above the
+# invitational range) never passes the decline: game at least (Rick,
+# 2026-12-21); the keycard ask above outranks it while the survey says slam.
 when answered help_try(x), rho.last=P, partner.last=3{trump}
   P   "No further bid"
+      when  try_values(trump)
+      priority 13
+  4{trump}  "Game anyway; the try was made on game values and partner's decline does not stop me"
+      when  !try_values(trump)
       priority 13
 when answered help_shown(y), rho.last=P, partner.last=3{trump}
   P   "No further bid"

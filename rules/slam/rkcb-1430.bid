@@ -118,7 +118,7 @@ when rkcb, we.trump is suit, !minor_given_way, !asked, !nt_opener_limited, we.fo
   # limited hand). With a side suit unprotected the control bid comes
   # first (control-bids.bid). Before any ask (`partner.last < 4N`).
   4N  "Keycard ask in {trump}"
-      when  captain_major, partner.last < 4N, captain_survey(trump), !side_suit_uncontrolled
+      when  captain_major, partner.last < 4N, captain_survey(trump)   # controls preferred, not required (Rick 2026-12-21): the survey weighs the uncontrolled suit
       when  we.keycards(trump).min <= 4
       sets  ask=keycards(trump)
       artificial

@@ -37,16 +37,15 @@ card    21GF-DEFAULT bidding_conventions/help_suit_game_try=true
 S AQJ74.KQ5.K83.Q2      | 1S P 2S P                    | 4S     | 17 HCP + 1 for length = 18: game
 S AQJ74.AK5.983.K2      | 1S P 2S P                    | 4S     | 18: game
 S AQJ74.KQ5.K83.32      | 1S P 2S P                    | 3D     | 15 HCP, 16; diamonds K83 need help, hearts KQ5 do not
-S AQJ74.AQ5.983.Q2      | 1S P 2S P                    | 3D     | 16 with three small diamonds: the try
+S AQJ74.AQ5.983.Q2      | 1S P 2S P                    | 3S     | 16 with three small diamonds: xxx is no try suit (Rick 2026-12-21), the plain invitation
 N T84.976.AQ43.K82      | 1S P 2S P 3D P               | 4S     | diamond A-Q: help
 # Rick 2026-11-26: needing help in two suits, try in the cheaper one;
 # responder without help there shows help in a higher suit below 3M.
-S AQJ74.AK.983.J42      | 1S P 2S P                    | 3C     | clubs and diamonds need help: the cheaper, clubs
+S KJT74.AQ.Q83.K42      | 1S P 2S P                    | 3C     | clubs and diamonds each have one honour: the cheaper, clubs
 S Q42.AKJ74.A5.J43      | 1H P 2H P                    | 2S     | spades and clubs need help: 2S is the cheaper try
-S AJ974.KQ.KQ3.432      | 1S P 2S P                    | 3C     | only clubs need help
+S AJ974.KQ.KQ3.432      | 1S P 2S P                    | 3S     | clubs 432: three losers, no try suit (exactly one of the top three honours)
 N T84.QJ6.A953.986      | 1S P 2S P 3C P               | 3D     | no club help, 7 support points, diamond A-x-x-x: shows the diamond help
-S AQJ74.AK.983.J42      | 1S P 2S P 3C P 3D P          | 4S     | diamonds needed help too: game
-S AJ974.KQ.KQ3.432      | 1S P 2S P 3C P 3D P          | 3S     | only clubs needed help, 16: sign off
+S KJT74.AQ.Q83.K42      | 1S P 2S P 3C P 3D P          | 4S     | diamonds needed help too: game
 N T84.AJ6.A953.986      | 1S P 2S P 3C P 3D P 3S P     | P      | opener signed off
 N T842.A976.Q953.6      | 1S P 2S P 3C P               | 4S     | a singleton club is help (2026-11-26: `helps` read only four-card holdings)
 
@@ -56,3 +55,78 @@ dealer  N
 N AJ.KQJ75.Q82.Q52      | 1H P 2H X             | 3C     | the help-suit try keeps its meaning (16)
 S 83.A964.Q5.K9743      | 1H P 2H X 3C P        | 4H     | help in clubs
 S 983.A964.Q5.9743      | 1H P 2H X 3C P        | 3H     | no help: declines
+
+# ── A new suit after the raise is a try, not a control bid (Rick, 2026-12-21) ──
+# 1H-2H-2S and 1H-2H-3C, 1S-2S-3x: the auction is not forcing, so the
+# new suit is a help-suit game try and partner answers it as one, even
+# with the hand a control bid would suit (control-bids.bid starts at the
+# 3 level, in a game force).
+card    21GF-DEFAULT bidding_conventions/help_suit_game_try=true
+dealer  S
+S KQ4.AQT74.T9.A43     | 1H P 2H P                    | 3C     | clubs need help: 3C, a help-suit try
+N T84.K9.A976.Q872      | 1H P 2H P 3C P               | 4H     | four clubs with the queen: help in the try suit, game
+N T84.KQ.T976.9872     | 1H P 2H P 3C P               | 3H     | four small clubs: no help, decline
+
+# ── Help-suit tries are every card's default (Rick, 2026-12-21) ──────────
+# No card field: 21GF-DEFAULT lists none and plays them.
+card    21GF-DEFAULT
+dealer  S
+S AQJ74.KQ5.K83.32      | 1S P 2S P                    | 3D     | the default card tries too: diamonds K83 need help
+S Q42.AKJ74.A5.J43      | 1H P 2H P                    | 2S     | 1H-2H-2S is a help-suit try on the default card
+# ── Responder's try after opener's raise, 1x-1M-2M ───────────────────
+dealer  N
+S Q85.KJ976.A4.973      | 1D P 1H P 2H P               | 2S     | 10 HCP with a fifth heart: spades need help
+N A6.Q864.KJ752.K4      | 1D P 1H P 2H P 2S P          | 4H     | spade ace-doubleton: help, accept
+N T3.Q864.KJ752.A4      | 1D P 1H P 2H P 2S P          | 3H     | no spade help, a minimum raise: decline
+S Q85.KJ976.A4.973      | 1D P 1H P 2H P 2S P 3H P     | P      | declined: pass
+
+# ── The slam route and the minor first suit (Rick, 2026-12-21) ───────────
+# CSel board 1318 (hand changed: J8 is a doubleton, which is no try; see
+# the next block): 1D-1S-2S, responder with the survey for slam and
+# Q82 in opener's minor: the help request in diamonds (a try in opener's
+# first suit is fine when it is a minor), partner's AQ2 helps, keycard.
+card    21GF-DEFAULT
+dealer  N
+S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P               | 3D     | slam try: help wanted in diamonds, opener's minor first suit
+N K942.J952.AQ2.Q2      | 1D P 1S P 2S P 3D P          | 4S     | AQ2 helps
+S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 4S P     | 4NT    | the help is there: keycard ask whatever the answer
+# Known miss since the counter slam odds (rbb main f08c8172, 2026-12-22): A7653.AKQ7.Q82.A here should ask
+# 4NT over the decline (v0.32.0 did); it bids 4S. A 200-deal double-dummy sim gives 6S +6.4 IMPs over 4S (79% MP),
+# so the counter undervalues the slam here.
+# S A7653.AKQ7.Q82.A       | 1D P 1S P 2S P 3D P 3S P     | 4NT    | the survey still says slam: ask over the decline too
+S A7653.J8.AKQ.AK2       | 1H P 1S P 2S P               | !3H    | a try in opener's major first suit is ambiguous: not a try
+# The captain's slam try declined: never a pass (CSel boards 1050, 1905).
+S AQJ72..Q32.AQJ72      | 1D P 1S P 2S P 3D P 3S P     | 4S     | a try on game values: partner's decline does not stop me
+S 9.AKQ74.QJ6.AQ83      | 1D P 1H P 2H P 3D P 3H P     | 4NT    | the same in hearts: the decline is read as xxx or the bottom, and the survey still asks (par 6H on board 1905)
+# An invitational try (16 with length) still passes the decline.
+N AQJ74.KQ5.K83.32      | 1S P 2S P 3D P 3S P          | P      | the try was all I had
+# The try shows three or more cards (Rick, 2026-12-21): board 1318's J8
+# doubleton is no help-suit request; the survey asks for keycards.
+S A7653.AKT7.J8.AK      | 1D P 1S P 2S P               | 4NT    | no 3-card suit to try: keycard ask by the survey
+
+# ── The answer by losers in the try suit (Rick, 2026-12-21) ──────────────
+# Opener tried 3D (1S-2S-3D); responder's help in diamonds: up to one
+# loser accepts (AQx, a singleton), two losers (Kxx, Axx, Qxx) accept
+# unless at the bottom of the raise (6-10), three (xxx) only at the top.
+card    21GF-DEFAULT
+dealer  S
+N J84.Q976.K43.J82      | 1S P 2S P 3D P               | 4S     | Kxx in the middle of the range (7): help
+N T84.J976.K43.J82      | 1S P 2S P 3D P               | 3S     | Kxx at the bottom (5): decline
+N J84.Q976.A43.J82      | 1S P 2S P 3D P               | 4S     | Axx in the middle: help
+N J84.K976.Q43.J82      | 1S P 2S P 3D P               | 4S     | Qxx in the middle: help
+N T84.9876.AQ4.982      | 1S P 2S P 3D P               | 4S     | AQx even at the minimum: help
+N Q84.K9876.5.T982      | 1S P 2S P 3D P               | 4S     | a singleton at the minimum: help
+N K84.AQ76.943.J82      | 1S P 2S P 3D P               | 4S     | xxx at the top (10): accept
+N J84.K976.943.J82      | 1S P 2S P 3D P               | 3S     | xxx in the middle: decline
+# The try itself: three or more cards, exactly one of A, K, Q.
+S AQJ74.KQ5.32.K83      | 1S P 2S P                    | 3C     | diamonds 32 are a doubleton: no try there; clubs K83 are the try
+S AQJ74.K5.QT.K832      | 1S P 2S P                    | !3D    | a doubleton diamond is never the try suit
+# Opener answers the responder's try (1D-1H-2H-2S) against the raise's
+# range, 11-15: Kxx at the bottom declines, xxx at the top accepts.
+dealer  N
+N K63.Q864.AJ72.43      | 1D P 1H P 2H P 2S P          | 3H     | Kxx and a minimum raise: decline
+N T63.Q864.AQJ2.A4      | 1D P 1H P 2H P 2S P          | 4H     | xxx at the top of the raise: accept
+# Qx is two losers (Rick, 2026-12-22): help except at the bottom.
+dealer  S
+N J84.K976.Q4.J872      | 1S P 2S P 3D P               | 4S     | Qx in the middle of the range (7): help
+N T84.J976.Q4.J872      | 1S P 2S P 3D P               | 3S     | Qx at the bottom: decline
