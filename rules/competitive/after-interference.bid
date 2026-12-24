@@ -266,14 +266,14 @@ after 1x (1y) 2y (3y) 4x (P) when x is C | x is D, y is not x
 # is fit-showing when the card plays those (fit-showing-jumps.bid).
 # With `strong`, the 13+ jumps above (when a new suit is not forcing).
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_hcp_min}-7 HCP"
-      shows S>=6, hcp=t_weak_jump_shift_hcp_min..t_redouble_8_hcp_min-1
+  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows S>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x<=2 | x is C | x is D
       priority 2
       sets  limit=preempt
-  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_hcp_min}-7 HCP"
-      shows H>=6, hcp=t_weak_jump_shift_hcp_min..t_redouble_8_hcp_min-1
+  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows H>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x<=2 | x is C | x is D
       priority 2
@@ -285,26 +285,26 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
 # the two-level suit, as BBA bids it: after-interference.test). GIB reads these as strong (free bid, 15+) and
 # Brill as natural; with a strong hand we bid the forcing new suit.
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  jump(S) "Weak jump shift: seven or more spades, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows S>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  jump(S) "Weak jump shift: seven or more spades, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows S>=7, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not S, y is not S, cheapest_rank(S) >= 10, cheapest_rank(S) <= 13
       when  x<=2 | x is C | x is D
       priority 2
       sets  limit=preempt
-  jump(H) "Weak jump shift: seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows H>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  jump(H) "Weak jump shift: seven or more hearts, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows H>=7, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not H, y is not H, cheapest_rank(H) >= 10, cheapest_rank(H) <= 13
       when  x<=2 | x is C | x is D
       priority 2
       sets  limit=preempt
-  jump(D) "Weak jump shift: seven or more diamonds, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows D>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  jump(D) "Weak jump shift: seven or more diamonds, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows D>=7, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not D, y is not D, cheapest_rank(D) >= 10, cheapest_rank(D) <= 13
       when  x<=2 | x is C | x is D
       priority 2
       sets  limit=preempt
-  jump(C) "Weak jump shift: seven or more clubs, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows C>=7, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  jump(C) "Weak jump shift: seven or more clubs, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows C>=7, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not C, y is not C, cheapest_rank(C) >= 10, cheapest_rank(C) <= 13
       when  x<=2 | x is C | x is D
       priority 2
@@ -318,14 +318,14 @@ after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
 # priority: 7-card hands it takes bid it (measured: 1C (1D) 3H took
 # weak jumps and lost).
 after 1x (1y) when y is not x, js is weak, !passed_hand | !fsj
-  3S  "preemptive jump, seven or more spades, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows S>=t_preempt_length_min, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  3S  "preemptive jump, seven or more spades, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows S>=t_preempt_length_min, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not S, y is not S, cheapest_rank(S) <= 8
       when  x is C | x is D
       priority 1
       sets  limit=preempt
-  3H  "preemptive jump, seven or more hearts, {t_weak_jump_shift_3_hcp_min}-{t_weak_jump_shift_hcp_max} HCP"
-      shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_3_hcp_min..t_weak_jump_shift_hcp_max
+  3H  "preemptive jump, seven or more hearts, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows H>=t_preempt_length_min, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is not H, y is not H, cheapest_rank(H) <= 8
       when  x is C | x is D
       priority 1
@@ -705,19 +705,19 @@ after 1x (X) when !tfr | x is C | x is D
       shows x>=6, hcp+length_points<=t_band_8_points_min-1
       when  x is C | x is D
       sets  limit=preempt
-  3S  "preempt, seven or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows S>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
+  3S  "preempt, seven or more spades, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows S>=t_preempt_length_min, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1
       when  x is C | x is D | x is H
       when  x is not H | !spl
       priority 2
       sets  limit=preempt
-  3H  "preempt, seven or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows H>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
+  3H  "preempt, seven or more hearts, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows H>=t_preempt_length_min, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1, S<=3
       when  x is C | x is D
       priority 2
       sets  limit=preempt
-  3D  "preempt, seven or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows D>=t_preempt_length_min, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
+  3D  "preempt, seven or more diamonds, {t_weak_jump_shift_hcp_min}-5 HCP"
+      shows D>=t_preempt_length_min, hcp>=t_weak_jump_shift_hcp_min, hcp<=t_band_6_points_min-1, S<=3, H<=3
       when  x is C
       priority 2
       sets  limit=preempt
@@ -783,23 +783,23 @@ after 1x (X) 2N (P) 3x (P) when x is C | x is D, jordan_m | trus_m
 # the fit-showing jump there (fit-showing-jumps.bid gives way). Opener
 # passes unless something else fits better.
 after 1x (X) when xjs is weak, !passed_hand
-  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows S>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1
+  jump(S) "Weak jump shift: six or more spades, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows S>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1
       when  x is not S
       priority 2
       sets  limit=preempt
-  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows H>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3
+  jump(H) "Weak jump shift: six or more hearts, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows H>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1, S<=3
       when  x is not H
       priority 2
       sets  limit=preempt
-  jump(D) "Weak jump shift: six or more diamonds, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows D>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
+  jump(D) "Weak jump shift: six or more diamonds, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows D>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1, S<=3, H<=3
       when  x is not D
       priority 2
       sets  limit=preempt
-  jump(C) "Weak jump shift: six or more clubs, {t_weak_jump_shift_5_hcp_min}-9 HCP"
-      shows C>=6, hcp=t_weak_jump_shift_5_hcp_min..t_splinter_singleton_void_hcp_min-1, S<=3, H<=3
+  jump(C) "Weak jump shift: six or more clubs, {t_weak_jump_shift_hcp_min}-3 HCP"
+      shows C>=6, hcp>=t_weak_jump_shift_hcp_min, hcp+length_points<=t_band_6_points_min-1, S<=3, H<=3
       when  x is not C
       priority 2
       sets  limit=preempt

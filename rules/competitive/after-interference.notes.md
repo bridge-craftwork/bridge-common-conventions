@@ -968,6 +968,30 @@ reading three or more (`P 2H P: 3H -> 2NT`, `4H -> 3NT`, +). Whole
 scenario set, `--limit 50`: 32 of 17,205 boards changed, +13.3 (+0.41
 per changed board, halves differ).
 
+## Weak jump shifts are 2-3 HCP (Rick, 2026-12-24)
+
+Brill daily 2026-12-23, MP board 5: South 2.T987432.JT.Q72, 1C (X): we
+bid 1H; the weak jump (a preempt) was the call. Rick: a weak jump shift
+is normally 2-3 HCP; with 4 HCP and the two length points of a six-card
+suit (six total points) responder makes the simple response. So:
+- over their one-level overcall, the six-card jump to the two level is
+  `hcp+length_points<=5` (2-3 HCP), was 2-7 HCP;
+- the seven-card jump to the three level (over an overcall, or over
+  their takeout double) is at most 5 HCP (a seven-card suit carries three
+  length points, so its HCP count is used, as the board-5 hand needs:
+  4 HCP, 3H), was 3-8 and 5-9 HCP;
+- over a takeout double the card's `vs_to_double.jump_shift=weak` six-card
+  jump follows the same 2-3 HCP; the read-only reading of the opponents'
+  jump over our double (a card that does not say weak) keeps its wide 5-9;
+- the free one-level response above them starts at six total points
+  (`t_band_6_points_min`), so the top of the jump and the floor of the
+  response meet without a gap in competition.
+- Not changed: the uncontested weak jump shift (`responses.bid`, 2-5 HCP,
+  six cards), because the uncontested one-level response needs 6 HCP
+  (`general.min_hcp_respond`), and a four-HCP six-card hand would have no
+  call between them. Open question for Rick: should the uncontested
+  response floor be six total points as well (a broader change)?
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
@@ -1041,3 +1065,4 @@ on any card that does not say otherwise (not fit-showing jumps, not transfers
 after double). It is described only (`bare(C), !bare(C)`): our own responder
 after their double of our opening keeps main's calls (redouble, pass, free
 suit). Rick 2026-12-23.
+- Weak jump shifts are 2-3 HCP (Rick, 2026-12-24): Brill daily 2026-12-23 MP board 5; the earlier ranges are Bridge Bum and BBA (see the section above on weak jump shifts); the new top is Rick's ruling.
