@@ -151,8 +151,8 @@ S 9.83.8732.QJ7632          | 1C 1H   | 3C     | six clubs and 4 HCP: preempt
 # Jump shifts over their one-level overcall: weak on the 21GF cards
 # (competitive.jump_shift_after_overcall = weak), two level only.
 card    21GF-DEFAULT
-S 82.KQT874.93.854          | 1C 1D   | 2H     | weak jump shift: six hearts, 5 HCP
-S KQT874.82.93.854          | 1D 1H   | 2S     | weak jump shift in spades
+S 82.KQT874.93.854          | 1C 1D   | 1H   | 7 total points: the simple response, not a weak jump (Rick 2026-12-24)
+S KQT874.82.93.854          | 1D 1H   | 1S   | 7 total points: the simple response, not a weak jump (Rick 2026-12-24)
 S 82.KQT874.93.854          | 1C 1S   | X      | a three-level jump is not weak: the negative double
 S 92.KQT874.93.854          | 1S 1N   | P      | not over their notrump
 N KJ3.A5.K962.Q932          | 1C 1D 2H P | P   | opener passes the weak jump
@@ -171,10 +171,10 @@ N AKJ98.Q9.K96.Q32          | 1S 2H X P | 2S  | the same at the two level
 # = weak): six cards and 5-9 HCP; the fit-showing jump gives way.
 card    Basic-Bridge vs_to_double.jump_shift=weak
 dealer  N
-S 85.KJT972.Q4.J73          | 1C X            | 2H   | six hearts, 7 HCP: preemptive
+S 85.KJT972.Q4.J73          | 1C X            | 1H   | 7 HCP: the simple response, not preemptive (Rick 2026-12-24)
 card    21GF-GIB vs_to_double.jump_shift=weak
 dealer  N
-S 85.KJT972.Q4.J73          | 1C X            | 2H   | the same where the card also plays fit-showing jumps
+S 85.KJT972.Q4.J73          | 1C X            | 1H   | 7 HCP: the simple response (Rick 2026-12-24)
 
 # Opener when they compete over the negative double (Rick, 2026-11-27;
 # Brill problem boards F1, rusty-bidding-bot
@@ -218,7 +218,7 @@ S 84.97.J5.KQJ9842          | 1S X    | 2C     | seven good clubs, 7 HCP and 10 
 S 84.K73.95.KQJ984          | 1S X    | XX     | 11 with 9 HCP: the redouble first
 S 84.873.95.KQJ984          | 1S X    | P      | 8 total points: too weak for the free bid
 S K84.A7.KJ53.Q984          | 1H X    | 3NT    | 13 balanced, no fit: to play
-S 8.KQJ9842.95.984          | 1D X    | 3H     | seven hearts and 6: preempt
+S 8.KQJ9842.95.984          | 1D X    | 1H   | seven hearts and 6 HCP: the simple response (Rick 2026-12-24: a seven-card jump is at most 5 HCP)
 S 84.73.952.KJ9842          | 1C X    | 3C     | six clubs and 4: preemptive raise
 card    Brill
 S 84.A73.95.KQJ942          | 1C X    | 2NT    | Truscott: six clubs and 10 (the Brill card)
@@ -240,7 +240,7 @@ vul     None
 S 8.KJ74.AQ953.J84          | 1H X    | 3S     | four hearts, a singleton spade, 11: splinter (Brill card)
 S KQ74.KJ74.A9532.          | 1S X    | 4C     | four spades, a club void, 13: splinter (Brill card)
 card    Basic-Bridge
-S KQJ9842.84.95.84          | 1H X    | 3S     | elsewhere 3♠ is a preempt: seven spades and 6
+S KQJ9842.84.95.84          | 1H X    | 1S   | seven spades and 6 HCP: the simple response (Rick 2026-12-24)
 # Rick, 2026-11-30 (Brill daily 2026-11-23 IMP board 1): three quick
 # tricks are a source of defence, so the four spades sit.
 dealer  N
@@ -262,9 +262,9 @@ S KQ5.84.AJ75.Q963          | 1D 2H               | 3H     | four diamonds, no s
 card    Brill competitive.jump_shift_after_overcall=weak
 dealer  N
 vul     None
-S 54.KQJ8642.Q3.95          | 1C 1D   | 3H | double jump over their overcall: preemptive, seven hearts, 8 HCP (2-7 bids the weak jump)
-S KQJ9762.54.Q3.95          | 1C 1H   | 3S | double jump: seven spades, 8 HCP
-S KQJ9762.54.Q3.95          | 1D 1H   | 3S | the same over 1D
+S 54.KQJ8642.Q3.95          | 1C 1D   | 1H   | seven hearts, 7 HCP: the simple response (Rick 2026-12-24; the jump is at most 5 HCP)
+S KQJ9762.54.Q3.95          | 1C 1H   | 1S   | seven spades, 8 HCP: the simple response
+S KQJ9762.54.Q3.95          | 1D 1H   | 1S   | the same over 1D
 
 card    Brill
 dealer  N
@@ -361,3 +361,16 @@ S 865.K4.AK7.KJ852         | 1C 2S 3S X XX P    | 5C     | after the redouble: g
 card    Brill
 dealer  N
 E 832.AJ8.AJ6.K986          | P 1C 1S X P | 2H | three hearts, minimum: raise the double's four
+
+# Weak jump shifts are 2-3 HCP: with 4 HCP and the two length points of a
+# six-card suit (six total points) responder makes the simple response
+# (Rick 2026-12-24; Brill daily 2026-12-23 MP board 5). Seven cards jump
+# to the three level on up to 5 HCP.
+card    21GF-DEFAULT
+dealer  N
+vul     NS
+# seat hand | auction | expect | why
+S 2.T987432.JT.Q72          | 1C X | 3H | board 5: seven hearts, 4 HCP: the preemptive jump, not 1H
+S 32.KT9843.J72.82          | 1C X | 1H | six hearts, 4 HCP and 6 total points: the simple response
+S 32.QT9843.J72.82          | 1C 1D | 2H | over an overcall: weak jump shift
+S 32.KT9843.J72.82          | 1C 1D | 1H | over an overcall: 6 total points, a free one-level bid
