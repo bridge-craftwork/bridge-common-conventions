@@ -920,10 +920,10 @@ after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
 # has balancing.bid. penalty-doubles.bid stays out of this auction.
 after 1x (1y) P (2y) | 1x (1y) P (3y) | 1x (2y) P (3y) when y is not x
   X   "Takeout: of their raised overcall, short in {y}, {x} and the unbid suits, {t_takeout_raise_short_hcp_min}+ HCP"
-      shows hcp>=t_takeout_raise_short_hcp_min, y<=2, x>=4
+      shows hcp>=t_takeout_raise_short_hcp_min, y<=2, x>=4, x<=5
       shows (S>=2 | x is S | y is S), (H>=2 | x is H | y is H), (D>=2 | x is D | y is D), (C>=2 | x is C | y is C)
   X   "Takeout: of their two-level raise, short in {y}, {x} and the unbid suits, 12+ HCP"
-      shows hcp>=12, y<=2, x>=4
+      shows hcp>=12, y<=2, x>=4, x<=5
       shows (S>=2 | x is S | y is S), (H>=2 | x is H | y is H), (D>=2 | x is D | y is D), (C>=2 | x is C | y is C)
       when  they.level=2
       priority -1

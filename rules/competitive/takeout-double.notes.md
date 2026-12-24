@@ -716,8 +716,8 @@ Scope (narrow on purpose):
   in the direct seat, responder's pass, RHO raised his partner's overcall
   to the two or three level. Never at the four level or in the pass-out
   seat (balancing.bid).
-- The double: short in their suit (at most two), four or more of
-  opener's suit, two or more in every other suit; 13+ HCP (the card's
+- The double: short in their suit (at most two), four or five of
+  opener's suit (not a six-card suit: that hand rebids it), two or more in every other suit; 13+ HCP (the card's
   `takeout_raise_short.hcp_min`), 12+ over a two-level raise.
 - Advancer: a good five-card (or longer) stack of theirs passes; a
   five-card suit, partner's suit with three or more, a four-card suit,
