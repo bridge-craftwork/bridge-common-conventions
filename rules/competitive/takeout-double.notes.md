@@ -698,6 +698,46 @@ differ: no loss, adopted.
 hands cue first. Advancer: game with six or more total points and a
 doubleton in the major, else pass. Measurement below in the PR.
 
+## Opener's double of their raised overcall (Rick, 2026-12-24)
+
+Brill daily 2026-12-23, MP board 3 (EW vulnerable, dealer S): 1D (1H) P
+(3H) X. Brill's own explanation of the double was takeout (2+ spades, at
+most 2 hearts, 4+ diamonds, 14-21 HCP). Our engine read it as penalty
+(`penalty-doubles.bid`, "their three-level part score, the balance is
+ours" and "Penalty double of their hearts"), so South passed J8.T93.942.86542
+and 3HX made with an overtrick.
+
+Rick's ruling: opener's double of a raised overcall, when partner has
+passed, is takeout. The penalty reading stays for the other cases those
+rules cover.
+
+Scope (narrow on purpose):
+- `1x (1y) P (2y) X`, `1x (1y) P (3y) X` and `1x (2y) P (3y) X`: opener
+  in the direct seat, responder's pass, RHO raised his partner's overcall
+  to the two or three level. Never at the four level or in the pass-out
+  seat (balancing.bid).
+- The double: short in their suit (at most two), four or more of
+  opener's suit, two or more in every other suit; 13+ HCP (the card's
+  `takeout_raise_short.hcp_min`), 12+ over a two-level raise.
+- Advancer: a good five-card (or longer) stack of theirs passes; a
+  five-card suit, partner's suit with three or more, a four-card suit,
+  then the longest, cheapest first. Board 3's hand bids 4C.
+- Where responder has called (a negative double or a bid before the
+  raise), or opener has already bid again, nothing changes: those
+  doubles stay with `penalty-doubles.bid` and the cooperative doubles of
+  after-interference.bid.
+- The penalty rules (`pen_spot`, `e_spot` in `penalty-doubles.bid`) are
+  gated by `opener_vs_raise(x)`, so that opener's own hand and partner's
+  reading agree: with both rules open, the opener with four good hearts
+  would double for penalty and partner would read takeout.
+
+Open: the exact floors (13 HCP, 4+ in his suit, 2+ elsewhere) are a
+first cut from Brill's explanation, measured by the compare tripwire only
+(PR description); the shape for 2+ in the other major, which Brill allows,
+makes a four-level advance with a doubleton likely, and the penalty
+option for opener with a heart stack over a three-level raise is now
+gone (he passes, or bids). Not measured by a targeted deal set.
+
 ## Sources
 
 - **Rick's rulings:** the double (12 total points and three cards in
@@ -746,3 +786,8 @@ doubleton in the major, else pass. Measurement below in the PR.
   notrump 19-21 rather than 18-19 (our 1NT overcall covers 15-18); the cue
   bid is forcing for one round only; the answers and the doubler's
   continuation are ours.
+- Opener's double of their raised overcall (Rick, 2026-12-24): Brill daily
+  2026-12-23 MP board 3 and Brill's own `/explain` of the double
+  (takeout: 2+ spades, at most 2 hearts, 4+ diamonds, 14-21 HCP). Advancer's
+  answers: standard practice, not yet cited. Where we differ: 13 HCP, not
+  14, and two or more in each other suit as Brill says.

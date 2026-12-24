@@ -228,3 +228,45 @@ N AKQJ75.K2.A53.K2          | 1C X P 1H P                    | 2S   | 20 HCP and
 N AKQJ75.A2.A53.K2          | 1C X P 1H P                    | 2C   | 22 HCP: game-going, the cue bid first
 S 63.J52.9876.8742          | 1C X P 1H P 2S P               | P    | 3 total points: declines
 S K3.J52.Q876.8742         | 1C X P 1H P 2S P               | 4S   | a doubleton and 6 total points: game
+
+card    21GF-DEFAULT
+dealer  S
+vul     EW
+
+# Opener's double of their raised overcall, partner having passed, is
+# takeout (Rick 2026-12-24; Brill daily 2026-12-23 MP board 3).
+# seat hand | auction | expect | why
+N AK82.5.KQ73.Q986    | P P 1D 1H P 3H     | X    | board 3: 14 HCP, a singleton heart and four diamonds: takeout over the preemptive raise
+S J8.T93.942.86542           | P P 1D 1H P 3H X P | 4C   | board 3 (was a penalty pass, 3HX making): five clubs, the cheapest advance
+S 83.KQJT9.942.865           | P P 1D 1H P 3H X P | P    | five good hearts: the penalty pass is for trump length and strength
+N AK82.5.KQ73.Q986    | P P 1D 1H P 2H     | X    | the two-level raise: 14 HCP short in hearts, takeout too
+N AK82.A52.KQ73.Q8     | P P 1D 1H P 3H     | P    | three hearts and no shortness: no takeout, no penalty double either
+N 82.AKQ5.KQ73.Q86    | P P 1D 1H P 3H     | P    | four hearts over the raiser: the penalty double needs 20 and a trump stack, not shape
+
+card    21GF-GIB
+dealer  S
+vul     EW
+
+# Opener's double of their raised overcall, partner having passed, is
+# takeout (Rick 2026-12-24; Brill daily 2026-12-23 MP board 3).
+# seat hand | auction | expect | why
+N AK82.5.KQ73.Q986    | P P 1D 1H P 3H     | X    | board 3: 14 HCP, a singleton heart and four diamonds: takeout over the preemptive raise
+S J8.T93.942.86542           | P P 1D 1H P 3H X P | 4C   | board 3 (was a penalty pass, 3HX making): five clubs, the cheapest advance
+S 83.KQJT9.942.865           | P P 1D 1H P 3H X P | P    | five good hearts: the penalty pass is for trump length and strength
+N AK82.5.KQ73.Q986    | P P 1D 1H P 2H     | X    | the two-level raise: 14 HCP short in hearts, takeout too
+N AK82.A52.KQ73.Q8     | P P 1D 1H P 3H     | P    | three hearts and no shortness: no takeout, no penalty double either
+N 82.AKQ5.KQ73.Q86    | P P 1D 1H P 3H     | P    | four hearts over the raiser: the penalty double needs 20 and a trump stack, not shape
+
+card    Brill-GIB-BBO
+dealer  S
+vul     EW
+
+# Opener's double of their raised overcall, partner having passed, is
+# takeout (Rick 2026-12-24; Brill daily 2026-12-23 MP board 3).
+# seat hand | auction | expect | why
+N AK82.5.KQ73.Q986    | P P 1D 1H P 3H     | X    | board 3: 14 HCP, a singleton heart and four diamonds: takeout over the preemptive raise
+S J8.T93.942.86542           | P P 1D 1H P 3H X P | 4C   | board 3 (was a penalty pass, 3HX making): five clubs, the cheapest advance
+S 83.KQJT9.942.865           | P P 1D 1H P 3H X P | P    | five good hearts: the penalty pass is for trump length and strength
+N AK82.5.KQ73.Q986    | P P 1D 1H P 2H     | X    | the two-level raise: 14 HCP short in hearts, takeout too
+N AK82.A52.KQ73.Q8     | P P 1D 1H P 3H     | P    | three hearts and no shortness: no takeout, no penalty double either
+N 82.AKQ5.KQ73.Q86    | P P 1D 1H P 3H     | P    | four hearts over the raiser: the penalty double needs 20 and a trump stack, not shape

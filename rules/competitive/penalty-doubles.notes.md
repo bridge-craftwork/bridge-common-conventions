@@ -1598,3 +1598,6 @@ scenario, the 100,000 random deals).
   100,000 random deals (`errors_diff.py --judge doubling`) and the
   10,000-board BEN match above.
 - Rick, 2026-12-06 (through the measurement session): approval to build steps 1, 2 and 4 of the part-score double study (rusty-bidding-bot 1b5d73e, docs/reviews/2026-12-06-partscore-double-features.md) under the adoption rule; the measurements above (100,000 random deals at MP and at IMPs, the 10,000-board BEN match) decided against them.
+- Opener's double of their raised overcall (Rick, 2026-12-24): takeout, read
+  by `takeout-double.bid` (see its notes); `pen_spot` and `e_spot` are gated
+  with `opener_vs_raise`. Brill daily 2026-12-23 MP board 3.
