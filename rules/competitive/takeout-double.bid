@@ -910,30 +910,26 @@ after (1x) P (3x) | (1x) P (3x) P (P) when x is H | x is S
   X   "Takeout: of their limit raise, the other major, the minors, 13+ HCP"
       shows hcp>=t_takeout_limit_raise_hcp_min, x<=1, H>=4 | x is H, S>=4 | x is S, C>=3, D>=3
 
-# Opener's double of their raised overcall, partner having passed
+# Opener's double of their three-level raise of an overcall, partner having passed
 # (Rick, 2026-12-24; Brill daily 2026-12-23 MP board 3: 1D (1H) P (3H) X
 # was takeout in Brill's /explain, 2+ spades, at most 2 hearts, 4+
 # diamonds, 14-21, and our penalty reading left 3HX making). Short in
 # their suit, length in his own, two or more in each other suit;
-# {t_takeout_raise_short_hcp_min}+ HCP when the advancer must go to the three or four level,
-# one fewer over a two-level raise. Direct seat only: the pass-out seat
+# {t_takeout_raise_short_hcp_min}+ HCP: the advancer must go to the four level.
+# The two-level raise (1S (2S) ...) measured negative and stays penalty
+# for now (notes). Direct seat only: the pass-out seat
 # has balancing.bid. penalty-doubles.bid stays out of this auction.
-after 1x (1y) P (2y) | 1x (1y) P (3y) | 1x (2y) P (3y) when y is not x
+after 1x (1y) P (3y) | 1x (2y) P (3y) when y is not x
   X   "Takeout: of their raised overcall, short in {y}, {x} and the unbid suits, {t_takeout_raise_short_hcp_min}+ HCP"
       shows hcp>=t_takeout_raise_short_hcp_min, y<=2, x>=4, x<=5
       shows (S>=2 | x is S | y is S), (H>=2 | x is H | y is H), (D>=2 | x is D | y is D), (C>=2 | x is C | y is C)
-  X   "Takeout: of their two-level raise, short in {y}, {x} and the unbid suits, 12+ HCP"
-      shows hcp>=12, y<=2, x>=4, x<=5
-      shows (S>=2 | x is S | y is S), (H>=2 | x is H | y is H), (D>=2 | x is D | y is D), (C>=2 | x is C | y is C)
-      when  they.level=2
-      priority -1
 
 # Responder (a passed hand, a few points) answers: a five-card suit, then
 # partner's own suit with three, a four-card suit, the longest suit last;
 # a pass only with a good trump stack of five or more (a penalty pass
 # needs trump length and strength: the double said short in their suit,
 # so the stack is the sitting hand's alone).
-after 1x (1y) P (2y) X (P) | 1x (1y) P (3y) X (P) | 1x (2y) P (3y) X (P) when y is not x
+after 1x (1y) P (3y) X (P) | 1x (2y) P (3y) X (P) when y is not x
   P   "penalty, five or more {y} with two top honours"
       shows y>=5, quality(y)>=good
       priority 2

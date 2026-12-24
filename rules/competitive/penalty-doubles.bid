@@ -92,14 +92,14 @@ define responder_first = partner.opened, me.bids=0, !passed_hand, !me.last=X, !m
 define partner_nt = partner.opened, partner.bids=1, partner.hcp.min>=12, partner.hcp.max - partner.hcp.min <= 3
 
 # Opener's double of their raised overcall, partner having passed
-# (1x (1y) P (2y|3y) X, directly over the raise), is takeout, not
+# (1x (1y) P (3y) X, 1x (2y) P (3y) X, directly over the raise), is takeout, not
 # penalty (Rick, 2026-12-24; Brill daily 2026-12-23 MP board 3, where
 # 1D (1H) P (3H) X was Brill's takeout and our penalty pass left 3HX
 # making). takeout-double.bid reads it; the penalty rules stay out so
 # that both sides read the same call. Opener's double over a raise he
 # met with a bid of his own, or after partner has bid or doubled, is
 # still penalty.
-define opener_vs_raise(x) = me.opened, me.bids=1, !me.last=X, partner.last=P, partner.bids=0, direct, they.level<=3, lho.named(x), rho.named(x)
+define opener_vs_raise(x) = me.opened, me.bids=1, !me.last=X, partner.last=P, partner.bids=0, direct, they.level=3, lho.named(x), rho.named(x)
 
 define pen_spot(x) = natural_theirs(x), settled(x), !partner_nt, !opener_vs_raise(x)
 

@@ -712,13 +712,16 @@ passed, is takeout. The penalty reading stays for the other cases those
 rules cover.
 
 Scope (narrow on purpose):
-- `1x (1y) P (2y) X`, `1x (1y) P (3y) X` and `1x (2y) P (3y) X`: opener
-  in the direct seat, responder's pass, RHO raised his partner's overcall
-  to the two or three level. Never at the four level or in the pass-out
-  seat (balancing.bid).
+- `1x (1y) P (3y) X` and `1x (2y) P (3y) X`: opener in the direct seat,
+  responder's pass, RHO raised his partner's overcall to the three level.
+  Never at the four level or in the pass-out seat (balancing.bid).
+- The two-level raise (`1x (1y) P (2y) X`) is NOT included (Rick,
+  2026-12-24, after the tripwire): the takeout double there measured
+  negative, -8 IMPs on 18 boards (-42 at p = 1) for `1S P 2S`, so it
+  stays with the penalty reading; deferred.
 - The double: short in their suit (at most two), four or five of
   opener's suit (not a six-card suit: that hand rebids it), two or more in every other suit; 13+ HCP (the card's
-  `takeout_raise_short.hcp_min`), 12+ over a two-level raise.
+  `takeout_raise_short.hcp_min`).
 - Advancer: a good five-card (or longer) stack of theirs passes; a
   five-card suit, partner's suit with three or more, a four-card suit,
   then the longest, cheapest first. Board 3's hand bids 4C.
