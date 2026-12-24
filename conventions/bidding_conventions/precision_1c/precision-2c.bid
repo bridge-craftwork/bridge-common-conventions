@@ -153,6 +153,8 @@ after 2C:natural_clubs (P) 3C (P) | 2C:natural_clubs (X) 3C (P)
       priority 2
   3N  "accepts, a maximum, diamonds stopped"        shows hcp>=14, stop(D), D<=2
       priority 2
+  4D  "accepts, a doubleton or singleton diamond and a running club suit, a maximum"   shows D<=2, hcp>=14, C>=6, running_suit
+      priority 3
 after 2C:natural_clubs (P) 3D (P) | 2C:natural_clubs (X) 3D (P)
   3H  "completes the transfer, declines"  alert
       artificial
@@ -161,6 +163,8 @@ after 2C:natural_clubs (P) 3D (P) | 2C:natural_clubs (X) 3D (P)
       priority 2
   3N  "accepts, a maximum, hearts stopped"          shows hcp>=14, stop(H), H<=2
       priority 2
+  4H  "accepts, a doubleton or singleton heart and a running club suit, a maximum"   shows H<=2, hcp>=14, C>=6, running_suit
+      priority 3
 after 2C:natural_clubs (P) 3H (P) | 2C:natural_clubs (X) 3H (P)
   3S  "completes the transfer, declines"  alert
       artificial
@@ -169,6 +173,8 @@ after 2C:natural_clubs (P) 3H (P) | 2C:natural_clubs (X) 3H (P)
       priority 2
   3N  "accepts, a maximum, spades stopped"          shows hcp>=14, stop(S), S<=2
       priority 2
+  4S  "accepts, a doubleton or singleton spade and a running club suit, a maximum"   shows S<=2, hcp>=14, C>=6, running_suit
+      priority 3
 after 2C:natural_clubs (P) 3C (P) 3D (P) | 2C:natural_clubs (X) 3C (P) 3D (P) | 2C:natural_clubs (P) 3D (P) 3H (P) | 2C:natural_clubs (X) 3D (P) 3H (P) | 2C:natural_clubs (P) 3H (P) 3S (P) | 2C:natural_clubs (X) 3H (P) 3S (P)
   P   "declined, pass"                    priority -3
 after 2C:natural_clubs (P) 4C (P) | 2C:natural_clubs (X) 4C (P)

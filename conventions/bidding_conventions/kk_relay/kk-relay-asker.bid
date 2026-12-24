@@ -47,6 +47,15 @@ define kk_puppet_done = answered kk_puppet, partner.last = 4H
 # Spades are the game the puppet leads to: a known fit of eight, no longer one in hearts.
 define kk_spades = we.fit(S).min >= 8, we.fit(S).min >= we.fit(H).min
 
+# Six of a suit needs a known fit of eight, but `we.place` also weighs the seven-card suits the
+# rules forbid at six (PRIMITIVES.md 5.6). The second group (priority 4) places the best of the rest
+# with the six-suits out, so an unfitted six must not push a fitted one aside: a fitted six that is the
+# best once only the other sixes are out wins there (the 6x rules of the second group), and the
+# notrump and game rules of the group give way to it. (Gap 4 of precision-gaps.md, boards 5943, 2417,
+# 9354, 8174: 6NT was placed over a fitted 6D.)
+define kk_six_wins = (we.fit(C).min >= 8, we.place(6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(D).min >= 8, we.place(6D, !6C, !6H, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(H).min >= 8, we.place(6H, !6C, !6D, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(S).min >= 8, we.place(6S, !6C, !6D, !6H, !7C, !7D, !7H, !7S, !7N))
+define kk_six_wins_sc = (we.fit(C).min >= 8, we.place(6C, !4N, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(D).min >= 8, we.place(6D, !4N, !6C, !6H, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(H).min >= 8, we.place(6H, !4N, !6C, !6D, !6S, !7C, !7D, !7H, !7S, !7N)) | (we.fit(S).min >= 8, we.place(6S, !4N, !6C, !6D, !6H, !7C, !7D, !7H, !7S, !7N))
+
 # The Death Response check, per suit with a known eight-card fit: the asker can stop in
 # the game of that suit (4 in a major, 5 in a minor) after any answer partner may give
 # to his next relay, and the game is not itself that relay. A suit with no known fit
@@ -293,46 +302,62 @@ when me.opened, kk_asking, slam_stop, partner.relay.ready, partner.relay.counted
       sets ask=signoff
       priority 5
   P   "KK Relay: the answer is the contract, play it"
-      when we.place(P, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(P, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       priority 4
   3N  "KK Relay: to play, the relay stops"
-      when we.place(3N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(3N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   4S  "KK Relay: to play, the relay stops"
-      when we.place(4S, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(4S, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   4H  "KK Relay: to play, the relay stops"
-      when we.place(4H, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(4H, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   4N  "KK Relay: to play, the relay stops"
-      when we.place(4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5S  "KK Relay: to play, the relay stops"
-      when we.place(5S, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(5S, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5H  "KK Relay: to play, the relay stops"
-      when we.place(5H, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(5H, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5D  "KK Relay: to play, the relay stops"
-      when we.place(5D, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(5D, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5C  "KK Relay: to play, the relay stops"
-      when we.place(5C, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(5C, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5N  "KK Relay: to play, the relay stops"
-      when we.place(5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(5N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   6N  "KK Relay: to play, the relay stops"
-      when we.place(6N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins, we.place(6N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6S  "KK Relay: to play, the relay stops"
+      when we.fit(S).min >= 8, we.place(6S, !6C, !6D, !6H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6H  "KK Relay: to play, the relay stops"
+      when we.fit(H).min >= 8, we.place(6H, !6C, !6D, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6D  "KK Relay: to play, the relay stops"
+      when we.fit(D).min >= 8, we.place(6D, !6C, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6C  "KK Relay: to play, the relay stops"
+      when we.fit(C).min >= 8, we.place(6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
 
@@ -394,42 +419,58 @@ when me.opened, kk_asking, slam_stop, partner.relay.ready, partner.relay.counted
       sets ask=signoff
       priority 5
   P   "KK Relay: the answer is the contract, play it"
-      when we.place(P, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(P, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       priority 4
   3N  "KK Relay: to play, the relay stops"
-      when we.place(3N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(3N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   4S  "KK Relay: to play, the relay stops"
-      when we.place(4S, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(4S, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   4H  "KK Relay: to play, the relay stops"
-      when we.place(4H, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(4H, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5S  "KK Relay: to play, the relay stops"
-      when we.place(5S, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(5S, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5H  "KK Relay: to play, the relay stops"
-      when we.place(5H, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(5H, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5D  "KK Relay: to play, the relay stops"
-      when we.place(5D, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(5D, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5C  "KK Relay: to play, the relay stops"
-      when we.place(5C, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(5C, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   5N  "KK Relay: to play, the relay stops"
-      when we.place(5N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(5N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
   6N  "KK Relay: to play, the relay stops"
-      when we.place(6N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      when !kk_six_wins_sc, we.place(6N, !4N, !6C, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6S  "KK Relay: to play, the relay stops"
+      when we.fit(S).min >= 8, we.place(6S, !4N, !6C, !6D, !6H, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6H  "KK Relay: to play, the relay stops"
+      when we.fit(H).min >= 8, we.place(6H, !4N, !6C, !6D, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6D  "KK Relay: to play, the relay stops"
+      when we.fit(D).min >= 8, we.place(6D, !4N, !6C, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
+      sets ask=signoff
+      priority 4
+  6C  "KK Relay: to play, the relay stops"
+      when we.fit(C).min >= 8, we.place(6C, !4N, !6D, !6H, !6S, !7C, !7D, !7H, !7S, !7N)
       sets ask=signoff
       priority 4
 

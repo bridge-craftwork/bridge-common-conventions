@@ -278,7 +278,8 @@ Daniel Neill's Standard Modern Precision (SMP), 2nd ed., Master Point Press
 | `Kickback 0314` on (RKCB 0314 one above four of the trump suit) | Kickback Roman Keycard Blackwood, pp. 95-98 |
 | `bidding_conventions/xyz` on; `checkback` off (the .bbsa: `Checkback`, `Two Way New Minor Forcing` and `Two suit takeout double` 0) | XYZ two-way checkback Stayman (Part 2, p. 109) |
 | `precision_1c.major_responses = two_over_one`, `major_openings.one_nt_response.forcing` | over 1♥/1♠ a two-over-one response is game forcing and 1NT is forcing, as on the 2/1 cards (Rick 2026-12-16) |
-| 1NT 14-16, Precision 2♦, Bergen, Cappelletti, Michaels/Unusual, Gambling 3NT | as BBA's `Precision-14-16`; Gambling 3NT, p. 12 |
+| 1NT 14-16, Precision 2♦, Cappelletti, Michaels/Unusual, Gambling 3NT | as BBA's `Precision-14-16`; Gambling 3NT, p. 12 |
+| `1M-3M inviting` (limit raise), no Bergen | Rick 2026-12-23: the card plays the limit raise of `21GF-DEFAULT` (1M-3M, three or more trumps by support points) in place of BBA's preset Bergen and weak jump raise (match board 6959: 11 HCP and three trumps had no limit raise) |
 
 Serious 3NT / Last Train and the implied cue bid are always on in the rules
 (no card field). Part 3 options (1♥ denying five spades, 1♣-1NT 5+ hearts,
