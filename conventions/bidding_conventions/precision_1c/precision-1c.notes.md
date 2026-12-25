@@ -726,6 +726,10 @@ From the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000
   and passed (about 105 no-rule passes, the largest group of the match). The
   ranges now have no top of their own (`hcp>=6`, `hcp>=5`): the negative caps
   them, 7 on SMP and 8 on KK. The texts say "6+"/"5+" for the same reason.
+  The raises with four trumps (2M, 3M, the 2NT mini-splinter) keep 5-7: the
+  first paired run (p6) showed an 8 with four trumps reached game before (by
+  the generic game rule) and lost 58 IMPs on 6 boards stopping in 3M, so an 8
+  with four trumps now bids 4M directly.
   The 2C text "under three spades, under five hearts" was read by the meaning
   parser as three or more spades and five or more hearts (the opposite); it
   says "at most two spades, at most four hearts" now.
@@ -737,8 +741,10 @@ From the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000
   opener had no rule after the negative double (he passed 2D doubled with
   6-5). Added: responder's pass and natural 2NT (10-12, a stopper); over their
   2NT a values double, 3C and pass; opener's four-card major after the
-  negative double, a penalty pass with four good cards in their suit, 2NT or
-  3NT with a stopper, else 3C; his pass of the competitive raise.
+  negative double, else a pass that leaves the double in; his pass of the
+  competitive raise. A first version also had 2NT, 3NT and 3C after the
+  double; in the paired run they lost against the pass (their contract
+  doubled), so they are not written.
 - **1D-2m-2H (11-13 balanced)-3m invitation** (precision-1d.bid): opener had no
   rule; now 3NT with 12-13, else pass (over 3C after 2D, 3D with longer
   diamonds).
