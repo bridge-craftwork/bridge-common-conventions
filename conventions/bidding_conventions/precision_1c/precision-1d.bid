@@ -317,7 +317,7 @@ after 1D (P) 2D (P) 2H (P) 2N (P)
   3N  "accepts, a maximum (13 HCP, or 12 with five diamonds)"
       shows hcp>=13 | (hcp>=12, D>=5)
       priority 2
-  3D  "declines, a minimum with three or more diamonds: to play"
+  3D  "declines, a minimum with three or more diamonds, to play"
       shows hcp<=12, D>=3
       priority 1
   P   "declines, a minimum with two diamonds"
