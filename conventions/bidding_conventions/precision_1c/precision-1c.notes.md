@@ -768,6 +768,19 @@ Not changed (questions for Rick, in the PR): the NMF floor (1C-1S-1NT-2D made
 with 7 HCP, then responder has no call over 2S), the 1D-2D-2H-2NT-3D path where
 the inverted-minor and Precision 1D rules meet.
 
+**1D-2D follows the book only (2026-12-25, Rick: "1D openers should follow the
+SMP book").** The 1D-2D-2H-2NT-3D path came from inverted minors, not the book:
+its 2D (10+, priority 0) took the 10-11 counts the book's 2D (game forcing,
+the six-diamond game force, or 11-12 with both minors; pp. 59-61) leaves out,
+and its 2NT and 3D continuations followed. The inverted raise is now off over
+Precision's 1D (inverted-minors.bid; the card keeps the field, the 1C raise is
+not reached on this card): the 10s bid 1NT, the balanced 11-12s 2NT. Responder's
+game calls after 2H (3NT, the 2S puppet) start at 12, the 2C/2D game force's
+floor (ours; they read 13, so a 12-count that had forced found only the 11-12
+invitation); the 3m invitation is the 11-count with six (2C's invitational hand).
+Still not written from the book: responder's 2NT slam ask after 2H and opener's
+rebid with 5-4-2-2 (now the 2S splinter, whose 2NT answer needs a short suit).
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the

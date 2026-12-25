@@ -64,3 +64,13 @@ N Q85.Q84.KJ973.Q4       | 1D P 4C P | 4D | minimum: preference below game
 # ── opener answers the invitations after 1D-2m-2H (11-13 balanced)
 N KQ72.8763.AJ5.Q8      | 1D P 2C P 2H P 3C P | 3NT  | 12 HCP: accepts
 N J872.K763.AJ5.Q8      | 1D P 2C P 2H P 3C P | Pass | 11 HCP: declines
+
+# ── 2026-12-25: 1D-2D is the book's raise only (no inverted raise on the
+# Precision card), and responder's game calls after 2H start at 12, the
+# game-forcing 2D's floor.
+card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_opening_1c=true general.forcing_opening_2c=false notrump.one_nt.range_min=14 notrump.one_nt.range_max=16
+dealer  N
+vul     None
+S Q42.KJ5.9853.A96      | 1D P | 1NT | 10 balanced with diamonds: not the inverted 2D
+S T96.K72.AK75.542      | 1D P | 1NT | 10 balanced: 1NT
+S Q4.K5.QJ8532.A96      | 1D P 2D P 2H P | 2S | 12 with six diamonds, game forced: the puppet, not the invitation

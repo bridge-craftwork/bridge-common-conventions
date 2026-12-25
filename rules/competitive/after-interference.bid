@@ -105,14 +105,27 @@ after 1x (1y) when neg
 # hopes opener reopens with a double (rebids.bid), which he then passes
 # (responder-rebids.bid). The holding: four or more with two of the top
 # three or three of the top five (Rick's penalty-double standard,
-# 2026-09-23), and 8+ HCP. The condition is `when`, not `shows`: a pass
-# still says nothing, so opener does not read every pass as a trap. Not
-# disclosed as a possible trap either: it is the same "No suitable bid" as
+# 2026-09-23), and 8+ HCP. The holding is `when`, not `shows`, so opener
+# does not read every pass as a trap; it is the same "No suitable bid" as
 # every other pass here, and usually is one (Rick, 2026-10-29).
+# What the pass shows (Rick, 2026-12-25, replacing the 2026-10-29 "says
+# nothing", which read 0-23): no free bid, or a trap pass. Read as at
+# most the top of the invitational band (12 total points: 13+ has the
+# cue bid, 3NT or a negative double), as Brill reads it (0-12; with Brill
+# as partner the open reading lost 93 IMPs on 31 boards, gap hunt
+# 2026-12-24). This rule is the one partner reads every pass here by; the
+# fallbacks below (priority -10) still take any hand left over. The trap
+# with 13+ keeps its pass (next rule), unread as before: the knowledge is
+# a range per feature, so "12 or less, or length in their suit" cannot be
+# shown without losing the top.
 after 1x (1y) | 1x (2y) when y is not x, neg
   P   "No suitable bid"
+      shows hcp+length_points<=t_stopper_points_max
       when  y>=4, quality(y)>=good | top5(y)>=3, hcp>=8, x<=2
       priority 2
+  P   "No suitable bid"
+      when  y>=4, quality(y)>=good | top5(y)>=3, hcp>=8, x<=2
+      priority 1
 
 after 1x (1y)
   1S  "{t_band_6_points_min}+ total points, four or more spades"

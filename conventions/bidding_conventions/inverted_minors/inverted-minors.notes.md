@@ -99,6 +99,19 @@ Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the 
 
 - Here (2 sites, opener's minimum pass): no board changed on the 100k offset 1 or c50.
 
+## Not over Precision's 1D (2026-12-25)
+
+On the Precision cards (KK, SMP) 1D-2D is the book's forcing raise
+(precision-1d.bid, Neill pp. 59-61; Rick 2026-12-16: over 1D the book's own
+structure, and 2026-12-14: a convention's own follow-ups outrank). This
+module's 2D (10+) still took the 10-11 counts the book's 2D leaves out, and
+its continuations met precision-1d's: 1D-2D-2H (11-13 balanced) then this
+module's 2NT (10-12 balanced) and "minimum, unbalanced" 3D, which
+contradicts the 2H; 14 no-rule passes in the 2026-12-24 KK-vs-2/1 match.
+The raise is now off over Precision's 1D; those hands bid 1NT (6-10) or
+2NT (11-12) as the book's responses do. The weak 3m raise and the 1C
+raise are unchanged.
+
 ## Sources
 
 - **The convention:** inverted minor raises. The structure is modelled on
@@ -118,3 +131,4 @@ Rick 2026-12-10 (foundation pass, item 1): the own-hand game cuts that read the 
   about 42% of the time.
 - Call grid, 2026-11-27 (rusty-bidding-bot docs/reviews/2026-11-27-call-grid.md, branch `undefined-calls`): GIB's tree and Brill's named rule sets define the call; Rick, 2026-12-02: fill the basic holes before the rebalance.
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
+- 2026-12-25: off over Precision's 1D; the 2026-12-24 KK-vs-2/1 match (rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`, item 13), Rick's question of 2026-12-25 ("1D openers should follow the SMP book").

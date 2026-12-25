@@ -32,10 +32,19 @@ module inverted-minors "Inverted minor raises"
   param  t_values_hcp_min = tuning.responses.inverted_minors.later.values.hcp_min   # 11
   param  t_weak_raise_major_hcp_min = tuning.responses.inverted_minors.second_call.weak_raise_major.hcp_min   # 5
   param  min_open = general.min_hcp_open default 12   # the opening minimum the game cuts read (strength(..., min_open))
+  param  prec = bidding_conventions/precision_1c default false
 
-after 1m (P)
+# Not over Precision's 1D (2026-12-25): there 1D-2D is the book's forcing
+# raise (precision-1d.bid, Neill pp. 59-61; Rick 2026-12-16: over 1D the
+# book's own structure), and this raise took the 10-11 counts the book's
+# 2D leaves out, whose continuations then met precision-1d's (1D-2D-2H,
+# 11-13 balanced, then this module's 2NT and "minimum, unbalanced" 3D:
+# 14 no-rule passes in the 2026-12-24 KK-vs-2/1 match). Those hands
+# respond as without inverted minors (1NT, 2NT).
+after 1m (P) when !prec | m is C
   2m  "inverted raise, {t_inverted_raise_major_hcp_min}+, 4+ {m}, no 4-card major, forcing"  shows m>=4, hcp>=t_inverted_raise_major_hcp_min, H<=3, S<=3
       sets  forcing=round, trump=m
+after 1m (P)
   3m  "weak raise, {t_weak_raise_major_hcp_min}-9, 5+ {m}, no 4-card major"  shows m>=5, hcp=t_weak_raise_major_hcp_min..t_inverted_raise_major_hcp_min-1, H<=3, S<=3
       sets  trump=m
 

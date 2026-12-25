@@ -27,19 +27,26 @@ module new-minor-forcing "New Minor Forcing"
 # Checkback, Roudi and two-way NMF each replace NMF when the card has
 # both (no PBS card does).
 #
+# The floor reads opener's 1NT as the follow-ups below do, at the nominal
+# 12 (2026-12-25): the bare `strength>=invite` read him at his likely
+# top, so 8 total points asked (1C-1S-1NT-2D with 7 HCP and five spades)
+# and then had no call over opener's 2S, where 3S needs an invitation at
+# 12 (12 no-rule passes in the 2026-12-24 KK-vs-2/1 match). Now the ask,
+# the natural 2NT and the continuations share one floor: 11 total points.
+#
 # The ask needs what it claims: five or more of responder's major, or
 # after 1S four hearts beside the spades (2026-11-28; it read `M>=4`
 # and took every invitational hand with a four-card major, which
 # 2NT and 3NT describe: opener's 1NT denies four of responder's major).
 after 1C (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz, !tw(C)
   2D  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength>=invite
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength(points, hcp, t_nt_rebid_floor)>=invite
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
   2C  "New Minor Forcing: invitational+, 5+ {M} or both majors"  alert
-      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength>=invite
+      shows M>=5 | (M is S, H>=4) | (M is H, S>=4, w1n_sp), strength(points, hcp, t_nt_rebid_floor)>=invite
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
@@ -53,7 +60,7 @@ after 1D (P) 1M (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
 # 6S cold); the weak 2C (clubs and spades) gives way (responder-rebids).
 after 1H (P) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
   2C  "New Minor Forcing: invitational+, 5+ ♠"  alert
-      shows S>=5, strength>=invite
+      shows S>=5, strength(points, hcp, t_nt_rebid_floor)>=invite
       sets  forcing=round, ask=nmf
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
