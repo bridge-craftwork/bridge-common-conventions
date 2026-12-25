@@ -102,10 +102,10 @@ define r_nofit = M<=2
 after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
   2M  "raise, four or five trumps, 0-4 HCP, not forcing"
       shows M>=4, hcp<=4
-  3M  "invitational raise, four or more trumps, balanced, 5+ HCP"
-      shows M>=4, balanced, hcp>=5
-  2N  "mini-splinter, four or more trumps, a singleton or void, 5+ HCP"  alert
-      shows M>=4, hcp>=5, !balanced, shortest<=1
+  3M  "invitational raise, four or more trumps, balanced, 5-7 HCP"
+      shows M>=4, balanced, hcp=5..7
+  2N  "mini-splinter, four or more trumps, a singleton or void, 5-7 HCP"  alert
+      shows M>=4, hcp=5..7, !balanced, shortest<=1
       artificial
       sets  forcing=round
   2D  "Three-card support, 5+ HCP, forcing"  alert
@@ -119,8 +119,14 @@ after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
   # The remaining hands (four or more trumps and 5-7 without a singleton or a
   # balanced hand, or 6-7 with a four-card major of their own): the cheapest
   # honest call, the raise.
-  2M  "raise, four or more trumps, 5+ HCP"  shows M>=4, hcp>=5
+  2M  "raise, four or more trumps, 5-7 HCP"  shows M>=4, hcp<=7
       priority -3
+  # KK's negative reaches 8 (kk-relay-responses.bid): with four trumps an 8
+  # bids game opposite the 16+ opener (the 2026-12-24 match: 3M with 8 lost
+  # 58 IMPs on 6 boards where the earlier generic game call had made it).
+  4M  "game, four or more trumps, 8 HCP (the top of KK's negative)"
+      shows M>=4, hcp>=8
+      priority 1
   1N  "No better call"
       priority -4
   2C  "6+ HCP, no fit, forcing"  alert

@@ -71,9 +71,10 @@ after 2C:natural_clubs (2N)
       priority -10
 
 # Opener after the negative double (a four-card unbid major, 8+): the major with
-# four, 2NT with their suit stopped, the clubs again with six and nothing else
-# to say; a pass converts for penalty with length and strength in their suit.
-# Standard practice after a negative double, not yet cited for Precision 2C.
+# four; otherwise he passes, which leaves their two-level contract doubled (the
+# 2026-12-24 match: 2NT, 3NT and 3C here lost against that pass, so they are
+# not written). Standard practice after a negative double, not yet cited for
+# Precision 2C.
 after 2C:natural_clubs (2x) X (P)
   cheapest(H) "four hearts"                     shows H>=4
       when  x is not H
@@ -81,11 +82,7 @@ after 2C:natural_clubs (2x) X (P)
   cheapest(S) "four spades"                     shows S>=4
       when  x is not S
       priority 1
-  P   "penalty, four or more good cards in their suit"
-      shows x>=4, quality(x)>=good
-  2N  "a stopper in their suit, no four-card unbid major"   shows stop(x)
-  3N  "a stopper in their suit, 14-15 HCP"     shows stop(x), hcp>=14
-  cheapest(C) "six or more clubs, no four-card unbid major"
+  P   "no four-card unbid major, leaves the double in"
       priority -5
 
 # Opener after responder's competitive raise: the raise passed (a game try
