@@ -138,7 +138,7 @@ after 1x (1y)
   # overcall is preemptive, as over the double. A minor: five-card
   # support, six over a minor that may be short (nine trumps,
   # total-tricks.bid).
-  jump(x) "preemptive raise, five-card support, six in a minor, under {t_band_8_points_min}"
+  jump(x) "preemptive raise, five-card support, six in a minor, fewer than {t_band_8_points_min} total points"
       shows x>=5, hcp+length_points<=t_band_8_points_min-1
       shows minor_preempt(x)
       when  x is C | x is D
@@ -662,6 +662,15 @@ after 1x (4y) when y is not x, y is not N
       when  x is not D, y is not D
       priority 2
 
+# The pass over their four-level bid (1x (4y), 2x (4y)): no own suit to bid, no
+# double. Before, no rule made it (the 2026-12-24 KK-vs-2/1 match: 12 such
+# passes on the 2/1 side, 10 on the KK side, read as nothing). It shows
+# nothing more than what the double and the natural bids above deny.
+# Standard practice, not yet cited.
+after 1x (4y) | 2x (4y) when y is not x
+  P   "Nothing to say over their four-level bid"
+      priority -10
+
 # ── More over their takeout double (call grid, 2026-11-28) ───────────
 # Before, these had no meaning. Standard practice, as GIB's tree and
 # Brill read them:
@@ -701,7 +710,7 @@ after 1x (X) when !tfr | x is C | x is D
       when  x is C | x is D, jordan_m | trus_m
       sets  forcing=round
       priority 2
-  3{x} "preemptive raise, six or more {x}, under 8"
+  3{x} "preemptive raise, six or more {x}, fewer than 8 total points"
       shows x>=6, hcp+length_points<=t_band_8_points_min-1
       when  x is C | x is D
       sets  limit=preempt

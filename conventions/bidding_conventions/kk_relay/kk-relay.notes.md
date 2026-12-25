@@ -642,3 +642,12 @@ Not fixed, all known or outside KK:
 ## The placement and fitted six-suits (2026-12-23)
 
 Gap 4 of precision-gaps.md: `we.place` weighs the seven-card suit slams the 6x rules forbid, and the second group (priority 4) then excluded every six of a suit, fitted ones too, so 6NT won over a fitted 6D. The group now stands aside for a six of a suit with a known fit of eight that is the best contract once only the other sixes are out (`kk_six_wins`, `kk_six_wins_sc` for the queen-shortcut variant), and carries its own 6x rules. Where no suit has eight cards (boards 2417, 9354, 8174: every fit seven) 6NT is still what the counter prices best of the rest; that is the optimism of gap 5 and is left to the relay judgment work. Board 5943 bids 6D on engine main already (case in kk-relay-asker.test). Sources: Rick 2026-12-23 (approved scope); the rest as above.
+
+## The 0-8 negative and SMP's follow-ups (2026-12-24)
+
+The negative 1D reaches 8 HCP here; the follow-ups after 1C-1D are SMP's
+(precision-1c-after-1d.bid), which stopped at 7, so a KK responder with 8 had
+no call over opener's 1M or 2m and passed a forcing bid. Those ranges now have
+no top of their own (the negative caps them). Cases in kk-relay.test. Source:
+the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`).
+

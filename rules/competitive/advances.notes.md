@@ -723,6 +723,13 @@ have bid nothing the old condition (every suit we have not bid is
 stopped) stays: it is what the 2026-12-17 placement tests encode
 (see the open question in game-force.notes.md).
 
+## Preemptive-raise texts (2026-12-24)
+
+"under 8 points" / "under 11 points" were read by the opponents' meaning parser
+as exactly 8 / 11 (a contradiction with our reading, 41 times in the 2026-12-24
+KK-vs-2/1 match); they say "fewer than N total points" now, as the conditions
+(hcp plus length points) do. The conditions are unchanged.
+
 ## Sources
 
 - **The ranges:** BBA's Basic-Bridge meanings, which are the usual ones,

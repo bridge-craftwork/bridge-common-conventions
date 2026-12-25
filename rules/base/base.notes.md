@@ -340,6 +340,13 @@ Only the rules, which do not run a full simulation, play it as 4+.
   (total-tricks.bid `opened_minor`, the fit counts in responder-rebids)
   still read min 3; they could take `four_shown` as they are tuned.
 
+## The balanced 10 that Precision does not open (2026-12-24)
+
+Precision's 1D opens a 10 only with a five-card suit or a singleton (Rick
+2026-12-23); the balanced 10 with a five-card suit then met neither pass rule
+here (hcp plus length points reach the opening floor). A pass rule for it, on
+the Precision card only. It changes no call, only the reading of the pass.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
@@ -376,3 +383,4 @@ Only the rules, which do not run a full simulation, play it as 4+.
   hands, "10, 11, 12 HCP"; he does not use it to pass a normal opening.
   Where the floor sits (our `min_open` count) is ours, not his.
 - 1D played as 4+, three only 4=4=3=2, in the rules (not the reading): Rick, 2026-12-22 (the 96% is his figure). Paired targeted run and `compare --limit 50` tripwire in the PR.
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`): 121 no-rule passes of a balanced 10 on the KK card.

@@ -43,6 +43,11 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 
 - 5 cuts under a context several auctions reach with different partner floors: a band would move with the floor, which the fixed cut does not.
 
+## Responder passes the 4-3 correction (2026-12-24)
+
+After 2D-2H-2S (opener's 4-3-1-5 out of a 3-3 fit) responder had no rule and
+passed: the pass is right (he signed off) and has a rule now.
+
 ## Sources
 
 - Bridge Bum, "Precision 2D", https://www.bridgebum.com/precision_2d.php:
@@ -50,3 +55,4 @@ The combined-value literals here read `strength(mine, his)` since band groups 1-
 - Rick, 2026-12-22: the placement after 3C-3D and captaincy by asking;
   Neill, Standard Modern Precision 2nd ed., pp. 83-84 (the answers; the
   placement is ours).
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`): 15 no-rule passes after 2D-2H-2S.

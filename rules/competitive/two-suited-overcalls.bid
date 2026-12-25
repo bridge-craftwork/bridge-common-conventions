@@ -267,11 +267,11 @@ after (1H) | (1S) when u2n_play | u2n_jump | ghestem
       alert  artificial
       shows C>=5, D>=5, hcp+length_points>=t_unusual_points_min
 after (1C) when u2n_play | u2n_jump | ghestem
-  2N  "Unusual 2NT: five or more diamonds and hearts"
+  2N  "Unusual 2NT: five or more diamonds and five or more hearts"
       alert  artificial
       shows D>=5, H>=5, hcp+length_points>=t_unusual_points_min
 after (1D) when u2n_play | u2n_jump | ghestem
-  2N  "Unusual 2NT: five or more clubs and hearts"
+  2N  "Unusual 2NT: five or more clubs and five or more hearts"
       alert  artificial
       shows C>=5, H>=5, hcp+length_points>=t_unusual_points_min
 
@@ -297,11 +297,11 @@ after (1M) P (2M) when u2n_play | u2n_jump | ghestem
       alert  artificial
       shows C>=5, D>=5, hcp+length_points>=t_unusual_points_min
 after (1C) P (2C) when u2n_play | u2n_jump | ghestem
-  2N  "Unusual 2NT: five or more diamonds and hearts"
+  2N  "Unusual 2NT: five or more diamonds and five or more hearts"
       alert  artificial
       shows D>=5, H>=5, hcp+length_points>=t_unusual_points_min
 after (1D) P (2D) when u2n_play | u2n_jump | ghestem
-  2N  "Unusual 2NT: five or more clubs and hearts"
+  2N  "Unusual 2NT: five or more clubs and five or more hearts"
       alert  artificial
       shows C>=5, H>=5, hcp+length_points>=t_unusual_points_min
 
@@ -414,12 +414,12 @@ after (1x) P (1N) when u2n_play | u2n_jump, x is not N
       shows C>=5, D>=5, hcp+length_points>=t_michaels_each_major_points_min
       when  x is H | x is S
       priority 2
-  2N  "Unusual 2NT: five or more diamonds and hearts"
+  2N  "Unusual 2NT: five or more diamonds and five or more hearts"
       alert  artificial
       shows D>=5, H>=5, hcp+length_points>=t_michaels_each_major_points_min
       when  x is C
       priority 2
-  2N  "Unusual 2NT: five or more clubs and hearts"
+  2N  "Unusual 2NT: five or more clubs and five or more hearts"
       alert  artificial
       shows C>=5, H>=5, hcp+length_points>=t_michaels_each_major_points_min
       when  x is D
@@ -859,7 +859,7 @@ after 1H (2H) when rho.S>=5
       priority 1
   3H  "competitive raise, 6-9, three or more hearts"
       shows H>=3, hcp+length_points>=6, hcp+length_points<=9
-  4H  "preemptive raise, four or more hearts, under 10"
+  4H  "preemptive raise, four or more hearts, fewer than 10 total points"
       shows H>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
       sets  limit=preempt
   2N  "{t_invitational_hcp_min}-12, spades held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(S), H<=2
@@ -879,7 +879,7 @@ after 1S (2S) when rho.H>=5
       priority 1
   3S  "competitive raise, 6-9, three or more spades"
       shows S>=3, hcp+length_points>=6, hcp+length_points<=9
-  4S  "preemptive raise, four or more spades, under 10"
+  4S  "preemptive raise, four or more spades, fewer than 10 total points"
       shows S>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
       sets  limit=preempt
   2N  "{t_invitational_hcp_min}-12, hearts held, no fit"   shows hcp>=t_invitational_hcp_min, hcp<=t_cue_bid_force_hcp_min-1, stop(H), S<=2
@@ -941,7 +941,7 @@ after 1m (2m) 2S (P) when lho.H>=5, lho.S>=5
 after 1M (2N) when rho.C>=5, rho.D>=5
   3{M} "competitive raise, 7-10, three or more {M}"
       shows M>=3, hcp+length_points>=7, hcp+length_points<=10
-  4{M} "preemptive raise, four or more {M}, under 10"
+  4{M} "preemptive raise, four or more {M}, fewer than 10 total points"
       shows M>=4, hcp+length_points<=t_cue_bid_limit_points_min-1
       sets  limit=preempt
   3N  "13+, both minors held, no fit"   shows strength(hcp, hcp, min_open)>=game, stop(C), stop(D), M<=2
@@ -1318,22 +1318,22 @@ after (2x) when leaping, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
       shows H>=5, S>=5, losers<=5
       when  x is D
       priority 1
-  4C  "Leaping Michaels: five or more clubs and spades"
+  4C  "Leaping Michaels: five or more clubs and five or more spades"
       alert
       shows C>=5, S>=5, losers<=5
       when  x is H
       priority 1
-  4D  "Leaping Michaels: five or more diamonds and spades"
+  4D  "Leaping Michaels: five or more diamonds and five or more spades"
       alert
       shows D>=5, S>=5, losers<=5
       when  x is H
       priority 1
-  4C  "Leaping Michaels: five or more clubs and hearts"
+  4C  "Leaping Michaels: five or more clubs and five or more hearts"
       alert
       shows C>=5, H>=5, losers<=5
       when  x is S
       priority 1
-  4D  "Leaping Michaels: five or more diamonds and hearts"
+  4D  "Leaping Michaels: five or more diamonds and five or more hearts"
       alert
       shows D>=5, H>=5, losers<=5
       when  x is S
@@ -1355,22 +1355,22 @@ after (3x) when nlm, x is not N, rho.hcp.max <= their_preempt_max, rho.x>=5
       shows C>=5, H>=5 | S>=5, losers<=5
       when  x is D
       priority 1
-  4C  "Non-Leaping Michaels: five or more clubs and spades"
+  4C  "Non-Leaping Michaels: five or more clubs and five or more spades"
       alert
       shows C>=5, S>=5, losers<=5
       when  x is H
       priority 1
-  4D  "Non-Leaping Michaels: five or more diamonds and spades"
+  4D  "Non-Leaping Michaels: five or more diamonds and five or more spades"
       alert
       shows D>=5, S>=5, losers<=5
       when  x is H
       priority 1
-  4C  "Non-Leaping Michaels: five or more clubs and hearts"
+  4C  "Non-Leaping Michaels: five or more clubs and five or more hearts"
       alert
       shows C>=5, H>=5, losers<=5
       when  x is S
       priority 1
-  4D  "Non-Leaping Michaels: five or more diamonds and hearts"
+  4D  "Non-Leaping Michaels: five or more diamonds and five or more hearts"
       alert
       shows D>=5, H>=5, losers<=5
       when  x is S

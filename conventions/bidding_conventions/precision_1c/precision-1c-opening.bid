@@ -63,7 +63,7 @@ when opening
   # "Good 10" (Rick 2026-12-23, boards 2696, 1221: a flat 10 opened 1D and became
   # dummy): a 10 opens only with a five-card suit or a singleton or void, never
   # balanced; 11 and more open as before.
-  1D  "natural, 2+ diamonds, good 10-15 (a 10 needs a five-card suit or a singleton), or balanced 11-13"  announce "Could be short"
+  1D  "natural, 2+ diamonds, 10-15 HCP (a 10 needs a five-card suit or a singleton; with no long suit 11-13)"  announce "Could be short"
       shows (hcp=11..15) | (hcp=10, !balanced, longest>=5 | shortest<=1), D>=2, C<=5, (S<=4, H<=4) | D>=6, !balanced | hcp<=13
   1D  "natural, good 10-15, 0-1 diamonds, a shape no other opening takes"
       shows (hcp=11..15) | (hcp=10, !balanced, longest>=5 | shortest<=1), D<=1, S<=4, H<=4, C<=5

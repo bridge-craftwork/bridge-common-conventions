@@ -102,14 +102,14 @@ define r_nofit = M<=2
 after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
   2M  "raise, four or five trumps, 0-4 HCP, not forcing"
       shows M>=4, hcp<=4
-  3M  "invitational raise, four or more trumps, balanced, 5-7 HCP"
-      shows M>=4, balanced, hcp=5..7
-  2N  "mini-splinter, four or more trumps, a singleton or void, 5-7 HCP"  alert
-      shows M>=4, hcp=5..7, !balanced, shortest<=1
+  3M  "invitational raise, four or more trumps, balanced, 5+ HCP"
+      shows M>=4, balanced, hcp>=5
+  2N  "mini-splinter, four or more trumps, a singleton or void, 5+ HCP"  alert
+      shows M>=4, hcp>=5, !balanced, shortest<=1
       artificial
       sets  forcing=round
-  2D  "Three-card support, 5-7 HCP, forcing"  alert
-      shows M=3, hcp=5..7
+  2D  "Three-card support, 5+ HCP, forcing"  alert
+      shows M=3, hcp>=5
       artificial
       sets  forcing=round
   1N  "0-5 HCP, no four-card support, no four spades"
@@ -119,12 +119,12 @@ after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
   # The remaining hands (four or more trumps and 5-7 without a singleton or a
   # balanced hand, or 6-7 with a four-card major of their own): the cheapest
   # honest call, the raise.
-  2M  "raise, four or more trumps, 5-7 HCP"  shows M>=4, hcp<=7
+  2M  "raise, four or more trumps, 5+ HCP"  shows M>=4, hcp>=5
       priority -3
-  1N  "No better call, 0-7 HCP"  shows hcp<=7
+  1N  "No better call"
       priority -4
-  2C  "6-7 HCP, no fit, forcing"  alert
-      shows hcp=6..7, M<=2
+  2C  "6+ HCP, no fit, forcing"  alert
+      shows hcp>=6, M<=2
       when  M is S | S<=3
       artificial
       sets  forcing=round
@@ -132,16 +132,16 @@ after 1C:strong_club (P) 1D (P) 1M (P) | 1C:strong_club (P) 1D (X) 1M (P)
 
 after 1C:strong_club (P) 1D (P) 1H (P) | 1C:strong_club (P) 1D (X) 1H (P)
   1S  "four or more spades, denies four hearts, forcing"
-      shows S>=4, H<=3, hcp<=7
+      shows S>=4, H<=3
       sets  forcing=round
       priority 1
 
 after 1C:strong_club (P) 1D (P) 1S (P) | 1C:strong_club (P) 1D (X) 1S (P)
-  2H  "Five or more hearts, 6-7 HCP, denies three spades"
-      shows H>=5, hcp=6..7, S<=2
+  2H  "Five or more hearts, 6+ HCP, denies three spades"
+      shows H>=5, hcp>=6, S<=2
       priority 1
-  2C  "6-7 HCP, no fit, under three spades, under five hearts"  alert
-      shows hcp=6..7, S<=2, H<=4
+  2C  "6+ HCP, no fit, at most two spades, at most four hearts"  alert
+      shows hcp>=6, S<=2, H<=4
       artificial
       sets  forcing=round
       priority 0
@@ -248,11 +248,11 @@ after 1C:strong_club (P) 1D (P) 1M (P) 2N (P) | 1C:strong_club (P) 1D (X) 1M (P)
 after 1C:strong_club (P) 1D (P) 2m (P) | 1C:strong_club (P) 1D (X) 2m (P)
   P   "0-5 HCP, nothing to say"           shows hcp<=5
       priority -1
-  2H  "five or more hearts, 6-7 HCP, not forcing"  shows H>=5, hcp=6..7
-  2S  "five or more spades, 6-7 HCP, not forcing"  shows S>=5, hcp=6..7
-  2N  "6-7 HCP, no major to show"         shows hcp=6..7, H<=4, S<=4
-  3H  "Seven-card suit, game possible"    shows H>=7, hcp<=7
-  3S  "Seven-card suit, game possible"    shows S>=7, hcp<=7
+  2H  "five or more hearts, 6+ HCP, not forcing"  shows H>=5, hcp>=6
+  2S  "five or more spades, 6+ HCP, not forcing"  shows S>=5, hcp>=6
+  2N  "6+ HCP, no major to show"         shows hcp>=6, H<=4, S<=4
+  3H  "Seven-card suit, game possible"    shows H>=7
+  3S  "Seven-card suit, game possible"    shows S>=7
 
 # ── The auction ends or goes on quietly (Neill pp. 19-29) ───────────────
 # Responder passes opener's rebids that are not forcing.
@@ -281,6 +281,17 @@ after 1C:strong_club (P) 1D (P) 1S (P) 2C (P) 2D (P) | 1C:strong_club (P) 1D (X)
   2N  "No doubleton support, no heart suit"  shows S<=1
 after 1C:strong_club (P) 1D (P) 1M (P) 2C (P) 2D (P) 2M (P) | 1C:strong_club (P) 1D (X) 1M (P) 2C (P) 2D (P) 2M (P)
   P   "Settles in the major"  priority -3
+# Opener after responder's major (five or more, the top of the negative, not
+# forcing): game with a fit and 18+, the raise invites with less, 3NT with 19+
+# and no fit; else pass. Standard practice, not yet cited (the 2026-12-24
+# KK-vs-2/1 match: opener passed 2H with 20 HCP, no rule).
+after 1C:strong_club (P) 1D (P) 2m (P) 2M (P) | 1C:strong_club (P) 1D (X) 2m (P) 2M (P)
+  4M  "game, three-card support, 18+ HCP"     shows M>=3, hcp>=18
+      priority 1
+  3M  "invitation, three-card support"        shows M>=3, hcp<=17
+      priority 1
+  3N  "game, 19+ HCP, no fit"                 shows hcp>=19, M<=2
+  P   "No game opposite the top of the negative"   priority -1
 after 1C:strong_club (P) 1D (P) 2m (P) 2N (P) | 1C:strong_club (P) 1D (X) 2m (P) 2N (P)
   # Rick 2026-12-23 (board 4317: 18 HCP and AKQJ9 passed 2NT, 3NT cold): 18+, or 17 with a
   # running suit (opener's 2m is 16-20, responder's 2NT 6-7).

@@ -54,3 +54,41 @@ after 2C:natural_clubs (2x)
   3N  "To play"
       shows hcp>=12
       priority -1
+  2N  "natural, a stopper in their suit, 10-12 HCP, invitational"
+      shows hcp=10..12, stop(x), C<=3
+      priority -1
+  P   "Nothing to say over their overcall"
+      priority -10
+
+# Over their 2NT (two suits): the double shows values (10+, a defensive hand),
+# 3C competes, anything else waits. Standard practice, not yet cited.
+after 2C:natural_clubs (2N)
+  X   "values, 10+ HCP, a defensive hand"
+      shows hcp>=10, C<=2
+  3C  "competitive raise, three or more clubs"
+      shows C>=3, hcp<=9
+  P   "Nothing to say over their 2NT"
+      priority -10
+
+# Opener after the negative double (a four-card unbid major, 8+): the major with
+# four, 2NT with their suit stopped, the clubs again with six and nothing else
+# to say; a pass converts for penalty with length and strength in their suit.
+# Standard practice after a negative double, not yet cited for Precision 2C.
+after 2C:natural_clubs (2x) X (P)
+  cheapest(H) "four hearts"                     shows H>=4
+      when  x is not H
+      priority 1
+  cheapest(S) "four spades"                     shows S>=4
+      when  x is not S
+      priority 1
+  P   "penalty, four or more good cards in their suit"
+      shows x>=4, quality(x)>=good
+  2N  "a stopper in their suit, no four-card unbid major"   shows stop(x)
+  3N  "a stopper in their suit, 14-15 HCP"     shows stop(x), hcp>=14
+  cheapest(C) "six or more clubs, no four-card unbid major"
+      priority -5
+
+# Opener after responder's competitive raise: the raise passed (a game try
+# is not written). Standard practice, not yet cited.
+after 2C:natural_clubs (2x) 3C (P)
+  P   "No game opposite the competitive raise"   priority -5

@@ -88,6 +88,16 @@ after nt1 2C (P)
   2H  "4+ hearts"                 shows H>=4
   2S  "4 spades, not 4 hearts"    shows S>=4, H<=3
   2D  "No 4-card major"           shows H<=3, S<=3
+# Over their double of 2C (lead-directing): a four-card major is shown as if
+# they had passed. Before, opener had no rule here and passed the double with
+# one (the 2026-12-24 KK-vs-2/1 match: 5 passes). Without a major he still
+# passes (no rule): partner gets another turn, and base.test keeps that pass
+# (the "never pass out our own artificial bid" case). Standard practice, not
+# yet cited; the conventional pass, 2D and redouble some partnerships play
+# over the double are not written.
+after nt1 2C (X)
+  2H  "4+ hearts"                 shows H>=4
+  2S  "4 spades, not 4 hearts"    shows S>=4, H<=3
 
 # Responder's jump to 4D after opener's answer is game forcing: a slam
 # try in diamonds (BBA, below) or a splinter (Brill). Brill daily

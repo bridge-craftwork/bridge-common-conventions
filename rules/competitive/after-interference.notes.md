@@ -992,6 +992,15 @@ suit (six total points) responder makes the simple response. So:
   call between them. Open question for Rick: should the uncontested
   response floor be six total points as well (a broader change)?
 
+## The pass over their four-level jump (2026-12-24)
+
+Over 1x (4y) and 2x (4y) responder had the DSI double, a natural suit and the
+law's raises, but no pass: the pass had no rule (22 in the KK-vs-2/1 match) and
+was read as nothing. It has one now, at the bottom (priority -10), so it
+changes no call. The preemptive-raise texts said "under N", which the meaning
+parser reads as exactly N; they say "fewer than N total points" now (the
+conditions are total points).
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
@@ -1056,6 +1065,7 @@ suit (six total points) responder makes the simple response. So:
 - Rebalance step 3 (2026-12-02/03, pack branch `rebal-compete`): static double-dummy scans of the 100k random-deal base (`bcc-worktrees/rebal-compete-runs/tools/`), measured on 100k random deals by `errors_diff.py` against `rebal-games-runs/b4dac89.json`; the BEN match ck2/s1p1/s2 (`.rbb-cache/match/` in rusty-bidding-bot).
 - The readings check, rusty-bidding-bot 8eb7d88, docs/reviews/2026-12-06-readings-competitive.md (family 1), and Rick's approval of its recommendations, 2026-12-06: "Read as the raise" above (total-tricks.notes.md).
 - Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` of 1C-1D-2S, 1D-1H-2S, 1H-1S-3H and `/bid` with made-up hands; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md, items 1 and 2.
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`). The pass over a four-level bid is standard practice, not yet cited.
 
 ## Reading their weak jump shift over our takeout double (Rick, 2026-12-22/23)
 

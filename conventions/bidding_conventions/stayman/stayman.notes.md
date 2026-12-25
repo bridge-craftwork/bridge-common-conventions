@@ -770,6 +770,15 @@ after Precision's 1C-1H-2NT-3C-3D (8 boards) and from the runout after
 practice (no fit, a singleton in partner's denied major, invite in
 notrump); not yet cited.
 
+## Over their double of 2C (2026-12-24)
+
+1NT-(P)-2C-(X) had no rule for opener: he passed with a four-card major too.
+He now shows the major as without the double (2H, 2S). Without one he still
+passes with no rule: partner gets another turn, and base.test keeps that pass
+(the "never pass out our own artificial bid" case). The 2D, pass and redouble
+some partnerships play over the double are not written. Standard practice,
+not yet cited.
+
 ## Sources
 
 - **Slam tries after Stayman** (`slam_tries`, 2026-12-08): Robert S.
@@ -829,3 +838,4 @@ notrump); not yet cited.
 - Rebalance step 1 measurement (2026-12-02): 100k random deals, pack branch `rebal-declarer` variants cf6a1a5 and c5a7895; runs in bcc-worktrees/rebal-declarer-runs/.
 - Ruling d (Rick 2026-12-10): the invitation's floor and its answer by
   hand quality, tuned as a pair by scoring (one-nt.notes.md, "Hand quality").
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`): 5 no-rule passes after 1NT-2C-(X).
