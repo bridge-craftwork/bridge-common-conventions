@@ -308,14 +308,23 @@ after 1D (P) 2D (P) 2S (P) 2N (P)
 # notes), and its 2NT then met inverted-minors' "minimum, unbalanced" 3D,
 # which contradicts the 2H (14 no-rule passes in the 2026-12-24 KK-vs-2/1
 # match). Opener's 2H has limited him to 11-13 balanced, so he answers as
-# over 1D-2NT: 3NT with the top, else pass. Standard practice, not yet
-# cited.
+# over 1D-2NT: 3NT with the top; with a minimum three diamonds opposite
+# responder's four or more (the raise's own place to stop), else pass.
+# Responder passes the 3D. Standard practice, not yet cited. (A first
+# cut passed 2NT with every minimum: 2NT went down where 3D made, three
+# boards of the paired match, 2026-12-25.)
 after 1D (P) 2D (P) 2H (P) 2N (P)
   3N  "accepts, a maximum (13 HCP, or 12 with five diamonds)"
       shows hcp>=13 | (hcp>=12, D>=5)
       priority 2
-  P   "declines, a minimum"
-      shows hcp<=12
+  3D  "declines, a minimum with three or more diamonds: to play"
+      shows hcp<=12, D>=3
+      priority 1
+  P   "declines, a minimum with two diamonds"
+      shows hcp<=12, D<=2
+      priority 0
+after 1D (P) 2D (P) 2H (P) 2N (P) 3D (P)
+  P   "to play"
       priority 1
 
 # The game calls start at 12, the floor of the game-forcing 2C/2D (ours,

@@ -72,5 +72,7 @@ card    21GF-DEFAULT bidding_conventions/precision_1c=true general.forcing_openi
 dealer  N
 vul     None
 N K85.AJ9.KJ93.J94      | 1D P 2D P 2H P 2N P | 3NT  | 13: accepts
-N K85.Q93.KJ93.Q94      | 1D P 2D P 2H P 2N P | Pass | 11: declines, not the inverted 3D
+N K85.Q93.KJ93.Q94      | 1D P 2D P 2H P 2N P | 3D   | 11 with four diamonds: declines in the diamond fit
+N K852.Q93.K9.QJ94      | 1D P 2D P 2H P 2N P | Pass | 11 with two diamonds: declines in 2NT
+S Q42.KJ5.9853.A96      | 1D P 2D P 2H P 2N P 3D P | Pass | the minimum's 3D: to play
 S Q4.K5.QJ8532.A96      | 1D P 2D P 2H P | 2S | 12 with six diamonds, game forced: the puppet, not the invitation

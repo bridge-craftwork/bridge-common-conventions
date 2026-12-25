@@ -779,8 +779,9 @@ First try, measured and dropped: the inverted raise off over Precision's 1D. On
 the first 2,400 boards of the paired match it lost about 29 IMPs on 12 boards:
 the unbalanced 10-11s with six diamonds had no response and passed 1D, and the
 balanced 10s with five diamonds went 2NT-3NT down. Kept instead: opener answers
-1D-2D-2H-2NT as he answers 1D-2NT (3NT with 13, or 12 and five diamonds, else
-pass; his 2H has limited him), and responder's game calls after 2H (3NT, the 2S
+1D-2D-2H-2NT as he answers 1D-2NT (3NT with 13, or 12 and five diamonds; his 2H
+has limited him), and with a minimum signs off in 3D with three or more diamonds
+(responder passes), in 2NT with two, and responder's game calls after 2H (3NT, the 2S
 puppet) start at 12, the 2C/2D game force's floor (ours; they read 13, so a
 12-count that had forced found only the 11-12 invitation); the 3m invitation
 is the 11-count with six (2C's invitational hand). Still not written from the
