@@ -768,18 +768,25 @@ Not changed (questions for Rick, in the PR): the NMF floor (1C-1S-1NT-2D made
 with 7 HCP, then responder has no call over 2S), the 1D-2D-2H-2NT-3D path where
 the inverted-minor and Precision 1D rules meet.
 
-**1D-2D follows the book only (2026-12-25, Rick: "1D openers should follow the
-SMP book").** The 1D-2D-2H-2NT-3D path came from inverted minors, not the book:
-its 2D (10+, priority 0) took the 10-11 counts the book's 2D (game forcing,
-the six-diamond game force, or 11-12 with both minors; pp. 59-61) leaves out,
-and its 2NT and 3D continuations followed. The inverted raise is now off over
-Precision's 1D (inverted-minors.bid; the card keeps the field, the 1C raise is
-not reached on this card): the 10s bid 1NT, the balanced 11-12s 2NT. Responder's
-game calls after 2H (3NT, the 2S puppet) start at 12, the 2C/2D game force's
-floor (ours; they read 13, so a 12-count that had forced found only the 11-12
-invitation); the 3m invitation is the 11-count with six (2C's invitational hand).
-Still not written from the book: responder's 2NT slam ask after 2H and opener's
-rebid with 5-4-2-2 (now the 2S splinter, whose 2NT answer needs a short suit).
+**1D-2D on the KK card (2026-12-25, Rick: "1D openers should follow the SMP
+book").** The 1D-2D-2H-2NT-3D path came from inverted minors, not the book: the
+card plays inverted minors, and its 2D (10+, priority 0) takes the 10-11 counts
+that the book's 2D (game forcing, the six-diamond game force, or 11-12 with both
+minors; pp. 59-61) leaves out; its 2NT (10-12 balanced) and "minimum, unbalanced"
+3D then followed opener's 2H. Where the book puts those 10-11 counts (1NT? a 3D
+invitation?) is not in these notes, so it is a question for Rick, not invented.
+First try, measured and dropped: the inverted raise off over Precision's 1D. On
+the first 2,400 boards of the paired match it lost about 29 IMPs on 12 boards:
+the unbalanced 10-11s with six diamonds had no response and passed 1D, and the
+balanced 10s with five diamonds went 2NT-3NT down. Kept instead: opener answers
+1D-2D-2H-2NT as he answers 1D-2NT (3NT with 13, or 12 and five diamonds, else
+pass; his 2H has limited him), and responder's game calls after 2H (3NT, the 2S
+puppet) start at 12, the 2C/2D game force's floor (ours; they read 13, so a
+12-count that had forced found only the 11-12 invitation); the 3m invitation
+is the 11-count with six (2C's invitational hand). Still not written from the
+book: responder's 2NT slam ask after 2H, and opener's rebid with 5-4-2-2 (it
+bids the 2S splinter, whose 2NT answer needs a short suit, and then
+inverted-minors' 3D answers).
 
 ## Open questions
 
