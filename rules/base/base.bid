@@ -155,6 +155,14 @@ when opening
       shows hcp=10, longest=6
       when  tenc
       priority -10
+  # Precision opens a 10 only with a five-card suit or a singleton, never a
+  # balanced 10 (Rick 2026-12-23, "good 10", precision-1c-opening.bid): the
+  # balanced 10 with a five-card suit had no rule here (121 passes in the
+  # 2026-12-24 KK-vs-2/1 match, read as nothing).
+  P   "No opening bid, a balanced 10"
+      shows hcp=10, balanced
+      when  prec
+      priority -10
 
 # Third seat may open light with a good four-card major, when the card
 # opens four-card majors there (`major_openings.min_length_3rd_4th` 4;

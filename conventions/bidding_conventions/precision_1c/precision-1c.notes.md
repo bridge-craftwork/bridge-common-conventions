@@ -715,6 +715,59 @@ freeze:
   fit anywhere, so 6NT there is the counter's optimism over the seven-card
   suit slam the rules forbid, which is gap 5 (relay judgment), left alone.
 
+## Gaps of the KK-vs-2/1 match, third round (2026-12-24, before the Brill Cup)
+
+From the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`). Fixes where the call is natural and its meaning standard; each has
+`.test` cases.
+
+- **Responder after 1C-1D with 8 HCP** (precision-1c-after-1d.bid). KK's
+  negative is 0-8 (kk-relay-responses.bid), SMP's 0-7, and every follow-up
+  here stopped at 7 HCP: an 8 had no call over opener's forcing 1M or his 2m
+  and passed (about 105 no-rule passes, the largest group of the match). The
+  ranges now have no top of their own (`hcp>=6`, `hcp>=5`): the negative caps
+  them, 7 on SMP and 8 on KK. The texts say "6+"/"5+" for the same reason.
+  The raises with four trumps (2M, 3M, the 2NT mini-splinter) keep 5-7: the
+  first paired run (p6) showed an 8 with four trumps reached game before (by
+  the generic game rule) and lost 58 IMPs on 6 boards stopping in 3M, so an 8
+  with four trumps now bids 4M directly.
+  The 2C text "under three spades, under five hearts" was read by the meaning
+  parser as three or more spades and five or more hearts (the opposite); it
+  says "at most two spades, at most four hearts" now.
+- **Opener after 1C-1D-2m-2M** (responder's five-card major, not forcing): no
+  rule; opener passed 2H with 20 HCP. Now 4M with three-card support and 18+,
+  3M with support below that, 3NT with 19+ and no fit, else pass.
+- **Precision 2C in competition** (precision-2c-competition.bid): responder
+  had no pass over their overcall (no rule), nor any call over their 2NT;
+  opener had no rule after the negative double (he passed 2D doubled with
+  6-5). Added: responder's pass and natural 2NT (10-12, a stopper); over their
+  2NT a values double, 3C and pass; opener's four-card major after the
+  negative double, else a pass that leaves the double in; his pass of the
+  competitive raise. A first version also had 2NT, 3NT and 3C after the
+  double; in the paired run they lost against the pass (their contract
+  doubled), so they are not written.
+- **1D-2m-2H (11-13 balanced)-3m invitation** (precision-1d.bid): opener had no
+  rule; now 3NT with 12-13, else pass (over 3C after 2D, 3D with longer
+  diamonds).
+- **After 1D (2C) and a completed transfer** (precision-1d-competition.bid):
+  responder's only calls were the 3C cue and a generic runout; now the
+  competitive pass, the invitations (three of the major with six, 2NT with
+  five and a club stopper), game with six, 3NT with five; opener answers them.
+- **The 1D opening's and the 2M raise's texts.** "good 10-15 ..., or balanced
+  11-13" was read by the meaning parser as *balanced*, and the raise's "11-13
+  balanced or 10-12 unbalanced" as unbalanced, so a 2/1 opponent hearing them
+  read every KK 1D as balanced and then threw out the raise as a
+  contradiction (about 190 contradicted readings in the match). Reworded to
+  "10-15 HCP (a 10 needs a five-card suit or a singleton; with no long suit
+  11-13)" and "10-13 HCP (10-12 with a singleton or a five-card suit)", which
+  the parser reads as our rules do. The conditions are unchanged.
+- **A balanced 10 that does not open** (base.bid): the "good 10" (Rick
+  2026-12-23) left the balanced 10 with a five-card suit without a pass rule
+  (121 no-rule passes); it has one now, on the Precision card only.
+
+Not changed (questions for Rick, in the PR): the NMF floor (1C-1S-1NT-2D made
+with 7 HCP, then responder has no call over 2S), the 1D-2D-2H-2NT-3D path where
+the inverted-minor and Precision 1D rules meet.
+
 ## Open questions
 
 Rick's plan questions 5-13 (docs/precision-plan.md, section 9) are open; the
@@ -762,3 +815,4 @@ Opener's ladder in contested auctions after 1C-1H (2026-12-16): Rick 2026-12-16 
 Gaps from the KK-vs-2/1 match (2026-12-22): Rick 2026-12-22 (approval of the three fixes; captaincy: whoever starts a relay or asking sequence is captain from that call on, the captain who knows partner's pattern places, the limited hand never shows suits past 3NT); Neill, Standard Modern Precision 2nd ed., pp. 19-21 (opener's 3m after 1C-1D-1M), pp. 15-17 (the 2M and 3m jumps), pp. 55-67 (the 1D opening and its jump responses), pp. 74-80 (the 2C opening and its 2D ask): the continuations written here are not in the book and are ours. Measurement: rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-22-p3/report.md`.
 
 Gaps of the KK-vs-2/1 match, second round (2026-12-23): Rick 2026-12-23 (approval of gaps 4, 6, 7 and the notrump rebid paths; the thresholds 18+/17 with a running suit, the 2C transfer accepted with a maximum, a short suit and a running suit, the limit raise for the KK card; "good 10" meaning no flat 10); the 5-4 and 5-5 minor jumps and the 1D opening's limits follow Neill, Standard Modern Precision 2nd ed., pp. 55-67 and 141-146 (chapter and page only), the continuations written here are ours. Measurement: rusty-bidding-bot `.rbb-cache/cup-card-ab/2026-12-23-p4/report.md`.
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`). The third-round fixes above are standard practice, not yet cited; the KK negative's 0-8 is McCallum and Woolsey, KK Relay (2021), Ch. 4 (as kk-relay-responses.bid cites it).

@@ -69,7 +69,7 @@ define two_raise_min = 10   # the floor of a single raise of my natural two-leve
 after (1x) 1y (P)
   2{y} "raise, {t_stopper_8_points_min}-11 with three {y}, up to 11 with four"
       shows y>=3, hcp+length_points<=t_band_12_points_min-1, hcp+length_points>=t_stopper_8_points_min | y>=4
-  3{y} "preemptive raise, five {y}, four at favourable; under 8 points"
+  3{y} "preemptive raise, five {y}, four at favourable; fewer than 8 total points"
       shows y>=4, hcp+length_points<=t_stopper_8_points_min-1
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
@@ -132,7 +132,7 @@ after (1x) 1y (P)
 after (1x) P (P) 1y (P)
   2{y} "raise, {t_stopper_points_min}-13 total points, three-card support"
       shows y>=3, hcp+length_points>=t_stopper_points_min, hcp+length_points<=t_cue_bid_limit_points_min-1
-  3{y} "preemptive raise, four-card support, under 11 points"
+  3{y} "preemptive raise, four-card support, fewer than 11 total points"
       shows y>=4, hcp+length_points<=t_stopper_points_min-1
       when  jump_raise is weak
       sets  limit=preempt
@@ -169,7 +169,7 @@ after (1x) 1y (X) | (1x) P (P) 1y (X)
   # Or the Law's compete on 5-7 HCP (total-tricks.bid), read as this raise.
   2{y} "raise, 8-11 with three {y}, up to 11 with four, or 5+ competing"
       shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4 | lott_two(y)
-  3{y} "preemptive raise, five {y}, four at favourable; under 8 points"
+  3{y} "preemptive raise, five {y}, four at favourable; fewer than 8 total points"
       shows y>=4, hcp+length_points<=t_stopper_8_points_min-1
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
@@ -183,7 +183,7 @@ after (1x) 1y (1z) | (1x) P (P) 1y (1z)
   # Or the Law's compete on 5-7 HCP (total-tricks.bid), read as this raise.
   2{y} "raise, 8-11 with three {y}, up to 11 with four, or 5+ competing"
       shows y>=3, hcp+length_points<=11, hcp+length_points>=8 | y>=4 | lott_two(y)
-  3{y} "preemptive raise, five {y}, four at favourable; under 8 points"
+  3{y} "preemptive raise, five {y}, four at favourable; fewer than 8 total points"
       shows y>=4, hcp+length_points<=t_stopper_8_points_min-1
       shows weak_jump_raise(y)          # one trump more than the Law for a weak hand (total-tricks.bid)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
@@ -297,11 +297,11 @@ after (1x) 2y (P) | (1x) 2y (X) | (1x) 2y (2x) when y is not x, x is C | (x is D
   4{y} "raise to game, four-card support, 11+"
       shows y>=4, hcp+length_points>=11
       when  y is H | y is S
-  3{y} "preemptive raise, three-card support, under 11 points"
+  3{y} "preemptive raise, three-card support, fewer than 11 total points"
       shows y>=3, hcp+length_points<=t_stopper_points_min-1
       when  y is H | y is S
       sets  limit=preempt
-  3{y} "preemptive raise, four-card support, under 11 points"
+  3{y} "preemptive raise, four-card support, fewer than 11 total points"
       shows y>=4, hcp+length_points<=t_stopper_points_min-1
       when  y is C | y is D
       sets  limit=preempt

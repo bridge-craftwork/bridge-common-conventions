@@ -110,6 +110,63 @@ after 1D (2C) 2D (P) 2H (P) | 1D (2C) 2H (P) 2S (P)
       sets  forcing=game
       priority 1
 
+# Responder's other calls after the completion, as after a transfer over 1NT
+# (opener is taken for 11-13 balanced): pass with a competitive hand, the
+# raise to three invites with six, 2NT invites with five and a club stopper,
+# game with six, 3NT offers a choice with five. Opener accepts an invitation
+# with 13 or with three-card support and 12. Standard practice after a
+# transfer, not yet cited for this auction (the 2026-12-24 KK-vs-2/1 match: 14
+# passes with no rule after a 3H that only a runout rule made).
+after 1D (2C) 2D (P) 2H (P) when tr
+  P   "competitive, five or more hearts, 6-9 HCP"   shows hcp<=9
+      priority -1
+  3H  "invitational, six or more hearts, 10-12 HCP"   shows H>=6, hcp=10..12
+      priority 1
+  2N  "invitational, five hearts, a club stopper, 10-12 HCP"   shows H=5, hcp=10..12, stop(C)
+      priority 1
+  4H  "game, six or more hearts"                    shows H>=6, hcp>=13
+      priority 1
+  3N  "game, five hearts, a club stopper, choice of games"   shows H=5, hcp>=13, stop(C)
+      priority 1
+after 1D (2C) 2H (P) 2S (P) when tr
+  P   "competitive, five or more spades, 6-9 HCP"   shows hcp<=9
+      priority -1
+  3S  "invitational, six or more spades, 10-12 HCP"   shows S>=6, hcp=10..12
+      priority 1
+  2N  "invitational, five spades, a club stopper, 10-12 HCP"   shows S=5, hcp=10..12, stop(C)
+      priority 1
+  4S  "game, six or more spades"                    shows S>=6, hcp>=13
+      priority 1
+  3N  "game, five spades, a club stopper, choice of games"   shows S=5, hcp>=13, stop(C)
+      priority 1
+# Opener answers the invitations and the choice of games.
+after 1D (2C) 2D (P) 2H (P) 3H (P) when tr
+  4H  "accepts the invitation"   shows hcp>=13 | (hcp>=12, H>=3)
+  P   "declines the invitation"   priority -1
+after 1D (2C) 2D (P) 2H (P) 2N (P) when tr
+  4H  "game, three-card support, 12-13"   shows H>=3, hcp>=12
+      priority 1
+  3H  "three-card support, minimum"        shows H>=3
+  3N  "game, two-card support, 12-13"       shows H<=2, hcp>=12
+  P   "minimum, two-card support"           priority -1
+after 1D (2C) 2D (P) 2H (P) 3N (P) when tr
+  4H  "three-card support, the major game"   shows H>=3
+      priority 1
+  P   "two-card support, notrump"   priority -1
+after 1D (2C) 2H (P) 2S (P) 3S (P) when tr
+  4S  "accepts the invitation"   shows hcp>=13 | (hcp>=12, S>=3)
+  P   "declines the invitation"   priority -1
+after 1D (2C) 2H (P) 2S (P) 2N (P) when tr
+  4S  "game, three-card support, 12-13"   shows S>=3, hcp>=12
+      priority 1
+  3S  "three-card support, minimum"        shows S>=3
+  3N  "game, two-card support, 12-13"       shows S<=2, hcp>=12
+  P   "minimum, two-card support"           priority -1
+after 1D (2C) 2H (P) 2S (P) 3N (P) when tr
+  4S  "three-card support, the major game"   shows S>=3
+      priority 1
+  P   "two-card support, notrump"   priority -1
+
 # ── Over a one-level major overcall: the two jumps that stay as they are ─
 # Neill p. 66-68 and p. 143: "3C still both minors, less than invitational,
 # too valuable a tool to give up; 3D six or more diamonds, less than

@@ -49,6 +49,12 @@ losses are the majors over 1♣ (3♣ for Ghestem against Michaels' 2♣, -118
 on 107 boards), the gains the red suits over 1♠ (+65 on 111): the
 convention's own trade, no bug.
 
+## Texts (2026-12-24)
+
+"five or more X and Y" now reads "five or more X and five or more Y": the
+opponents' meaning parser read only the first suit (two-suited-overcalls.notes.md,
+"Texts the meaning parser reads whole"). The conditions are unchanged.
+
 ## Sources
 
 - Wikipedia, "Ghestem" (https://en.wikipedia.org/wiki/Ghestem): the

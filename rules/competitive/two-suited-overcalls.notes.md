@@ -776,6 +776,17 @@ Seven `.test` cases now lock it: the direct 4NT, a void-heart six-five, the
 4S at 20+, the balancing seat bidding naturally, the seat after a pass, and
 advancer's preference. BBA does not bid it over 2S in the corpus (its only
 2S 4NT, Leaping_Michaels 52, is Blackwood). 
+## Texts the meaning parser reads whole (2026-12-24)
+
+"Unusual 2NT: five or more diamonds and hearts" was read by the opponents'
+meaning parser as five or more diamonds only ("leaves out the 5+ hearts"), and
+the responder's rules over 1m (2NT), which need both suits, then had no call:
+in the 2026-12-24 KK-vs-2/1 match 52 passes over 1m (2NT) had no rule, a 20 HCP
+hand among them. Every "five or more X and Y" text (Unusual 2NT, Leaping and
+Non-Leaping Michaels, Ghestem) now says "five or more X and five or more Y".
+The conditions are unchanged. The engine's parser could also be taught the
+elided form; that is an engine change, after the Cup.
+
 ## Sources
 
 - **Rick's rulings** (2026-09-28): the task above, and the jump
@@ -884,7 +895,7 @@ advancer's preference. BBA does not bid it over 2S in the corpus (its only
   two-suiter" (not played: sim-rejected for now). The 4S overcall's
   strength is ours, set by the simulator review of 2026-12-08
   (rusty-bidding-bot `docs/reviews/2026-12-08-sim-165-166.md`).
-
+- 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`).
 
 ## A passed hand's direct 1NT is off where the card says natural (2026-12-22)
 

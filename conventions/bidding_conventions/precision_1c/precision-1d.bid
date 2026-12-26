@@ -163,7 +163,7 @@ after 1D (P) 1y (P) when y is H | y is S
       priority 2
   # Four trumps (Neill p. 56): balanced 11-13 and unbalanced 10-12 raise to the
   # two level, unbalanced 13-15 to the three level.
-  2y  "raise, four {y}, 11-13 balanced or 10-12 unbalanced"
+  2y  "raise, four {y}, 10-13 HCP (10-12 with a singleton or a five-card suit)"
       shows y>=4, (balanced, hcp=11..13) | (!balanced, hcp=10..12)
       sets  trump=y
       priority 2
@@ -327,6 +327,17 @@ after 1D (P) 2D (P) 2H (P)
   3C  "invitation, 11-12 HCP, both minors, at least nine cards"
       shows C>=4, D>=4, C+D>=9, hcp=11..12
       priority 1
+# Opener answers the invitations (11-13 balanced opposite 11-12 and a long
+# minor): 3NT with 12-13, else pass or the preferred minor. Standard practice,
+# not yet cited (the compare "no rule" list, 2026-12-24 KK-vs-2/1 match).
+after 1D (P) 2y (P) 2H (P) 3y (P) when y is C | y is D
+  3N  "accepts the invitation, 12-13 HCP"   shows hcp>=12
+  P   "declines the invitation"             priority -1
+after 1D (P) 2D (P) 2H (P) 3C (P)
+  3N  "accepts the invitation, 12-13 HCP"   shows hcp>=12
+  3D  "declines, diamonds rather than clubs"   shows D>C
+      priority -1
+  P   "declines the invitation"             priority -2
 after 1D (P) 2y (P) 2H (P) 2S (P) when y is C | y is D
   2N  "forced, opener declares"  alert  artificial
       priority 2
