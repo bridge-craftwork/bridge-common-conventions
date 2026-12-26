@@ -106,3 +106,12 @@ dealer  N
 S AKJ94.Q.KQ92.A63      | 1H P 1S P 1NT P                      | 2C     | five spades, slam values: ask for three spades
 N Q32.A8642.A6.QJ5      | 1H P 1S P 1NT P 2C P                 | 2S     | three spades
 S QJ865.T3.2.KJ762      | 1H P 1S P 1NT P                      | Pass   | weak: 2C is the ask now
+
+# The ask's floor reads opener's 1NT at 12, as the follow-ups do
+# (2026-12-25): 11 total points ask, 10 or less pass or sign off.
+card    21GF-DEFAULT
+dealer  N
+S QT743.AT9.T72.JT      | 1C P 1S P 1NT P                      | Pass   | 8 total points: no NMF (it had no call over 2S)
+S J8654.Q43.AJ2.J5      | 1C P 1S P 1NT P                      | Pass   | 10 total points: below the invitation at 12
+S AJ932.Q87.K32.43      | 1C P 1S P 1NT P                      | 2D     | 11 total points, five spades: NMF
+S AJ932.Q87.K32.43      | 1C P 1S P 1NT P 2D P 2S P            | 3S     | 11 with the spade fit: invite

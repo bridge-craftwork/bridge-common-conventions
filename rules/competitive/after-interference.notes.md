@@ -1001,6 +1001,29 @@ changes no call. The preemptive-raise texts said "under N", which the meaning
 parser reads as exactly N; they say "fewer than N total points" now (the
 conditions are total points).
 
+## The pass over their overcall reads 0-12 (Rick, 2026-12-25)
+
+Rick (2026-12-25), replacing the 2026-10-29 ruling that the pass says
+nothing: responder's pass of 1x (1y) or 1x (2y) shows "no free bid, or a
+trap pass". It now reads at most 12 total points (`t_stopper_points_max`,
+the top of the invitational 2NT: 13+ has 3NT, the cue bid or a double),
+as Brill reads it (0-12). The open reading lost 93 IMPs on 31 boards with
+Brill as partner (rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/
+brill-partner/report.md`).
+
+Written as the "Tops on the passes" pattern above: the trap-pass rule,
+the one partner reads every pass here by, carries the top in its
+`shows`; a second trap rule one priority lower takes the trap with 13+
+(it still passes, unread as before), and the priority -10 fallbacks take
+the rest. No call changes, only the reading. "12 or less, or four of
+their suit" would be the honest reading, but the knowledge is a range per
+feature, so the disjunction reads 0-23 (tried); the length clause is left
+out. Responder's passes measured on 15,000 random hands over ten
+overcalls (21GF-DEFAULT): the passes that are not traps stop near 12,
+except hands with four or more of their suit that are not good enough for
+the trap (about 1 in 70), and a few 13+ hands with no call over a
+two-level overcall (a gap of their own).
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
@@ -1067,6 +1090,7 @@ conditions are total points).
 - Brill (local service, image 326fa2343a1b, 2026-12-06): `/explain` of 1C-1D-2S, 1D-1H-2S, 1H-1S-3H and `/bid` with made-up hands; rusty-bidding-bot docs/reviews/2026-12-06-brill-card-for-thorvald.md, items 1 and 2.
 - 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`). The pass over a four-level bid is standard practice, not yet cited.
 
+- **Rick, 2026-12-25**: responder's pass over their overcall reads "no free bid, or a trap pass" (replaces the 2026-10-29 "says nothing"); the top at 12 is Brill's reading and our 2NT's top. Evidence: rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/brill-partner/report.md`.
 ## Reading their weak jump shift over our takeout double (Rick, 2026-12-22/23)
 
 Brill daily 2026-12-22 board 8: (P)(P) 1H X 2S "Preemptive" had no rule. The
