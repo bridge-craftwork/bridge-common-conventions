@@ -241,6 +241,25 @@ The one-level slam classification (slam-entry.notes.md) put 104 IMPs on major fi
 
 Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: S-SOLN +10.0 on 7 (halves +11.0 / -1.0, differ), S-SOLU +11.0 on 10 (-8.0 / +19.0, differ), S-OL12 0.0 on 1, tripwire `compare --limit 50` **+51.0 on 15 (+23.0 / +28.0, agree)**. bid test passes with three new cases.
 
+## The ask's floor: one measure with the follow-ups (2026-12-25)
+
+The 2026-12-24 KK-vs-2/1 match had 12 no-rule passes after 1m-1M-1NT-2m-2M:
+NMF bid with 7-9 HCP (8-10 total points), then no call over opener's
+three-card answer. The ask read `strength>=invite`, partner at his likely
+top (8 total points opposite a 1NT up to 14 and more), while the
+continuations (3M invites, 2NT invites) read his 1NT at the nominal 12
+(`t_nt_rebid_floor`), where an invitation is 11. The ask now reads him the
+same way, so the ask, the natural 2NT and the continuations share one
+floor: 11 total points (all three asks: 1C-1M-1NT-2D, 1D-1M-1NT-2C,
+1H-1S-1NT-2C). Weaker hands pass 1NT or sign off.
+
+Rick asked (2026-12-25) whether NMF has different ranges by the level of
+opener's rebid. It does, by the card field: after a 1NT rebid the ask is
+invitational or better (now 11+ total points, forcing one round); after a
+minor rebid (1m-1M-2m, `after_minor_rebid`, on in 21GF-DEFAULT) it is game
+forcing (13+ total points, `nmf_gf`). Off on the Brill card (Brill plays
+1C-1S-2C-2D natural). Invitational or better after 1NT is Todd's (Sources).
+
 ## Sources
 
 - **The convention:** New Minor Forcing after 1m-1M-1NT. Standard
@@ -262,3 +281,4 @@ Measured against #314 (pack 038d1ba rules), actor's contract errors, p default: 
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - **After the answer (2026-12-13):** `docs/strong-one-level-path.md`; Larry Cohen, "Two-Way New Minor Forcing" (2D the game force for game or slam hands), Bridge Bum "New Minor Forcing" (game-forcing hands jump after the answer); relay-continuations.notes.md.
 - **Opener's 2D and the continuations (2026-12-14):** Rick's ruling relayed by the controller; Robert S. Todd, "New Minor Forcing Fundamentals", Adventures in Bridge, This Week in Bridge #227, https://www.advinbridge.com/this-week-in-bridge/227 (opener's answers by shape and strength; NMF then a minor raise as a slam try). Opener's 2D and 3D (five diamonds, minimum / maximum) are Todd's. Rick, 2026-12-14 (relayed): responder's 2M after opener's 2D is invitational; weak hands with six sign off directly over 1NT. Responder's continuations after opener's 3D and opener's raise of the natural 3m are our structure, not cited.
+- 2026-12-25: the ask's floor at the follow-ups' measure; the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`, item 14). Standard practice (invitational or better, Todd), the 11 is our own cut.
