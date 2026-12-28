@@ -1264,7 +1264,7 @@ after 1x (P) P (1y) 1N (P) | 1x (P) P (2y) 2N (P) when y is not x
 after 1x (P) 1z (2y) 2N (P) | 1x (P) 1z (1y) 2N (P) when y is not x, y is not z, z is not x
   P   "weak, no game"                      shows points<=6
       priority -5
-  3N  "game, 7+"                           shows points>=7, z<=4 | z is C | z is D
+  3N  "game, 7+"                           shows points>=7, z<=4 | z is C | z is D, hcp + partner.hcp.min <= 31   # with more, the catch-all below looks at slam
   3{z} "five {z}, forcing, choose 3NT or 4{z}"   shows z=5, points>=t_natural_total_points_min
       when  z is H | z is S
       sets  forcing=round
@@ -1893,6 +1893,18 @@ when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we
   4H  "game, six or more hearts"
       shows strength(points, points)>=game, H>=6, S<=5
       priority -3
+  # Slam over partner's notrump after their interference: the uncontested
+  # catch-all's slam calls (above) with the same calibrated HCP numbers,
+  # so 1C P 1D (1H) 2NT P reaches the ladder 1C P 1D P 2NT P has
+  # (Brill Cup board 54, 17 opposite 17-18: 3NT, 6NT makes).
+  6N  "Slam in notrump"
+      shows hcp + partner.hcp.min >= 34, we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  4N  "Quantitative 4NT: invites 6NT"
+      when  quant_4nt
+      shows hcp + partner.hcp.min >= 32, hcp + partner.hcp.max <= 35, we.fit(S).min <= 7, we.fit(H).min <= 7
+      sets  ask=quant
+      priority -4
 # Partner's minimum rebid after my free bid asks me to sign off
 # (rebids.bid), but an opening hand opposite an opening is still game:
 # 3NT with their suit held, or game in a known major fit (F13,
