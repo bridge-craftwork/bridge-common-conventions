@@ -271,3 +271,8 @@ to HCP: rejected".
   card's `slam.gerber.over = "1nt_2nt_only"`; convention-card
   `spec/fields.toml` `slam.gerber.over_nt_seq` (read, default true; not
   in `bbsa-map.toml`).
+
+- **2026-12-28:** Gerber over the 2NT jump rebid after their overcall
+  (`1x P 1y (1z|2z) 2N P`, Brill Cup board 54): same meaning and condition
+  as the uncontested over-NT-sequence rule; tests in
+  `rules/base/responder-rebids.test`.

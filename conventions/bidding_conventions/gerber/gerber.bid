@@ -152,6 +152,17 @@ after 1x (P) 1y (P) 1N (P) | 1x (P) 1y (P) 2N (P) when !only_openings, nt_seq
       artificial
       priority 1
 
+# The same after their overcall of opener's suit-then-2NT jump
+# (1C P 1D (1H) 2NT P): the 2NT is the uncontested one, 17-18, and 4C is
+# still not a sensible natural call (it may be opener's own suit, as in
+# the uncontested 1C P 1D P 2NT P). Same hands as without the overcall.
+after 1x (P) 1y (1z) 2N (P) | 1x (P) 1y (2z) 2N (P) when !only_openings, nt_seq, z is not x, z is not y, y is not x
+  4C  "Gerber: how many aces?"  alert
+      shows balanced, points>=32-partner.hcp.min
+      sets  ask=gerber
+      artificial
+      priority 1
+
 # Gerber by opener over responder's natural 2NT: 1♣–2NT and 1♦–2NT
 # (Bridge Bum: 4♣ over any natural notrump; PBS Gerber_By_Opener), and
 # 2♣–2NT, the balanced positive. After 1♣ too: clubs are not agreed, and

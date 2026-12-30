@@ -1700,3 +1700,35 @@ Cases: `responder-rebids.test`, the section of the same title.
 - Targeted paired tests above (rbb 0.32.0, `rbb select`, `compare --par-all`,
   `errors_diff.py`, `rbb rescore`).
 
+## Opener's 2NT jump over their overcall: the slam ladder (2026-12-28)
+
+Brill Cup 2026 board 54, card Brill-GIB-BBO, dealer W, none vul:
+1C P 1D (1H) 2NT P, East A962.AQ54.AKT9.3 (17 HCP) bid 3NT. The contested
+2NT (17-18, `rebids.bid`) reached only 3NT, 4M and the 5NT pick-a-slam;
+the uncontested 1C P 1D P 2NT P reaches 4C Gerber, 4NT quantitative and
+6NT. Cause: the specific `after 1x (P) 1z (2y) 2N (P)` block bids 3NT from 7
+points with no HCP cap (the uncontested one caps at `hcp + partner.hcp.min
+<= 31`, "with more, the catch-all looks at slam"), and the contested
+catch-all (`they.bid`) had game calls only, no 6NT or 4NT.
+
+Changes (extending, not copying):
+
+- the contested 2NT block's 3NT carries the same `<= 31` cap;
+- the contested catch-all (`partner.last=1N | 2N, they.bid`) gets the
+  uncontested catch-all's 6NT (34 on partner's floor) and quantitative 4NT
+  (32-35, `quant_4nt`), at priority -4 like its other calls;
+- `gerber.bid`: the over-NT-sequence Gerber now also follows
+  `1x P 1y (1z|2z) 2N P`.
+
+Decision on 4C: the uncontested 4C there is Gerber (balanced, slam values);
+the contested auction has no meaning for it (opener's club suit or a cue of
+their suit would be 3C/3H), so Gerber applies with the same condition as
+uncontested, as it already does over 1NT (2y). Opener's answers and the
+asker's placing rules are keyed on `asked gerber`/`quant`, which do not
+depend on the interference, and work unchanged (tested).
+
+Results: board 54 East now bids 6NT (3NT before); a minimum raise still
+bids 3NT. Cases: `responder-rebids.test`, the section of the same title.
+
+Sources: Brill Cup board 54 (Rick, 2026-12-28); the uncontested rules above
+(standard practice, not yet cited); tripwire in the PR description.
