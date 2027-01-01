@@ -344,6 +344,20 @@ when rkcb, we.trump is none, !asked, they.bid
       when  read_only
       priority -60
 
+# Opener's jump shift in a major after a 1NT response (1S-1NT-3H): the
+# responder's 4NT is keycard for the suit the jump shift named, not a
+# notrump invitation (Rick 2027-01-01, from Thorvald's report: the
+# fallback in slam-entry.bid read it as quantitative and opener passed or
+# bid 6NT). Reading only: the limited 1NT hand never starts the ask
+# (captaincy, 2026-12-20) and no rule here makes our own choice of it.
+# Above the quantitative fallback (priority -60).
+after 1x (P) 1N (P) 3y (P) when rkcb, y is H | S, y is not x, !asked, !they.bid
+  4N  "Keycard ask in {y}, his jump shift suit"
+      sets  trump=y, ask=keycards(y)
+      artificial
+      when  read_only
+      priority -55
+
 # A trump suit agreed and partner's jump to game in competition
 # (total-tricks.bid's `ask=signoff`, 1H-2NT-(3C)-4H): 4NT over the
 # sign-off is still keycard. For reading, as above.
@@ -351,6 +365,18 @@ when rkcb, we.trump is suit, they.bid, asked signoff
   4N  "Keycard ask in {trump}"
       when  chooser_may_ask_keycards   # the limited hand never starts the ask; partner's ask is still read (captaincy, slam-entry.bid)
       sets  ask=keycards(trump)
+      artificial
+      when  read_only
+      priority -60
+
+# Partner's cue bid of their suit shows support (a limit raise or better,
+# advances.bid); the overcaller's 4NT over it is keycard for the suit he
+# overcalled (Rick 2027-01-01, from Thorvald's report: (1C) 1S (P) 2C (P)
+# 4NT passed). For reading only, as the block above: the overcaller's own
+# choice of 4NT is unchanged (no rule here makes it).
+when rkcb, they.bid, asked cue_raise(t), t is S | t is H
+  4N  "Keycard ask in {t}"
+      sets  trump=t, ask=keycards(t)
       artificial
       when  read_only
       priority -60
