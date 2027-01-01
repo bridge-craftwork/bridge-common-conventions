@@ -37,6 +37,7 @@ module overcalls "Suit and notrump overcalls"
   param  pn_min  = tuning.competitive.nt_overcall.passed_hand.hcp_min   # 10
   param  pn_max  = tuning.competitive.nt_overcall.passed_hand.hcp_max   # 12
   param  pn_own  = tuning.competitive.nt_overcall.passed_hand.own_call  # false: read partner's, never bid it
+  param  five_major = notrump.one_nt.five_card_major default sometimes   # a 1NT overcall takes a five-card major where the card's 1NT opening does
   param  nt_def  = defence_to_1nt.strong
   param  nt_defw = defence_to_1nt.weak
   param  suc_wnd = competitive_bidding/suction:weak_nt_double default suction
@@ -126,8 +127,15 @@ after (1x)
       when  H>=6 | quality(H)>=good | top5(H)>=4
 
 # ── Notrump overcall ─────────────────────────────────────────────────
-# With a five-card major we show the major instead, which is what BBA
-# does: every 1NT overcall in the corpus had four cards or fewer in both.
+# A five-card major is allowed where the card's 1NT opening allows one
+# (`notrump.one_nt.five_card_major`, not `never`; Rick 2027-01-01, board
+# 58 of the competition corpus: 765.AKJ85.A4.AT8, 16 HCP, over 1D, is a
+# 1NT overcall, not a one-level hearts overcall that 17 total points
+# cannot rebid). Until then every 1NT overcall had four cards or fewer in
+# both majors (BBA's corpus did too, at 1NT over a minor: the majors rule
+# below is the judgement, the card decides). Partner answers on systems
+# on (Stayman, Jacoby transfers) as over the opening, which allows the
+# same five-card major.
 # A singleton ace, king or queen is allowed (Rick 2026-12-22, Brill daily
 # board 8: K.AKJT.Q853.KQ62, 18 HCP, stopper in their hearts, is a 1NT
 # overcall, not a double): exactly one singleton, an honour, no suit over
@@ -137,7 +145,7 @@ define nt_single = (shortest=1, longest<=5, lone_honour, !(S>=5, H>=5), !(S>=5, 
 
 after (1x)
   1N  "{nt_min}-{nt_max} balanced with a stopper in {x}"
-      shows balanced | (nt_single, S<=4, H<=4), hcp>=nt_min, hcp<=nt_max, S<=4, H<=4
+      shows balanced | nt_single, hcp>=nt_min, hcp<=nt_max, five_major is not never | (S<=4, H<=4)
       when  stop(x), !raptor             # Raptor 1NT shows two suits (raptor.bid)
       when  !semi_nt
 # brill (the Brill card, 15-17): balanced or semi-balanced, so a five-card
@@ -160,7 +168,7 @@ after (1x) when semi_nt
 # 62 (halves differ); notes.
 after (1x) when pht is natural, passed_hand
   1N  "passed hand, {pn_min}-{pn_max} balanced with a stopper in {x}"
-      shows balanced, hcp>=pn_min, hcp<=pn_max, S<=4, H<=4
+      shows balanced, hcp>=pn_min, hcp<=pn_max, five_major is not never | (S<=4, H<=4)
       when  stop(x), !raptor, !semi_nt
       when  pn_own | (bare(C), !bare(C))           # never chosen unless the card bids it: described only
       priority 1

@@ -267,3 +267,29 @@ S J8.T93.942.86542           | P P 1D 1H P 3H X P | 4C   | board 3 (was a penalt
 S 83.KQJT9.942.865           | P P 1D 1H P 3H X P | P    | five good hearts: the penalty pass is for trump length and strength
 N AK82.A52.KQ73.Q8     | P P 1D 1H P 3H     | P    | three hearts and no shortness: no takeout, no penalty double either
 N 82.AKQ5.KQ73.Q86    | P P 1D 1H P 3H     | P    | four hearts over the raiser: the penalty double needs 20 and a trump stack, not shape
+
+# ── The strong overcall: double first, then the suit (2027-01-01) ──────
+# Competition corpus board 58: 16 HCP overcalls (1H, and now 1NT with a
+# five-card major and a balanced hand); from 17 HCP the hand doubles and
+# bids its suit, so partner's new-suit rebids have a range.
+card    21GF-DEFAULT
+dealer  E
+vul     Both
+
+S 765.AKQ85.AK4.A8          | 1D           | X      | 18 HCP, five hearts: too strong to overcall, double first
+S 765.AKQ85.AK4.A8          | 1D X P 1S P  | 2H     | then the suit, 18+ total points
+N 5432.T9.Q82.Q953          | 1D X P       | 1S     | advancer bids his four-card major however weak
+
+# ── The power double when they compete after the advance (2027-01-01) ──
+# Competition corpus board 43 (S deals, none vulnerable): P (1C) X (P) 1H
+# (2C) and North passed with 18 HCP and five spades; the uncontested
+# P 1C X P 1H P gives 1S. Over their competition the same power rebids at
+# the level the bid costs, read by partner as the power hand.
+dealer  S
+vul     None
+
+N AKQ85.KQ6.94.A85          | P 1C X P 1H 2C          | 2S     | board 43: 18 HCP, five spades: the power double's suit, over 2C
+N AKQ985.KQ6.94.A8          | P 1C X P 2D 2C          | 3S     | six spades and 19+: the jump, over their competition
+N A.AKQ985.KQ4.AK5          | P 1C X P 1S 2C          | 3C     | 22 HCP: too strong for a suit, the cue bid of their suit
+S T94.A753.A652.96          | P 1C X P 1H 2C 2S P     | 3S     | advancer raises the strong new suit with three
+N AKQ85.KQ6.94.A85          | P 1C X P 1H 2C 2S P 3S P | 4S    | the doubler finishes the sequence: game in the fit

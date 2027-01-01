@@ -794,3 +794,35 @@ gone (he passes, or bids). Not measured by a targeted deal set.
   (takeout: 2+ spades, at most 2 hearts, 4+ diamonds, 14-21 HCP). Advancer's
   answers: standard practice, not yet cited. Where we differ: 13 HCP, not
   14, and two or more in each other suit as Brill says.
+
+## The power double when they compete after the advance (Rick 2027-01-01, competition corpus board 43)
+
+Board 43 (S deals, none vulnerable; N AKQ85.KQ6.94.A85, S
+T94.A753.A652.96): P (1C) X (P) 1H (2C), and North passed with 18 HCP and
+five spades; uncontested, P 1C X P 1H P gives 1S. Only the minors, the
+raise and 2NT were written over opener's rebid. Added, with the same
+ranges as the uncontested block and the level the bid costs now:
+- a five-card major, 18+ total points or 17+ HCP and at most 20 HCP,
+  read as the power hand (`converts X`);
+- a jump in a six-card major, 19+ or 19-20 HCP;
+- the cue bid of their suit (`3x`, forcing for a round), for the rest;
+- advancer answers the new suit and the cue as in the uncontested
+  auctions (`td_new`, `td_cue` extended), and the doubler's continuation
+  after his answer is the same block.
+Partner reads it: `explain-auction` on P 1C X P 1H 2C 2S shows North
+"14-20 HCP, 5+ spades, decl 18-24", the power hand.
+
+Not changed and for Rick: the doubler's game bid after advancer's raise
+is limited to the existing rules (4M with four trumps; a raise of a
+jump is not invitational here), and there is no double in these
+positions. The double's text said "any 18+" where the
+condition is 17+ HCP: the text now says 17+ HCP, wording only. The reading of the double is the
+takeout shape (3+ in each unbid suit) unchanged, so the power hand is
+read at its rebid, not at the double (the risk Rick saw on board 61;
+changing the reading lost the 3+ lengths advancer uses, so it was left).
+
+### Sources (addendum, 2027-01-01)
+
+- Rick 2027-01-01 (board 43). The same as the uncontested block:
+  standard practice, not yet cited (takeout-double.notes.md, "The strong
+  takeout double's second call").

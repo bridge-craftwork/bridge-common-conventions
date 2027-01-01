@@ -266,3 +266,30 @@ S KQ963.K5.84.Q982          | 1D 1S P 2S P       | P      | the overcaller decli
 # 2026-12-20); suits nobody bid need none.
 N AQ42.KJ3.K5.Q982          | 1H 2D P            | 3NT    | the first notrump: a heart stopper
 N AQ42.J83.K5.AQ82          | 1H 2D P            | !3NT   | no heart stopper: no notrump
+
+# ── Advancer's new suit is bounded; the overcaller reads it (2027-01-01) ──
+# Competition corpus board 58 (E deals, all vulnerable). Advancer's new
+# suit is 8-12 total points and not forcing; the overcaller raises with
+# three-card support (two, three invitational, four for game) and bids
+# 1NT/2NT/3NT with their suit held. A stronger advancer with no fit still
+# bids his suit, read at the cap.
+card    21GF-DEFAULT
+dealer  E
+vul     Both
+
+# seat hand                 | auction       | expect | why
+N AJ982.32.KJ4.T52          | 1D 1H P       | 1S     | 9 HCP, five spades: the new suit, 8-12
+N AKJ82.32.KJ4.AT2          | 1D 1H P       | 1S     | 15 HCP, no heart fit: the suit anyway, read at the cap (no cue bid: see notes)
+N AKJ82.J32.KJ4.AT          | 1D 1H P       | 2D     | 15 HCP and three hearts: the cue bid, limit raise or better
+S 765.AKJ85.A4.AT8          | 1D 1H P 1S P  | 4S     | board 58: 16 HCP, 17 total, three spades opposite 8-12: game
+S 765.AKJ85.A4.K82          | 1D 1H P 1S P  | 3S     | 15 HCP, three spades: invitational
+S KJ75.AQ985.T4.82          | 1D 1H P 1S P  | 2S     | 11 HCP, four spades: a minimum raise
+S 765.KJ85.AJ.QJ82          | 1D 1H P 1S P  | 2S     | 12 HCP, three spades: a minimum raise
+S 65.AQ985.KQ4.J82          | 1D 1H P 1S P  | 1NT    | 13 HCP, two spades, their suit held
+S 65.AQ985.KJ4.AKJ          | 1D 1H P 1S P  | 3NT    | 18 HCP, two spades, diamonds held: game
+S 65.AKQJ85.A4.JT8          | 1D 1H P 1S P  | 4H     | 15 HCP, six good hearts, no fit: game on the bands
+
+# After advancer's two-level new suit (9-12, five or more).
+N K2.Q72.J4.AJT982          | 1D 1H P      | 2C     | 9 HCP and six clubs: the two-level new suit
+S KQ5.AKJ85.A4.Q82          | 1D 1H P 2S P | 4S     | 16 HCP, three spades opposite five: game
+S 5432.AQ985.QJ4.K          | 1D 1H P 2S P | P      | 12 total points, four spades and a fit, only a minimum: pass

@@ -779,3 +779,53 @@ KK-vs-2/1 match); they say "fewer than N total points" now, as the conditions
   (boards 1 and 4); the field's calls at board 1 (2S at 5 of 5 tables in
   the pass-out seat).
 - Advancer's 2NT answered, the stopper rule (2026-12-20): Rick 2026-12-20 ruling (Brill daily, board 2); the answer family is one-nt.bid and rebids.bid, unchanged.
+
+## Ranges after a one-level overcall (Rick 2027-01-01, competition corpus board 58)
+
+Rick: "overcaller and advancer need to show their ranges here." Board 58
+(E deals, all vulnerable; N AKJ982..T95.KJ74, S 765.AKJ85.A4.AT8): 1D 1H
+P 1S, and South, 16 HCP and three spades, passed: the new suit read "8+,
+four spades" with no top, and every raise wanted four cards.
+
+**Advancer's new suit (direct seat)** is 8-12 total points at the one
+level, 9-12 at the two level, not forcing (`new_suit_max`,
+`new_suit_hcp_max`). A hand of up to 12 HCP whose length points take it
+above 12 still bids its suit (else a 12-HCP five-card club hand with
+J72 in partner's hearts would cue-bid a limit raise; the
+`K8.J72.Q93.AQT87` test). Not forcing because stronger hands have other
+calls (cue bid with three-card support and 12+, the notrump bids) and
+because the overcaller invites and bids game himself now.
+With 13+ and no fit the hand still bids its suit, at a lower priority: a
+lower rule does not widen the reading, so partner reads it as 8-12. I
+could not make the cue bid carry that hand (Rick asked for cue first):
+partner answers the cue as a raise with three-card support, and one call
+cannot mean both. Question for Rick: write the cue as "limit raise or
+better, or strong without a fit" with an answer that asks, or keep it as
+it is?
+
+**The overcaller's rebid** (direct seat only; the balancing seat keeps
+its rules, its advancer shows 11+). Against the new suit's floor, 8 (9
+at the two level), the bands are the general ones: game 17+ (IMPs not
+vulnerable), invitation 15-16.
+- three or more of advancer's major: 2z minimum, 3z invitational
+  (`ask=invite`, answered by the generic answer to a try), 4z game;
+- no fit: 2NT invitational and 3NT game with their suit held, six-card
+  suit rebid at the two level, three invitational, four in a major for
+  game; 1NT 11-14 as before (now with at most two of his suit);
+- after the two-level new suit: 4z and 3z with three, 3NT with their
+  suit held; the four-card raise of a minor as before.
+Not written: the overcaller's cue bid (maximum, no fit) and advancer's
+answers to it, and advancer's continuations after the overcaller's
+2NT/3z beyond the generic answers. Not changed: the strong overcall
+(17+, double first, then the suit) already exists in
+`takeout-double.bid` (1D X P 1S P 2H reads "18+ total points and a
+five-card heart suit"); it was tested, see its notes.
+
+Results: board 58 now passes 1NT in the overcall (`overcalls.notes.md`);
+with the 1H overcall forced, South bids 4S over 1S (test).
+
+### Sources (addendum, 2027-01-01)
+
+- Rick 2027-01-01: ranges after a one-level overcall. The bands are the
+  pack's `strength` bands (PRIMITIVES 2.1). The new suit's 8-12 and the
+  rebids are standard practice, not yet cited to a book chapter or page.

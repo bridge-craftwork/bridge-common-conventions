@@ -62,7 +62,7 @@ card    Brill
 E KQ.AJ932.KQ2.J52      | 1D         | 1NT    | brill: semi-balanced with five hearts, 16: 1NT
 E KQ2.AJ3.KQ32.J52      | 1S         | 1NT    | brill: 15-17
 card    21GF-GIB
-E KQ.AJ932.KQ2.J52      | 1D         | 1H     | default: the five-card major is overcalled
+E KQ.AJ932.KQ2.J52      | 1D         | 1NT    | default: the card's 1NT may hold a five-card major (2027-01-01), so the balanced 16 overcalls 1NT as Brill's does
 
 # Over their raise (2026-10-20, Brill daily board 4): the direct seat
 # after (1x) P (2x) or (3x). North is the direct seat with dealer East.
@@ -153,3 +153,21 @@ dealer  W
 S K.AKJT.Q853.KQ62        | P P 1H       | 1N     | 18 HCP, 4-4-4-1 with a singleton king, stopper in hearts: 1NT, not a double
 S A.QJ72.KJ85.KQ62        | P P 1H       | 1N     | singleton ace, 4-4-4-1, 15 HCP
 S 3.AKJT.Q853.KQ62        | P P 1H       | P      | a small singleton is not balanced: no 1NT (and four hearts: no takeout double)
+
+# ── A five-card major in the 1NT overcall (2027-01-01) ────────────────
+# Where the card's 1NT opening may hold a five-card major, so may the
+# overcall. Competition corpus board 58 (E deals, all vulnerable): the
+# 3-5-2-3 16-count overcalls 1NT, not 1H, which 17 total points could not
+# rebid over partner's new suit. `never` keeps the four-card limit.
+card    21GF-DEFAULT
+dealer  E
+vul     Both
+
+S 765.AKJ85.A4.AT8          | 1D      | 1NT    | board 58: 16 HCP, 3-5-2-3, a diamond stopper: 1NT, not 1H
+S KT3.AQJ85.K4.AJ7          | 1D      | 1NT    | 17 HCP, 3-5-2-3: a five-card major still overcalls 1NT
+
+card    21GF-DEFAULT notrump.one_nt.five_card_major=never
+S 765.AKJ85.A4.AT8          | 1D      | 1H     | the card's 1NT never holds a five-card major: the suit is bid
+
+card    Standard-Modern-Precision
+S 765.AKJ85.A4.AT8          | 1D      | 1NT    | Precision card: the same hand overcalls 1NT over a natural 1D
