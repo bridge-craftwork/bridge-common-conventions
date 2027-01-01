@@ -440,7 +440,7 @@ after 1N (3y) when y is not N
   4N  "quantitative, 16-17 HCP, no five-card major"   shows hcp=16..17, H<=4, S<=4
       when  nat3
       priority 1
-  cheapest(y) "cue bid: Stayman, a four-card major, game forcing, no stopper in {y}"  alert
+  cheapest(y) "cue bid, Stayman, a four-card major, game forcing, no stopper in {y}"  alert
       shows hcp>=t_stayman_cue_bid_hcp_min, !stop(y), H>=4 | S>=4, H<=4, S<=4
       when  nat3, y is C | y is D | y is H
       artificial
@@ -462,12 +462,12 @@ after 1N (3y) when y is not N, art3
   3N  "game, 9+, a stopper in each suit they show"    shows hcp>=9, nt_stopped_shown
   X   "game values, or a long suit of theirs named"   shows hcp>=9
       priority -1
-  cheapest(S) "cue bid of a suit they show: game forcing, no stopper"  alert
+  cheapest(S) "cue bid of a suit they show, game forcing, no stopper"  alert
       shows hcp>=10, !stop(S)
       when  rho.S.min>=4, y is not S
       artificial
       sets  forcing=game
-  cheapest(H) "cue bid of a suit they show: game forcing, no stopper"  alert
+  cheapest(H) "cue bid of a suit they show, game forcing, no stopper"  alert
       shows hcp>=10, !stop(H)
       when  rho.H.min>=4, y is not H
       artificial
@@ -481,7 +481,7 @@ after 1N (3y) 3z (P) when z is H | z is S, y is not z, nat3o
   4{z}  "three-card support, game in the major"       shows z>=3
       sets  trump=z
   3N    "a stopper in {y}, no fit"                    shows stop(y)
-  cheapest(y) "cue bid: no stopper in {y}, no fit"  alert
+  cheapest(y) "cue bid, no stopper in {y}, no fit"  alert
       shows !stop(y)
       artificial
       priority -1
