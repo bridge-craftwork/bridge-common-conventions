@@ -168,3 +168,26 @@ vul     None
 S A.32.AKJ72.AKQJ9          | 2S         | 4S     | five-five minors, 20+: the cue shows both
 N A3.2.KQ872.KQJ93         | 2S 4S P    | 5C     | partner's minors: clubs on equal length
 N A3.2.KQJ872.Q873        | 2S 4S P    | 5D     | partner's minors: the longer minor, diamonds
+
+# The power double of a preempt is read by the doubler's rebid (Rick
+# 2027-01-01): 17+ and a five-card suit converts the double, a
+# constructive advance is answered by a game-forcing rebid, a free
+# advance by a round-forcing one. Standard practice, not yet cited.
+card    21GF-DEFAULT
+ew-card 21GF-DEFAULT
+dealer  E
+vul     All
+S AKQJ9.A3.8.AQ652         | 2D X P 3C P         | 3S    | 20 HCP, five spades: the power double's rebid, game forcing opposite the constructive 3C
+N 85.K96.Q954.KJ93         | 2D X P 3C P 3S P    | 4S    | partner's 3S is game forcing: two-card fit, no pass (the board)
+N 853.K96.Q954.KJ9         | 2D X P 3C P 3S P    | 4S    | a three-card fit, game
+N 85.K96.Q9542.KJ9         | 2D X P 3C P 3S P    | 4S    | game forced: a fit of two is enough
+S AKQJ9.A3.8.AQ652         | 3D X P 3C P         | 3S    | over a three-level preempt too
+S AKQ32.AKJ.53.AK5         | 3D                  | X     | a three-level preempt: 24 HCP, power double
+S KJ43.Q652.5.AQ76         | 2D X P 3C P         | P     | a minimum double still passes
+S KJ43.Q652.5.AQ76         | 2D X P 2S P         | P     | a minimum double passes the free advance
+S K5.2.AKQ98.AQJ54         | 2H X P 2S P         | 3D    | the doubler's new suit, 17+ (was no rule)
+N Q83.K72.J54.7432         | 2H X P 2S P 3D P    | 3NT   | advancer: their hearts stopped
+S K5.2.AKQ98.AQJ54         | 3H X P 3S P         | 4H    | no five-card suit to show at the three level: the cue bid of their suit
+N Q83.K72.J54.7432         | 2H X P 2S P 3H P    | 3NT   | advancer answers the cue bid with a stopper
+S AKJ32.5.AQ32.KJ6         | 2H X P 2N P         | 3S    | over the Lebensohl relay the strong major is bid, not hidden by 3C
+N 84.J32.K7654.Q92         | 2H X P 2N P 3S P    | 4S    | advancer after the strong major over the relay

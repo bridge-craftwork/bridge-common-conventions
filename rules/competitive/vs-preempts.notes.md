@@ -348,6 +348,62 @@ Rick, 2026-12-14: over their weak 2S, 4S shows both minors, five-five, 20+ total
 **Defence to their 2NT (Rick, 2026-12-14): natural for now.** GIB's tree gives 3C/3H preempts over a 2NT opening ("Preempt, 7+, 5-9 HCP"); the defence to 2NT stays as written (natural), nothing added.
 
 **No power cue (Rick, 2026-12-14):** GIB's "25+ HCP forcing" cue of their suit over a one-level opening (3S over 1S, 2H over 1H-1S) is not written; the scan read it as an opener-side meaning at a defender seat.
+## The power double of a preempt is read, and bid on (Rick 2027-01-01)
+
+Gap: a 17+ hand doubled a preempt, partner answered, and the doubler's
+strong rebid was ignored by the reading (`2D X P 3C P 3S`: South still
+read as 3-4 spades, 11-27; North passed 3S; 6C and 6S make; the
+`2H X P 2S P 3D` rebid had no rule at all). Rick: close gaps, no point
+boundary changes. Nothing below moves a range, a floor or an existing
+priority; the 17+ is the rules' own.
+
+- **The double's reading.** The read-only takeout rules at the direct
+  two-level, the balancing two-level and the three-level double now carry
+  the strong branch the chosen double already had: takeout shape and 12+,
+  or 17+ HCP with three or fewer of theirs. The doubler's strong rebid
+  then narrows the knowledge (`converts X`, as at the one level in
+  takeout-double.bid) instead of contradicting it.
+- **The doubler's rebid** (after the advance 2y, 3y, 4y, direct or
+  balancing): a five-card suit (S, H; D, C only with no five-card major,
+  up to the three level), a six-card major jumped to game, the cue bid of
+  their suit with any shape (hearts, spades, diamonds), each converting
+  the double. The existing raise, 4M, 3NT and the minimum pass are as
+  before.
+- **Force (Rick 2027-01-01).** Opposite a constructive advance (partner
+  shown 9+ HCP: the direct three-level suit of the Lebensohl structure,
+  9-12) the strong rebid is **game forcing**, 17 + 9 = 26+. Opposite a
+  free advance that can be nothing (0-10) it is forcing for a round. Each
+  is written twice (game forcing at priority 2, when `partner.hcp>=9`).
+  Not set: the raise of partner's suit (4M is game; a raise of a minor
+  below game stays unforced), 3NT.
+- **Over the Lebensohl relay.** 3C as asked hid the power double; a
+  five-card major (17+, priority 2, above 3C) is now bid over the relay,
+  forcing for a round (`3N` 19+ with their suit stopped is as before).
+- **The advancer's continuations** (`pv_new`, `pv_cue`, `pv_leb`):
+  a major raised with two or more (the doubler promises five), a minor
+  with three, 3NT with their suit stopped, his own six-card suit again,
+  the least lie last; pass is ruled out by the force. After the cue: a
+  four-card suit (majors first), 3NT with a stopper, his own suit.
+- **Slam.** With a five-card suit opposite a two-card raise the fit is
+  seven cards, not the eight the keycard rules need (`bid rules` shows
+  `shown.S.min+partner.S.min>=8` false), so 4NT is not offered after
+  `3S P 4S`; a three-card raise is read the same as a two-card one. Left
+  (the reading of the raise is honest); question for Rick below.
+- **Standard-Modern-Precision** plays Rubensohl over the double
+  (rubensohl.bid), which reads the doubler's rebid itself; the strong
+  branch of the double is read there too, the rebids are that module's.
+
+Judgment noticed, left alone: after `2H X P 2S P 3D P 3S` the doubler
+passes with 21 HCP (forcing for a round is satisfied; the game decision
+is the game rules'). The Lebensohl doubler's 3C completion still hides
+17+ when there is no five-card major (only 3NT with 19+ shows it).
+
+Questions for Rick: (1) should the two-card raise of the doubler's major
+after a game-forcing rebid be read as a fit for the keycard rules (a
+3-card tier would misread 2-card raises)? (2) after a round-forcing
+rebid opposite a 0-10 advance, should the doubler who shows 17+ be made to go on to game after the
+advancer's minimum answer?
+
 ## Sources
 
 - **Rick's rulings:** start on the defence against preempts (2026-09-27).
@@ -390,3 +446,10 @@ Rick, 2026-12-14: over their weak 2S, 4S shows both minors, five-five, 20+ total
 - Rick 2026-12-10: foundation pass, measured and not adopted (section above).
 - bba-gap study, 2026-12-11 (rusty-bidding-bot main 97b59ed; per-board data in bcc-worktrees/bba-gap/boards.csv): the first differing call against BBA on the corpus, the 100k random deals and the BEN triangle, judged on the acting side's p-weighted contract errors.
 - **Rick, 2026-12-23:** gate the strong-2♣ defence on the 2♣ being a strong artificial opening, not on its HCP floor (board 7 above).
+- **The power double's reading, rebids and continuations** (Rick
+  2027-01-01): standard practice for the strong takeout double of a
+  preempt (double first, then bid the suit or cue), not yet cited; the
+  shape follows the one-level double in takeout-double.notes.md (Larry
+  Cohen, "Double and Bid"; Robson/Segal, Partnership Bidding; chapter
+  references there). The force ruling (game forcing opposite a
+  constructive advance, round forcing opposite a free one) is Rick's.
