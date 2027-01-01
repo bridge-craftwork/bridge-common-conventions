@@ -122,3 +122,26 @@ S AQ7.QJT.A654.KT4      | 1NT 2C 3C P  | 3NT | the cue-bid: no major, a club sto
 card    21GF-DEFAULT bidding_conventions/jacoby_transfers:vs_2c=false
 dealer  S
 N T74.QT953.987.Q7      | 1NT 2C       | P   | Cappelletti 2♣: the natural rules stay out
+
+# ── Their natural three-level suit over our 1NT: responder's calls and opener's answers
+# (Rick 2027-01-01; standard practice, not yet cited). Texas stays on over 3C/3D
+# (the card's question), so a heart suit bids 3H there.
+card    21GF-DEFAULT
+dealer  S
+N 6.A5432.A.AQJ983           | 1NT 3D        | 3H   | five hearts, a club suit: the natural forcing 3H, not 3NT (board 95)
+N 6.A5432.A.AQJ983           | 1NT 3C        | 3H   | the same over 3C
+N 6.A5432.A.AQJ983           | 1NT 3S        | 4H   | over 3S no Texas: four hearts is natural
+N KJ932.A5.Q84.K92           | 1NT 3D        | 3S   | five spades, game values: natural and forcing
+N 8.Q5.AK4.AKQ9832           | 1NT 3H        | 4C   | seven clubs, slam interest: natural four of a minor
+N AK.Q432.QJ54.KJ3           | 1NT 3C        | 4NT  | 17 balanced, no five-card major: quantitative
+N KJ93.Q874.83.AJ6          | 1NT 3D        | 4D   | both majors, 11, no diamond stopper: the Stayman cue bid
+N KJ93.Q874.K8.AJ6         | 1NT 3D        | 3NT  | a diamond stopper: notrump
+S AQ98.KQ97.KQ2.72           | 1NT 3D 3H P  | 4H   | three hearts: game in the major
+S AQ5.K2.652.KQJ43           | 1NT 3D 3H P  | 4D   | two hearts, no diamond stopper: the cue bid
+S AQ5.K2.KQ7.KQJ43           | 1NT 3D 3H P  | 3NT  | two hearts, a diamond stopper
+S AQ98.KQ7.KQ2.Q72           | 1NT 3D 4D P  | 4S   | the cue bid asked for a major: four spades (hearts only three)
+S AQ9.KQ97.KQ2.Q72           | 1NT 3D 4D P  | 4H   | four hearts
+S AQ9.KQ7.KQ92.Q72           | 1NT 3D 4D P  | 4NT  | no four-card major
+N 6.A5432.A.AQJ983           | 1NT 3D 3H P 4H P | 4NT | keycard once hearts are agreed: responder is the captain
+S AQ5.KJ3.Q932.AJ4           | 1NT 3C 4NT P | 6NT | a maximum accepts the quantitative raise
+S AQ5.KJ3.Q932.K94           | 1NT 3C 4NT P | P   | 15, declines

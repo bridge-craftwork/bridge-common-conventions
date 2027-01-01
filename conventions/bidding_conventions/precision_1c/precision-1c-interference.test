@@ -75,3 +75,21 @@ S 543.Q92.KQJ97.43       | 1C 2D P P X P | P | five good diamonds behind the ove
 N K43.2.AKQ32.AKQ4       | 1C 1H 1S P | 2D | five diamonds and five clubs: the diamonds first
 N K43.2.AKQ32.AKQ4       | 1C X 1S P | 2D | the same over their double
 N 3.AK4.KQ2.AKQJ76       | 1C 2D 2S P | 3C | five or more clubs, three over their two-level overcall
+
+# ── Opener after responder's game force over their two- or three-level overcall,
+# and after the three-level double (Rick 2027-01-01; our reading, not cited).
+# The first case is the board-95 hand of the Constructed Competition corpus.
+N AQ98.KQ97.KQ2.72      | 1C 3D 4C P      | 4H   | four hearts, two clubs: the natural 4H looks for the fit (was Pass)
+N AQ8.KQ7.K92.Q982      | 1C 3D 4C P      | 5C   | four clubs: raise responder's suit
+N KQ84.Q5.AKJ3.AJ7      | 1C 2H 2S P      | 3S   | four spades over a two-level overcall: raise
+N AKJ.K5.5432.AKQ2       | 1C 3D 3H P      | 4D   | two hearts, no diamond stopper: the cue bid
+N AK92.Q5.KQ2.AKJ9      | 1C 3D X P       | 3S   | the double has no suit: four spades, natural
+N AKJ.K95.KQ4.AK92      | 1C 3D X P       | 3NT  | their suit stopped
+N A92.KQ5.32.AKQJ9      | 1C 3D X P       | 4C   | five clubs, no stopper
+N AKJ.K5.5432.AKQ2       | 1C 3D X P       | 4D   | no suit, no stopper: the cue bid
+N A5.KQ2.K92.AKQJ2      | 1C 3D 3H P      | 4H   | three hearts: raise, slam interest
+S 6.A5432.A.AQJ983      | 1C 3D 3H P 4H P | 4NT  | hearts agreed: keycard ask with responder's 18 HCP (responder is the captain here)
+# ── their artificial jump 3C (Suction: diamonds or both majors, Suction defence on their card)
+ew-card 21GF-DEFAULT defence_to_strong_openings.strong_1c=competitive_bidding/suction
+S AQ2.K52.KQ54.K32      | 1C 3C           | X    | the card reads their jump 3C as the hull of its two meanings: no suit known, so no notrump (the safer call); an announced text is read as both majors: see the notes
+S AQ2.KJ2.5.KQJ932     | 1C 3C           | 4C   | six clubs: their 3C is no club holding, the suit is natural

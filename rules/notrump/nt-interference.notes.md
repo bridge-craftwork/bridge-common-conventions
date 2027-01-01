@@ -188,6 +188,22 @@ suit), otherwise pass. BBA's calls in the corpus: pass, 3NT and one
 double. Full corpus: 1NT (3♦) +105, (3♣) +90, (3♥) +80 by side, part of
 a +189 / +262 change with the fallbacks below.
 
+## Their three-level suit over our 1NT: responder's natural calls (2027-01-01)
+
+Board 95 of the Constructed Competition corpus: 1NT (3D) with five hearts and six clubs went 3NT, because the block above had only 3NT, 4H, 4S, X and Pass and 4H is Texas over 3C/3D. Added, for a natural preempt:
+
+- **3H / 3S**, natural, forcing to game, five or more cards (the 2NT block's `points>=t_natural_total_points_min`); 3H is the only natural heart call over 3C/3D while Texas is on. Priority 1: a five-card major with game values looks for the fit before 3NT.
+- **4C / 4D**, natural, six or more, 13+ HCP (slam interest), forcing, no five-card major (it bids the major first). The 13 is our reading (`slam_hcp`), no source.
+- **4NT quantitative**, 16-17 HCP, no five-card major; opener bids 6NT with 17, passes with 15-16.
+- **The cue bid of their suit (4C over 3C, 4D over 3D, 4H over 3H)**: decision, Rick's standing "decide and record": Stayman-like, a four-card major (and no five-card one) with game values and no stopper in their suit; opener names a four-card major, else 4NT (no room for 3NT after the cue). Chosen over a plain "game force, no stopper" cue because the double already shows short in their suit with no stopper, and the four-card-major hand had no call. Over 3S there is no room below 4S: no cue. Standard practice, not yet cited.
+- **Opener**: after responder's 3H/3S, 4M with three-card support, 3NT with their suit stopped, else the cue bid of their suit. After 4C/4D, 5m with three cards, 4NT with a stopper and no fit. The slam entry is the existing slam rules: after 1NT (3D) 3H (P) 4H (P) responder's keycard ask (4NT, or Kickback 4S where the card plays it) comes from `rkcb-1430`/`kickback`, checked by `bid rules` (test case).
+
+Their call is artificial (`art3`: flagged artificial, or announced with a shape that cannot be a natural preempt in the suit it names, `rho.y.max<=5`): the named suit is not theirs. With `--meanings '["", "Suction: diamonds or both majors"]'` the engine reads 3C as 4+ spades and 4+ hearts, clubs capped at five. Then 3NT needs a stopper in every suit the call shows (the majors), not the suit named; X shows game values (or clubs, which is not separated); a bid of a suit they show (3S/3H here) is a cue bid, forcing; suits they do not show are natural (4H/4S stay). **Known limit:** the engine keeps "diamonds OR both majors" as both majors only, so the diamond holding is not asked for 3NT; and a card-based Suction reading (Suction's own 3C over 1C) gives the hull of the alternatives, no suit with a known minimum, so no 3NT is offered at all (`nt_stopped_shown` needs one shown suit): the safer call. The either/or is engine design work. Test cases for the announced text cannot be written in a `.test` file (no `meanings` line); checked by `rbb call --meanings` and listed in the PR.
+
+**Not changed (card question):** over 3C/3D, 4H and 4S are Texas where the card plays it (`texas_1nt`), so a six-card heart hand still bids 3H forcing, not 4H.
+
+Sources: standard practice, not yet cited (natural forcing suits, quantitative 4NT, Stayman-style cue bid over an opposing preempt); Rick 2027-01-01 (the gap and the artificial-call rule: "the first NT bidder promises a stopper in THEIR bid suits only", 2026-10-16/12-20); nothing read from a book for these sequences.
+
 ## Their conventional defences (2026-09-28)
 
 The opponents' calls over our 1NT are now read with their card's defence
@@ -346,3 +362,4 @@ The contested game cuts that reproduce today's calls read `strength(mine, his[, 
   six from 9 points ("Accepted differences", the 2026-09-30 section).
 - **2026-10-03:** priority of the 2NT answers, nt-interference.test
   (1NT 2C 2NT P, transfers off).
+- **2027-01-01:** Rick 2027-01-01 (Constructed Competition board 95, the three-level responder and opener calls, the artificial-overcall branch); standard practice, not yet cited; tests in nt-interference.test ("Their natural three-level suit").
