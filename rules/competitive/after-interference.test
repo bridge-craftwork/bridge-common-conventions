@@ -380,3 +380,15 @@ S 32.QT9843.J72.82          | 1C 1D | 2H | over an overcall: weak jump shift
 S 32.KT9843.J72.82          | 1C 1D | 1H | over an overcall: 6 total points, a free one-level bid
 # The pass over their four-level jump has a rule (no suit, no double).
 S J4.75.J74.QT9652      | 1H 4S | Pass | 4 HCP: nothing to say
+
+# Four cards in an unbid major: the negative double, not 3NT (Rick 2027-01-01;
+# 2027-01-01 board: 1D (2H), AKQ4 in spades). Balanced with no such major bids 3NT.
+card    21GF-DEFAULT
+dealer  N
+vul     NS
+# seat hand | auction | expect | why
+S AKQ4.A9.7542.875      | 1D 2H | X   | four spades, heart stopper: negative double, not 3NT
+S AKQ4.KJ54.K54.J8      | 1C 2D | X   | both majors four cards, diamond stopper: double, not 3NT
+S AQJ4.K95.J542.85      | 1H 2C | X   | four spades over 1H (2C): double
+S KQ4.A92.7542.AK5      | 1D 2H | 3NT | balanced, no four-card major, heart stopper: 3NT
+S KQ4.A92.KJ2.J875      | 1C 2D | 3NT | balanced, no four-card major, diamond stopper: 3NT
