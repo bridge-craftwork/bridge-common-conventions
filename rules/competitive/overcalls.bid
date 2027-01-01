@@ -135,7 +135,9 @@ after (1x)
 # both majors (BBA's corpus did too, at 1NT over a minor: the majors rule
 # below is the judgement, the card decides). Partner answers on systems
 # on (Stayman, Jacoby transfers) as over the opening, which allows the
-# same five-card major.
+# same five-card major. Not above the overcall's 16 HCP: a hand that
+# strong doubles and then bids its suit (takeout-double.bid), which measured
+# better on the Too_Strong_for_Overcall boards (1NT lost 4S/4H games).
 # A singleton ace, king or queen is allowed (Rick 2026-12-22, Brill daily
 # board 8: K.AKJT.Q853.KQ62, 18 HCP, stopper in their hearts, is a 1NT
 # overcall, not a double): exactly one singleton, an honour, no suit over
@@ -145,7 +147,7 @@ define nt_single = (shortest=1, longest<=5, lone_honour, !(S>=5, H>=5), !(S>=5, 
 
 after (1x)
   1N  "{nt_min}-{nt_max} balanced with a stopper in {x}"
-      shows balanced | nt_single, hcp>=nt_min, hcp<=nt_max, five_major is not never | (S<=4, H<=4)
+      shows balanced | nt_single, hcp>=nt_min, hcp<=nt_max, (five_major is not never, hcp<=one_max) | (S<=4, H<=4)
       when  stop(x), !raptor             # Raptor 1NT shows two suits (raptor.bid)
       when  !semi_nt
 # brill (the Brill card, 15-17): balanced or semi-balanced, so a five-card
@@ -168,7 +170,7 @@ after (1x) when semi_nt
 # 62 (halves differ); notes.
 after (1x) when pht is natural, passed_hand
   1N  "passed hand, {pn_min}-{pn_max} balanced with a stopper in {x}"
-      shows balanced, hcp>=pn_min, hcp<=pn_max, five_major is not never | (S<=4, H<=4)
+      shows balanced, hcp>=pn_min, hcp<=pn_max, (five_major is not never, hcp<=one_max) | (S<=4, H<=4)
       when  stop(x), !raptor, !semi_nt
       when  pn_own | (bare(C), !bare(C))           # never chosen unless the card bids it: described only
       priority 1

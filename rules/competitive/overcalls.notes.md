@@ -695,6 +695,12 @@ Precision cards take the same opening field, so they follow.
   765.AKJ85.A4.AT8, E opens 1D): 1D 1NT P 2H (transfer) P 2S, and the
   auction reaches 6S, which makes and is par. Before, 1D 1H P 1S P
   passed out at 1S (12 tricks).
+- Only to 16 HCP (the overcall's ceiling): the first cut let 17-18 HCP
+  with a five-card major overcall 1NT too, and the Too_Strong_for_Overcall
+  boards lost their double-then-suit games (b36, b38, b39: 4S/4H became
+  1NT or 2H/3NT, 19 changed boards in the eleven overcall scenarios).
+  Above 16 the hand doubles and bids its suit, as before. Four-card-major
+  hands keep the 15-18 range.
 - Responder's side needs nothing new: systems are on over the 1NT
   overcall (`nt1`), Stayman's 2H answer already reads "4+ hearts", and
   Jacoby transfers do not care how many the overcaller holds.
