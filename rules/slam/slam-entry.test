@@ -66,3 +66,13 @@ S AK7.KQ7.AQJ5.K32      | 1C P 1D P 1NT P                      | 6NT    | 22 fac
 S KQ.KT86.AK832.KT      | 1C P 1D P 1S P 2H P 2NT P            | 4NT    | 18 facing the answer to the fourth suit: quantitative
 S 75.AKQ43.AQ9.832      | 1C P 1H P 1S P 2D P 2NT P            | 3NT    | 15: 4NT is not safe on his floor
 S AKQ.KQ7.AQ54.K32      | 1C P 1D P 2C P                       | 6NT    | 24 facing a minimum club rebid (11-14): his narrow range makes me captain, 33 on his floor
+
+# Opener's 4NT over the fourth suit is quantitative (Rick 2027-01-01, from
+# Thorvald's report): no suit is agreed, so not keycard; answered as any
+# quantitative 4NT (notrump-base `asked quant`: 6NT from 32 total points).
+card    Brill-GIB-BBO
+dealer  N
+# seat hand             | auction                              | expect | why
+S KQ4.AQJ54.K5.874      | 1D P 1H P 1S P 2C P 4NT P            | 6N     | 15 HCP facing 4NT: accepts
+S A42.AKJ54.95.K74      | 1D P 1H P 1S P 2C P 4NT P            | 6N     | 15 HCP: accepts
+S KJ4.AQ654.Q5.874      | 1D P 1H P 1S P 2C P 4NT P            | P      | 13 HCP, a minimum for the fourth suit: declines

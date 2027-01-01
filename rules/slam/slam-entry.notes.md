@@ -1211,3 +1211,12 @@ has the table).
   for a void in partner's suit, approved to be tried behind a switch,
   from Micro Bridge (JCBL, MIT licence), `asmSheval.pas` SHEVAL, as
   described in rusty-bidding-bot `.rbb-cache/microbridge/judgment-catalogue.md`.
+- **Rick, 2027-01-01, from Thorvald's report (Brill):** opener's 4NT
+  over responder's fourth suit (`1D P 1H P 1S P 2C P 4NT`) is a notrump
+  slam invitation, quantitative, not keycard: no suit is agreed (fit vs
+  agreement). A read-only rule at the quantitative fallback's priority
+  (-60; `when asked fsf(...), we.trump is none, no_shown_eight`) sets
+  `ask=quant`, so responder answers with the notrump module's existing
+  `when asked quant` (6NT with 32 total points between us, else pass);
+  before this every hand passed. Our own choice of 4NT there is
+  unchanged. Tests: slam-entry.test (fourth-suit 4NT cases).

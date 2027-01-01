@@ -335,3 +335,19 @@ card    21GF-DEFAULT
 dealer  E
 S J862.AJ.A.AKQT52      | 2H X P 4S P                      | 4NT    | a fit shown, in competition: ask (was Pass)
 S J862.AJ.A.AKQT52      | 2H X P 4S P 4NT P 5H P           | 6S     | two keycards and no queen opposite my three: six
+
+# 4NT read as keycard after the overcaller's cue-raise and opener's jump
+# shift (Rick 2027-01-01, from Thorvald's report). Brill-GIB-BBO plays 0314.
+card    Brill-GIB-BBO
+dealer  N
+# seat hand             | auction                              | expect | why
+W K84.A4.KJ743.874      | 1C 1S P 2C P 4NT P                   | 5H     | (1C) 1S (P) 2C (P) 4NT: keycard for spades; K♠ and A♥ are two, no queen
+W A84.K4.KQ743.874      | 1C 1S P 2C P 4NT P                   | 5D     | A♠ alone: "1 or 4"
+W KQ4.A4.AJ743.874      | 1C 1S P 2C P 4NT P                   | 5C     | K♠, A♥, A♦: three, "0 or 3" on 0314
+W KQ4.A4.K7432.874      | 1C 1S P 2C P 4NT P                   | 5S     | two and the spade queen
+N AKQ54.AKJ4.K3.74      | 1S P 1N P 3H P 4NT P                 | 5C     | 1S-1NT-3H-4NT: keycard for hearts, read not as a notrump invitation; A♠ A♥ K♥ are three
+N AKJ54.AQJ4.A3.74      | 1S P 1N P 3H P 4NT P                 | 5C     | three keycards (A♠ A♥ A♦)
+N AQJ54.KQJ4.A3.K4      | 1S P 1N P 3H P 4NT P                 | 5C     | three keycards (A♠ K♥ A♦)
+N AKQ54.AKJ4.A3.74      | 1S P 1N P 3H P 4NT P                 | 5D     | four keycards: "1 or 4"
+N AKQ54.AQJ4.K3.74      | 1S P 1N P 3H P 4NT P                 | 5S     | two and the heart queen
+N KQ854.AKJ4.K3.74      | 1S P 1N P 3H P 4NT P                 | 5H     | two (A♥ K♥), no heart queen

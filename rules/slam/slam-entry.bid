@@ -345,6 +345,19 @@ when we.named(N), we.trump is none, !asked, !they.bid, no_shown_eight
       sets  ask=quant
       priority -60
 
+# Opener's 4NT over the fourth suit (1D-1H-1S-2C-4NT), no suit agreed:
+# quantitative, not keycard (Rick 2027-01-01, from Thorvald's report:
+# Rusty passed it on every 13+ hand). No suit is agreed, so there is no
+# keycard suit (fit vs agreement, BIDDING-MODEL). The answer is the
+# notrump module's `when asked quant`, as after any quantitative 4NT.
+# For reading only, as above; our own choice of 4NT here is unchanged.
+when asked fsf(x, y, z, w), we.trump is none, !they.bid, no_shown_eight
+  4N  "Quantitative 4NT: invites 6NT"
+      when  q4n
+      shows points + partner.points.min >= 31, points + partner.points.min <= 32
+      sets  ask=quant
+      priority -60
+
 # The keycard suit with no trump set (2 and 3 above), one suit at most.
 define kc_shown(x) = shown_eight(x), x is S | !shown_eight(S), x is S | x is H | !shown_eight(H), x is S | x is H | x is D | !shown_eight(D)
 define kc_open(x) = kc_shown(x) | (no_shown_eight, !our_notrump, last_suit(x))
