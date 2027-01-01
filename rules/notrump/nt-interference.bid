@@ -421,11 +421,11 @@ after 1N (3y) when y is not N
       when  y is not H, !texas_1nt | y is S   # over 3♣/3♦ 4♥ is Texas
   4S  "game, five or more spades, 9+"      shows S>=5, hcp>=9
       when  y is not S
-  3H  "natural, forcing to game, five or more hearts"   shows H>=5, points>=t_natural_total_points_min
+  3H  "natural, forcing to game, five or more hearts"   shows H>=5, points>=t_natural_total_points_min, H<=5 | !texas_1nt | y is S
       when  nat3, y is not H
       sets  forcing=game
       priority 1
-  3S  "natural, forcing to game, five or more spades"   shows S>=5, points>=t_natural_total_points_min
+  3S  "natural, forcing to game, five or more spades"   shows S>=5, points>=t_natural_total_points_min, S<=5 | !texas_1nt | y is H
       when  nat3, y is not S
       sets  forcing=game
       priority 1
