@@ -413,7 +413,10 @@ after 1x (2y) | 1x (3y) when y is not x
   X   "Negative double: {t_band_8_points_min}+ total points, the unbid suits"
       alert  artificial
       shows  hcp+length_points>=t_band_8_points_min
-      shows  (S>=4 | x is S | y is S), (H>=4 | x is H | y is H)
+      # Over a minor at the two or three level one four-card major is
+      # enough (Rick, 2027-01-01); 1C (1D) X, the one-level double, keeps
+      # both majors.
+      shows  ((x is C | x is D), (y is C | y is D), (S>=4 | H>=4)) | ((S>=4 | x is S | y is S), (H>=4 | x is H | y is H))
       shows  ((D>=4 | x is D | y is D), (C>=4 | x is C | y is C)) | (S>=4, x is not S, y is not S) | (H>=4, x is not H, y is not H)
       shows  (S<=4 | x is S | y is S), (H<=4 | x is H | y is H)   # a five-card major bids it (shown, 2026-11-26)
       when   neg
@@ -557,18 +560,18 @@ after 1m (2y) | 1m (3y) when y is not m, new_suit_forcing
 after 1m (2y) | 1m (3y) when y is not m
   3N  "13+ total points, balanced, a stopper in {y}"
       shows balanced, strength(hcp+length_points, hcp, min_open)>=game
-      shows  !neg | !((S>=4 | y is S), (H>=4 | y is H))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
+      shows  !neg | !(((y is C | y is D), (S>=4 | H>=4)) | ((S>=4 | y is S), (H>=4 | y is H)))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
       when  stop(y)
       priority 2
 
 after 1x (2y) | 1x (3y) when y is not x
   2N  "{t_cue_bid_limit_points_min}-{t_stopper_points_max} total points, balanced, a stopper in {y}"
       shows balanced, hcp+length_points>=t_cue_bid_limit_points_min, hcp+length_points<=t_stopper_points_max
-      shows  !neg | (x is H, y is S) | (x is S, y is H) | !((S>=4 | x is S | y is S), (H>=4 | x is H | y is H))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
+      shows  !neg | (x is H, y is S) | (x is S, y is H) | !(((x is C | x is D), (y is C | y is D), (S>=4 | H>=4)) | ((S>=4 | x is S | y is S), (H>=4 | x is H | y is H)))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
       when  stop(y)
   3N  "13+ total points, balanced, a stopper in {y}"
       shows balanced, strength(hcp+length_points, hcp, min_open)>=game
-      shows  !neg | (x is H, y is S) | (x is S, y is H) | !((S>=4 | x is S | y is S), (H>=4 | x is H | y is H))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
+      shows  !neg | (x is H, y is S) | (x is S, y is H) | !(((x is C | x is D), (y is C | y is D), (S>=4 | H>=4)) | ((S>=4 | x is S | y is S), (H>=4 | x is H | y is H)))   # a four-card unbid major makes the negative double (Rick, 2027-01-01)
       when  stop(y)
   P   "No suitable bid"  priority -10
 

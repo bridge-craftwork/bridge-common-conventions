@@ -256,7 +256,7 @@ S T862.AK8.AJ93.83          | P P 1D 4H X P   | P    | AK and A: defence, leaves
 dealer  N
 S AQT94.T4.K2.K542          | 1C 2H               | 2S     | five spades: the free bid, not the cue raise
 S Q85.AJ.KQJT.JT65          | 1C 2S               | 3NT    | balanced, spades stopped: 3NT
-S Q764.A6.KJT4.K86          | 1C 3D               | 3NT    | diamonds stopped
+S Q764.A6.KJT4.K86          | 1C 3D               | X      | four spades: the double, not 3NT (Rick 2027-01-01)
 S KQ5.84.AJ75.Q963          | 1D 2H               | 3H     | four diamonds, no stopper: the cue raise
 
 # Call-grid holes on the Brill card (2026-12-02), written when it played
@@ -392,3 +392,11 @@ S AKQ4.KJ54.K54.J8      | 1C 2D | X   | both majors four cards, diamond stopper:
 S AQJ4.K95.J542.85      | 1H 2C | X   | four spades over 1H (2C): double
 S KQ4.A92.7542.AK5      | 1D 2H | 3NT | balanced, no four-card major, heart stopper: 3NT
 S KQ4.A92.KJ2.J875      | 1C 2D | 3NT | balanced, no four-card major, diamond stopper: 3NT
+
+# Over a minor overcall at the two or three level one four-card major is
+# enough for the double (Rick 2027-01-01); the one-level 1C (1D) X keeps both.
+S Q982.K54.7542.K7      | 1D 2C | X   | four spades only: the double
+S K82.KQ54.Q542.87      | 1D 2C | X   | four hearts only: the double
+S AKQ4.Q92.J42.J87      | 1C 2D | X   | one four-card major (spades): the double
+S KJ82.KQ92.542.87      | 1C 1D | X   | one-level: both majors
+S KJ82.Q92.Q542.87      | 1C 1D | 1S  | one-level, spades only: 1S, not the double

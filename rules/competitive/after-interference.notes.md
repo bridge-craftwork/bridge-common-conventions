@@ -1041,9 +1041,12 @@ overcall, 1H (2S) and 1S (2H), which have no unbid major). It is the X rule's
 own major condition, negated, so the double and the notrump never both fit.
 Covered: every opening of 1C, 1D, 1H, 1S over a two- or three-level overcall
 (1H (2m) and 1S (2m) with four cards in the other major included).
-Over 1m (2m) the double needs both majors (four cards in each), so a hand with
-one four-card major and a stopper still bids notrump there; whether the
-double should show one major over a minor overcall is open.
+Over 1m (2m) at the two and three level the double needs only ONE four-card
+major (Rick, 2027-01-01: standard for 1D (2C) and 1C (2D); it was both), so the
+2NT/3NT denial there is any four-card major. The one-level 1C (1D) X keeps both
+majors (Rick, same day). Opener's answers already bid a four-card major on his
+own length and raise with three only on a known four (`partner.S>=4`), so the
+one-major double needs no new answer; ranges are unchanged.
 Tests: `after-interference.test`, the "Four cards in an unbid major" block.
 
 ## Sources
