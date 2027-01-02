@@ -1,7 +1,7 @@
 {
  "schema": "pack-manifest/v1",
- "source_commit": "851bc864351891e0adc8785579f500bdde03f665",
- "rules_number": 77,
+ "source_commit": "22742103c9d0677bf4e1604b16cc8359b662e007",
+ "rules_number": 79,
  "name": "bridge-common-conventions",
  "pack_format_version": 1,
  "card_schema_version": 3,
@@ -877,16 +877,20 @@
    "changed": "2026-12-23T20:46:18-08:00"
   },
   "conventions/bidding_conventions/precision_1c/precision-1c-interference-opener.bid": {
-   "sha256": "1b340bbb334f7541541f164c7109d606fc7edb238aa55ac8d2590e6adf3fc71d",
-   "changed": "2026-12-13T08:51:58-08:00"
+   "sha256": "c5cd79f0903c054043aa1286a60e6a3849505d9a686fceffb6ad9b3bb1c2b326",
+   "changed": "2027-01-01T11:42:29-08:00"
   },
   "conventions/bidding_conventions/precision_1c/precision-1c-interference.bid": {
-   "sha256": "afcc70c944dd7d8345985f38cfc806a85ca77784f61d98cbfd7356fb24bca394",
-   "changed": "2026-12-18T15:16:44-08:00"
+   "sha256": "7093b0291293dc128359e2eb3cdca02f775791e8eef461b0b1910f54a1251051",
+   "changed": "2027-01-01T11:42:29-08:00"
+  },
+  "conventions/bidding_conventions/precision_1c/precision-1c-interference.notes.md": {
+   "sha256": "f04dde7fd446160c1f54073d182e1a0e75ec5180b6fa590a6f59b8372d992a3a",
+   "changed": "2027-01-01T11:42:29-08:00"
   },
   "conventions/bidding_conventions/precision_1c/precision-1c-interference.test": {
-   "sha256": "385cddaf5f04af6297334224839026d3423a4a6aabe2d4a2de7a39b07b91981b",
-   "changed": "2026-12-16T09:47:33-08:00"
+   "sha256": "9aef1ae9de3ebb8662ee67b8c596f7e3718a82536b5e6de2b05e57cbdc8ec245",
+   "changed": "2027-01-01T11:42:29-08:00"
   },
   "conventions/bidding_conventions/precision_1c/precision-1c-opening.bid": {
    "sha256": "0bdb6982a0808b6810efa2f13688314c73dc5f134277e32b7176945fcc1cfebf",
@@ -1901,16 +1905,16 @@
    "changed": "2026-11-14T19:46:10-08:00"
   },
   "rules/competitive/advances.bid": {
-   "sha256": "03952ec5e6c7173090cb824af703383de0227a38901996de0a138714f872563e",
-   "changed": "2026-12-26T14:13:01-08:00"
+   "sha256": "33369577096e2ce639cbc5ad0c7e7b78d83302a314ad3e23f05693916401c9e2",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/advances.notes.md": {
-   "sha256": "5a6a4d0cdad4d22e64d2e29de0a8f2b1048f0f0c8508836e8c53f5d3879074b3",
-   "changed": "2026-12-26T14:13:01-08:00"
+   "sha256": "7a191720ab7cb1495a6278e73c6ceaa20ad2507dbc279610eb1fb38d36a681f5",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/advances.test": {
-   "sha256": "2eb33f37bf2bbcc38c3ebc42c5a64e71f5c09c568559a7a648114297914d0597",
-   "changed": "2026-12-21T05:52:47-08:00"
+   "sha256": "efa2d3aee9cd684b84435c80aa6887cb6b18b31f985028aa8048950d434dda6c",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/after-interference.bid": {
    "sha256": "b5ff461ef29a7f567a50fbd24c1d6958b97f08cdcf58d0282bf51e7880bf18c9",
@@ -1997,16 +2001,16 @@
    "changed": "2026-12-13T12:53:46-08:00"
   },
   "rules/competitive/overcalls.bid": {
-   "sha256": "77cce1deba7ebfc6f2adf46f88480f157ff531a30bff8231866388fe822cb65d",
-   "changed": "2026-12-23T08:24:42-08:00"
+   "sha256": "cee1a665af4eafa9f21a1e5487de8404de15d0ac0fecc5f1edd0ecc38b2a829c",
+   "changed": "2027-01-01T13:09:23-08:00"
   },
   "rules/competitive/overcalls.notes.md": {
-   "sha256": "8490c5f60b80099621af60464820f924778ebe9151a6fbfaa8dba63f42c2e66a",
-   "changed": "2026-12-23T08:24:42-08:00"
+   "sha256": "36cdde9779e841e092d68d4fd30bbddb2431e5fe47178e41d0477592ef3bda45",
+   "changed": "2027-01-01T13:09:23-08:00"
   },
   "rules/competitive/overcalls.test": {
-   "sha256": "f7d1aed38bbca60c5cbef7ca20a0a4bf4340167e1f1396759dbef05c13fa6d3c",
-   "changed": "2026-12-23T08:24:42-08:00"
+   "sha256": "a3d259186fee1607a688cc64e21a418837cae989902d35cc5bcd94847e92a965",
+   "changed": "2027-01-01T13:09:23-08:00"
   },
   "rules/competitive/penalty-doubles.bid": {
    "sha256": "d6f410802f76a62b7327b69f665a61bd7f2fdf737c50553b4bb02f112df6e93b",
@@ -2033,16 +2037,16 @@
    "changed": "2026-11-14T09:17:45-08:00"
   },
   "rules/competitive/takeout-double.bid": {
-   "sha256": "8e871287621e8314f5f68b4e093ebddb924e9259f487f72b4a3433024e69dc99",
-   "changed": "2026-12-24T13:41:41-08:00"
+   "sha256": "eaa37bb91132032f3607d68f5827dab2b246fb827b584ed722e5920f91076f8d",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/takeout-double.notes.md": {
-   "sha256": "b4eea681a814cb3107afedf2ac04c375047091ecdbd2ac6d8fd0959ad681be48",
-   "changed": "2026-12-24T13:41:41-08:00"
+   "sha256": "25bc9aae5f26cf375074eccc0128c19472cdb7f495dd470692aedd1693dcb2d0",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/takeout-double.test": {
-   "sha256": "d51c85b026b8185f03a854ddb7b252c70f9b6cb3b60569b724ff0332d469b95a",
-   "changed": "2026-12-24T13:41:41-08:00"
+   "sha256": "2ee14dd160ac616d84a359c9bc40636c56ca219d3e7fc71020e129119e44a2c8",
+   "changed": "2027-01-01T12:44:23-08:00"
   },
   "rules/competitive/their-1nt-overcall.bid": {
    "sha256": "8e4608cd603ee650358c6d96bb2d6618c5907a27685baa4c089562a19598af49",
@@ -2257,16 +2261,16 @@
    "changed": "2026-12-15T03:51:06-08:00"
   },
   "rules/notrump/nt-interference.bid": {
-   "sha256": "454ddfe8c00bd2acb516bfb5c59d3fa1686a6d61305ebecdfbf5c525000f9c01",
-   "changed": "2026-12-13T19:43:31-08:00"
+   "sha256": "4f08b75babb09bad4e980d20dd0641e07d718b49b1ae1960ca5db0e068ca5f56",
+   "changed": "2027-01-01T15:16:58-08:00"
   },
   "rules/notrump/nt-interference.notes.md": {
-   "sha256": "8fe7e1010e8daed3e1fd87041ee2e77bc002bb355aac579bd3b67fed9b7bce7f",
-   "changed": "2026-12-10T11:40:44-08:00"
+   "sha256": "4eedfa9b99c841ea444e00561496dae409ff4b517c4fc50feebcf4a9588ca538",
+   "changed": "2027-01-01T11:42:29-08:00"
   },
   "rules/notrump/nt-interference.test": {
-   "sha256": "04aee562c940219ebcb27fbeed5244817ecaf4c53c0719f4c0ce6ed871ffc749",
-   "changed": "2026-12-10T23:41:55-08:00"
+   "sha256": "f1fb6d8bc6b7f4d7e2cf367f50ffdaecb1eaee0ee580e64d26933389a1a8c99b",
+   "changed": "2027-01-01T15:15:56-08:00"
   },
   "rules/notrump/nt-splinter.bid": {
    "sha256": "a455e5c967eb33072773dd15549b7f5a62a9beec14ef4159f064c748933f0f79",
@@ -2677,5 +2681,5 @@
    "changed": "2026-12-05T21:15:35-08:00"
   }
  },
- "pack_sha256": "4f5a88b64911abd5990061eb02487ad190d3f35b0d2fce79fcae4701bad27b09"
+ "pack_sha256": "b0d213265b0dbcd293161cdae7b8383f7f424549cc9304d8a57977d65054b84b"
 }
