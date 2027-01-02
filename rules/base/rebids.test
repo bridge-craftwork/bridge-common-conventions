@@ -738,3 +738,34 @@ N AQ854.KJ53.Q76.4      | 1S P 2C P 2H P 2N P      | 3NT | 5-4-3-1, short in res
 N AQ854.KJ53.Q762.-     | 1S P 2C P 2H P 2N P      | 3NT | 5-4-4-0, a club void: 3NT as before
 N AQ854.KJ5.Q76.K4      | 1S P 2C P 2H P 2N P      | 3NT | a club stopper: 3NT as before
 N AKJ54.AQ53.KQ7.4      | 1S P 2C P 2H P 2N P      | 6NT | slam values: the notrump slam stays ahead
+
+# ── Opener after partner passed and they balanced (Rick 2027-01-01) ──
+# Constructed Competition board 33: 1H P P 2D had no call but the pass.
+# The reopening double from 16 short in their suit, a second five-card
+# suit, the cue bid and the jump rebid with extras; a minimum passes.
+card    21GF-DEFAULT
+dealer  N
+vul     None
+
+# seat hand             | auction             | expect | why
+N QT7.AKJ64..AK954      | 1H P P 2D           | 3C     | board 33: 17 HCP, five clubs, void in their suit: the natural second suit over the double
+N Q94.AKJ84.K.KJ75      | 1H P P 2D           | X      | 17 HCP, a singleton in their suit, no second five-card suit: reopening double
+N Q94.AKJ84.K.KJ75      | 1H P P 1D           | X      | the same over the one-level overcall
+N K84.AJ874.K3.Q72      | 1H P P 2D           | P      | a minimum opener passes the overcall
+N K84.AJ874.K3.Q72      | 1H P P 1D           | P      | a minimum opener passes the one-level overcall
+N AK3.AKJ874.K3.Q2      | 1H P P 2D           | 3D     | 20 HCP: the cue bid of their suit, forcing
+N AQ3.KQJ874.K3.Q2      | 1H P P 2D           | 3H     | jump rebid: six hearts, 16-18 suit points, invitational
+N AKQ.AKQJ74.3.K32      | 1H P P 2D           | 4H     | 22 HCP and six hearts: game
+S 985.873.AJT54.83      | 1H P P 2D X P       | P      | partner's reopening double: pass for penalties with diamonds and the top honours
+S 985.873.AJT54.83      | 1H P P 2D 3C P      | 3H     | partner's second suit: preference for his first, three hearts
+S 985.873.J8542.83      | 1H P P 2D 3C P      | 3H     | preference again, with no honours in their suit
+S 985.873.AJT54.83      | 1H P P 2D 3D P      | 3H     | partner's cue bid is forcing: preference, weak
+
+# The decision after partner's weak answer: pass, try or game by we.game
+# (the pass was the fallback rule until 2027-01-01).
+N QT7.AKJ64..AK954      | 1H P P 2D P P 2H P  | P      | board 33: 2H showed 5 HCP and nothing in reserve, 19 points opposite it is not game: a calculated pass
+N K84.AJ874.K3.Q72      | 1H P P 2D P P 2H P  | P      | a minimum has no game
+N AK3.AKJ874.K3.Q2      | 1H P P 2D P P 2H P  | 4H     | 20 HCP and six hearts: game
+N AKQ3.AKJ84.K3.Q2      | 1H P P 2D P P 2H P  | 4H     | 19 HCP and a fit: game
+N Q94.AKJ84.K.KJ75      | 1H P P 2D X P 2S P  | P      | no game opposite his four spades
+N AKJ.AKJ84.K.KJ75      | 1H P P 2D X P 2S P  | 4S     | 19 HCP, three spades opposite his four: game

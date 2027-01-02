@@ -1700,6 +1700,83 @@ after 1x (P) P (X)
       shows x>=5, z>=4, suit_points>=t_band_suit_points_min
       when  z is not x, cheapest_rank(z) < 10
       prefer 0 - cheapest_rank(z)
+# ── Partner passed and they balanced: opener's second call ──────────
+# `1H P P (2D)`: opener had only the six-card rebid and 2NT here, and
+# passed everything else (Constructed Competition board 33, 17 HCP five
+# hearts five clubs, passed 2D). Partner is a passed hand, so limited to
+# 0-5, and they bought the contract: opener reopens when he has the
+# extras the pass above reads as "at most 17 declarer points" denies.
+# The ranges are the ones `1x (1y) P (P)` above already plays (the
+# double from 16, a second five-card suit from 14 suit points, the
+# six-card rebid); only the position is new. Standard practice, not yet
+# cited.
+after 1x (P) P (1y) | 1x (P) P (2y) when y is not x
+  # Short in their suit with extras, no suit of his own to name: the
+  # reopening double. Partner passes it with length and values in their
+  # suit (responder-rebids.bid) and otherwise bids his best suit.
+  X   "reopening double, short in {y}, {t_reopening_double_short_16_hcp_min}+"
+      shows y<=2, hcp>=t_reopening_double_short_16_hcp_min
+      priority -2
+  # A second suit of five, natural, is more exact than the double.
+  cheapest(z) "second suit, five or more {z}, {t_band_suit_points_min}+"
+      shows z>=5, suit_points>=t_band_suit_points_min
+      when  z is not x, z is not y
+      prefer 0 - cheapest_rank(z)
+  # Strong hands: the cue bid of their suit (forcing a round, as a
+  # stopper-free 19+), a jump rebid of a six-card suit, a major to game.
+  cheapest(y) "strong cue bid, {t_reverse_longer_hcp_min}+, forcing"
+      shows hcp>=t_reverse_longer_hcp_min
+      sets  forcing=round
+      priority -1
+  jump(x)  "jump rebid, invitation, six or more {x}, {t_invitation_suit_points_min}-{t_invitation_suit_points_max}"
+      shows x>=6, suit_points=t_invitation_suit_points_min..t_invitation_suit_points_max
+      sets  ask=invite(x)
+  4{x} "game, six or more {x}"
+      shows x>=6, strength(hcp+length_points, hcp)>=game
+      when  x is H | x is S
+      sets  trump=x
+
+# ── Opener's decision after partner's weak answer ────────────────────
+# Partner passed, they balanced, and partner then competed or answered in
+# a suit (`sets ask=signoff`: 1H P P (2D) P P 2H; the answers to the
+# reopening double and to a new suit are in responder-rebids.bid). He is
+# limited to 0-5 HCP by the first pass, so opener decides: the game
+# primitive says bid game, try, or stop (Rick 2027-01-01: the pass over
+# 2H was the fallback, not a decision). The generic answers to a sign-off
+# above need a six-card suit or five cards opposite, and left three-card
+# support with 17 to the fallback.
+after 1x (P) P (1y) * (P) 1z (P) | 1x (P) P (1y) * (P) 2z (P) | 1x (P) P (1y) * (P) 3z (P) | 1x (P) P (2y) * (P) 1z (P) | 1x (P) P (2y) * (P) 2z (P) | 1x (P) P (2y) * (P) 3z (P) when asked signoff, y is not x, z is not y
+  4{z} "game, {z} agreed, game values"
+      shows we.game(z, likely, mid) is bid
+      when  z is H | z is S, partner.z>=3
+      sets  trump=z
+      priority 1
+  cheapest(z) "game try in {z}"
+      shows we.game(z, likely, mid) is try
+      when  partner.z>=3, under_game(z), partner.hcp.max - partner.hcp.min >= 1
+      sets  ask=invite(z)
+      priority 1
+  cheapest(z) "game try in {z}"
+      shows we.game(z, likely, mid) is bid
+      when  z is C | z is D, partner.z>=3, under_game(z), partner.hcp.max - partner.hcp.min >= 1
+      sets  ask=invite(z)
+      priority 1
+  P   "No further bid, no game opposite a passed hand"
+      shows we.game(z, likely, mid) is stop
+      when  partner.z>=3
+      priority -4
+  P   "No further bid, the try would be game itself"
+      shows we.game(z, likely, mid) is try
+      when  partner.z>=3, !under_game(z)
+      priority -4
+  # Partner's call already put his HCP at one number (the Law's compete
+  # over their bid, 1H P P (2D) P P 2H: "5 HCP"): a try asks him for
+  # nothing he has not shown, so it is a pass, not a try.
+  P   "No further bid, partner has shown all his strength"
+      shows we.game(z, likely, mid) is try
+      when  partner.z>=3, partner.hcp.max - partner.hcp.min <= 0
+      priority -4
+
 # Partner's two of a suit over it is 0-5 and six cards, to play: opener
 # has shown his hand and passes (the generic sign-off answer would
 # invite with 16-18, which 18-19 opposite 0-5 never is).

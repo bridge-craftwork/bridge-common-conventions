@@ -1043,6 +1043,88 @@ after 1x (1y) P (P) X (P) | 1x (2y) P (P) X (P) | 1x (3y) P (P) X (P) when y is 
       priority -3
   P   "Passes the double"  priority -10
 
+# ── Opener reopened after I passed and they balanced ────────────────
+# `1H P P (2D) X P`, `1H P P (2D) 3C P`, `1H P P (1D) 2D P`: my first
+# pass showed 0-5 HCP, so I am limited and answer small (opener's calls
+# are in rebids.bid; Rick 2027-01-01, Constructed Competition board 33).
+# Over the reopening double I pass for penalties with length and values
+# in their suit (four cards, two of the top three honours' worth: the
+# double is short in their suit, so it is often their worst fit), else
+# name my best suit cheaply, else go back to opener's suit. Standard
+# practice, not yet cited.
+after 1x (P) P (1y) X (P) | 1x (P) P (2y) X (P) when y is not x
+  P   "passes the reopening double for penalties, four or more {y}"
+      shows y>=4, quality(y)>=good | top5(y)>=3
+      priority 1
+  cheapest(S) "Four or more spades for the reopening double"
+      shows S>=4, S>=H, S>=D, S>=C
+      when  x is not S, y is not S
+      sets  ask=signoff
+  cheapest(H) "Four or more hearts for the reopening double"
+      shows H>=4, H>S, H>=D, H>=C
+      when  x is not H, y is not H
+      sets  ask=signoff
+  cheapest(D) "Four or more diamonds for the reopening double"
+      shows D>=4, D>S, D>H, D>=C
+      when  x is not D, y is not D
+      sets  ask=signoff
+  cheapest(C) "Four or more clubs for the reopening double"
+      shows C>=4, C>S, C>H, C>D
+      when  x is not C, y is not C
+      sets  ask=signoff
+  cheapest(x) "Back to partner's suit"
+      shows x>=3
+      sets  ask=signoff
+      priority -2
+  cheapest(x) "Back to partner's suit, nothing better"
+      sets  ask=signoff
+      priority -5
+  P   "Passes the double"  priority -10
+
+# Opener's new suit (five or more, extras): prefer his first suit with
+# three, else pass; a raise would take us a level higher for nothing.
+after 1x (P) P (1y) 1z (P) | 1x (P) P (1y) 2z (P) | 1x (P) P (2y) 2z (P) | 1x (P) P (2y) 3z (P) when y is not x, z is not x, z is not y
+  cheapest(x) "preference, three or more {x}, weak"
+      shows x>=3
+      sets  ask=signoff
+      priority -1
+  P   "No further bid, to play"
+      priority -5
+
+# Opener's strong cue bid of their suit: forcing, so I bid my best suit,
+# notrump with their suit stopped, else the preference.
+after 1x (P) P (1y) 2y (P) | 1x (P) P (2y) 3y (P) when y is not x
+  cheapest(x) "preference, three or more {x}, weak"
+      shows x>=3
+      sets  ask=signoff
+  cheapest(S) "Four or more spades, weak"
+      shows S>=4, S>=H, S>=D, S>=C
+      when  x is not S, y is not S
+      sets  ask=signoff
+      priority -1
+  cheapest(H) "Four or more hearts, weak"
+      shows H>=4, H>S, H>=D, H>=C
+      when  x is not H, y is not H
+      sets  ask=signoff
+      priority -1
+  cheapest(D) "Four or more diamonds, weak"
+      shows D>=4, D>S, D>H, D>=C
+      when  x is not D, y is not D
+      sets  ask=signoff
+      priority -1
+  cheapest(C) "Four or more clubs, weak"
+      shows C>=4, C>S, C>H, C>D
+      when  x is not C, y is not C
+      sets  ask=signoff
+      priority -1
+  cheapest(N) "Weak, a stopper in {y}"
+      shows stop(y)
+      sets  ask=signoff
+      priority -3
+  cheapest(x) "Preference, nothing better"
+      sets  ask=signoff
+      priority -6
+
 # ── Both sides have stopped ──────────────────────────────────────────
 # Responder passed the overcall and opener passed again: nobody has
 # anything, and BBA passes every one of these (6 of 6 with 3-9 points).

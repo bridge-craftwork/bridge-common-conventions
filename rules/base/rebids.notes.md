@@ -2435,3 +2435,89 @@ for the pair of changes; the first differing calls were responder's).
 Cases: `responder-rebids.test`. Sources: Rick's ruling 2026-12-22 (approval
 of the Brill daily 2026-12-21 fixes).
 
+
+## Opener after `1x P P (overcall)`: the reopening call and the decision after partner's answer (Rick 2027-01-01)
+
+Constructed Competition board 33 (`1H P P 2D`, North QT7.AKJ64..AK954,
+17 HCP, five hearts, five clubs, a void in their suit) had no call for
+opener but the catch-all pass: the only candidates were 2NT (balanced),
+the six-card rebid, and a pass that reads "at most 17 declarer points".
+Partner is a passed hand (0-5 HCP), so they own the contract and
+opener is the only one who can still compete. Gap closing only; no
+existing range, floor or priority changed.
+
+**Opener's second call** (`after 1x (P) P (1y) | 1x (P) P (2y)`, rebids.bid):
+
+- new suit, natural, five or more, from the suit-point floor the
+  `1x (1y) P (P)` block already plays (`t_band_suit_points_min`, 14),
+  chosen before the double: board 33 bids 3C, not the double. Rick
+  2027-01-01: "3C is most likely, but a double is more flexible";
+  responder is limited and the penalty pass will rarely pay, and the
+  natural suit names the fit to play (decision: 3C);
+- the reopening double, short in their suit (two or fewer) with 16+
+  (`t_reopening_double_short_16_hcp_min`, the double's existing 16+
+  form), priority -2 so the six-card rebid and a second suit come
+  first; no support-for-the-unbid-suits form, because partner passed and
+  the 12-15 support double belongs to `1x (1y) P (P)`, where partner
+  may hold a trap pass;
+- strong hands: the cue bid of their suit from 19 (the reverse-shape
+  floor `t_reverse_longer_hcp_min`), forcing a round; the jump rebid of a
+  six-card suit with 16-18 suit points, invitational (`ask=invite`, the
+  existing invitation band); four of a major with six cards and game
+  strength (`strength(hcp+length_points, hcp)>=game`). 2NT 18-19 and the
+  six-card rebid were already there.
+
+**Responder's answers** (responder-rebids.bid): over the double, pass for
+penalties with four or more of their suit and `quality(y)>=good` or
+`top5(y)>=3` (South's AJT54 of diamonds over 2D), else his best four-card
+suit, else back to opener's suit; over the new suit, preference to opener's
+first suit with three, else pass; over the cue bid, preference, a four-card
+suit, notrump with a stopper. All are weak (`ask=signoff`); the cue bid is
+forcing.
+
+**Opener's decision after a weak answer** (`after 1x (P) P (1y|2y) * (P) Nz (P)
+when asked signoff`): `4z` where `we.game(z, likely, mid) is bid`, the
+cheapest raise where it is `try` and there is room (a level below game and
+partner's HCP not pinned to one number), a pass otherwise, each by the game
+primitive and not the catch-all. The try is measured against partner at
+`mid`, not `top`: a passed hand that has already answered has shown his
+top, so the default anchor asked him for what he could not have. Board 33's
+pass after `2H` (Rick: "that pass is right, but it must be a calculated
+decision") is now `we.game(H, likely, mid) is try` with partner's HCP
+shown as exactly 5: a pass, by the last rule.
+
+**Over their double** (`1x P P X`): checked, nothing added. The second suit
+at the one level and the six-card rebid exist, the pass over a double
+waiting for partner is Rick's/GIB's earlier ruling (comment at the
+catch-all), and a redouble has no meaning in the card. Passing is a
+decision by that ruling, not a gap.
+
+**Judgment questions for Rick** (nothing changed for them):
+
+1. South's first pass with 5 HCP (`responses.bid:604`, "Fewer than 6
+   HCP"): Rick's style would be 1NT forcing then 2H as a weak raise
+   (limping). For phase 1.
+2. The three-level second suit (`1H P P (2D) 3C`) plays from 14 suit
+   points, the one-level floor; with a passed partner it may want more.
+3. Rick's ruling that the final pass is right depends on the anchor
+   words: with `top`, board 33 tries 3H.
+4. The cue bid at 19+ shares its floor with the reverse; a 19-count
+   balanced hand with the stopper bids 2NT instead (existing).
+5. Over the one-level overcall the "jump rebid" of a spade opening is 2S
+   (the cheapest spade bid over 1D is 1S); a minimum six-card rebid is 1S.
+
+Measured (tripwire, `compare --limit 50`, 345 scenarios, 17,205 boards,
+main against this branch, same binary): 37 boards changed their auction,
+all of them after `1x P P (overcall)`. Distance from par net -5,327 to
+-5,308 IMPs (+19); errors net -6,178 to -6,201 (-23: contract +7, doubling
+-30). No board is a regression worth naming on its own: the reopening
+double now matches BBA's on Forcing_NT 21, 39 and Weak_2_Bids_Lax 15, and
+the 16-18 six-card jump (3S over 2C, 3H over 2D) replaced the minimum
+rebid, which partner had been raising to game (Opps_Preempt 13, 4S to 3S).
+Verdict: neutral on the whole corpus, a gap closed.
+
+Cases: `rebids.test` ("Opener after partner passed and they balanced").
+Sources: Rick's rulings 2027-01-01 (board 33, Constructed Competition
+corpus; the calculated pass; close gaps only); ranges and the double from
+the `1x (1y) P (P)` block above and BIDDING-MODEL; standard practice, not
+yet cited.
