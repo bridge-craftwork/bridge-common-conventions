@@ -32,6 +32,7 @@ module after-interference "Our side once the opponents come in"
   param  cue_raise = competitive_bidding/support_cuebids default true
   param  new_suit_forcing = competitive.new_suit_after_overcall_forcing default true
   param  js = competitive.jump_shift_after_overcall default weak
+  param  jn = tuning.competitive.after_interference.jump_new_suit   # all; brill over_1d_2c: its only jump over an overcall
   param  fsj = competitive_bidding/fit_showing_jumps default false
   param  tfr = bidding_conventions/transfers_after_double default false
   param  xjs = vs_to_double.jump_shift default fit
@@ -471,6 +472,10 @@ after 1x (2y) | 1x (3y) when y is not x
 # call grid, 2026-12-02). The weak jump shift is for one-level overcalls.
 # Only at the three level: a jump to four would pass 3NT (measured:
 # 1H (2S) 4D and 1D (2S) 4C lost).
+# The Brill card jumps only over 1D (2C): its 1S (2C) and 1D (2H) hands
+# with six cards bid the forcing two-level suit, and it reads our jump
+# in those auctions as competitive values and passes it (local Brill,
+# 2027-01-01; notes). `jump_new_suit` = over_1d_2c there.
 # Priority 3: above the five-card free bid over our minor (priority 2,
 # below), so a strong six-card hand jumps rather than free-bids.
 # And over 1♦ (2♣) the jump raise 3♦ is preemptive (GIB: 5+ ♦, 4-9).
@@ -478,21 +483,25 @@ after 1x (2y) when y is not x, new_suit_forcing
   jump(S) "{t_band_15_points_min}+ total points, six or more spades, forcing to game"
       shows S>=6, hcp+length_points>=t_band_15_points_min
       when  x is not S, y is not S, cheapest_rank(S) <= 13
+      when  jn is all | (x is D, y is C)
       sets  forcing=game
       priority 3
   jump(H) "{t_band_15_points_min}+ total points, six or more hearts, forcing to game"
       shows H>=6, S<=4, hcp+length_points>=t_band_15_points_min
       when  x is not H, y is not H, cheapest_rank(H) <= 13
+      when  jn is all | (x is D, y is C)
       sets  forcing=game
       priority 3
   jump(D) "{t_band_15_points_min}+ total points, six or more diamonds, forcing to game"
       shows D>=6, S<=4, H<=4, hcp+length_points>=t_band_15_points_min
       when  x is not D, y is not D, cheapest_rank(D) <= 13
+      when  jn is all | (x is D, y is C)
       sets  forcing=game
       priority 3
   jump(C) "{t_band_15_points_min}+ total points, six or more clubs, forcing to game"
       shows C>=6, S<=4, H<=4, hcp+length_points>=t_band_15_points_min
       when  x is not C, y is not C, cheapest_rank(C) <= 13
+      when  jn is all | (x is D, y is C)
       sets  forcing=game
       priority 3
 after 1D (2C)

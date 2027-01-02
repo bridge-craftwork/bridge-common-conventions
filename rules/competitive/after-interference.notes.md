@@ -1152,3 +1152,75 @@ jump rebids in the major (1D (2C) X (P) 2S / 3S) are already raised by
 responder-rebids.bid, which reads opener's own four-plus cards, not the
 double. Opener's reading of 4NT is unchanged (rkcb answers, trump set by
 the rule). Gated on the card playing RKCB.
+
+## The jump in a new suit over an overcall, on the Brill card (Rick, 2027-01-01; Brill daily board 5)
+
+**Gap.** N deals, none vul: 1S (2C) 3H P P P with South J4.KJ8632.AK86.J.
+Our 3H ("15+ total points, six or more hearts, forcing to game", above) was
+read by Brill as "competitive values, twice-rebiddable hearts", not forcing,
+and passed; par was 6S. Brill's own call with that hand is 2H, "(H >= 5,
+HCP >= 9) or (H >= 5, TP >= 10, HCP >= 8)", forcing.
+
+**What Brill plays** (local Brill `/bid`, about 400 random hands with six or
+seven cards in a suit, 2027-01-01; no public fetch): over a major opening
+and a two-level overcall it never jumps. Six or seven hearts after 1S (2C):
+2H from 8 HCP up, X from 6-7 HCP, 4H with seven cards, 3C (artificial) with
+spade support, never 3H. The same over 1D (2H), 1C (2H), 1C (2D), 1S (2D)
+and 1H (2C)/(2D): the two-level suit, or the cue or 3NT. Its one jump is
+1D (2C) 3H/3S, "BestMajor(S), S >= 6, HCP >= 15, Single Suited" (ten of
+sixty spade hands, two of sixty heart hands, HCP 15-18). Our 3H over 1S
+(2C) reaches Brill as an unknown call, read by its fallback as competitive
+values. So this is not a card field (`competitive.jump_shift_after_overcall`
+is the one-level overcall's, `strong` on the Brill card already) but what
+the robot has as a call.
+
+**Fix.** A tuning switch `competitive.after_interference.jump_new_suit`
+(`all` by default; the `brill` profile `over_1d_2c`): the jump rules (above,
+`after 1x (2y) when y is not x, new_suit_forcing`, priority 3) read it and,
+on the Brill profile, apply only over 1D (2C). Every other hand bids the
+forcing two-level suit, as Brill does: board 5's South bids 2H and opener's
+2S/3S go on from there. Nothing else changed: the two-level bid's floor
+(10+ total points), the jump's 15 and the rest are as they were. The cards
+with the Brill profile are the ones Brill partners (Brill-GIB-BBO, Brill);
+21GF-GIB, 21GF-DEFAULT and BEN-GIB-BBO keep the jump, which GIB's tree reads
+as "free bid, rebiddable, 15+" (comment above; no new tree request made).
+
+**Opener's reading.** Unchanged: after 1D (2C) 3H/3S on the Brill card
+opener reads the strong jump (rules above, `js is strong`), as
+`explain-auction` shows for 1D (2C) 3H: 6+ hearts, GF. After 1S (2C) 3H on
+that card there is now no rule for the call (nothing on that card makes
+it); opener's table reading is five or more hearts only.
+
+**Responder's later calls** (1S (2C) 2H P 2S P, a game-forcing six-heart
+hand): with two or more spades responder bids 4S (game in the fit) or
+4H/2NT-based calls as the uncontested rules do, and 3H is read as in the
+uncontested auction. With a singleton spade and 17 HCP the hand *passes*
+(no rule, `rebids.bid:986`): the competitive responder continuations
+after opener's minimum rebid are the strong-minor-rebid branch's block
+(`responder-rebids.bid`, "Game values after opener's minimum rebid over
+their call"), which, read from that branch's working tree, gives 3C, the
+cue bid of their suit, game forcing. Not touched here; the pass is that
+branch's to close.
+
+**Questions for Rick.**
+1. Rick's brief read Brill as "competitive, good six-card suit, not
+   forcing" for the jump. Brill has no such bid: it never jumps over 1S
+   (2C), so there is no non-forcing jump to play or read. I kept the
+   forcing two-level suit and dropped our jump, not a weak one. Say if a
+   non-forcing jump is wanted anyway (Brill would pass it, as it did).
+2. 21GF-DEFAULT and 21GF-GIB play the same jump; their field
+   (`competitive.jump_shift_after_overcall`) is `weak` but is read only over
+   a one-level overcall, so it does not reach this rule. Their jump is
+   forcing, as GIB's tree reads it; default's weak jump shifts uncontested
+   are untouched. Should the default card jump over a two-level overcall at
+   all, given Brill and the tuning of the two-level suit?
+3. BEN-GIB-BBO plays the same jump and was not probed (BEN is not a
+   partner here).
+
+Cases: `after-interference.test` ("Their two-level overcall: the jump in a
+new suit on the Brill card"). Measurement: the PR description.
+Sources: Rick's rulings 2027-01-01 (close gaps only, no ranges or floors
+changed); local Brill `/bid` and `/explain` probes 2027-01-01 (the
+probe hands are in the PR description's summary, not committed; Brill's
+answers are not committed); GIB's tree as cited in the comment above the
+rules (not re-fetched); standard practice, not yet cited.
