@@ -608,6 +608,7 @@
 "after_interference.leb1m.direct_hcp_min" = { value = 11, kind = "agreement", desc = "1m (2M): with Lebensohl, a direct three-level suit from this many HCP; a weaker hand with a six-card suit relays through 2NT" }
 "after_interference.leb1m.relay_hcp_min" = { value = 8, kind = "agreement", desc = "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, from this many HCP" }
 "after_interference.leb1m.relay_hcp_max" = { value = 10, kind = "agreement", desc = "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, up to this many HCP" }
+"after_interference.jump_new_suit" = { value = "all", options = ["all", "over_1d_2c"], kind = "switch", desc = "1x (2y) 3z: the jump in a new suit, six cards, forcing to game, over every overcall (GIB tree); over_1d_2c only over 1D (2C), where Brill has it (other hands bid the forcing two-level suit)" }
 
 [doubles]
 "penalty.strict" = { value = false, kind = "switch", desc = "The stricter penalty doubles even on an expert-style card (expert_dbl off)" }

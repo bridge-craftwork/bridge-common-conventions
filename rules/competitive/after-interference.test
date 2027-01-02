@@ -273,8 +273,8 @@ S KQJ9762.54.Q3.95          | 1D 1H   | 1S   | the same over 1D
 card    Brill
 dealer  N
 vul     None
-S AKQJ86.4.A73.952          | 1C 2H   | 3S | jump over a two-level overcall: six good spades, 15+, forcing to game
-S 54.A3.AKQJ86.952          | 1H 2C   | 3D | the strong jump in diamonds
+S AKQJ86.4.A73.952          | 1C 2H   | 2S | six good spades, 15+: Brill bids the forcing two-level suit, it has no jump here (Brill /bid 2027-01-01; was 3S)
+S 54.A3.AKQJ86.952          | 1H 2C   | 2D | the same in diamonds (was the jump 3D)
 S 54.932.KJ8763.95          | 1D 2C   | 3D | the jump raise over 2C is preemptive
 
 # 1NT over their one-level overcall is 8-10 (rebalance step 3,
@@ -419,3 +419,30 @@ S KJ54.K32.Q72.A84      | 1D 2C X P 2S P | 4S  | 1D (2C) X (P) 2S: four spades, 
 S AK54.Q32.KJ72.Q4      | 1D 2C X P 3S P | 4S  | 1D (2C) X (P) 3S: game raise in the fit opener's jump made known
 S AKQ4.KQ2.KQ72.A4      | 1D 2C X P 4S P | 4NT | 1D (2C) X (P) 4S: slam values, controls, keycard ask in spades
 S A932.Q5.KQ2.AJ84      | 1D 2C X P 4S P | P   | no slam interest over game
+
+# ── Their two-level overcall: the jump in a new suit on the Brill card (Rick 2027-01-01) ──
+# Brill daily board 5: 1S (2C) 3H, six hearts and 15 HCP, forcing on our
+# card, was read by Brill as competitive values and passed. Brill's own
+# hand bids the forcing two-level suit (local Brill /bid: 1S (2C) 2H, "5+ H,
+# 9+ HCP"); its only jump over an overcall is 1D (2C) 3M, six cards, 15+ HCP
+# (tuning competitive.after_interference.jump_new_suit = over_1d_2c).
+card    Brill-GIB-BBO
+dealer  N
+vul     None
+S J4.KJ8632.AK86.J      | 1S 2C     | 2H | board 5: game values and six hearts: the forcing two-level suit, not the jump
+S J4.AKQ632.AK6.76      | 1S 2C     | 2H | a very strong six-card suit: still the two-level suit
+S 5.KQ7.AKQJ654.J7   | 1S 2C     | 2D | six diamonds: the two-level suit
+S AKQJ654.Q75.KQ.6      | 1D 2H     | 2S | six spades over a major overcall: the two-level suit
+S AKQJ654.Q75.KQ.6      | 1C 2D     | 2S | six spades over 1C (2D): the two-level suit
+S AKQJ654.Q75.KQ.6      | 1D 2C     | 3S | Brill's jump: six spades, 15+, single-suited over 1D (2C)
+S Q5.AJ97632.3.AKJ      | 1D 2C     | 3H | Brill's jump in hearts over 1D (2C)
+# Opener after the jump Brill does make, and the position after the two-level suit.
+N AQ.K32.AKQ65.654      | 1D 2C 3H P | 4H | three hearts opposite Brill's jump: the game raise
+N AKQ.32.AKQ65.654      | 1D 2C 3H P | 4C | two hearts, 18+: cue the overcall, game forcing
+# Our jump on the other cards is unchanged (GIB's tree: free bid, 15+ total points).
+card    21GF-GIB
+S J4.KJ8632.AK86.J      | 1S 2C     | 3H | GIB card: six hearts, 15+ total points: the forcing jump
+N AKQT97..Q943.964      | 1S 2C 3H P | 3S | GIB card: opener's minimum after the jump
+S AKQJ86.4.A73.952      | 1C 2H     | 3S | GIB card: the jump over a two-level overcall, six good spades, 15+, forcing to game
+S 54.A3.AKQJ86.952      | 1H 2C     | 3D | GIB card: the strong jump in diamonds
+
