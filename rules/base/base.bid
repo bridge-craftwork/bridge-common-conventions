@@ -194,6 +194,41 @@ when game_reached
       when  !passes_out_artificial
       priority -50
 
+# ── Partner placed the game: the other hand decides (Rick 2027-01-01) ──
+#
+# Partner's game bid (a captain's placement in the agreed suit, 3NT with
+# their suit stopped, a game over a raise, a game bid that sets the
+# contract) ends the auction unless this hand has a reason. The reasons
+# are higher-priority rules: a slam try or keycard ask (slam-entry.bid,
+# rkcb-1430.bid, only from the hand that may start a slam move, never the
+# limited one), and the fit and notrump-slam rules (fit.bid's game in a
+# seen major fit over partner's 3NT, over-3nt.bid). Everything else
+# is this pass, a decision, not the catch-all's "No further bid" (Board 41,
+# 1C P 1H P 2H P 4H X, and board 55, 1D 1S X P 2D P 3NT, of the
+# Constructed Competition corpus). Their double of our game changes
+# nothing: there is no SOS redouble, and a rescue needs a reason some
+# rule states (none exists yet for a suit game; notes).
+# Partner's 4NT or 5NT, an artificial or an unread call are not
+# placements; they keep the answers of their own conventions and the
+# catch-all below.
+define partner_placed_game = game_reached, !passes_out_artificial, !partner.unread, !partner.last_artificial, !partner.last=P, !partner.last=X, !partner.last=XX, partner.last >= 3N, !partner.last=4N, !partner.last=5N
+# I bid the game myself and partner passed (an opponent then doubled or
+# bid on): my contract stands.
+define my_game_stands = game_reached, !passes_out_artificial, me.last >= 3N, !me.last=4N, !me.last=5N, partner.last=P
+
+when partner_placed_game
+  P   "Partner placed the game in the agreed fit: pass"
+      when  we.trump is suit, rho.last=P | rho.last=X
+      priority -30
+  P   "Partner placed the game in notrump: pass"
+      when  we.trump is none | we.trump is notrump, rho.last=P | rho.last=X
+      priority -30
+  P   "Partner placed the game: pass"
+      priority -32
+when my_game_stands
+  P   "My game stands: pass"
+      priority -30
+
 # Partner bid at game or above, in a suit other than our agreed one, and
 # our system gives the call no meaning (a 5NT king ask the card does not
 # play, a convention we do not know): passing may leave us in a contract
