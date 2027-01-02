@@ -1024,6 +1024,31 @@ except hands with four or more of their suit that are not good enough for
 the trap (about 1 in 70), and a few 13+ hands with no call over a
 two-level overcall (a gap of their own).
 
+## A four-card unbid major doubles, it does not bid notrump (Rick, 2027-01-01)
+
+Board (N dealer, NS vul): N J832.87.AKJ6.AKQ, S AKQ4.A9.7542.875, 1D (2H):
+South bid 3NT (the 2026-12-02 block "13+ total points, balanced, a stopper
+in {y}", priority 2) over the negative double (priority 1), which finds the
+4-4 spade fit. Rick ruled: with four cards in an unbid major, responder makes
+the negative double instead of bidding 3NT or 2NT.
+
+While negative doubles are on (`neg`), the notrump responses now deny the
+hand the double would show: the `1m (2y) | 1m (3y)` 3NT and both generic
+`1x (2y) | 1x (3y)` calls, 2NT and 3NT, carry
+`!neg | !((S>=4 | y is S), (H>=4 | y is H))` (with `x is S`/`x is H` in the
+generic blocks, and no denial where the two majors are the opening and the
+overcall, 1H (2S) and 1S (2H), which have no unbid major). It is the X rule's
+own major condition, negated, so the double and the notrump never both fit.
+Covered: every opening of 1C, 1D, 1H, 1S over a two- or three-level overcall
+(1H (2m) and 1S (2m) with four cards in the other major included).
+Over 1m (2m) at the two and three level the double needs only ONE four-card
+major (Rick, 2027-01-01: standard for 1D (2C) and 1C (2D); it was both), so the
+2NT/3NT denial there is any four-card major. The one-level 1C (1D) X keeps both
+majors (Rick, same day). Opener's answers already bid a four-card major on his
+own length and raise with three only on a known four (`partner.S>=4`), so the
+one-major double needs no new answer; ranges are unchanged.
+Tests: `after-interference.test`, the "Four cards in an unbid major" block.
+
 ## Sources
 
 - **The preemptive jump raise over an overcall, four trumps** (Rick,
@@ -1100,3 +1125,5 @@ after double). It is described only (`bare(C), !bare(C)`): our own responder
 after their double of our opening keeps main's calls (redouble, pass, free
 suit). Rick 2026-12-23.
 - Weak jump shifts are 2-3 HCP (Rick, 2026-12-24): Brill daily 2026-12-23 MP board 5; the earlier ranges are Bridge Bum and BBA (see the section above on weak jump shifts); the new top is Rick's ruling.
+
+- **Rick, 2027-01-01**: a four-card unbid major makes the negative double, not 2NT/3NT (ruling on the 1D (2H) board above; the 2026-12-02 BEN checkpoint block it limits is the "Cue-bid raise and notrump over a one-level overcall" section).
