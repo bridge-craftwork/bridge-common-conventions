@@ -11,7 +11,7 @@
 #
 # - a takeout double: 12+ total points, two or fewer of theirs and three
 #   or more in each unbid suit, or 17+ HCP with three or fewer of theirs
-#   (the power double, then bid again: read by its rebid, Rick 2027-01-01);
+#   (the power double, then bid again: read by its rebid, which converts the double, Rick 2027-01-01);
 # - a new suit: five or more, 12-16 HCP; at the three level 13 total
 #   points; a suit worth bidding (two of the top three, three of the top
 #   five, six cards, or an opening hand of 13 total points);
@@ -116,7 +116,9 @@ after (2x) when x is not N, rho.hcp.max <= their_preempt_max
   # no hand, and a reader cannot judge it), and above the double, so the
   # call is read by this alone (rkcb-1430.bid's idiom).
   X   "Takeout: the unbid suits and {t_overcall_points_min}+"
-      shows (hcp+length_points>=t_overcall_points_min, (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2, (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)) | (hcp>=t_reopening_double_short_hcp_min, x<=3)   # a five-card major or six-card minor overcalls; or the power double (Rick 2027-01-01)
+      shows hcp+length_points>=t_overcall_points_min
+      shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
+      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "overcall, five or more spades, {t_overcall_points_min}-16"
@@ -186,7 +188,9 @@ after (2x) P (P) when x is not N, lho.hcp.max <= their_preempt_max
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   # Read as the unbid suits, as over the weak two (above).
   X   "reopening double, {t_overcall_points_min}+, short in {x}, the unbid suits"
-      shows (hcp+length_points>=t_overcall_points_min, (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2, (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)) | (hcp>=t_reopening_double_short_hcp_min, x<=3)   # a five-card major or six-card minor overcalls; or the power double (Rick 2027-01-01)
+      shows hcp+length_points>=t_overcall_points_min
+      shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
+      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "Balancing: five or more spades"
@@ -233,7 +237,9 @@ after (3x) | (2x) P (3x) when x is not N, rho.hcp.max <= their_preempt_max
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2) | (hcp>=t_reopening_double_short_hcp_min, x<=3)
   # Read as the unbid suits, as over the weak two (above).
   X   "Takeout: {t_overcall_points_min}+, short in {x}, the unbid suits"
-      shows (hcp+length_points>=t_overcall_points_min, (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2, (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)) | (hcp>=t_reopening_double_short_hcp_min, x<=3)   # a five-card major or six-card minor overcalls; or the power double (Rick 2027-01-01)
+      shows hcp+length_points>=t_overcall_points_min
+      shows (S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C), x<=2
+      shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
       when  bare(C), !bare(C)            # never chosen: described only
       priority 1
   cheapest(S) "overcall, five or more spades"
@@ -483,8 +489,9 @@ after (2x) X (P) | (3x) X (P) | (2x) P (P) X (P) | (3x) P (P) X (P) | (2x) P (3x
 # shows its own suit, cues their suit, or bids notrump. The rebid
 # converts the double (`converts X`): partner reads the hand by the
 # rebid alone, as over a one-level double (takeout-double.bid), where
-# the strong-hand branch of the double is the same 17+ (Rick 2027-01-01:
-# close the gap, partner did not read the power double of a preempt).
+# the double is read as the shape and the rebid drops that reading
+# (Rick 2027-01-01: close the gap, partner did not read the power
+# double of a preempt).
 #
 # Force (Rick 2027-01-01): opposite a constructive advance (partner.hcp
 # 9 or more: the direct three-level suit of the Lebensohl structure, 9-12)

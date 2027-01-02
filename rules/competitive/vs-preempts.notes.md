@@ -357,12 +357,15 @@ read as 3-4 spades, 11-27; North passed 3S; 6C and 6S make; the
 boundary changes. Nothing below moves a range, a floor or an existing
 priority; the 17+ is the rules' own.
 
-- **The double's reading.** The read-only takeout rules at the direct
-  two-level, the balancing two-level and the three-level double now carry
-  the strong branch the chosen double already had: takeout shape and 12+,
-  or 17+ HCP with three or fewer of theirs. The doubler's strong rebid
-  then narrows the knowledge (`converts X`, as at the one level in
-  takeout-double.bid) instead of contradicting it.
+- **The double's reading** is left as the shape (3+ in each unbid suit,
+  two or fewer of theirs, 12+), as at the one level
+  (takeout-double.bid: "the ranges stay the shape"). Widening it to
+  "or 17+ with any shape" was tried and dropped: the doubler's spades
+  fell to 0-4, so `rkcb-1430.test:336` (`2H X P 4S P`: 4NT with four
+  spades opposite 4S, a fit shown) lost its public fit and passed. What
+  fixes the gap is the rebid's `converts X` below: the rebid drops the
+  double's shape and reads the hand by itself, so the contradiction
+  (`3S` read as 3-4 spades) goes.
 - **The doubler's rebid** (after the advance 2y, 3y, 4y, direct or
   balancing): a five-card suit (S, H; D, C only with no five-card major,
   up to the three level), a six-card major jumped to game, the cue bid of
