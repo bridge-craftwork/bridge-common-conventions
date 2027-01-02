@@ -2232,6 +2232,11 @@ after 1M (P) 2x (P) 3z (P) when x is not M, z is not M, z is not x, we.gf, partn
       priority 2
   3N  "no fit, notrump"                   shows M<=2, z<=2
       priority 1
+  # A minor has no raise here: three cards in it still bid notrump (the
+  # 5-3 minor game slammed in the tripwire: Goulash 13, 6D down one).
+  3N  "no fit, notrump"                   shows M<=2, z<=3
+      when  z is C | z is D
+      priority 1
 
 # ── Precision: opener passes the jump to game over 1M ─────────────────
 # Responder's 4M is a preempt or game values with the fit and no slam

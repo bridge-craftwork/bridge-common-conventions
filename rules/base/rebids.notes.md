@@ -2535,11 +2535,12 @@ against par 6H/6S.
 **Fix** (rebids.bid, the jump-shift responder block only): the raise is
 `z>=3` with at most two cards in opener's major (opener's own major, at
 three or more, is still supported first, priority 3), and 3NT is
-`z<=2`. No point range or floor changed. Checked alongside: the block
+`z<=2` for a major (a minor keeps `z<=3`: see below). No point range or floor changed. Checked alongside: the block
 applies to 1S-2x-3H (raise 4H) and to minor second suits (1S-2x-3D/3C,
 1H-2x-3D/3C), which have no raise at all (notrump or support of the major);
-those are left (a minor game on 5-3 seldom beats 3NT, and the block's
-notrump is unchanged). 1H-2x-3S is excluded by the rule itself (the
+those are left as they were, including 3NT with three cards in the minor
+(the first cut made that hand raise to 4D and slam: Goulash 13, 6D down
+one, par 3NT+2). 1H-2x-3S is excluded by the rule itself (the
 reverse), so there is no spade raise to fix. The game-force fallback
 (`game-force.bid`, "game in the heart fit", `shown.H.max + partner.H.min >=
 8`) counts eight total, not four in a hand, so it has no such error.
@@ -2553,3 +2554,13 @@ partners reaches the same.
 Cases: `rebids.test` ("Opener's jump shift after a two-over-one").
 Sources: Rick's rulings 2027-01-01; local Brill 2027-01-01 (its North's
 3NT); standard practice, not yet cited.
+
+Measured (tripwire `compare --limit 50`, 17,205 boards, this branch against
+its merge base a11d762b, same binary, 21GF-DEFAULT): two boards changed,
+both after 1S P 2C P 3x P. Vics_2C_Relay 41 (3H, raise with AQ8): 3NT -> 4H,
+4NT, 6H, which makes (+1010 against 490; par 7H/7S). Goulash 13 (3D, three
+diamonds): the first cut raised to 4D and slammed (6D down one, -100 against
+660); fixed as above (3NT as before), so that board is unchanged. The
+Goulash figure is from the first cut; the second was checked by `rbb call`
+only. Corpus (`cc_gaps.py`, target100, 102 boards, 21GF-DEFAULT): no board
+changed.
