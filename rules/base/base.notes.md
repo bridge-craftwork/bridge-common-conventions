@@ -347,6 +347,46 @@ Precision's 1D opens a 10 only with a five-card suit or a singleton (Rick
 here (hcp plus length points reach the opening floor). A pass rule for it, on
 the Precision card only. It changes no call, only the reading of the pass.
 
+## Partner placed the game: the other hand decides (2027-01-01)
+
+Two boards of the Constructed Competition corpus had the right pass but
+no decision behind it, the catch-all `No further bid` (priority -50):
+board 41 (1C P 1H P 2H P 4H X, North) and board 55 (1D 1S X P 2D P 3NT,
+South). A family now sits in front of the catch-all, in `base.bid`
+("Partner placed the game"), priority -30 (-32 for the odd remainder):
+
+- `Partner placed the game in the agreed fit: pass` / `... in notrump:
+  pass`: partner's last call is a natural, read game bid (3NT, 4M, 5m;
+  not 4NT/5NT, not artificial, not unread), the contract is ours
+  (`game_reached`), RHO passed or doubled. A double of our game changes
+  nothing; there is no SOS redouble in the pack.
+- `My game stands: pass`: I bid the game, partner passed, they doubled or
+  bid on.
+- Everything that acts stays above it by priority: the slam tries and
+  keycard asks (slam-entry, rkcb-1430, over-3nt, control-bids; captaincy
+  gates are theirs, a limited hand never asks), and the pull to a seen
+  major fit over 3NT (`fit.bid:93-94`, which also fires after an
+  overcall). No new pull rule: fit.bid covers the clear reason (a long
+  major), and a suit-game rescue has no clear reason worth a rule yet.
+- Placed here rather than a new module: the catch-all it refines is in
+  `base.bid` and `base` is on in every card; `vs-preempts.bid` (PR #399)
+  untouched.
+
+Judgment problems for Rick (nothing changed):
+
+- Board 41's hand reads "slam yes (H)" from the tier layer after 2H-4H,
+  but North has limited (raise, 11-15) and never asks; the pass is the
+  captaincy rule working, not a gap.
+- Board 55: South's tier line says "slam yes (D)" for QT5.A9.AQJT654.2
+  after 3NT; the pass stands (Rick: QTx helps, diamonds run with the
+  king, the survey makes 3NT 77%). Whether the primitive should say
+  "yes" there is the primitive's business.
+- No rule rescues a doubled suit game or pulls 3NT to a minor (8+ card
+  minor with no help for notrump); both listed as open, not rules.
+- Positions left on the catch-all: partner's 4NT/5NT unanswered by any
+  convention, unread game bids (`Back to the agreed suit`, -40, stays),
+  and my own game after an opponent's bid with partner not having passed.
+
 ## Sources
 
 - **Card fields:** convention-card `spec/fields.toml`
@@ -384,3 +424,4 @@ the Precision card only. It changes no call, only the reading of the pass.
   Where the floor sits (our `min_open` count) is ours, not his.
 - 1D played as 4+, three only 4=4=3=2, in the rules (not the reading): Rick, 2026-12-22 (the 96% is his figure). Paired targeted run and `compare --limit 50` tripwire in the PR.
 - 2026-12-24: the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (10,000 boards, pavlicek 8000000, pack ce1d2dc4; the no-rule positions grouped by auction in rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`): 121 no-rule passes of a balanced 10 on the KK card.
+- 2027-01-01, partner placed the game: Rick (close gaps only; no range, floor or priority changed); standard practice, not yet cited (the captain's placement ends the auction, the other hand passes unless it has a slam try or a long suit); corpus boards 41 and 55 (Constructed Competition, first 100).

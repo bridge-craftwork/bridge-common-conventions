@@ -155,3 +155,30 @@ N AQ32.KJ32.K32.32      |         | 1D     | 1D 4+: 4-4-3-2 is the one three-car
 N AQ32.KJ3.K32.J32      |         | 1C     | 1D 4+: 4-3-3-3 opens 1C
 N AQ32.K32.KJ3.J32      |         | 1C     | 1D 4+: 4-3-3-3 with the long suit clubs
 N AQ32.K32.KJ32.J3      |         | 1D     | 1D 4+: 4-3-4-2
+
+# Partner placed the game: the other hand decides (base.bid, "Partner
+# placed the game"; 2027-01-01). Each pass below comes from that rule,
+# not the catch-all "No further bid" (checked with `rbb call`).
+card    21GF-DEFAULT
+dealer  N
+vul     EW
+# Board 41 of the Constructed Competition corpus: partner placed 4H in a
+# known eight-card fit, RHO doubled; no SOS, no rescue.
+N KQT3.K653.A6.T98      | 1C P 1H P 2H P 4H X               | P      | partner placed the game in the fit, doubled: pass (base.bid "Partner placed the game in the agreed fit")
+# The same position without the double.
+N KQT3.K653.A6.T98      | 1C P 1H P 2H P 4H P               | P      | partner placed the game in the fit: pass
+dealer  S
+vul     All
+# Board 55: 3NT "their suit stopped" after 1D 1S X P 2D P; the QTx of
+# spades helps and diamonds run if partner holds the king, so pass even
+# with slam values showing (the slam layer says "yes" but the hand that
+# bid 1D and 2D has shown its values).
+S QT5.A9.AQJT654.2      | 1D 1S X P 2D P 3N P               | P      | partner placed 3NT: pass (base.bid "Partner placed the game in notrump")
+# A correct pull: seven spades facing 3NT is fit.bid's game in the fit,
+# which outranks the pass.
+S KQJ9854.A.K63.T4      | 1S 2D 3N P                        | 4S     | seven spades facing partner's 3NT: pull to the major (fit.bid)
+S KQJ985.A.K63.T42      | 1S 2D 3N P                        | 4S     | six spades and partner's 3NT: still a known fit by fit.bid's count
+# A correct slam try: the quantitative 4NT outranks the pass.
+S AKQJ98.A.AK63.T4      | 1S P 3N P                         | 4N     | slam values: over-3nt's invitation outranks the placement pass
+# ... and the same hand passes once the opponents' overcall leaves no try.
+S AKQJ98.A.AK63.T4      | 1S 2D 3N P                        | P      | partner placed 3NT over their overcall: pass
