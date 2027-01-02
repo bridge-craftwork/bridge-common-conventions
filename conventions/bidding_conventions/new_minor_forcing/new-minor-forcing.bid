@@ -65,13 +65,31 @@ after 1H (P) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
       artificial
       priority 1                       # ahead of a natural 2NT or 3NT
 
+# After their one-level heart overcall too (Rick, 2027-01-01; Brill local
+# /bid: 1C (1H) 1S (P) 1NT (P) 2D, the asks and answers as uncontested).
+# Only where the other minor is still free: after 1C (1D) the two of
+# diamonds is a cue bid of their suit. The one-level spade response shows
+# five (after-interference.bid), so the ask is the same five-card suit.
+after 1C (1H) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz, !tw(C)
+  2D  "New Minor Forcing: invitational+, 5+ ♠"  alert
+      shows S>=5, strength(points, hcp, t_nt_rebid_floor)>=invite
+      sets  forcing=round, ask=nmf
+      artificial
+      priority 1                       # ahead of a natural 2NT or 3NT
+after 1D (1H) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
+  2C  "New Minor Forcing: invitational+, 5+ ♠"  alert
+      shows S>=5, strength(points, hcp, t_nt_rebid_floor)>=invite
+      sets  forcing=round, ask=nmf
+      artificial
+      priority 1                       # ahead of a natural 2NT or 3NT
+
 # Opener answers: three cards in responder's major first, then four hearts
 # after a 1S response (1NT over 1S can hide four hearts; over 1H it denies
 # four spades), else notrump by strength.
 when asked nmf
-  2H  "Three hearts"                       shows H=3        when partner.H>=4
+  2H  "Three hearts"                       shows H=3        when partner.H>=4   when !lho.named(H), !rho.named(H)   # not their suit: 2H would be a cue bid (after 1C (1H) 1S)
   2S  "Three spades"                       shows S=3        when partner.S>=4
-  2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4
+  2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4   when !lho.named(H), !rho.named(H)
   # Walsh style (`walsh:one_nt_hides_spades`): 1NT over 1H may hold four
   # spades, and responder's ask may be four of each major.
   2S  "Four spades, not three hearts"      shows S>=4, H<=2  when partner.H>=4, w1n_sp

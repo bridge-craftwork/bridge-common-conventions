@@ -1210,6 +1210,15 @@ after 1x (*) 1z (P) when they.bid, z is not x
       shows z>=3, tp(z)<=t_jump_raise_support_points_min-1
       when  partner.z>=4, z is H | z is S, x<=4
       sets  trump=z, ask=signoff
+  # Opposite a major known to be five (their overcall left the negative
+  # double for four), three cards raise ahead of a 1NT (Rick, 2027-01-01;
+  # Brill local /bid: 1C (1H) 1S (P) with AQ9.K876.K83.J54 raises, "S >= 3,
+  # HCP <= 14").
+  cheapest(z) "raise, three {z}, five opposite, minimum"
+      shows z>=3, tp(z)<=t_jump_raise_support_points_min-1
+      when  partner.z>=5, z is H | z is S, x<=4
+      sets  trump=z, ask=signoff
+      priority 1
   cheapest(x) "Rebids {x}"
       priority -6
 

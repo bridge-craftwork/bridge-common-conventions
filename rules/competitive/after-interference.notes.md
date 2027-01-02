@@ -1152,3 +1152,43 @@ jump rebids in the major (1D (2C) X (P) 2S / 3S) are already raised by
 responder-rebids.bid, which reads opener's own four-plus cards, not the
 double. Opener's reading of 4NT is unchanged (rkcb answers, trump set by
 the rule). Gated on the card playing RKCB.
+
+## A one-level major over their heart overcall shows five; opener raises with three (Rick, 2027-01-01)
+
+Brill daily, IMP board 3: 1C (1H) 1S (P) 1NT (P) 2D. With four spades
+North makes the negative double (ours at the X rule, and Brill's own:
+"Negative :: SpadePoints >= 6, S >= 4"), so the one-level 1S shows five
+or more (Brill's 1S: "S >= 5"). We read it as four or more, so South
+did not know of a fit and rebid 1NT with three-card support.
+
+- **Reading.** `after 1x (1y)`: the 1S response is read as five or more
+  when `neg` and hearts are theirs or ours (x or y is H); otherwise
+  four or more, as before. The new rule is a second 1S (five or more, the
+  same total points) and the old one is gated `!neg | (x is not H, y is not H)`.
+  Floors and ranges are unchanged.
+- **Other auctions checked.** 1D (1H) 1S and 1H (1D) 1S: the double shows
+  four spades, so 1S is five, covered by the same rule. 1C (1D): the
+  negative double is both majors 4-4 (Brill: "H = 4, S = 4"), and with one
+  four-card major Brill bids it at the one level ("S = 4, HCP >= 6"), so
+  1S / 1H stay four or more. 1H (1S) and 1S (1H) have no one-level major
+  response. Same on Brill-GIB-BBO, 21GF-DEFAULT and 21GF-GIB (all read
+  `neg`; switched off, four is read as before).
+- **Opener's raise (rebids.bid).** Three cards raise a major partner has
+  shown as five, ahead of 1NT (priority 1; the existing three-card raise
+  stays at priority 0 below the 1NT). Board 3: AQ9.K876.K83.J54 now bids
+  2S (Brill: "S >= 3, HCP <= 14"); a doubleton still bids 1NT. The raise
+  reads as three or more, as before.
+- **Raise of a minor over a one-level overcall, four cards.** On Brill,
+  1C (1S) 2C shows four or more clubs (Brill: "C >= 4", 6-10 HCP; the same
+  for diamonds; over a double Brill does not raise this way). New tuning
+  switch `competitive.after_overcall.minor_raise_four` (common.toml false,
+  brill.toml true, read as `minor4` in after-interference.bid). The two
+  other `minor_raise(x)` uses (the two-level overcall cases) are untouched.
+  21GF-DEFAULT and 21GF-GIB play no profile with it, so both still read
+  five (BBA on bare SAYC: five, 158 IMPs, 2026-10-02). Not probed: GIB's
+  tree (no public fetches).
+
+**Sources:** Rick 2027-01-01 (close the gaps, no range changes); Brill
+local /bid and /explain probes 2027-01-01 (1C (1H) and 1D (1H) negative
+double "S >= 4", 1S "S >= 5", 1C (1D) double "H = 4, S = 4", 1C (1S) 2C
+"C >= 4"); Brill IMP daily 2027-01-01 board 3.

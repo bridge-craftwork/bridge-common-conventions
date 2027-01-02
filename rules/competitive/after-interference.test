@@ -419,3 +419,25 @@ S KJ54.K32.Q72.A84      | 1D 2C X P 2S P | 4S  | 1D (2C) X (P) 2S: four spades, 
 S AK54.Q32.KJ72.Q4      | 1D 2C X P 3S P | 4S  | 1D (2C) X (P) 3S: game raise in the fit opener's jump made known
 S AKQ4.KQ2.KQ72.A4      | 1D 2C X P 4S P | 4NT | 1D (2C) X (P) 4S: slam values, controls, keycard ask in spades
 S A932.Q5.KQ2.AJ84      | 1D 2C X P 4S P | P   | no slam interest over game
+
+# ── Gap A (Rick, 2027-01-01): with negative doubles, a one-level major
+# over their heart overcall shows five, because four makes the double;
+# opener raises it with three (Brill local /bid: 1C (1H) 1S (P) 2S).
+card    Brill-GIB-BBO
+dealer  N
+vul     None
+# seat hand                 | auction        | expect | why
+S KJ42.32.Q65.J853          | 1C 1H          | X      | four spades make the negative double
+S KJ432.32.Q65.J85          | 1C 1H          | 1S     | five spades bid them
+N AQ9.K876.K83.J54          | 1C 1H 1S P     | 2S     | three spades opposite a five-card suit: raise, not 1NT
+N AQ.K876.K83.J542          | 1C 1H 1S P     | 1N     | a doubleton: 1NT
+N AQ9.K87.K83.J542          | 1D 1H 1S P     | 2S     | three spades raise after 1D (1H) 1S too
+S KJ42.Q32.Q65.J85          | 1C 1D          | 1S     | over 1D four spades with three hearts is not the majors' double
+
+card    21GF-DEFAULT
+S KJ42.32.Q65.J853          | 1C 1H          | X      | four spades make the negative double
+N AQ9.K876.K83.J54          | 1C 1H 1S P     | 2S     | three spades opposite a five-card suit: raise
+N AQ.K876.K83.J542          | 1C 1H 1S P     | 1N     | a doubleton: 1NT
+
+card    21GF-GIB
+N AQ9.K876.K83.J54          | 1C 1H 1S P     | 2S     | three spades opposite a five-card suit: raise

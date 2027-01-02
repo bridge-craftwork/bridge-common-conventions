@@ -282,3 +282,29 @@ forcing (13+ total points, `nmf_gf`). Off on the Brill card (Brill plays
 - **After the answer (2026-12-13):** `docs/strong-one-level-path.md`; Larry Cohen, "Two-Way New Minor Forcing" (2D the game force for game or slam hands), Bridge Bum "New Minor Forcing" (game-forcing hands jump after the answer); relay-continuations.notes.md.
 - **Opener's 2D and the continuations (2026-12-14):** Rick's ruling relayed by the controller; Robert S. Todd, "New Minor Forcing Fundamentals", Adventures in Bridge, This Week in Bridge #227, https://www.advinbridge.com/this-week-in-bridge/227 (opener's answers by shape and strength; NMF then a minor raise as a slam try). Opener's 2D and 3D (five diamonds, minimum / maximum) are Todd's. Rick, 2026-12-14 (relayed): responder's 2M after opener's 2D is invitational; weak hands with six sign off directly over 1NT. Responder's continuations after opener's 3D and opener's raise of the natural 3m are our structure, not cited.
 - 2026-12-25: the ask's floor at the follow-ups' measure; the 2026-12-24 KK-vs-2/1 Rusty-Rusty match (rusty-bidding-bot `.rbb-cache/gap-hunt/2026-12-24/fixes/ranked.md`, item 14). Standard practice (invitational or better, Todd), the 11 is our own cut.
+
+## After their one-level heart overcall (Rick, 2027-01-01)
+
+Brill daily, IMP board 3: 1C (1H) 1S (P) 1NT (P) 2D had no rule, so
+South read nothing and passed a forcing call. Brill's 2D is New Minor
+Forcing there and its South answers 2S. Now `after 1C (1H) 1S (P) 1N (P)`
+and `after 1D (1H) 1S (P) 1N (P)` ask as uncontested (five spades,
+invitational or better, the same floor; forcing one round), and the
+generic answers (`when asked nmf`) and responder's follow-ups apply.
+After 1C (1D) the two of diamonds is their suit (a cue bid), so not
+covered; 1C (1D) 1S/1H and the other minor rebids are left. Card field:
+`after_1nt_rebid` (as before; Brill-GIB-BBO, 21GF-DEFAULT and 21GF-GIB
+play it).
+
+Our answer with South's AQ9.K876.K83.J54 (13 HCP): 2S, three spades, the
+same as uncontested (the answer shows no minimum or maximum split for a
+three-card fit: only the no-fit answers split at `shown.hcp.max`). Rick
+would answer 3S, three spades and a maximum. Not changed (a range): a
+question for Rick: should the three-card answers jump with a maximum
+(1NT range 12-14: 14? 13-14?) as Rick's 2026-12-25 "answers by level"
+suggests? Local Brill asked as North with the board's hand answered 3NT
+where the table's Brill bid 2D, so the local image may differ from the
+table's; South's 2S was confirmed on the same auction.
+
+**Sources:** Rick 2027-01-01; Brill local /bid probes 2027-01-01 (South:
+2S); Brill IMP daily 2027-01-01 board 3.
