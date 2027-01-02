@@ -54,6 +54,15 @@ module precision-1c-interference "Precision 1♣: responder over interference"
 # of 2026-12-18). Over their other overcalls the positives stand as written.
 define kk_over_1d = kk, they.level = 1, they.strain is D
 
+# Their overcall is artificial (Rick 2027-01-01: Suction and the like, announced): the
+# call is flagged artificial, or announced with a shape that cannot be a natural overcall
+# in the suit it names (four or fewer at the two level, five or fewer at the three; Suction's
+# 3C shows the majors). The named suit is then not theirs to hold a stopper in: notrump
+# needs stoppers in the suits the call shows (the engine reads "diamonds or both majors"
+# as both majors only: notes), a bid of a suit they show is a cue, other suits are natural.
+define stopped_shown = (stop(S) | rho.S.min<4), (stop(H) | rho.H.min<4), (stop(D) | rho.D.min<4), (stop(C) | rho.C.min<4), (rho.S.min>=4 | rho.H.min>=4 | rho.D.min>=4 | rho.C.min>=4)   # a stopper in every suit their artificial call shows (four or more), and it shows one: a call whose suits are unknown (the hull of "diamonds or both majors" from a card) gets no notrump, the safer call
+define art_x = rho.last_artificial | (they.level=3, rho.x.max<=5) | (they.level=2, rho.x.max<=4)
+
 # ── Their double ─────────────────────────────────────────────────────
 after 1C:strong_club (X) when vi is smp
   P   "0-5 HCP"
@@ -134,7 +143,11 @@ after 1C:strong_club (1x) | 1C:strong_club (2x) when vi is smp
       sets  forcing=game
   cheapest(N) "game force, balanced, a stopper in their suit"
       shows hcp>=8, balanced, stop(x)
-      when  !kk_over_1d
+      when  !kk_over_1d, !art_x
+      sets  forcing=game
+  cheapest(N) "game force, balanced, a stopper in each suit they show"
+      shows hcp>=8, balanced, stopped_shown
+      when  !kk_over_1d, art_x
       sets  forcing=game
   cheapest(S) "8+ HCP, five or more spades, game forcing"
       shows hcp>=8, prim_s
@@ -194,7 +207,7 @@ after 1C:strong_club (1N) | 1C:strong_club (2N) when vi is smp
       priority -1
 
 # ── Their overcall at the three level or higher ──────────────────────
-after 1C:strong_club (3x) when vi is smp
+after 1C:strong_club (3x) when vi is smp, !art_x
   P   "0-6 HCP"
       shows hcp<=6
       priority -1
@@ -218,6 +231,46 @@ after 1C:strong_club (3x) when vi is smp
       shows hcp>=8, prim_c
       when  x is not C
       sets  forcing=game
+
+# Their three-level overcall is artificial (Suction's jump 3C: diamonds or both
+# majors, and the like): X as over a natural call, 3NT needs the suits they show
+# stopped, new suits they do not show are natural, a suit they show is a cue.
+after 1C:strong_club (3x) when vi is smp, art_x
+  P   "0-6 HCP"
+      shows hcp<=6
+      priority -1
+  X   "Game values, no primary suit to bid below 3NT"
+      shows hcp>=7
+  3N  "to play, a stopper in each suit they show"
+      shows hcp>=8, stopped_shown
+  cheapest(S) "game forcing, five or more spades"
+      shows hcp>=8, prim_s
+      when  !(rho.S.min>=4)
+      sets  forcing=game
+  cheapest(H) "game forcing, five or more hearts"
+      shows hcp>=8, prim_h
+      when  !(rho.H.min>=4)
+      sets  forcing=game
+  cheapest(D) "game forcing, five or more diamonds"
+      shows hcp>=8, prim_d
+      when  !(rho.D.min>=4)
+      sets  forcing=game
+  cheapest(C) "game forcing, five or more clubs"
+      shows hcp>=8, prim_c
+      when  !(rho.C.min>=4)
+      sets  forcing=game
+  cheapest(S) "cue bid of a suit they show, game forcing, no spade stopper"  alert
+      shows hcp>=8, !stop(S)
+      when  rho.S.min>=4
+      artificial
+      sets  forcing=game
+      priority -1
+  cheapest(H) "cue bid of a suit they show, game forcing, no heart stopper"  alert
+      shows hcp>=8, !stop(H)
+      when  rho.H.min>=4
+      artificial
+      sets  forcing=game
+      priority -1
 
 # ── Responder's second call after the semipositive double ────────────
 # Opener's suit rebid is forcing one round (Neill pp. 137-139): raise with

@@ -107,6 +107,110 @@ after 1C:strong_club (1x) X (P) | 1C:strong_club (2x) X (P) when vi is smp
       when  x is not C
       sets  forcing=game
 
+# ── After responder's game force over their two- or three-level overcall ──
+# Responder's new suit (game forcing, five or more cards, Neill pp. 47-49),
+# 3NT and the three-level double (game values, no primary suit: p. 49) leave
+# opener to describe his hand below game: raise responder's suit with three
+# cards (slam interest, a fit found), bid a natural new suit (five or more,
+# or a four-card major), 3NT with their suit held, and the cue bid of their
+# suit without a stopper. Our reading: the book's continuations are not cited
+# for these sequences. 4NT is keycard (rkcb-1430) once a suit is agreed, asked
+# by opener as captain (the game force is responder's, the strength is opener's).
+# art_x is precision-1c-interference.bid's.
+define auction gf_suit = 1C:strong_club (2x) 2y (P) | 1C:strong_club (2x) 3y (P) | 1C:strong_club (3x) 3y (P) | 1C:strong_club (3x) 4y (P)
+after gf_suit when vi is smp, we.forcing = game, y is not x
+  cheapest(y) "raise, three or more in responder's suit, slam interest, forcing"
+      shows y>=3
+      sets  trump=y
+      priority 2
+  cheapest(S) "natural, four or more spades"
+      shows S>=4, S>H | x is H | y is H
+      when  x is not S, y is not S, !art_x | !(rho.S.min>=4)
+      priority 1
+  cheapest(H) "natural, four or more hearts"
+      shows H>=4, H>=S | x is S | y is S
+      when  x is not H, y is not H, !art_x | !(rho.H.min>=4)
+      priority 1
+  cheapest(D) "natural, five or more diamonds"
+      shows D>=5
+      when  x is not D, y is not D, !art_x | !(rho.D.min>=4)
+  cheapest(C) "natural, five or more clubs"
+      shows C>=5
+      when  x is not C, y is not C, !art_x | !(rho.C.min>=4)
+  3N  "to play, a stopper in their suit"
+      shows stop(x), y<=2
+      when  !art_x
+  3N  "to play, a stopper in each suit they show"
+      shows stopped_shown, y<=2
+      when  art_x
+      priority -1
+  cheapest(x) "cue bid, no stopper in their suit, forcing"  alert
+      shows !stop(x), y<=2
+      when  !art_x
+      artificial
+      priority -2
+      sets  forcing=game
+
+# Opener after responder's 2NT over a two-level overcall (balanced, game forcing):
+# pass with nothing to add; a natural suit of five is a slam try in the suit.
+after 1C:strong_club (2x) 2N (P) when vi is smp, we.forcing = game
+  cheapest(S) "natural, five or more spades"
+      shows S>=5, S>=H, S>=D, S>=C
+      when  x is not S
+  cheapest(H) "natural, five or more hearts"
+      shows H>=5, H>S, H>=D, H>=C
+      when  x is not H
+  cheapest(D) "natural, five or more diamonds"
+      shows D>=5, D>S, D>H, D>=C
+      when  x is not D
+  cheapest(C) "natural, five or more clubs"
+      shows C>=5, C>S, C>H, C>D
+      when  x is not C
+  3N  "to play, a stopper in their suit"
+      shows stop(x)
+      when  !art_x
+      priority -1
+  3N  "to play, a stopper in each suit they show"
+      shows stopped_shown
+      when  art_x
+      priority -1
+
+# Opener after responder's game-values double of their three-level overcall
+# (no primary suit below 3NT): penalty with a stack, a natural suit, 3NT with
+# their suit held, the cue bid without.
+after 1C:strong_club (3x) X (P) when vi is smp
+  P   "penalty, a stack in their suit"
+      shows x>=5, top5(x)>=3
+      when  x is not C, !art_x
+      priority 2
+  cheapest(S) "natural, four or more spades"
+      shows S>=4, S>H | x is H
+      when  x is not S, !art_x | !(rho.S.min>=4)
+      priority 1
+  cheapest(H) "natural, four or more hearts"
+      shows H>=4, H>=S | x is S
+      when  x is not H, !art_x | !(rho.H.min>=4)
+      priority 1
+  cheapest(D) "natural, five or more diamonds"
+      shows D>=5
+      when  x is not D, !art_x | !(rho.D.min>=4)
+  cheapest(C) "natural, five or more clubs"
+      shows C>=5
+      when  x is not C, !art_x | !(rho.C.min>=4)
+  3N  "to play, a stopper in their suit"
+      shows stop(x)
+      when  !art_x
+  3N  "to play, a stopper in each suit they show"
+      shows stopped_shown
+      when  art_x
+      priority -1
+  cheapest(x) "cue bid, no stopper in their suit, forcing"  alert
+      shows !stop(x)
+      when  !art_x
+      artificial
+      priority -2
+      sets  forcing=game
+
 # ── After the redouble (6-7 HCP, no suit of theirs to heed) ───────────
 after 1C:strong_club (X) XX (P) when vi is smp
   cheapest(S) "Four or more spades, forcing one round"

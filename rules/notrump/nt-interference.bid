@@ -402,20 +402,119 @@ after 1N (2y) P (P)
 # Game in notrump with their suit held, four of a five-card major, a
 # double with game values and no stopper, short in their suit (opener
 # passes it with four of theirs); otherwise pass.
+# Three-level gap (Rick 2027-01-01, board 95 of the Constructed Competition
+# corpus: 1NT (3D) with a five-card heart suit and a club suit went 3NT):
+# responder's natural forcing new suit, a natural four of a minor, the cue
+# bid of their suit and 4NT quantitative, each for a natural preempt; opener's
+# answers follow. Over 3C/3D, 4H and 4S stay Texas where the card plays it
+# (a card question, notes). When their call is artificial (Suction and the like,
+# announced) the named suit is not theirs: see the block after this one.
+define art3 = rho.last_artificial | rho.y.max<=5   # artificial: flagged, or announced with a shape that cannot be a natural preempt in the suit named (Suction's 3C shows the majors, not seven clubs)
+define nt_stopped_shown = (stop(S) | rho.S.min<4), (stop(H) | rho.H.min<4), (stop(D) | rho.D.min<4), (stop(C) | rho.C.min<4), (rho.S.min>=4 | rho.H.min>=4 | rho.D.min>=4 | rho.C.min>=4)   # a stopper in every suit their artificial call shows (four or more), and it shows one: a call whose suits are unknown (the hull of "diamonds or both majors" from a card) gets no notrump, the safer call
+define nat3 = !(rho.last_artificial | rho.y.max<=5)
+define nat3o = !(lho.last_artificial | lho.y.max<=5)   # the same for opener, whose LHO made the overcall
+define slam_hcp = 13   # responder's slam-interest floor for a natural four of a minor: 13+ opposite 15-17 (our reading; no book cited)
 after 1N (3y) when y is not N
   3N  "game, 9+, a stopper in {y}"         shows hcp>=9, stop(y)
+      when  nat3
   4H  "game, five or more hearts, 9+"      shows H>=5, hcp>=9
       when  y is not H, !texas_1nt | y is S   # over 3♣/3♦ 4♥ is Texas
   4S  "game, five or more spades, 9+"      shows S>=5, hcp>=9
       when  y is not S
+  3H  "natural, forcing to game, five or more hearts"   shows H>=5, points>=t_natural_total_points_min, H<=5 | !texas_1nt | y is S
+      when  nat3, y is not H
+      sets  forcing=game
+      priority 1
+  3S  "natural, forcing to game, five or more spades"   shows S>=5, points>=t_natural_total_points_min, S<=5 | !texas_1nt | y is H
+      when  nat3, y is not S
+      sets  forcing=game
+      priority 1
+  4C  "natural, six or more clubs, slam interest, forcing"   shows C>=6, hcp>=slam_hcp, H<=4, S<=4
+      when  nat3, y is not C
+      sets  forcing=game
+      priority 0
+  4D  "natural, six or more diamonds, slam interest, forcing"   shows D>=6, hcp>=slam_hcp, H<=4, S<=4
+      when  nat3, y is not D
+      sets  forcing=game
+      priority 0
+  4N  "quantitative, 16-17 HCP, no five-card major"   shows hcp=16..17, H<=4, S<=4
+      when  nat3
+      priority 1
+  cheapest(y) "cue bid, Stayman, a four-card major, game forcing, no stopper in {y}"  alert
+      shows hcp>=t_stayman_cue_bid_hcp_min, !stop(y), H>=4 | S>=4, H<=4, S<=4
+      when  nat3, y is C | y is D | y is H
+      artificial
+      sets  forcing=game
+      priority -1
   X   "Takeout: {t_takeout_stopper_hcp_min}+, no stopper in {y}"     shows hcp>=t_takeout_stopper_hcp_min, y<=2
+      when  nat3
       priority -1
   P   "No bid over their preempt"
+      priority -10
+
+# Their call is artificial (announced, e.g. Suction's 3C: diamonds or both
+# majors): the suit it names is not theirs. X shows game values (or the suit
+# named); notrump needs stoppers only in the suits their call shows, which the
+# engine reads as the majors (it keeps "diamonds or both majors" as both majors
+# only, so the diamond holding is not asked: notes); a bid of a suit they show
+# is a cue, forcing; a suit they do not show is natural.
+after 1N (3y) when y is not N, art3
+  3N  "game, 9+, a stopper in each suit they show"    shows hcp>=9, nt_stopped_shown
+  X   "game values, or a long suit of theirs named"   shows hcp>=9
+      priority -1
+  cheapest(S) "cue bid of a suit they show, game forcing, no stopper"  alert
+      shows hcp>=10, !stop(S)
+      when  rho.S.min>=4, y is not S
+      artificial
+      sets  forcing=game
+  cheapest(H) "cue bid of a suit they show, game forcing, no stopper"  alert
+      shows hcp>=10, !stop(H)
+      when  rho.H.min>=4, y is not H
+      artificial
+      sets  forcing=game
+  P   "No bid over their call"
+      priority -10
+
+# Opener after responder's natural forcing three-level suit: raise with
+# three-card support, 3NT with their suit held, the cue bid without.
+after 1N (3y) 3z (P) when z is H | z is S, y is not z, nat3o
+  4{z}  "three-card support, game in the major"       shows z>=3
+      sets  trump=z
+  3N    "a stopper in {y}, no fit"                    shows stop(y)
+  cheapest(y) "cue bid, no stopper in {y}, no fit"  alert
+      shows !stop(y)
+      artificial
+      priority -1
+
+# Opener after responder's natural four of a minor (slam interest): raise with
+# three-card support; with a stopper and no fit 4NT.
+after 1N (3y) 4z (P) when z is C | z is D, y is not z, nat3o
+  5{z}  "three-card support, game in the minor, slam interest declined"   shows z>=3
+      sets  trump=z
+  4N    "no fit, a stopper in {y}"                   shows stop(y), z<=2
+      priority -1
+
+# Opener after the Stayman cue bid of their suit: a four-card major, else the
+# cheapest notrump call there is.
+after 1N (3y) 4y (P) when y is C | y is D | y is H, nat3o
+  4H  "four or more hearts"                          shows H>=4
+      priority 1
+  4S  "four or more spades"                          shows S>=4
+      priority 1
+  4N  "no four-card major"                           shows H<=3, S<=3
+      priority 1
+
+# Opener after 4NT quantitative: the maximum bids the slam.
+after 1N (3y) 4N (P) when nat3o
+  6N  "17 HCP, accepts the invitation"               shows hcp>=17
+  P   "15-16 HCP, declines"                          shows hcp<=16
       priority -10
 after 1N (3y) X (P) when y is not N
   P   "four of their suit, defends"        shows y>=4
       priority 1
+      when  nat3o
   3N  "A stopper in {y}"                   shows stop(y)
+      when  nat3o
   cheapest(S) "Four or more spades"        shows S>=4   when y is not S
   cheapest(H) "Four or more hearts"        shows H>=4   when y is not H
   cheapest(D) "Four or more diamonds"      shows D>=4   when y is not D
