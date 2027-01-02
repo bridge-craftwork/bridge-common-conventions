@@ -1991,9 +1991,20 @@ when partner.last=1N | partner.last=2N, me.has_bid, partner.opened, they.bid, we
 # (rebids.bid), but an opening hand opposite an opening is still game:
 # 3NT with their suit held, or game in a known major fit (F13,
 # 1C-P-1H-1S-2C-P with AKQ4.A9865.QT97., field 3NT 8, 2S 4).
+#
+# Their two-suited artificial call (Unusual 1NT, Michaels and the like)
+# has no suit of its own to stop: notrump wants a stopper in each suit it
+# shows, as 1NT (3y) does (nt-interference.bid), and a cue bid of a shown
+# suit without one forces to game (Rick, 2027-01-01, Constructed
+# Competition board 386: 1D P 1S (1NT) 2D P with 15 HCP, A4 and AJT in
+# their suits, passed). Both sides' reading: either opponent's call.
 when asked signoff, partner.opened, they.bid, !game_reached
   3N  "game, an opening hand opposite partner's, their suit held"
       shows strength(points, points)>=game, stop(they.strain), we.fit(S).min <= 7, we.fit(H).min <= 7
+      priority -4
+  3N  "game, an opening hand opposite partner's, a stopper in each suit they show"
+      shows strength(points, points)>=game, we.fit(S).min <= 7, we.fit(H).min <= 7
+      when  art_stopped
       priority -4
   4S  "Game in the spade fit"
       shows strength(points, points)>=game, we.fit(S).min >= 8
@@ -2001,6 +2012,60 @@ when asked signoff, partner.opened, they.bid, !game_reached
   4H  "Game in the heart fit"
       shows strength(points, points)>=game, we.fit(H).min >= 8
       priority -4
+  # No game bid of our own and a stopper missing over their two-suited
+  # call: a cue bid of a suit it shows forces to game and asks opener (the
+  # cue of 1x (1z) 1y, above), one for each suit; opener's answers are the
+  # game force's. Below the games and 3NT. Over a natural call the same
+  # cue was tried and lost 10 IMPs on 10 boards of the 50-a-scenario
+  # corpus (2027-01-02: 3NT on the cue, four of them 3-4 down): not
+  # written; open question in rebids.notes.md.
+  cheapest(S) "cue bid of a suit they show, game forcing, no stopper in S"
+      alert  artificial
+      shows strength(points, points)>=game, !stop(S)
+      when  art_shown, lho.S.min>=4 | rho.S.min>=4, cheapest_rank(S) <= 18
+      sets  forcing=game
+      priority -5
+  cheapest(H) "cue bid of a suit they show, game forcing, no stopper in H"
+      alert  artificial
+      shows strength(points, points)>=game, !stop(H)
+      when  art_shown, lho.H.min>=4 | rho.H.min>=4, cheapest_rank(H) <= 18
+      sets  forcing=game
+      priority -5
+  cheapest(D) "cue bid of a suit they show, game forcing, no stopper in D"
+      alert  artificial
+      shows strength(points, points)>=game, !stop(D)
+      when  art_shown, lho.D.min>=4 | rho.D.min>=4, cheapest_rank(D) <= 18
+      sets  forcing=game
+      priority -5
+  cheapest(C) "cue bid of a suit they show, game forcing, no stopper in C"
+      alert  artificial
+      shows strength(points, points)>=game, !stop(C)
+      when  art_shown, lho.C.min>=4 | rho.C.min>=4, cheapest_rank(C) <= 18
+      sets  forcing=game
+      priority -5
+  # A new suit of four or more, game forcing, over their two-suited call
+  # when neither of the above is there: shape first, partner places the
+  # game. (Not over a natural call: other rules have that.)
+  cheapest(S) "new suit, four or more S, game forcing"
+      shows S>=4, strength(points, points)>=game
+      when  art_shown, !we.named(S), !lho.named(S), !rho.named(S), lho.S.min<4, rho.S.min<4, cheapest_rank(S) <= 18
+      sets  forcing=game
+      priority -6
+  cheapest(H) "new suit, four or more H, game forcing"
+      shows H>=4, strength(points, points)>=game
+      when  art_shown, !we.named(H), !lho.named(H), !rho.named(H), lho.H.min<4, rho.H.min<4, cheapest_rank(H) <= 18
+      sets  forcing=game
+      priority -6
+  cheapest(D) "new suit, four or more D, game forcing"
+      shows D>=4, strength(points, points)>=game
+      when  art_shown, !we.named(D), !lho.named(D), !rho.named(D), lho.D.min<4, rho.D.min<4, cheapest_rank(D) <= 18
+      sets  forcing=game
+      priority -6
+  cheapest(C) "new suit, four or more C, game forcing"
+      shows C>=4, strength(points, points)>=game
+      when  art_shown, !we.named(C), !lho.named(C), !rho.named(C), lho.C.min<4, rho.C.min<4, cheapest_rank(C) <= 18
+      sets  forcing=game
+      priority -6
 
 # Opener's strong double after 1x (X) 1z (1y): describe, cheapest first
 # (ticket b6). Not after a support double (support-doubles.bid).
