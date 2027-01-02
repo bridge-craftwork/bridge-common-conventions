@@ -450,3 +450,25 @@ now reads `game_points-1` (the g24 follow-up the coordinator listed): the
 same where game is 25 (matchpoints, IMPs not vulnerable); at IMPs
 vulnerable, where game is 24, the cap falls to 23. Measured in the PR
 (tuning-14-g24-literals).
+
+## Ten trumps over their two-level contract: three, not four (Rick, 2027-01-01)
+
+Brill MP daily board 3 (none vul): 1C (1S) 2C (2S) 4C, down one (nine
+tricks; three makes; par EW 3SX-1). North's 2C was read as five clubs
+(Brill shows four or more, 6-10 HCP: see after-interference.notes.md,
+the `minor_raise_four` switch), so South counted ten trumps and bid four.
+With the right count, nine trumps give 3C.
+
+Rick 2027-01-01: when they have settled at the two level, do not compete
+straight to the LoTT level if that is the four level; the risk is bad for
+the reward. Compete to three at most; four may be right once they bid on
+to the three level (1C (1S) 2C (2S) 3C (3S) ?). Two changes to the
+Law's compete: the four-level rule needs their last bid at the three
+level or higher (`they.level>=3`), or partner's own three-level raise of
+the suit (`partner.last=3x`: a game try answered, rebids.test 260); and the three-level rule
+also bids with ten or more trumps when they are at the two level or
+below. A judgment ruling, not a range change. The readers' defines
+(`lott_three`, `lott_four`) are unchanged.
+
+**Sources:** Rick 2027-01-01; Brill MP daily 2027-01-01 board 3 (DD: NS
+nine tricks in clubs).

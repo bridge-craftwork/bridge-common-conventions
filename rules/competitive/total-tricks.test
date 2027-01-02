@@ -84,3 +84,17 @@ S Q975.J742.A63.65        | 1H X 2H                 | 2S   | four spades opposit
 dealer  E
 vul     All
 N Q43.95.K842.6532        | 1H X 1S                 | 2D   | four diamonds opposite the double's four over their bid
+
+# ── Gap C (Rick, 2027-01-01): ten trumps over their two-level contract
+# bid three, not four; four waits for their three-level bid. MP board 3,
+# 1C (1S) 2C (2S) 4C went down one (three makes with nine tricks).
+card    21GF-DEFAULT
+dealer  S
+vul     None
+# seat hand                 | auction        | expect | why
+S KJ5.KQ9.85.KT764          | 1C 1S 2C 2S   | 3C     | ten clubs over their two-level contract: three
+S KJ5.KQ9.85.KT764          | 1C 1S 2C 3S   | 4C     | ten clubs over their three-level bid: four
+
+card    Brill-GIB-BBO
+S KJ5.KQ9.85.KT764          | 1C 1S 2C 2S   | 3C     | four-card raise read: nine trumps, three
+N T7.AT2.T743.Q932          | 1C 1S        | 2C     | Brill raises 1C (1S) with four clubs (6-10 HCP)

@@ -113,8 +113,12 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       when  they_compete                             # the weak raise to two only against a bid (2026-10-02)
       sets  ask=signoff
       priority -4
+  # Ten trumps over their two-level (or one-level) contract bid three,
+  # not four: the risk is bad for the reward once they have settled
+  # (Rick, 2027-01-01, Brill MP daily board 3, 1C (1S) 2C (2S) 4C,
+  # down one with nine tricks on). Four waits for their three-level bid.
   3x  "competes, to play"
-      shows lott_trumps(x) = 9
+      shows lott_trumps(x) = 9 | (lott_trumps(x) >= 10, they.level<=2)
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
@@ -135,6 +139,7 @@ when they.bid, they.still_bidding, !game_reached   # not once we have bid game (
       priority -4
   4x  "competes, to play"
       shows lott_trumps(x) >= 10
+      when  they.level>=3 | partner.last=3x          # not over a two-level contract they have settled in (Rick, 2027-01-01); partner's own three-level raise is a game try, not a compete
       when  defending_named(x) | doubler_four(x) | !doubler_four(x)
       when  partner.x>=3
       shows hcp>=5, hcp+partner.hcp.min<=game_points-1
