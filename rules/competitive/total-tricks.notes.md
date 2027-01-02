@@ -464,7 +464,7 @@ straight to the LoTT level if that is the four level; the risk is bad for
 the reward. Compete to three at most; four may be right once they bid on
 to the three level (1C (1S) 2C (2S) 3C (3S) ?). Two changes to the
 Law's compete: the four-level rule needs their last bid at the three
-level or higher (`they.level>=3`), or partner's own three-level raise of
+level or higher (`!(they.level<=2)`: also true while they have only doubled), or partner's own three-level raise of
 the suit (`partner.last=3x`: a game try answered, rebids.test 260); and the three-level rule
 also bids with ten or more trumps when they are at the two level or
 below. A judgment ruling, not a range change. The readers' defines
