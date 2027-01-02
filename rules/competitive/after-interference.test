@@ -400,3 +400,22 @@ S K82.KQ54.Q542.87      | 1D 2C | X   | four hearts only: the double
 S AKQ4.Q92.J42.J87      | 1C 2D | X   | one four-card major (spades): the double
 S KJ82.KQ92.542.87      | 1C 1D | X   | one-level: both majors
 S KJ82.Q92.Q542.87      | 1C 1D | 1S  | one-level, spades only: 1S, not the double
+
+# The negative double over a minor shows at least one four-card major, so
+# opener's major is a fit only responder knows (Rick 2027-01-01; the
+# regression of #396, Constructed Competition board 922). With slam values
+# responder's 4NT agrees the major and asks; below them he passes or raises.
+card    21GF-DEFAULT
+dealer  E
+vul     All
+# seat hand | auction | expect | why
+N AQ43.AQ54.5.KT92      | P 1C 2D X 3D 4H P | 4NT | board 922: four hearts opposite opener's 4H, 19 HCP: keycard ask in hearts
+N Q432.K654.52.K87      | P 1C 2D X 3D 4H P | P   | four hearts, 8 HCP: no slam interest, pass game
+
+dealer  N
+vul     None
+S KJ54.K32.Q72.984      | 1D 2C X P 2S P | P   | 1D (2C) X (P) 2S: four spades, minimum, pass
+S KJ54.K32.Q72.A84      | 1D 2C X P 2S P | 4S  | 1D (2C) X (P) 2S: four spades, game values, raise
+S AK54.Q32.KJ72.Q4      | 1D 2C X P 3S P | 4S  | 1D (2C) X (P) 3S: game raise in the fit opener's jump made known
+S AKQ4.KQ2.KQ72.A4      | 1D 2C X P 4S P | 4NT | 1D (2C) X (P) 4S: slam values, controls, keycard ask in spades
+S A932.Q5.KQ2.AJ84      | 1D 2C X P 4S P | P   | no slam interest over game

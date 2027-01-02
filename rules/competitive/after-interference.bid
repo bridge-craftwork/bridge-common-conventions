@@ -27,6 +27,7 @@ module after-interference "Our side once the opponents come in"
   skill  competitive_bidding/negative_doubles
   skill  competitive_bidding/support_cuebids
   param  neg = competitive_bidding/negative_doubles default true
+  param  rkcb_neg = bidding_conventions/roman_keycard default false
   param  leb1m = competitive_bidding/lebensohl:after_1m default false   # the weak hand with a long suit goes through 2NT (lebensohl-after-1m.bid)
   param  cue_raise = competitive_bidding/support_cuebids default true
   param  new_suit_forcing = competitive.new_suit_after_overcall_forcing default true
@@ -1245,3 +1246,33 @@ after 1x (1y) P (P) X (P) 2z (P) | 1x (1y) P (P) X (P) 3z (P) | 1x (2y) P (P) X 
   3N  "game, 18+ with a stopper in {y}"    shows hcp>=18, stop(y)
   P   "No game"
       priority -10
+
+# ── Responder agrees opener's major after the negative double ────────
+# Over a minor at the two or three level the negative double shows at
+# least one four-card major (Rick, 2027-01-01), so opener's bid of a
+# major no longer tells opener that responder holds four of it: the fit
+# is known to responder only. The slam rules ask for keycards only in a
+# suit both hands have shown, so 1C (2D) X (3D) 4H (P) passed with
+# four hearts and slam values (Constructed Competition board 922,
+# AQ43.AQ54.5.KT92; regression of #396, which made the double "one
+# major" where it had been both). Responder's 4NT is the agreement: it
+# sets the major as trump and asks, so opener answers as to any keycard
+# ask. Below the slam values he raises or passes by the ordinary rules
+# (responder-rebids.bid; a passed 4M stays passed). The values are the
+# slam layer's own (`fit_slam_values`, `captain_survey`, side suits
+# controlled); nothing here sets a point range.
+when neg, rkcb_neg, we.trump is none, !asked, they.bid, partner.opened, me.last=X, me.bids=0, !nt_opener_limited
+  4N  "Keycard ask in ♠, opener's suit after my negative double"
+      when  chooser_may_ask_keycards
+      when  partner.named(S), partner.S>=4, S>=4, we.fit(S).min >= 8
+      when  fit_slam_values(S) | captain_survey(S), !two_bare_beside(S), !uncontrolled_beside(S)
+      sets  trump=S, ask=keycards(S)
+      artificial
+      priority 1
+  4N  "Keycard ask in ♥, opener's suit after my negative double"
+      when  chooser_may_ask_keycards
+      when  partner.named(H), partner.H>=4, H>=4, we.fit(H).min >= 8
+      when  fit_slam_values(H) | captain_survey(H), !two_bare_beside(H), !uncontrolled_beside(H)
+      sets  trump=H, ask=keycards(H)
+      artificial
+      priority 1

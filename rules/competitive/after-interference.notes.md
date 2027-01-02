@@ -1127,3 +1127,28 @@ suit). Rick 2026-12-23.
 - Weak jump shifts are 2-3 HCP (Rick, 2026-12-24): Brill daily 2026-12-23 MP board 5; the earlier ranges are Bridge Bum and BBA (see the section above on weak jump shifts); the new top is Rick's ruling.
 
 - **Rick, 2027-01-01**: a four-card unbid major makes the negative double, not 2NT/3NT (ruling on the 1D (2H) board above; the 2026-12-02 BEN checkpoint block it limits is the "Cue-bid raise and notrump over a one-level overcall" section).
+
+## Responder agrees opener's major after the negative double (Rick, 2027-01-01)
+
+Regression of #396: a negative double over a minor overcall at the two or
+three level now shows at least one four-card major (it showed both), so
+opener's bid of a major no longer tells opener that responder holds four of
+it. Constructed Competition board 922 (E deals, all vul; N AQ43.AQ54.5.KT92):
+P 1C 2D X 3D 4H P, North passed (base.bid:193) where before #396 he asked
+4NT and reached 6H. The slam rules ask only in a suit both hands have
+shown (`shown_fit`), and the heart fit was now known to responder alone.
+
+Fix, in this file only: responder's 4NT over opener's major is the
+agreement (`sets trump=M, ask=keycards(M)`), so opener answers as to any
+keycard ask. It needs four cards of the major opener bid, the fit at eight
+(`we.fit`), and the slam layer's own values and side-suit controls
+(`fit_slam_values | captain_survey`, `!two_bare_beside`,
+`!uncontrolled_beside`); no point range, floor or priority changed. The
+fit-versus-agreement design (BIDDING-MODEL.md): a privately known fit
+places the contract, a public agreement allows keycard; the rule turns the
+private fit into a public agreement in the same call. Without slam
+interest responder raises or passes by the ordinary rules: simple and
+jump rebids in the major (1D (2C) X (P) 2S / 3S) are already raised by
+responder-rebids.bid, which reads opener's own four-plus cards, not the
+double. Opener's reading of 4NT is unchanged (rkcb answers, trump set by
+the rule). Gated on the card playing RKCB.
