@@ -87,9 +87,9 @@ after 1D (1H) 1S (P) 1N (P) when !checkback, !roudi, !twoway, !xyz
 # after a 1S response (1NT over 1S can hide four hearts; over 1H it denies
 # four spades), else notrump by strength.
 when asked nmf
-  2H  "Three hearts"                       shows H=3        when partner.H>=4
+  2H  "Three hearts"                       shows H=3        when partner.H>=4   when !lho.named(H), !rho.named(H)   # not their suit: 2H would be a cue bid (after 1C (1H) 1S)
   2S  "Three spades"                       shows S=3        when partner.S>=4
-  2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4
+  2H  "Four hearts, not three spades"      shows H>=4, S<=2  when partner.S>=4   when !lho.named(H), !rho.named(H)
   # Walsh style (`walsh:one_nt_hides_spades`): 1NT over 1H may hold four
   # spades, and responder's ask may be four of each major.
   2S  "Four spades, not three hearts"      shows S>=4, H<=2  when partner.H>=4, w1n_sp
