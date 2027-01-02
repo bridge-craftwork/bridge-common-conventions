@@ -78,7 +78,7 @@ module takeout-double "Takeout doubles"
 define both_majors_over_minor(x) = x is C | x is D, S>=4, H>=4, x<=3
 
 after (1x)
-  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any 18+"
+  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any shape with 17+ HCP"
       shows hcp+length_points>=t_takeout_unbid_suits_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | hcp>=oc_max+1 | both_majors_over_minor(x)
       # A queen or jack, alone, in a doubleton of their suit is marked
@@ -103,7 +103,7 @@ after (1x)
 # tables). The ranges stay the shape: the power double shows itself by
 # bidding again.
 after (1x)
-  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any 18+"
+  X   "Takeout: the unbid suits and {t_takeout_unbid_suits_points_min}+, or any shape with 17+ HCP"
       shows hcp+length_points>=t_takeout_unbid_suits_points_min
       shows ((S>=3 | x is S), (H>=3 | x is H), (D>=3 | x is D), (C>=3 | x is C)) | both_majors_over_minor(x)
       shows (S<=4 | x is S), (H<=4 | x is H), (D<=5 | x is D), (C<=5 | x is C)   # a five-card major or six-card minor overcalls
@@ -312,11 +312,16 @@ after (1x) X (P) 2y (P)
 # and the doubler's next call below: the cue bid of their suit, and a new
 # major of the doubler's own (a jump too).
 define auction td_cue = (1x) X (P) 1y (P) 2x (P) when y is not x
+  (1x) X (P) 1y (2x) 3x (P) when y is not x
+  (1x) X (P) 2y (2x) 3x (P) when y is not x
 define auction td_new = (1x) X (P) 1y (P) 1z (P) when y is not x, z is not x, z is not y, z is H | z is S
   (1x) X (P) 1y (P) 2z (P) when y is not x, z is not x, z is not y, z is H | z is S
   (1x) X (P) 1y (P) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
   (1x) X (P) 2y (P) 2z (P) when y is not x, z is not x, z is not y, z is H | z is S
   (1x) X (P) 2y (P) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 1y (2x) 2z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 1y (2x) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
+  (1x) X (P) 2y (2x) 3z (P) when y is not x, z is not x, z is not y, z is H | z is S
 
 # ── Advancer answers the doubler's cue bid ───────────────────────────
 # The doubler showed 18+ and any shape, and the cue is forcing for a
@@ -543,6 +548,38 @@ after (1x) X (P) 1y (2x) | (1x) X (P) 2y (2x)
   cheapest(D) "{t_band_hcp_min_2}+ and five diamonds"               shows D>=5, D>C, hcp>=t_band_hcp_min_2, y<=3
       converts X
       when  x is not D, y is not D
+  # The power double's majors and its six-card jump, as without their bid
+  # (block above, 2027-01-01, competition corpus board 43: 1C X P 1H 2C
+  # with AKQ85.KQ6.94.A85 passed; the power double never finished). The
+  # same ranges, at the level the bid costs now. Partner reads them by
+  # `converts X`, as the power hand (forcing for a round: td_new below).
+  cheapest(S) "{t_spade_suit_points_min}+ total points and a five-card spade suit, over their competition"
+      converts X
+      shows S>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
+      when  x is not S, y is not S
+  cheapest(H) "{t_spade_suit_points_min}+ total points and a five-card heart suit, over their competition"
+      converts X
+      shows H>=5, hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1, hcp<=oc_max+4
+      when  x is not H, y is not H
+  jump(S) "{t_forced_jump_raise_points_min}+ total points and a six-card spade suit, a jump, over their competition"
+      converts X
+      shows S>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3, hcp<=oc_max+4
+      when  x is not S, y is not S
+      priority 1
+  jump(H) "{t_forced_jump_raise_points_min}+ total points and a six-card heart suit, a jump, over their competition"
+      converts X
+      shows H>=6, hcp+length_points>=t_forced_jump_raise_points_min | hcp>=oc_max+3, hcp<=oc_max+4
+      when  x is not H, y is not H
+      priority 1
+  # The cue bid of their suit: the strong double with no suit of its own
+  # and no fit (above 20 HCP, or any shape that fits none of the natural
+  # rebids), forcing for a round, as without their bid. Last in line.
+  cheapest(x) "Power double: cue bid of their {x}, any shape, {t_spade_suit_points_min}+ total points, forcing, over their competition"
+      alert  artificial
+      converts X
+      shows  hcp+length_points>=t_spade_suit_points_min | hcp>=oc_max+1
+      sets   forcing=round
+      priority -3
   # The strong balanced double, as without their bid (2026-10-05, the
   # Raptor self A/B: 1♣ X P 1♥ 2♣ passed with 18 HCP; BBA bids 2NT).
   2N  "Power double: balanced, above a 1NT overcall, a stopper in {x}"       shows balanced, hcp>nt_max, hcp<=nt_max+3

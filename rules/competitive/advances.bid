@@ -63,6 +63,19 @@ module advances "Advancing partner's overcall"
   param  adv_min = overcalls.advance_min default 7   # the advancer's floor the overcaller's game cuts read (Rick 2026-12-10, Q2)
   param  two_min = overcalls.two_level_min default 12   # partner's nominal floor for the game cuts (strength(..., two_min))
 
+# Advancer's new suit over a one-level overcall is constructive and not
+# forcing: 8-12 total points at the one level, 9-12 at the two level (the
+# floors the suit always had; Rick 2027-01-01, board 58: "overcaller and
+# advancer need to show their ranges"). With three-card support and 12+
+# the cue bid of their suit comes first (limit raise or better); a
+# stronger hand with no fit bids the suit at a lower priority, read at
+# the cap. The overcaller
+# reads the new suit at these floors for his own game and invitation
+# bands (`strength(.., .., new_suit_min)`).
+define new_suit_max = 12
+define new_suit_hcp_max = 12   # a 12-HCP hand with length points over 12 still bids its suit
+define new_suit_min = 8     # the one-level new suit's floor the overcaller's bands read
+define new_suit_two_min = 9 # the two-level new suit's floor
 define one_raise_min = 8   # the floor of a single raise of my one-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 define two_raise_min = 10   # the floor of a single raise of my natural two-level overcall that the game cuts read: a rule-level default, no card field (Rick 2026-12-10)
 
@@ -75,27 +88,49 @@ after (1x) 1y (P)
       priority 1                        # before the raise to two, which a weak four-card hand also fits
       when  jump_raise is weak
       sets  limit=preempt
-  1S  "{t_stopper_8_points_min}+ total points, four or more spades"
-      shows S>=4, hcp+length_points>=t_stopper_8_points_min
+  1S  "8-12 total points, four or more spades, not forcing"
+      shows S>=4, hcp+length_points>=new_suit_min, hcp+length_points<=new_suit_max | hcp<=new_suit_hcp_max
       when  x is not S, y is not S
   1N  "{t_stopper_8_points_min}-11 total points, balanced, a stopper in {x}"
       shows balanced, hcp+length_points>=t_stopper_8_points_min, hcp+length_points<=t_band_12_points_min-1
       when  stop(x)
       when  (S<=3 | x is S | y is S), (H<=3 | x is H | y is H)
       when  y<=2 | y is C | y is D
-  cheapest(C) "{t_band_9_points_min}+ total points, five or more clubs"
-      shows C>=5, hcp+length_points>=t_band_9_points_min
+  cheapest(C) "9-12 total points, five or more clubs, not forcing"
+      shows C>=5, hcp+length_points>=new_suit_two_min, hcp+length_points<=new_suit_max | hcp<=new_suit_hcp_max
       when  x is not C, y is not C
-  cheapest(D) "{t_band_9_points_min}+ total points, five or more diamonds"
-      shows D>=5, hcp+length_points>=t_band_9_points_min
+  cheapest(D) "9-12 total points, five or more diamonds, not forcing"
+      shows D>=5, hcp+length_points>=new_suit_two_min, hcp+length_points<=new_suit_max | hcp<=new_suit_hcp_max
       when  x is not D, y is not D
-  cheapest(H) "{t_band_9_points_min}+ total points, five or more hearts"
-      shows H>=5, hcp+length_points>=t_band_9_points_min
+  cheapest(H) "9-12 total points, five or more hearts, not forcing"
+      shows H>=5, hcp+length_points>=new_suit_two_min, hcp+length_points<=new_suit_max | hcp<=new_suit_hcp_max
       when  x is not H, y is not H
   2{x} "cue bid, limit raise or better in {y}"
       alert  artificial
       shows  y>=3, hcp+length_points>=t_band_12_points_min
       sets   forcing=round, ask=cue_raise(y)
+  # A stronger hand with no fit still bids its suit (13+ total points, not
+  # forcing, partner reads the call at the cap above: a lower rule does
+  # not widen the reading). The cue bid of their suit cannot carry this
+  # hand: partner answers it as a raise with three-card support (below),
+  # and one call cannot mean both (Rick 2027-01-01 asked for the cue first;
+  # advances.notes.md, open question).
+  1S  "strong new suit, four or more spades"
+      shows S>=4, hcp+length_points>=new_suit_max+1
+      when  x is not S, y is not S, y<=2
+      priority -3
+  cheapest(C) "strong new suit, five or more clubs"
+      shows C>=5, hcp+length_points>=new_suit_max+1
+      when  x is not C, y is not C, y<=2
+      priority -3
+  cheapest(D) "strong new suit, five or more diamonds"
+      shows D>=5, hcp+length_points>=new_suit_max+1
+      when  x is not D, y is not D, y<=2
+      priority -3
+  cheapest(H) "strong new suit, five or more hearts"
+      shows H>=5, hcp+length_points>=new_suit_max+1
+      when  x is not H, y is not H, y<=2
+      priority -3
   # A five-card major that can be shown at the one level comes first
   # (Rick, 2026-11-09: the Brill field bid 1H, 8 of 8, with
   # QT6.A8643.J9.KJ5 over 1C 1D Pass). Over a 1S overcall 2NT stays:
@@ -394,22 +429,90 @@ after (1x) 1y (P) 3x (P) | (1x) 1y (X) 3x (P) | (1x) 1y (1z) 3x (P) | (1x) 1y (1
       when  mixed
       priority -1
 
-# ── The overcaller's rebid after a new suit (2026-09-25) ──────────────
-# Advancer's new suit is not forcing. No rules existed (~90 corpus
-# boards where BBA bid). BBA: raise with four, rebid a six-card suit,
-# 1NT with 11-14 balanced and their suit held; otherwise pass.
-after (1x) 1y (P) 1z (P) | (1x) P (P) 1y (P) 1z (P)
+# ── The overcaller's rebid after a new suit (2026-09-25; ranges 2027-01-01)
+# Advancer's new suit is not forcing (8-12 total points, four or more
+# cards at the one level: above). Until 2027-01-01 the overcaller only
+# raised with four, rebid a six-card suit, or bid 1NT from 11 to 14 (BBA:
+# ~90 corpus boards); a 16-HCP overcaller passed 1S with three spades and
+# 17 total points and missed a making slam (competition corpus, board 58).
+# Now the overcaller reads the new suit at its floor (8 at the one level,
+# 9 at the two) and bids his own strength against it: `strength(.., ..,
+# new_suit_min)`, game 17+, invitation 15-16 (IMPs, not vulnerable; the
+# bands follow the scoring), a minimum 2z or pass. With three-card
+# support (advancer's suit is four or more) he raises: two of the suit
+# on a minimum, three invitational, four game. Without a fit: 2NT
+# invitational or 3NT with their suit held, a six-card suit rebid (three
+# invitational, four game in a major), or pass. (A cue bid of their suit
+# with a maximum and no stopper is not written: advancer's answer would
+# need its own rules; advances.notes.md.) The balancing seat keeps the old rules (its advancer shows
+# 11+, a different range). Standard practice, not yet cited.
+after (1x) 1y (P) 1z (P)
+  4{z} "game, three or more {z}"
+      shows z>=3, strength(hcp+length_points, hcp, new_suit_min)>=game
+      when  z is H | z is S
+      sets  trump=z
+      priority 2
+  3{z} "invitational, three or more {z}"
+      shows z>=3, strength(hcp+length_points, hcp, new_suit_min)=invite
+      when  z is H | z is S
+      sets  ask=invite(z)
+      priority 1
+  2{z} "three or more {z}, minimum"
+      shows z>=3, strength(hcp+length_points, hcp, new_suit_min)<=signoff
+  3N  "game in notrump, no fit, {x} stopped"
+      shows z<=2, y<=5, stop(x), strength(hcp+length_points, hcp, new_suit_min)>=game
+      priority 1
+  2N  "invitational, no fit, {x} stopped"
+      shows z<=2, y<=5, stop(x), strength(hcp+length_points, hcp, new_suit_min)=invite
+      sets  ask=nt_invite
+  4{y} "game, six or more {y}, no fit"
+      shows y>=6, z<=2, strength(hcp+length_points, hcp, new_suit_min)>=game
+      when  y is H | y is S
+      priority 1
+  3{y} "invitational, six or more {y}, no fit"
+      shows y>=6, z<=2, strength(hcp+length_points, hcp, new_suit_min)=invite
+      sets  ask=invite(y)
+  2{y} "Six or more {y}"                     shows y>=6, z<=2
+      priority -1
+  1N  "{t_held_hcp_min}-{t_held_hcp_max} balanced, {x} held"             shows balanced, hcp>=t_held_hcp_min, hcp<=t_held_hcp_max, stop(x), z<=2
+  P   "No further bid"                  priority -5
+after (1x) P (P) 1y (P) 1z (P)
   2{z} "Four-card support"                   shows z>=4
   2{y} "Six or more {y}"                     shows y>=6, z<=3
       priority -1
   1N  "{t_held_hcp_min}-{t_held_hcp_max} balanced, {x} held"             shows balanced, hcp>=t_held_hcp_min, hcp<=t_held_hcp_max, stop(x), z<=3
   P   "No further bid"                  priority -5
-after (1x) 1y (P) 2z (P) | (1x) P (P) 1y (P) 2z (P) when z is not y, z is not x   # a raise or the cue bid is answered below / at the cue-bid answers
+# After a two-level new suit (9-12, five or more, so a three-card raise
+# is a fit): four of a major on the game band, three of the suit
+# invitational, otherwise the old rules.
+after (1x) 1y (P) 2z (P) when z is not y, z is not x
+  4{z} "game, three or more {z}"
+      shows z>=3, strength(hcp+length_points, hcp, new_suit_two_min)>=game
+      when  z is H | z is S
+      sets  trump=z
+      priority 2
+  3{z} "invitational, three or more {z}"
+      shows z>=3, strength(hcp+length_points, hcp, new_suit_two_min)=invite
+      when  z is H | z is S
+      sets  ask=invite(z)
+      priority 1
+  3N  "game in notrump, {x} stopped"
+      shows z<=2, y<=5, stop(x), strength(hcp+length_points, hcp, new_suit_two_min)>=game
+      priority 1
+  2{y} "Six or more {y}"
+      shows y>=6, z<=2
+      when  y is not C
+      priority -1
+  P   "No further bid"                  priority -5
+after (1x) 1y (P) 2z (P) when z is not y, z is not x, z is C | z is D
+  3{z} "Four-card support"                   shows z>=4, hcp>=t_held_hcp_min
+after (1x) P (P) 1y (P) 2z (P) when z is not y, z is not x
   3{z} "Four-card support"                   shows z>=4, hcp>=t_held_hcp_min
   2{y} "Six or more {y}"                     shows y>=6, z<=3
       when  y is not C
       priority -1
   P   "No further bid"                  priority -5
+
 # Over the forcing jump in a major (13+, five or more: above) the
 # overcaller had no rule and passed it (passed-force scan of the 100k
 # random deals, 2026-12-08: 23 boards). The overcall is an opening hand,

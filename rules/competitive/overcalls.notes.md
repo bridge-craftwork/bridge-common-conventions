@@ -681,3 +681,41 @@ Open question: the Brill and Brill-GIB-BBO cards play the direct 1NT at
 
 ## Sources (addendum)
 Rick, 2026-12-22 (this ruling; board 8). Standard practice, not yet cited.
+
+## A five-card major in the 1NT overcall (Rick 2027-01-01, competition corpus board 58)
+
+The 1NT overcall (direct seat, and the passed hand's natural 1NT) took
+`S<=4, H<=4`, so a 3-5-2-3 16-count overcalled 1H. It now takes a
+five-card major exactly where the card's 1NT opening does:
+`notrump.one_nt.five_card_major` is not `never` (`one-nt.bid`), read
+as a parameter here. With `never` the four-card limit stays. The
+Precision cards take the same opening field, so they follow.
+
+- Board 58 (E deals, all vulnerable; N AKJ982..T95.KJ74, S
+  765.AKJ85.A4.AT8, E opens 1D): 1D 1NT P 2H (transfer) P 2S, and the
+  auction reaches 6S, which makes and is par. Before, 1D 1H P 1S P
+  passed out at 1S (12 tricks).
+- Only to 16 HCP (the overcall's ceiling): the first cut let 17-18 HCP
+  with a five-card major overcall 1NT too, and the Too_Strong_for_Overcall
+  boards lost their double-then-suit games (b36, b38, b39: 4S/4H became
+  1NT or 2H/3NT, 19 changed boards in the eleven overcall scenarios).
+  Above 16 the hand doubles and bids its suit, as before. Four-card-major
+  hands keep the 15-18 range.
+- Responder's side needs nothing new: systems are on over the 1NT
+  overcall (`nt1`), Stayman's 2H answer already reads "4+ hearts", and
+  Jacoby transfers do not care how many the overcaller holds.
+- Changed test: the 21GF-GIB line `KQ.AJ932.KQ2.J52 | 1D` expected 1H;
+  the card's five_card_major is `sometimes`, so it is 1NT now (the
+  Brill card already bid 1NT there).
+- Not done: the 1NT text says nothing about a possible five-card major,
+  and the read shape for advancer stays "balanced" (1-8 in each suit).
+- Question for Rick: should a five-card major overcall 1NT only with
+  stoppers and a flat hand (as opening 1NT 5332 does), or also 5-4-2-2,
+  which `allow_5422` controls for the opening? Now: balanced or one
+  singleton honour only, as before.
+
+### Sources (addendum, 2027-01-01)
+
+- Rick 2027-01-01 (board 58): the overcall follows the card's opening.
+  Standard practice for a five-card major in a balanced 1NT overcall;
+  not yet cited to a book.
