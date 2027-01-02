@@ -2521,3 +2521,45 @@ Sources: Rick's rulings 2027-01-01 (board 33, Constructed Competition
 corpus; the calculated pass; close gaps only); ranges and the double from
 the `1x (1y) P (P)` block above and BIDDING-MODEL; standard practice, not
 yet cited.
+
+## A minor at 19+ after interference, and notrump over their two-suited call (Rick 2027-01-01; Constructed Competition board 386)
+
+**Gap.** Opener's contested rebids had the minimum, the 16-18 jump and
+`4M` at 19+ for a major. A minor at 19+ suit points had nothing: it is
+not strong enough to jump to 5m (partner may hold only six, and a 5m jump
+makes slam hard to find). Uncontested, `3x` at 16+ (priority -4, read as
+the jump) already took these hands.
+
+**Fix.** The contested blocks that carry the `4M` 19+ rule, and the
+block after their pass, gain a minor `jump(x)` at 19+ suit points,
+priority -4, read as the jump (as the major rebid's five-card least lie).
+The 16-18 text and floor are unchanged. Over a two-level overcall the
+jump is a jump to game level (`4D` over 2H); left as is.
+
+**Notrump over a two-suited artificial call.** `art_shown` (either
+opponent's last call is artificial) and `art_stopped` (a stopper in every
+suit the call shows four or more of, as `nt_stopped_shown` in
+nt-interference.bid, and at least one such suit known) are defined here
+and used in responder-rebids.bid. The acceptance of a minor invitation in
+notrump (`asked invite(m)`) now needs them when their call is artificial,
+and a cue bid of a shown, unstopped suit forces to game. The engine is
+unchanged: `stop(they.strain)` is false when their strain is notrump, and
+the shown lengths carry the suits.
+
+**Open questions for Rick.**
+- Board 386's South (T7.6.AKQT643.KQ5) is 14 HCP, suit points 15, total
+  points 18. By the rebid's floor (suit points 16) it is a minimum and
+  bids 2D; the 3D Rick would bid is a seven-card judgment (18 total
+  points) that no floor change here is allowed to make. Decide: a
+  seven-card rebid measured in total points, or the rebid's 16 suit points
+  stay.
+- 3C (a second suit, possibly three cards) as the alternative for 19+
+  hands is not written.
+- The cue bid of a shown suit is only available below 3NT: after 1D P 1S
+  (1NT) 3D, 3C is not a call, and a hand without a club stopper passes
+  or cues hearts.
+
+Cases: `rebids.test` ("A minor at 19+ after interference").
+Sources: Rick's ruling 2027-01-01 (jump as the least lie for 19+; close
+gaps only); nt-interference.bid's `nt_stopped_shown` for the stopper
+rule; standard practice, not yet cited.

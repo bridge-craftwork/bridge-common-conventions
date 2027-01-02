@@ -1732,3 +1732,28 @@ bids 3NT. Cases: `responder-rebids.test`, the section of the same title.
 
 Sources: Brill Cup board 54 (Rick, 2026-12-28); the uncontested rules above
 (standard practice, not yet cited); tripwire in the PR description.
+
+## Game values after opener's minimum rebid over their call (Rick 2027-01-01; Constructed Competition board 386)
+
+**Gap.** 1D P 1S (1NT, Unusual: clubs and hearts) 2D P: responder with 15
+HCP, A4 and AJT in their suits passed. The existing rules for
+`1x (1z) 1y (P) 2x` need their overcall before the response; the catch-all
+`when asked signoff, partner.opened, they.bid` had 3NT with
+`stop(they.strain)` (false when their strain is notrump) and game in a
+major fit, and no forcing call.
+
+**Fix (same block).** 3NT when `art_stopped` (rebids.bid): a stopper in
+each suit their artificial call shows; a cue bid of their suit, game
+forcing, for a natural call (no stopper) and of each suit a two-suited
+call shows (`art_shown`, unstopped), priority -5; a new suit of four or
+more, forcing to game, priority -6, over a two-suited call only (over a
+natural call it took over existing game-force auctions, game-force.test:40). Opener's answers are the game
+force's. The slam entry is the existing one (the cue sets `forcing=game`).
+No point range, floor or existing priority changed; "game values" is the
+block's existing `strength(points, points)>=game`.
+
+Cases: `responder-rebids.test` ("Game values after opener's minimum rebid
+over their two-suited call"). Open questions: rebids.notes.md, the 2027-01-01
+section.
+Sources: Rick's rulings 2027-01-01; nt-interference.bid for the stopper
+rule over an artificial call; standard practice, not yet cited.

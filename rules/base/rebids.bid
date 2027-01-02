@@ -106,6 +106,12 @@ module rebids "Opener's rebid"
   param  t_top_rebid_slam_hcp_min = tuning.rebids.opener.later.top_rebid_slam.hcp_min   # 18
   param  w1n_sp = bidding_conventions/walsh:one_nt_hides_spades default false   # 1m-1H-1NT may hold four spades
 
+# Their two-suited artificial call (Unusual 1NT, Michaels and the like)
+# names no suit of its own: notrump needs a stopper in each suit it
+# shows (Rick, 2027-01-01), as 1NT (3y) does in nt-interference.bid.
+define art_shown = lho.last_artificial | rho.last_artificial
+define art_stopped = art_shown, (stop(S) | (lho.S.min<4, rho.S.min<4)), (stop(H) | (lho.H.min<4, rho.H.min<4)), (stop(D) | (lho.D.min<4, rho.D.min<4)), (stop(C) | (lho.C.min<4, rho.C.min<4)), (lho.S.min>=4 | lho.H.min>=4 | lho.D.min>=4 | lho.C.min>=4 | rho.S.min>=4 | rho.H.min>=4 | rho.D.min>=4 | rho.C.min>=4)
+
 # A notrump jump reaches 3NT at most: the last bid is below 2NT, so the
 # cheapest notrump bid is 2NT or lower. In a suit's terms: the cheapest
 # spade bid is 2S or lower, or the last bid was 2S. Above that a jump in
@@ -1035,7 +1041,34 @@ when asked invite(m)
       priority -6
   3N  "accepts, in notrump, 14+"
       shows hcp>=14, balanced | semibalanced
+      when  !art_shown | art_stopped   # their two-suited artificial call: a stopper in each suit it shows
   5m  "accepts in {m}, 18+ with the fit"      shows hcp>=18, m>=5
+  # Game values but a suit of their two-suited call unstopped: the cue
+  # bid of it forces to game (Rick, 2027-01-01), as responder's above.
+  cheapest(S) "cue bid of a suit they show, game forcing, no stopper in S"
+      alert  artificial
+      shows hcp>=14, !stop(S)
+      when  art_shown, lho.S.min>=4 | rho.S.min>=4, cheapest_rank(S) <= 18, S is not m
+      sets  forcing=game
+      priority -4
+  cheapest(H) "cue bid of a suit they show, game forcing, no stopper in H"
+      alert  artificial
+      shows hcp>=14, !stop(H)
+      when  art_shown, lho.H.min>=4 | rho.H.min>=4, cheapest_rank(H) <= 18, H is not m
+      sets  forcing=game
+      priority -4
+  cheapest(D) "cue bid of a suit they show, game forcing, no stopper in D"
+      alert  artificial
+      shows hcp>=14, !stop(D)
+      when  art_shown, lho.D.min>=4 | rho.D.min>=4, cheapest_rank(D) <= 18, D is not m
+      sets  forcing=game
+      priority -4
+  cheapest(C) "cue bid of a suit they show, game forcing, no stopper in C"
+      alert  artificial
+      shows hcp>=14, !stop(C)
+      when  art_shown, lho.C.min>=4 | rho.C.min>=4, cheapest_rank(C) <= 18, C is not m
+      sets  forcing=game
+      priority -4
 # 1M-1NT-2z-3m, responder's long minor invitation (responder-rebids.bid):
 # a maximum with four or more of his own second major (so 2z was not a
 # stopover) takes game in it, opposite the two cards responder's 3m leaves
@@ -1137,6 +1170,15 @@ after 1x (*) 1z (*) when they.bid, z is not x
   4{x} "game, six or more {x}, 19+"
       shows x>=6, suit_points>=19
       when  x is H | x is S
+  # A minor at 19+ has no game to jump to (Rick, 2027-01-01: not strong
+  # enough for 5m, partner may hold six; the jump keeps slam findable).
+  # It bids the same jump, the least lie, and partner reads it as the
+  # jump (priority below it, as the major rebid's five-card least lie).
+  jump(x) "jump rebid, six or more {x}, {t_jump_rebid_suit_points_min}+"
+      shows x>=6, suit_points>=t_cue_bid_19_suit_points_min
+      when  x is C | x is D
+      sets  ask=invite(x)
+      priority -4
   # Read as a minimum, the minimum rebids' 15 (GIB: 12-14 total points
   # after 1♣ P 1♦ 1♠ and 1♦ P 1♥ 1N; Rick 2026-11-25). A stronger hand
   # with nothing to say still passes, by the fallback, which is not read.
@@ -1197,6 +1239,15 @@ after 1x (*) 1z (P) when they.bid, z is not x
   cheapest(x) "rebids {x}, 5+"
       shows x>=5, suit_points<=t_cue_bid_19_suit_points_min-1
       sets  ask=signoff
+      priority -4
+  # A minor at 19+ has no game to jump to (Rick, 2027-01-01: not strong
+  # enough for 5m, partner may hold six; the jump keeps slam findable).
+  # It bids the same jump, the least lie, and partner reads it as the
+  # jump (priority below it, as the major rebid's five-card least lie).
+  jump(x) "jump rebid, six or more {x}, {t_jump_rebid_suit_points_min}+"
+      shows x>=6, suit_points>=t_cue_bid_19_suit_points_min
+      when  x is C | x is D
+      sets  ask=invite(x)
       priority -4
   # Three of partner's freely bid major before a four-card minor rebid
   # (Rick, 2026-12-14; Thorvald's round robin 2026-12, board 4: W's 2C on
@@ -1360,6 +1411,15 @@ after 1x (*) 2z (*) | 1x (*) 3z (*) | 1x (*) 4z (*) when they.bid, z is not x, p
   4{x} "game, six or more {x}, 19+"
       shows x>=6, suit_points>=19
       when  x is H | x is S
+  # A minor at 19+ has no game to jump to (Rick, 2027-01-01: not strong
+  # enough for 5m, partner may hold six; the jump keeps slam findable).
+  # It bids the same jump, the least lie, and partner reads it as the
+  # jump (priority below it, as the major rebid's five-card least lie).
+  jump(x) "jump rebid, six or more {x}, {t_jump_rebid_suit_points_min}+"
+      shows x>=6, suit_points>=t_cue_bid_19_suit_points_min
+      when  x is C | x is D
+      sets  ask=invite(x)
+      priority -4
   P   "Minimum, no fit"
       shows suit_points<=15
       priority -4                          # BBA passes these ahead of 2NT
@@ -1514,6 +1574,15 @@ after 1x (*) 1N (*) when they.bid
   4{x} "game, six or more {x}, 19+"
       shows x>=6, suit_points>=19
       when  x is H | x is S
+  # A minor at 19+ has no game to jump to (Rick, 2027-01-01: not strong
+  # enough for 5m, partner may hold six; the jump keeps slam findable).
+  # It bids the same jump, the least lie, and partner reads it as the
+  # jump (priority below it, as the major rebid's five-card least lie).
+  jump(x) "jump rebid, six or more {x}, {t_jump_rebid_suit_points_min}+"
+      shows x>=6, suit_points>=t_cue_bid_19_suit_points_min
+      when  x is C | x is D
+      sets  ask=invite(x)
+      priority -4
   # Partner's 1NT promised their suit stopped, so opener raises notrump
   # with any shape (2026-09-26: 17-20 counts passed 1NT, 35 corpus boards
   # with 25+ HCP and game on).
