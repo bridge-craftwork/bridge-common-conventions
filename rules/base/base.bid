@@ -217,16 +217,16 @@ define partner_placed_game = game_reached, !passes_out_artificial, !partner.unre
 define my_game_stands = game_reached, !passes_out_artificial, me.last >= 3N, !me.last=4N, !me.last=5N, partner.last=P
 
 when partner_placed_game
-  P   "Partner placed the game in the agreed fit: pass"
+  P   "partner placed the game in the agreed fit, pass"
       when  we.trump is suit, rho.last=P | rho.last=X
       priority -30
-  P   "Partner placed the game in notrump: pass"
+  P   "partner placed the game in notrump, pass"
       when  we.trump is none | we.trump is notrump, rho.last=P | rho.last=X
       priority -30
-  P   "Partner placed the game: pass"
+  P   "partner placed the game, pass"
       priority -32
 when my_game_stands
-  P   "My game stands: pass"
+  P   "my game stands, pass"
       priority -30
 
 # Partner bid at game or above, in a suit other than our agreed one, and
