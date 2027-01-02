@@ -2553,6 +2553,11 @@ the shown lengths carry the suits.
   points) that no floor change here is allowed to make. Decide: a
   seven-card rebid measured in total points, or the rebid's 16 suit points
   stay.
+- A cue bid of their natural suit (game forcing, no stopper) after opener's
+  minimum rebid over a later overcall: tried, 10 boards changed in the
+  50-a-scenario tripwire, -10 IMPs and contract errors +24 worse (3NT on the
+  cue, often down); not written. Decide whether to pursue it with a better
+  placement after the cue.
 - 3C (a second suit, possibly three cards) as the alternative for 19+
   hands is not written.
 - The cue bid of a shown suit is only available below 3NT: after 1D P 1S

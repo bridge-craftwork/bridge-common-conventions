@@ -1743,8 +1743,7 @@ HCP, A4 and AJT in their suits passed. The existing rules for
 major fit, and no forcing call.
 
 **Fix (same block).** 3NT when `art_stopped` (rebids.bid): a stopper in
-each suit their artificial call shows; a cue bid of their suit, game
-forcing, for a natural call (no stopper) and of each suit a two-suited
+each suit their artificial call shows; a cue bid of each suit a two-suited
 call shows (`art_shown`, unstopped), priority -5; a new suit of four or
 more, forcing to game, priority -6, over a two-suited call only (over a
 natural call it took over existing game-force auctions, game-force.test:40). Opener's answers are the game

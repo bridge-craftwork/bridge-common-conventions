@@ -2012,34 +2012,13 @@ when asked signoff, partner.opened, they.bid, !game_reached
   4H  "Game in the heart fit"
       shows strength(points, points)>=game, we.fit(H).min >= 8
       priority -4
-  # No game bid of our own and a stopper missing: a cue bid of their suit
-  # forces to game and asks opener (the same cue as after 1x (1z) 1y,
-  # above), one for each suit they show; opener's answers are the game
-  # force's. Below the games and 3NT.
-  cheapest(S) "cue bid of their suit, game forcing, no stopper"
-      alert  artificial
-      shows strength(points, points)>=game, !stop(S)
-      when  !art_shown, they.strain is S, cheapest_rank(S) <= 18
-      sets  forcing=game
-      priority -5
-  cheapest(H) "cue bid of their suit, game forcing, no stopper"
-      alert  artificial
-      shows strength(points, points)>=game, !stop(H)
-      when  !art_shown, they.strain is H, cheapest_rank(H) <= 18
-      sets  forcing=game
-      priority -5
-  cheapest(D) "cue bid of their suit, game forcing, no stopper"
-      alert  artificial
-      shows strength(points, points)>=game, !stop(D)
-      when  !art_shown, they.strain is D, cheapest_rank(D) <= 18
-      sets  forcing=game
-      priority -5
-  cheapest(C) "cue bid of their suit, game forcing, no stopper"
-      alert  artificial
-      shows strength(points, points)>=game, !stop(C)
-      when  !art_shown, they.strain is C, cheapest_rank(C) <= 18
-      sets  forcing=game
-      priority -5
+  # No game bid of our own and a stopper missing over their two-suited
+  # call: a cue bid of a suit it shows forces to game and asks opener (the
+  # cue of 1x (1z) 1y, above), one for each suit; opener's answers are the
+  # game force's. Below the games and 3NT. Over a natural call the same
+  # cue was tried and lost 10 IMPs on 10 boards of the 50-a-scenario
+  # corpus (2027-01-02: 3NT on the cue, four of them 3-4 down): not
+  # written; open question in rebids.notes.md.
   cheapest(S) "cue bid of a suit they show, game forcing, no stopper in S"
       alert  artificial
       shows strength(points, points)>=game, !stop(S)
